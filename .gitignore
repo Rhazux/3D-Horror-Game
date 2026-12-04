@@ -16,3 +16,6 @@ Thumbs.db
 desktop.ini
 # Python
 __pycache__/
+
+# Nekomprimované pracovní verze zvuků (lze znovu vygenerovat)
+assets-raw/sounds/wav/

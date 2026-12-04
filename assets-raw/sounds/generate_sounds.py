@@ -503,6 +503,268 @@ def music_end(dur=40.0):
     return wet
 
 
+
+# ---------------------------------------------------------------- v2: nové zvuky
+def formant_noise(dur, formants, bw=80, src=None):
+    x = noise(dur) if src is None else src
+    return sum(resonator(x, f, f / bw) * a for f, a in formants)
+
+
+def footstep_tile(i):
+    """Krok po dlažbě – tvrdší, ostřejší klapnutí podpatku."""
+    d = 0.4
+    n = noise(d)
+    click = bp(n, 1800, 7000) * env_exp(d, 0.006) * 1.2
+    body = bp(noise(d), 250, 2500) * env_exp(d, 0.02 + 0.004 * i)
+    t = t_axis(d)
+    thump = np.sin(2 * np.pi * (95 + 10 * i) * t) * env_exp(d, 0.03) * 0.6
+    ring = sum(np.sin(2 * np.pi * f * t) for f in (2300 + 120 * i, 3400)) * env_exp(d, 0.025) * 0.08
+    return reverb(click + body + thump + ring, 0.9, 0.18, 4000)[: int(0.6 * SR)]
+
+
+def scream():
+    """Hororový křik: zkreslený šum s formanty, které rychle stoupají, + nízký úder."""
+    d = 1.6
+    t = t_axis(d)
+    f0 = 260 + 520 * np.clip(t / 0.25, 0, 1) - 120 * np.clip((t - 0.6) / 1.0, 0, 1)
+    f0 *= 1 + 0.06 * np.sin(2 * np.pi * 9 * t) + 0.03 * rng.standard_normal(len(t)).cumsum() / 400
+    phase = np.cumsum(f0) / SR
+    src = signal.sawtooth(2 * np.pi * phase) + 0.6 * noise(d)
+    v = sum(resonator(src, f, 6) * a for f, a in ((900, 1.0), (1400, 0.8), (2600, 0.6), (3900, 0.3)))
+    v = np.tanh(v * 0.004)
+    env = np.clip(t / 0.03, 0, 1) * np.clip((d - t) / 0.6, 0, 1)
+    hiss = hp(noise(d), 3000) * env_exp(d, 0.4) * 0.3
+    x = v * env + hiss
+    return reverb(x, 1.6, 0.25, 6000)
+
+
+def impact():
+    d = 1.5
+    t = t_axis(d)
+    boom = np.sin(2 * np.pi * 42 * t * (1 - 0.4 * t)) * env_exp(d, 0.35)
+    hit = bp(noise(d), 60, 3000) * env_exp(d, 0.05) * 1.5
+    whoosh = bp(noise(d), 400, 4000) * np.clip(1 - t / 0.15, 0, 1) * 0.6
+    return reverb(boom + hit + whoosh, 2.0, 0.3, 2000)
+
+
+def whisper():
+    """Šepot – neznělé formanty měnící se jako slabiky."""
+    d = 3.2
+    t = t_axis(d)
+    out = np.zeros_like(t)
+    vowels = [(700, 1200), (400, 2000), (300, 2300), (500, 900), (600, 1700)]
+    pos = 0.1
+    while pos < d - 0.3:
+        syl = rng.uniform(0.12, 0.3)
+        f1, f2 = vowels[rng.integers(len(vowels))]
+        s0, s1 = int(pos * SR), int((pos + syl) * SR)
+        seg = rng.standard_normal(s1 - s0)
+        y = resonator(seg, f1, 8) + resonator(seg, f2, 10) * 0.7 + hp(seg, 4000) * 0.15
+        e = np.sin(np.pi * np.linspace(0, 1, len(y))) ** 1.5
+        out[s0:s1] += y * e
+        pos += syl + rng.uniform(0.02, 0.2)
+    trem = 0.6 + 0.4 * np.sin(2 * np.pi * 0.7 * t)
+    return reverb(out * trem, 2.5, 0.45, 5000)
+
+
+def heartbeat_loop(bpm=72, dur=10.0):
+    t = t_axis(dur)
+    out = np.zeros_like(t)
+    beat = 60.0 / bpm
+    k = 0.0
+    while k < dur - 0.4:
+        for off, amp in ((0.0, 1.0), (0.18, 0.7)):
+            s = int((k + off) * SR)
+            dd = 0.25
+            tt = t_axis(dd)
+            y = np.sin(2 * np.pi * 50 * tt) * env_exp(dd, 0.06) * amp + lp(noise(dd), 120) * env_exp(dd, 0.03) * amp * 0.8
+            out[s:s + len(y)] += y[: len(out) - s]
+        k += beat
+    return lp(out, 200)
+
+
+def breath_fast_loop(dur=6.0):
+    t = t_axis(dur)
+    out = np.zeros_like(t)
+    k = 0.0
+    while k < dur - 0.6:
+        for inhale, length, amp in ((True, 0.32, 0.8), (False, 0.38, 1.0)):
+            s = int(k * SR)
+            seg = noise(length)
+            y = bp(seg, 500 if inhale else 350, 3500 if inhale else 2500)
+            y = resonator(y, 1100 if inhale else 800, 3) * 0.3 + y * 0.5
+            e = np.sin(np.pi * np.linspace(0, 1, len(y))) ** (0.7 if inhale else 1.2)
+            out[s:s + len(y)] += (y * e * amp)[: len(out) - s]
+            k += length + 0.06
+        k += 0.12
+    return out
+
+
+def generator_pull():
+    d = 0.9
+    t = t_axis(d)
+    f = 30 + 120 * np.clip(t / 0.5, 0, 1)
+    whirr = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR) * np.clip((0.6 - t) / 0.2, 0, 1) * np.clip(t / 0.05, 0, 1)
+    rope = bp(noise(d), 1500, 6000) * np.clip((0.55 - t) / 0.1, 0, 1) * 0.5
+    return reverb(lp(whirr, 1200) * 0.6 + rope, 1.0, 0.2)
+
+
+def engine(dur, rpm_curve, rough=1.0):
+    t = t_axis(dur)
+    f = rpm_curve(t)
+    ph = np.cumsum(f) / SR
+    pulses = (np.sin(2 * np.pi * ph) > 0.85).astype(float) * (1 + 0.3 * rng.standard_normal(len(t)) * rough)
+    x = lp(pulses, 400) * 2 + bp(noise(dur), 80, 600) * 0.3 + lp(signal.sawtooth(2 * np.pi * ph * 2), 300) * 0.3
+    return x
+
+
+def generator_sputter():
+    d = 1.6
+    t = t_axis(d)
+    x = engine(d, lambda t: 6 + 10 * np.exp(-t * 2) * (1 + 0.5 * np.sin(t * 20)), 2.0)
+    x *= np.clip((d - t) / 0.8, 0, 1)
+    return reverb(x, 1.4, 0.25)
+
+
+def generator_start():
+    d = 2.5
+    t = t_axis(d)
+    x = engine(d, lambda t: 6 + 22 * np.clip(t / 1.2, 0, 1) + 3 * np.sin(t * 9) * np.exp(-t), 1.0)
+    x *= np.clip(t / 0.05, 0, 1)
+    return reverb(x, 1.2, 0.2)
+
+
+def generator_loop(dur=4.0):
+    x = engine(dur + 2, lambda t: 28 + 0.6 * np.sin(t * 2.0), 0.5)
+    hum = sum(np.sin(2 * np.pi * 50 * k * t_axis(dur + 2)) / k for k in range(1, 5)) * 0.15
+    return loopify(x + hum, 1.0)
+
+
+def chain_snap():
+    d = 0.8
+    t = t_axis(d)
+    snap = bp(noise(d), 2000, 9000) * env_exp(d, 0.01) * 2
+    ring = sum(np.sin(2 * np.pi * f * t) * np.exp(-t / tau) for f, tau in ((1900, 0.15), (3100, 0.1), (4700, 0.07))) * 0.4
+    crunch = bp(noise(d), 300, 2000) * env_exp(d, 0.03)
+    return reverb(snap + ring + crunch, 1.2, 0.25)
+
+
+def chain_fall():
+    d = 1.4
+    out = np.zeros(int(d * SR))
+    pos = 0.0
+    for k in range(14):
+        s = int(pos * SR)
+        dd = 0.15
+        tt = t_axis(dd)
+        y = sum(np.sin(2 * np.pi * rng.uniform(1500, 4500) * tt) for _ in range(3)) * np.exp(-tt / 0.03) * 0.3
+        y += bp(noise(dd), 1000, 6000) * env_exp(dd, 0.008)
+        out[s:s + len(y)] += y[: len(out) - s] * (1 - k / 16)
+        pos += rng.uniform(0.02, 0.09)
+    return reverb(out, 1.0, 0.2)
+
+
+def beep(f, d=0.09, a=0.5):
+    t = t_axis(d)
+    return np.sign(np.sin(2 * np.pi * f * t)) * a * np.clip((d - t) / 0.01, 0, 1) * np.clip(t / 0.003, 0, 1)
+
+
+def drawer_slide():
+    d = 2.8
+    t = t_axis(d)
+    roll = bp(noise(d), 200, 1500) * (0.6 + 0.4 * np.sin(2 * np.pi * 13 * t))
+    squeal = creak(d, 60, 30, res=(1800, 3200, 4400), seed_shift=4) * 0.4
+    env = np.clip(t / 0.2, 0, 1) * np.clip((d - t) / 0.3, 0, 1)
+    stop = np.zeros_like(t)
+    s = int((d - 0.25) * SR)
+    stop[s:] = clunk(130, 0.05)[: len(t) - s]
+    return reverb((roll + squeal) * env + stop, 2.0, 0.35, 3000)
+
+
+def phone_ring():
+    """Starý zvonkový telefon: dva zvonečky rozkmitané kladívkem."""
+    d = 2.2
+    t = t_axis(d)
+    hammer = (np.sin(2 * np.pi * 20 * t) > 0).astype(float) * (t < 1.6)
+    hits = np.diff(np.concatenate([[0], hammer])) > 0
+    exc = hits.astype(float)
+    bell = sum(resonator(exc, f, 600) * a for f, a in ((1150, 1.0), (2710, 0.5), (1220, 0.8), (3350, 0.3)))
+    return reverb(bell * 0.02, 1.5, 0.3)
+
+
+def wheelchair_roll():
+    d = 3.8
+    t = t_axis(d)
+    rumble = bp(noise(d), 80, 600) * 0.6
+    squeak = creak(d, 9, 4, res=(2200, 3500), seed_shift=6) * 0.35
+    env = np.clip(t / 0.3, 0, 1) * np.clip((d - t) / 1.2, 0, 1)
+    return reverb((rumble + squeak) * env, 1.6, 0.3)
+
+
+def lamp_creak():
+    x = creak(3.2, 5, 3, res=(700, 1300, 2100), seed_shift=8)
+    return reverb(x, 2.0, 0.35)
+
+
+def flashlight_die():
+    d = 0.7
+    t = t_axis(d)
+    buzz = signal.square(2 * np.pi * 120 * t) * 0.2 * (rng.random(len(t)) < 0.6)
+    fizz = hp(noise(d), 3000) * 0.3
+    env = np.clip((d - t) / d, 0, 1) ** 2
+    x = (bp(buzz, 200, 4000) + fizz) * env
+    c = click_flash()
+    x[: len(c)] += c * 0.6
+    return x
+
+
+def sheet_rustle():
+    return rustle(1.2, 300, 5000) * 1.4
+
+
+def wind_gust():
+    d = 3.5
+    t = t_axis(d)
+    env = np.sin(np.pi * t / d) ** 2
+    x = bp(noise(d), 150, 1200) * env
+    howl = resonator(noise(d), 420, 10) * env * 0.15
+    return reverb(x + howl, 1.5, 0.2)
+
+
+def ui_hover():
+    d = 0.08
+    t = t_axis(d)
+    return np.sin(2 * np.pi * 1800 * t) * env_exp(d, 0.012) * 0.4 + hp(noise(d), 5000) * env_exp(d, 0.004) * 0.2
+
+
+def music_chase(dur=32.0):
+    """Hudba pro honičku: pulzující basa, tikání, disonantní smyčce, 120 BPM."""
+    t = t_axis(dur)
+    out = np.zeros_like(t)
+    beat = 0.5
+    k = 0.0
+    i = 0
+    while k < dur - 0.3:
+        s = int(k * SR)
+        dd = 0.45
+        tt = t_axis(dd)
+        f = 41.2 if (i // 8) % 2 == 0 else 43.65
+        kick = np.sin(2 * np.pi * f * 2 * tt * (1 - 0.5 * tt)) * np.exp(-tt / 0.18)
+        out[s:s + len(kick)] += kick[: len(out) - s] * 0.9
+        tick = hp(noise(0.05), 6000) * env_exp(0.05, 0.008)
+        s2 = int((k + beat / 2) * SR)
+        out[s2:s2 + len(tick)] += tick[: len(out) - s2] * 0.4
+        k += beat
+        i += 1
+    strings = np.zeros_like(t)
+    for f in (146.8, 155.6, 207.7, 220.0, 311.1):
+        for det in (-0.3, 0.3):
+            strings += signal.sawtooth(2 * np.pi * (f + det) * t + rng.uniform(0, 6)) * 0.05
+    swell = 0.5 + 0.5 * np.sin(2 * np.pi * t / 8.0 - np.pi / 2)
+    out += lp(strings, 1400) * (0.4 + 0.6 * swell)
+    return reverb(out, 2.0, 0.25)[: len(out)]
+
+
 if __name__ == "__main__":
     print("Generuji zvuky do", SND)
     for i in range(4):
@@ -536,7 +798,32 @@ if __name__ == "__main__":
     save_ogg("drone_loop", drone_loop(), peak=0.7)
     save_ogg("power_hum_loop", power_hum(), peak=0.5)
     save_ogg("light_buzz_loop", light_buzz(), peak=0.5)
+    for i in range(4):
+        save(f"step_t_{i + 1}", footstep_tile(i), 0.7)
+    save("scream", scream(), 0.95)
+    save("impact", impact(), 0.95)
+    save("whisper", whisper(), 0.7)
+    save("generator_pull", generator_pull(), 0.8)
+    save("generator_sputter", generator_sputter(), 0.8)
+    save("generator_start", generator_start(), 0.9)
+    save("chain_snap", chain_snap(), 0.9)
+    save("chain_fall", chain_fall(), 0.8)
+    save("keypad_beep", beep(1450), 0.5)
+    save("keypad_ok", np.concatenate([beep(1450), np.zeros(1500), beep(1900, 0.18)]), 0.5)
+    save("keypad_err", beep(320, 0.45, 0.6), 0.5)
+    save("drawer_slide", drawer_slide(), 0.85)
+    save("phone_ring", phone_ring(), 0.8)
+    save("wheelchair_roll", wheelchair_roll(), 0.8)
+    save("lamp_creak", lamp_creak(), 0.8)
+    save("flashlight_die", flashlight_die(), 0.6)
+    save("sheet_rustle", sheet_rustle(), 0.8)
+    save("wind_gust", wind_gust(), 0.8)
+    save("ui_hover", ui_hover(), 0.4)
+    save_ogg("heartbeat_loop", heartbeat_loop(), peak=0.9)
+    save_ogg("breath_fast_loop", breath_fast_loop(), peak=0.7)
+    save_ogg("generator_loop", generator_loop(), peak=0.8)
     print("Generuji hudbu do", MUS)
+    save_ogg("chase_theme", music_chase(), MUS, 0.85)
     mono, st = music_menu()
     save_ogg("menu_theme", mono, MUS, 0.8, stereo=st)
     save_ogg("end_theme", music_end(), MUS, 0.7)

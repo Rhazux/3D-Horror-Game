@@ -431,6 +431,31 @@ def icon_fuse(size=128):
     img.save(os.path.join(OUT, "icon_fuse.png"))
 
 
+def icon_cutters(size=128):
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    red = (175, 40, 35, 255)
+    steel = (150, 150, 155, 255)
+    d.line([(64, 52), (20, 118)], fill=red, width=9)
+    d.line([(64, 52), (44, 122)], fill=red, width=9)
+    d.polygon([(56, 10), (64, 52), (72, 10)], fill=steel)
+    d.line([(60, 12), (64, 50)], fill=(60, 60, 60, 255), width=2)
+    d.ellipse([57, 45, 71, 59], fill=(200, 200, 205, 255))
+    img.save(os.path.join(OUT, "icon_cutters.png"))
+
+
+def icon_tech_key(size=128):
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    c = (180, 185, 190, 255)
+    d.ellipse([10, 40, 58, 88], outline=c, width=10)
+    d.rectangle([54, 59, 116, 69], fill=c)
+    d.rectangle([92, 69, 100, 86], fill=c)
+    d.rectangle([106, 69, 114, 80], fill=c)
+    d.rectangle([4, 14, 40, 40], fill=(40, 80, 190, 255))
+    img.save(os.path.join(OUT, "icon_tech_key.png"))
+
+
 def label_plate(name, text, fg=(30, 30, 30), bg=(205, 205, 195), W=512, H=128):
     img = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(img)
@@ -480,5 +505,7 @@ if __name__ == "__main__":
     note_paper()
     icon_key()
     icon_fuse()
+    icon_cutters()
+    icon_tech_key()
     menu_background()
     print("Hotovo.")

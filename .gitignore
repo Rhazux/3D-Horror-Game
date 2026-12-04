@@ -1,0 +1,18 @@
+# Godot
+.godot/
+*.translation
+export_presets.cfg.bak
+# Buildy patří do GitHub Releases, ne do repozitáře
+builds/
+*.exe
+*.pck
+*.zip
+# Blender zálohy
+*.blend1
+*.blend2
+# Systém
+.DS_Store
+Thumbs.db
+desktop.ini
+# Python
+__pycache__/

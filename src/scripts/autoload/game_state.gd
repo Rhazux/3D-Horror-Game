@@ -15,14 +15,22 @@ const OCCLUDED_AUDIO := preload("res://scripts/events/occluded_audio.gd")
 const ITEM_NAMES := {
 	"key": "Klíč od sesterny",
 	"fuse": "Náhradní pojistka",
+	"cutters": "Štípací kleště",
+	"tech_key": "Klíč od technické místnosti",
 }
 
 # --- nastavení
 var master_volume := 0.8
 var music_volume := 0.7
 var mouse_sensitivity := 1.0
+var sfx_volume := 1.0
 var fullscreen := false
 var high_quality := true
+var vsync := true
+var fov := 75.0
+var brightness := 1.0
+var invert_y := false
+var calibrated := false
 
 # --- stav jednoho průchodu
 var flags := {}
@@ -127,6 +135,12 @@ func load_settings() -> void:
 	mouse_sensitivity = cfg.get_value("input", "sensitivity", mouse_sensitivity)
 	fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
 	high_quality = cfg.get_value("video", "high_quality", high_quality)
+	sfx_volume = cfg.get_value("audio", "sfx", sfx_volume)
+	vsync = cfg.get_value("video", "vsync", vsync)
+	fov = cfg.get_value("video", "fov", fov)
+	brightness = cfg.get_value("video", "brightness", brightness)
+	invert_y = cfg.get_value("input", "invert_y", invert_y)
+	calibrated = cfg.get_value("video", "calibrated", calibrated)
 
 
 func save_settings() -> void:
@@ -136,6 +150,12 @@ func save_settings() -> void:
 	cfg.set_value("input", "sensitivity", mouse_sensitivity)
 	cfg.set_value("video", "fullscreen", fullscreen)
 	cfg.set_value("video", "high_quality", high_quality)
+	cfg.set_value("audio", "sfx", sfx_volume)
+	cfg.set_value("video", "vsync", vsync)
+	cfg.set_value("video", "fov", fov)
+	cfg.set_value("video", "brightness", brightness)
+	cfg.set_value("input", "invert_y", invert_y)
+	cfg.set_value("video", "calibrated", calibrated)
 	cfg.save(SETTINGS_PATH)
 
 
@@ -144,11 +164,17 @@ func apply_settings() -> void:
 	var mi := AudioServer.get_bus_index("Music")
 	if mi >= 0:
 		AudioServer.set_bus_volume_db(mi, linear_to_db(maxf(music_volume, 0.0001)))
+	for b in ["SFX", "Ambient"]:
+		var bi := AudioServer.get_bus_index(b)
+		if bi >= 0:
+			AudioServer.set_bus_volume_db(bi, linear_to_db(maxf(sfx_volume, 0.0001)))
 	if DisplayServer.get_name() != "headless":
 		var want := DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
 		if DisplayServer.window_get_mode() != want:
 			DisplayServer.window_set_mode(want)
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
 	get_tree().call_group("quality_listeners", "apply_quality", high_quality)
+	get_tree().call_group("settings_listeners", "apply_settings")
 
 
 # ------------------------------------------------------------------ zvuk
@@ -188,6 +214,15 @@ func sound(sname: String) -> AudioStream:
 ## Vrátí smyčku (OGG) s nastaveným opakováním.
 func loop_stream(sname: String) -> AudioStream:
 	var s: AudioStream = load(SND + sname + ".ogg")
+	if s is AudioStreamOggVorbis:
+		s = s.duplicate()
+		(s as AudioStreamOggVorbis).loop = true
+	return s
+
+
+## Hudební smyčka ze složky music.
+func loop_stream_music(sname: String) -> AudioStream:
+	var s: AudioStream = load("res://assets/music/" + sname + ".ogg")
 	if s is AudioStreamOggVorbis:
 		s = s.duplicate()
 		(s as AudioStreamOggVorbis).loop = true

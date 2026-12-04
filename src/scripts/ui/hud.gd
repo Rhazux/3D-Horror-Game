@@ -176,6 +176,33 @@ func show_title(title: String, sub: String) -> void:
 	tw.tween_property(_title, "modulate:a", 0.0, 1.5)
 
 
+func _post_mat() -> ShaderMaterial:
+	return _post.material as ShaderMaterial
+
+
+## Záblesk, zkreslení a aberace při jumpscaru.
+func fx_scare(intensity: float = 1.0) -> void:
+	var m := _post_mat()
+	var tw := create_tween().set_parallel()
+	m.set_shader_parameter("flash", 0.55 * intensity)
+	m.set_shader_parameter("distortion", 1.0 * intensity)
+	tw.tween_method(func(v: float) -> void: m.set_shader_parameter("flash", v), 0.55 * intensity, 0.0, 0.35)
+	tw.tween_method(func(v: float) -> void: m.set_shader_parameter("distortion", v), 1.0 * intensity, 0.0, 1.2)
+
+
+func set_fear(v: float) -> void:
+	_post_mat().set_shader_parameter("fear", clampf(v, 0.0, 1.0))
+
+
+## Krátké zatmění obrazovky.
+func blackout(duration: float) -> void:
+	var m := _post_mat()
+	m.set_shader_parameter("blackout", 1.0)
+	await get_tree().create_timer(duration).timeout
+	var tw := create_tween()
+	tw.tween_method(func(v: float) -> void: m.set_shader_parameter("blackout", v), 1.0, 0.0, 0.25)
+
+
 func set_hud_visible(v: bool) -> void:
 	_obj_box.visible = v
 	_prompt.visible = v

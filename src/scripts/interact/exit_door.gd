@@ -8,6 +8,7 @@ signal opened
 const PANEL_W := 1.3
 var is_open := true
 var powered := false
+var fault_message := ""
 var _left: AnimatableBody3D
 var _right: AnimatableBody3D
 var _lamp_mat: StandardMaterial3D
@@ -69,7 +70,7 @@ func interact(_player: Node) -> void:
 		return
 	if not powered:
 		GameState.play_3d("door_locked", global_position + Vector3(0, 1.1, -0.1), -4.0, 0.8)
-		GameState.show_message("Dveře nereagují. Ovládání je bez proudu.", 3.5)
+		GameState.show_message(fault_message if fault_message != "" else "Dveře nereagují. Ovládání je bez proudu.", 4.0)
 		tried_without_power.emit()
 		return
 	open_doors()

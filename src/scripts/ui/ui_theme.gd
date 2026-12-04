@@ -65,6 +65,23 @@ static func get_theme() -> Theme:
 	panel.content_margin_top = 30
 	panel.content_margin_bottom = 30
 	t.set_stylebox("panel", "PanelContainer", panel)
+	var tab_sel := StyleBoxFlat.new()
+	tab_sel.bg_color = Color(1, 1, 1, 0.08)
+	tab_sel.border_width_bottom = 3
+	tab_sel.border_color = ACCENT
+	tab_sel.set_content_margin_all(10)
+	var tab_un := StyleBoxFlat.new()
+	tab_un.bg_color = Color(0, 0, 0, 0)
+	tab_un.set_content_margin_all(10)
+	var tab_panel := StyleBoxFlat.new()
+	tab_panel.bg_color = Color(0, 0, 0, 0.25)
+	t.set_stylebox("tab_selected", "TabContainer", tab_sel)
+	t.set_stylebox("tab_unselected", "TabContainer", tab_un)
+	t.set_stylebox("tab_hovered", "TabContainer", tab_sel)
+	t.set_stylebox("panel", "TabContainer", tab_panel)
+	t.set_color("font_selected_color", "TabContainer", Color(1, 0.92, 0.88))
+	t.set_color("font_unselected_color", "TabContainer", TEXT_DIM)
+	t.set_color("font_hovered_color", "TabContainer", TEXT)
 	_theme = t
 	return t
 
@@ -93,4 +110,8 @@ static func button(text: String, cb: Callable) -> Button:
 	b.pressed.connect(func() -> void: GameState.play_2d("flashlight_click", -14.0, 1.3))
 	b.pressed.connect(cb)
 	b.mouse_entered.connect(func() -> void: b.grab_focus())
+	b.focus_entered.connect(func() -> void:
+		b.text = "›  " + text
+		GameState.play_2d("ui_hover", -18.0, randf_range(0.95, 1.05), "Music"))
+	b.focus_exited.connect(func() -> void: b.text = text)
 	return b

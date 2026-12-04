@@ -47,6 +47,34 @@ const INFO := {
 	"exit_sign": [],
 	"whiteboard": [],
 	"call_panel": [],
+	"generator": [Vector3(1.8, 1.25, 0.95), Vector3(0, 0.62, 0)],
+	"or_table": [Vector3(0.62, 0.95, 2.4), Vector3(0, 0.47, -0.15)],
+	"surgical_lamp": [],
+	"anesthesia_machine": [Vector3(0.75, 1.5, 0.6), Vector3(0, 0.75, 0)],
+	"mayo_stand": [Vector3(0.5, 1.1, 0.4), Vector3(0, 0.55, 0.1)],
+	"morgue_fridge": [Vector3(2.75, 2.15, 0.85), Vector3(0, 1.07, -0.38)],
+	"morgue_drawer": [],
+	"autopsy_table": [Vector3(0.78, 0.95, 2.6), Vector3(0, 0.47, 0.25)],
+	"filing_cabinet": [Vector3(0.5, 1.35, 0.62), Vector3(0, 0.67, 0)],
+	"records_shelf": [Vector3(1.22, 2.1, 0.45), Vector3(0, 1.05, 0)],
+	"janitor_shelf": [Vector3(1.0, 1.8, 0.4), Vector3(0, 0.9, 0)],
+	"mop_bucket": [Vector3(0.45, 0.6, 0.4), Vector3(0, 0.3, 0)],
+	"sofa": [Vector3(1.95, 0.85, 0.82), Vector3(0, 0.42, 0)],
+	"fridge": [Vector3(0.6, 1.7, 0.62), Vector3(0, 0.85, 0)],
+	"kitchen_counter": [Vector3(1.84, 0.9, 0.62), Vector3(0, 0.45, 0)],
+	"table_dining": [Vector3(1.2, 0.76, 0.8), Vector3(0, 0.38, 0)],
+	"vending_machine": [Vector3(0.9, 1.85, 0.82), Vector3(0, 0.92, 0)],
+	"rubble": [Vector3(2.4, 1.2, 1.4), Vector3(0, 0.6, 0)],
+	"ceiling_tile_fallen": [],
+	"crucifix": [],
+	"photo_frame": [],
+	"desk_lamp": [],
+	"chain_lock": [],
+	"keypad": [],
+	"bolt_cutters": [],
+	"or_door_leaf": [],
+	"body_covered_upper": [],
+	"body_covered_lower": [],
 }
 
 ## Mapování materiálů z Blenderu na materiály hry.
@@ -84,6 +112,19 @@ static func material_for(mname: String) -> Material:
 		"lamp_red": return Mats.emissive(Color(1.0, 0.08, 0.05), 0.4)
 		"lamp_green": return Mats.emissive(Color(0.1, 1.0, 0.35), 2.5)
 		"fuse_ceramic": return Mats.solid(Color(0.8, 0.77, 0.68), 0.4)
+		"steel": return Mats.pbr("metal_white", 1.5, false, Color(0.75, 0.78, 0.8), 0.45)
+		"lamp_glass": return Mats.solid(Color(0.7, 0.72, 0.7), 0.15)
+		"body_bag": return Mats.solid(Color(0.02, 0.02, 0.025), 0.3)
+		"fabric_green": return Mats.pbr("sheet", 1.5, false, Color(0.32, 0.42, 0.34))
+		"fabric_brown": return Mats.pbr("sheet", 1.5, false, Color(0.45, 0.32, 0.22))
+		"green_paint": return Mats.pbr("metal_green", 1.0, false, Color(0.7, 0.85, 0.7))
+		"blue_plastic": return Mats.plastic(Color(0.1, 0.18, 0.45))
+		"rubble": return Mats.pbr("concrete", 1.5, false, Color(0.85, 0.85, 0.82))
+		"ghost_skin": return Ghost.skin_mat()
+		"ghost_gown": return Ghost.gown_mat()
+		"ghost_hair": return Mats.solid(Color(0.012, 0.011, 0.012), 0.7)
+		"ghost_void": return Mats.solid(Color(0, 0, 0), 1.0)
+		"ghost_eye": return Mats.emissive(Color(0.9, 0.92, 0.85), 1.2)
 	return null
 
 
@@ -108,7 +149,8 @@ static func spawn(parent: Node, pname: String, pos: Vector3, rot_y: float = 0.0,
 	elif info.size() == 2:
 		Geo.box(root, info[0], info[1], Mats.metal_white())
 	if collide and info.size() == 2:
-		Geo.collider(root, info[0], info[1])
+		var sb := Geo.collider(root, info[0], info[1])
+		sb.set_meta("prop", pname)
 	return root
 
 

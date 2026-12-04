@@ -1,20 +1,25 @@
 extends Node3D
-## Hlavní scéna hry: sestaví nemocnici, hráče, UI a spustí úvod.
+## Hlavní scéna hry: načítací obrazovka, stavba nemocnice, hráč, UI a úvod.
 
 var level: HospitalLevel
 var player: Player
 var hud: HUD
 var director: HorrorDirector
 var end_screen: EndScreen
+var loading: LoadingScreen
 
 
 func _ready() -> void:
 	GameState.reset_run()
 	get_tree().paused = false
+	loading = LoadingScreen.new()
+	add_child(loading)
+	GameState.set_fade(0.0)
+	await get_tree().process_frame
 	level = HospitalLevel.new()
 	level.name = "Hospital"
 	add_child(level)
-	level.build()
+	await level.build_async(loading.set_progress)
 
 	player = Player.new()
 	player.name = "Player"
@@ -25,6 +30,7 @@ func _ready() -> void:
 	add_child(hud)
 	hud.bind(player)
 	add_child(NoteView.new())
+	add_child(KeypadView.new())
 	add_child(PauseMenu.new())
 	end_screen = EndScreen.new()
 	add_child(end_screen)
@@ -35,12 +41,11 @@ func _ready() -> void:
 
 	director = HorrorDirector.new()
 	add_child(director)
-	director.setup(level, player)
+	director.setup(level, player, hud)
 	director.escaped.connect(_on_escaped)
 
-	await get_tree().process_frame
-	GameState.set_fade(1.0)
-	GameState.fade_to(0.0, 2.5)
+	await get_tree().create_timer(0.6).timeout
+	loading.finish()
 	hud.show_title("NEMOCNICE SV. ANNY", "Oddělení A  ·  23:47")
 	GameState.timing = true
 	director.start_intro()

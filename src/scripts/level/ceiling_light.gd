@@ -44,10 +44,10 @@ func _process(delta: float) -> void:
 	if _flick_t <= 0.0:
 		var on := randf() > 0.35
 		_flick_t = randf_range(0.03, 0.25) if randf() < 0.7 else randf_range(0.8, 2.5)
-		_set_level(1.0 if on else 0.08)
+		set_level(1.0 if on else 0.08)
 
 
-func _set_level(v: float) -> void:
+func set_level(v: float) -> void:
 	_light.visible = v > 0.01
 	_light.light_energy = energy * v
 	_mat.emission_energy_multiplier = 3.2 * v
@@ -61,11 +61,11 @@ func power_on(delay: float = 0.0) -> void:
 		return
 	GameState.play_3d("light_on", global_position, -8.0, randf_range(0.9, 1.1))
 	for i in 3:
-		_set_level(1.0)
+		set_level(1.0)
 		await get_tree().create_timer(randf_range(0.04, 0.1)).timeout
-		_set_level(0.0)
+		set_level(0.0)
 		await get_tree().create_timer(randf_range(0.08, 0.25)).timeout
-	_set_level(1.0)
+	set_level(1.0)
 	is_on = true
 	if flicker:
 		_buzz = GameState.OCCLUDED_AUDIO.new()
@@ -86,8 +86,8 @@ func kill() -> void:
 	is_on = false
 	flicker = false
 	GameState.play_3d("light_pop", global_position, 0.0)
-	_set_level(1.6)
+	set_level(1.6)
 	await get_tree().create_timer(0.06).timeout
-	_set_level(0.0)
+	set_level(0.0)
 	if _buzz:
 		_buzz.stop()

@@ -47,7 +47,8 @@ func _process(delta: float) -> void:
 
 func _distant_sound() -> void:
 	var spots: Array[Vector3] = [Vector3(0.5, 1.5, -5.0), Vector3(11, 1.5, -9), Vector3(11, 1.5, 0), Vector3(6, 1.5, -11),
-		Vector3(13, 1.5, 12), Vector3(-2, 1.5, 12)]
+		Vector3(13, 1.5, 12), Vector3(-2, 1.5, 12), Vector3(0.5, 1.5, -21), Vector3(10.5, 1.5, -21), Vector3(6, 1.5, -24),
+		Vector3(17, 1.5, 5), Vector3(24, 1.5, 3), Vector3(31, 1.5, 5), Vector3(27, 1.5, 15), Vector3(17, 1.5, 15)]
 	var far: Array[Vector3] = []
 	for s in spots:
 		if s.distance_to(player.global_position) > 9.0:
@@ -55,7 +56,7 @@ func _distant_sound() -> void:
 	if far.is_empty():
 		return
 	var pos: Vector3 = far[randi() % far.size()]
-	var snd: String = ["distant_metal", "knock", "door_close", "breath"][randi() % 4]
+	var snd: String = ["distant_metal", "knock", "door_close", "breath", "whisper", "ghost_steps"][randi() % 6]
 	GameState.play_3d(snd, pos, -10.0, randf_range(0.8, 1.0), 3.0, 30.0)
 
 

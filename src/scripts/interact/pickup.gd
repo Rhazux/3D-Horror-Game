@@ -7,6 +7,8 @@ signal picked
 @export var item_id := "key"
 @export var model := "key"
 @export var model_scale := 1.0
+## Barva visačky klíče (alfa 0 = výchozí červená).
+@export var tag_color := Color(0, 0, 0, 0)
 
 var _glint: OmniLight3D
 var _t := 0.0
@@ -17,7 +19,10 @@ func _ready() -> void:
 	vis.scale = Vector3.ONE * model_scale
 	add_child(vis)
 	if Props.has_model(model):
-		Props.spawn(vis, model, Vector3.ZERO, 0.0, false)
+		var ov := {}
+		if tag_color.a > 0.0:
+			ov["red_plastic"] = Mats.plastic(tag_color)
+		Props.spawn(vis, model, Vector3.ZERO, 0.0, false, ov)
 	else:
 		Geo.box(vis, Vector3(0.09, 0.02, 0.03), Vector3(0, 0.01, 0), Mats.solid(Color(0.8, 0.65, 0.3), 0.3, 1.0))
 	var sb := StaticBody3D.new()

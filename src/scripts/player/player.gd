@@ -1,10 +1,11 @@
 class_name Player
 extends CharacterBody3D
-## Hráč z pohledu první osoby: WASD pohyb, myš rozhlížení, E interakce, F baterka.
+## Hráč z pohledu první osoby: WASD pohyb, Shift sprint, myš rozhlížení, E interakce, F baterka.
 
 signal focus_changed(prompt: String)
 
 const SPEED := 2.5
+const SPRINT := 4.3
 const ACCEL := 9.0
 const GRAVITY := 12.0
 const BASE_SENS := 0.0022
@@ -12,7 +13,9 @@ const REACH := 2.3
 const HEAD_Y := 1.62
 
 var controls_enabled := true
+var look_enabled := true
 var flashlight_on := true
+var flashlight_dead := false
 var head: Node3D
 var cam: Camera3D
 var flashlight: SpotLight3D
@@ -25,11 +28,18 @@ var _focus: Node = null
 var _focus_prompt := ""
 var _flicker_time := 0.0
 var _flash_energy := 7.5
+var _shake := 0.0
+var _shake_time := 0.0
+var _fov_kick := 0.0
+var _sprint_time := 0.0
+var _breath: AudioStreamPlayer
 var _cutscene_tween: Tween
+var _floor_ray: RayCast3D
 
 
 func _ready() -> void:
 	add_to_group("player")
+	add_to_group("settings_listeners")
 	collision_layer = 1
 	collision_mask = 1
 	floor_snap_length = 0.3
@@ -45,9 +55,9 @@ func _ready() -> void:
 	head.position.y = HEAD_Y
 	add_child(head)
 	cam = Camera3D.new()
-	cam.fov = 72.0
+	cam.fov = GameState.fov
 	cam.near = 0.04
-	cam.far = 80.0
+	cam.far = 90.0
 	cam.current = true
 	head.add_child(cam)
 
@@ -57,7 +67,12 @@ func _ready() -> void:
 	ray.add_exception(self)
 	cam.add_child(ray)
 
-	# baterka zpožděně následuje pohled (houpání ruky)
+	_floor_ray = RayCast3D.new()
+	_floor_ray.target_position = Vector3(0, -0.6, 0)
+	_floor_ray.position = Vector3(0, 0.3, 0)
+	_floor_ray.add_exception(self)
+	add_child(_floor_ray)
+
 	_flash_pivot = Node3D.new()
 	_flash_pivot.top_level = true
 	add_child(_flash_pivot)
@@ -75,7 +90,6 @@ func _ready() -> void:
 	flashlight.light_specular = 0.6
 	_flash_pivot.add_child(flashlight)
 
-	# falešné odražené světlo v místě, kam baterka míří
 	bounce = OmniLight3D.new()
 	bounce.light_color = Color(1.0, 0.9, 0.78)
 	bounce.light_energy = 0.12
@@ -85,18 +99,29 @@ func _ready() -> void:
 	bounce.top_level = true
 	add_child(bounce)
 
+	_breath = AudioStreamPlayer.new()
+	_breath.stream = GameState.loop_stream("breath_fast_loop")
+	_breath.bus = "SFX"
+	_breath.volume_db = -60.0
+	add_child(_breath)
+
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_flash_pivot.global_transform = cam.global_transform
+
+
+func apply_settings() -> void:
+	cam.fov = GameState.fov
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not controls_enabled:
 		return
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and look_enabled:
 		var sens := BASE_SENS * GameState.mouse_sensitivity
 		var mm := event as InputEventMouseMotion
+		var dy := mm.relative.y * (-1.0 if GameState.invert_y else 1.0)
 		rotate_y(-mm.relative.x * sens)
-		head.rotate_x(-mm.relative.y * sens)
+		head.rotate_x(-dy * sens)
 		head.rotation.x = clampf(head.rotation.x, deg_to_rad(-85), deg_to_rad(85))
 	elif event.is_action_pressed("flashlight"):
 		set_flashlight(not flashlight_on)
@@ -107,9 +132,25 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func set_flashlight(on: bool) -> void:
 	flashlight_on = on
-	flashlight.visible = on
-	bounce.visible = on
+	_update_flash_visibility()
 	GameState.play_2d("flashlight_click", -10.0)
+
+
+func _update_flash_visibility() -> void:
+	flashlight.visible = flashlight_on and not flashlight_dead
+	bounce.visible = flashlight.visible
+
+
+## Baterka na chvíli "umře" (událost). Hráč ji nemůže zapnout.
+func kill_flashlight(dead: bool) -> void:
+	flashlight_dead = dead
+	if dead:
+		GameState.play_2d("flashlight_die", -6.0)
+	_update_flash_visibility()
+
+
+func is_sprinting() -> bool:
+	return controls_enabled and Input.is_action_pressed("sprint") and Vector2(velocity.x, velocity.z).length() > 2.0
 
 
 func _physics_process(delta: float) -> void:
@@ -121,38 +162,89 @@ func _physics_process(delta: float) -> void:
 	var dir := (transform.basis * Vector3(input.x, 0, input.y))
 	dir.y = 0
 	dir = dir.normalized() * minf(input.length(), 1.0)
-	var target := dir * SPEED
+	var spd := SPRINT if (controls_enabled and Input.is_action_pressed("sprint") and input.y < 0.1) else SPEED
+	var target := dir * spd
 	velocity.x = move_toward(velocity.x, target.x, ACCEL * delta)
 	velocity.z = move_toward(velocity.z, target.z, ACCEL * delta)
 	move_and_slide()
 	_head_bob(delta)
 	_update_focus()
+	# zadýchání při běhu
+	if is_sprinting():
+		_sprint_time += delta
+	else:
+		_sprint_time = maxf(_sprint_time - delta * 0.6, 0.0)
+	var bv := clampf((_sprint_time - 1.5) / 3.0, 0.0, 1.0)
+	_breath.volume_db = lerpf(-60.0, -10.0, bv)
+	if bv > 0.0 and not _breath.playing:
+		_breath.play()
+	elif bv <= 0.0 and _breath.playing:
+		_breath.stop()
+
+
+func _surface() -> String:
+	if _floor_ray.is_colliding():
+		var c := _floor_ray.get_collider()
+		if c and c.has_meta("surface"):
+			return String(c.get_meta("surface"))
+	return "lino"
 
 
 func _head_bob(delta: float) -> void:
 	var hspeed := Vector2(velocity.x, velocity.z).length()
+	var running := hspeed > SPEED + 0.3
 	if is_on_floor() and hspeed > 0.3:
-		_bob_t += delta * hspeed * 2.6
+		_bob_t += delta * hspeed * (2.2 if running else 2.6)
 		var step := int(floor(_bob_t / PI))
 		if step != _last_step:
 			_last_step = step
-			GameState.play_2d("step_%d" % randi_range(1, 4), -14.0, randf_range(0.9, 1.08))
+			var surf := _surface()
+			var snd := "step_%d" % randi_range(1, 4)
+			var pitch := randf_range(0.9, 1.08)
+			match surf:
+				"tile":
+					snd = "step_t_%d" % randi_range(1, 4)
+				"concrete":
+					snd = "step_t_%d" % randi_range(1, 4)
+					pitch *= 0.85
+				"wood":
+					pitch *= 0.8
+			GameState.play_2d(snd, -11.0 if running else -14.0, pitch)
 	else:
 		_bob_t = lerpf(_bob_t, round(_bob_t / PI) * PI, delta * 4.0)
-	var amp := clampf(hspeed / SPEED, 0.0, 1.0)
-	cam.position.y = -absf(sin(_bob_t)) * 0.045 * amp + 0.02 * amp
-	cam.position.x = cos(_bob_t) * 0.025 * amp
+	var amp := clampf(hspeed / SPEED, 0.0, 1.6)
+	var shake := Vector3.ZERO
+	if _shake_time > 0.0:
+		_shake_time -= delta
+		var s := _shake * clampf(_shake_time * 2.0, 0.0, 1.0)
+		shake = Vector3(randf_range(-s, s), randf_range(-s, s), 0) * 0.12
+		cam.rotation.z = randf_range(-s, s) * 0.08
+	else:
+		cam.rotation.z = lerpf(cam.rotation.z, 0.0, delta * 8.0)
+	cam.position = Vector3(cos(_bob_t) * 0.025 * amp, -absf(sin(_bob_t)) * 0.045 * amp + 0.02 * amp, 0) + shake
+	_fov_kick = move_toward(_fov_kick, 0.0, delta * 25.0)
+	var sprint_fov := 6.0 if running else 0.0
+	cam.fov = lerpf(cam.fov, GameState.fov + sprint_fov - _fov_kick, clampf(delta * 6.0, 0, 1))
+
+
+func shake(strength: float, duration: float) -> void:
+	_shake = maxf(_shake, strength)
+	_shake_time = maxf(_shake_time, duration)
+	if _shake_time <= duration:
+		_shake = strength
+
+
+func fov_kick(amount: float) -> void:
+	_fov_kick = amount
 
 
 func _process(delta: float) -> void:
-	# zpožděné následování baterky
 	var target_t := cam.global_transform
 	target_t.origin += cam.global_transform.basis * Vector3(0.18, -0.2, -0.1)
 	var cur := _flash_pivot.global_transform
 	var q := cur.basis.get_rotation_quaternion().slerp(target_t.basis.get_rotation_quaternion(), clampf(delta * 14.0, 0.0, 1.0))
 	_flash_pivot.global_transform = Transform3D(Basis(q), target_t.origin)
-	# odražené světlo
-	if flashlight_on:
+	if flashlight.visible:
 		var from := cam.global_position
 		var to := from - _flash_pivot.global_transform.basis.z * 14.0
 		var qr := PhysicsRayQueryParameters3D.create(from, to, 1)
@@ -162,11 +254,9 @@ func _process(delta: float) -> void:
 			var p: Vector3 = hit["position"]
 			var n: Vector3 = hit["normal"]
 			bounce.global_position = bounce.global_position.lerp(p + n * 0.4, clampf(delta * 10.0, 0, 1))
-			var d := from.distance_to(p)
-			bounce.light_energy = lerpf(0.45, 0.06, clampf(d / 12.0, 0, 1))
+			bounce.light_energy = lerpf(0.45, 0.06, clampf(from.distance_to(p) / 12.0, 0, 1))
 		else:
 			bounce.light_energy = 0.0
-	# problikávání baterky při událostech
 	if _flicker_time > 0.0:
 		_flicker_time -= delta
 		var on := randf() > 0.45
@@ -197,7 +287,7 @@ func _update_focus() -> void:
 func _find_interactable(n: Object) -> Node:
 	var cur := n as Node
 	var depth := 0
-	while cur != null and depth < 5:
+	while cur != null and depth < 6:
 		if cur.has_method("interact") and cur.has_method("get_prompt"):
 			return cur
 		cur = cur.get_parent()
@@ -208,12 +298,14 @@ func _find_interactable(n: Object) -> Node:
 func set_controls(enabled: bool) -> void:
 	controls_enabled = enabled
 	if not enabled:
+		velocity.x = 0
+		velocity.z = 0
 		_focus = null
 		_focus_prompt = ""
 		focus_changed.emit("")
 
 
-## Plynule natočí pohled k bodu (použito v závěru hry).
+## Plynule natočí pohled k bodu (cutscény, jumpscary).
 func look_toward(p: Vector3, time: float = 1.0) -> void:
 	var to := p - head.global_position
 	var yaw := atan2(-to.x, -to.z)
@@ -225,3 +317,8 @@ func look_toward(p: Vector3, time: float = 1.0) -> void:
 	var diff := wrapf(yaw - cur_yaw, -PI, PI)
 	_cutscene_tween.tween_property(self, "rotation:y", cur_yaw + diff, time)
 	_cutscene_tween.tween_property(head, "rotation:x", pitch, time)
+
+
+func is_looking_at(p: Vector3, cos_limit: float = 0.8) -> bool:
+	var d := (p - cam.global_position).normalized()
+	return d.dot(-cam.global_transform.basis.z) > cos_limit

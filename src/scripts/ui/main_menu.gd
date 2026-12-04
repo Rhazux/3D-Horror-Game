@@ -9,26 +9,22 @@ var _root: Control
 var _menu: VBoxContainer
 var _side: PanelContainer
 var _title: Label
+var _title_shadow: Label
 var _music: AudioStreamPlayer
+var _glitch := 0.0
 
 
 func _ready() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	level = HospitalLevel.new()
-	add_child(level)
-	level.build(true)
-	# v menu svítí pár zářivek na chodbě (jedna problikává)
-	for n: String in ["corr_a", "corr_c", "corr_d", "lobby_c"]:
-		(level.lights[n] as CeilingLight).power_on(0.5)
-	level.exit_sign_mat.emission_energy_multiplier = 3.0
+	GameState.set_fade(1.0)
 	cam = Camera3D.new()
 	cam.fov = 62.0
 	cam.current = true
 	add_child(cam)
 	light = SpotLight3D.new()
 	light.light_color = Color(1.0, 0.92, 0.8)
-	light.light_energy = 2.2
+	light.light_energy = 2.4
 	light.spot_range = 16.0
 	light.spot_angle = 24.0
 	light.shadow_enabled = true
@@ -36,33 +32,54 @@ func _ready() -> void:
 	light.light_volumetric_fog_energy = 1.6
 	cam.add_child(light)
 	light.position = Vector3(0.25, -0.2, 0)
+	level = HospitalLevel.new()
+	add_child(level)
+	await level.build(true)
+	for n: String in ["corrA_0", "corrA_2", "corrA_3", "lobby_c"]:
+		(level.lights[n] as CeilingLight).power_on(0.5)
+	level.exit_sign_mat.emission_energy_multiplier = 3.0
 	_build_ui()
 	_music = AudioStreamPlayer.new()
-	var st: AudioStream = load("res://assets/music/menu_theme.ogg")
-	if st is AudioStreamOggVorbis:
-		st = st.duplicate()
-		(st as AudioStreamOggVorbis).loop = true
-	_music.stream = st
+	_music.stream = GameState.loop_stream_music("menu_theme")
 	_music.bus = "Music"
 	_music.volume_db = -3.0
 	add_child(_music)
 	_music.play()
-	_update_cam(0.0)
+	_update_cam()
+	GameState.fade_to(0.0, 2.0)
+	if not GameState.calibrated:
+		var c := CalibrationScreen.new()
+		add_child(c)
 
 
 func _process(delta: float) -> void:
 	_t += delta
-	_update_cam(delta)
-	# občasné problikávání světla
-	var f := 1.0
-	if fmod(_t, 9.0) > 8.6:
-		f = 0.15 if randf() < 0.5 else 1.0
-	light.light_energy = lerpf(light.light_energy, 2.2 * f, 0.5)
+	if cam:
+		_update_cam()
+	if light:
+		var f := 1.0
+		if fmod(_t, 9.0) > 8.6:
+			f = 0.15 if randf() < 0.5 else 1.0
+		light.light_energy = lerpf(light.light_energy, 2.4 * f, 0.5)
 	if _title:
-		_title.modulate.a = 0.85 + 0.15 * sin(_t * 0.9) - (0.5 if randf() < 0.004 else 0.0)
+		_glitch -= delta
+		if _glitch <= 0.0:
+			_glitch = randf_range(2.5, 7.0)
+			_do_glitch()
+		_title.modulate.a = 0.88 + 0.12 * sin(_t * 0.9)
 
 
-func _update_cam(_delta: float) -> void:
+func _do_glitch() -> void:
+	for i in randi_range(2, 5):
+		_title_shadow.visible = true
+		_title_shadow.position = _title.position + Vector2(randf_range(-8, 8), randf_range(-3, 3))
+		_title.position.x += randf_range(-4, 4)
+		await get_tree().create_timer(0.04).timeout
+	_title_shadow.visible = false
+	_title.position.x = 0
+
+
+func _update_cam() -> void:
 	var p := Vector3(4.6 + sin(_t * 0.07) * 1.2, 1.55 + sin(_t * 0.31) * 0.03, 11.8 - sin(_t * 0.05) * 0.8)
 	cam.position = p
 	var look := Vector3(6.2 + sin(_t * 0.11) * 1.5, 1.2 + sin(_t * 0.17) * 0.2, 2.0)
@@ -86,7 +103,7 @@ func _build_ui() -> void:
 	_root.add_child(post)
 	var shade := TextureRect.new()
 	var grad := Gradient.new()
-	grad.set_color(0, Color(0, 0, 0, 0.85))
+	grad.set_color(0, Color(0, 0, 0, 0.88))
 	grad.set_color(1, Color(0, 0, 0, 0.0))
 	var gt := GradientTexture2D.new()
 	gt.gradient = grad
@@ -99,28 +116,36 @@ func _build_ui() -> void:
 	_root.add_child(shade)
 
 	var col := VBoxContainer.new()
-	col.position = Vector2(110, 150)
+	col.position = Vector2(110, 140)
 	col.add_theme_constant_override("separation", 4)
 	_root.add_child(col)
 	var pre := UITheme.label("EXPLORE", 30, Color(0.7, 0.2, 0.16))
 	pre.add_theme_font_override("font", load(UITheme.FONT_TITLE))
 	col.add_child(pre)
+	var title_box := Control.new()
+	title_box.custom_minimum_size = Vector2(700, 220)
+	col.add_child(title_box)
+	_title_shadow = UITheme.title_label("ABANDONED\nHOSPITAL", 108, Color(0.8, 0.1, 0.08, 0.7))
+	_title_shadow.add_theme_constant_override("line_spacing", -22)
+	_title_shadow.visible = false
+	title_box.add_child(_title_shadow)
 	_title = UITheme.title_label("ABANDONED\nHOSPITAL", 108, Color(0.86, 0.86, 0.82))
 	_title.add_theme_constant_override("line_spacing", -22)
-	col.add_child(_title)
+	title_box.add_child(_title)
 	var sp := Control.new()
-	sp.custom_minimum_size.y = 40
+	sp.custom_minimum_size.y = 30
 	col.add_child(sp)
 	_menu = VBoxContainer.new()
 	_menu.add_theme_constant_override("separation", 4)
 	col.add_child(_menu)
-	_menu.add_child(UITheme.button("Nová hra", _start))
+	_menu.add_child(UITheme.button("Hrát", _start))
 	_menu.add_child(UITheme.button("Nastavení", func() -> void: _show_side(SettingsPanel.new())))
-	_menu.add_child(UITheme.button("Ovládání", func() -> void: _show_side(_controls_panel())))
+	_menu.add_child(UITheme.button("Jas", func() -> void: add_child(CalibrationScreen.new())))
+	_menu.add_child(UITheme.button("Autoři", func() -> void: _show_side(_credits_panel())))
 	_menu.add_child(UITheme.button("Ukončit", func() -> void: get_tree().quit()))
 
 	_side = PanelContainer.new()
-	_side.position = Vector2(760, 330)
+	_side.position = Vector2(740, 250)
 	_side.visible = false
 	_root.add_child(_side)
 
@@ -147,28 +172,26 @@ func _show_side(content: Control) -> void:
 		c.queue_free()
 	_side.add_child(content)
 	_side.visible = true
+	_side.modulate.a = 0.0
+	create_tween().tween_property(_side, "modulate:a", 1.0, 0.25)
 
 
-func _controls_panel() -> Control:
+func _credits_panel() -> Control:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
-	vb.add_child(UITheme.title_label("OVLÁDÁNÍ", 40))
-	var rows := [["W A S D", "Pohyb"], ["Myš", "Rozhlížení"], ["E", "Interakce s předměty, dveřmi a zařízeními"],
-		["F", "Zapnutí a vypnutí baterky"], ["Esc", "Pozastavení hry a nabídka"]]
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 40)
-	grid.add_theme_constant_override("v_separation", 10)
-	for r: Array in rows:
-		var k := UITheme.label(r[0], 22, Color(0.9, 0.6, 0.5))
-		k.add_theme_font_override("font", load(UITheme.FONT_BOLD))
-		grid.add_child(k)
-		grid.add_child(UITheme.label(r[1], 20))
-	vb.add_child(grid)
+	vb.add_child(UITheme.title_label("AUTOŘI", 40))
+	for line: Array in [["Hra, design, programování", "Daniel Verner"], ["3D modely", "Blender (skript hospital_props.py)"],
+			["Textury, zvuky a hudba", "vlastní procedurální tvorba"], ["Engine", "Godot Engine (MIT)"],
+			["Fonty", "Liberation Fonts (SIL OFL 1.1)"], ["Škola", "VOŠ, SPŠ a SOŠ Varnsdorf, předmět PHR"]]:
+		var h := UITheme.label(line[0], 15, UITheme.TEXT_DIM)
+		vb.add_child(h)
+		var v := UITheme.label(line[1], 21)
+		vb.add_child(v)
 	return vb
 
 
 func _start() -> void:
 	var tw := create_tween()
 	tw.tween_property(_music, "volume_db", -40.0, 0.8)
+	GameState.play_2d("door_slam", -10.0, 0.8)
 	GameState.change_scene("res://scenes/game.tscn")

@@ -14,6 +14,10 @@ signal unlocked
 @export var locked := false
 @export var key_item := ""
 @export var locked_message := "Zamčeno."
+@export var model := "door_leaf"
+## Pokud je nastaveno, volá se místo běžné interakce (např. dveře s řetězem).
+var interact_override: Callable
+var prompt_override := ""
 
 var is_open := false
 var _pivot: Node3D
@@ -34,8 +38,8 @@ func _ready() -> void:
 	cs.shape = sh
 	cs.position = Vector3(width * 0.5, height * 0.5, 0)
 	_body.add_child(cs)
-	if Props.has_model("door_leaf"):
-		Props.spawn(_body, "door_leaf", Vector3.ZERO, 0.0, false)
+	if Props.has_model(model):
+		Props.spawn(_body, model, Vector3.ZERO, 0.0, false)
 	else:
 		Geo.box(_body, Vector3(width - 0.02, height, 0.05), Vector3(width * 0.5, height * 0.5, 0), Mats.metal_cream())
 
@@ -43,11 +47,16 @@ func _ready() -> void:
 func get_prompt() -> String:
 	if _busy:
 		return ""
+	if prompt_override != "":
+		return prompt_override
 	return "Zavřít dveře" if is_open else "Otevřít dveře"
 
 
 func interact(_player: Node) -> void:
 	if _busy:
+		return
+	if interact_override.is_valid():
+		interact_override.call()
 		return
 	if locked:
 		if key_item != "" and GameState.has_item(key_item):

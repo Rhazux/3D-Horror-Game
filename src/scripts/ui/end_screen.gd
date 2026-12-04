@@ -35,10 +35,10 @@ func show_end() -> void:
 	_root.modulate.a = 0.0
 	for c in _box.get_children():
 		c.queue_free()
-	var t := UITheme.title_label("DOSTAL SES VEN.", 80, Color(0.88, 0.88, 0.84))
+	var t := UITheme.title_label("DOSTAL SES VEN... ?", 80, Color(0.88, 0.88, 0.84))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_box.add_child(t)
-	var s := UITheme.label("Za tvými zády se dveře zavřely. Zvonek na pokoji 104 zvoní dál.", 22, UITheme.TEXT_DIM)
+	var s := UITheme.label("Pan Novák zvonil čtyřicet minut. Nikdo nepřišel. Teď už zvoní jen pro tebe.", 22, UITheme.TEXT_DIM)
 	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	s.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_box.add_child(s)

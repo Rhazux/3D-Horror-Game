@@ -18,7 +18,7 @@ Najdi cestu ven z oddělení, které možná není tak opuštěné, jak se zdá.
 
 Krátká 3D hororová hra z pohledu první osoby pro jednoho hráče. Hra je zaměřená na průzkum prostředí, hledání předmětů a budování napětí. Hráč se ocitne uvnitř opuštěné nemocnice. Kvůli nefunkčnímu elektrickému pohonu vstupních dveří musí obnovit jejich napájení, aby se dostal ven.
 
-Předpokládaná délka prvního hraní je přibližně **5–10 minut**.
+Předpokládaná délka prvního hraní je přibližně **5–10 minut** (verze 2).
 
 Pointou je zvonek na pokoji 104: zvoní z lůžka, na kterém už nikdo neleží. Hráč nikdy nikoho neuvidí – napětí stojí jen na zvucích, světle a drobných změnách prostředí.
 
@@ -39,16 +39,14 @@ Pointou je zvonek na pokoji 104: zvoní z lůžka, na kterém už nikdo neleží
 
 ## Prostředí a velikost mapy
 
-Mapa obsahuje čtyři malé propojené prostory. Recepce a vstupní chodba tvoří jeden společný prostor.
+Ve verzi 1 (Alpha) měla mapa čtyři prostory. Ve **verzi 2 (Beta)** je rozšířená zhruba **třikrát**: má 15 místností a asi 1000 m², a herní doba se tím prodloužila na 5–10 minut.
 
-| Prostor | Vybavení a účel |
+| Část | Místnosti |
 |---|---|
-| Recepce se vstupní částí | Pult, židle, čekárna, výtah mimo provoz, zamčené oddělení B a vstupní dveře. Zde hráč začne a na konci odejde. |
-| Pokoj pacientů (104) | Tři postele, noční stolky, závěsy, zvonek. Hráč zde najde klíč od sesterny. |
-| Sesterna | Stůl, skříňky, lékárna, tabule s rozpisem služeb a rozvodná skříň. Zde hráč obnoví napájení. |
-| Vyšetřovna | Vyšetřovací lehátko, lampa, paraván a staré vybavení. Hráč zde najde náhradní pojistku. |
+| Oddělení A (interna) | recepce s čekárnou, chodba A, pokoj 104, pokoj 103, denní místnost sester, sesterna, vyšetřovna, údržba, kancelář primáře |
+| Oddělení B (chirurgie) | chodba B, kartotéka, operační sál, technická místnost s generátorem, sklad, márnice (patologie) |
 
-Z recepce vede chodba ke dveřím pokoje 104 a sesterny. Ze sesterny je přístupná vyšetřovna.
+Oddělení B je na začátku zamčené řetězem. Schodiště je zatopené a nouzový východ zavalený sutí, takže jediná cesta ven vede vstupními dveřmi.
 
 ![Půdorys](images/mapa.png)
 

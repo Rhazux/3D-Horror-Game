@@ -1,11 +1,12 @@
 parametr;hodnota;jednotka;poznamka
-rychlost chůze;2.5;m/s;bez sprintu – pomalé tempo zvyšuje napětí
-zrychlení;9;m/s²;plynulý rozjezd i zastavení
-gravitace;12;m/s²;
+rychlost chůze;2.5;m/s;pomalé tempo zvyšuje napětí
+rychlost běhu (Shift);4.3;m/s;přidáno kvůli honičce, při delším běhu se hráč zadýchá
+zrychlení;9;m/s²;
 výška očí;1.62;m;
 dosah interakce;2.3;m;paprsek z kamery
-baterka – dosah;20;m;neomezená kapacita (krátká hra)
-baterka – úhel kužele;36;°;
-výška stropu;3.0;m;
-tloušťka zdí;0.2;m;
-plánovaná délka hraní;5–10;min;cíl hypotézy 2: do 10 min
+baterka – dosah;20;m;neomezená kapacita
+baterka – úhel;36;°;
+duch – rychlost pronásledování;2.9–3.6;m/s;postupně zrychluje, pohybuje se trhaně
+duch – vzdálenost dopadení;1.1;m;dopadení = jumpscare, hra pokračuje
+plocha mapy;≈ 1000;m²;15 místností (v1: 5 místností, ≈ 440 m²)
+cílová délka hraní;5–10;min;hypotéza 2

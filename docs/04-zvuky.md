@@ -30,4 +30,20 @@ Všechny zvuky jsou **syntetizované** skriptem `assets-raw/sounds/generate_soun
 | stinger, dech, klepání, kroky duchů | efekty pro hororové události |
 | smyčky | vítr za okny, hluboký drone, brum rozvaděče, bzučení zářivky |
 
+### Nové zvuky ve verzi 2
+
+| Zvuk | Jak vzniká |
+|---|---|
+| kroky po dlažbě (4 varianty) | ostré klapnutí podpatku + krátký kovový dozvuk; hra pozná povrch podlahy (dlažba, linoleum, beton, dřevo) |
+| křik (jumpscare) | pilovitý signál s rychle stoupající výškou přes 4 formantové rezonátory, zkreslení `tanh` |
+| úder (jumpscare) | velmi hluboký sinus (42 Hz) + šum + „whoosh“ |
+| šepot | neznělý šum přes měnící se formanty samohlásek (slabiky) |
+| tlukot srdce, zrychlený dech | smyčky, jejich hlasitost řídí „úroveň strachu“ |
+| generátor | zatažení za šňůru, kašlání motoru, start a běh (impulzy válců + brum 50 Hz) |
+| řetěz | prasknutí ocele, padající články |
+| číselný zámek | pípnutí, potvrzení, chyba |
+| márnice | vysouvání boxu (kolečka + skřípění), šustění prostěradla |
+| telefon | starý zvonkový telefon (kladívko + dva zvonky) |
+| další | invalidní vozík, vrzání operační lampy, zhasnutí baterky, poryv větru, zvuk menu |
+
 Hrubé (nekomprimované) verze smyček se ukládají do `assets-raw/sounds/wav/` (není v Gitu – lze znovu vygenerovat), finální assety do `src/assets/sounds/` (krátké efekty WAV, smyčky OGG Vorbis).

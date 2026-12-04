@@ -1,15 +1,35 @@
 typ;id;nazev;mistnost;podminka;efekt
-predmet;key;Klíč od sesterny;Pokoj 104 (noční stolek u okna);—;odemkne dveře sesterny (klíč se spotřebuje)
-predmet;fuse;Náhradní pojistka;Vyšetřovna (plechová krabička na skříňce);—;lze vložit do rozvaděče
-zarizeni;fuse_box;Rozvodná skříň;Sesterna;otevřít → vložit pojistku → zapnout jistič;obnoví proud, rozsvítí světla, napájí vstupní dveře
-zarizeni;exit_door;Vstupní posuvné dveře;Recepce;proud zapnutý;otevře se, průchod = konec hry
-zarizeni;nurse_bell;Sesterský zvonek;Pokoj 104;zvoní od začátku;tlačítkem lze ztišit, utichne po sebrání klíče
-poznamka;note;Vzkaz pro noční službu;Sesterna (stůl);—;nápověda: pojistky jsou ve vyšetřovně
-poznamka;chart;Karta pacienta;Pokoj 104 (prostřední postel);—;příběh (lore)
-udalost;doors;Zabouchnutí vstupních dveří;Recepce;vstup do haly nebo 10 s;zvuk, zablikání baterky
-udalost;steps;Kroky za zdí;Sesterna (slyšet z pokoje 104);sebrání klíče;pohybující se 3D zvuk kroků
-udalost;chair;Přesunutá židle;Recepce;sebrání klíče + hráč mimo recepci a židle mimo výhled;židle stojí uprostřed haly čelem k chodbě
+predmet;key;Klíč od sesterny;Pokoj 104 (noční stolek u okna, za závěsem);—;odemkne sesternu
+predmet;fuse;Náhradní pojistka;Vyšetřovna (plechová krabička na skříňce);vyšetřovna odemčená kódem 0317;lze vložit do rozvaděče
+predmet;cutters;Štípací kleště;Údržba (regál);—;přestřihnou řetěz na dveřích oddělení B
+predmet;tech_key;Klíč od technické místnosti;Márnice (instrumentační stolek u pitevního stolu);—;odemkne technickou místnost
+zarizeni;fuse_box;Rozvaděč;Sesterna;otevřít → vložit pojistku → zapnout jistič;rozsvítí oddělení A
+zarizeni;keypad;Číselný zámek;Sesterna (u dveří vyšetřovny);kód 0317;odemkne vyšetřovnu
+zarizeni;chain;Řetěz na dveřích oddělení B;Recepce;štípací kleště;otevře oddělení B
+zarizeni;generator;Záložní generátor;Technická místnost;3 pokusy;rozsvítí oddělení B, napájí vstupní dveře, spustí honičku
+zarizeni;exit_door;Vstupní posuvné dveře;Recepce;generátor běží;otevřou se, průchod = konec hry
+zarizeni;nurse_bell;Sesterský zvonek;Pokoj 104;zvoní od začátku;lze ztišit, utichne po sebrání klíče
+zarizeni;phone;Telefon;Kancelář primáře;zvoní po obnovení proudu (A);zvednutí = šepot
+poznamka;chart;Karta pacienta;Pokoj 104;—;čas úmrtí 3:17 (nápověda ke kódu)
+poznamka;diary103;Deník pacienta;Pokoj 103;—;příběh
+poznamka;diary_nurse;Deník sestry M. Horákové;Denní místnost;—;příběh + nápověda ke kódu
+poznamka;note;Vzkaz pro noční službu;Sesterna;—;pojistky ve vyšetřovně, kód = čas HHMM
+poznamka;janitor;Lísteček údržbáře;Údržba;—;klíč od technické místnosti je na patologii
+poznamka;report;Interní zpráva primáře;Kancelář;—;příběh (zatajení)
+poznamka;records;Spis Josefa Nováka;Kartotéka;—;příběh
+udalost;doors;Zabouchnutí vstupních dveří;Recepce;vstup do haly nebo 10 s;zvuk, třesení, stinger
+udalost;steps;Kroky za zdí;Sesterna;sebrání klíče;pohybující se 3D zvuk
+udalost;chair;Přesunutá židle;Recepce;klíč + židle mimo výhled;židle uprostřed haly
+udalost;apparition;Zjevení na konci chodby A;Chodba A;klíč + pohled na sever;duch pod blikajícím světlem zmizí
 udalost;bang;Kovová rána;Vyšetřovna;prohlédnutí rozvaděče;zvuk + zablikání baterky
-udalost;exam_door;Samovolné zavření dveří;Vyšetřovna;sebrání pojistky;dveře se se skřípěním zavřou
-udalost;lights_out;Prasklá zářivka;Chodba;vstup na chodbu po obnovení proudu;zářivka praskne a zhasne, další začne blikat
-udalost;final_bell;Poslední zazvonění;Recepce;vstup do recepce po obnovení proudu;zvonek z pokoje 104 hlasitě zazvoní
+udalost;exam_lunge;VELKÝ JUMPSCARE – výpad ducha;Vyšetřovna;sebrání pojistky;baterka zhasne, šepot, duch před obličejem, křik
+udalost;lights_out;Prasklá zářivka;Chodba A;proud A + sever chodby;zářivka praskne, další bliká
+udalost;phone;Zvonící telefon;Kancelář;proud A + sever chodby;šepot ve sluchátku
+udalost;wheelchair;Invalidní vozík se rozjede;Pokoj 103;vstup do pokoje;pohyb předmětu + zvuk
+udalost;janitor;Zabouchnutí dveří údržby;Údržba;sebrání kleští;dveře se zabouchnou, klepání
+udalost;wing_b;Rána na oddělení B;Chodba B;první vstup;vzdálené zabouchnutí, dveře sálu se otevřou
+udalost;or_lamp;Operační lampa;Operační sál;vstup;lampa se rozbliká a rozhoupe, duch u stolu
+udalost;drawer;Vysunutý box;Márnice;vstup;box s vakem se sám vysune
+udalost;body;VELKÝ JUMPSCARE – tělo se posadí;Márnice;sebrání klíče;křik, záblesk, blikání světel
+udalost;chase;HONIČKA;Chodba B;generátor + vstup na chodbu;zářivky zhasínají, duch pronásleduje hráče
+udalost;final;VELKÝ JUMPSCARE – finále;Východ;průchod dveřmi;duch před obličejem, zatmění, konec

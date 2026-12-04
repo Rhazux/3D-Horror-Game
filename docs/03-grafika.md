@@ -21,13 +21,30 @@
 
 ## Modely (Blender)
 
-Skript vytvoří **46 modelů** z jednoduchých tvarů (kvádry, válce, prstence a trubky), přidá zkosení hran (modifikátor Bevel) a vyhlazení podle úhlu. Každý model se exportuje jako `.glb` do `src/assets/models/`. Ve scéně Blenderu zůstanou seřazené v mřížce, takže je lze ručně dál upravovat.
+Skript `assets-raw/blender/hospital_props.py` vytvoří **74 modelů** a každý vyexportuje jako `.glb` do `src/assets/models/`. Ve scéně Blenderu zůstanou seřazené v mřížce, takže je lze ručně dál upravovat.
+
+- **Nábytek a vybavení** se skládá z kvádrů, válců, prstenců a trubek, se zkosením hran (Bevel) a vyhlazením podle úhlu.
+- **Organické tvary** (duch, zakrytá těla v márnici) vznikají z kapslí a koulí, které se spojí modifikátorem **Remesh (voxel)** a vyhladí modifikátorem **Smooth**.
 
 Spuštění: Blender → Scripting → Open `assets-raw/blender/hospital_props.py` → Run Script.
 
-Seznam modelů: postel (3 varianty), noční stolek, židle, řada židlí do čekárny, kancelářská židle, stůl, recepční pult, CRT monitor, šatní skříňky, lékárna, regál se šanony, nosítka, invalidní vozík, stojan na infuze, vozík na prádlo, vyšetřovací lehátko, vyšetřovací lampa, instrumentační stolek, nízká skříňka, plechová krabička, koš, uschlá květina, konferenční stolek, hodiny, televize na držáku, umyvadlo se zrcadlem, radiátor, krabice, paraván, váha, nádoba na biologický odpad, zářivka (2 varianty), dveřní křídlo, rozvaděč (tělo, dvířka, páka), pojistka, klíč, panel zvonku, výtah, dvoukřídlé dveře s řetězem, značka VÝCHOD, tabule.
+### Postava ducha
 
-Názvy materiálů v Blenderu (`metal_white`, `wood`, `sheet`…) se po importu v Godotu nahradí PBR materiály s texturami (`scripts/level/props.gd → material_for`).
+Duch pana Nováka je vysoká vyhublá postava v roztrhané nemocniční košili s dlouhými černými vlasy přes obličej (230 pramenů a vlasová „čepice“). Model má **samostatné části s klouby**: tělo, hlava (počátek v krku) a obě ruce (počátek v ramenou). Díky tomu se v Godotu animuje procedurálně:
+
+- dýchání a kymácení těla,
+- nepravidelné škubání hlavou (při honičce rychlejší),
+- natahování rukou při výpadu,
+- trhaný „stop-motion“ pohyb při pronásledování.
+
+![Duch](images/duch.png)
+
+### Seznam modelů
+
+- **v1 (46):** postele (3 varianty), noční stolek, židle, řada židlí, kancelářská židle, stůl, recepční pult, CRT monitor, skříňky, lékárna, regál, nosítka, invalidní vozík, stojan na infuze, vozík na prádlo, lehátko, lampa, instrumentační stolek, skříňka, krabička, koš, květina, stolek, hodiny, televize, umyvadlo, radiátor, krabice, paraván, váha, koš na odpad, zářivky, dveře, rozvaděč (3 části), pojistka, klíč, zvonek, výtah, dveře s řetězem, VÝCHOD, tabule.
+- **v2 (28):** duch, zakryté tělo (2 části), generátor, operační stůl, operační lampa, anesteziologický přístroj, Mayův stolek, dveře sálu, chladicí boxy márnice, vysunovací box, pitevní stůl, kartotéka, regály se spisy, regál údržby, kbelík s mopem, štípací kleště, pohovka, lednice, kuchyňská linka, jídelní stůl, automat, krucifix, fotografie, stolní lampa, řetěz se zámkem, číselný zámek, suť, spadlý podhled.
+
+Názvy materiálů v Blenderu (`metal_white`, `steel`, `ghost_skin`…) se po importu v Godotu nahradí PBR materiály s texturami (`scripts/level/props.gd → material_for`). Duch má vlastní materiál s okrajovým světlem (rim), podsvícením a slabou emisí, aby byl ve tmě vidět jen jako přízračný obrys.
 
 ## Textury
 
@@ -52,3 +69,6 @@ Materiály používají **triplanární mapování**, takže modely ani zdi nepo
 |---|---|
 | ![Menu](images/menu.png) | ![Chodba po obnovení proudu](images/chodba.png) |
 | ![Pokoj 104](images/pokoj104_klic.png) | ![Rozvaděč](images/rozvadec.png) |
+| ![Operační sál](images/operacni_sal.png) | ![Márnice](images/marnice.png) |
+| ![Oddělení B](images/oddeleni_b.png) | ![Generátor](images/generator.png) |
+| ![Kalibrace jasu](images/kalibrace.png) | ![Mapa shora](images/mapa_shora.png) |

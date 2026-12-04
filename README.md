@@ -37,24 +37,27 @@ Krátká 3D hororová hra z pohledu první osoby, odehrávající se uvnitř opu
 | Žánr | Atmosférický horor z pohledu první osoby |
 | Počet hráčů | Jeden hráč |
 | Cílová platforma | PC – Windows |
-| Stav projektu | Fáze 2 – hratelné jádro (v0.2-alpha) |
+| Stav projektu | Fáze 3 – obsah a audiovizuál (v0.3-beta) |
 | Licence | MIT |
 
 ## Popis hry
 
-Nemocnice je už dávno zavřená, přesto se z jejího oddělení ozývá zvonek pro přivolání sestry. Hráč vstoupí dovnitř, dveře se za ním zabouchnou a jejich ovládání přestane reagovat.
+Nemocnice sv. Anny je už dávno zavřená, přesto se z jejího oddělení ozývá zvonek pro přivolání sestry. Hráč vstoupí dovnitř, dveře se za ním zabouchnou a jejich ovládání přestane reagovat.
 
-S baterkou v ruce prozkoumává malou část opuštěné nemocnice – recepci, pokoj 104, sesternu a vyšetřovnu. Musí najít klíč od sesterny a náhradní pojistku, obnovit napájení vstupních dveří a dostat se ven. Atmosféru vytváří tma, prostorové zvuky a osm předem připravených hororových událostí. Délka prvního hraní je přibližně 5–10 minut.
+S baterkou v ruce prochází dvě opuštěná oddělení: 15 místností včetně operačního sálu a márnice. Hledá klíče, luští kód, obnovuje proud a nakonec musí nastartovat záložní generátor. Z poznámek postupně skládá příběh pana Nováka z pokoje 104, který zemřel ve 3:17, protože na jeho zvonění nikdo nepřišel. Atmosféru tvoří tma, prostorové zvuky, duch s procedurálními animacemi, propracované jumpscary a závěrečná honička. Délka prvního hraní je přibližně 5–10 minut.
 
 | | |
 |---|---|
 | ![Pokoj 104](docs/images/pokoj104_klic.png) | ![Chodba](docs/images/chodba.png) |
+| ![Duch](docs/images/duch.png) | ![Márnice](docs/images/marnice.png) |
+| ![Operační sál](docs/images/operacni_sal.png) | ![Mapa shora](docs/images/mapa_shora.png) |
 
 ## Ovládání
 
 | Klávesa / zařízení | Akce |
 | --- | --- |
 | W, A, S, D | Pohyb |
+| Shift | Běh |
 | Myš | Rozhlížení |
 | E | Interakce s předměty, dveřmi a zařízeními |
 | F | Zapnutí a vypnutí baterky |
@@ -95,15 +98,15 @@ S baterkou v ruce prozkoumává malou část opuštěné nemocnice – recepci, 
 │   ├── data/               # herní data a tabulky (CSV)
 │   └── images/             # schémata a screenshoty
 ├── assets-raw/             # zdrojové a pracovní soubory mimo engine
-│   ├── blender/            # skript pro tvorbu 3D modelů v Blenderu
-│   ├── graphics/           # generátor textur
+│   ├── blender/            # skript pro tvorbu 74 modelů v Blenderu (vč. ducha)
+│   ├── graphics/           # generátor textur a půdorysu
 │   ├── sounds/             # generátor zvuků (a hudby)
 │   └── music/              # pracovní verze hudby
 ├── src/                    # projekt v Godotu
 │   ├── scenes/             # scény (menu, hra)
 │   ├── scripts/            # skripty GDScript
 │   ├── assets/             # finální assety (textury, zvuky, hudba, modely .glb, fonty)
-│   └── tests/              # automatický test průchodu hrou
+│   └── tests/              # automatický průchod hrou, kontrola prolínání modelů, ukázky
 ├── promo/                  # propagační materiály (web, bannery, video)
 └── builds/                 # pouze lokálně – hotové buildy jsou v GitHub Releases
 ```

@@ -7,6 +7,7 @@
 - Během hraní **nehraje melodická hudba** – atmosféru drží hluboký ambientní drone (`drone_loop.ogg`) na sběrnici `Ambient`, vítr za okny a ruchy budovy. Hudba by přehlušila důležité zvuky (kroky, zvonek).
 - **Hlavní menu:** temný ambientní podklad v d moll s řídkými tóny „hrací skříňky“ a dlouhým dozvukem (`menu_theme.ogg`, 64 s, smyčka).
 - **Závěrečná obrazovka:** klidnější, ale stále znepokojivý akord (`end_theme.ogg`), doplněný vzdáleným zvoněním zvonku.
+- **Honička:** pulzující basový „kopák“ (120 BPM), tikání a disonantní smyčce, které se vlní (`chase_theme.ogg`). Začne s objevením ducha a po doběhnutí do recepce zeslábne.
 - Hlasitost hudby lze nastavit zvlášť (sběrnice `Music`).
 
 ## Tvorba
@@ -25,4 +26,5 @@ Hudba je generovaná stejným skriptem jako zvuky (`assets-raw/sounds/generate_s
 |---|---|
 | `menu_theme` v1 | použitá ve hře (Alpha) |
 | `end_theme` v1 | použitá ve hře (Alpha) |
-| další varianty | plánováno ve fázi Beta – porovnání s testery |
+| `chase_theme` v1 | použitá ve hře (Beta) – honička |
+| další varianty | porovnání s testery ve fázi 4 |

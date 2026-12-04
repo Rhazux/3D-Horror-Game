@@ -133,3 +133,5 @@ Hypotézu v tomto testu potvrdím, pokud alespoň sedm hráčů vybere hodnotu 4
 Čas budu měřit od získání ovládání postavy po zobrazení závěrečné obrazovky. Zaznamenám čas, dokončení hry a případnou pomoc jiné osoby. Nápovědy přímo ve hře budou povolené.
 
 Hypotézu v tomto testu potvrdím, pokud podmínku splní alespoň osm hráčů. Při nižším počtu ji vyvrátím.
+
+[Zpět na hlavní stránku projektu](../README.md) · [Kapitola 1 – Základní koncepce](../docs/01-koncepce.md)

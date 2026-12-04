@@ -1,0 +1,33 @@
+# 4. Zvuky
+
+[← Předchozí](03-grafika.md) · [README](../README.md) · [Další →](05-hudba.md)
+
+## Pravidla pro zvuky
+
+- Zvuky jsou **prostorové** (AudioStreamPlayer3D), aby hráč poznal směr, odkud přicházejí.
+- Pokud je mezi hráčem a zdrojem zeď, zvuk se ztiší a ztlumí se výšky (jednoduchá **okluze** – `scripts/events/occluded_audio.gd`). Kroky ze sesterny tak opravdu zní „zpoza zdi“.
+- Sběrnice (Audio bus): `Master` (kompresor), `SFX` (dozvuk místnosti), `Ambient`, `Music`.
+- Výrazným motivem je **nemocniční zvonek** s vlastním bateriovým napájením.
+- Celkovou hlasitost lze upravit v nastavení.
+
+## Tvorba
+
+Všechny zvuky jsou **syntetizované** skriptem `assets-raw/sounds/generate_sounds.py` (Python, numpy, scipy, ffmpeg). Nepoužívají se žádné cizí nahrávky, takže nejsou potřeba licence.
+
+| Zvuk | Jak vzniká |
+|---|---|
+| kroky (4 varianty) | filtrovaný šum + nízký „dopad“ + odraz špičky boty |
+| vrzání dveří | sled impulzů s proměnnou frekvencí (stick-slip) přes rezonanční filtry |
+| zabouchnutí dveří | nízký úder + praskot + chrastění + dlouhý dozvuk |
+| zamčené dveře, odemčení | kovová cvaknutí s krátkým doznívání |
+| posuvné dveře | motor (pila s rostoucí frekvencí) + hukot + doraz |
+| zvonek | dvoutónové „ding-dong“ (784 Hz a 622 Hz) s mírným kolísáním jako u slabé baterie |
+| kovová rána | neharmonické alikvóty + úder šumu + dozvuk |
+| kapání vody | sinus s rostoucí výškou + šplouchnutí |
+| baterka, sebrání předmětu, papír | krátká cvaknutí, cinkot klíčů, šustění |
+| rozvaděč, pojistka, jistič | skřípění plechu, cvaknutí, těžké „klap“ + zapraskání + náběh brumu 50 Hz |
+| zářivky | cinknutí startéru, bzučení 100 Hz, prasknutí |
+| stinger, dech, klepání, kroky duchů | efekty pro hororové události |
+| smyčky | vítr za okny, hluboký drone, brum rozvaděče, bzučení zářivky |
+
+Hrubé (nekomprimované) verze smyček se ukládají do `assets-raw/sounds/wav/` (není v Gitu – lze znovu vygenerovat), finální assety do `src/assets/sounds/` (krátké efekty WAV, smyčky OGG Vorbis).

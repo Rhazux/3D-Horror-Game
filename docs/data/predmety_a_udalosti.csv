@@ -1,0 +1,15 @@
+typ;id;nazev;mistnost;podminka;efekt
+predmet;key;Klíč od sesterny;Pokoj 104 (noční stolek u okna);—;odemkne dveře sesterny (klíč se spotřebuje)
+predmet;fuse;Náhradní pojistka;Vyšetřovna (plechová krabička na skříňce);—;lze vložit do rozvaděče
+zarizeni;fuse_box;Rozvodná skříň;Sesterna;otevřít → vložit pojistku → zapnout jistič;obnoví proud, rozsvítí světla, napájí vstupní dveře
+zarizeni;exit_door;Vstupní posuvné dveře;Recepce;proud zapnutý;otevře se, průchod = konec hry
+zarizeni;nurse_bell;Sesterský zvonek;Pokoj 104;zvoní od začátku;tlačítkem lze ztišit, utichne po sebrání klíče
+poznamka;note;Vzkaz pro noční službu;Sesterna (stůl);—;nápověda: pojistky jsou ve vyšetřovně
+poznamka;chart;Karta pacienta;Pokoj 104 (prostřední postel);—;příběh (lore)
+udalost;doors;Zabouchnutí vstupních dveří;Recepce;vstup do haly nebo 10 s;zvuk, zablikání baterky
+udalost;steps;Kroky za zdí;Sesterna (slyšet z pokoje 104);sebrání klíče;pohybující se 3D zvuk kroků
+udalost;chair;Přesunutá židle;Recepce;sebrání klíče + hráč mimo recepci a židle mimo výhled;židle stojí uprostřed haly čelem k chodbě
+udalost;bang;Kovová rána;Vyšetřovna;prohlédnutí rozvaděče;zvuk + zablikání baterky
+udalost;exam_door;Samovolné zavření dveří;Vyšetřovna;sebrání pojistky;dveře se se skřípěním zavřou
+udalost;lights_out;Prasklá zářivka;Chodba;vstup na chodbu po obnovení proudu;zářivka praskne a zhasne, další začne blikat
+udalost;final_bell;Poslední zazvonění;Recepce;vstup do recepce po obnovení proudu;zvonek z pokoje 104 hlasitě zazvoní

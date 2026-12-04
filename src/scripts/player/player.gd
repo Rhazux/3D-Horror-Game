@@ -25,7 +25,6 @@ var _focus: Node = null
 var _focus_prompt := ""
 var _flicker_time := 0.0
 var _flash_energy := 7.5
-var _look_target := Vector2.ZERO
 var _cutscene_tween: Tween
 
 

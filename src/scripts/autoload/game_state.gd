@@ -100,7 +100,7 @@ func show_message(text: String, duration: float = 3.0) -> void:
 
 func format_time(t: float) -> String:
 	var s := int(t)
-	return "%d:%02d" % [s / 60, s % 60]
+	return "%d:%02d" % [floori(s / 60.0), s % 60]
 
 
 ## Zapíše výsledek průchodu do user://playtests.csv (pro ověření hypotézy 2).

@@ -310,9 +310,7 @@ func _window(c: Vector3, along_x: bool, w: float, bottom: float, top: float, inw
 	var slat_mat := Mats.solid(Color(0.68, 0.67, 0.6), 0.6)
 	var y := top - 0.06
 	var stop_y := bottom + h * rng.randf_range(0.25, 0.5)
-	var i := 0
 	while y > stop_y:
-		i += 1
 		if rng.randf() < 0.1:
 			y -= 0.05
 			continue

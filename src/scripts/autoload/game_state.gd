@@ -1,0 +1,258 @@
+extends Node
+## Globální stav hry (autoload "GameState").
+## Drží příznaky postupu, inventář, nastavení, měření času a pomocné funkce pro zvuk.
+
+signal flags_changed
+signal objective_changed(text: String)
+signal notify(text: String, duration: float)
+signal inventory_changed
+
+const SETTINGS_PATH := "user://settings.cfg"
+const RESULTS_PATH := "user://playtests.csv"
+const SND := "res://assets/sounds/"
+const OCCLUDED_AUDIO := preload("res://scripts/events/occluded_audio.gd")
+
+const ITEM_NAMES := {
+	"key": "Klíč od sesterny",
+	"fuse": "Náhradní pojistka",
+}
+
+# --- nastavení
+var master_volume := 0.8
+var music_volume := 0.7
+var mouse_sensitivity := 1.0
+var fullscreen := false
+var high_quality := true
+
+# --- stav jednoho průchodu
+var flags := {}
+var inventory: Array[String] = []
+var play_time := 0.0
+var timing := false
+var objective := ""
+
+var _sound_cache := {}
+var _fade_layer: CanvasLayer
+var _fade_rect: ColorRect
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_setup_audio_buses()
+	_setup_fade()
+	load_settings()
+	apply_settings()
+
+
+func _process(delta: float) -> void:
+	if timing and not get_tree().paused:
+		play_time += delta
+
+
+# ------------------------------------------------------------------ průchod
+func reset_run() -> void:
+	flags.clear()
+	inventory.clear()
+	play_time = 0.0
+	timing = false
+	objective = ""
+
+
+func set_flag(flag: String, value: bool = true) -> void:
+	if flags.get(flag, false) == value:
+		return
+	flags[flag] = value
+	flags_changed.emit()
+
+
+func has_flag(flag: String) -> bool:
+	return flags.get(flag, false)
+
+
+func add_item(id: String) -> void:
+	if id in inventory:
+		return
+	inventory.append(id)
+	inventory_changed.emit()
+	flags_changed.emit()
+
+
+func remove_item(id: String) -> void:
+	inventory.erase(id)
+	inventory_changed.emit()
+	flags_changed.emit()
+
+
+func has_item(id: String) -> bool:
+	return id in inventory
+
+
+func set_objective(text: String) -> void:
+	if text == objective:
+		return
+	objective = text
+	objective_changed.emit(text)
+
+
+func show_message(text: String, duration: float = 3.0) -> void:
+	notify.emit(text, duration)
+
+
+func format_time(t: float) -> String:
+	var s := int(t)
+	return "%d:%02d" % [s / 60, s % 60]
+
+
+## Zapíše výsledek průchodu do user://playtests.csv (pro ověření hypotézy 2).
+func record_result(completed: bool) -> void:
+	var exists := FileAccess.file_exists(RESULTS_PATH)
+	var f := FileAccess.open(RESULTS_PATH, FileAccess.READ_WRITE if exists else FileAccess.WRITE)
+	if f == null:
+		return
+	if exists:
+		f.seek_end()
+	else:
+		f.store_line("datum;cas_s;cas;dokonceno")
+	f.store_line("%s;%.1f;%s;%s" % [Time.get_datetime_string_from_system(), play_time, format_time(play_time), "ano" if completed else "ne"])
+	f.close()
+
+
+# ------------------------------------------------------------------ nastavení
+func load_settings() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_PATH) != OK:
+		return
+	master_volume = cfg.get_value("audio", "master", master_volume)
+	music_volume = cfg.get_value("audio", "music", music_volume)
+	mouse_sensitivity = cfg.get_value("input", "sensitivity", mouse_sensitivity)
+	fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
+	high_quality = cfg.get_value("video", "high_quality", high_quality)
+
+
+func save_settings() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("audio", "master", master_volume)
+	cfg.set_value("audio", "music", music_volume)
+	cfg.set_value("input", "sensitivity", mouse_sensitivity)
+	cfg.set_value("video", "fullscreen", fullscreen)
+	cfg.set_value("video", "high_quality", high_quality)
+	cfg.save(SETTINGS_PATH)
+
+
+func apply_settings() -> void:
+	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(master_volume, 0.0001)))
+	var mi := AudioServer.get_bus_index("Music")
+	if mi >= 0:
+		AudioServer.set_bus_volume_db(mi, linear_to_db(maxf(music_volume, 0.0001)))
+	if DisplayServer.get_name() != "headless":
+		var want := DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
+		if DisplayServer.window_get_mode() != want:
+			DisplayServer.window_set_mode(want)
+	get_tree().call_group("quality_listeners", "apply_quality", high_quality)
+
+
+# ------------------------------------------------------------------ zvuk
+func _setup_audio_buses() -> void:
+	if AudioServer.get_bus_index("SFX") != -1:
+		return
+	for bus_name in ["Music", "SFX", "Ambient"]:
+		AudioServer.add_bus()
+		var idx := AudioServer.bus_count - 1
+		AudioServer.set_bus_name(idx, bus_name)
+		AudioServer.set_bus_send(idx, "Master")
+	var rev := AudioEffectReverb.new()
+	rev.room_size = 0.6
+	rev.damping = 0.55
+	rev.spread = 0.9
+	rev.wet = 0.16
+	rev.dry = 1.0
+	rev.predelay_msec = 30.0
+	AudioServer.add_bus_effect(AudioServer.get_bus_index("SFX"), rev)
+	var comp := AudioEffectCompressor.new()
+	comp.threshold = -8.0
+	comp.ratio = 3.0
+	AudioServer.add_bus_effect(0, comp)
+
+
+func sound(sname: String) -> AudioStream:
+	if _sound_cache.has(sname):
+		return _sound_cache[sname]
+	var path := SND + sname
+	if not sname.contains("."):
+		path += ".wav"
+	var s: AudioStream = load(path)
+	_sound_cache[sname] = s
+	return s
+
+
+## Vrátí smyčku (OGG) s nastaveným opakováním.
+func loop_stream(sname: String) -> AudioStream:
+	var s: AudioStream = load(SND + sname + ".ogg")
+	if s is AudioStreamOggVorbis:
+		s = s.duplicate()
+		(s as AudioStreamOggVorbis).loop = true
+	return s
+
+
+## Jednorázový prostorový zvuk na pozici (s jednoduchou okluzí přes zdi).
+func play_3d(sname: String, pos: Vector3, volume_db: float = 0.0, pitch: float = 1.0, unit_size: float = 4.0, max_dist: float = 30.0) -> AudioStreamPlayer3D:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return null
+	var p: AudioStreamPlayer3D = OCCLUDED_AUDIO.new()
+	p.stream = sound(sname)
+	p.bus = "SFX"
+	p.volume_db = volume_db
+	p.pitch_scale = pitch
+	p.unit_size = unit_size
+	p.max_distance = max_dist
+	scene.add_child(p)
+	p.global_position = pos
+	p.finished.connect(p.queue_free)
+	p.play()
+	return p
+
+
+## Jednorázový neprostorový zvuk (UI, vlastní kroky hráče…).
+func play_2d(sname: String, volume_db: float = 0.0, pitch: float = 1.0, bus: String = "SFX") -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	p.stream = sound(sname)
+	p.bus = bus
+	p.volume_db = volume_db
+	p.pitch_scale = pitch
+	add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
+	return p
+
+
+# ------------------------------------------------------------------ přechody
+func _setup_fade() -> void:
+	_fade_layer = CanvasLayer.new()
+	_fade_layer.layer = 100
+	add_child(_fade_layer)
+	_fade_rect = ColorRect.new()
+	_fade_rect.color = Color(0, 0, 0, 0)
+	_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_fade_layer.add_child(_fade_rect)
+
+
+func fade_to(alpha: float, time: float = 0.8) -> Tween:
+	var tw := create_tween()
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_property(_fade_rect, "color:a", alpha, time)
+	return tw
+
+
+func set_fade(alpha: float) -> void:
+	_fade_rect.color.a = alpha
+
+
+func change_scene(path: String) -> void:
+	await fade_to(1.0, 0.7).finished
+	get_tree().paused = false
+	get_tree().change_scene_to_file(path)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	fade_to(0.0, 1.2)

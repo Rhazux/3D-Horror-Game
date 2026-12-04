@@ -1,0 +1,184 @@
+class_name HUD
+extends CanvasLayer
+## Herní rozhraní: zaměřovací bod, výzva k interakci, aktuální úkol, zprávy, inventář a post-processing.
+
+var _post: ColorRect
+var _dot: Control
+var _prompt: Label
+var _obj_box: VBoxContainer
+var _obj_label: Label
+var _msg: Label
+var _inv: HBoxContainer
+var _title: VBoxContainer
+var _msg_tween: Tween
+var _focused := false
+
+
+func _ready() -> void:
+	layer = 5
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.theme = UITheme.get_theme()
+	add_child(root)
+
+	_post = ColorRect.new()
+	_post.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_post.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sm := ShaderMaterial.new()
+	sm.shader = load("res://assets/shaders/post.gdshader")
+	_post.material = sm
+	root.add_child(_post)
+
+	_dot = Control.new()
+	_dot.set_anchors_preset(Control.PRESET_CENTER)
+	_dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_dot.draw.connect(_draw_dot)
+	root.add_child(_dot)
+
+	_prompt = Label.new()
+	_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_prompt.offset_left = -400
+	_prompt.offset_right = 400
+	_prompt.offset_top = 26
+	_prompt.offset_bottom = 60
+	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt.add_theme_font_size_override("font_size", 22)
+	_prompt.add_theme_color_override("font_color", Color(0.92, 0.9, 0.84))
+	_prompt.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	_prompt.add_theme_constant_override("shadow_offset_x", 2)
+	_prompt.add_theme_constant_override("shadow_offset_y", 2)
+	root.add_child(_prompt)
+
+	_obj_box = VBoxContainer.new()
+	_obj_box.position = Vector2(48, 40)
+	_obj_box.add_theme_constant_override("separation", 2)
+	root.add_child(_obj_box)
+	var head := UITheme.label("AKTUÁLNÍ ÚKOL", 15, Color(0.75, 0.25, 0.2))
+	head.add_theme_font_override("font", load(UITheme.FONT_BOLD))
+	_obj_box.add_child(head)
+	_obj_label = UITheme.label("", 22, Color(0.86, 0.86, 0.82))
+	_obj_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	_obj_label.add_theme_constant_override("shadow_offset_x", 2)
+	_obj_label.add_theme_constant_override("shadow_offset_y", 2)
+	_obj_box.add_child(_obj_label)
+	_obj_box.modulate.a = 0.0
+
+	_msg = Label.new()
+	_msg.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_msg.offset_left = -700
+	_msg.offset_right = 700
+	_msg.offset_top = -170
+	_msg.offset_bottom = -120
+	_msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_msg.add_theme_font_size_override("font_size", 24)
+	_msg.add_theme_color_override("font_color", Color(0.9, 0.88, 0.82))
+	_msg.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 1))
+	_msg.add_theme_constant_override("shadow_offset_x", 2)
+	_msg.add_theme_constant_override("shadow_offset_y", 2)
+	_msg.modulate.a = 0.0
+	root.add_child(_msg)
+
+	_inv = HBoxContainer.new()
+	_inv.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	_inv.offset_left = -600
+	_inv.offset_top = -110
+	_inv.offset_right = -48
+	_inv.offset_bottom = -40
+	_inv.alignment = BoxContainer.ALIGNMENT_END
+	_inv.add_theme_constant_override("separation", 26)
+	root.add_child(_inv)
+
+	_title = VBoxContainer.new()
+	_title.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_title.offset_left = -600
+	_title.offset_right = 600
+	_title.offset_top = -160
+	_title.offset_bottom = -40
+	_title.alignment = BoxContainer.ALIGNMENT_CENTER
+	_title.modulate.a = 0.0
+	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(_title)
+
+	GameState.objective_changed.connect(_on_objective)
+	GameState.notify.connect(_on_notify)
+	GameState.inventory_changed.connect(_on_inventory)
+	if GameState.objective != "":
+		_on_objective(GameState.objective)
+
+
+func bind(p: Player) -> void:
+	p.focus_changed.connect(_on_focus)
+
+
+func _draw_dot() -> void:
+	var r := 4.0 if _focused else 2.2
+	_dot.draw_circle(Vector2.ZERO, r + 1.2, Color(0, 0, 0, 0.5))
+	_dot.draw_circle(Vector2.ZERO, r, Color(0.92, 0.9, 0.85, 0.85))
+
+
+func _on_focus(prompt: String) -> void:
+	_focused = prompt != ""
+	_prompt.text = "[E]  " + prompt if prompt != "" else ""
+	_dot.queue_redraw()
+
+
+func _on_objective(text: String) -> void:
+	var tw := create_tween()
+	tw.tween_property(_obj_box, "modulate:a", 0.0, 0.25)
+	tw.tween_callback(func() -> void: _obj_label.text = text)
+	tw.tween_property(_obj_box, "modulate:a", 1.0, 0.6)
+	tw.tween_property(_obj_label, "modulate", Color(1.4, 1.2, 1.0), 0.2)
+	tw.tween_property(_obj_label, "modulate", Color.WHITE, 0.8)
+
+
+func _on_notify(text: String, duration: float) -> void:
+	if _msg_tween:
+		_msg_tween.kill()
+	_msg.text = text
+	_msg_tween = create_tween()
+	_msg_tween.tween_property(_msg, "modulate:a", 1.0, 0.25)
+	_msg_tween.tween_interval(duration)
+	_msg_tween.tween_property(_msg, "modulate:a", 0.0, 0.8)
+
+
+func _on_inventory() -> void:
+	for c in _inv.get_children():
+		c.queue_free()
+	for id: String in GameState.inventory:
+		var box := HBoxContainer.new()
+		box.add_theme_constant_override("separation", 8)
+		var icon := TextureRect.new()
+		icon.texture = load("res://assets/textures/icon_%s.png" % id)
+		icon.custom_minimum_size = Vector2(56, 56)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		box.add_child(icon)
+		var l := UITheme.label(String(GameState.ITEM_NAMES.get(id, id)), 18)
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		box.add_child(l)
+		_inv.add_child(box)
+
+
+func show_title(title: String, sub: String) -> void:
+	for c in _title.get_children():
+		c.queue_free()
+	var t := UITheme.title_label(title, 72, Color(0.85, 0.85, 0.8))
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.add_child(t)
+	var s := UITheme.label(sub, 24, UITheme.TEXT_DIM)
+	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.add_child(s)
+	var tw := create_tween()
+	tw.tween_interval(0.8)
+	tw.tween_property(_title, "modulate:a", 1.0, 1.5)
+	tw.tween_interval(2.5)
+	tw.tween_property(_title, "modulate:a", 0.0, 1.5)
+
+
+func set_hud_visible(v: bool) -> void:
+	_obj_box.visible = v
+	_prompt.visible = v
+	_dot.visible = v
+	_inv.visible = v
+	_msg.visible = v

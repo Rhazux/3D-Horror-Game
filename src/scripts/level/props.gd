@@ -1,0 +1,142 @@
+class_name Props
+extends RefCounted
+## Rozmisťování 3D modelů vytvořených v Blenderu (assets-raw/blender/hospital_props.py).
+## Modely se načítají z res://assets/models/<název>.glb. Materiály z Blenderu se podle názvu
+## nahradí PBR materiály z Mats (textury, normal mapy). Kolize se přidává podle tabulky INFO.
+## Pokud model chybí, vloží se jednoduchý zástupný kvádr, aby hra fungovala i bez exportu.
+
+const MODELS := "res://assets/models/"
+
+## název -> [velikost kolize, střed kolize]
+const INFO := {
+	"bed": [Vector3(1.0, 0.95, 2.1), Vector3(0, 0.47, 0)],
+	"bed_lump": [Vector3(1.0, 0.95, 2.1), Vector3(0, 0.47, 0)],
+	"bed_bare": [Vector3(1.0, 0.95, 2.1), Vector3(0, 0.47, 0)],
+	"nightstand": [Vector3(0.5, 0.75, 0.47), Vector3(0, 0.375, 0)],
+	"chair": [Vector3(0.48, 0.9, 0.5), Vector3(0, 0.45, 0)],
+	"chair_row": [Vector3(2.2, 0.9, 0.6), Vector3(0, 0.45, 0)],
+	"office_chair": [Vector3(0.6, 1.1, 0.6), Vector3(0, 0.55, 0)],
+	"desk": [Vector3(1.5, 0.76, 0.72), Vector3(0, 0.38, 0)],
+	"reception_counter": [Vector3(3.7, 1.1, 0.7), Vector3(0, 0.55, 0.05)],
+	"crt_monitor": [],
+	"locker_bank": [Vector3(1.26, 1.95, 0.5), Vector3(0, 0.97, 0)],
+	"med_cabinet": [Vector3(0.9, 1.9, 0.42), Vector3(0, 0.95, 0)],
+	"shelf_binders": [Vector3(1.0, 1.82, 0.36), Vector3(0, 0.91, 0)],
+	"gurney": [Vector3(0.66, 0.85, 1.95), Vector3(0, 0.42, 0)],
+	"wheelchair": [Vector3(0.66, 1.0, 0.85), Vector3(0, 0.5, 0)],
+	"iv_stand": [Vector3(0.3, 1.9, 0.3), Vector3(0, 0.95, 0)],
+	"linen_cart": [Vector3(0.78, 1.05, 0.58), Vector3(0, 0.52, 0)],
+	"exam_table": [Vector3(0.68, 0.8, 1.95), Vector3(0, 0.4, 0.1)],
+	"exam_lamp": [Vector3(0.4, 1.6, 0.4), Vector3(0, 0.8, 0)],
+	"instrument_trolley": [Vector3(0.62, 0.95, 0.42), Vector3(0, 0.47, 0)],
+	"sideboard": [Vector3(1.22, 0.9, 0.52), Vector3(0, 0.45, 0)],
+	"tin_box": [],
+	"trash_bin": [Vector3(0.36, 0.46, 0.36), Vector3(0, 0.23, 0)],
+	"plant_dead": [Vector3(0.42, 0.9, 0.42), Vector3(0, 0.45, 0)],
+	"table_low": [Vector3(1.0, 0.45, 0.55), Vector3(0, 0.22, 0)],
+	"wall_clock": [],
+	"tv_wall": [],
+	"sink_mirror": [Vector3(0.56, 1.0, 0.45), Vector3(0, 0.5, 0.22)],
+	"radiator": [Vector3(1.1, 0.8, 0.14), Vector3(0, 0.4, 0.06)],
+	"cardboard_box": [Vector3(0.5, 0.37, 0.37), Vector3(0, 0.185, 0)],
+	"folding_screen": [Vector3(1.7, 1.8, 0.5), Vector3(0, 0.9, 0)],
+	"scale_weight": [Vector3(0.36, 1.5, 0.46), Vector3(0, 0.75, 0)],
+	"bio_bin": [Vector3(0.34, 0.46, 0.3), Vector3(0, 0.23, 0)],
+	"elevator": [],
+	"double_door_chained": [],
+	"exit_sign": [],
+	"whiteboard": [],
+	"call_panel": [],
+}
+
+## Mapování materiálů z Blenderu na materiály hry.
+static func material_for(mname: String) -> Material:
+	match mname:
+		"metal_white": return Mats.metal_white()
+		"metal_cream": return Mats.metal_cream()
+		"metal_green": return Mats.metal_green()
+		"wood": return Mats.wood()
+		"sheet": return Mats.sheet()
+		"mattress": return Mats.mattress()
+		"chrome": return Mats.chrome()
+		"dark_metal": return Mats.dark_metal()
+		"rubber": return Mats.rubber()
+		"plastic_teal": return Mats.plastic(Color(0.18, 0.36, 0.38))
+		"plastic_orange": return Mats.plastic(Color(0.55, 0.28, 0.12))
+		"plastic_beige": return Mats.plastic(Color(0.62, 0.59, 0.5))
+		"plastic_black": return Mats.plastic(Color(0.05, 0.05, 0.05))
+		"leather_teal": return Mats.leather(Color(0.35, 0.6, 0.6))
+		"leather_black": return Mats.leather(Color(0.15, 0.15, 0.15))
+		"ceramic": return Mats.solid(Color(0.82, 0.82, 0.79), 0.22)
+		"mirror": return Mats.solid(Color(0.25, 0.27, 0.27), 0.05, 1.0)
+		"glass": return Mats.glass()
+		"paper": return Mats.solid(Color(0.8, 0.78, 0.7), 0.9)
+		"cardboard": return Mats.solid(Color(0.42, 0.3, 0.18), 0.92)
+		"terracotta": return Mats.solid(Color(0.42, 0.2, 0.12), 0.85)
+		"soil": return Mats.solid(Color(0.08, 0.06, 0.04), 1.0)
+		"dead_plant": return Mats.solid(Color(0.22, 0.16, 0.08), 0.9)
+		"brass": return Mats.solid(Color(0.78, 0.62, 0.3), 0.3, 1.0)
+		"red_plastic": return Mats.plastic(Color(0.5, 0.05, 0.04))
+		"yellow_plastic": return Mats.plastic(Color(0.75, 0.58, 0.06))
+		"screen": return Mats.solid(Color(0.02, 0.03, 0.03), 0.12, 0.3)
+		"curtain": return Mats.fabric_double(Color(0.62, 0.8, 0.78))
+		"diffuser": return Mats.solid(Color(0.6, 0.62, 0.62), 0.5)
+		"lamp_red": return Mats.emissive(Color(1.0, 0.08, 0.05), 0.4)
+		"lamp_green": return Mats.emissive(Color(0.1, 1.0, 0.35), 2.5)
+		"fuse_ceramic": return Mats.solid(Color(0.8, 0.77, 0.68), 0.4)
+	return null
+
+
+static func has_model(pname: String) -> bool:
+	return ResourceLoader.exists(MODELS + pname + ".glb")
+
+
+## Vloží model. overrides: {"název_materiálu": Material} pro materiály řízené skriptem (např. světla).
+static func spawn(parent: Node, pname: String, pos: Vector3, rot_y: float = 0.0, collide: bool = true, overrides: Dictionary = {}, extra_rot: Vector3 = Vector3.ZERO) -> Node3D:
+	var root := Node3D.new()
+	root.name = pname.capitalize().replace(" ", "")
+	parent.add_child(root)
+	root.position = pos
+	root.rotation_degrees = Vector3(extra_rot.x, rot_y, extra_rot.z)
+	var path := MODELS + pname + ".glb"
+	var info: Array = INFO.get(pname, [])
+	if ResourceLoader.exists(path):
+		var scene: PackedScene = load(path)
+		var inst := scene.instantiate()
+		root.add_child(inst)
+		remap_materials(inst, overrides)
+	elif info.size() == 2:
+		Geo.box(root, info[0], info[1], Mats.metal_white())
+	if collide and info.size() == 2:
+		Geo.collider(root, info[0], info[1])
+	return root
+
+
+static func remap_materials(n: Node, overrides: Dictionary = {}) -> void:
+	if n is MeshInstance3D:
+		var mi := n as MeshInstance3D
+		var m := mi.mesh
+		if m != null:
+			for i in m.get_surface_count():
+				var src := m.surface_get_material(i)
+				var mname := src.resource_name if src != null else ""
+				# Godot může k názvu přidat příponu (".001")
+				mname = mname.get_slice(".", 0)
+				var repl: Material = overrides.get(mname, null)
+				if repl == null:
+					repl = material_for(mname)
+				if repl != null:
+					mi.set_surface_override_material(i, repl)
+	for c in n.get_children():
+		remap_materials(c, overrides)
+
+
+## Vrátí první MeshInstance3D v podstromu (pro skripty, které potřebují mesh).
+static func find_mesh(n: Node) -> MeshInstance3D:
+	if n is MeshInstance3D:
+		return n
+	for c in n.get_children():
+		var r := find_mesh(c)
+		if r != null:
+			return r
+	return null

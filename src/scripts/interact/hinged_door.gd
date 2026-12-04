@@ -1,0 +1,100 @@
+class_name HingedDoor
+extends Node3D
+## Otočné dveře. Počátek uzlu = pant u podlahy, zavřené křídlo leží v lokální ose +X.
+## Dveře mohou být zamčené na klíč (key_item) nebo trvale zamčené (key_item prázdný).
+
+signal opened
+signal closed
+signal locked_attempt
+signal unlocked
+
+@export var width := 1.1
+@export var height := 2.12
+@export var open_angle := 90.0
+@export var locked := false
+@export var key_item := ""
+@export var locked_message := "Zamčeno."
+
+var is_open := false
+var _pivot: Node3D
+var _body: AnimatableBody3D
+var _tween: Tween
+var _busy := false
+
+
+func _ready() -> void:
+	_pivot = Node3D.new()
+	add_child(_pivot)
+	_body = AnimatableBody3D.new()
+	_body.sync_to_physics = false
+	_pivot.add_child(_body)
+	var cs := CollisionShape3D.new()
+	var sh := BoxShape3D.new()
+	sh.size = Vector3(width - 0.04, height, 0.07)
+	cs.shape = sh
+	cs.position = Vector3(width * 0.5, height * 0.5, 0)
+	_body.add_child(cs)
+	if Props.has_model("door_leaf"):
+		Props.spawn(_body, "door_leaf", Vector3.ZERO, 0.0, false)
+	else:
+		Geo.box(_body, Vector3(width - 0.02, height, 0.05), Vector3(width * 0.5, height * 0.5, 0), Mats.metal_cream())
+
+
+func get_prompt() -> String:
+	if _busy:
+		return ""
+	return "Zavřít dveře" if is_open else "Otevřít dveře"
+
+
+func interact(_player: Node) -> void:
+	if _busy:
+		return
+	if locked:
+		if key_item != "" and GameState.has_item(key_item):
+			locked = false
+			GameState.remove_item(key_item)
+			GameState.play_3d("door_unlock", handle_pos(), -2.0)
+			GameState.show_message("Odemčeno.")
+			unlocked.emit()
+			_busy = true
+			await get_tree().create_timer(0.7).timeout
+			_busy = false
+			set_open(true)
+		else:
+			GameState.play_3d("door_locked", handle_pos(), -3.0)
+			GameState.show_message(locked_message)
+			locked_attempt.emit()
+		return
+	set_open(not is_open)
+
+
+func set_open(v: bool, speed: float = 1.0, sound: bool = true) -> void:
+	if _tween:
+		_tween.kill()
+	is_open = v
+	_busy = true
+	if sound:
+		GameState.play_3d("door_open" if v else "door_close", handle_pos(), -4.0, randf_range(0.92, 1.06))
+	_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_tween.tween_property(_pivot, "rotation:y", deg_to_rad(open_angle if v else 0.0), 1.2 / speed)
+	_tween.tween_callback(func() -> void: _busy = false)
+	if v:
+		opened.emit()
+	else:
+		closed.emit()
+
+
+## Prudké zabouchnutí (hororová událost).
+func slam() -> void:
+	set_open(false, 5.0, false)
+	GameState.play_3d("door_slam", handle_pos(), 2.0)
+
+
+## Pomalé samovolné zavření se skřípěním.
+func creak_shut() -> void:
+	set_open(false, 0.3, false)
+	GameState.play_3d("door_open", handle_pos(), -1.0, 0.7)
+
+
+func handle_pos() -> Vector3:
+	return _pivot.global_transform * Vector3(width - 0.1, 1.05, 0)

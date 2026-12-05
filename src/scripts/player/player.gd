@@ -291,6 +291,8 @@ func _head_bob(delta: float) -> void:
 
 
 func shake(strength: float, duration: float) -> void:
+	if GameState.calm_motion:
+		strength *= 0.2
 	_shake = maxf(_shake, strength)
 	_shake_time = maxf(_shake_time, duration)
 	if _shake_time <= duration:

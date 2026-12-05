@@ -6,6 +6,9 @@ var _root: Control
 var _main: VBoxContainer
 var _settings: SettingsPanel
 var is_open := false
+## V samostatném případu: místo restartu „Uložit a odložit spis“, před odchodem uložit.
+var case_mode := false
+var before_leave: Callable
 
 
 func _ready() -> void:
@@ -33,9 +36,15 @@ func _ready() -> void:
 	_main.add_child(spacer)
 	_main.add_child(UITheme.button("Pokračovat", close))
 	_main.add_child(UITheme.button("Nastavení", func() -> void: _settings.visible = not _settings.visible))
-	_main.add_child(UITheme.button("Začít znovu", func() -> void: GameState.change_scene("res://scenes/game.tscn")))
-	_main.add_child(UITheme.button("Hlavní menu", func() -> void: GameState.change_scene("res://scenes/main_menu.tscn")))
-	_main.add_child(UITheme.button("Ukončit hru", func() -> void: get_tree().quit()))
+	if case_mode:
+		_main.add_child(UITheme.button("Odložit spis (uloží se)", _leave.bind("res://scenes/main_menu.tscn")))
+	else:
+		_main.add_child(UITheme.button("Začít znovu", func() -> void: GameState.change_scene("res://scenes/game.tscn")))
+	_main.add_child(UITheme.button("Hlavní menu", _leave.bind("res://scenes/main_menu.tscn")))
+	_main.add_child(UITheme.button("Ukončit hru", func() -> void:
+		if before_leave.is_valid():
+			before_leave.call()
+		get_tree().quit()))
 	var t := UITheme.label("", 18, UITheme.TEXT_DIM)
 	t.name = "Time"
 	_main.add_child(t)
@@ -58,6 +67,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		close()
 	else:
 		open()
+
+
+func _leave(scene: String) -> void:
+	if before_leave.is_valid():
+		before_leave.call()
+	GameState.change_scene(scene)
 
 
 func open() -> void:

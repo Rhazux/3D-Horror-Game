@@ -197,6 +197,9 @@ func _post_mat() -> ShaderMaterial:
 
 ## Záblesk, zkreslení a aberace při jumpscaru.
 func fx_scare(intensity: float = 1.0) -> void:
+	if GameState.calm_motion:
+		intensity *= 0.25
+	intensity *= [0.4, 1.0, 1.3][clampi(GameState.horror, 0, 2)]
 	var m := _post_mat()
 	var tw := create_tween().set_parallel()
 	m.set_shader_parameter("flash", 0.55 * intensity)

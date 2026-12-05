@@ -17,6 +17,8 @@ const ITEM_NAMES := {
 	"fuse": "Náhradní pojistka",
 	"cutters": "Štípací kleště",
 	"tech_key": "Klíč od technické místnosti",
+	"karta": "Služební karta laboratoře",
+	"opis": "Opis klíče od archivu",
 }
 
 # --- nastavení
@@ -34,6 +36,12 @@ var fov := 75.0
 var brightness := 1.0
 var invert_y := false
 var calibrated := false
+# --- přístupnost (samostatně od obtížnosti)
+var text_large := false       # větší písmo v zápisníku a titulcích
+var subtitles := true         # titulky zvuků a hlasů se zdrojem
+var horror := 1               # intenzita hororu: 0 klidný, 1 běžný, 2 silný
+var calm_motion := false      # omezit blikání a pohyb kamery
+var last_level := -1          # poslední vědomá volba obtížnosti
 
 # --- stav jednoho průchodu
 var flags := {}
@@ -148,6 +156,11 @@ func load_settings() -> void:
 	fov = cfg.get_value("video", "fov", fov)
 	brightness = cfg.get_value("video", "brightness", brightness)
 	invert_y = cfg.get_value("input", "invert_y", invert_y)
+	text_large = cfg.get_value("access", "text_large", text_large)
+	subtitles = cfg.get_value("access", "subtitles", subtitles)
+	horror = cfg.get_value("access", "horror", horror)
+	calm_motion = cfg.get_value("access", "calm_motion", calm_motion)
+	last_level = cfg.get_value("cases", "last_level", last_level)
 	calibrated = cfg.get_value("video", "calibrated", calibrated)
 
 
@@ -166,6 +179,11 @@ func save_settings() -> void:
 	cfg.set_value("video", "fov", fov)
 	cfg.set_value("video", "brightness", brightness)
 	cfg.set_value("input", "invert_y", invert_y)
+	cfg.set_value("access", "text_large", text_large)
+	cfg.set_value("access", "subtitles", subtitles)
+	cfg.set_value("access", "horror", horror)
+	cfg.set_value("access", "calm_motion", calm_motion)
+	cfg.set_value("cases", "last_level", last_level)
 	cfg.set_value("video", "calibrated", calibrated)
 	cfg.save(SETTINGS_PATH)
 

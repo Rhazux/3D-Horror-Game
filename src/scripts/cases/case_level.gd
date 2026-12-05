@@ -1,0 +1,598 @@
+class_name CaseLevel
+extends HospitalLevel
+## Nemocnice sestavená pro konkrétní spis. Dispozice (osový trakt, dvě křídla, okruh,
+## centrální hala) je ručně navržená mřížka místností; spis určuje, které místnosti
+## jsou aktivní, jakou mají funkci a kde leží jeho stopy. Zdi, dveře, okna, světla,
+## materiály a modely jsou stejné jako v příběhové nemocnici.
+
+const Lib := preload("res://scripts/cases/case_library.gd")
+const Evidence := preload("res://scripts/cases/case_evidence.gd")
+const C := 9.0                  # rozměr buňky (místnosti) v metrech
+const DOOR_W := 1.2
+const BACK := 0.13              # odstup zadní strany nábytku od osy zdi
+
+var case_data: Dictionary
+var room_rects := {}            # role -> Rect2 (x, z)
+var room_doors := {}            # role -> Array[Vector3] (středy dveří u podlahy)
+var evidence_nodes := {}        # id evidence -> CaseEvidence
+var pickup_nodes := {}          # id předmětu -> Pickup
+var seat_target := Vector3.ZERO
+var seat_eye := Transform3D.IDENTITY
+var spawn_look := Vector3.ZERO
+var build_log: Array[String] = []
+var _blocked := {}              # role -> Array[Rect2] obsazená půda
+var _surfaces := {}             # role -> Array[Dictionary] {pos, rot, free}
+var _rng := RandomNumberGenerator.new()
+
+
+func setup_case(c: Dictionary) -> void:
+	case_data = c
+	_rng.seed = int(c["seed"]) * 31 + int(c["attempt"])
+
+
+func build_async(progress: Callable, menu_mode: bool = false) -> void:
+	add_to_group("quality_listeners")
+	_fog_built = true
+	var steps := [["Osvětlení a ovzduší", _environment], ["Zdi a podlahy traktu", _case_shell],
+		["Dveře a značení", _case_doors], ["Okna", _case_windows], ["Světla", _case_lights],
+		["Vybavení místností", _case_furnish], ["Rozmístění stop", _case_evidence],
+		["Detaily", _case_decals]]
+	for i in steps.size():
+		progress.call(float(i) / steps.size(), steps[i][0])
+		(steps[i][1] as Callable).call()
+		if is_inside_tree():
+			await get_tree().process_frame
+	apply_quality(GameState.high_quality)
+	progress.call(1.0, "Hotovo")
+
+
+func room_name_at(p: Vector3) -> String:
+	for r: String in room_rects:
+		var rect: Rect2 = room_rects[r]
+		if rect.has_point(Vector2(p.x, p.z)):
+			return case_data["room_names"][r]
+	return ""
+
+
+func role_at(p: Vector3) -> String:
+	for r: String in room_rects:
+		if (room_rects[r] as Rect2).has_point(Vector2(p.x, p.z)):
+			return r
+	return ""
+
+
+# ================================================================ kostra
+func _plan() -> Dictionary:
+	return Lib.PLANS[case_data["layout"]]
+
+
+func _active(role: String) -> bool:
+	return role in case_data["roles"]
+
+
+func _cell(role: String) -> Vector2i:
+	var p: Array = _plan()["points"][role]
+	return Vector2i(int(p[0]), int(p[1]))
+
+
+func _role_at_cell(cell: Vector2i) -> String:
+	for r: String in case_data["roles"]:
+		if _cell(r) == cell:
+			return r
+	return ""
+
+
+func _link(a: String, b: String) -> Array:
+	for lk: Array in _plan()["links"]:
+		if (lk[0] == a and lk[1] == b) or (lk[0] == b and lk[1] == a):
+			return lk
+	return []
+
+
+func _room_wall_mat(role: String) -> Material:
+	match role:
+		"":
+			return Mats.outside_wall()
+		"L":
+			return Mats.pbr("wall_tiles", 1.6667, true, Color(1.0, 1.0, 0.94), 1.0, 0.8)
+		"T":
+			return Mats.pbr("concrete", 0.45, true, Color(0.85, 0.85, 0.85))
+		"R", "S":
+			return Mats.wall_green()
+	return Mats.wall_cream()
+
+
+func _floor_mat(role: String) -> Material:
+	match role:
+		"L":
+			return Mats.pbr("floor_tiles", 0.5, true, Color(1.05, 1.08, 1.08), 1.0, 0.8)
+		"T":
+			return Mats.pbr("concrete", 0.4, true, Color(0.8, 0.8, 0.78))
+		"O", "X":
+			return Mats.pbr("wood", 0.8, true, Color(0.9, 0.85, 0.8)) if case_data["family"] in ["prazdne_misto", "jmeno_pod_sklem", "posledni_policko"] else Mats.floor_lino()
+		"R", "V":
+			return Mats.floor_tiles()
+	return Mats.floor_lino()
+
+
+func _case_shell() -> void:
+	for r: String in case_data["roles"]:
+		var cell := _cell(r)
+		var rect := Rect2(cell.x * C, cell.y * C, C, C)
+		room_rects[r] = rect
+		room_doors[r] = []
+		_blocked[r] = []
+		_surfaces[r] = []
+		var center := Vector3(rect.get_center().x, 0, rect.get_center().y)
+		var f := Geo.solid_box(self, Vector3(C, 0.1, C), center + Vector3(0, -0.05, 0), _floor_mat(r))
+		f.get_child(0).set_meta("surface", "tile" if r in ["R", "V", "L"] else "lino")
+		Geo.box(self, Vector3(C + 0.2, 0.2, C + 0.2), center + Vector3(0, H + 0.1, 0), Mats.ceiling()).add_to_group("ceiling")
+	# hrany mřížky: každá hrana jednou
+	var done := {}
+	for r: String in case_data["roles"]:
+		var cell := _cell(r)
+		for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var other := _role_at_cell(cell + d)
+			var key := [r, other] if other != "" else [r, "out%s" % str(d)]
+			key.sort()
+			var k := "%s|%s" % key
+			if other != "" and done.has(k):
+				continue
+			done[k] = true
+			_edge(r, cell, d, other)
+	var occ := ArrayOccluder3D.new()
+	occ.set_arrays(_wall_vertices, _wall_indices)
+	var inst := OccluderInstance3D.new()
+	inst.name = "StenyOkluze"
+	inst.occluder = occ
+	add_child(inst)
+	get_viewport().use_occlusion_culling = true
+
+
+## Jedna hrana mezi buňkou role `r` a sousedem ve směru d.
+func _edge(r: String, cell: Vector2i, d: Vector2i, other: String) -> void:
+	var along_x := d.y != 0
+	var a: Vector2
+	var b: Vector2
+	if along_x:
+		var z := (cell.y + (1 if d.y > 0 else 0)) * C
+		a = Vector2(cell.x * C, z)
+		b = Vector2(cell.x * C + C, z)
+	else:
+		var x := (cell.x + (1 if d.x > 0 else 0)) * C
+		a = Vector2(x, cell.y * C)
+		b = Vector2(x, cell.y * C + C)
+	# strana 0 = záporná osa (sever/západ), strana 1 = kladná
+	var neg := r if (d.x > 0 or d.y > 0) else other
+	var pos := other if (d.x > 0 or d.y > 0) else r
+	var openings := []
+	var lk := _link(r, other) if other != "" else []
+	if not lk.is_empty():
+		openings.append({"at": C * 0.5, "w": DOOR_W, "top": 2.25})
+	var exterior := other == ""
+	if exterior and not along_x:
+		pass
+	if exterior:
+		# Okno ve vnější zdi (ne ve vestibulu – tam je vstup).
+		var win_at := C * 0.5
+		if r != "V":
+			openings.append({"at": win_at, "w": 1.6, "bottom": 0.95, "top": 2.35, "window": true})
+	wall(a, b, openings, [_room_wall_mat(neg), _room_wall_mat(pos)], [false, false])
+	var mid := (a + b) * 0.5
+	if not lk.is_empty():
+		var dp := Vector3(mid.x, 0, mid.y)
+		room_doors[r].append(dp)
+		room_doors[other].append(dp)
+		_door_record.append([dp, along_x, lk, neg, pos])
+	elif exterior and r != "V":
+		window_positions.append(Vector3(mid.x, 1.6, mid.y))
+		_window_record.append([Vector3(mid.x, 0, mid.y), along_x, r, d])
+
+
+var _door_record := []
+var _window_record := []
+
+
+func _case_doors() -> void:
+	var i := 0
+	for rec: Array in _door_record:
+		var dp: Vector3 = rec[0]
+		var along_x: bool = rec[1]
+		var lk: Array = rec[2]
+		var need: String = lk[2]
+		var locked := need != ""
+		var msg := "Zamčeno. Potřebuješ: %s." % Lib.ITEM_NAMES.get(need, need) if locked else "Zamčeno."
+		var dname := "%s_%s" % [lk[0], lk[1]]
+		if along_x:
+			_door(dname, dp + Vector3(-0.535, 0, 0), 0, 90 if i % 2 == 0 else -90, locked, need, msg)
+		else:
+			_door(dname, dp + Vector3(0, 0, -0.535), -90, -90 if i % 2 == 0 else 90, locked, need, msg)
+		# cedule nad dveřmi z obou stran: název místnosti, do které dveře vedou
+		var neg: String = rec[3]
+		var pos: String = rec[4]
+		var names: Dictionary = case_data["room_names"]
+		if along_x:
+			Geo.sign_plate(self, String(names[pos]).to_upper(), dp + Vector3(0, 2.58, -0.115), 180, 1.5, 0.2)
+			Geo.sign_plate(self, String(names[neg]).to_upper(), dp + Vector3(0, 2.58, 0.115), 0, 1.5, 0.2)
+		else:
+			Geo.sign_plate(self, String(names[pos]).to_upper(), dp + Vector3(-0.115, 2.58, 0), -90, 1.5, 0.2)
+			Geo.sign_plate(self, String(names[neg]).to_upper(), dp + Vector3(0.115, 2.58, 0), 90, 1.5, 0.2)
+		if locked:
+			# zámek s kartou nebo klíčem: malá čtečka vedle dveří (z obou stran)
+			for s in [-1.0, 1.0]:
+				var off := Vector3(0.82, 1.25, s * 0.13) if along_x else Vector3(s * 0.13, 1.25, 0.82)
+				Geo.box(self, Vector3(0.09, 0.14, 0.03) if along_x else Vector3(0.03, 0.14, 0.09), dp + off, Mats.solid(Color(0.15, 0.16, 0.15), 0.4, 0.3))
+				Geo.box(self, Vector3(0.03, 0.02, 0.035) if along_x else Vector3(0.035, 0.02, 0.03), dp + off + Vector3(0, 0.04, 0), Mats.emissive(Color(0.9, 0.2, 0.15), 1.5))
+		i += 1
+	# vstup do vestibulu (venkovní dveře – zavřené, zpět do auta) a orientační cedule
+	var vr: Rect2 = room_rects["V"]
+	var rr: Rect2 = room_rects["R"]
+	var to_r := Vector3(rr.get_center().x - vr.get_center().x, 0, rr.get_center().y - vr.get_center().y).normalized()
+	var vc := Vector3(vr.get_center().x, 0, vr.get_center().y)
+	var door_to_r := vc + to_r * (C * 0.5)
+	spawn = Transform3D(Basis.looking_at(to_r, Vector3.UP), vc - to_r * 2.2)
+	spawn_look = door_to_r + Vector3(0, 1.4, 0)
+	# venkovní dveře na protější straně (zavřené – cesta zpět k autu)
+	var back := vc - to_r * (C * 0.5 - 0.13)
+	var tan := Vector3(-to_r.z, 0, to_r.x)
+	var leaf := Props.spawn(self, "door_leaf_wide", back - tan * 0.65, rad_to_deg(atan2(-tan.z, tan.x)), false)
+	leaf.name = "VchodZvenku"
+	Geo.sign_plate(self, "→ " + String(case_data["room_names"]["R"]).to_upper(), door_to_r - to_r * 0.12 + Vector3(0, 2.0, 0) + to_r.cross(Vector3.UP) * 1.4, rad_to_deg(atan2(-to_r.x, -to_r.z)), 1.6, 0.24, Color(0.2, 0.36, 0.42), Color(0.92, 0.92, 0.88), 60)
+
+
+func _case_windows() -> void:
+	for w: Array in _window_record:
+		var c: Vector3 = w[0]
+		var d: Vector2i = w[3]
+		var inward := -1.0 if (d.x > 0 or d.y > 0) else 1.0
+		_window(c, w[1], 1.6, 0.95, 2.35, inward)
+
+
+func _case_lights() -> void:
+	var lit_rooms := ["R", "L"]
+	for r: String in case_data["roles"]:
+		var rect: Rect2 = room_rects[r]
+		var cx := rect.get_center().x
+		var cz := rect.get_center().y
+		for k in 2:
+			var p := Vector3(cx + (k * 2 - 1) * 2.1, H, cz)
+			var broken := r == "X" or (r == "O" and k == 1)
+			var flick := r in ["S", "A"] and k == 0
+			var l := _light("%s_%d" % [r, k], p, "A", broken, flick, false, r in lit_rooms and k == 0)
+			if r in lit_rooms or flick:
+				l.power_on(0.4 + k * 0.3)
+		if r == "V":
+			EmergencyGlow.attach(self, Vector3(cx, 2.4, cz) + Vector3(0, 0, 0), false, EmergencyGlow.lens_material())
+
+
+# ================================================================ vybavení
+## Volné místo na podlaze místnosti (osa XZ). Vrací false, pokud koliduje.
+func _free(role: String, rect: Rect2) -> bool:
+	var room: Rect2 = room_rects[role].grow(-0.1)
+	if not room.encloses(rect):
+		return false
+	for b: Rect2 in _blocked[role]:
+		if b.intersects(rect):
+			return false
+	# průchod u dveří (1,5 m do místnosti)
+	for dp: Vector3 in room_doors[role]:
+		if Rect2(dp.x - 1.1, dp.z - 1.1, 2.2, 2.2).intersects(rect):
+			return false
+	if role == "V":
+		var sp := Rect2(spawn.origin.x - 1.0, spawn.origin.z - 1.0, 2.0, 2.0)
+		if sp.intersects(rect):
+			return false
+	return true
+
+
+## Na zeď (telefon): stačí, aby nebyl u dveří ani v okně.
+func _free_wall(role: String, rect: Rect2) -> bool:
+	for dp: Vector3 in room_doors[role]:
+		if Rect2(dp.x - 1.1, dp.z - 1.1, 2.2, 2.2).intersects(rect):
+			return false
+	return room_rects[role].grow(-0.05).encloses(rect)
+
+
+func _footprint(model: String, pos: Vector3, rot: float, pad := 0.02) -> Rect2:
+	var info: Array = Props.INFO.get(model, [])
+	var sz := Vector3(0.6, 1.0, 0.6) if info.size() < 2 else info[0] as Vector3
+	var w := sz.x
+	var dpt := sz.z
+	if absf(fposmod(rot, 180.0) - 90.0) < 1.0:
+		var t := w
+		w = dpt
+		dpt = t
+	return Rect2(pos.x - w * 0.5 - pad, pos.z - dpt * 0.5 - pad, w + 2 * pad, dpt + 2 * pad)
+
+
+## Postaví model ke zdi (side: 0 sever, 1 jih, 2 západ, 3 východ) na pozici t (0..1).
+func _against_wall(role: String, model: String, side: int, t: float, surface := false) -> Node3D:
+	var rect: Rect2 = room_rects[role]
+	var info: Array = Props.INFO.get(model, [])
+	var sz := Vector3(0.6, 1.0, 0.4) if info.size() < 2 else info[0] as Vector3
+	var off := BACK + sz.z * 0.5
+	var pos: Vector3
+	var rot := 0.0
+	match side:
+		0:
+			pos = Vector3(lerpf(rect.position.x + 0.8, rect.end.x - 0.8, t), 0, rect.position.y + off)
+			rot = 0.0
+		1:
+			pos = Vector3(lerpf(rect.position.x + 0.8, rect.end.x - 0.8, t), 0, rect.end.y - off)
+			rot = 180.0
+		2:
+			pos = Vector3(rect.position.x + off, 0, lerpf(rect.position.y + 0.8, rect.end.y - 0.8, t))
+			rot = 90.0
+		_:
+			pos = Vector3(rect.end.x - off, 0, lerpf(rect.position.y + 0.8, rect.end.y - 0.8, t))
+			rot = -90.0
+	var fp := _footprint(model, pos, rot)
+	if not _free(role, fp) or _window_hit(role, fp, sz.y):
+		return null
+	_blocked[role].append(fp)
+	var n := Props.spawn(self, model, pos, rot)
+	if surface:
+		_add_surface(role, model, pos, rot)
+	return n
+
+
+func _window_hit(role: String, fp: Rect2, h: float) -> bool:
+	if h < 0.9:
+		return false
+	for w: Array in _window_record:
+		if w[2] != role:
+			continue
+		var c: Vector3 = w[0]
+		if fp.grow(0.15).has_point(Vector2(c.x, c.z)) or Rect2(c.x - 0.9, c.z - 0.5, 1.8, 1.0).intersects(fp):
+			return true
+	return false
+
+
+func _center(role: String, model: String, offset: Vector2, rot: float, surface := false) -> Node3D:
+	var rect: Rect2 = room_rects[role]
+	var pos := Vector3(rect.get_center().x + offset.x, 0, rect.get_center().y + offset.y)
+	var fp := _footprint(model, pos, rot, 0.25)
+	if not _free(role, fp):
+		return null
+	_blocked[role].append(fp)
+	var n := Props.spawn(self, model, pos, rot)
+	if surface:
+		_add_surface(role, model, pos, rot)
+	return n
+
+
+const SURFACE_H := {"desk": 0.76, "table_dining": 0.76, "workbench": 0.92, "sideboard": 0.9, "reception_counter": 1.1,
+	"nightstand": 0.75, "table_low": 0.45, "kitchen_counter": 0.9, "instrument_trolley": 0.95}
+
+
+func _add_surface(role: String, model: String, pos: Vector3, rot: float) -> void:
+	var info: Array = Props.INFO[model]
+	var sz: Vector3 = info[0]
+	var count := maxi(1, int((sz.x - 0.15) / 0.42))
+	var basis := Basis(Vector3.UP, deg_to_rad(rot))
+	for i in count:
+		var lx := (i - (count - 1) * 0.5) * 0.42
+		var lz := 0.0 if model != "reception_counter" else -0.12
+		var p := pos + basis * Vector3(lx, SURFACE_H[model] + 0.002, lz)
+		_surfaces[role].append({"pos": p, "rot": rot + _rng.randf_range(-8.0, 8.0), "free": true})
+
+
+## Povrch pro stopu – když v místnosti chybí, přidá se malý stolek.
+func take_surface(role: String) -> Dictionary:
+	for s: Dictionary in _surfaces[role]:
+		if s["free"]:
+			s["free"] = false
+			return s
+	for tries in 40:
+		var side := tries % 4
+		if _against_wall(role, ["sideboard", "table_dining", "desk"][tries % 3], side, _rng.randf_range(0.15, 0.85), true) != null:
+			return take_surface(role)
+	build_log.append("V místnosti %s chybí místo na stopu." % role)
+	var rect: Rect2 = room_rects[role]
+	return {"pos": Vector3(rect.get_center().x, 0.02, rect.get_center().y + 1.5), "rot": 0.0, "free": false}
+
+
+func _floor_spot(role: String, size := 0.6) -> Vector3:
+	var rect: Rect2 = room_rects[role]
+	for tries in 60:
+		var p := Vector3(_rng.randf_range(rect.position.x + 1.0, rect.end.x - 1.0), 0, _rng.randf_range(rect.position.y + 1.0, rect.end.y - 1.0))
+		var fp := Rect2(p.x - size * 0.5, p.z - size * 0.5, size, size)
+		if _free(role, fp):
+			_blocked[role].append(fp)
+			return p
+	return Vector3(rect.get_center().x, 0, rect.get_center().y)
+
+
+func _case_furnish() -> void:
+	var fam: String = case_data["family"]
+	for r: String in case_data["roles"]:
+		match r:
+			"V":
+				_against_wall(r, "chair_row", 2 if _rng.randf() < 0.5 else 3, 0.5)
+				_against_wall(r, "trash_bin", 0, 0.15)
+				_against_wall(r, "plant_dead", 1, 0.85)
+				_against_wall(r, "vending_machine", 3, 0.2)
+			"R":
+				_center(r, "reception_counter", Vector2(0, -1.2), 0.0, true)
+				_against_wall(r, "filing_cabinet", 0, 0.1)
+				_against_wall(r, "filing_cabinet", 0, 0.9)
+				_against_wall(r, "chair_row", 2, 0.5)
+				_against_wall(r, "desk", 3, 0.5, true)
+				_against_wall(r, "plant_dead", 1, 0.1)
+			"O":
+				_furnish_scene(r, fam)
+			"S":
+				_against_wall(r, "desk", 0, 0.3, true)
+				_against_wall(r, "office_chair", 0, 0.62)
+				_against_wall(r, "shelf_binders", 1, 0.2)
+				_against_wall(r, "shelf_binders", 1, 0.8)
+				_against_wall(r, "sofa", 2, 0.5)
+				_against_wall(r, "sideboard", 3, 0.3, true)
+			"L":
+				_against_wall(r, "med_cabinet", 0, 0.15)
+				_against_wall(r, "sink_mirror", 0, 0.85)
+				_against_wall(r, "kitchen_counter", 1, 0.3, true)
+				_against_wall(r, "fridge", 1, 0.9)
+				_against_wall(r, "instrument_trolley", 2, 0.75, true)
+				_center(r, "exam_table", Vector2(1.3, 0.0), 90.0)
+			"A":
+				for t in [0.15, 0.5, 0.85]:
+					_against_wall(r, "records_shelf", 0, t)
+				_against_wall(r, "filing_cabinet", 1, 0.1)
+				_against_wall(r, "filing_cabinet", 1, 0.25)
+				_center(r, "table_dining", Vector2(0, 1.2), 0.0, true)
+				_against_wall(r, "cardboard_box", 3, 0.7)
+			"T":
+				_against_wall(r, "electric_panel", 0, 0.3)
+				_against_wall(r, "workbench", 1, 0.4, true)
+				_against_wall(r, "janitor_shelf_tools", 2, 0.5)
+				_against_wall(r, "oil_drum", 3, 0.15)
+				_against_wall(r, "oil_drum", 3, 0.3)
+			"X":
+				_center(r, "table_dining", Vector2(-0.65, 0), 90.0, true)
+				_center(r, "table_dining", Vector2(0.65, 0), 90.0, true)
+				for z in [-1.0, 0.0, 1.0]:
+					_center(r, "chair", Vector2(-1.6, z), 90.0)
+					_center(r, "chair", Vector2(1.6, z), -90.0)
+				_against_wall(r, "sideboard", 0, 0.5, true)
+
+
+## Místo ohledání podle rodiny případu (fotopokoj, dílna, kaple, salon, trakt, redakce).
+func _furnish_scene(r: String, fam: String) -> void:
+	match fam:
+		"prazdne_misto":
+			for z in [-1.8, -0.6, 0.6]:
+				_center(r, "chair_row", Vector2(-1.2, z), 0.0)
+				_center(r, "chair_row", Vector2(1.6, z), 0.0)
+			_against_wall(r, "crucifix", 0, 0.5)
+			_against_wall(r, "sideboard", 1, 0.2, true)
+		"hlas_po_zaviraci_dobe":
+			_against_wall(r, "workbench", 0, 0.25, true)
+			_against_wall(r, "workbench", 0, 0.75, true)
+			_against_wall(r, "janitor_shelf_tools", 1, 0.5)
+			_against_wall(r, "locker_bank", 2, 0.4)
+		"dve_cesty_voziku":
+			_center(r, "linen_cart", Vector2(-1.0, 0.5), 20.0)
+			_against_wall(r, "linen_cart", 0, 0.7)
+			_against_wall(r, "gurney", 1, 0.3)
+			_against_wall(r, "sideboard", 3, 0.5, true)
+		"nedelni_vydani":
+			_against_wall(r, "desk", 0, 0.3, true)
+			_against_wall(r, "desk", 0, 0.75, true)
+			_against_wall(r, "shelf_binders", 1, 0.5)
+			_against_wall(r, "office_chair", 2, 0.5)
+		_:
+			_against_wall(r, "sofa", 0, 0.4)
+			_against_wall(r, "table_low", 2, 0.5, true)
+			_against_wall(r, "sideboard", 1, 0.6, true)
+			_center(r, "chair", Vector2(1.2, -0.8), 200.0)
+	if case_data["mechanism"] == "vyhled":
+		_sight_setup(r)
+
+
+## Místo svědka: židle, cíl (výklenek) a paraván, který výhled skutečně zakrývá.
+func _sight_setup(r: String) -> void:
+	var rect: Rect2 = room_rects[r]
+	var cx := rect.get_center().x
+	var cz := rect.get_center().y
+	var seat := Vector3(cx - 3.0, 0, cz + 2.6)
+	var target := Vector3(cx + 2.6, 0, cz - 2.4)
+	var dir := (target - seat).normalized()
+	var mid := seat.lerp(target, 0.55)
+	# odstranit blokace, které by kolidovaly (sedačka svědka má přednost)
+	_blocked[r].append(Rect2(seat.x - 0.4, seat.z - 0.4, 0.8, 0.8))
+	Props.spawn(self, "chair", seat, rad_to_deg(atan2(dir.x, dir.z)))
+	var screen_rot := rad_to_deg(atan2(dir.x, dir.z))
+	Props.spawn(self, "folding_screen", mid, screen_rot)
+	_blocked[r].append(_footprint("folding_screen", mid, screen_rot, 0.2))
+	seat_target = target + Vector3(0, 1.0, 0)
+	seat_eye = Transform3D(Basis.looking_at(dir, Vector3.UP), seat + Vector3(0, 1.18, 0))
+	# výklenek označí stará lampa na stojanu a stopy po nábytku
+	Geo.decal(self, "decal_scuff.png", target + Vector3(0, 0.01, 0), Vector3(1.4, 0.4, 1.4))
+
+
+# ================================================================ stopy
+func _case_evidence() -> void:
+	for e: Dictionary in case_data["evidence"]:
+		var role: String = e["room"]
+		var node := Evidence.new()
+		node.configure(e)
+		match String(e["kind"]):
+			"terminal":
+				var t := _wall_spot(role, 0.69, 0.49)
+				node.position = t[0]
+				node.rotation_degrees.y = t[1]
+			"phone":
+				var t := _wall_spot(role, 0.4, 0.1, true)
+				var facing := Vector3(sin(deg_to_rad(t[1])), 0, cos(deg_to_rad(t[1])))
+				node.position = t[0] - facing * 0.075 + Vector3(0, 1.35, 0)
+				node.rotation_degrees.y = t[1]
+			"sample":
+				node.position = _floor_spot(role, 0.7)
+			"seat":
+				node.position = seat_eye.origin - Vector3(0, 1.18, 0)
+			_:
+				var s := take_surface(role)
+				node.position = s["pos"]
+				node.rotation_degrees.y = s["rot"]
+		add_child(node)
+		evidence_nodes[e["id"]] = node
+	# klíčové předměty dispozice
+	for it: String in Lib.PICKUP_ROOM:
+		var role: String = Lib.PICKUP_ROOM[it]
+		var needed := false
+		for lk: Array in _plan()["links"]:
+			if lk[2] == it and _active(lk[0]) and _active(lk[1]):
+				needed = true
+		if not needed:
+			continue
+		var s := take_surface(role)
+		var pk := Pickup.new()
+		pk.item_id = it
+		pk.model = "key"
+		pk.tag_color = Color(0.2, 0.45, 0.8) if it == "karta" else Color(0.85, 0.7, 0.2)
+		pk.position = s["pos"]
+		pk.rotation_degrees.y = s["rot"]
+		add_child(pk)
+		pickup_nodes[it] = pk
+
+
+## Místo u zdi pro stojící předmět (terminál, telefon). Vrací [pozice, natočení].
+func _wall_spot(role: String, w: float, d: float, wall_mounted := false) -> Array:
+	var rect: Rect2 = room_rects[role]
+	for tries in 40:
+		var side := tries % 4
+		var t := _rng.randf_range(0.2, 0.8)
+		var pos: Vector3
+		var rot := 0.0
+		var off := BACK + d * 0.5
+		match side:
+			0:
+				pos = Vector3(lerpf(rect.position.x + 0.8, rect.end.x - 0.8, t), 0, rect.position.y + off)
+				rot = 0.0
+			1:
+				pos = Vector3(lerpf(rect.position.x + 0.8, rect.end.x - 0.8, t), 0, rect.end.y - off)
+				rot = 180.0
+			2:
+				pos = Vector3(rect.position.x + off, 0, lerpf(rect.position.y + 0.8, rect.end.y - 0.8, t))
+				rot = 90.0
+			_:
+				pos = Vector3(rect.end.x - off, 0, lerpf(rect.position.y + 0.8, rect.end.y - 0.8, t))
+				rot = -90.0
+		var fw := w if side < 2 else d
+		var fd := d if side < 2 else w
+		var fp := Rect2(pos.x - fw * 0.5 - 0.02, pos.z - fd * 0.5 - 0.02, fw + 0.04, fd + 0.04)
+		var ok := _free(role, fp) if not wall_mounted else _free_wall(role, fp)
+		if ok and not _window_hit(role, fp, 2.0):
+			_blocked[role].append(fp)
+			return [pos, rot]
+	build_log.append("Málo místa u zdi v %s" % role)
+	return [Vector3(rect.get_center().x, 0, rect.get_center().y), 0.0]
+
+
+func _case_decals() -> void:
+	for r: String in case_data["roles"]:
+		var rect: Rect2 = room_rects[r]
+		for i in 3:
+			var p := Vector3(_rng.randf_range(rect.position.x + 1, rect.end.x - 1), 0.012 + i * 0.001, _rng.randf_range(rect.position.y + 1, rect.end.y - 1))
+			Geo.decal(self, ["decal_grime.png", "decal_puddle.png", "decal_footprints.png"][i], p, Vector3(1.6, 0.4, 1.6), Vector3(0, _rng.randf_range(0, 360), 0), Color(1, 1, 1, 0.75))

@@ -1,0 +1,434 @@
+extends Node3D
+## Scéna samostatného případu: ověření spisu, stavba mapy, hráč, stopy, zápisník,
+## laboratoř, výslechy, strašidelné momenty, ukládání a závěr.
+
+const G := preload("res://scripts/cases/case_generator.gd")
+const CaseFileScript := preload("res://scripts/cases/case_file.gd")
+const Desk := preload("res://scripts/cases/case_desk.gd")
+
+var level: CaseLevel
+var player: Player
+var hud: HUD
+var loading: LoadingScreen
+var file
+var desk
+var pause: PauseMenu
+var _canvas: CanvasLayer
+var _caption: Label
+var _caption_t := 0.0
+var _save_t := 0.0
+var _seat_cam: Camera3D
+var _seated := false
+var _ready_done := false
+var _exit_dialog: ConfirmationDialog
+var _pending_scare := ""
+var _last_role := ""
+var report: Dictionary = {}     # diagnostika pro testy
+
+
+func _ready() -> void:
+	GameState.reset_run()
+	get_tree().paused = false
+	loading = LoadingScreen.new()
+	add_child(loading)
+	GameState.set_fade(0.0)
+	await get_tree().process_frame
+	# --- 1. příprava ověřeného spisu
+	loading.set_progress(0.02, "Ověřuji spis")
+	var save: Dictionary = CaseSession.pending_save
+	if not save.is_empty():
+		file = CaseFileScript.from_dict(save)
+	else:
+		file = CaseFileScript.new(CaseSession.pending_case)
+	CaseSession.pending_save = {}
+	CaseSession.pending_case = {}
+	if file.c.is_empty():
+		GameState.change_scene("res://scenes/main_menu.tscn")
+		return
+	var errs := G.validate(file.c)
+	report["validate"] = errs
+	if not errs.is_empty():
+		push_warning("Spis neprošel kontrolou: %s" % "; ".join(errs))
+	# --- 2. stavba mapy
+	level = CaseLevel.new()
+	level.name = "CaseHospital"
+	level.setup_case(file.c)
+	add_child(level)
+	await level.build_async(func(p: float, t: String) -> void: loading.set_progress(0.05 + p * 0.85, "Stavím mapu: " + t))
+	loading.set_progress(0.92, "Připravuji dveře a stopy")
+	for id: String in level.evidence_nodes:
+		var n = level.evidence_nodes[id]
+		n.used.connect(_on_used)
+		if file.has(id):
+			n.collected = true
+	# předměty už sebrané v uloženém stavu
+	if not save.is_empty():
+		GameState.inventory.clear()
+		for it: String in save.get("inventory", []):
+			GameState.inventory.append(it)
+		for it: String in level.pickup_nodes:
+			if it in GameState.inventory:
+				level.pickup_nodes[it].queue_free()
+		for dn: String in file.opened_doors:
+			if level.doors.has(dn):
+				level.doors[dn].locked = false
+	_exit_point()
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	# --- 3. hráč na pevné podlaze
+	player = Player.new()
+	player.name = "Player"
+	add_child(player)
+	var tf: Transform3D = level.spawn
+	if not save.is_empty() and _floor_ok(file.player_pos):
+		tf = Transform3D(Basis(Vector3.UP, file.player_yaw), file.player_pos)
+	elif not _floor_ok(tf.origin):
+		report["spawn_fallback"] = true
+	player.global_transform = Transform3D(Basis(Vector3.UP, tf.basis.get_euler().y), tf.origin)
+	report["spawn"] = player.global_position
+	hud = HUD.new()
+	add_child(hud)
+	hud.bind(player)
+	pause = PauseMenu.new()
+	pause.case_mode = true
+	pause.before_leave = _autosave
+	add_child(pause)
+	_canvas = CanvasLayer.new()
+	_canvas.layer = 28
+	add_child(_canvas)
+	desk = Desk.new()
+	desk.setup(file)
+	_canvas.add_child(desk)
+	desk.closed.connect(_resume)
+	desk.shelve_requested.connect(_shelve)
+	desk.finished_requested.connect(_finished)
+	file.changed.connect(_on_case_changed)
+	_caption = Label.new()
+	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_caption.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_caption.offset_left = -520
+	_caption.offset_right = 520
+	_caption.offset_top = -190
+	_caption.offset_bottom = -120
+	_caption.add_theme_font_size_override("font_size", 26 if GameState.text_large else 21)
+	_caption.add_theme_color_override("font_color", Color(0.95, 0.93, 0.86))
+	_caption.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	_caption.add_theme_constant_override("outline_size", 6)
+	var cl := CanvasLayer.new()
+	cl.layer = 27
+	add_child(cl)
+	cl.add_child(_caption)
+	var amb := Ambience.new()
+	add_child(amb)
+	amb.setup(level, player)
+	loading.set_progress(1.0, "Hotovo")
+	await get_tree().create_timer(0.5).timeout
+	loading.finish()
+	GameState.timing = true
+	_ready_done = true
+	var lv: Dictionary = CaseLibrary.LEVELS[int(file.c["level"])]
+	if save.is_empty():
+		hud.show_title(file.c["title"].to_upper(), "%s   /   %s   /   spis %s" % [lv["name"], file.c["room_names"]["R"], file.c["code"]])
+		GameState.set_objective(file.c["first_task"] if int(file.c["level"]) <= 1 else file.c["open"])
+		GameState.show_message("Stojíš ve služebním vestibulu. Cedule ukazuje do místnosti „%s“. Zápisník otevřeš klávesou J." % file.c["room_names"]["R"], 7.0)
+		_autosave()
+	else:
+		hud.show_title(file.c["title"].to_upper(), "Návrat k rozpracovanému spisu")
+		GameState.set_objective(file.c["open"])
+	_on_case_changed()
+
+
+func _floor_ok(p: Vector3) -> bool:
+	if p == Vector3.ZERO:
+		return false
+	var q := PhysicsRayQueryParameters3D.create(p + Vector3(0, 1.0, 0), p + Vector3(0, -0.6, 0))
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	if hit.is_empty():
+		return false
+	# nesmí stát v nábytku: kapsle od podlahy do 1,7 m
+	var shape := CapsuleShape3D.new()
+	shape.radius = 0.32
+	shape.height = 1.7
+	var sq := PhysicsShapeQueryParameters3D.new()
+	sq.shape = shape
+	sq.transform = Transform3D(Basis.IDENTITY, Vector3(p.x, float(hit["position"].y) + 0.9, p.z))
+	sq.collision_mask = 1
+	return get_world_3d().direct_space_state.intersect_shape(sq, 4).is_empty()
+
+
+## Venkovní dveře vestibulu: odchod z nemocnice.
+func _exit_point() -> void:
+	var leaf: Node3D = level.get_node_or_null("VchodZvenku")
+	if leaf == null:
+		return
+	var sb := StaticBody3D.new()
+	sb.collision_layer = 2
+	sb.collision_mask = 0
+	sb.set_script(load("res://scripts/cases/case_exit.gd"))
+	sb.position = leaf.position + leaf.basis * Vector3(0.65, 1.1, 0.06)
+	sb.rotation = leaf.rotation
+	level.add_child(sb)
+	var cs := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	bs.size = Vector3(1.3, 2.2, 0.15)
+	cs.shape = bs
+	sb.add_child(cs)
+	sb.set("game", self)
+	_exit_dialog = ConfirmationDialog.new()
+	_exit_dialog.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_exit_dialog)
+
+
+func request_exit() -> void:
+	_pause_for_ui()
+	if file.solved:
+		_exit_dialog.title = "Odejít z nemocnice"
+		_exit_dialog.dialog_text = "Spis je uzavřený. Odcházíš s důkazy i s odpovědí pro ty, kterým na ní záleží."
+		_exit_dialog.ok_button_text = "Odejít"
+		_exit_dialog.cancel_button_text = "Ještě zůstat"
+	else:
+		_exit_dialog.title = "Opustit nemocnici?"
+		_exit_dialog.dialog_text = "Případ ještě není uzavřený. Spis se uloží a můžeš se k němu vrátit."
+		_exit_dialog.ok_button_text = "Odložit spis a odejít"
+		_exit_dialog.cancel_button_text = "Pokračovat v pátrání"
+	for s: Signal in [_exit_dialog.confirmed, _exit_dialog.canceled]:
+		for con: Dictionary in s.get_connections():
+			s.disconnect(con["callable"])
+	_exit_dialog.confirmed.connect(func() -> void:
+		if file.solved:
+			_finished("menu")
+		else:
+			_shelve())
+	_exit_dialog.canceled.connect(_resume)
+	_exit_dialog.popup_centered()
+	_exit_dialog.get_cancel_button().grab_focus()
+
+
+# ------------------------------------------------------------ interakce se stopami
+func _can_act() -> bool:
+	return _ready_done and player.controls_enabled and not get_tree().paused and not _seated
+
+
+func _on_used(id: String) -> void:
+	if not _can_act():
+		return
+	var e: Dictionary = file.ev(id)
+	var node = level.evidence_nodes[id]
+	match String(e["kind"]):
+		"terminal":
+			GameState.play_2d("keypad_beep", -15.0)
+			_open("terminal")
+		"phone":
+			GameState.play_3d("phone_ring", node.global_position, -16.0, 1.3)
+			_caption_show("Služební linka", "Spojení s archivem pamětníků navázáno.")
+			_open("phone")
+		"seat":
+			_sit(id)
+		"sample":
+			if file.collect(id, e["room"], GameState.play_time):
+				node.collected = true
+				GameState.show_message("Vzorek %s je zapečetěný a popsaný: místo nálezu – %s. Porovnáš ho na laboratorním terminálu." % [e.get("code", "A"), file.room_name(e["room"])], 6.0)
+				_autosave()
+			else:
+				GameState.show_message("Odtud už vzorek máš. Další odběr by nic nepřidal.", 3.5)
+		_:
+			var first: bool = file.collect(id, e["room"], GameState.play_time)
+			node.collected = true
+			if e["kind"] == "tape":
+				GameState.play_3d("tape_start", node.global_position, -6.0)
+				var lines: Array = e.get("lines", [String(e["front"])])
+				_caption_show("Záznam – " + String(e["title"]), String(lines[0]).left(220))
+				await get_tree().create_timer(1.2).timeout
+			else:
+				GameState.play_2d("paper", -10.0)
+			if first:
+				_autosave()
+			_open("journal", id)
+
+
+func _open(mode: String, focus := "") -> void:
+	_pause_for_ui()
+	desk.open_desk(mode, focus)
+
+
+func _pause_for_ui() -> void:
+	player.set_controls(false)
+	GameState.reading_case = true
+	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _resume() -> void:
+	GameState.reading_case = false
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	player.set_controls(true)
+	_autosave()
+	if _pending_scare != "":
+		var s := _pending_scare
+		_pending_scare = ""
+		_scare(s)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("journal") and _can_act():
+		get_viewport().set_input_as_handled()
+		_open("journal")
+	elif _seated and (event.is_action_pressed("interact") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+		get_viewport().set_input_as_handled()
+		_stand_up()
+
+
+# ------------------------------------------------------------ místo svědka
+func _sit(id: String) -> void:
+	_seated = true
+	player.set_controls(false)
+	_seat_cam = Camera3D.new()
+	_seat_cam.fov = GameState.fov
+	add_child(_seat_cam)
+	_seat_cam.global_transform = player.cam.global_transform
+	_seat_cam.current = true
+	var target: Transform3D = level.seat_eye
+	target = target.looking_at(level.seat_target, Vector3.UP)
+	var tw := create_tween().set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_seat_cam, "global_transform", target, 0.9)
+	await tw.finished
+	# skutečná kontrola výhledu: paprsek z výšky očí svědka k místu činu
+	var q := PhysicsRayQueryParameters3D.create(target.origin, level.seat_target)
+	q.collision_mask = 1
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	var blocked := not hit.is_empty() and Vector3(hit["position"]).distance_to(level.seat_target) > 0.3
+	report["seat_blocked"] = blocked
+	if blocked:
+		file.collect(id, file.ev(id)["room"], GameState.play_time)
+		level.evidence_nodes[id].collected = true
+		GameState.show_message("Z výšky očí svědka zakrývá místo činu paraván. Tvář ani postavu odtud nepoznáš. Výhled je zapsaný ve spise. (E – vstát)", 7.0)
+	else:
+		GameState.show_message("Odtud je na místo vidět. (E – vstát)", 5.0)
+	_autosave()
+
+
+func _stand_up() -> void:
+	if _seat_cam:
+		var tw := create_tween()
+		tw.tween_property(_seat_cam, "global_transform", player.cam.global_transform, 0.6)
+		await tw.finished
+		_seat_cam.queue_free()
+		_seat_cam = null
+	player.cam.current = true
+	_seated = false
+	player.set_controls(true)
+
+
+# ------------------------------------------------------------ průběh, události, uložení
+func _process(delta: float) -> void:
+	if not _ready_done:
+		return
+	file.play_time += delta if GameState.timing else 0.0
+	_save_t += delta
+	if _save_t > 20.0 and _can_act():
+		_save_t = 0.0
+		_autosave()
+	if _caption_t > 0.0:
+		_caption_t -= delta
+		if _caption_t <= 0.0:
+			_caption.text = ""
+	var role := level.role_at(player.global_position)
+	if role != _last_role:
+		_last_role = role
+		_entered(role)
+
+
+func _entered(role: String) -> void:
+	if role == "":
+		return
+	for dn: String in level.doors:
+		var d: HingedDoor = level.doors[dn]
+		if not d.locked and not file.opened_doors.has(dn) and d.key_item != "":
+			file.opened_doors[dn] = true
+	# druhá strašidelná situace: při prvním návratu na místo činu po poslechu oběti
+	if role == file.c["truth"]["place"] and file.has("diktafon") and not file.played_events.has("navrat"):
+		_queue_scare("navrat")
+
+
+func _on_case_changed() -> void:
+	if not _ready_done:
+		return
+	hud.case_status(file.found_evidence().size(), file.solved)
+	# první strašidelná situace: když hráč získá obě části rozhodného porovnání
+	var pairs := [["znak", "znaky"], ["veta", "rozdelovnik"], ["karta_vlastnik", "karta_predani"], ["hlaseni", "pas"], ["svedek", "vyhled"], ["alibi1", "alibi2"]]
+	for p: Array in pairs:
+		if file.has(p[0]) and file.has(p[1]) and not file.played_events.has("zvonek"):
+			_queue_scare("zvonek")
+
+
+func _queue_scare(id: String) -> void:
+	file.played_events[id] = true
+	if get_tree().paused:
+		_pending_scare = id      # počká, až hráč zavře zápisník
+	else:
+		_scare(id)
+
+
+func _scare(id: String) -> void:
+	var place: String = file.c["truth"]["place"]
+	var rect: Rect2 = level.room_rects[place]
+	var pos := Vector3(rect.get_center().x, 1.6, rect.get_center().y)
+	match id:
+		"zvonek":
+			# příprava: ztišení, pak zvonek z místnosti činu, který by neměl mít proud
+			await get_tree().create_timer(1.5).timeout
+			GameState.play_3d("nurse_bell", pos, -4.0 + GameState.horror * 2.0, 0.92, 6.0, 40.0)
+			_caption_show("Současnost – zvonek v místnosti „%s“" % file.room_name(place), "Krátké zazvonění. Linka je odpojená už léta.")
+			for l: Node in level.lights.values():
+				if (l as CeilingLight).is_on and rect.has_point(Vector2(l.global_position.x, l.global_position.z)):
+					(l as CeilingLight).kill()
+			if GameState.horror > 0:
+				hud.fx_scare(0.6)
+		"navrat":
+			await get_tree().create_timer(0.8).timeout
+			GameState.play_3d("door_slam", pos + Vector3(2, 0, 2), -6.0)
+			await get_tree().create_timer(0.7).timeout
+			GameState.play_3d("whisper", pos, -14.0 + GameState.horror * 3.0)
+			_caption_show("Současnost – šepot", "„…to jsem nebyl…“ Zvuk nevychází ze žádného přístroje.")
+			if GameState.horror > 0:
+				player.shake(0.4, 0.6)
+	_autosave()
+
+
+func _caption_show(source: String, text: String) -> void:
+	if not GameState.subtitles:
+		return
+	_caption.text = "[%s]  %s" % [source, text]
+	_caption_t = 6.0
+
+
+func _autosave() -> void:
+	if file == null or player == null:
+		return
+	file.player_pos = player.global_position
+	file.player_yaw = player.rotation.y
+	file.save()
+
+
+func _shelve() -> void:
+	_autosave()
+	CaseSession.archive_put(file.to_dict(), "rozpracovaný")
+	GameState.change_scene("res://scenes/main_menu.tscn")
+
+
+func _finished(action: String) -> void:
+	var d: Dictionary = file.to_dict()
+	CaseSession.archive_put(d, "uzavřený" if file.solved else "rozpracovaný")
+	if file.solved:
+		CaseFileScript.clear_save()
+	else:
+		_autosave()
+	get_tree().paused = false
+	match action:
+		"novy":
+			CaseMenu.open_new_on_menu = true
+			GameState.change_scene("res://scenes/main_menu.tscn")
+		_:
+			GameState.change_scene("res://scenes/main_menu.tscn")

@@ -23,6 +23,11 @@ func _ready() -> void:
 	_slider(audio, "Celková hlasitost", GameState.master_volume, 0.0, 1.0, 0.01, func(v: float) -> void: GameState.master_volume = v, "%d %%", 100.0)
 	_slider(audio, "Efekty a prostředí", GameState.sfx_volume, 0.0, 1.0, 0.01, func(v: float) -> void: GameState.sfx_volume = v, "%d %%", 100.0)
 	_slider(audio, "Hudba", GameState.music_volume, 0.0, 1.0, 0.01, func(v: float) -> void: GameState.music_volume = v, "%d %%", 100.0)
+	var acc := _page(tabs, "Přístupnost")
+	_check(acc, "Větší písmo v zápisníku a titulcích", GameState.text_large, func(v: bool) -> void: GameState.text_large = v)
+	_check(acc, "Titulky zvuků a hlasů (se zdrojem)", GameState.subtitles, func(v: bool) -> void: GameState.subtitles = v)
+	_check(acc, "Omezit blikání a pohyb kamery", GameState.calm_motion, func(v: bool) -> void: GameState.calm_motion = v)
+	_slider(acc, "Intenzita hororu (0 klidná – 2 silná)", float(GameState.horror), 0.0, 2.0, 1.0, func(v: float) -> void: GameState.horror = int(v), "%d")
 	var ctrl := _page(tabs, "Ovládání")
 	_slider(ctrl, "Citlivost myši", GameState.mouse_sensitivity, 0.2, 2.5, 0.01, func(v: float) -> void: GameState.mouse_sensitivity = v, "%.2f")
 	_check(ctrl, "Invertovat osu Y", GameState.invert_y, func(v: bool) -> void: GameState.invert_y = v)
@@ -30,7 +35,7 @@ func _ready() -> void:
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 40)
 	grid.add_theme_constant_override("v_separation", 6)
-	for r: Array in [["W A S D", "Pohyb"], ["Shift", "Běh"], ["Myš", "Rozhlížení"], ["E", "Interakce"], ["F", "Baterka"], ["Esc", "Pauza"]]:
+	for r: Array in [["W A S D", "Pohyb"], ["Shift", "Běh"], ["Myš", "Rozhlížení"], ["E", "Interakce"], ["F", "Baterka"], ["J", "Zápisník a spis"], ["Esc", "Pauza / zpět"]]:
 		var k := UITheme.label(r[0], 18, Color(0.9, 0.6, 0.5))
 		k.add_theme_font_override("font", load(UITheme.FONT_BOLD))
 		grid.add_child(k)

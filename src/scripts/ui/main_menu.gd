@@ -204,7 +204,7 @@ func _build_ui() -> void:
 	col.position = Vector2(110, 140)
 	col.add_theme_constant_override("separation", 4)
 	_root.add_child(col)
-	var pre := UITheme.label("EXPLORE   /   POSLEDNÍ SLUŽBA", 30, Color(0.7, 0.2, 0.16))
+	var pre := UITheme.label("EXPLORE   /   DETEKTIVNÍ SLUŽBA", 30, Color(0.7, 0.2, 0.16))
 	pre.add_theme_font_override("font", load(UITheme.FONT_TITLE))
 	col.add_child(pre)
 	var title_box := Control.new()
@@ -217,7 +217,7 @@ func _build_ui() -> void:
 	_title = UITheme.title_label("ABANDONED\nHOSPITAL", 108, Color(0.86, 0.86, 0.82))
 	_title.add_theme_constant_override("line_spacing", -22)
 	title_box.add_child(_title)
-	var tag := UITheme.label("03:10 podle lístku odvezli pacienta. Ve 03:17 ještě volal z lůžka.", 19, Color(0.62, 0.6, 0.56))
+	var tag := UITheme.label("Každá noc v této budově skončila jinak. Převezmi spis a zjisti, která.", 19, Color(0.62, 0.6, 0.56))
 	col.add_child(tag)
 	var line := ColorRect.new()
 	line.color = Color(0.7, 0.16, 0.12, 0.85)
@@ -229,7 +229,16 @@ func _build_ui() -> void:
 	_menu = VBoxContainer.new()
 	_menu.add_theme_constant_override("separation", 4)
 	col.add_child(_menu)
-	_menu.add_child(UITheme.button("Otevřít případ 104", _start))
+	var save := preload("res://scripts/cases/case_file.gd").load_save()
+	if not save.is_empty():
+		var sc: Dictionary = save["case"]
+		var lvn: String = CaseLibrary.LEVELS[int(sc["level"])]["name"]
+		_menu.add_child(UITheme.button("Pokračovat – %s (%s)" % [sc["title"], lvn], func() -> void:
+			CaseSession.pending_save = save
+			_start_scene("res://scenes/case_game.tscn")))
+	_menu.add_child(UITheme.button("Nový případ", _open_cases.bind("new")))
+	_menu.add_child(UITheme.button("Příběhový případ – Poslední služba", _start))
+	_menu.add_child(UITheme.button("Archiv spisů", _open_cases.bind("archive")))
 	_menu.add_child(UITheme.button("Nastavení", func() -> void: _show_side(SettingsPanel.new())))
 	_menu.add_child(UITheme.button("Jas", func() -> void: add_child(CalibrationScreen.new())))
 	_menu.add_child(UITheme.button("Autoři", func() -> void: _show_side(_credits_panel())))
@@ -256,6 +265,9 @@ func _build_ui() -> void:
 	tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_root.add_child(tip)
 	(_menu.get_child(0) as Button).grab_focus()
+	if CaseMenu.open_new_on_menu:
+		CaseMenu.open_new_on_menu = false
+		_open_cases.call_deferred("new")
 
 
 func _show_side(content: Control) -> void:
@@ -282,7 +294,26 @@ func _credits_panel() -> Control:
 
 
 func _start() -> void:
+	_start_scene("res://scenes/game.tscn")
+
+
+func _start_scene(path: String) -> void:
 	var tw := create_tween()
 	tw.tween_property(_music, "volume_db", -40.0, 0.8)
 	GameState.play_2d("door_slam", -10.0, 0.8)
-	GameState.change_scene("res://scenes/game.tscn")
+	GameState.change_scene(path)
+
+
+var _cases: CaseMenu
+
+
+func _open_cases(what: String) -> void:
+	if is_instance_valid(_cases):
+		_cases.queue_free()
+	_cases = CaseMenu.new()
+	_root.add_child(_cases)
+	_cases.closed.connect(func() -> void: (_menu.get_child(0) as Button).grab_focus())
+	if what == "archive":
+		_cases.show_archive()
+	else:
+		_cases.show_difficulty()

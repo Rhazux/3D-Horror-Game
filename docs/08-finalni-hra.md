@@ -16,7 +16,7 @@
 - Export: Godot 4.7.2, šablona `windows_release_x86_64`, preset **Windows Desktop** v `src/export_presets.cfg`.
 - Výstup: `Posledni-sluzba.exe` + sousední `Posledni-sluzba.pck` (data nejsou vložená do EXE). Balíček ZIP obsahuje i `SPUSTENI.txt` a licence.
 - Testy (`src/tests/`) se do exportu nedávají.
-- Spuštění exportu bylo ověřeno na Linuxu (Godot 4.7.2, načtení `Posledni-sluzba.pck` a start hlavního menu bez chyb skriptů). **Spuštění samotného `.exe` na Windows zatím ověřeno není** – čeká na první spuštění na autorově PC.
+- Spuštění exportu ověřeno na **Windows 11 na autorově notebooku (NVIDIA GeForce RTX 4060 Laptop GPU)**: `Posledni-sluzba.exe` se spustil, prošel menu, sestavil spis S33-AAAAZ-A a odehrál měřicí trasu. Na Linuxu ověřeno načtení `Posledni-sluzba.pck` bez chyb skriptů.
 
 ## Protokol zakončení (Nový případ)
 
@@ -31,6 +31,24 @@
 
 ## Výkon
 
-Měření v tomto vývojovém prostředí běží jen na **softwarovém rendereru** (Mesa llvmpipe, Vulkan 1.4) bez grafické karty. Takové číslo nevypovídá o FPS na autorově PC, proto ho neuvádím jako výsledek. Cíl 60 FPS při 1080p High a ověření v 1440p na sestavě Ryzen 7 9800X3D / RTX 5070 Ti / 32 GB **čeká na měření** release exportem na Windows.
+### Skutečné měření na Windows (release export)
 
-Co verze 0.8 dělá pro výkon: mapa nového případu má 5–8 místností 7,5 × 7,5 m (méně geometrie než příběhová nemocnice), zdi mají okluzní síť (`OccluderInstance3D`), stíny vrhají jen vybrané zářivky a jen ve vysoké kvalitě, objemová mlha a SDFGI jdou vypnout v nastavení, vzdálená světla mizí podle vzdálenosti. Generátor spisu trvá průměrně **1,3 ms na pokus** (1800 sestavení v testu pokrytí).
+Měřicí trasa je součástí hry: `Posledni-sluzba.exe -- --case-code=S33-AAAAZ-A --benchmark`. Hráč postupně stojí v rohu každé ze sedmi místností spisu a za 6 s se otočí dokola; zapisují se délky všech snímků do `benchmark.txt` v uživatelské složce hry. VSync se pro měření vypne.
+
+| Údaj | Hodnota |
+|---|---|
+| Počítač | notebook autora, Windows 11, **NVIDIA GeForce RTX 4060 Laptop GPU** |
+| Hra | release export 0.8-beta, Godot 4.7.2, Forward+ (Vulkan) |
+| Okno | 1628 × 900 (vnitřní měřítko 100 %) |
+| Nastavení | vysoká kvalita, globální osvětlení (SDFGI), odrazy, prach – vše zapnuto; VSync vypnut |
+| Snímků | 5939 |
+| Medián | **6,94 ms** (≈ 144 FPS) |
+| 95. percentil | **9,09 ms** |
+| 99. percentil | 10,00 ms |
+| Snímky nad 33,3 ms | **0** |
+| Nejhorší snímek | 11,26 ms (Služební vestibul – první snímky po načtení) |
+| Průměr | 141,3 FPS |
+
+Rozpočet pro 60 FPS je 16,67 ms – 95. percentil je s velkou rezervou pod ním. **Neměřeno:** 1920 × 1080 a 2560 × 1440 na sestavě Ryzen 7 9800X3D / RTX 5070 Ti (v této relaci nebyla k dispozici – připojený počítač je notebook s RTX 4060), příběhový případ a delší trasy s otevíráním dveří. Čísla ze softwarového rendereru ve vývojovém prostředí se jako výsledek neuvádějí.
+
+Co verze 0.8 dělá pro výkon: mapa nového případu má 5–8 místností 7,5 × 7,5 m, zdi mají okluzní síť (`OccluderInstance3D`), stíny vrhají jen vybrané zářivky a jen ve vysoké kvalitě, objemová mlha a SDFGI jdou vypnout v nastavení, vzdálená světla mizí podle vzdálenosti. Generátor spisu trvá průměrně **1,3 ms na pokus** (1800 sestavení v testu pokrytí).

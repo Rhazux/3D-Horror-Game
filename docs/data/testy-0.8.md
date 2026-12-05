@@ -2,7 +2,7 @@
 
 [Zpět na implementaci](../06-implementace.md)
 
-Prostředí: Linux, Godot 4.7.2 (headless pro logiku a průchody; Vulkan přes Mesa llvmpipe pro snímky). **Nejde o měření výkonu** – viz [Finální hra](../08-finalni-hra.md#výkon).
+Prostředí: Linux, Godot 4.7.2 (headless pro logiku a průchody; Vulkan přes Mesa llvmpipe pro snímky). Výkon byl změřen zvlášť release exportem na Windows 11 s RTX 4060 Laptop – viz [Finální hra](../08-finalni-hra.md#výkon) (medián 6,94 ms, p95 9,09 ms, 0 snímků nad 33,3 ms).
 
 ## Generátor a logika (`tests/case_generator_test.gd`)
 
@@ -47,5 +47,5 @@ Starší běh téže dvojice před zpřísněním pravidla slepých stop vybral 
 ## Co zatím chybí
 
 - Lidské průchody (délka, srozumitelnost nápovědy, čtení bez zvuku) – čekají na test s hráči.
-- Měření FPS na Windows a autorově sestavě.
+- Měření FPS ve 1080p a 1440p na sestavě s RTX 5070 Ti (změřeno jen okno 1628 × 900 na RTX 4060 Laptop).
 - Namluvené hlasy: výpovědi a hlášení jsou zatím jen přepisy s titulky; zvuk linky a pásky je pracovní (zvukový efekt, ne hlas).

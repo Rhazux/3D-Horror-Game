@@ -69,7 +69,7 @@ Hra má dva režimy.
 
 ## Spuštění
 
-Ve vydaném balíčku pro Windows x64 rozbal celý ZIP do jedné složky a spusť `Posledni-sluzba.exe`. Herní data `Posledni-sluzba.pck` mají být vedle programu.
+Ve vydaném balíčku pro Windows x64 (`Posledni-sluzba-0.8-beta-windows-x64.zip`, GitHub Releases) rozbal celý ZIP do jedné složky a spusť `Posledni-sluzba.exe`. Herní data `Posledni-sluzba.pck` mají být vedle programu. Ověřeno na Windows 11 (RTX 4060 Laptop: medián 6,9 ms na snímek, žádný snímek nad 33 ms – [měření](docs/08-finalni-hra.md#výkon)).
 
 Pro spuštění zdrojové verze v editoru použij tento postup.
 
@@ -124,7 +124,7 @@ Modely, textury a herní zvuky jsou již součástí projektu. Jejich zdrojové 
 4. [Grafika](docs/03-grafika.md)
 5. [Zvuky](docs/04-zvuky.md)
 6. [Hudba](docs/05-hudba.md)
-7. [Implementace](docs/06-implementace.md)
+7. [Implementace](docs/06-implementace.md) · [protokol testů 0.8](docs/data/testy-0.8.md) · [pokrytí knihovny případů](docs/data/pokryti_pripadu.csv)
 8. [Propagace](docs/07-propagace.md)
 9. [Finální hra](docs/08-finalni-hra.md)
 10. [Závěr](docs/09-zaver.md)

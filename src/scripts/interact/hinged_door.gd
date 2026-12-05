@@ -15,6 +15,8 @@ signal unlocked
 @export var key_item := ""
 @export var locked_message := "Zamčeno."
 @export var model := "door_leaf"
+## Klíč se po odemčení spotřebuje (příběh). Služební karta v samostatných případech ne.
+@export var consume_key := true
 ## Pokud je nastaveno, volá se místo běžné interakce (např. dveře s řetězem).
 var interact_override: Callable
 var prompt_override := ""
@@ -61,7 +63,8 @@ func interact(_player: Node) -> void:
 	if locked:
 		if key_item != "" and GameState.has_item(key_item):
 			locked = false
-			GameState.remove_item(key_item)
+			if consume_key:
+				GameState.remove_item(key_item)
 			GameState.play_3d("door_unlock", handle_pos(), -2.0)
 			GameState.show_message("Odemčeno.")
 			unlocked.emit()

@@ -88,6 +88,45 @@ Každá se spustí nejvýše jednou za hru. Velké jumpscary kombinují křik, �
 
 Napětí podporuje i „úroveň strachu“: po událostech hráč slyší tlukot srdce a obraz pulzuje (vinětace, odbarvení). Vše pozvolna odezní.
 
+## Nový případ (od verze 0.8)
+
+Hlavní volba menu je **Nový případ**. Hráč vybere obtížnost, převezme vygenerovaný a ověřený spis a vstoupí do nemocnice postavené právě pro tuto vraždu. **Příběhový případ – Poslední služba** zůstává samostatnou volbou se svým pevným příběhem pokoje 104; na jeho dohrání nezávisí žádná obtížnost.
+
+| Obtížnost | Podezřelí | Místnosti s vyšetřováním | Zavádějící linie | Odhad první služby | Co se mění |
+|---|---:|---:|---:|---|---|
+| Začátečník | 3 | 4 | 0 | 20–30 min | první konkrétní úkol v briefingu i v cíli, přehledné podklady |
+| Vyšetřovatel | 4 | 5 | 1 | 30–45 min | jedna okolnost ukazuje špatným směrem a má ve světě vysvětlení |
+| Specialista | 5 | 6 | 1 | 45–60 min | dvě nezávislé větve se doplňují, víc alibi |
+| Expert | 6 | 7 | 2 | 60–90 min | dvě slepé stopy, časovou osu a pořadí výslechů skládá hráč sám |
+
+Časy jsou odhady pro první lidský průchod – zatím nejsou změřené s hráči. Nic neběží na čas.
+
+### Průchod hráče
+
+1. **Výběr obtížnosti** – kliknutí jen mění náhled; přístupnost (titulky se zdrojem, větší písmo, klidný režim) se nastavuje zvlášť.
+2. **Převzetí spisu** – titulní list s kódem spisu, obětí, důvodem znovuotevření, známou větou, otevřenou otázkou a orientační mapou známé části budovy. Tlačítka *Přehrát hlášení*, *Přečíst přepis*, *Vstoupit do nemocnice*, *Zpět*. Opakované otevření náhledu ukáže stejný spis.
+3. **Vstup** – hráč stojí ve služebním vestibulu, dívá se na dveře s cedulí první místnosti.
+4. **Vyšetřování** – dokumenty a fotografie (lze obrátit list), záznamy (přepis vždy čitelný), vzorek z místa činu (odběrová sada, porovnání na terminálu), místo svědka (hráč si sedne a sám ověří, co je odtud vidět), služební linka (výslechy, předložení podkladu otevře navazující otázku), souvislosti (dva podklady vedle sebe: podporuje / odporuje / nejasné), časová osa, vlastní poznámky.
+5. **Závěr** – na laboratorním terminálu: kdo, kde, v jakém intervalu, o jaký spor šlo, a aspoň dva podklady z různých pramenů. Hra hodnotí jen to, co hráč skutečně našel: chybný pokus ukáže podklad, kterému odporuje, nebo řekne, která souvislost chybí. Postupné zkoušení jmen nefunguje jako věštírna – bez úplné sestavy podkladů neprojde ani správné jméno.
+6. **Další služba** – po uzavření krátké vyprávění noci a lidský následek, pak *Nový případ*, *Zobrazit spis*, *Návrat na oddělení*. Archiv spisů vede rozpracované i uzavřené případy, hráčovy poznámky a kódy pro opakování.
+
+### Šest dramatických rodin
+
+| Rodina | Otázka, kterou se hráč učí klást | Varianta 1 – způsob usvědčení | Varianta 2 – způsob usvědčení |
+|---|---|---|---|
+| Poslední políčko | Koho lze na špatném snímku vyloučit a komu věříme, že byl jinde? | znak na snímku + alibi | vyvrácený svědek (výhled) |
+| Hlas po zavírací době | Slyšel svědek člověka mluvit, nebo dřívější hlas? | oprava času (přehrávka) | vyloučení alibi |
+| Jméno pod sklem | Kdo při neveřejném převzetí jednal za koho? | držitel přenosného předmětu | vyloučení alibi |
+| Prázdné místo ve sboru | Co mohl svědek ze svého místa opravdu vidět? | vyvrácený svědek (výhled) | znak na oděvu + alibi |
+| Dvě cesty vozíku | Cestoval nemocnicí člověk, nebo jen předmět s jeho jménem? | držitel jmenovky | vyloučení alibi |
+| Nedělní vydání | Kdo mohl znát jedinou větu z konkrétního vydání? | znalost textu + alibi | znak (rukopis) + alibi |
+
+Každá varianta má vlastní oběť, rozhodný rozpor, vztah pachatele k oběti a lidský následek. Skutečné místo činu, interval, spor, obsazení i pachatel se losují. Slepé stopy mají dvě podoby téže podezřelé okolnosti – „zamlčená návštěva“ jednou kvůli nepředanému dokumentu, podruhé kvůli ochraně blízkého člověka – plus krev s nevinným původem a starou výhrůžku. Hráč se tak učí, že „kdo lže, nemusel vraždit“.
+
+### Čtyři dispozice nemocnice
+
+Osový trakt, Dvě křídla, Uzavřený okruh a Centrální hala (podle návrhu `Mapy/Pudorysy.json`). Vestibul (vstup), recepce, místo ohledání, sesterna a laboratoř jsou vždy; archiv, technické zázemí a konzultační sál přibývají s obtížností. Laboratoř se otevírá služební kartou z recepce, archiv opisem klíče z místa ohledání. Každá rodina je propojená se třemi dispozicemi.
+
 ## Herní data
 
 - [Předměty, zařízení, poznámky a události (CSV)](data/predmety_a_udalosti.csv)

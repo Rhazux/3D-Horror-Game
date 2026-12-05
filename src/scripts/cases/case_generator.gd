@@ -321,8 +321,8 @@ static func build_case(level: int, seed_v: int, attempt: int) -> Dictionary:
 					_fmt(var_["sight"], {"named": pmap[named]["name"]}),
 					"Svědek byl ten večer usazen na označeném místě. Židle stojí na stejném místě dodnes.",
 					"svedek", [{"t": "named", "person": named, "refuted_by": "vyhled"}], {"lines": [_fmt(var_["sight"], {"named": pmap[named]["name"]})]})
-				_add(ev, "vyhled", "seat", "O", "Místo svědka",
-					"Z výšky očí svědka na označené židli: místo činu zakrývá stojan. Vidět je jen horní hrana a odraz ve skle – tvář ani postavu odtud rozpoznat nelze.",
+				_add(ev, "vyhled", "seat", place, "Místo svědka",
+					"Z výšky očí svědka na označené židli zakrývá místo činu paraván s plátnem. Vidět je jen jeho horní hrana a stín nad ní – tvář ani postavu odtud rozpoznat nelze.",
 					"Ověřeno vlastním pohledem z místa svědka. Jmenovité určení z této pozice není možné.",
 					"vlastni_pohled", [])
 			if with_mark.size() <= 1 or alibi_texts.size() < 2:

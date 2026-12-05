@@ -27,13 +27,17 @@ func _init(l: HospitalLevel) -> void:
 
 
 var glows := 0
+## Volitelně jiné místnosti a otvory (samostatné případy staví mapu z mřížky).
+var rooms_override: Dictionary = {}
+var openings_override: Array = []
+var corridors: Array = ["corrA", "corrB", "lobby"]
 
 
 func run(room_ids: Array) -> void:
 	_collect(level)
 	for id: String in room_ids:
-		var r: Array = HospitalLevel.ROOMS[id]
-		var corridor: bool = id in ["corrA", "corrB", "lobby"]
+		var r: Array = rooms_override[id] if not rooms_override.is_empty() else HospitalLevel.ROOMS[id]
+		var corridor: bool = id in corridors
 		for side in _sides(r):
 			_wall_side(id, side, corridor)
 		_ceiling(id, r, corridor)
@@ -101,7 +105,7 @@ func _sides(r: Array) -> Array:
 
 func _openings_on(side: Dictionary) -> Array:
 	var out := []
-	for o: Array in HospitalLevel.OPENINGS:
+	for o: Array in (openings_override if not rooms_override.is_empty() else HospitalLevel.OPENINGS):
 		if o[0] != side["axis"]:
 			continue
 		var oline: float = o[2] if side["axis"] == "x" else o[1]

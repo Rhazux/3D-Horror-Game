@@ -7,7 +7,7 @@ extends HospitalLevel
 
 const Lib := preload("res://scripts/cases/case_library.gd")
 const Evidence := preload("res://scripts/cases/case_evidence.gd")
-const C := 9.0                  # rozměr buňky (místnosti) v metrech
+const C := 7.5                  # rozměr buňky (místnosti) v metrech
 const DOOR_W := 1.2
 const BACK := 0.13              # odstup zadní strany nábytku od osy zdi
 
@@ -36,7 +36,7 @@ func build_async(progress: Callable, menu_mode: bool = false) -> void:
 	var steps := [["Osvětlení a ovzduší", _environment], ["Zdi a podlahy traktu", _case_shell],
 		["Dveře a značení", _case_doors], ["Okna", _case_windows], ["Světla", _case_lights],
 		["Vybavení místností", _case_furnish], ["Rozmístění stop", _case_evidence],
-		["Detaily", _case_decals]]
+		["Nepořádek a stopy času", _case_clutter], ["Detaily", _case_decals], ["Vybavení stěn a stropů", _case_details]]
 	for i in steps.size():
 		progress.call(float(i) / steps.size(), steps[i][0])
 		(steps[i][1] as Callable).call()
@@ -167,8 +167,11 @@ func _edge(r: String, cell: Vector2i, d: Vector2i, other: String) -> void:
 	var pos := other if (d.x > 0 or d.y > 0) else r
 	var openings := []
 	var lk := _link(r, other) if other != "" else []
+	var axis := "x" if along_x else "z"
+	var mid0 := (a + b) * 0.5
 	if not lk.is_empty():
 		openings.append({"at": C * 0.5, "w": DOOR_W, "top": 2.25})
+		case_openings.append([axis, mid0.x, mid0.y, DOOR_W, 0.0, 2.25])
 	var exterior := other == ""
 	if exterior and not along_x:
 		pass
@@ -177,6 +180,7 @@ func _edge(r: String, cell: Vector2i, d: Vector2i, other: String) -> void:
 		var win_at := C * 0.5
 		if r != "V":
 			openings.append({"at": win_at, "w": 1.6, "bottom": 0.95, "top": 2.35, "window": true})
+			case_openings.append([axis, mid0.x, mid0.y, 1.6, 0.95, 2.35])
 	wall(a, b, openings, [_room_wall_mat(neg), _room_wall_mat(pos)], [false, false])
 	var mid := (a + b) * 0.5
 	if not lk.is_empty():
@@ -190,6 +194,7 @@ func _edge(r: String, cell: Vector2i, d: Vector2i, other: String) -> void:
 
 
 var _door_record := []
+var case_openings := []
 var _window_record := []
 
 
@@ -203,10 +208,12 @@ func _case_doors() -> void:
 		var locked := need != ""
 		var msg := "Zamčeno. Potřebuješ: %s." % Lib.ITEM_NAMES.get(need, need) if locked else "Zamčeno."
 		var dname := "%s_%s" % [lk[0], lk[1]]
+		var hd: HingedDoor
 		if along_x:
-			_door(dname, dp + Vector3(-0.535, 0, 0), 0, 90 if i % 2 == 0 else -90, locked, need, msg)
+			hd = _door(dname, dp + Vector3(-0.535, 0, 0), 0, 90 if i % 2 == 0 else -90, locked, need, msg)
 		else:
-			_door(dname, dp + Vector3(0, 0, -0.535), -90, -90 if i % 2 == 0 else 90, locked, need, msg)
+			hd = _door(dname, dp + Vector3(0, 0, -0.535), -90, -90 if i % 2 == 0 else 90, locked, need, msg)
+		hd.consume_key = false
 		# cedule nad dveřmi z obou stran: název místnosti, do které dveře vedou
 		var neg: String = rec[3]
 		var pos: String = rec[4]
@@ -405,6 +412,8 @@ func _floor_spot(role: String, size := 0.6) -> Vector3:
 
 func _case_furnish() -> void:
 	var fam: String = case_data["family"]
+	if case_data["mechanism"] == "vyhled":
+		_sight_setup(case_data["truth"]["place"])
 	for r: String in case_data["roles"]:
 		match r:
 			"V":
@@ -486,8 +495,6 @@ func _furnish_scene(r: String, fam: String) -> void:
 			_against_wall(r, "table_low", 2, 0.5, true)
 			_against_wall(r, "sideboard", 1, 0.6, true)
 			_center(r, "chair", Vector2(1.2, -0.8), 200.0)
-	if case_data["mechanism"] == "vyhled":
-		_sight_setup(r)
 
 
 ## Místo svědka: židle, cíl (výklenek) a paraván, který výhled skutečně zakrývá.
@@ -495,8 +502,8 @@ func _sight_setup(r: String) -> void:
 	var rect: Rect2 = room_rects[r]
 	var cx := rect.get_center().x
 	var cz := rect.get_center().y
-	var seat := Vector3(cx - 3.0, 0, cz + 2.6)
-	var target := Vector3(cx + 2.6, 0, cz - 2.4)
+	var seat := Vector3(cx - 2.5, 0, cz + 2.2)
+	var target := Vector3(cx + 2.2, 0, cz - 2.0)
 	var dir := (target - seat).normalized()
 	var mid := seat.lerp(target, 0.55)
 	# odstranit blokace, které by kolidovaly (sedačka svědka má přednost)
@@ -583,11 +590,62 @@ func _wall_spot(role: String, w: float, d: float, wall_mounted := false) -> Arra
 		var fd := d if side < 2 else w
 		var fp := Rect2(pos.x - fw * 0.5 - 0.02, pos.z - fd * 0.5 - 0.02, fw + 0.04, fd + 0.04)
 		var ok := _free(role, fp) if not wall_mounted else _free_wall(role, fp)
+		# před předmětem musí zůstat volné místo, kde hráč stojí (1 m)
+		var facing := Vector3(sin(deg_to_rad(rot)), 0, cos(deg_to_rad(rot)))
+		var front_c := pos + facing * (d * 0.5 + 0.55)
+		var fw2 := 0.8 if side < 2 else 1.0
+		var fd2 := 1.0 if side < 2 else 0.8
+		var front := Rect2(front_c.x - fw2 * 0.5, front_c.z - fd2 * 0.5, fw2, fd2)
+		ok = ok and _free(role, front)
 		if ok and not _window_hit(role, fp, 2.0):
-			_blocked[role].append(fp)
+			if not wall_mounted:
+				_blocked[role].append(fp)
+			_blocked[role].append(front)
 			return [pos, rot]
 	build_log.append("Málo místa u zdi v %s" % role)
 	return [Vector3(rect.get_center().x, 0, rect.get_center().y), 0.0]
+
+
+## Drobnosti v prostoru: krabice, převržené židle, papíry, suť, střepy.
+func _case_clutter() -> void:
+	for r: String in case_data["roles"]:
+		var n := 4 if r in ["V", "R"] else 6
+		for i in n:
+			var kind := _rng.randi() % 6
+			match kind:
+				0:
+					var p := _floor_spot(r, 0.6)
+					Props.spawn(self, "cardboard_box", p, _rng.randf_range(0, 360))
+				1:
+					var p := _floor_spot(r, 0.7)
+					Props.spawn(self, "chair", p + Vector3(0, 0.28, 0), _rng.randf_range(0, 360), true, {}, Vector3(-90, 0, 0))
+				2:
+					var p := _floor_spot(r, 0.9)
+					Props.spawn(self, "debris_pile", p, _rng.randf_range(0, 360), false)
+				3:
+					var p := _floor_spot(r, 0.8)
+					Props.spawn(self, "broken_glass", p, _rng.randf_range(0, 360), false)
+				4:
+					var p := _floor_spot(r, 0.5)
+					for k in 3:
+						Geo.paper(self, p + Vector3(_rng.randf_range(-0.25, 0.25), 0.004 + k * 0.002, _rng.randf_range(-0.25, 0.25)), _rng.randf_range(0, 360), ["paper_a.png", "paper_b.png"][k % 2], 0.22)
+				_:
+					var p := _floor_spot(r, 0.5)
+					Props.spawn(self, "trash_bin", p, _rng.randf_range(0, 360))
+
+
+## Vypínače, zásuvky, hasicí přístroje, nástěnky, mřížky, hlásiče, skvrny – stejný
+## mechanismus jako v příběhové nemocnici (s kontrolou kolizí každého kusu).
+func _case_details() -> void:
+	var d := LevelDetails.new(self)
+	for r: String in case_data["roles"]:
+		var rect: Rect2 = room_rects[r]
+		d.rooms_override[r] = [rect.position.x, rect.position.y, rect.end.x, rect.end.y]
+	d.openings_override = case_openings
+	d.corridors = ["V"]
+	d.rng.seed = int(case_data["seed"])
+	d.run(case_data["roles"])
+	build_log.append("Detaily: %d vloženo, %d přeskočeno" % [d.placed, d.skipped])
 
 
 func _case_decals() -> void:

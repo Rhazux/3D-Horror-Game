@@ -212,6 +212,8 @@ func _can_act() -> bool:
 
 func _on_used(id: String) -> void:
 	if not _can_act():
+		if OS.is_debug_build():
+			print_verbose("Stopa %s nepoužita: ovládání %s, pauza %s, sedí %s" % [id, player.controls_enabled, get_tree().paused, _seated])
 		return
 	var e: Dictionary = file.ev(id)
 	var node = level.evidence_nodes[id]
@@ -239,7 +241,6 @@ func _on_used(id: String) -> void:
 				GameState.play_3d("tape_start", node.global_position, -6.0)
 				var lines: Array = e.get("lines", [String(e["front"])])
 				_caption_show("Záznam – " + String(e["title"]), String(lines[0]).left(220))
-				await get_tree().create_timer(1.2).timeout
 			else:
 				GameState.play_2d("paper", -10.0)
 			if first:

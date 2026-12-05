@@ -5,9 +5,10 @@
 ## Pravidla pro zvuky
 
 - Zvuky jsou **prostorové** (AudioStreamPlayer3D), aby hráč poznal směr, odkud přicházejí.
-- Pokud je mezi hráčem a zdrojem zeď, zvuk se ztiší a ztlumí se výšky (jednoduchá **okluze** – `scripts/events/occluded_audio.gd`). Kroky ze sesterny tak opravdu zní „zpoza zdi“.
+- Pokud je mezi hráčem a zdrojem zeď, zvuk se ztiší a ztlumí se výšky (jednoduchá **okluze** – `scripts/events/occluded_audio.gd`). Kroky nebo zvonek z jiné místnosti tak opravdu zní „zpoza zdi“.
 - Sběrnice (Audio bus): `Master` (kompresor), `SFX` (dozvuk místnosti), `Ambient`, `Music`.
-- Výrazným motivem je **nemocniční zvonek** s vlastním bateriovým napájením.
+- Výrazným motivem je **nemocniční zvonek**: dávno odpojená linka, která zazvoní, když hráč najde rozhodné porovnání.
+- Hlášení, záznamy a výslechy mají vždy čitelný přepis, s titulky se zobrazí i zdroj zvuku.
 - Celkovou hlasitost lze upravit v nastavení.
 
 ## Tvorba
@@ -30,27 +31,31 @@ Všechny zvuky jsou **syntetizované** skriptem `assets-raw/sounds/generate_soun
 | stinger, dech, klepání, kroky duchů | efekty pro hororové události |
 | smyčky | vítr za okny, hluboký drone, brum rozvaděče, bzučení zářivky |
 
-### Nové zvuky ve verzi 2
+### Další zvuky
 
 | Zvuk | Jak vzniká |
 |---|---|
 | kroky po dlažbě (4 varianty) | ostré klapnutí podpatku + krátký kovový dozvuk; hra pozná povrch podlahy (dlažba, linoleum, beton, dřevo) |
-| křik (jumpscare) | pilovitý signál s rychle stoupající výškou přes 4 formantové rezonátory, zkreslení `tanh` |
-| úder (jumpscare) | velmi hluboký sinus (42 Hz) + šum + „whoosh“ |
 | šepot | neznělý šum přes měnící se formanty samohlásek (slabiky) |
 | tlukot srdce, zrychlený dech | smyčky, jejich hlasitost řídí „úroveň strachu“ |
-| generátor | zatažení za šňůru, kašlání motoru, start a běh (impulzy válců + brum 50 Hz) |
-| řetěz | prasknutí ocele, padající články |
-| číselný zámek | pípnutí, potvrzení, chyba |
-| márnice | vysouvání boxu (kolečka + skřípění), šustění prostěradla |
-| telefon | starý zvonkový telefon (kladívko + dva zvonky) |
+| terminál | pípnutí kláves, potvrzení a chyba při porovnání vzorků |
+| telefon | starý zvonkový telefon služební linky (kladívko + dva zvonky) |
 | bouřka (v0.6) | tři hromy – blízký s ostrým práskem a dva vzdálené dunivé s ozvěnami; přichází se zpožděním po blesku |
 | déšť (v0.6) | smyčka deště bubnujícího do oken (šum + jednotlivé kapky + voda v okapu), u každého okna prostorově |
 | jiskření (v0.6) | praskavé elektrické výboje z utržených a rozbitých zářivek |
-| další | invalidní vozík, vrzání operační lampy, zhasnutí baterky, poryv větru, zvuk menu |
+| další | zhasnutí baterky, poryv větru, zvuk menu |
 
-### Zvuky případu Poslední služba
+### Zvuky vyšetřování
 
-Při odběru zazní šelest obálky a cvaknutí uzávěru (`sample_seal.wav`). Záznamník v sesterně při prvním prohlédnutí přehraje rozběh pásku, šum a zvuk mechanismu (`tape_start.wav`). Novákův rozhovor je zpřístupněn textovým přepisem v zápisníku. Obě zvukové stopy reprodukuje generátor `assets-raw/sounds/investigation_sounds.py`.
+| Situace | Zvuk |
+| --- | --- |
+| odběr vzorku | šelest obálky a cvaknutí uzávěru (`sample_seal.wav`) |
+| záznam / diktafon | rozběh pásku, šum a mechanismus (`tape_start.wav`), text v deníku |
+| obrácení listu, deník | šustění papíru (`paper`, `sheet_rustle`) |
+| služební linka | zvonění telefonu (`phone_ring`) |
+| laboratorní terminál | pípnutí, shoda, neshoda (`keypad_beep`, `keypad_ok`, `keypad_err`) |
+| strašidelné situace | zvonek z místa činu (`nurse_bell`), bouchnutí dveří a šepot (`door_slam`, `whisper`) |
+
+Zvuky vyšetřování vytváří `assets-raw/sounds/investigation_sounds.py`. Generátor obsahuje i zvuky z dřívějšího pevného příběhu (generátor, řetěz, márnice, křik), které se v případech nepoužívají.
 
 Hrubé (nekomprimované) verze smyček se ukládají do `assets-raw/sounds/wav/` (není v Gitu – lze znovu vygenerovat), finální assety do `src/assets/sounds/` (krátké efekty WAV, smyčky OGG Vorbis).

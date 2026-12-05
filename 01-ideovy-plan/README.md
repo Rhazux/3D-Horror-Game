@@ -4,58 +4,51 @@
 
 ## Formální název projektu
 
-**Explore Abandoned Hospital**. Daniel Verner, 2026, VOŠ, SPŠ a SOŠ Varnsdorf. Hlavní režim **Nový případ** nabízí opakovaně hratelné vyšetřování, kapitola **Poslední služba** sleduje pevný případ pokoje 104.
+**Odložené spisy**. Daniel Verner, 2026, VOŠ, SPŠ a SOŠ Varnsdorf. Do verze 0.8 vznikal projekt pod pracovním názvem *Explore Abandoned Hospital* s jediným pevným příběhem. Od verze 0.9 je hra celá postavená na opakovaně hratelných, generovaných případech.
 
 ## Marketingový úvodník
 
-Každou noc v této budově skončil něčí život jinak. Převezmi spis, vyber si, jak těžkou službu zvládneš, a vstup do opuštěné nemocnice, kde na tebe čeká fotografie, která neukazuje tvář, hlas, který zazněl pozdě, nebo svědek, který ze svého místa nemohl vidět to, co přísahal. Nikdo ti neřekne, kdo lže. Řeknou ti to papíry, pásky a tvoje vlastní oči. A až spis podepíšeš, někdo konečně dostane dopis, jméno nebo omluvu, na kterou čekal léta.
+Každou noc v této budově skončil něčí život jinak. Na oddělení znovuotevřených spisů leží desky, které nikdo nedořešil: redaktor, který zemřel večer před vydáním, vedoucí příjmu, jejíž hlas zazněl ze špatné linky, nebo svědek, který přísahal, že ze své židle všechno viděl. Převezmi spis, vyber si, jak těžkou službu zvládneš, a vstup do opuštěné nemocnice sv. Anny.
 
-V 03:10 měl pacient Josef Novák odjet z interny. O sedm minut později někdo na jeho lůžku stiskl tlačítko hovoru. Dnes je nemocnice sv. Anny prázdná. Rodina má ráno převzít úmrtní spis a požádala tě, abys zjistil, co se na pokoji 104 skutečně stalo. V přítmí recepce najdeš lístek s iniciálami sestry. Jenže někdo už před tebou rozhodl, kam máš jít a koho máš podezírat.
-
-Vezmi baterku a odběrovou sadu. Za dveřmi oddělení B leží původní rozpis noční služby. Jestli ho vyneseš ven, může po letech změnit víc než jediný úmrtní list.
+Nikdo ti neřekne, kdo lže. Řeknou ti to papíry, pásky, vzorky a tvoje vlastní oči. Každá fotka podezřelého ve tvém deníku čeká na razítko. Až závěr podepíšeš, někdo po letech konečně dostane jméno, dopis nebo omluvu. A na stole už leží další spis, který bude úplně jiný.
 
 ## Popis hry
 
-**Nový případ (od verze 0.8).** Hráč vybere jednu ze čtyř obtížností (3–6 podezřelých, 4–7 místností, 0–2 zavádějící linie). Hra sestaví spis z knihovny šesti dramatických rodin, ověří, že je z dosažitelných stop řešitelný jediným způsobem, a postaví pro něj nemocnici v jedné ze čtyř dispozic. Hráč čte briefing, vstoupí do vestibulu a vyšetřuje: obrací listy, poslouchá záznamy, odebírá vzorek, ověřuje výhled z místa svědka, vyslýchá přes služební linku a na terminálu podepíše závěr se dvěma nezávislými podklady. Další spis je jiná vražda s jiným rozhodným rozporem a jiným způsobem usvědčení.
+Hráč v menu zvolí **Nový případ** a jednu ze čtyř obtížností (3–6 podezřelých, 4–7 místností, 0–2 zavádějící linie). Hra sestaví spis z knihovny šesti dramatických rodin, každá má dvě dějové varianty. Ověří, že je spis z dosažitelných stop řešitelný jediným způsobem, a postaví pro něj nemocnici v jedné ze čtyř dispozic s místnostmi zařízenými podle příběhu.
 
-**Příběhový případ – Poslední služba:**
-
-V 3D hororu pro jednoho hráče budu spojovat průzkum, vyšetřování a návrat do známých míst za změněného světla. V nemocnici hráč řeší dvě konkrétní věci. Obnovuje proud, aby mohl otevřít východ, a shromažďuje důkazy o poslední noci bývalého vrátného Josefa Nováka. Odchodu s vyřešeným případem předchází podepsání závěru v počítači vyšetřovny.
-
-| Místo | Co v něm hráč dělá |
+| Fáze | Co hráč dělá |
 | --- | --- |
-| Recepce, pokoje interny | Porovná první verzi událostí se stopami u lůžka a najde klíč od sesterny. |
-| Sesterna a vyšetřovna | Získá přepis posledního hovoru, rozluští kód, opraví napájení a na terminálu porovná vzorky. |
-| Kancelář primáře a údržba | Prohlédne pracovní podklady k převozu a otevře si přístup na oddělení B. |
-| Kartotéka oddělení B, márnice a technická místnost | Zajistí další vzorek, spojí výpověď se starším případem a ověří pohyb noční směny. Spuštěním generátoru zprovozní východ. |
+| Spisová složka | Přečte oběť, hlášení služby, důvod znovuotevření a otevřenou otázku a uvidí nákres známých místností. |
+| Nemocnice | S baterkou prohledává recepci, místo činu, sesternu, laboratoř a podle obtížnosti i archiv, technické zázemí a konzultační sál. Obrací listy, pouští záznamy, odebírá vzorky a ověřuje výhled z místa svědka. |
+| Výslechy | Přes služební linku vyslýchá pamětníky a předkládá jim nalezené podklady. |
+| Vyšetřovací deník | Třídí podezřelé (razítka PODEZŘELÝ / VYLOUČEN), důkazy, časovou osu a souvislosti. Může si vzít třístupňovou nápovědu. |
+| Laboratorní terminál | Porovná vzorky s kartotékou a podepíše závěr: kdo, kde, kdy a o jaký spor šlo, doložený aspoň dvěma podklady z různých pramenů. |
 
-Hráč ovládá pohyb přes WASD, sprint přes Shift, baterku přes F a světové interakce přes E. Zápisník s důkazy otevře klávesou J. Pro každý závěr v rekonstrukci vybere dva různé nálezy. Chybný pokus umožní přehodnotit teorii bez ztráty důkazů. U východu si může zvolit i dřívější konec s neuzavřeným případem.
-
-Říjnový návrh začínal čtyřmi propojenými prostory, klíčem a pojistkou. V betaverzi je mapa rozdělena do patnácti prostorů včetně obou chodeb. Rozšíření příběhu využívá dosavadní místnosti. Nové průchody s lidmi změří čas potřebný pro přečtení, porovnání a vlastní úsudek.
+Hráč ovládá pohyb přes WASD, sprint přes Shift, baterku přes F a interakce přes E. Deník otevře klávesou J. Chybný závěr hra vrátí s odkazem na podklad, kterému odporuje, a důkazy zůstávají. Spis jde kdykoli odložit do archivu a později dohrát, případně zahrát znovu podle kódu.
 
 ## Popis audiovizuálu
 
-Přes dveře a zašlý nemocniční nábytek povedou hráče čitelné názvy místností. Zelenošedé stěny a studené světlo oddělení doplní papír průpisových formulářů, modrý inkoust a světlo starého laboratorního terminálu. Důkazy mají v zápisníku plný čitelný přepis. Hráč může identifikovat profil i bez spoléhání na barvu.
+Zašlá nemocnice se zelenošedými stěnami, studeným světlem zářivek a baterkou je kontrastem k teplému papíru spisů. Rozhraní působí jako fyzické předměty na stole vyšetřovatele: manilová spisová složka, kožený deník s barevnými záložkami, polaroidy s lepicí páskou, razítka a strojopis, zelený CRT terminál v laboratoři. Nadpisy jsou výrazné (Anton), text čitelný (Crimson Text), důkazy mají plný přepis a nic nespoléhá jen na barvu.
 
-Ústředním zvukem je pacientský zvonek. Podle jeho směru hráč hledá lůžko. Později ho prostorové kroky, déšť u oken a rozbíhající se generátor vedou přes stejné místo za jiných podmínek. Přepis posledního hovoru nese přesný čas i obě repliky potřebné k řešení.
+Zvuk drží napětí bez lekaček na každém kroku: prostorové kroky, praskání zářivek, déšť u oken, telefonní linka, zvonek. Kdo chce klidnější hru, zapne v přístupnosti klidný režim (méně blikání a lekaček).
 
 ## Chystané použité technologie
 
 | Technologie | Využití |
 | --- | --- |
-| Godot 4, GDScript | Hra pro Windows, pohyb a kolize, světla, zvuk, evidence, laboratorní rozhraní a závěry, generátor a řešič případů, stavba mapy podle spisu. |
-| Blender a Python | Modely nábytku, ducha a vyšetřovacích rekvizit. |
-| Python s Pillow, NumPy a SciPy | Tvorba tiskovin a materiálů prostředí, příprava zvuků. |
+| Godot 4, GDScript | Hra pro Windows, generátor a řešič případů, stavba mapy podle spisu, pohyb, světla, zvuk, deník, terminál, ukládání. |
+| Blender a Python | Modely nemocnice, nábytku a důkazů. |
+| Python s Pillow, NumPy a SciPy | Textury, tiskoviny, grafika deníku a spisové složky, zvuky a hudba. |
 | Git a GitHub | Historie projektu, verzování zdrojů a školní dokumentace. |
 
 ## Dvě hypotézy
 
-Test proběhne s deseti lidmi, kteří tuto verzi ještě nehráli, na exportované hře pro Windows se zapnutým zvukem. Pozorovatel zapisuje čas od převzetí ovládání po podepsání závěru (čtení se počítá), použité nápovědy a odpovědi na otázky níže.
+Test proběhne s deseti lidmi, kteří hru ještě nehráli, na exportované hře pro Windows se zapnutým zvukem. Pozorovatel zapisuje čas od převzetí spisu po podepsání závěru (čtení se počítá), použité nápovědy a odpovědi na otázky níže.
 
 | Hypotéza | Jak ji po vydání ověřím |
 | --- | --- |
 | **1. Alespoň 7 z 10 hráčů při prvním průchodu ohodnotí napětí známkou 4 nebo 5 na pětibodové škále.** | Po skončení otázka „Jak silné napětí jsi při hraní cítil?“ (1 = žádné, 5 = velmi silné). Spočítám odpovědi 4 a 5. |
-| **2. Alespoň 7 z 10 hráčů na obtížnosti Vyšetřovatel uzavře dva po sobě jdoucí nové případy a u druhého vlastními slovy vysvětlí, proč by postup, který fungoval u prvního, vedl k chybnému závěru.** | Hráč odehraje dva spisy za sebou. Po druhém odpoví na otázku „Co bylo u druhého případu jinak než u prvního?“. Uznám odpověď, která jmenuje rozhodný rozpor (např. „tady hlas pocházel z přehrávky“, „tady svědek ze židle neviděl“). Hra kód obou spisů zaznamená v archivu. |
+| **2. Alespoň 7 z 10 hráčů na obtížnosti Vyšetřovatel uzavře dva po sobě jdoucí spisy a u druhého vlastními slovy vysvětlí, proč by postup, který fungoval u prvního, vedl k chybnému závěru.** | Hráč odehraje dva spisy za sebou. Po druhém odpoví na otázku „Co bylo u druhého případu jinak než u prvního?“. Uznám odpověď, která jmenuje rozhodný rozpor (např. „tady hlas pocházel z přehrávky“, „tady svědek ze židle neviděl“). Kódy obou spisů hra zaznamená v archivu. |
 
 Hypotéza platí při dosažení uvedeného počtu. Výsledky lidských testů zatím čekají na vyplnění.
 

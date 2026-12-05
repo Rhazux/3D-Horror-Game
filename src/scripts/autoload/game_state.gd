@@ -60,6 +60,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_setup_audio_buses()
 	_setup_fade()
+	_migrate_user_data()
 	load_settings()
 	apply_settings()
 
@@ -320,3 +321,17 @@ func change_scene(path: String) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	fade_to(0.0, 1.2)
+
+
+## Do verze 0.9 se hra jmenovala „Explore Abandoned Hospital“ a ukládala do jiné složky.
+## Při prvním spuštění pod novým názvem přeneseme nastavení, rozehraný spis, archiv a historii.
+func _migrate_user_data() -> void:
+	var engine_dir := "godot" if OS.get_name() in ["Linux", "FreeBSD"] else "Godot"
+	var old_dir := OS.get_data_dir().path_join(engine_dir).path_join("app_userdata/Explore Abandoned Hospital")
+	if not DirAccess.dir_exists_absolute(old_dir):
+		return
+	for f: String in ["settings.cfg", "case_save.json", "case_archive.json", "case_history.json"]:
+		var src := old_dir.path_join(f)
+		var dst := "user://" + f
+		if FileAccess.file_exists(src) and not FileAccess.file_exists(dst):
+			DirAccess.copy_absolute(src, ProjectSettings.globalize_path(dst))

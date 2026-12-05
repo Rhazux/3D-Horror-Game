@@ -58,7 +58,7 @@ func show_end(solved: bool) -> void:
 	buttons.add_child(UITheme.button("Hrát znovu", func() -> void: GameState.change_scene("res://scenes/game.tscn")))
 	buttons.add_child(UITheme.button("Hlavní menu", func() -> void: GameState.change_scene("res://scenes/main_menu.tscn")))
 	buttons.add_child(UITheme.button("Ukončit hru", func() -> void: get_tree().quit()))
-	var credit := UITheme.label("Explore Abandoned Hospital  ·  Daniel Verner  ·  2026", 16, Color(0.4, 0.42, 0.4))
+	var credit := UITheme.label("Odložené spisy  ·  Daniel Verner  ·  2026", 16, Color(0.4, 0.42, 0.4))
 	credit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_box.add_child(credit)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

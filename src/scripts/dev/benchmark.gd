@@ -1,8 +1,8 @@
 class_name Benchmark
 extends RefCounted
 ## Opakovatelné měření výkonu ve hře (release export).
-##   Posledni-sluzba.exe -- --benchmark                 (příběhová nemocnice)
-##   Posledni-sluzba.exe -- --case-code=S33-AAAAZ-A --benchmark
+##   Odlozene-spisy.exe -- --benchmark                 (příběhová nemocnice)
+##   Odlozene-spisy.exe -- --case-code=S33-AAAAZ-A --benchmark
 ## Hráč postupně stojí na pevných místech a za 6 s se otočí dokola. Zapisuje se délka
 ## snímku, čas CPU (skripty + fyzika), čas GPU, vykreslovací volání a primitiva.
 ## Výsledek: user://benchmark_<název>.txt (+ .csv se všemi snímky).

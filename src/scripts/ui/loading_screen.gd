@@ -40,7 +40,7 @@ func _ready() -> void:
 	var save: Dictionary = CaseSession.pending_save if CaseSession.pending_save is Dictionary else {}
 	if c.is_empty() and save.has("case"):
 		c = save["case"]
-	var name := String(c.get("title", "Abandoned Hospital")).to_upper()
+	var name := String(c.get("title", "Odložené spisy")).to_upper()
 
 	var vb := VBoxContainer.new()
 	vb.set_anchors_and_offsets_preset(Control.PRESET_CENTER)

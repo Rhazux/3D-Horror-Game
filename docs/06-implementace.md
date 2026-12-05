@@ -13,15 +13,36 @@
 7. **Realismus (v0.5-beta):** `level/details.gd` automaticky vybaví všechny místnosti (≈ 400 předmětů: zásuvky, vypínače, hasicí přístroje, dávkovače, nouzová světla, nástěnky, mřížky, hlásiče kouře, sprinklery, suť, střepy, převrácené židle) a přidá obtisky. Každý předmět se před vložením změří a porovná se vším, co už v místnosti je – co by se prolnulo, se nevloží. Oprava blikajících ploch (z-fighting) v modelech i v mapě.
 8. **Světlo a atmosféra (v0.6-beta):** globální osvětlení (SDFGI – světlo se odráží od stěn a podlah), odrazy (SSR + odrazová sonda v každé místnosti), přizpůsobení oka tmě (automatická expozice), filmové barevné ladění, různě staré zářivky (studené, zažloutlé, zelenavé), opar kolem zářivek, jiskřící utržená svítidla, nouzová světla na baterii, bouřka s blesky a deštěm, přízemní mlha v márnici a skladech, prach poletující v kuželu baterky, měkčí stíny.
 
-9. **Poslední služba (v0.7-beta).** Sedm fyzických stop, dva laboratorní protokoly, tři podezřelí a čtyři dvojice důkazů. K dřívější únikové trase přibyl podepisovaný závěr případu.
+9. **Poslední služba (v0.7-beta).** Pevný případ: sedm fyzických stop, dva laboratorní protokoly, tři podezřelí a čtyři dvojice důkazů. K dřívější únikové trase přibyl podepisovaný závěr případu.
+10. **Nový případ (v0.8-beta).** Generátor a řešič spisů, mapa stavěná podle spisu, výslechy, místo svědka, archiv a kódy spisů.
+11. **Odložené spisy (v0.9-beta).** Hra jen o případech pod novým názvem, kožený vyšetřovací deník, spisová složka, čisté menu a načítání, opravy prolínání, slučování statických sítí.
+
+## Hlavní skripty
+
+| Skript | Úloha |
+|---|---|
+| `cases/case_library.gd` | knihovna: obtížnosti, 6 rodin × 2 varianty, slepé stopy, dispozice, jména místností a předmětů |
+| `cases/case_generator.gd` | sestavení spisu, řešič, kontrola jednoznačnosti a dosažitelnosti, kódy spisů, historie podobnosti |
+| `cases/case_level.gd` | stavba nemocnice pro spis: místnosti, dveře, okna, světla, nábytek podle rolí, důkazy, detaily, slučování sítí |
+| `cases/case_evidence.gd` | důkaz ve světě (dokument, fotografie, záznam, vzorek, telefon, místo svědka, terminál) |
+| `cases/case_file.gd` | stav vyšetřování, laboratorní porovnání, nápověda, hodnocení závěru, ukládání |
+| `cases/case_game.gd` | průběh spisu: načtení, hráč, HUD, strašidelné situace, automatické ukládání, odchod |
+| `cases/case_journal.gd` | vyšetřovací deník a CRT terminál |
+| `cases/case_menu.gd` | spisová složka: obtížnost, převzetí spisu, archiv |
+| `cases/case_session.gd` | předávání spisu mezi scénami, archiv spisů |
+| `level/hospital_level.gd`, `details.gd`, `static_batcher.gd` | zdi z mřížky, okna, světla, drobné detaily, slučování statických sítí |
+| `player/player.gd` | pohyb, sprint, kroky podle povrchu, baterka, interakce |
+| `ui/*.gd` | hlavní menu, načítání, HUD, pauza, nastavení, kalibrace jasu |
 
 ## Stavba mapy
 
-Místnosti jsou v `hospital_level.gd` zadané jako obdélníky (`ROOMS`). Zdi se **generují automaticky z mřížky 0,5 m**: kde spolu sousedí dvě různé místnosti nebo místnost a venek, vznikne zeď. Každá strana zdi dostane materiál podle místnosti, na kterou je otočená. Otvory pro dveře a okna jsou v seznamu `OPENINGS` a úseky bez madel za nábytkem v `NO_RAIL`. Nábytek se staví s pevným odstupem od zdí (`WB = 0,17 m`: zeď + madlo), aby se do nich neprolínal.
+Mapa spisu se staví v `case_level.gd` na mřížce místností 7,5 × 7,5 m podle zvolené dispozice. Zdi, okna a světla používají stejné nástroje jako starší pevná mapa popsaná níže.
 
-Mapa se staví postupně (`build_async`) a mezi jednotlivými místnostmi se překresluje **načítací obrazovka** s ukazatelem průběhu a tipy.
+Místnosti pevné mapy jsou v `hospital_level.gd` zadané jako obdélníky (`ROOMS`). Zdi se **generují automaticky z mřížky 0,5 m**: kde spolu sousedí dvě různé místnosti nebo místnost a venek, vznikne zeď. Každá strana zdi dostane materiál podle místnosti, na kterou je otočená. Otvory pro dveře a okna jsou v seznamu `OPENINGS` a úseky bez madel za nábytkem v `NO_RAIL`. Nábytek se staví s pevným odstupem od zdí (`WB = 0,17 m`: zeď + madlo), aby se do nich neprolínal.
 
-## Hlavní skripty
+Mapa se staví postupně a mezi kroky se překresluje **načítací obrazovka** s názvem spisu a ukazatelem průběhu.
+
+## Skripty pevného příběhu (do v0.8, z menu se nespouští)
 
 | Skript | Úloha |
 |---|---|
@@ -39,7 +60,7 @@ Mapa se staví postupně (`build_async`) a mezi jednotlivými místnostmi se př
 | `interact/*.gd` | dveře, vstupní dveře, předměty, poznámky, rozvaděč, zvonek, **číselný zámek, generátor, telefon** |
 | `ui/*.gd` | HUD (+ efekty strachu), pauza, nastavení se záložkami, poznámka, klávesnice zámku, **načítací obrazovka**, **kalibrace jasu**, konec, menu |
 
-## Jumpscary – jak fungují
+## Jumpscary pevného příběhu – jak fungovaly
 
 `HorrorDirector._scare()` spojí několik vrstev najednou:
 
@@ -50,6 +71,8 @@ Mapa se staví postupně (`build_async`) a mezi jednotlivými místnostmi se př
 5. **Úroveň strachu:** zvýší se. Ozve se tlukot srdce a obraz pulzuje, pak to pozvolna odezní.
 
 ## Testování
+
+Testy generovaných spisů jsou popsané v oddílu [Testy nového režimu](#testy-nového-režimu). Následující tabulka pochází z doby pevného příběhu a jeho testy zůstávají v repozitáři.
 
 | Test | Co dělá |
 |---|---|
@@ -129,7 +152,7 @@ godot --headless --path src res://tests/case_playtest.tscn -- --level=1 --seed=5
 - **Hlavní menu a načítání** ukazují jen to podstatné: název hry a volby menu, při načítání název spisu, tenký pruh a procenta – bez doplňujících vět a tipů po stranách.
 - **Menu případu** (`case_menu.gd`) je manilová složka: volba obtížnosti, převzetí spisu s polaroidem oběti, razítkem DŮVĚRNÉ a nákresem známých místností.
 - **Prolínání.** Kontrola `tests/clip_audit.py` nad výpisem scény (`tests/dump_scene.tscn -- --case=KÓD`) našla na mapách případů rostliny a venkovní dveře ve zdi, předměty zapuštěné do desek a převrácenou židli v pultu. Opraveno: skutečná výška horní plochy se čte ze sítě modelu, půdorys pultu do L se počítá celý, náhodný nepořádek se při nedostatku místa raději vynechá, modelům s přesahem (rostlina) se přidá odstup od zdi. Na čtyřech kontrolních spisech (`S13-AAAAM-A`, `S23-AAADL-A`, `S33-AAAAZ-A`, `S43-AAAA9-A`) je 0 průniků mezi objekty při zavřených i otevřených dveřích. Prádelní vozík v `hospital_props.py` má nově oddělené složené prádlo a přehoz.
-- **Výkon beze změny vzhledu.** `scripts/level/static_batcher.gd` po postavení mapy slije nepohyblivé sítě stejného materiálu v jedné místnosti do jedné (dveře, sbíratelné předměty, světla, stopy a průhledné materiály vynechá) – méně volání vykreslování při stejném obrazu. Dál platí okluze stěnami, vzdálenostní útlum stínů a obtisků a stíny jen u vybraných světel. Měření: `Posledni-sluzba.exe -- --case-code=S33-AAAAZ-A --benchmark` zapíše `benchmark_pripad.txt` do uživatelských dat.
+- **Výkon beze změny vzhledu.** `scripts/level/static_batcher.gd` po postavení mapy slije nepohyblivé sítě stejného materiálu v jedné místnosti do jedné (dveře, sbíratelné předměty, světla, stopy a průhledné materiály vynechá) – méně volání vykreslování při stejném obrazu. Dál platí okluze stěnami, vzdálenostní útlum stínů a obtisků a stíny jen u vybraných světel. Měření: `Odlozene-spisy.exe -- --case-code=S33-AAAAZ-A --benchmark` zapíše `benchmark_pripad.txt` do uživatelských dat.
 
 ## Verze
 

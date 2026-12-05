@@ -4,10 +4,9 @@
 
 ## Pravidla pro hudbu
 
-- Během hraní **nehraje melodická hudba** – atmosféru drží hluboký ambientní drone (`drone_loop.ogg`) na sběrnici `Ambient`, vítr za okny a ruchy budovy. Hudba by přehlušila důležité zvuky (kroky, zvonek).
+- Během hraní **nehraje melodická hudba** – atmosféru drží hluboký ambientní drone (`drone_loop.ogg`) na sběrnici `Ambient`, vítr za okny a ruchy budovy. Hudba by přehlušila důležité zvuky (kroky, zvonek, telefon).
 - **Hlavní menu:** temný ambientní podklad v d moll s řídkými tóny „hrací skříňky“ a dlouhým dozvukem (`menu_theme.ogg`, 64 s, smyčka).
-- **Závěrečná obrazovka:** klidnější, ale stále znepokojivý akord (`end_theme.ogg`), doplněný vzdáleným zvoněním zvonku.
-- **Honička:** pulzující basový „kopák“ (120 BPM), tikání a disonantní smyčce, které se vlní (`chase_theme.ogg`). Začne s objevením ducha a po doběhnutí do recepce zeslábne.
+- `end_theme.ogg` a `chase_theme.ogg` vznikly pro dřívější pevný příběh (závěr a honička s duchem). V generovaných spisech se nepoužívají, uzavření spisu nese ticho a text.
 - Hlasitost hudby lze nastavit zvlášť (sběrnice `Music`).
 
 ## Tvorba
@@ -24,7 +23,7 @@ Hudba je generovaná stejným skriptem jako zvuky (`assets-raw/sounds/generate_s
 
 | Verze | Stav |
 |---|---|
-| `menu_theme` v1 | použitá ve hře (Alpha) |
-| `end_theme` v1 | použitá ve hře (Alpha) |
-| `chase_theme` v1 | použitá ve hře (Beta) – honička |
+| `menu_theme` v1 | hlavní menu |
+| `end_theme` v1 | jen pevný příběh (do v0.8) |
+| `chase_theme` v1 | jen pevný příběh (do v0.8) – honička |
 | další varianty | porovnání s testery ve fázi 4 |

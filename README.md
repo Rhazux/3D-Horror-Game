@@ -1,6 +1,6 @@
-# Explore Abandoned Hospital
+# Odložené spisy
 
-Český detektivní horor z pohledu první osoby. Převezmi spis, vstup do opuštěné nemocnice postavené právě pro tuto vraždu a z dokumentů, fotografií, záznamů, vzorků a výpovědí zjisti, co se tu kdysi v noci stalo. Každý **Nový případ** je jiný a vše, co zjistíš, se zapisuje do koženého vyšetřovacího deníku: podezřelí s fotografiemi a razítky, důkazy, časová osa, souvislosti a výslechy.
+Český detektivní horor z pohledu první osoby. Převezmeš odložený spis nevyřešené vraždy, vstoupíš do opuštěné nemocnice sv. Anny a z dokumentů, fotografií, záznamů, vzorků a výslechů zjistíš, kdo to byl, kde, kdy a proč. Každý spis je jiný: hra si případ sama sestaví, ověří, že má jediné řešení, a postaví pro něj budovu. Vše, co najdeš, se zapisuje do koženého vyšetřovacího deníku.
 
 ![Hlavní menu hry](docs/images/menu_v09.jpg)
 
@@ -30,23 +30,32 @@
 
 | Údaj | Hodnota |
 | --- | --- |
-| Název projektu | Explore Abandoned Hospital |
+| Název projektu | Odložené spisy |
+| Pracovní název (do v0.8) | Explore Abandoned Hospital |
 | Autor | Daniel Verner |
 | Rok | 2026 |
 | Škola | VOŠ, SPŠ a SOŠ Varnsdorf |
 | Žánr | Detektivní horor z pohledu první osoby |
 | Počet hráčů | Jeden hráč |
 | Cílová platforma | PC – Windows |
-| Stav projektu | Případy s vyšetřovacím deníkem (v0.9-beta) |
+| Stav projektu | v0.9-beta |
 | Licence | MIT |
 
 ## Popis hry
 
-Hra je postavená výhradně na vyšetřování případů.
+**Převzetí spisu.** V menu zvolíš **Nový případ** a jednu ze čtyř obtížností: Začátečník, Vyšetřovatel, Specialista nebo Expert. Obtížnost určuje počet podezřelých, místností a zavádějících stop. Ve spisové složce dostaneš oběť, hlášení služby, důvod, proč se spis otevírá znovu, a otevřenou otázku.
 
-**Nový případ.** Vybereš jednu ze čtyř obtížností – Začátečník, Vyšetřovatel, Specialista, Expert – a převezmeš nový vyšetřovací spis. Hra ho nejdřív sestaví a sama zkusí vyřešit jen z toho, co půjde ve světě najít; spis přijme, jen když vychází jediné správné řešení. Pak postaví nemocnici v jedné ze čtyř dispozic s místnostmi zařízenými podle příběhu. Baterkou prohledáváš recepci, místo ohledání, sesternu, laboratoř a podle obtížnosti i archiv, technické zázemí a konzultační sál. Obracíš listy, pouštíš záznamy, odebíráš vzorek, sedneš si na místo svědka a sám ověříš, co odtud mohl vidět, přes služební linku vyslýcháš pamětníky a předkládáš jim nalezené podklady. Na laboratorním terminálu podepíšeš závěr: kdo, kde, kdy a o jaký spor šlo – doložený aspoň dvěma podklady z různých pramenů. Další spis bude jiná vražda: knihovna má **6 rodin × 2 dějové varianty × 3 dispozice × 4 obtížnosti** (144 ověřených kombinací) a hra hlídá, aby se po sobě nešly stejné.
+**Vyšetřování v nemocnici.** Budova má jednu ze čtyř dispozic a místnosti zařízené podle konkrétního případu. S baterkou prohledáváš recepci, místo činu, sesternu, laboratoř a podle obtížnosti i archiv, technické zázemí a konzultační sál. Obracíš listy, pouštíš záznamy, odebíráš vzorky a sedáš si na místo svědka, abys ověřil, co odtud mohl vidět. Přes služební linku vyslýcháš pamětníky a předkládáš jim nalezené podklady.
 
-**Vyšetřovací deník (klávesa J).** Kožená kniha se dvěma stránkami a barevnými záložkami: *Spis* (oběť, hlášení, otevřená otázka, nápovědy), *Podezřelí* (polaroidy, razítka PODEZŘELÝ / VYLOUČEN, výpovědi a podklady, kde je kdo zmíněn), *Důkazy* (karty s ikonami, filtr podle místností, razítko NOVÉ, list k obrácení a vlastní poznámka), *Časová osa*, *Souvislosti* a *Výslech*. Závěr se podepisuje na zeleném CRT terminálu v laboratoři.
+**Vyšetřovací deník (klávesa J).** Kožená kniha se záložkami:
+- *Spis*: oběť, hlášení, otevřená otázka a třístupňová nápověda.
+- *Podezřelí*: polaroidy, razítka PODEZŘELÝ / VYLOUČEN, výpovědi a podklady, kde je kdo zmíněn.
+- *Důkazy*: karty s ikonami, filtr podle místností, razítko NOVÉ, list k obrácení a vlastní poznámka.
+- *Časová osa*, *Souvislosti* a *Výslech*.
+
+**Závěr.** Na zeleném CRT terminálu v laboratoři porovnáš vzorky s kartotékou a podepíšeš závěrečný protokol: kdo, kde, v jakém intervalu a o jaký spor šlo. Závěr musí být doložený aspoň dvěma podklady z různých pramenů. Hra ho hodnotí jen podle toho, co jsi opravdu našel.
+
+**Každý spis jiný.** Knihovna má 6 dramatických rodin × 2 dějové varianty, 4 dispozice budovy a 4 obtížnosti. Generátor každý spis před vydáním sám vyřeší jen z dohledatelných stop a přijme ho, jen když vychází jediné řešení. Zároveň hlídá, aby se po sobě neopakovaly podobné případy. Každý spis má kód (např. `S33-AAAAZ-A`), podle kterého jde zahrát znovu. **Archiv spisů** drží odložené i uzavřené spisy.
 
 | | |
 |---|---|
@@ -62,32 +71,32 @@ Hra je postavená výhradně na vyšetřování případů.
 | W, A, S, D | Pohyb |
 | Shift | Běh |
 | Myš | Rozhlížení |
-| E | Prohlédnout důkaz, odebrat vzorek nebo použít zařízení |
-| J | Otevřít nebo zavřít zápisník případu (stopy, osoby, časová osa, souvislosti, nápověda) |
+| E | Prohlédnout důkaz, odebrat vzorek, sednout si, použít telefon nebo terminál |
+| J | Otevřít nebo zavřít vyšetřovací deník |
 | F | Zapnutí a vypnutí baterky |
-| Esc | Pozastavení hry, zavření zápisníku, vstání z místa svědka |
+| Esc | Pozastavení hry, zavření deníku, vstání z místa svědka |
 
 ## Spuštění
 
-Ve vydaném balíčku pro Windows x64 (`Posledni-sluzba-0.9-beta-windows-x64.zip`, GitHub Releases) rozbal celý ZIP do jedné složky a spusť `Posledni-sluzba.exe`. Herní data `Posledni-sluzba.pck` mají být vedle programu. Ověřeno na Windows 11 (RTX 4060 Laptop: medián 6,9 ms na snímek, žádný snímek nad 33 ms – [měření](docs/08-finalni-hra.md#výkon)).
+Ve vydaném balíčku pro Windows x64 (`Odlozene-spisy-0.9-beta-windows-x64.zip`) rozbal celý ZIP do jedné složky a spusť `Odlozene-spisy.exe`. Herní data `Odlozene-spisy.pck` musí ležet vedle programu. Ověřeno na Windows 11 (RTX 4060 Laptop, [měření výkonu](docs/08-finalni-hra.md#výkon)).
 
-Pro spuštění zdrojové verze v editoru použij tento postup.
+Spuštění zdrojové verze v editoru:
 
 1. Otevři Godot 4.7.2. V Project Manageru zvol **Import** a vyber `src/project.godot`.
 2. Počkej na dokončení prvního importu a stiskni **F5**.
-3. V hlavním menu zvol **Nový případ**. U ovladatelných předmětů se po zamíření objeví výzva, co ruka udělá.
+3. V hlavním menu zvol **Nový případ**.
 
-Rozehraný spis se ukládá průběžně (`%APPDATA%/Godot/app_userdata/Explore Abandoned Hospital/`). **Pokračovat** v menu otevře přesně uložený průchod, **Archiv spisů** drží odložené a uzavřené spisy a umí spis znovu otevřít podle kódu.
+Rozehraný spis se ukládá průběžně do `%APPDATA%/Odlozene-spisy/`. Uložené hry z verzí pod pracovním názvem se při prvním spuštění přenesou samy. **Pokračovat** v menu otevře přesně uložený průchod.
 
-Modely, textury a herní zvuky jsou již součástí projektu. Jejich zdrojové generátory jsou v `assets-raw/`. Formuláře, panel terminálu a krvavou stopu lze znovu vytvořit příkazem `python assets-raw/graphics/investigation_prints.py` s knihovnou Pillow.
+Modely, textury, zvuky a grafika rozhraní jsou součástí projektu. Jejich zdrojové generátory jsou v `assets-raw/`, například deník a spisovou složku vytvoří `python assets-raw/graphics/generate_ui.py`.
 
 ## Technologie
 
-- **Godot 4** – tvorba samotné hry, mapy, osvětlení, zvuků a rozhraní.
-- **GDScript** – programování pohybu, interakcí a herních událostí.
-- **Blender** – tvorba 3D modelů prostředí, nábytku a předmětů (skriptem v Pythonu).
-- **Python** (numpy, scipy, Pillow) – procedurální textury, zvuky a hudba.
-- **Git a GitHub** – ukládání verzí projektu a dokumentace.
+- **Godot 4.7** – hra, generování mapy, osvětlení, zvuk a rozhraní.
+- **GDScript** – generátor a řešič případů, interakce, deník, ukládání.
+- **Blender** – 3D modely nemocnice, nábytku a důkazů (skriptem v Pythonu).
+- **Python** (numpy, scipy, Pillow) – procedurální textury, zvuky, hudba a grafika rozhraní.
+- **Git a GitHub** – správa verzí a dokumentace.
 - **Markdown** – zápis dokumentace.
 
 ## Struktura repozitáře
@@ -99,21 +108,21 @@ Modely, textury a herní zvuky jsou již součástí projektu. Jejich zdrojové 
 ├── LICENSE                 # licence MIT
 ├── 01-ideovy-plan/         # ideový plán hry
 ├── docs/                   # projektová dokumentace (kapitoly 1–9)
-│   ├── data/               # herní data a tabulky (CSV)
+│   ├── data/               # tabulky, protokoly testů, pokrytí knihovny případů
 │   └── images/             # schémata a screenshoty
-├── assets-raw/             # zdrojové a pracovní soubory mimo engine
-│   ├── blender/            # zdroje modelů nemocnice, ducha a vyšetřovacích rekvizit
-│   ├── graphics/           # generátor textur a půdorysu
-│   ├── sounds/             # generátor zvuků (a hudby)
+├── assets-raw/             # zdrojové generátory mimo engine
+│   ├── blender/            # modely nemocnice a rekvizit (hospital_props.py)
+│   ├── graphics/           # textury, rozhraní deníku a spisové složky
+│   ├── sounds/             # zvuky a hudba
 │   └── music/              # pracovní verze hudby
 ├── src/                    # projekt v Godotu
-│   ├── scenes/             # scény (menu, hra)
-│   ├── scripts/            # skripty GDScript
-│   ├── assets/             # finální assety (textury, zvuky, hudba, modely .glb, fonty)
-│   ├── scripts/cases/      # Nový případ: knihovna, generátor + řešič, mapa, zápisník
-│   └── tests/              # automatický průchod hrou, generátor, průchod případem, kontrola prolínání
-├── promo/                  # propagační materiály (web, bannery, video)
-└── builds/                 # lokální exporty
+│   ├── scenes/             # scény (menu, případ)
+│   ├── scripts/cases/      # knihovna, generátor + řešič, mapa, deník, menu spisu
+│   ├── scripts/            # hráč, úroveň, rozhraní, zvuk
+│   ├── assets/             # textury, zvuky, hudba, modely .glb, písma, grafika rozhraní
+│   └── tests/              # generátor, průchody případy, snímky rozhraní, kontrola prolínání
+├── promo/                  # propagační materiály
+└── builds/                 # lokální exporty (mimo Git)
 ```
 
 ## Dokumentace
@@ -124,7 +133,7 @@ Modely, textury a herní zvuky jsou již součástí projektu. Jejich zdrojové 
 4. [Grafika](docs/03-grafika.md)
 5. [Zvuky](docs/04-zvuky.md)
 6. [Hudba](docs/05-hudba.md)
-7. [Implementace](docs/06-implementace.md) · [protokol testů 0.8](docs/data/testy-0.8.md) · [pokrytí knihovny případů](docs/data/pokryti_pripadu.csv)
+7. [Implementace](docs/06-implementace.md) · [protokol testů](docs/data/testy-0.8.md) · [pokrytí knihovny případů](docs/data/pokryti_pripadu.csv)
 8. [Propagace](docs/07-propagace.md)
 9. [Finální hra](docs/08-finalni-hra.md)
 10. [Závěr](docs/09-zaver.md)
@@ -132,7 +141,7 @@ Modely, textury a herní zvuky jsou již součástí projektu. Jejich zdrojové 
 ## Autoři a zdroje
 
 - **Autor:** Daniel Verner
-- **3D modely, textury, zvuky a hudba:** vlastní tvorba (generováno skripty v `assets-raw/`), bez cizích assetů.
+- **3D modely, textury, zvuky, hudba a grafika rozhraní:** vlastní tvorba (generováno skripty v `assets-raw/`), bez cizích assetů.
 - Liberation Sans (Regular, Bold) a Liberation Mono (Regular), verze 2.1.5. © 2010 Google Corporation, © 2012 Red Hat, Inc. [SIL Open Font License 1.1](https://github.com/liberationfonts/liberation-fonts/blob/main/LICENSE)
 - Liberation Sans Narrow Bold, verze 1.07.5. © 2010 Oracle and/or its affiliates. [Liberation Fonts License pro větev 1.x](https://github.com/liberationfonts/liberation-1.7-fonts/blob/master/License.txt)
 - Anton (Vernon Adams), Crimson Text (Sebastian Kosch) – [SIL Open Font License 1.1](src/assets/fonts/licence/)

@@ -4,6 +4,10 @@
 
 > Kapitola bude dopracována na konci projektu – zhodnocení práce, největší úskalí a jejich řešení a výsledky ověření hypotéz.
 
+## Vývoj projektu v kostce
+
+Projekt začal jako průzkum opuštěné nemocnice (*Explore Abandoned Hospital*) a přes pevný detektivní příběh pokoje 104 se dostal ke generovaným, ověřeně řešitelným spisům. Ve verzi 0.9 dostal nový název **Odložené spisy**, protože ten odpovídá tomu, o čem hra je.
+
 ## Hypotézy (k ověření)
 
 | Hypotéza | Kritérium | Výsledek |

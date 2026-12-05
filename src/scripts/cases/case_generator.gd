@@ -122,7 +122,8 @@ static func from_code(code: String) -> Dictionary:
 ## Podpis obsahu pro kontrolu různosti mezi po sobě jdoucími případy.
 static func signature(c: Dictionary) -> Dictionary:
 	return {"family": c["family"], "variant": c["variant"], "layout": c["layout"], "decisive": c["family"] + "/" + c["variant"],
-		"method": c["mechanism"], "relation": c["relation"], "place": c["truth"]["place"], "code": c.get("code", "")}
+		"method": c["mechanism"], "relation": c["relation"], "place": c["truth"]["place"], "code": c.get("code", ""),
+		"decoy": c.get("decoy_keys", [""])[0] if not (c.get("decoy_keys", []) as Array).is_empty() else ""}
 
 
 static func similarity_reject(c: Dictionary, last: Dictionary) -> String:
@@ -140,6 +141,15 @@ static func similarity_reject(c: Dictionary, last: Dictionary) -> String:
 				first_two = true
 	if changed < 2 or not first_two:
 		return "změnily se jen %d vlastnosti" % changed
+	# Stejná podezřelá okolnost má v dalším spisu dostat jiný význam:
+	# po „zamlčené návštěvě kvůli dokumentu“ přijde „zamlčená návštěva kvůli blízkému“ a naopak.
+	var ld: String = last.get("decoy", "")
+	if ld != "" and s["decoy"] != "":
+		var pair := {"navsteva_dokument": "navsteva_blizky", "navsteva_blizky": "navsteva_dokument"}
+		if pair.has(ld) and s["decoy"] != pair[ld]:
+			return "zamlčená návštěva má dostat druhý význam"
+		if not pair.has(ld) and s["decoy"] == ld:
+			return "stejná slepá stopa"
 	return ""
 
 
@@ -267,6 +277,7 @@ static func build_case(level: int, seed_v: int, attempt: int) -> Dictionary:
 	# --- laboratorní vzorek z místa činu (potvrzuje místo nebo slouží slepé stopě)
 	var decoy_n: int = lv["decoys"]
 	var decoys: Array = _shuffled(L.DECOYS, key + ["odbocky"]).slice(0, decoy_n)
+	c["decoy_keys"] = decoys.map(func(d: Dictionary) -> String: return d["key"])
 	var blood_decoy: Dictionary = {}
 	for d: Dictionary in decoys:
 		if d["key"] == "krev":
@@ -461,10 +472,11 @@ static func _statements(p: Dictionary, c: Dictionary, pmap: Dictionary, ev: Arra
 	var vf: String = c["victim"]["first"]
 	# motiv: každý má k oběti nějaký vztah; viník vždy k pravému sporu, další aspoň jeden také
 	var d_idx := di if (p["id"] == culprit or r.randf() < 0.5) else 1 - di
+	var vg: String = c["victim"]["gender"]
 	var motive: String = [
-		"S %s jsem se přel%s kvůli tomu, co nazýval%s „%s“. Nebudu dělat, že ne." % [vf, ga, _g(c["victim"]["gender"], "", "a"), disputes[d_idx][1]],
-		"Na %s jsem byl%s naštvan%s – šlo o %s. Ale tohle bych neudělal%s." % [vf, ga, _g(p["gender"], "ý", "á"), disputes[d_idx][1], ga],
-		"Všichni věděli, že %s chystá %s. Mně se to nelíbilo, to přiznávám." % [vf, disputes[d_idx][1]],
+		"Já a %s jsme se pohádali kvůli tomu, čemu %s říkal%s „%s“. Nebudu dělat, že ne." % [vf, _g(vg, "on", "ona"), _g(vg, "", "a"), disputes[d_idx][1]],
+		"Kvůli věci, které se říkalo „%s“, jsem byl%s naštvan%s. Ale tohle bych neudělal%s." % [disputes[d_idx][1], ga, _g(p["gender"], "ý", "á"), ga],
+		"Všichni věděli, o co %s jde: %s. Mně se to nelíbilo, to přiznávám." % [vf, disputes[d_idx][1]],
 	][r.randi() % 3]
 	var where := ""
 	var in_group := -1
@@ -473,11 +485,11 @@ static func _statements(p: Dictionary, c: Dictionary, pmap: Dictionary, ev: Arra
 			in_group = i
 	if in_group >= 0:
 		where = "V rozhodnou dobu jsem byl%s jinde a jsou na to záznamy. Zeptejte se, kdo nás viděl." % ga
-	elif p["id"] == culprit:
-		where = ["Byl%s jsem celou dobu sám%s v kanceláři. Nikdo mě neviděl, ale to přece nic neznamená." % [ga, _g(p["gender"], "", "a")],
-			"Prošel%s jsem jen chodbou a hned zase odešel%s. Víc si nepamatuju." % [ga, ga]][r.randi() % 2]
 	else:
-		where = "Kde přesně jsem byl%s, už po letech nevím. Byl%s jsem někde mezi chodbou a šatnou." % [ga, ga]
+		# Viník i nevinní bez souvislého záznamu mluví stejně – výpověď sama nic neprozradí.
+		where = ["Byl%s jsem celou dobu sám%s v kanceláři. Nikdo mě neviděl, ale to přece nic neznamená." % [ga, _g(p["gender"], "", "a")],
+			"Prošel%s jsem jen chodbou a hned zase odešel%s. Víc si nepamatuju." % [ga, ga],
+			"Kde přesně jsem byl%s, už po letech nevím. Někde mezi chodbou a šatnou." % ga][r.randi() % 3]
 	p["statement"] = ["%s, %s. %s" % [p["name"], p["role"], where], motive]
 	p["motive"] = disputes[d_idx][0]
 	# navazující otázky: předložení konkrétního důkazu otevře dodatek
@@ -488,7 +500,7 @@ static func _statements(p: Dictionary, c: Dictionary, pmap: Dictionary, ev: Arra
 			if t == "alibi" and p["id"] in f["persons"]:
 				fu.append({"evidence": e["id"], "line": "Ano, to jsem já na tom záznamu. V té době jsem nemohl%s být jinde. Teď to máte černé na bílém." % ga})
 			elif t == "traits" and f["map"].has(p["id"]):
-				fu.append({"evidence": e["id"], "line": "Tohle jsem měl%s na sobě. Ale stejně tak i další lidé – podívejte se pořádně." % ga if p["id"] != culprit else "To je jen oblečení. Kolik lidí ho tam asi mělo?"})
+				fu.append({"evidence": e["id"], "line": ["Tohle jsem měl%s na sobě. Ale stejně tak i další lidé – podívejte se pořádně." % ga, "To je jen oblečení. Kolik lidí ho tam asi mělo?", "Ano, to sedí. Co z toho chcete vyvodit?"][r.randi() % 3]})
 			elif t == "card_holder" and f["person"] == p["id"]:
 				fu.append({"evidence": e["id"], "line": ("Ano, převzal%s jsem to. Ale kam jsem s tím šel%s, je moje věc." % [ga, ga]) if p["id"] == culprit else ("Bylo to svěřené mně, ale ráno jsem to předal%s dál. Je to zapsané." % ga)})
 			elif t == "named" and f["person"] == p["id"]:
@@ -496,7 +508,7 @@ static func _statements(p: Dictionary, c: Dictionary, pmap: Dictionary, ev: Arra
 			elif t == "suspicion" and f["person"] == p["id"]:
 				fu.append({"evidence": e["id"], "line": p.get("decoy_line", "To má jednoduché vysvětlení.")})
 		if e["id"] == "diktafon":
-			fu.append({"evidence": e["id"], "line": ("Ten spor se mě netýkal tolik, jak si myslíte." if p["id"] == culprit else "%s to myslel%s vážně. Kvůli tomu se tu ten večer všichni hádali." % [vf, _g(c["victim"]["gender"], "", "a")])})
+			fu.append({"evidence": e["id"], "line": ["Ten spor se mě netýkal tolik, jak si myslíte.", "%s to myslel%s vážně. Kvůli tomu se tu ten večer všichni hádali." % [vf, _g(c["victim"]["gender"], "", "a")], "Slyšel%s jsem to už tehdy. Nikdo z nás nevěděl, jak to dopadne." % ga][r.randi() % 3]})
 	p["followups"] = fu
 
 

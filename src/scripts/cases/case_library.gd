@@ -362,16 +362,16 @@ const FAMILIES := [
 ## Dvě různé podoby téže podezřelé okolnosti („zamlčená návštěva“) – jednou kvůli
 ## převzatému dokumentu, podruhé kvůli ochraně blízké osoby.
 const DECOYS := [
-	{"key": "navsteva_dokument", "clue": "Vrátnice zapsala, že {p} byl{a} krátce před činem u dveří místnosti {place_name}. Ve výpovědi to zamlčel{a}.",
+	{"key": "navsteva_dokument", "clue": "Vrátnice zapsala, že {p} byl{a} krátce před činem u dveří místnosti „{place_name}“. Ve výpovědi to zamlčel{a}.",
 		"explain": "Podací deník: {p} převzal{a} u dveří doporučený dokument pro oběť a už ho nikdy nepředal{a}. Proto o návštěvě mlčel{a}. Dokument leží neotevřený v šuplíku a razítko odchodu je dřívější než rozhodný interval.",
 		"follow": "Byl{a} jsem tam pro obálku. Nepředal{a} jsem ji a styděl{a} jsem se to říct."},
-	{"key": "navsteva_blizky", "clue": "Na chodbě zapsali, že {p} odcházel{a} od místnosti {place_name} a nikomu to neřekl{a}.",
+	{"key": "navsteva_blizky", "clue": "Na chodbě zapsali, že {p} odcházel{a} od místnosti „{place_name}“ a nikomu to neřekl{a}.",
 		"explain": "Zápis noční sestry: {p} vyzvedl{a} u dveří svého nemocného příbuzného a odvedl{a} ho na pokoj. Čas odchodu potvrzuje razítko příjmu oddělení – dávno před rozhodným intervalem.",
 		"follow": "Chránil{a} jsem bratra. Nechtěl jsem, aby se vědělo, že tu ležel."},
 	{"key": "krev", "clue": "Laboratorní profil skvrny z místa činu odpovídá kartě osoby {p}.",
 		"explain": "Fotografie z odpoledne s časovým razítkem: {p} se při práci řízl{a} o kovovou hranu a dostal{a} obvaz. Stejná skvrna je na snímku už tehdy – hodiny před činem.",
 		"follow": "Ano, krvácel{a} jsem tam. Odpoledne, při stěhování. Ptejte se, kdo mě obvazoval."},
-	{"key": "vyhruzka", "clue": "Ve stole leží dopis podepsaný {p}: „Jestli dnes přijdeš pro tu věc, budeš litovat.“",
+	{"key": "vyhruzka", "clue": "Ve stole leží dopis s podpisem „{p}“: „Jestli dnes přijdeš pro tu věc, budeš litovat.“",
 		"explain": "Rub dopisu a mladší odpověď: šlo o jiný předmět s jiným inventárním číslem a spor skončil smírem už v poledne. Odpověď je podepsaná „Dobře, nechám to do pátku.“",
 		"follow": "Ten dopis je hloupý, ale byl o úplně jiné věci. Přečtěte si odpověď."},
 ]

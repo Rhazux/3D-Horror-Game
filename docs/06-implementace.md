@@ -77,6 +77,51 @@ python3 src/tests/clip_audit.py --dump=/tmp/scene_dump_open
 
 Historické výsledky. Kontrola prolínání ve v0.3 našla přes 100 problémů (překrývající se křídla dveří oddělení B, krabice skrz bočnice regálů, víčka mimo lahve, cedulky otočené obráceně, otevřené dveře v zárubni, madlo skrz parapet, posuvné dveře skrz zárubeň, monitor v pultu…). Ve v0.4 hlásí **0 průniků** se zavřenými i otevřenými dveřmi.
 
+## Nový případ – generátor, řešič a mapa (v0.8)
+
+Samostatné případy žijí ve složce `src/scripts/cases/`. Stavba probíhá ve třech oddělených fázích:
+
+1. **Autor** (`case_generator.gd → build_case`) z kořenového seedu a čísla pokusu deterministicky vybere rodinu a variantu z knihovny (`case_library.gd`), dispozici, obsazení, pravdu (kdo, kde, interval, spor) a vyrobí všechny stopy. Každá stopa má místnost, čitelný líc a rub, *pramen* (původce – vrátnice, kamera, kniha služebny…) a veřejné fakty.
+2. **Rozmístění** – stopy dostanou místnosti dispozice; kontrola projde mapu od vestibulu se sbíráním karty a opisu klíče a ověří, že je každá stopa dosažitelná a žádný klíč neleží za vlastními dveřmi.
+3. **Řešič** (`solve`) vyzkouší všechny hypotézy osoba × místo × interval × spor (bez soupisu osob i „neznámou osobu“) jen nad veřejnými fakty. Spis se přijme, když vyjde **právě jedno** řešení shodné s pravdou.
+
+Další automatické kontroly každého spisu (`validate`): bez soupisu osob nesmí být řešení jednoznačné; osobu musí určovat aspoň **dva nezávislé prameny** (odebrání kteréhokoli z nich řešení rozbije); každé zavádějící tvrzení bez svého vyvrácení musí vést jinam; každý fakt musí být lidsky čitelný v textu předmětu (časy, jména, místa); žádná stopa mimo mapu ani nedosažitelná.
+
+**Různost:** po přijetí se uloží podpis spisu (rodina, varianta, dispozice, rozhodný rozpor, způsob usvědčení, vztah, místo). Další spis musí změnit aspoň dvě ze čtyř vlastností (rozhodný rozpor, způsob usvědčení, vztah pachatele k oběti, místo), z toho aspoň jednu z prvních dvou, a nesmí opakovat stejnou dvojici rodina × dispozice. Pokusy jsou omezené (24); po jejich vyčerpání se použije první ověřený spis a briefing to přizná.
+
+**Kód spisu** (např. `S23-ABCDE-F`) nese obtížnost, verzi generátoru, seed a přijatý pokus – ne řešení. Stejný kód vždy sestaví stejný spis (test to ověřuje porovnáním všech stop). Kód jiné verze generátoru hra odmítne s vysvětlením.
+
+**Mapa** (`case_level.gd`, dědí z `HospitalLevel`): mřížka místností 7,5 × 7,5 m podle jedné ze čtyř dispozic. Zdi, dveře, okna, zářivky, materiály, nouzová světla, okluze zdí a vybavení stěn/stropů (`LevelDetails`) jsou stejné jako v příběhové nemocnici. Každá role má vlastní sadu nábytku (recepce s pultem, laboratoř s obkladem, archiv s regály…), místo ohledání se zařídí podle rodiny (kaple, dílna, redakce, spojovací trakt…). Nábytek, stopy a nepořádek se kladou do volných obdélníků s průchodem u dveří a volným místem před terminálem a telefonem. U rodiny „výhled“ se postaví židle svědka a paraván a výhled se **ověřuje paprskem z výšky očí** přímo ve hře.
+
+**Ukládání:** `user://case_save.json` obsahuje celý přijatý spis (manifest), nalezené stopy, laboratoř, výslechy, souvislosti, poznámky, nápovědy, pokusy o závěr, odehrané události, odemčené dveře, inventář a polohu hráče. Načtení nepoužívá generátor znovu – osoby, časy a stopy tedy zůstanou stejné i po aktualizaci hry. Archiv (`user://case_archive.json`) drží rozpracované i uzavřené spisy; založení dalšího případu rozehraný neodstraní, ale odloží do archivu. Příběhový případ má vlastní scénu a nic z toho nepřepisuje.
+
+| Soubor | Účel |
+|---|---|
+| `scripts/cases/case_library.gd` | šest rodin × dvě varianty, obtížnosti, slepé stopy, dispozice |
+| `scripts/cases/case_generator.gd` | autor, řešič, kontrola, kódy, historie a různost |
+| `scripts/cases/case_level.gd` | 3D nemocnice podle spisu |
+| `scripts/cases/case_evidence.gd` | fyzická stopa (dokument, fotografie, záznam, vzorek, místo svědka, terminál, linka) |
+| `scripts/cases/case_file.gd` | stav rozehraného spisu, laboratoř, výslechy, nápověda, vyhodnocení závěru, uložení |
+| `scripts/cases/case_desk.gd` | zápisník (J), laboratoř, výslech, závěr |
+| `scripts/cases/case_menu.gd` | volba obtížnosti, převzetí spisu, archiv |
+| `scripts/cases/case_game.gd` | scéna případu, strašidelné momenty, titulky, ukládání |
+
+### Testy nového režimu
+
+| Test | Co ověřuje |
+|---|---|
+| `tests/case_generator_test.gd` | 4 obtížnosti × 64 seedů (256 spisů) přes `generate_new`, opětovné sestavení z kódu, 384 přímých sestavení, 20 po sobě jdoucích spisů s historií a 7 záměrně pokažených spisů (bez alibi, bez okruhu, stopa mimo mapu, pravda nesedí, karta za vlastními dveřmi, jeden pramen za dva, fakt není v textu) |
+| `tests/case_coverage.gd` | tabulka pokrytí rodina × varianta × dispozice × obtížnost ([`docs/data/pokryti_pripadu.csv`](data/pokryti_pripadu.csv)) |
+| `tests/case_playtest.tscn` | **průchod skutečnou scénou**: hráč stojí na podlaze, míří běžným paprskem, mačká E; zamčené dveře bez karty, sebrání karty a opisu, všechny stopy, opakovaný odběr, místo svědka, uložení v půli a načtení, laboratoř (chybná a správná karta), výslech, neúplný, chybný a správný závěr; `--cases=2` hraje dva spisy po sobě, `--order=reverse` mění pořadí místností |
+| `tests/case_ui_shots.tscn` | snímky rozhraní z reálné hry |
+| `tests/case_tour.tscn` | snímky všech místností vygenerované mapy (`--code=`, `--dark`) |
+
+```
+godot --headless --path src --script res://tests/case_generator_test.gd
+godot --headless --path src --script res://tests/case_coverage.gd
+godot --headless --path src res://tests/case_playtest.tscn -- --level=1 --seed=5 --cases=2
+```
+
 ## Verze
 
 | Verze | Obsah |
@@ -86,8 +131,9 @@ Historické výsledky. Kontrola prolínání ve v0.3 našla přes 100 problémů
 | v0.3-beta | 3× větší mapa, delší příběh, duch a jumpscary, honička, nové modely a zvuky, načítací obrazovka, nastavení |
 | v0.4-beta | oprava všech prolínání (automatická kontrola), přepracované modely, nové rekvizity, cedulky, menu s prachem a přízrakem |
 | v0.5-beta | oprava blikajících ploch, vybavení stěn a stropů (≈ 400 detailů), obklady, praskliny, plíseň, díry v podhledu, suť a střepy |
-| **v0.6-beta** | realistické světlo: globální osvětlení, odrazy, adaptace oka, barevné ladění, různé zářivky, jiskry, nouzová světla, bouřka, déšť, přízemní mlha, prach v baterce |
-| **v0.7-beta** | kapitola Poslední služba, fyzické stopy, laboratorní porovnání, rekonstrukce a dvě zakončení |
+| v0.6-beta | realistické světlo: globální osvětlení, odrazy, adaptace oka, barevné ladění, různé zářivky, jiskry, nouzová světla, bouřka, déšť, přízemní mlha, prach v baterce |
+| v0.7-beta | kapitola Poslední služba, fyzické stopy, laboratorní porovnání, rekonstrukce a dvě zakončení |
+| **v0.8-beta** | Nový případ: 4 obtížnosti, 6 rodin × 2 varianty, 4 dispozice, generátor s řešičem a kontrolou jednoznačnosti, mapa podle spisu, výslechy, místo svědka, archiv a kódy spisů, ukládání, přístupnost, build pro Windows |
 | v1.0-final | plán: testování s hráči, ladění, build pro Windows, propagace |
 
 ![Pohled shora na mapu](images/mapa_shora.png)

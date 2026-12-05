@@ -89,6 +89,28 @@ func _init() -> void:
 			print("SABOTÁŽ NEODHALENA: ", b[0])
 		else:
 			sabotage += 1
+	# únik řešení: pozice viníka v seznamu a jeho výpověď nesmí být odlišitelné
+	var pos_hist := [0, 0, 0, 0]
+	var culprit_lines := {}
+	var other_lines := {}
+	for s2 in 400:
+		var c5 := G.build_case(1, 20000 + s2, 0)
+		var idx := 0
+		for p: Dictionary in c5["persons"]:
+			var key: String = String(p["statement"][0]).get_slice(".", 2).strip_edges().left(18)
+			if p["id"] == c5["truth"]["person"]:
+				pos_hist[idx] += 1
+				culprit_lines[key] = true
+			else:
+				other_lines[key] = true
+			idx += 1
+	var leak := 0
+	for k: String in culprit_lines:
+		if not other_lines.has(k):
+			leak += 1
+	print("Pozice viníka v seznamu (4 osoby, 400 spisů): %s; výpovědi viníka bez protějšku u nevinných: %d" % [str(pos_hist), leak])
+	if leak > 0 or pos_hist.min() < 60:
+		fails += 1
 	print("Případy: %d, selhání: %d, záložní: %d, kombinací rodina×varianta×mapa: %d" % [total, fails, fallbacks, combos.size()])
 	print("Přímá sestavení s vadou: %d z %d" % [bad, 4 * 12 * 8])
 	print("Různost: %d porušení ve 20 po sobě" % div_fail)

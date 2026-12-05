@@ -1,6 +1,6 @@
 # Explore Abandoned Hospital
 
-Český detektivní horor z pohledu první osoby. V nemocnici sv. Anny někdo přepsal příběh poslední noci na pokoji 104. Obnov napájení budovy a zjisti, kdo chtěl, aby se převoznímu lístku věřilo víc než pacientovi.
+Český detektivní horor z pohledu první osoby. Převezmi spis, vstup do opuštěné nemocnice postavené právě pro tuto vraždu a z dokumentů, fotografií, záznamů, vzorků a výpovědí zjisti, co se tu kdysi v noci stalo. Každý **Nový případ** je jiný. Pevný příběh pokoje 104 – **Poslední služba** – zůstává jako samostatný případ.
 
 ![Hlavní menu hry](docs/images/menu.png)
 
@@ -37,25 +37,23 @@
 | Žánr | Detektivní horor z pohledu první osoby |
 | Počet hráčů | Jeden hráč |
 | Cílová platforma | PC – Windows |
-| Stav projektu | Kapitola Poslední služba (v0.7-beta) |
+| Stav projektu | Nový případ + Poslední služba (v0.8-beta) |
 | Licence | MIT |
 
 ## Popis hry
 
-Na recepci leží lístek, podle něhož Josef Novák v 03:10 opustil pokoj 104. Ústředna z jeho pokoje zaznamenala hovor ještě v 03:17. Rodina má ráno převzít úmrtní spis. Na její žádost strávíš v nemocnici jednu noc, abys zjistil, co se tehdy stalo.
+Hra má dva režimy.
 
-Baterkou prohledáváš dvě oddělení. Za chodu opravuješ proud, sbíráš listiny a vlastní sadou odebíráš dva vzorky krve. Po nahození jističe v sesterně na laboratorním terminálu porovnáš jejich fiktivní profily s kartotékou čtyř lidí. V zápisníku spojíš vždy dva důkazy, které dokládají společný závěr. Případ můžeš podepsat, až když dokážeš vysvětlit poslední místo oběti, původ převozního lístku, motiv a alibi noční směny.
+**Nový případ** (hlavní volba). Vybereš jednu ze čtyř obtížností – Začátečník, Vyšetřovatel, Specialista, Expert – a převezmeš nový vyšetřovací spis. Hra ho nejdřív sestaví a sama zkusí vyřešit jen z toho, co půjde ve světě najít; spis přijme, jen když vychází jediné správné řešení. Pak postaví nemocnici v jedné ze čtyř dispozic s místnostmi zařízenými podle příběhu. Baterkou prohledáváš recepci, místo ohledání, sesternu, laboratoř a podle obtížnosti i archiv, technické zázemí a konzultační sál. Obracíš listy, pouštíš záznamy, odebíráš vzorek, sedneš si na místo svědka a sám ověříš, co odtud mohl vidět, přes služební linku vyslýcháš pamětníky a předkládáš jim nalezené podklady. Na laboratorním terminálu podepíšeš závěr: kdo, kde, kdy a o jaký spor šlo – doložený aspoň dvěma podklady z různých pramenů. Další spis bude jiná vražda: knihovna má **6 rodin × 2 dějové varianty × 3 dispozice × 4 obtížnosti** (144 ověřených kombinací) a hra hlídá, aby se po sobě nešly stejné.
 
-Po zprovoznění východu lze odejít s podepsaným případem nebo vědomě ukončit pátrání s otevřeným spisem. Slepé první průchody nové verze s hráči teprve určí běžnou délku vyšetřování.
+**Příběhový případ – Poslední služba.** Na recepci leží lístek, podle něhož Josef Novák v 03:10 opustil pokoj 104, ale ústředna z jeho pokoje zaznamenala hovor ještě v 03:17. Obnovíš proud, odebereš dva vzorky, porovnáš je s kartotékou a podepíšeš spis – nebo odejdeš s otevřeným spisem.
 
 | | |
 |---|---|
-| ![Zápisník případu](docs/images/zapisnik_pripadu.png) | ![Porovnání vzorků na terminálu](docs/images/terminal_vzorky.png) |
-| ![Pokoj 104](docs/images/pokoj104_klic.png) | ![Chodba](docs/images/chodba.png) |
-| ![Duch](docs/images/duch.png) | ![Márnice](docs/images/marnice.png) |
-| ![Operační sál](docs/images/operacni_sal.png) | ![Mapa shora](docs/images/mapa_shora.png) |
-
-![Laboratorní stanice v noční nemocnici](docs/images/laborator_v_noci.png)
+| ![Volba obtížnosti](docs/images/v08_obtiznost.jpg) | ![Převzetí spisu](docs/images/v08_prevzeti_spisu.jpg) |
+| ![Vstup do nemocnice](docs/images/v08_vstup.jpg) | ![Zápisník](docs/images/v08_zapisnik.jpg) |
+| ![Laboratoř](docs/images/v08_laborator.jpg) | ![Výslech přes služební linku](docs/images/v08_vyslech.jpg) |
+| ![Zápisník případu 104](docs/images/zapisnik_pripadu.png) | ![Porovnání vzorků na terminálu](docs/images/terminal_vzorky.png) |
 
 ## Ovládání
 
@@ -65,9 +63,9 @@ Po zprovoznění východu lze odejít s podepsaným případem nebo vědomě uko
 | Shift | Běh |
 | Myš | Rozhlížení |
 | E | Prohlédnout důkaz, odebrat vzorek nebo použít zařízení |
-| J | Otevřít nebo zavřít zápisník případu |
+| J | Otevřít nebo zavřít zápisník případu (stopy, osoby, časová osa, souvislosti, nápověda) |
 | F | Zapnutí a vypnutí baterky |
-| Esc | Pozastavení hry a otevření nabídky |
+| Esc | Pozastavení hry, zavření zápisníku, vstání z místa svědka |
 
 ## Spuštění
 
@@ -77,7 +75,9 @@ Pro spuštění zdrojové verze v editoru použij tento postup.
 
 1. Otevři Godot 4.7.2. V Project Manageru zvol **Import** a vyber `src/project.godot`.
 2. Počkej na dokončení prvního importu a stiskni **F5**.
-3. V hlavním menu spusť hru. U ovladatelných předmětů se po zamíření objeví výzva.
+3. V hlavním menu zvol **Nový případ** (nebo příběhový případ). U ovladatelných předmětů se po zamíření objeví výzva, co ruka udělá.
+
+Rozehraný spis se ukládá průběžně (`%APPDATA%/Godot/app_userdata/Explore Abandoned Hospital/`). **Pokračovat** v menu otevře přesně uložený průchod, **Archiv spisů** drží odložené a uzavřené spisy a umí spis znovu otevřít podle kódu.
 
 Modely, textury a herní zvuky jsou již součástí projektu. Jejich zdrojové generátory jsou v `assets-raw/`. Formuláře, panel terminálu a krvavou stopu lze znovu vytvořit příkazem `python assets-raw/graphics/investigation_prints.py` s knihovnou Pillow.
 
@@ -110,7 +110,8 @@ Modely, textury a herní zvuky jsou již součástí projektu. Jejich zdrojové 
 │   ├── scenes/             # scény (menu, hra)
 │   ├── scripts/            # skripty GDScript
 │   ├── assets/             # finální assety (textury, zvuky, hudba, modely .glb, fonty)
-│   └── tests/              # automatický průchod hrou, kontrola prolínání modelů, ukázky
+│   ├── scripts/cases/      # Nový případ: knihovna, generátor + řešič, mapa, zápisník
+│   └── tests/              # automatický průchod hrou, generátor, průchod případem, kontrola prolínání
 ├── promo/                  # propagační materiály (web, bannery, video)
 └── builds/                 # lokální exporty
 ```

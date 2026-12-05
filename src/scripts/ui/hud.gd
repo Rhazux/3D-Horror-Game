@@ -118,8 +118,14 @@ func _ready() -> void:
 		_on_objective(GameState.objective)
 
 
+var case_label := "Spis 104"
+var case_total := 7
+
+
 func case_status(count: int, solved: bool) -> void:
-	_case_status.text = "[J]  Spis 104   /   " + ("případ uzavřen" if solved else "zajištěné stopy  %d/7" % count)
+	# U nového případu hráč celkový počet stop nezná – ukazuje se jen to, co už má.
+	var tail := ("zajištěné stopy  %d/%d" % [count, case_total]) if case_total > 0 else ("zajištěné podklady  %d" % count)
+	_case_status.text = "[J]  %s   /   %s" % [case_label, "případ uzavřen" if solved else tail]
 
 
 func bind(p: Player) -> void:

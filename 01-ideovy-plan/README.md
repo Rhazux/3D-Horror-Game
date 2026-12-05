@@ -4,15 +4,21 @@
 
 ## Formální název projektu
 
-**Explore Abandoned Hospital**. Daniel Verner, 2026, VOŠ, SPŠ a SOŠ Varnsdorf. Kapitola **Poslední služba** sleduje případ pokoje 104.
+**Explore Abandoned Hospital**. Daniel Verner, 2026, VOŠ, SPŠ a SOŠ Varnsdorf. Hlavní režim **Nový případ** nabízí opakovaně hratelné vyšetřování, kapitola **Poslední služba** sleduje pevný případ pokoje 104.
 
 ## Marketingový úvodník
+
+Každou noc v této budově skončil něčí život jinak. Převezmi spis, vyber si, jak těžkou službu zvládneš, a vstup do opuštěné nemocnice, kde na tebe čeká fotografie, která neukazuje tvář, hlas, který zazněl pozdě, nebo svědek, který ze svého místa nemohl vidět to, co přísahal. Nikdo ti neřekne, kdo lže. Řeknou ti to papíry, pásky a tvoje vlastní oči. A až spis podepíšeš, někdo konečně dostane dopis, jméno nebo omluvu, na kterou čekal léta.
 
 V 03:10 měl pacient Josef Novák odjet z interny. O sedm minut později někdo na jeho lůžku stiskl tlačítko hovoru. Dnes je nemocnice sv. Anny prázdná. Rodina má ráno převzít úmrtní spis a požádala tě, abys zjistil, co se na pokoji 104 skutečně stalo. V přítmí recepce najdeš lístek s iniciálami sestry. Jenže někdo už před tebou rozhodl, kam máš jít a koho máš podezírat.
 
 Vezmi baterku a odběrovou sadu. Za dveřmi oddělení B leží původní rozpis noční služby. Jestli ho vyneseš ven, může po letech změnit víc než jediný úmrtní list.
 
 ## Popis hry
+
+**Nový případ (od verze 0.8).** Hráč vybere jednu ze čtyř obtížností (3–6 podezřelých, 4–7 místností, 0–2 zavádějící linie). Hra sestaví spis z knihovny šesti dramatických rodin, ověří, že je z dosažitelných stop řešitelný jediným způsobem, a postaví pro něj nemocnici v jedné ze čtyř dispozic. Hráč čte briefing, vstoupí do vestibulu a vyšetřuje: obrací listy, poslouchá záznamy, odebírá vzorek, ověřuje výhled z místa svědka, vyslýchá přes služební linku a na terminálu podepíše závěr se dvěma nezávislými podklady. Další spis je jiná vražda s jiným rozhodným rozporem a jiným způsobem usvědčení.
+
+**Příběhový případ – Poslední služba:**
 
 V 3D hororu pro jednoho hráče budu spojovat průzkum, vyšetřování a návrat do známých míst za změněného světla. V nemocnici hráč řeší dvě konkrétní věci. Obnovuje proud, aby mohl otevřít východ, a shromažďuje důkazy o poslední noci bývalého vrátného Josefa Nováka. Odchodu s vyřešeným případem předchází podepsání závěru v počítači vyšetřovny.
 
@@ -37,20 +43,20 @@ Přes dveře a zašlý nemocniční nábytek povedou hráče čitelné názvy m�
 
 | Technologie | Využití |
 | --- | --- |
-| Godot 4, GDScript | Hra pro Windows, pohyb a kolize, světla, zvuk, evidence, laboratorní rozhraní a závěry. |
+| Godot 4, GDScript | Hra pro Windows, pohyb a kolize, světla, zvuk, evidence, laboratorní rozhraní a závěry, generátor a řešič případů, stavba mapy podle spisu. |
 | Blender a Python | Modely nábytku, ducha a vyšetřovacích rekvizit. |
 | Python s Pillow, NumPy a SciPy | Tvorba tiskovin a materiálů prostředí, příprava zvuků. |
 | Git a GitHub | Historie projektu, verzování zdrojů a školní dokumentace. |
 
 ## Dvě hypotézy
 
-Test proběhne s deseti lidmi, kteří tuto verzi ještě nehráli. Každý dostane stejnou sestavu hry, zapnutý zvuk a pokyn zjistit, co se stalo na pokoji 104. Může používat všechny nápovědy hry. Pozorovatel změří stopkami čas od začátku ovládání postavy po odchod z budovy včetně času stráveného čtením a vyšetřováním. Zapíše druh zakončení a případnou pomoc zvlášť.
+Test proběhne s deseti lidmi, kteří tuto verzi ještě nehráli, na exportované hře pro Windows se zapnutým zvukem. Pozorovatel zapisuje čas od převzetí ovládání po podepsání závěru (čtení se počítá), použité nápovědy a odpovědi na otázky níže.
 
-| Hypotéza | Jak ji vyhodnotím |
+| Hypotéza | Jak ji po vydání ověřím |
 | --- | --- |
-| **1. Alespoň 7 z 10 hráčů při prvním průchodu ohodnotí napětí známkou 4 nebo 5 na pětibodové škále.** | Po skončení se zeptám „Jak silné napětí jsi při hraní cítil?“ Jednička znamená žádné napětí, pětka velmi silné. Spočítám odpovědi 4 a 5. |
-| **2. Alespoň 8 z 10 hráčů samostatně odejde s uzavřeným spisem a vlastními slovy vysvětlí jeden rozpor v převozním lístku.** | U každého zapíšu zakončení a odpověď na otázku, co se s lístkem neshodovalo. Uznám například čas posledního volání nebo rozdíl mezi originálem a průklepem. |
+| **1. Alespoň 7 z 10 hráčů při prvním průchodu ohodnotí napětí známkou 4 nebo 5 na pětibodové škále.** | Po skončení otázka „Jak silné napětí jsi při hraní cítil?“ (1 = žádné, 5 = velmi silné). Spočítám odpovědi 4 a 5. |
+| **2. Alespoň 7 z 10 hráčů na obtížnosti Vyšetřovatel uzavře dva po sobě jdoucí nové případy a u druhého vlastními slovy vysvětlí, proč by postup, který fungoval u prvního, vedl k chybnému závěru.** | Hráč odehraje dva spisy za sebou. Po druhém odpoví na otázku „Co bylo u druhého případu jinak než u prvního?“. Uznám odpověď, která jmenuje rozhodný rozpor (např. „tady hlas pocházel z přehrávky“, „tady svědek ze židle neviděl“). Hra kód obou spisů zaznamená v archivu. |
 
-Hypotéza platí při dosažení uvedeného počtu. U druhé se dokončení a vysvětlení počítají společně za každého hráče. Původní říjnová hypotéza sledovala samostatný útěk do deseti minut. Pro verzi s vyšetřováním se čas zaznamenává jako samostatný naměřený údaj. Výsledky lidských testů zatím čekají na vyplnění.
+Hypotéza platí při dosažení uvedeného počtu. Výsledky lidských testů zatím čekají na vyplnění.
 
 [Kritéria a výsledky](../docs/09-zaver.md)

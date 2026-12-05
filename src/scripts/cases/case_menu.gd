@@ -380,6 +380,6 @@ class _MiniMap extends Control:
 			draw_rect(rect, Color(0.66, 0.91, 0.78, 0.25) if known else Color(1, 1, 1, 0.05))
 			draw_rect(rect, Color(0.66, 0.91, 0.78, 0.9) if known else Color(1, 1, 1, 0.18), false, 1.5)
 			var label: String = case_data["room_names"][r] if known else "?"
-			draw_string(font, rect.position + Vector2(6, 18), label.left(18), HORIZONTAL_ALIGNMENT_LEFT, cell - 8, 12, Color(0.95, 0.95, 0.9))
+			draw_multiline_string(font, rect.position + Vector2(5, 16), label, HORIZONTAL_ALIGNMENT_LEFT, cell - 10, 12, 4, Color(0.95, 0.95, 0.9))
 			if r == "V":
 				draw_circle(rect.get_center() + Vector2(0, 10), 5, Color(1.0, 0.8, 0.55))

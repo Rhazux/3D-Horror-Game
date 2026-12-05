@@ -21,12 +21,16 @@
 
 ## Modely (Blender)
 
-Skript `assets-raw/blender/hospital_props.py` vytvoří **74 modelů** a každý vyexportuje jako `.glb` do `src/assets/models/`. Ve scéně Blenderu zůstanou seřazené v mřížce, takže je lze ručně dál upravovat.
+Skript `assets-raw/blender/hospital_props.py` vytvoří **81 modelů** a každý vyexportuje jako `.glb` do `src/assets/models/`. Ve scéně Blenderu zůstanou seřazené v mřížce, takže je lze ručně dál upravovat.
 
 - **Nábytek a vybavení** se skládá z kvádrů, válců, prstenců a trubek, se zkosením hran (Bevel) a vyhlazením podle úhlu.
 - **Organické tvary** (duch, zakrytá těla v márnici) vznikají z kapslí a koulí, které se spojí modifikátorem **Remesh (voxel)** a vyhladí modifikátorem **Smooth**.
+- **Police se plní automaticky** (`fill_row`): lahve, kanystry, rozprašovače, krabice, šanony a archivní krabice se skládají vedle sebe a každý předmět se nejdřív změří – když by přesáhl bočnici nebo hloubku police, už se nepoloží. Víčko lahve sdílí osu s lahví (nemůže „ujet“).
+- **Dveře mají skutečný otvor pro sklo** (deska se skládá ze 4 dílů kolem okna), kliky s rozetou, panty a okopové plechy. Šířka křídla odpovídá otvoru, takže se křídla dvoukřídlých dveří nepřekrývají.
 
 Spuštění: Blender → Scripting → Open `assets-raw/blender/hospital_props.py` → Run Script.
+
+**Kontrola bez Blenderu:** `assets-raw/blender/tools/preview_models.py` spustí stejný skript s náhradními moduly (`bpy`, `bmesh`, `mathutils`) a modely uloží jako `.obj`. Tak lze geometrii zkontrolovat (`src/tests/model_sheet.tscn` vyrenderuje každý model zepředu i zezadu, `src/tests/clip_audit.py --models=…` hledá díly prostrčené skrz desky) ještě před exportem v Blenderu.
 
 ### Postava ducha
 
@@ -41,7 +45,8 @@ Duch pana Nováka je vysoká vyhublá postava v roztrhané nemocniční košili 
 
 ### Seznam modelů
 
-- **v1 (46):** postele (3 varianty), noční stolek, židle, řada židlí, kancelářská židle, stůl, recepční pult, CRT monitor, skříňky, lékárna, regál, nosítka, invalidní vozík, stojan na infuze, vozík na prádlo, lehátko, lampa, instrumentační stolek, skříňka, krabička, koš, květina, stolek, hodiny, televize, umyvadlo, radiátor, krabice, paraván, váha, koš na odpad, zářivky, dveře, rozvaděč (3 části), pojistka, klíč, zvonek, výtah, dveře s řetězem, VÝCHOD, tabule.
+- **v1 (46):** postele (3 varianty), noční stolek, židle, řada židlí, kancelářská židle, stůl, recepční pult, CRT monitor, skříňky, lékárna, regál, nosítka, invalidní vozík, stojan na infuze, vozík na prádlo, lehátko, lampa, instrumentační stolek, skříňka, krabička, koš, květina, stolek, hodiny, televize, umyvadlo, radiátor, krabice, paraván, váha, koš na odpad, zářivky, dveře, rozvaděč (3 části), pojistka, klíč, zvonek, výtah, dveře s řetězem, VÝCHOD, tabule. (Dveře s řetězem v jednom kuse byly ve v3 nahrazeny dvěma samostatnými křídly a řetězem.)
+- **v3 (přepracované a nové):** postele (prostěradlo, polštář, tvar těla pod dekou), skříňky (pootevřená dvířka s pláštěm a botami uvnitř), regály (lahve, kanystry, šanony, archivní krabice – nic nepřesahuje), kbelík s mopem a ždímačem, zářivky (mřížka), utržená zářivka (lanka spočítaná ke skutečným rohům svítidla), dveře (okno, kliky, panty), **dvoukřídlé dveře oddělení**, **široké dveře márnice**, řetěz omotaný kolem madel s visacím zámkem, vozík na prádlo, skříňka, koš s pytlem, nádoba na infekční odpad, lednice, automat (dutá výloha se zbožím), televize; nové: **sudy, rozvodná skříň, pracovní stůl s nářadím**, dvě varianty regálu údržby s volným místem pro předměty ze hry.
 - **v2 (28):** duch, zakryté tělo (2 části), generátor, operační stůl, operační lampa, anesteziologický přístroj, Mayův stolek, dveře sálu, chladicí boxy márnice, vysunovací box, pitevní stůl, kartotéka, regály se spisy, regál údržby, kbelík s mopem, štípací kleště, pohovka, lednice, kuchyňská linka, jídelní stůl, automat, krucifix, fotografie, stolní lampa, řetěz se zámkem, číselný zámek, suť, spadlý podhled.
 
 Názvy materiálů v Blenderu (`metal_white`, `steel`, `ghost_skin`…) se po importu v Godotu nahradí PBR materiály s texturami (`scripts/level/props.gd → material_for`). Duch má vlastní materiál s okrajovým světlem (rim), podsvícením a slabou emisí, aby byl ve tmě vidět jen jako přízračný obrys.
@@ -72,3 +77,5 @@ Materiály používají **triplanární mapování**, takže modely ani zdi nepo
 | ![Operační sál](images/operacni_sal.png) | ![Márnice](images/marnice.png) |
 | ![Oddělení B](images/oddeleni_b.png) | ![Generátor](images/generator.png) |
 | ![Kalibrace jasu](images/kalibrace.png) | ![Mapa shora](images/mapa_shora.png) |
+| ![Chodba B s cedulkami](images/chodba_b.png) | ![Technická místnost](images/technicka.png) |
+| ![Údržba – regál s kleštěmi](images/udrzba.png) | |

@@ -9,6 +9,7 @@
 3. **Atmosféra:** textury, světla, volumetrická mlha, post-processing, zvuky a okluze zvuku.
 4. **Modely z Blenderu:** kvádry nahrazeny modely. Hra funguje i bez nich, místo chybějícího modelu se vloží zástupný kvádr.
 5. **Rozšíření (v0.3-beta):** mapa 3× větší, delší příběh, nové mechaniky (kódový zámek, řetěz, generátor, sprint), duch s animacemi, propracované jumpscary, honička, načítací obrazovka, rozšířené nastavení, kalibrace jasu.
+6. **Ladění vzhledu (v0.4-beta):** automatická kontrola prolínání celé mapy, přepracované modely, cedulky s textem, který se vždy vejde, dveře přesně do otvorů, baterka bez přepalu u zdí, zařízení prázdných místností, živější hlavní menu.
 
 ## Stavba mapy
 
@@ -45,16 +46,22 @@ Mapa se staví postupně (`build_async`) a mezi jednotlivými místnostmi se př
 | Test | Co dělá |
 |---|---|
 | `tests/autotest.tscn` | projde celou hru (všech 10 cílů a 17 událostí) a vypisuje úkoly; s `--shots=<složka>` pořídí screenshoty |
-| `tests/overlap_check.tscn` | **kontrola prolínání**: pro každý kus nábytku fyzikálním dotazem zjistí, jestli nezasahuje do zdi nebo jiného nábytku |
+| `tests/dump_scene.tscn` + `tests/clip_audit.py` | **kontrola prolínání skutečné geometrie**: vyexportuje všechny viditelné sítě (i se zavřenými a s `--open` otevřenými dveřmi), rozdělí modely na díly a pro každou dvojici zjistí hloubku průniku (vrcholy a body na hranách proti konvexnímu obalu). Okna a zárubně ve zdi hlásí jen tehdy, když zeď prostrčí skrz. Záměrné případy mají v seznamu `IGNORE` důvod. |
+| `tests/overlap_check.tscn` | rychlá kontrola kolizních kvádrů nábytku proti zdem |
+| `tests/tour.tscn` | prohlídka: z rohů každé místnosti pořídí snímky (všechna světla rozsvícená) |
+| `tests/model_sheet.tscn` | přehledové listy modelů (každý zepředu i zezadu), umí načíst `.glb` i náhledové `.obj` |
 | `tests/topdown.tscn` | pohled shora na celou mapu bez stropů |
 | `tests/showcase.tscn` | ukázka modelů (duch, nové rekvizity) |
 
 ```
 godot --path src res://tests/autotest.tscn -- --shots=C:/temp/shots
-godot --headless --path src res://tests/overlap_check.tscn
+godot --headless --path src res://tests/dump_scene.tscn
+godot --headless --path src res://tests/dump_scene.tscn -- --open
+python3 src/tests/clip_audit.py
+python3 src/tests/clip_audit.py --dump=/tmp/scene_dump_open
 ```
 
-Výsledek: celý průchod proběhne bez chyb. Kontrola prolínání našla jen záměrný případ (suť u zavaleného nouzového východu).
+Výsledek: celý průchod proběhne bez chyb. Kontrola prolínání ve v0.3 našla přes 100 problémů (překrývající se křídla dveří oddělení B, krabice skrz bočnice regálů, víčka mimo lahve, cedulky otočené obráceně, otevřené dveře v zárubni, madlo skrz parapet, posuvné dveře skrz zárubeň, monitor v pultu…). Ve v0.4 hlásí **0 průniků** se zavřenými i otevřenými dveřmi.
 
 ## Verze
 
@@ -62,7 +69,8 @@ Výsledek: celý průchod proběhne bez chyb. Kontrola prolínání našla jen z
 |---|---|
 | v0.1-prototyp | pohyb, baterka, mapa z kvádrů |
 | v0.2-alpha | herní smyčka, modely z Blenderu, textury, zvuky, hudba, menu |
-| **v0.3-beta** | 3× větší mapa, delší příběh, duch a jumpscary, honička, nové modely a zvuky, načítací obrazovka, nastavení (aktuální) |
+| v0.3-beta | 3× větší mapa, delší příběh, duch a jumpscary, honička, nové modely a zvuky, načítací obrazovka, nastavení |
+| **v0.4-beta** | oprava všech prolínání (automatická kontrola), přepracované modely, nové rekvizity, cedulky, menu s prachem a přízrakem (aktuální) |
 | v1.0-final | plán: testování s hráči, ladění, build pro Windows, propagace |
 
 ![Pohled shora na mapu](images/mapa_shora.png)

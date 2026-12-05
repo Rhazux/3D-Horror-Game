@@ -37,7 +37,7 @@ Krátká 3D hororová hra z pohledu první osoby, odehrávající se uvnitř opu
 | Žánr | Atmosférický horor z pohledu první osoby |
 | Počet hráčů | Jeden hráč |
 | Cílová platforma | PC – Windows |
-| Stav projektu | Fáze 3 – obsah a audiovizuál (v0.3-beta) |
+| Stav projektu | Fáze 3 – obsah a audiovizuál (v0.4-beta) |
 | Licence | MIT |
 
 ## Popis hry
@@ -98,7 +98,7 @@ S baterkou v ruce prochází dvě opuštěná oddělení: 15 místností včetn�
 │   ├── data/               # herní data a tabulky (CSV)
 │   └── images/             # schémata a screenshoty
 ├── assets-raw/             # zdrojové a pracovní soubory mimo engine
-│   ├── blender/            # skript pro tvorbu 74 modelů v Blenderu (vč. ducha)
+│   ├── blender/            # skript pro tvorbu 81 modelů v Blenderu (vč. ducha) + náhled bez Blenderu (tools/)
 │   ├── graphics/           # generátor textur a půdorysu
 │   ├── sounds/             # generátor zvuků (a hudby)
 │   └── music/              # pracovní verze hudby

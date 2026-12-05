@@ -928,7 +928,7 @@ func _wing_b() -> void:
 	Props.spawn(self, "records_shelf", Vector3(14.0 + WB + 0.23, 0, 16.2), 90)
 	Props.spawn(self, "bed_bare", Vector3(19.4, 0, 15.6), 0)
 	for i in 5:
-		Props.spawn(self, "cardboard_box", Vector3(16.55 + (i % 3) * 0.62, (i / 3) * 0.37, 17.55), (i * 7) % 11 - 5)
+		Props.spawn(self, "cardboard_box", Vector3(16.55 + (i % 3) * 0.62, floorf(i / 3.0) * 0.37, 17.55), (i * 7) % 11 - 5)
 	Props.spawn(self, "wheelchair", Vector3(17.5, 0, 14.2), 200)
 	Props.spawn(self, "iv_stand", Vector3(20.55, 0, 12.1), 0)
 	Props.spawn(self, "linen_cart", Vector3(20.45, 0, 17.4), 90)

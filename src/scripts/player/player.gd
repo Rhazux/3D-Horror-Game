@@ -214,15 +214,15 @@ func _head_bob(delta: float) -> void:
 	else:
 		_bob_t = lerpf(_bob_t, round(_bob_t / PI) * PI, delta * 4.0)
 	var amp := clampf(hspeed / SPEED, 0.0, 1.6)
-	var shake := Vector3.ZERO
+	var shake_off := Vector3.ZERO
 	if _shake_time > 0.0:
 		_shake_time -= delta
 		var s := _shake * clampf(_shake_time * 2.0, 0.0, 1.0)
-		shake = Vector3(randf_range(-s, s), randf_range(-s, s), 0) * 0.12
+		shake_off = Vector3(randf_range(-s, s), randf_range(-s, s), 0) * 0.12
 		cam.rotation.z = randf_range(-s, s) * 0.08
 	else:
 		cam.rotation.z = lerpf(cam.rotation.z, 0.0, delta * 8.0)
-	cam.position = Vector3(cos(_bob_t) * 0.025 * amp, -absf(sin(_bob_t)) * 0.045 * amp + 0.02 * amp, 0) + shake
+	cam.position = Vector3(cos(_bob_t) * 0.025 * amp, -absf(sin(_bob_t)) * 0.045 * amp + 0.02 * amp, 0) + shake_off
 	_fov_kick = move_toward(_fov_kick, 0.0, delta * 25.0)
 	var sprint_fov := 6.0 if running else 0.0
 	cam.fov = lerpf(cam.fov, GameState.fov + sprint_fov - _fov_kick, clampf(delta * 6.0, 0, 1))

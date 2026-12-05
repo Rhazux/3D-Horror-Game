@@ -10,6 +10,7 @@
 4. **Modely z Blenderu:** kvádry nahrazeny modely. Hra funguje i bez nich, místo chybějícího modelu se vloží zástupný kvádr.
 5. **Rozšíření (v0.3-beta):** mapa 3× větší, delší příběh, nové mechaniky (kódový zámek, řetěz, generátor, sprint), duch s animacemi, propracované jumpscary, honička, načítací obrazovka, rozšířené nastavení, kalibrace jasu.
 6. **Ladění vzhledu (v0.4-beta):** automatická kontrola prolínání celé mapy, přepracované modely, cedulky s textem, který se vždy vejde, dveře přesně do otvorů, baterka bez přepalu u zdí, zařízení prázdných místností, živější hlavní menu.
+7. **Realismus (v0.5-beta):** `level/details.gd` automaticky vybaví všechny místnosti (≈ 400 předmětů: zásuvky, vypínače, hasicí přístroje, dávkovače, nouzová světla, nástěnky, mřížky, hlásiče kouře, sprinklery, suť, střepy, převrácené židle) a přidá obtisky. Každý předmět se před vložením změří a porovná se vším, co už v místnosti je – co by se prolnulo, se nevloží. Oprava blikajících ploch (z-fighting) v modelech i v mapě.
 
 ## Stavba mapy
 
@@ -24,6 +25,7 @@ Mapa se staví postupně (`build_async`) a mezi jednotlivými místnostmi se př
 | `autoload/game_state.gd` | příznaky postupu, inventář, nastavení (`user://settings.cfg`), přehrávání zvuků, přechody, zápis výsledků |
 | `level/hospital_level.gd` | stavba mapy z mřížky, dveře, okna, světla (skupiny A/B), nábytek, poznámky, zóny |
 | `level/props.gd` | načítání `.glb` modelů, náhrada materiálů, kolize |
+| `level/details.gd` | automatické vybavení stěn, stropů a podlah drobnostmi s kontrolou volného místa |
 | `player/player.gd` | pohyb, sprint, houpání hlavy, kroky podle povrchu, baterka, třesení kamery, FOV, interakce |
 | `events/horror_director.gd` | příběh (17 úkolů), 17 jednorázových událostí, honička, úroveň strachu |
 | `events/ghost.gd` | duch: procedurální animace (dech, škubání hlavy, ruce), trhané pronásledování, výpad |
@@ -47,6 +49,7 @@ Mapa se staví postupně (`build_async`) a mezi jednotlivými místnostmi se př
 |---|---|
 | `tests/autotest.tscn` | projde celou hru (všech 10 cílů a 17 událostí) a vypisuje úkoly; s `--shots=<složka>` pořídí screenshoty |
 | `tests/dump_scene.tscn` + `tests/clip_audit.py` | **kontrola prolínání skutečné geometrie**: vyexportuje všechny viditelné sítě (i se zavřenými a s `--open` otevřenými dveřmi), rozdělí modely na díly a pro každou dvojici zjistí hloubku průniku (vrcholy a body na hranách proti konvexnímu obalu). Okna a zárubně ve zdi hlásí jen tehdy, když zeď prostrčí skrz. Záměrné případy mají v seznamu `IGNORE` důvod. |
+| `tests/zfight_audit.py` | **blikající plochy**: dvojice stěn různých dílů ve stejné rovině (modely i celá mapa) |
 | `tests/overlap_check.tscn` | rychlá kontrola kolizních kvádrů nábytku proti zdem |
 | `tests/tour.tscn` | prohlídka: z rohů každé místnosti pořídí snímky (všechna světla rozsvícená) |
 | `tests/model_sheet.tscn` | přehledové listy modelů (každý zepředu i zezadu), umí načíst `.glb` i náhledové `.obj` |
@@ -70,7 +73,8 @@ Výsledek: celý průchod proběhne bez chyb. Kontrola prolínání ve v0.3 naš
 | v0.1-prototyp | pohyb, baterka, mapa z kvádrů |
 | v0.2-alpha | herní smyčka, modely z Blenderu, textury, zvuky, hudba, menu |
 | v0.3-beta | 3× větší mapa, delší příběh, duch a jumpscary, honička, nové modely a zvuky, načítací obrazovka, nastavení |
-| **v0.4-beta** | oprava všech prolínání (automatická kontrola), přepracované modely, nové rekvizity, cedulky, menu s prachem a přízrakem (aktuální) |
+| v0.4-beta | oprava všech prolínání (automatická kontrola), přepracované modely, nové rekvizity, cedulky, menu s prachem a přízrakem |
+| **v0.5-beta** | oprava blikajících ploch, vybavení stěn a stropů (≈ 400 detailů), obklady, praskliny, plíseň, díry v podhledu, suť a střepy (aktuální) |
 | v1.0-final | plán: testování s hráči, ladění, build pro Windows, propagace |
 
 ![Pohled shora na mapu](images/mapa_shora.png)

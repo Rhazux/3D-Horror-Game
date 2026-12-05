@@ -212,41 +212,38 @@ func _build_ui() -> void:
 	_root.add_child(shade)
 
 	var col := VBoxContainer.new()
-	col.position = Vector2(110, 140)
+	col.set_anchors_and_offsets_preset(Control.PRESET_LEFT_WIDE)
+	col.offset_left = 120
+	col.offset_right = 900
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_theme_constant_override("separation", 4)
 	_root.add_child(col)
-	var pre := UITheme.label("EXPLORE   /   DETEKTIVNÍ SLUŽBA", 30, Color(0.7, 0.2, 0.16))
-	pre.add_theme_font_override("font", load(UITheme.FONT_TITLE))
-	col.add_child(pre)
 	var title_box := Control.new()
-	title_box.custom_minimum_size = Vector2(700, 220)
+	title_box.custom_minimum_size = Vector2(700, 236)
 	col.add_child(title_box)
 	_title_shadow = UITheme.title_label("ABANDONED\nHOSPITAL", 108, Color(0.8, 0.1, 0.08, 0.7))
-	_title_shadow.add_theme_constant_override("line_spacing", -22)
+	_title_shadow.add_theme_constant_override("line_spacing", -44)
+	_title_shadow.add_theme_font_size_override("font_size", 96)
 	_title_shadow.visible = false
 	title_box.add_child(_title_shadow)
 	_title = UITheme.title_label("ABANDONED\nHOSPITAL", 108, Color(0.86, 0.86, 0.82))
-	_title.add_theme_constant_override("line_spacing", -22)
+	_title.add_theme_constant_override("line_spacing", -44)
+	_title.add_theme_font_size_override("font_size", 96)
 	title_box.add_child(_title)
-	var tag := UITheme.label("Každá noc v této budově skončila jinak. Převezmi spis a zjisti, která.", 24, Color(0.72, 0.68, 0.6))
-	tag.add_theme_font_override("font", load("res://assets/fonts/CrimsonText-Italic.ttf"))
-	col.add_child(tag)
 	var line := ColorRect.new()
-	line.color = Color(0.7, 0.16, 0.12, 0.85)
-	line.custom_minimum_size = Vector2(320, 2)
+	line.color = Color(0.72, 0.16, 0.12)
+	line.custom_minimum_size = Vector2(120, 4)
+	line.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	col.add_child(line)
 	var sp := Control.new()
 	sp.custom_minimum_size.y = 22
 	col.add_child(sp)
 	_menu = VBoxContainer.new()
-	_menu.add_theme_constant_override("separation", 4)
+	_menu.add_theme_constant_override("separation", 0)
 	col.add_child(_menu)
 	var save := preload("res://scripts/cases/case_file.gd").load_save()
 	if not save.is_empty():
-		var sc: Dictionary = save["case"]
-		var lvn: String = CaseLibrary.LEVELS[int(sc["level"])]["name"]
-		var where: String = String(save.get("last_room", ""))
-		_menu.add_child(UITheme.button("Pokračovat – %s (%s%s)" % [sc["title"], lvn, (", " + where) if where != "" else ""], func() -> void:
+		_menu.add_child(UITheme.button("Pokračovat", func() -> void:
 			CaseSession.pending_save = save
 			_start_scene("res://scenes/case_game.tscn")))
 	_menu.add_child(UITheme.button("Nový případ", _open_cases.bind("new")))
@@ -255,27 +252,16 @@ func _build_ui() -> void:
 	_menu.add_child(UITheme.button("Jas", func() -> void: add_child(CalibrationScreen.new())))
 	_menu.add_child(UITheme.button("Autoři", func() -> void: _show_side(_credits_panel())))
 	_menu.add_child(UITheme.button("Ukončit", func() -> void: get_tree().quit()))
+	for b in _menu.get_children():
+		if b is Button:
+			b.add_theme_font_size_override("font_size", 30)
+			b.custom_minimum_size.y = 46
 
 	_side = PanelContainer.new()
 	_side.position = Vector2(740, 250)
 	_side.visible = false
 	_root.add_child(_side)
 
-	var foot := UITheme.label("Daniel Verner  ·  2026  ·  VOŠ, SPŠ a SOŠ Varnsdorf  ·  v" + str(ProjectSettings.get_setting("application/config/version", "")), 16, Color(0.45, 0.47, 0.45))
-	foot.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	foot.offset_left = 110
-	foot.offset_top = -60
-	foot.offset_bottom = -30
-	foot.offset_right = 1000
-	_root.add_child(foot)
-	var tip := UITheme.label("Hraj se zapnutým zvukem, ideálně ve sluchátkách.", 16, Color(0.45, 0.47, 0.45))
-	tip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	tip.offset_left = -560
-	tip.offset_top = -60
-	tip.offset_right = -60
-	tip.offset_bottom = -30
-	tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_root.add_child(tip)
 	(_menu.get_child(0) as Button).grab_focus()
 	if CaseMenu.open_new_on_menu:
 		CaseMenu.open_new_on_menu = false

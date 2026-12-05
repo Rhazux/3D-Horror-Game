@@ -94,9 +94,6 @@ func _ready() -> void:
 		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		box.add_theme_constant_override("separation", 12)
 		sc.add_child(box)
-	var esc := _lbl("[Esc]  zpět", 18, Color(0.9, 0.85, 0.75, 0.7), _f_title)
-	esc.position = Vector2(DESIGN.x - 170, DESIGN.y - 2)
-	_root.add_child(esc)
 	resized.connect(_fit)
 	_fit()
 	_level = GameState.last_level if GameState.last_level >= 0 else 0
@@ -131,7 +128,6 @@ func _clear() -> void:
 func show_difficulty() -> void:
 	_clear()
 	_left.add_child(_heading("NOVÝ PŘÍPAD", 64))
-	_left.add_child(_hand("Vyber si, jak těžkou službu dnes vezmeš.", 30, INK_BLUE))
 	for i in CaseLibrary.LEVELS.size():
 		_left.add_child(_level_card(i))
 	var lv: Dictionary = CaseLibrary.LEVELS[_level]
@@ -145,8 +141,6 @@ func show_difficulty() -> void:
 		facts.add_child(_lbl(row[0], 22, INK_SOFT, _f_italic))
 		facts.add_child(_lbl(row[1], 26, INK, _f_title))
 	_right.add_child(facts)
-	_right.add_child(_para("Nápověda: " + lv["hint"], 20, INK))
-	_right.add_child(_para("Nic neběží na čas a čtení se nepenalizuje. Spis jde kdykoli odložit a vrátit se k němu.", 19, INK_SOFT))
 	_right.add_child(_rule())
 	_right.add_child(_lbl("PŘÍSTUPNOST", 22, INK, _f_title))
 	for opt: Array in [["Titulky se zdrojem", GameState.subtitles, func(v: bool) -> void: GameState.subtitles = v],
@@ -267,7 +261,6 @@ func show_briefing(c: Dictionary) -> void:
 	_right.add_child(_lbl("HLÁŠENÍ SLUŽBY", 26, INK, _f_title))
 	_right.add_child(_typed(c["report"], 19))
 	_right.add_child(_para("Známé od začátku: " + c["known"], 19, INK_SOFT))
-	_right.add_child(_lbl("Dnešní návštěva: %s" % Time.get_date_string_from_system(), 18, INK_SOFT, _f_type))
 	var m := _MiniMap.new()
 	m.case_data = c
 	m.custom_minimum_size = Vector2(560, 250)
@@ -290,7 +283,6 @@ func show_briefing(c: Dictionary) -> void:
 		go.disabled = true
 		_enter(c))
 	_right.add_child(go)
-	_right.add_child(_para("Kód spisu (vlevo nahoře) ti dovolí zahrát si stejný spis znovu. Řešení neprozrazuje.", 16, INK_SOFT))
 	go.grab_focus.call_deferred()
 
 
@@ -453,11 +445,15 @@ func _polaroid(img: Texture2D, w: float, tilt: float) -> Control:
 	sb.content_margin_top = 10
 	sb.content_margin_bottom = 26
 	card.add_theme_stylebox_override("panel", sb)
-	card.position = Vector2(6, 8)
+	var frame := Control.new()
+	frame.position = Vector2(6, 8)
+	frame.size = Vector2(w, w * 1.2)
+	frame.pivot_offset = frame.size * 0.5
+	frame.rotation = deg_to_rad(tilt)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(frame)
 	card.size = Vector2(w, w * 1.2)
-	card.pivot_offset = card.size * 0.5
-	card.rotation = deg_to_rad(tilt)
-	holder.add_child(card)
+	frame.add_child(card)
 	var pic := TextureRect.new()
 	pic.texture = img
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -468,7 +464,7 @@ func _polaroid(img: Texture2D, w: float, tilt: float) -> Control:
 	tape.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tape.position = Vector2(w * 0.5 - 45, -12)
 	tape.size = Vector2(100, 30)
-	card.add_child(tape)
+	frame.add_child(tape)
 	return holder
 
 

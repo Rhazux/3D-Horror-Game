@@ -1,24 +1,13 @@
 class_name LoadingScreen
 extends CanvasLayer
-## Načítací obrazovka s průběhem stavby nemocnice a tipy.
+## Načítací obrazovka: jen název spisu, tenký pruh průběhu a procenta.
 
-const TIPS := [
-	"J otevře deník: podezřelí, důkazy, časová osa a souvislosti na jednom místě.",
-	"Koho podklady vylučují, si v deníku sám přeškrtni razítkem VYLOUČEN.",
-	"Kdo zamlčel návštěvu, nemusel vraždit. Hledej vysvětlení ve světě.",
-	"Každý list jde obrátit. Na rubu bývá to podstatné.",
-	"Laboratorní shoda říká, komu vzorek patří – ne kdy a proč se tam dostal.",
-	"Závěr podepíšeš na laboratorním terminálu: kdo, kde, kdy a proč.",
-	"Hraj se sluchátky. Zvuky prozradí, odkud se co ozývá.",
-	"Baterku zapneš a vypneš klávesou F.",
-]
-
-var _bar: ProgressBar
-var _status: Label
-var _tip: Label
+var _bar: Control
+var _pct: Label
 var _root: Control
+var _value := 0.0
+var _shown := 0.0
 var _t := 0.0
-var _spinner: Control
 
 
 func _ready() -> void:
@@ -29,65 +18,84 @@ func _ready() -> void:
 	_root.theme = UITheme.get_theme()
 	add_child(_root)
 	var bg := ColorRect.new()
-	bg.color = Color(0.01, 0.012, 0.012)
+	bg.color = Color(0.012, 0.011, 0.01)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(bg)
+	# jemná vinětace a teplé světlo uprostřed, aby černá nebyla plochá
+	var glow := TextureRect.new()
+	var g := GradientTexture2D.new()
+	g.fill = GradientTexture2D.FILL_RADIAL
+	g.fill_from = Vector2(0.5, 0.5)
+	g.fill_to = Vector2(1.0, 0.5)
+	var gr := Gradient.new()
+	gr.set_color(0, Color(0.16, 0.12, 0.09, 0.55))
+	gr.set_color(1, Color(0, 0, 0, 0))
+	g.gradient = gr
+	glow.texture = g
+	glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_root.add_child(glow)
+
+	var c: Dictionary = CaseSession.pending_case if CaseSession.pending_case is Dictionary else {}
+	var save: Dictionary = CaseSession.pending_save if CaseSession.pending_save is Dictionary else {}
+	if c.is_empty() and save.has("case"):
+		c = save["case"]
+	var name := String(c.get("title", "Abandoned Hospital")).to_upper()
+
 	var vb := VBoxContainer.new()
-	vb.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	vb.offset_left = -500
-	vb.offset_right = 500
-	vb.offset_top = -260
-	vb.offset_bottom = -80
-	vb.add_theme_constant_override("separation", 14)
+	vb.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	vb.offset_left = -560
+	vb.offset_right = 560
+	vb.offset_top = -110
+	vb.offset_bottom = 110
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb.add_theme_constant_override("separation", 22)
 	_root.add_child(vb)
-	var title := UITheme.title_label("NEMOCNICE SV. ANNY", 54, Color(0.82, 0.82, 0.78))
+	var title := UITheme.title_label(name, 76, Color(0.9, 0.88, 0.82))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(title)
-	_tip = UITheme.label(TIPS[randi() % TIPS.size()], 20, Color(0.62, 0.64, 0.6))
-	_tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	vb.add_child(_tip)
-	_bar = ProgressBar.new()
-	_bar.show_percentage = false
-	_bar.custom_minimum_size = Vector2(0, 6)
-	var bgs := StyleBoxFlat.new()
-	bgs.bg_color = Color(1, 1, 1, 0.08)
-	var fs := StyleBoxFlat.new()
-	fs.bg_color = UITheme.ACCENT
-	_bar.add_theme_stylebox_override("background", bgs)
-	_bar.add_theme_stylebox_override("fill", fs)
-	_bar.max_value = 1.0
-	vb.add_child(_bar)
-	_status = UITheme.label("", 15, UITheme.TEXT_DIM)
-	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	vb.add_child(_status)
-	_spinner = Control.new()
-	_spinner.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	_spinner.offset_left = -90
-	_spinner.offset_top = -90
-	_spinner.draw.connect(_draw_spinner)
-	_root.add_child(_spinner)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 18)
+	vb.add_child(row)
+	_bar = Control.new()
+	_bar.custom_minimum_size = Vector2(520, 3)
+	_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_bar.draw.connect(_draw_bar)
+	row.add_child(_bar)
+	_pct = UITheme.title_label("0 %", 22, Color(0.78, 0.22, 0.17))
+	_pct.custom_minimum_size.x = 64
+	row.add_child(_pct)
+	_root.modulate.a = 0.0
+	create_tween().tween_property(_root, "modulate:a", 1.0, 0.4)
 
 
 func _process(delta: float) -> void:
 	_t += delta
-	_spinner.queue_redraw()
+	_shown = move_toward(_shown, _value, delta * 1.5)
+	_pct.text = "%d %%" % int(round(_shown * 100.0))
+	_bar.queue_redraw()
 
 
-func _draw_spinner() -> void:
-	var c := Vector2(30, 30)
-	for i in 8:
-		var a := _t * 4.0 + i * TAU / 8.0
-		var alpha := float(i) / 8.0
-		_spinner.draw_circle(c + Vector2(cos(a), sin(a)) * 16.0, 3.0, Color(0.8, 0.25, 0.2, alpha))
+func _draw_bar() -> void:
+	var w := _bar.size.x
+	_bar.draw_rect(Rect2(0, 1, w, 1), Color(1, 1, 1, 0.12))
+	var fill := w * _shown
+	_bar.draw_rect(Rect2(0, 0, fill, 3), Color(0.78, 0.2, 0.15))
+	# jiskra na konci pruhu
+	var a := 0.55 + 0.45 * sin(_t * 6.0)
+	_bar.draw_circle(Vector2(fill, 1.5), 3.5, Color(1.0, 0.45, 0.35, a))
 
 
-func set_progress(v: float, text: String) -> void:
-	_bar.value = v
-	_status.text = "Načítání: " + text + "…"
+func set_progress(v: float, _text: String) -> void:
+	_value = clampf(v, 0.0, 1.0)
 
 
 func finish() -> void:
+	_value = 1.0
+	_shown = 1.0
 	var tw := create_tween()
-	tw.tween_property(_root, "modulate:a", 0.0, 1.2)
+	tw.tween_property(_root, "modulate:a", 0.0, 1.0)
 	await tw.finished
 	queue_free()

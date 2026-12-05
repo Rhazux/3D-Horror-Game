@@ -93,9 +93,6 @@ func _ready() -> void:
 	add_child(_root)
 	_build_book()
 	_build_crt()
-	var hint := _lbl("[J]  /  [Esc]   zavřít deník", 18, Color(0.85, 0.8, 0.7, 0.75), _f_title)
-	hint.position = Vector2(DESIGN.x - 330, DESIGN.y - 34)
-	_root.add_child(hint)
 	resized.connect(_fit)
 	_fit()
 
@@ -412,7 +409,6 @@ func _page_suspects() -> void:
 	if known.is_empty():
 		_left.add_child(_hand("Zatím nikoho neznám. Jména najdu v soupisu osob na recepci.", 28, INK_BLUE))
 		return
-	_left.add_child(_para("Klikni na fotografii. Koho podklady vylučují, si sám přeškrtni.", 19, INK_SOFT))
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 14)

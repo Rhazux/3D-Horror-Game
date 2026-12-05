@@ -43,7 +43,12 @@ const INFO := {
 	"scale_weight": [Vector3(0.36, 1.5, 0.46), Vector3(0, 0.75, 0)],
 	"bio_bin": [Vector3(0.34, 0.46, 0.3), Vector3(0, 0.23, 0)],
 	"elevator": [],
-	"double_door_chained": [],
+	"ward_door_leaf": [],
+	"oil_drum": [Vector3(0.58, 0.9, 0.58), Vector3(0, 0.45, 0)],
+	"oil_drum_blue": [Vector3(0.58, 0.9, 0.58), Vector3(0, 0.45, 0)],
+	"electric_panel": [Vector3(0.9, 1.95, 0.38), Vector3(0, 0.98, 0.18)],
+	"workbench": [Vector3(1.6, 0.92, 0.7), Vector3(0, 0.46, 0)],
+	"door_leaf_wide": [],
 	"exit_sign": [],
 	"whiteboard": [],
 	"call_panel": [],
@@ -58,6 +63,8 @@ const INFO := {
 	"filing_cabinet": [Vector3(0.5, 1.35, 0.62), Vector3(0, 0.67, 0)],
 	"records_shelf": [Vector3(1.22, 2.1, 0.45), Vector3(0, 1.05, 0)],
 	"janitor_shelf": [Vector3(1.0, 1.8, 0.4), Vector3(0, 0.9, 0)],
+	"janitor_shelf_tools": [Vector3(1.0, 1.8, 0.4), Vector3(0, 0.9, 0)],
+	"janitor_shelf_note": [Vector3(1.0, 1.8, 0.4), Vector3(0, 0.9, 0)],
 	"mop_bucket": [Vector3(0.45, 0.6, 0.4), Vector3(0, 0.3, 0)],
 	"sofa": [Vector3(1.95, 0.85, 0.82), Vector3(0, 0.42, 0)],
 	"fridge": [Vector3(0.6, 1.7, 0.62), Vector3(0, 0.85, 0)],
@@ -136,6 +143,7 @@ static func has_model(pname: String) -> bool:
 static func spawn(parent: Node, pname: String, pos: Vector3, rot_y: float = 0.0, collide: bool = true, overrides: Dictionary = {}, extra_rot: Vector3 = Vector3.ZERO) -> Node3D:
 	var root := Node3D.new()
 	root.name = pname.capitalize().replace(" ", "")
+	root.set_meta("prop_root", pname)
 	parent.add_child(root)
 	root.position = pos
 	root.rotation_degrees = Vector3(extra_rot.x, rot_y, extra_rot.z)

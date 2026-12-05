@@ -9,7 +9,7 @@ signal locked_attempt
 signal unlocked
 
 @export var width := 1.1
-@export var height := 2.12
+@export var height := 2.19
 @export var open_angle := 90.0
 @export var locked := false
 @export var key_item := ""

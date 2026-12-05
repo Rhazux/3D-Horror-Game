@@ -75,7 +75,7 @@ const OPENINGS := [
 	["z", -3.0, -3.5, 1.4, 0.95, 2.45],
 	["z", -3.0, -12.0, 1.6, 0.95, 2.45],
 	["z", -3.0, -21.5, 1.6, 0.95, 2.45],
-	["z", 14.0, 2.5, 1.8, 0.95, 2.4],
+	["z", 14.0, 2.65, 1.8, 0.95, 2.4],
 	["z", 14.0, -8.5, 1.8, 0.95, 2.4],
 	["z", 14.0, -21.5, 1.6, 0.95, 2.4],
 	["x", 17.5, 18.0, 1.2, 1.7, 2.5],
@@ -172,6 +172,9 @@ func _environment() -> void:
 	env.ssao_enabled = true
 	env.ssao_radius = 1.2
 	env.ssao_intensity = 2.2
+	env.ssil_enabled = true
+	env.ssil_radius = 3.0
+	env.ssil_intensity = 0.8
 	env.glow_enabled = true
 	env.glow_intensity = 0.7
 	env.glow_bloom = 0.04
@@ -203,6 +206,7 @@ func apply_quality(hq: bool) -> void:
 		return
 	env.volumetric_fog_enabled = hq
 	env.ssao_enabled = hq
+	env.ssil_enabled = hq
 	env.adjustment_brightness = GameState.brightness
 
 
@@ -326,15 +330,18 @@ func wall(a: Vector2, b: Vector2, openings: Array, mats: Array, rails: Array = [
 	var ops := openings.duplicate()
 	ops.sort_custom(func(p: Dictionary, q: Dictionary) -> bool: return p["at"] < q["at"])
 	var cursor := -ext
+	var rail_cursor := -ext
 	var rail_ranges := []
 	for o: Dictionary in ops:
 		var s: float = o["at"] - o["w"] * 0.5
 		var e: float = o["at"] + o["w"] * 0.5
 		var bottom: float = o.get("bottom", 0.0)
 		var top: float = o.get("top", 2.2)
+		# u oken madlo končí kousek před parapetem (parapet je širší než otvor)
+		var pad := 0.09 if bottom > 0.001 else 0.0
 		if s > cursor + 0.001:
 			_wall_piece(a, dir, along_x, cursor, s, 0.0, H, mats)
-			rail_ranges.append([cursor, s])
+			rail_ranges.append([rail_cursor, s - pad])
 		if bottom > 0.001:
 			_wall_piece(a, dir, along_x, s, e, 0.0, bottom, mats)
 			if bottom > 1.05:
@@ -342,11 +349,12 @@ func wall(a: Vector2, b: Vector2, openings: Array, mats: Array, rails: Array = [
 		if top < H - 0.001:
 			_wall_piece(a, dir, along_x, s, e, top, H, mats)
 		cursor = e
+		rail_cursor = e + pad
 		if bottom < 0.01:
 			_door_frame(a, dir, along_x, s, e, top)
 	if cursor < length + ext - 0.001:
 		_wall_piece(a, dir, along_x, cursor, length + ext, 0.0, H, mats)
-		rail_ranges.append([cursor, length + ext])
+		rail_ranges.append([rail_cursor, length + ext])
 	# madla (bez úseků za nábytkem)
 	for rr: Array in rail_ranges:
 		var pieces := [[float(rr[0]), float(rr[1])]]
@@ -409,7 +417,7 @@ func _door_frame(a: Vector2, dir: Vector2, along_x: bool, s: float, e: float, to
 
 
 # ================================================================ dveře
-func _door(dname: String, hinge: Vector3, base_rot: float, open_angle: float, locked: bool = false, key: String = "", msg: String = "Zamčeno.", model: String = "door_leaf", width: float = 1.1) -> HingedDoor:
+func _door(dname: String, hinge: Vector3, base_rot: float, open_angle: float, locked: bool = false, key: String = "", msg: String = "Zamčeno.", model: String = "door_leaf", width: float = 1.1, height: float = 2.19) -> HingedDoor:
 	var d := HingedDoor.new()
 	d.name = "Door_" + dname
 	d.position = hinge
@@ -420,6 +428,7 @@ func _door(dname: String, hinge: Vector3, base_rot: float, open_angle: float, lo
 	d.locked_message = msg
 	d.model = model
 	d.width = width
+	d.height = height
 	add_child(d)
 	doors[dname] = d
 	return d
@@ -427,26 +436,28 @@ func _door(dname: String, hinge: Vector3, base_rot: float, open_angle: float, lo
 
 func _doors() -> void:
 	# pant, základní natočení (křídlo míří do +X lokálně), úhel otevření
-	_door("r104", Vector3(4.5, 0, -2.55), -90, -90)
-	_door("nurse", Vector3(7.5, 0, -1.55), -90, 90, true, "key", "Sesterna je zamčená. Potřebuješ klíč.")
-	_door("exam", Vector3(10.45, 0, -5.0), 0, 90, true, "", "Vyšetřovna je zamčená. Dveře mají číselný zámek.")
-	_door("r103", Vector3(4.5, 0, -12.55), -90, -90)
-	_door("staff", Vector3(4.5, 0, -22.05), -90, -90)
-	_door("janitor", Vector3(7.5, 0, -15.05), -90, 90)
-	_door("office", Vector3(7.5, 0, -22.05), -90, 90)
-	_door("stairs", Vector3(5.45, 0, -26.0), 0, -90, true, "", "Zamčeno. Za dveřmi je slyšet jen kapání vody – schodiště je zatopené.")
-	_door("records", Vector3(16.45, 0, 8.5), 0, 90)
-	_door("tech", Vector3(30.45, 0, 8.5), 0, 90, true, "tech_key", "Technická místnost je zamčená. Na dveřích je štítek: klíč u správce.")
-	_door("storage", Vector3(16.95, 0, 11.5), 0, -90)
-	_door("morgue", Vector3(25.85, 0, 11.5), 0, -90, false, "", "", "door_leaf", 1.3)
+	_door("r104", Vector3(4.5, 0, -2.535), -90, -90)
+	_door("nurse", Vector3(7.5, 0, -1.535), -90, 90, true, "key", "Sesterna je zamčená. Potřebuješ klíč.")
+	_door("exam", Vector3(10.465, 0, -5.0), 0, 90, true, "", "Vyšetřovna je zamčená. Dveře mají číselný zámek.")
+	_door("r103", Vector3(4.5, 0, -12.535), -90, -90)
+	_door("staff", Vector3(4.5, 0, -22.035), -90, -90)
+	_door("janitor", Vector3(7.5, 0, -15.035), -90, 90)
+	_door("office", Vector3(7.5, 0, -22.035), -90, 90)
+	_door("stairs", Vector3(5.465, 0, -26.0), 0, -90, true, "", "Zamčeno. Za dveřmi je slyšet jen kapání vody – schodiště je zatopené.")
+	_door("records", Vector3(16.465, 0, 8.5), 0, 90)
+	_door("tech", Vector3(30.465, 0, 8.5), 0, 90, true, "tech_key", "Technická místnost je zamčená. Na dveřích je štítek: klíč u správce.")
+	_door("storage", Vector3(16.965, 0, 11.5), 0, -90)
+	_door("morgue", Vector3(25.865, 0, 11.5), 0, -90, false, "", "", "door_leaf_wide", 1.295, 2.28)
 	# operační sál – dvě nerezová křídla
-	_door("or_l", Vector3(23.07, 0, 8.5), 0, 100, false, "", "", "or_door_leaf", 0.92)
-	_door("or_r", Vector3(24.93, 0, 8.5), 180, -100, false, "", "", "or_door_leaf", 0.92)
+	_door("or_l", Vector3(23.115, 0, 8.5), 0, 90, false, "", "", "or_door_leaf", 0.885, 2.28)
+	_door("or_r", Vector3(24.885, 0, 8.5), 180, -90, false, "", "", "or_door_leaf", 0.885, 2.28)
 	# oddělení B – dvoukřídlé dveře s řetězem
-	var l := _door("b_left", Vector3(14.0, 0, 8.95), -90, 90, true, "", "", "door_leaf", 1.1)
-	var r := _door("b_right", Vector3(14.0, 0, 11.05), 90, -90, true, "", "", "door_leaf", 1.1)
+	# křídla 1.06 m od pantů v z 8.94 / 11.06 (kousek od zárubně) se potkají přesně uprostřed (z = 10)
+	var l := _door("b_left", Vector3(14.0, 0, 8.965), -90, 90, true, "", "", "ward_door_leaf", 1.035, 2.38)
+	var r := _door("b_right", Vector3(14.0, 0, 11.035), 90, -90, true, "", "", "ward_door_leaf", 1.035, 2.38)
 	chained = [l, r]
-	chain_node = Props.spawn(self, "chain_lock", Vector3(13.86, 1.06, 10.0), -90, false)
+	# řetěz kolem madel (madla 5,5 cm před plochou dveří, 12 cm od středu)
+	chain_node = Props.spawn(self, "chain_lock", Vector3(13.92, 1.12, 10.0), -90, false)
 	exit_door = ExitDoor.new()
 	exit_door.position = Vector3(6.0, 0, 14.0)
 	add_child(exit_door)
@@ -626,10 +637,9 @@ func _lobby() -> void:
 	Props.spawn(self, "office_chair", Vector3(12.2, 0, 5.55), 200)
 	Props.spawn(self, "shelf_binders", Vector3(14.0 - WB - 0.19, 0, 6.6), -90)
 	Props.spawn(self, "wall_clock", Vector3(11.0, 2.35, 4.11), 0, false)
-	Props.spawn(self, "crt_monitor", Vector3(11.5, 0.75, 7.78), 180, false)
 	_sign("RECEPCE", Vector3(11.2, 2.5, 8.2), 0, 1.3)
 	_papers(Vector3(11.8, 0, 9.5), 5, 0.9, 11)
-	_papers(Vector3(12.0, 0.77, 4.45), 3, 0.2, 3)
+	_papers(Vector3(12.6, 0.772, 4.5), 3, 0.15, 3)
 	Props.spawn(self, "chair_row", Vector3(-3.0 + WB + 0.31, 0, 9.0), 90)
 	Props.spawn(self, "chair_row", Vector3(0.7, 0, 9.0), -90)
 	Props.spawn(self, "table_low", Vector3(-0.9, 0, 9.0), 90)
@@ -653,8 +663,8 @@ func _lobby() -> void:
 	Geo.label(self, "MIMO\nPROVOZ", Vector3(13.82, 1.35, 12.6), Vector3(0, -90, -6), 34, 0.0016, Color(0.6, 0.05, 0.04))
 	_sign("ODDĚLENÍ B – CHIRURGIE", Vector3(13.88, 2.62, 10.0), -90, 1.8, true)
 	exit_sign_mat = Mats.emissive_unique(Color(0.15, 1.0, 0.4), 1.6)
-	Props.spawn(self, "exit_sign", Vector3(6.0, 2.8, 13.9), 180, false, {"lamp_green": exit_sign_mat})
-	Geo.label(self, "VÝCHOD", Vector3(6.0, 2.8, 13.83), Vector3(0, 180, 0), 56, 0.0022, Color(0.9, 1.0, 0.92))
+	Props.spawn(self, "exit_sign", Vector3(6.0, 2.885, 13.9), 180, false, {"lamp_green": exit_sign_mat})
+	Geo.label(self, "VÝCHOD", Vector3(6.0, 2.885, 13.83), Vector3(0, 180, 0), 56, 0.0022, Color(0.9, 1.0, 0.92))
 	exit_sign_light = Geo.omni(self, Vector3(6.0, 2.6, 13.5), Color(0.2, 1.0, 0.45), 0.35, 3.5)
 	_sign("POKOJE 103–104  ·  SESTERNA  ·  VYŠETŘOVNA", Vector3(6.0, 2.42, 4.25), 0, 2.8, true)
 	_sign("ODDĚLENÍ A – INTERNA", Vector3(6.0, 2.42, 3.75), 180, 2.0, true)
@@ -668,11 +678,11 @@ func _lobby() -> void:
 func _corridor_a() -> void:
 	Props.spawn(self, "linen_cart", Vector3(4.5 + WB + 0.3, 0, 1.9), 90)
 	Props.spawn(self, "bio_bin", Vector3(7.5 - WB - 0.16, 0, 2.7), -90)
-	Props.spawn(self, "iv_stand", Vector3(7.1, 0, -3.3), 0)
+	Props.spawn(self, "iv_stand", Vector3(7.05, 0, -3.3), 0)
 	Props.spawn(self, "gurney", Vector3(7.5 - WB - 0.34, 0, -7.6), 0)
 	Props.spawn(self, "chair", Vector3(4.5 + WB + 0.27, 0, -4.4), 90)
 	Props.spawn(self, "wheelchair", Vector3(5.3, 0, -17.6), 35)
-	Props.spawn(self, "ceiling_tile_fallen", Vector3(6.2, 0, -16.2), 0, false)
+	Props.spawn(self, "ceiling_tile_fallen", Vector3(6.2, 0.022, -16.2), 0, false)
 	Props.spawn(self, "wall_clock", Vector3(7.39, 2.35, -9.0), -90, false)
 	Props.spawn(self, "trash_bin", Vector3(7.5 - WB - 0.19, 0, -19.6), 0)
 	_sign("POKOJ 104", Vector3(4.62, 1.75, -0.95), 90, 0.6)
@@ -720,9 +730,9 @@ func _patient_rooms() -> void:
 	nurse_bell.position = Vector3(-2.89, 1.45, -4.85)
 	nurse_bell.rotation_degrees.y = 90
 	add_child(nurse_bell)
-	_curtain(Vector3(-2.88, 0, -4.4), Vector3(-0.35, 0, -4.4), 0.0)
+	_curtain(Vector3(-2.8, 0, -4.4), Vector3(-0.35, 0, -4.4), 0.0)
 	_curtain(Vector3(-0.4, 0, -6.85), Vector3(-0.4, 0, -5.0), 1.0)
-	_curtain(Vector3(-2.88, 0, 0.45), Vector3(-1.6, 0, 0.45), 2.0)
+	_curtain(Vector3(-2.8, 0, 0.45), Vector3(-1.6, 0, 0.45), 2.0)
 	_note("chart", Vector3(-1.55, 0.705, -1.4), 80, "Karta pacienta – pokoj 104",
 		"Pacient: Josef Novák, 81 let\nPokoj: 104, lůžko 1 (u okna)\n\nPřijat: 2. 11.\n\nPozn. sestry:\nPacient opakovaně zvoní i v noci.\nZvonek byl odpojen od sítě,\nmá ale vlastní baterii.\n\nÚMRTÍ: 13. 11. ve 3:17\nPříčina: selhání srdce.\nPacient zvonil 40 minut. Nikdo nepřišel.\n\n(rukou připsáno)\nLůžko je prázdné. Kdo tedy zvoní?")
 	_papers(Vector3(0.5, 0, -2.0), 4, 1.0, 41)
@@ -735,9 +745,9 @@ func _patient_rooms() -> void:
 	Props.spawn(self, "cardboard_box", Vector3(3.7, 0, -16.45), 10)
 	Props.spawn(self, "crucifix", Vector3(-2.89, 1.95, -15.2), 90, false)
 	Props.spawn(self, "radiator", Vector3(-2.88, 0, -12.0), 90)
-	Props.spawn(self, "wall_clock", Vector3(0.5, 2.35, -7.11), 0, false)
+	Props.spawn(self, "wall_clock", Vector3(0.5, 2.35, -7.1), 180, false)
 	wheelchair103 = Props.spawn(self, "wheelchair", Vector3(2.6, 0, -15.8), -20)
-	_curtain(Vector3(-2.88, 0, -12.9), Vector3(-1.2, 0, -12.9), 3.0)
+	_curtain(Vector3(-2.8, 0, -12.9), Vector3(-1.2, 0, -12.9), 3.0)
 	_note("diary103", Vector3(-2.59, 0.755, -14.2), 100, "Útržek z deníku pacienta (pokoj 103)",
 		"12. listopadu\n\nPan Novák od vedle zase celou noc zvonil.\nSestra Horáková říkala, že to dělá schválně,\nať si nevšímáme.\n\n13. listopadu\n\nVe tři ráno zvonění najednou přestalo.\nRáno ho odvezli dolů na patologii.\n\nV noci jsem slyšel, jak zvonek zazvonil znovu.\nNa pokoji 104 už přitom nikdo neležel.")
 	_papers(Vector3(1.0, 0, -12.5), 4, 1.0, 42)
@@ -793,7 +803,7 @@ func _staff_room() -> void:
 # ================================================================ sesterna
 func _nurse_station() -> void:
 	Props.spawn(self, "desk", Vector3(10.2, 0, 4.0 - WB - 0.37), 180)
-	Props.spawn(self, "crt_monitor", Vector3(10.0, 0.75, 3.55), 180, false)
+	Props.spawn(self, "crt_monitor", Vector3(10.0, 0.75, 3.48), 180, false)
 	Props.spawn(self, "office_chair", Vector3(10.2, 0, 2.55), 15)
 	Props.spawn(self, "locker_bank", Vector3(8.4, 0, -5.0 + WB + 0.25), 0)
 	Props.spawn(self, "med_cabinet", Vector3(12.9, 0, -5.0 + WB + 0.21), 0)
@@ -845,13 +855,13 @@ func _exam_room() -> void:
 # ================================================================ údržba a kancelář
 func _janitor_office() -> void:
 	# údržba (x 7.5..10.5, z -17..-12)
-	Props.spawn(self, "janitor_shelf", Vector3(10.5 - WB - 0.2, 0, -15.6), -90)
-	Props.spawn(self, "janitor_shelf", Vector3(9.15, 0, -12.0 - WB - 0.2), 180)
+	Props.spawn(self, "janitor_shelf_tools", Vector3(10.5 - WB - 0.2, 0, -15.6), -90)
+	Props.spawn(self, "janitor_shelf_note", Vector3(9.15, 0, -12.0 - WB - 0.2), 180)
 	Props.spawn(self, "mop_bucket", Vector3(9.7, 0, -16.45), 30)
 	Props.spawn(self, "cardboard_box", Vector3(8.15, 0, -16.5), 5)
 	Props.spawn(self, "cardboard_box", Vector3(8.15, 0.37, -16.48), 20, true)
-	_pickup("cutters", "bolt_cutters", Vector3(10.08, 0.625, -15.4), 80, 1.0)
-	_note("janitor", Vector3(9.15, 1.115, -12.37), 180, "Lísteček na regálu",
+	_pickup("cutters", "bolt_cutters", Vector3(10.13, 0.556, -15.6), 0, 1.0)
+	_note("janitor", Vector3(9.15, 0.988, -12.37), 180, "Lísteček na regálu",
 		"Kleště beru s sebou na B,\nten řetěz na dveřích je stejně k ničemu.\n\nKlíč od technické místnosti\nnechávám na patologii u pitevního stolu,\ntam ho nikdo nehledá.\n\n– Franta, údržba")
 	# kancelář primáře (x 7.5..14, z -26..-17)
 	Props.spawn(self, "desk", Vector3(11.5, 0, -26.0 + WB + 0.37), 0)
@@ -861,9 +871,17 @@ func _janitor_office() -> void:
 	Props.spawn(self, "filing_cabinet", Vector3(7.5 + WB + 0.32, 0, -18.0), 90)
 	Props.spawn(self, "filing_cabinet", Vector3(7.5 + WB + 0.32, 0, -18.55), 90)
 	Props.spawn(self, "records_shelf", Vector3(13.2, 0, -26.0 + WB + 0.23), 0)
-	Props.spawn(self, "plant_dead", Vector3(13.45, 0, -17.6), 0)
+	Props.spawn(self, "plant_dead", Vector3(13.38, 0, -17.6), 0)
 	Props.spawn(self, "radiator", Vector3(13.88, 0, -21.5), -90)
 	Props.spawn(self, "wall_clock", Vector3(11.0, 2.35, -17.11), 180, false)
+	# odpočinková část: pohovka, stolek, koberec, knihovna, krucifix
+	Props.spawn(self, "sofa", Vector3(10.6, 0, -17.0 - WB - 0.42), 180)
+	Props.spawn(self, "table_low", Vector3(10.6, 0, -18.75), 0)
+	Geo.box(self, Vector3(2.6, 0.008, 1.7), Vector3(10.6, 0.004, -18.6), Mats.pbr("sheet", 0.8, true, Color(0.5, 0.16, 0.12), 0.95))
+	Props.spawn(self, "shelf_binders", Vector3(7.5 + WB + 0.17, 0, -24.6), 90)
+	Props.spawn(self, "crucifix", Vector3(10.6, 1.95, -17.1), 180, false)
+	Props.spawn(self, "photo_frame", Vector3(12.0, 1.7, -17.1), 180, false)
+	Props.spawn(self, "trash_bin", Vector3(10.42, 0, -25.55), 0)
 	phone = PhoneProp.new()
 	phone.position = Vector3(12.0, 0.752, -25.45)
 	phone.rotation_degrees.y = 15
@@ -874,17 +892,17 @@ func _janitor_office() -> void:
 
 # ================================================================ oddělení B
 func _wing_b() -> void:
-	Props.spawn(self, "linen_cart", Vector3(20.5, 0, 11.5 - WB - 0.3), 0)
+	Props.spawn(self, "linen_cart", Vector3(20.5, 0, 11.5 - WB - 0.34), 0)
 	Props.spawn(self, "iv_stand", Vector3(27.4, 0, 9.0), 0)
 	Props.spawn(self, "wheelchair", Vector3(28.8, 0.3, 10.5), 20, true, {}, Vector3(0, 0, 78))
-	Props.spawn(self, "ceiling_tile_fallen", Vector3(22.5, 0, 9.6), 30, false)
+	Props.spawn(self, "ceiling_tile_fallen", Vector3(22.5, 0.022, 9.6), 30, false)
 	Props.spawn(self, "rubble", Vector3(33.0, 0, 10.0), 90)
 	Props.spawn(self, "gurney", Vector3(19.4, 0, 8.5 + WB + 0.34), 90)
-	_sign("KARTOTÉKA", Vector3(17.0, 2.45, 8.62), 180, 0.9)
-	_sign("OPERAČNÍ SÁL", Vector3(24.0, 2.55, 8.62), 180, 1.2, true)
-	_sign("TECHNICKÁ MÍSTNOST", Vector3(31.0, 2.45, 8.62), 180, 1.3)
-	_sign("SKLAD", Vector3(17.5, 2.45, 11.38), 0, 0.6)
-	_sign("PATOLOGIE", Vector3(26.5, 2.55, 11.38), 0, 1.0, true)
+	_sign("KARTOTÉKA", Vector3(17.0, 2.45, 8.62), 0, 0.9)
+	_sign("OPERAČNÍ SÁL", Vector3(24.0, 2.55, 8.62), 0, 1.2, true)
+	_sign("TECHNICKÁ MÍSTNOST", Vector3(31.0, 2.45, 8.62), 0, 1.3)
+	_sign("SKLAD", Vector3(17.5, 2.45, 11.38), 180, 0.6)
+	_sign("PATOLOGIE", Vector3(26.5, 2.55, 11.38), 180, 1.0, true)
 	_sign("NOUZOVÝ VÝCHOD", Vector3(33.88, 2.55, 10.0), -90, 1.2)
 	var blocked := MessageSpot.new().setup(Vector3(0.6, 2.3, 1.8), "Prohlédnout", "Nouzový východ je zavalený sutí. Tudy ven nevede cesta.", "")
 	add_child(blocked)
@@ -893,7 +911,7 @@ func _wing_b() -> void:
 	_papers(Vector3(30.0, 0, 9.8), 4, 1.0, 82)
 	drip_positions.append(Vector3(27.0, 2.95, 10.4))
 	# kartotéka (x 14..20, z 1.5..8.5)
-	for x in [14.75, 15.97, 17.19, 18.41]:
+	for x in [14.86, 16.08, 17.3, 18.52]:
 		Props.spawn(self, "records_shelf", Vector3(x, 0, 1.5 + WB + 0.23), 0)
 	Props.spawn(self, "records_shelf", Vector3(15.3, 0, 4.7), 180)
 	Props.spawn(self, "records_shelf", Vector3(16.52, 0, 4.7), 180)
@@ -910,8 +928,12 @@ func _wing_b() -> void:
 	Props.spawn(self, "records_shelf", Vector3(14.0 + WB + 0.23, 0, 16.2), 90)
 	Props.spawn(self, "bed_bare", Vector3(19.4, 0, 15.6), 0)
 	for i in 5:
-		Props.spawn(self, "cardboard_box", Vector3(16.6 + (i % 3) * 0.55, (i / 3) * 0.37, 17.5), i * 12)
+		Props.spawn(self, "cardboard_box", Vector3(16.55 + (i % 3) * 0.62, (i / 3) * 0.37, 17.55), (i * 7) % 11 - 5)
 	Props.spawn(self, "wheelchair", Vector3(17.5, 0, 14.2), 200)
+	Props.spawn(self, "iv_stand", Vector3(20.55, 0, 12.1), 0)
+	Props.spawn(self, "linen_cart", Vector3(20.45, 0, 17.4), 90)
+	Props.spawn(self, "folding_screen", Vector3(15.1, 0, 12.3), 30)
+	Geo.box(self, Vector3(0.15, 1.9, 0.9), Vector3(20.71, 0.95, 14.0), Mats.mattress(), Vector3(0, 0, -6))
 
 
 # ================================================================ operační sál
@@ -934,11 +956,11 @@ func _or_room() -> void:
 # ================================================================ márnice
 func _morgue() -> void:
 	var fz := 18.0 - WB - 0.82
-	Props.spawn(self, "morgue_fridge", Vector3(29.5, 0, fz), 180)
-	morgue_drawer = Props.spawn(self, "morgue_drawer", Vector3(29.5, 0.38, fz), 180, false)
+	Props.spawn(self, "morgue_fridge", Vector3(28.8, 0, fz), 180)
+	morgue_drawer = Props.spawn(self, "morgue_drawer", Vector3(28.8, 0.38, fz), 180, false)
 	Props.spawn(self, "autopsy_table", Vector3(25.0, 0, 15.2), 90)
-	body_upper = Props.spawn(self, "body_covered_upper", Vector3(25.0, 0.93, 15.2), 90, false)
-	Props.spawn(self, "body_covered_lower", Vector3(25.0, 0.93, 15.2), 90, false)
+	body_upper = Props.spawn(self, "body_covered_upper", Vector3(25.0, 0.892, 15.2), 90, false)
+	Props.spawn(self, "body_covered_lower", Vector3(25.0, 0.892, 15.2), 90, false)
 	Props.spawn(self, "instrument_trolley", Vector3(25.4, 0, 13.2), 10)
 	Props.spawn(self, "gurney", Vector3(33.0, 0, 14.6), 0)
 	Props.spawn(self, "sink_mirror", Vector3(21.1, 0, 15.0), 90)
@@ -957,6 +979,14 @@ func _tech_room() -> void:
 	Props.spawn(self, "janitor_shelf", Vector3(34.0 - WB - 0.2, 0, 6.8), -90)
 	Props.spawn(self, "fuse_box_body", Vector3(28.1, 1.45, 5.3), 90, false)
 	Props.spawn(self, "cardboard_box", Vector3(28.6, 0, 2.6), 10)
+	Props.spawn(self, "electric_panel", Vector3(30.0, 0, 2.0 + WB - 0.05), 0)
+	Props.spawn(self, "workbench", Vector3(28.0 + WB + 0.36, 0, 7.3), 90)
+	Props.spawn(self, "oil_drum", Vector3(33.4, 0, 2.6), 0)
+	Props.spawn(self, "oil_drum_blue", Vector3(32.75, 0, 2.55), 40)
+	Props.spawn(self, "oil_drum", Vector3(33.4, 0, 3.25), 75)
+	# ventil na svislém potrubí
+	Geo.torus(self, 0.09, 0.12, Vector3(29.16, 1.3, 2.25), Mats.solid(Color(0.55, 0.06, 0.05), 0.5, 0.3), Vector3(0, 0, 90))
+	Geo.cyl(self, 0.015, 0.14, Vector3(29.1, 1.3, 2.25), Mats.chrome(), Vector3(0, 0, 90), 8)
 	for z in [2.3, 3.5]:
 		Geo.cyl(self, 0.06, 6.0, Vector3(31.0, 2.75, z), Mats.dark_metal(), Vector3(0, 0, 90))
 	Geo.cyl(self, 0.04, 2.6, Vector3(29.0, 1.4, 2.25), Mats.dark_metal())

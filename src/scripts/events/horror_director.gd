@@ -338,8 +338,9 @@ func _on_chain() -> void:
 	GameState.remove_item("cutters")
 	var ch := level.chain_node
 	var tw := ch.create_tween().set_parallel()
-	tw.tween_property(ch, "position:y", 0.05, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.tween_property(ch, "rotation_degrees:z", 80.0, 0.45)
+	tw.tween_property(ch, "position:y", 0.17, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(ch, "position:x", ch.position.x - 0.22, 0.45)
+	tw.tween_property(ch, "rotation_degrees:z", 7.0, 0.45)
 	await _wait(0.45)
 	GameState.play_3d("chain_fall", Vector3(13.8, 0.1, 10.0), 0.0)
 	player.set_controls(true)

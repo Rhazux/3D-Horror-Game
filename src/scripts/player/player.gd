@@ -28,6 +28,7 @@ var _focus: Node = null
 var _focus_prompt := ""
 var _flicker_time := 0.0
 var _flash_energy := 7.5
+var _flash_k := 1.0   # automatické ztlumení baterky u blízkých povrchů (proti přepalu)
 var _shake := 0.0
 var _shake_time := 0.0
 var _fov_kick := 0.0
@@ -254,9 +255,15 @@ func _process(delta: float) -> void:
 			var p: Vector3 = hit["position"]
 			var n: Vector3 = hit["normal"]
 			bounce.global_position = bounce.global_position.lerp(p + n * 0.4, clampf(delta * 10.0, 0, 1))
-			bounce.light_energy = lerpf(0.45, 0.06, clampf(from.distance_to(p) / 12.0, 0, 1))
+			var dist := from.distance_to(p)
+			bounce.light_energy = lerpf(0.3, 0.06, clampf(dist / 12.0, 0, 1))
+			var k := lerpf(0.16, 1.0, smoothstep(0.35, 3.2, dist))
+			_flash_k = lerpf(_flash_k, k, clampf(delta * 8.0, 0, 1))
 		else:
 			bounce.light_energy = 0.0
+			_flash_k = lerpf(_flash_k, 1.0, clampf(delta * 8.0, 0, 1))
+		if _flicker_time <= 0.0 and flashlight.light_energy > 0.0:
+			flashlight.light_energy = _flash_energy * _flash_k
 	if _flicker_time > 0.0:
 		_flicker_time -= delta
 		var on := randf() > 0.45

@@ -46,6 +46,16 @@ static func solid(c: Color, rough: float = 0.7, metal: float = 0.0) -> StandardM
 	return m
 
 
+## Povrch cedulky: lehce matný, se špínou z textury plechu.
+static func sign_face(c: Color) -> StandardMaterial3D:
+	var k := "sign|" + c.to_html()
+	if _cache.has(k):
+		return _cache[k]
+	var m := pbr("metal_white", 0.35, false, c * Color(1.25, 1.25, 1.25), 0.85, 0.3)
+	_cache[k] = m
+	return m
+
+
 static func emissive(c: Color, energy: float = 2.0) -> StandardMaterial3D:
 	var key := "emis|%s|%.2f" % [c.to_html(), energy]
 	if _cache.has(key):

@@ -119,12 +119,39 @@ static func label(parent: Node, text: String, pos: Vector3, rot: Vector3 = Vecto
 	return l
 
 
-## Cedulka: podkladová deska + text (natočená tak, že text míří do +Z lokálně).
+## Cedulka: rámeček + podkladová deska + šroubky + text. Text se vždy zmenší tak,
+## aby se vešel do desky (nikdy nepřesahuje okraj). Text míří do +Z lokálně.
 static func sign_plate(parent: Node, text: String, pos: Vector3, rot_y: float, width: float = 1.0, height: float = 0.22, bg: Color = Color(0.82, 0.82, 0.78), fg: Color = Color(0.1, 0.12, 0.12), font_size: int = 72) -> Node3D:
 	var n := node(parent, pos, rot_y)
-	box(n, Vector3(width, height, 0.02), Vector3.ZERO, Mats.solid(bg, 0.6))
-	label(n, text, Vector3(0, 0, 0.012), Vector3.ZERO, font_size, 0.0022, fg)
+	var frame_c := bg.darkened(0.45)
+	# zadní rámeček (o 1,2 cm větší) a deska
+	box(n, Vector3(width + 0.024, height + 0.024, 0.012), Vector3(0, 0, -0.004), Mats.solid(frame_c, 0.45, 0.4))
+	box(n, Vector3(width, height, 0.014), Vector3(0, 0, 0.002), Mats.sign_face(bg))
+	# šroubky v rozích
+	var sm := Mats.chrome()
+	for sx in [-1.0, 1.0]:
+		for sy in [-1.0, 1.0]:
+			var sp := Vector3(sx * (width * 0.5 - 0.022), sy * (height * 0.5 - 0.022), 0.0095)
+			if height < 0.16:
+				sp.y = 0.0
+			cyl(n, 0.006, 0.004, sp, sm, Vector3(90, 0, 0), 8)
+	# text – přizpůsobit velikost
+	var margin := 0.045 if height >= 0.16 else 0.03
+	var px := fit_pixel(text, font_size, width - 2.0 * margin - 0.03, height - 2.0 * 0.025, 0.0022)
+	label(n, text, Vector3(0, 0, 0.0105), Vector3.ZERO, font_size, px, fg)
 	return n
+
+
+## Velikost pixelu textu tak, aby se text vešel do max_w × max_h metrů.
+static func fit_pixel(text: String, font_size: int, max_w: float, max_h: float, pixel: float, font_path: String = SIGN_FONT) -> float:
+	var f: Font = load(font_path)
+	var sz := f.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, font_size)
+	var px := pixel
+	if sz.x * px > max_w:
+		px = max_w / sz.x
+	if sz.y * px > max_h:
+		px = max_h / sz.y
+	return px
 
 
 static func decal(parent: Node, file: String, pos: Vector3, size: Vector3, rot: Vector3 = Vector3.ZERO, modulate: Color = Color.WHITE) -> Decal:

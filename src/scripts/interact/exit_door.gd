@@ -6,6 +6,7 @@ signal tried_without_power
 signal opened
 
 const PANEL_W := 1.3
+const TRACK_Z := -0.19   # křídla jezdí 19 cm před osou zdi (uvnitř budovy)
 var is_open := true
 var powered := false
 var fault_message := ""
@@ -20,7 +21,9 @@ func _ready() -> void:
 	_right = _make_panel(1)
 	_place(1.0)
 	# ovládací panel vedle dveří (uvnitř)
-	var panel := Geo.node(self, Vector3(1.75, 1.25, -0.12))
+	# lišta s pojezdem nad dveřmi (dveře jezdí před zdí, ne skrz zárubeň)
+	Geo.box(self, Vector3(PANEL_W * 4.0 + 0.2, 0.16, 0.12), Vector3(0, 2.70, TRACK_Z), Mats.solid(Color(0.3, 0.31, 0.31), 0.45, 0.7))
+	var panel := Geo.node(self, Vector3(2.85, 1.25, -0.12))
 	Geo.box(panel, Vector3(0.22, 0.32, 0.05), Vector3.ZERO, Mats.metal_white())
 	Geo.box(panel, Vector3(0.12, 0.08, 0.01), Vector3(0, 0.07, -0.03), Mats.solid(Color(0.05, 0.05, 0.05), 0.3))
 	_lamp_mat = Mats.emissive_unique(Color(1.0, 0.1, 0.05), 0.0)
@@ -55,8 +58,8 @@ func _make_panel(side: int) -> AnimatableBody3D:
 func _place(t: float) -> void:
 	# t = 0 zavřeno, 1 otevřeno
 	var off := PANEL_W * 0.5 + t * (PANEL_W - 0.1)
-	_left.position = Vector3(-off, 0, 0)
-	_right.position = Vector3(off, 0, 0)
+	_left.position = Vector3(-off, 0, TRACK_Z)
+	_right.position = Vector3(off, 0, TRACK_Z)
 
 
 func get_prompt() -> String:

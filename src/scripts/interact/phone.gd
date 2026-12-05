@@ -16,7 +16,7 @@ func _ready() -> void:
 	Geo.box(self, Vector3(0.2, 0.08, 0.22), Vector3(0, 0.04, 0), body)
 	Geo.box(self, Vector3(0.16, 0.04, 0.12), Vector3(0, 0.09, -0.02), body, Vector3(-15, 0, 0))
 	Geo.cyl(self, 0.06, 0.012, Vector3(0, 0.085, 0.05), Mats.solid(Color(0.75, 0.72, 0.65), 0.4), Vector3(-20, 0, 0), 18)
-	_handset = Geo.node(self, Vector3(0, 0.125, -0.02))
+	_handset = Geo.node(self, Vector3(0, 0.15, -0.02))
 	Geo.box(_handset, Vector3(0.22, 0.035, 0.05), Vector3.ZERO, body)
 	for x in [-0.09, 0.09]:
 		Geo.cyl(_handset, 0.03, 0.04, Vector3(x, -0.02, 0), body, Vector3.ZERO, 12)

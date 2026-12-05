@@ -12,6 +12,9 @@ var _title: Label
 var _title_shadow: Label
 var _music: AudioStreamPlayer
 var _glitch := 0.0
+var _ghost: Ghost
+var _ghost_t := 14.0
+var _dust: GPUParticles3D
 
 
 func _ready() -> void:
@@ -39,6 +42,9 @@ func _ready() -> void:
 		(level.lights[n] as CeilingLight).power_on(0.5)
 	level.exit_sign_mat.emission_energy_multiplier = 3.0
 	_build_ui()
+	_make_dust()
+	_ghost = Ghost.new()
+	add_child(_ghost)
 	_music = AudioStreamPlayer.new()
 	_music.stream = GameState.loop_stream_music("menu_theme")
 	_music.bus = "Music"
@@ -61,12 +67,72 @@ func _process(delta: float) -> void:
 		if fmod(_t, 9.0) > 8.6:
 			f = 0.15 if randf() < 0.5 else 1.0
 		light.light_energy = lerpf(light.light_energy, 2.4 * f, 0.5)
+	if _ghost:
+		_ghost_t -= delta
+		if _ghost_t <= 0.0:
+			_ghost_t = randf_range(22.0, 38.0)
+			_ghost_peek()
+	if _dust:
+		_dust.global_position = cam.global_position - cam.global_transform.basis.z * 2.0
 	if _title:
 		_glitch -= delta
 		if _glitch <= 0.0:
 			_glitch = randf_range(2.5, 7.0)
 			_do_glitch()
 		_title.modulate.a = 0.88 + 0.12 * sin(_t * 0.9)
+
+
+## Prach poletující ve světle baterky.
+func _make_dust() -> void:
+	_dust = GPUParticles3D.new()
+	_dust.amount = 180
+	_dust.lifetime = 9.0
+	_dust.preprocess = 9.0
+	_dust.local_coords = false
+	_dust.visibility_aabb = AABB(Vector3(-4, -3, -4), Vector3(8, 6, 8))
+	var pm := ParticleProcessMaterial.new()
+	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pm.emission_box_extents = Vector3(2.5, 1.4, 2.5)
+	pm.gravity = Vector3(0, -0.015, 0)
+	pm.initial_velocity_min = 0.0
+	pm.initial_velocity_max = 0.05
+	pm.direction = Vector3(0.3, 0.2, 0.1)
+	pm.spread = 180.0
+	pm.turbulence_enabled = true
+	pm.turbulence_noise_strength = 0.15
+	pm.turbulence_noise_speed = Vector3(0.05, 0.02, 0.05)
+	pm.scale_min = 0.4
+	pm.scale_max = 1.0
+	_dust.process_material = pm
+	var q := QuadMesh.new()
+	q.size = Vector2(0.008, 0.008)
+	var m := StandardMaterial3D.new()
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	m.albedo_color = Color(0.9, 0.88, 0.8, 0.55)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.emission_enabled = true
+	m.emission = Color(0.5, 0.48, 0.42)
+	m.emission_energy_multiplier = 0.4
+	q.material = m
+	_dust.draw_pass_1 = q
+	add_child(_dust)
+
+
+## Na konci chodby se na okamžik objeví postava (jen když se tam kamera dívá).
+func _ghost_peek() -> void:
+	var pos := Vector3(6.0, 0.0, -9.5)
+	if (pos - cam.global_position).normalized().dot(-cam.global_transform.basis.z) < 0.9:
+		_ghost_t = 3.0
+		return
+	_ghost.appear(pos, cam)
+	await get_tree().create_timer(randf_range(0.25, 0.45)).timeout
+	for n: String in ["corrA_2", "corrA_3"]:
+		var l := level.lights[n] as CeilingLight
+		l.set_level(0.05)
+	await get_tree().create_timer(0.12).timeout
+	_ghost.vanish()
+	for n: String in ["corrA_2", "corrA_3"]:
+		(level.lights[n] as CeilingLight).set_level(1.0)
 
 
 func _do_glitch() -> void:
@@ -99,6 +165,8 @@ func _build_ui() -> void:
 	var sm := ShaderMaterial.new()
 	sm.shader = load("res://assets/shaders/post.gdshader")
 	sm.set_shader_parameter("vignette", 0.75)
+	sm.set_shader_parameter("grain", 0.05)
+	sm.set_shader_parameter("aberration", 0.0025)
 	post.material = sm
 	_root.add_child(post)
 	var shade := TextureRect.new()
@@ -132,8 +200,14 @@ func _build_ui() -> void:
 	_title = UITheme.title_label("ABANDONED\nHOSPITAL", 108, Color(0.86, 0.86, 0.82))
 	_title.add_theme_constant_override("line_spacing", -22)
 	title_box.add_child(_title)
+	var tag := UITheme.label("Pan Novák z pokoje 104 zvonil čtyřicet minut. Nikdo nepřišel.", 19, Color(0.62, 0.6, 0.56))
+	col.add_child(tag)
+	var line := ColorRect.new()
+	line.color = Color(0.7, 0.16, 0.12, 0.85)
+	line.custom_minimum_size = Vector2(320, 2)
+	col.add_child(line)
 	var sp := Control.new()
-	sp.custom_minimum_size.y = 30
+	sp.custom_minimum_size.y = 22
 	col.add_child(sp)
 	_menu = VBoxContainer.new()
 	_menu.add_theme_constant_override("separation", 4)

@@ -20,6 +20,12 @@ var _dust: GPUParticles3D
 
 func _ready() -> void:
 	get_tree().paused = false
+	# Měření a testy: hra spuštěná s „-- --case-code=… --benchmark“ jde rovnou do spisu.
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--case-code="):
+			GameState.calibrated = true
+			GameState.change_scene.call_deferred("res://scenes/case_game.tscn")
+			return
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	GameState.set_fade(1.0)
 	cam = Camera3D.new()

@@ -102,7 +102,7 @@ Modely, textury, zvuky a grafika rozhraní jsou součástí projektu. Jejich zdr
 ## Struktura repozitáře
 
 ```
-3D-Horror-Game/
+Odlozene-spisy/
 ├── README.md               # tento soubor
 ├── .gitignore              # ignorované soubory (.godot/, builds/ …)
 ├── LICENSE                 # licence MIT

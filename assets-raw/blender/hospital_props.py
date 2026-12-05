@@ -111,6 +111,38 @@ def xform(pos=(0, 0, 0), rot=(0, 0, 0), scale=(1, 1, 1)):
     return Matrix.Translation(Vector(pos)) @ r @ s
 
 
+
+def orient_outward(bm):
+    """Otočí ven každý ostrov plošek, který má normály dovnitř.
+    Kostky a válce z bmesh mají správné pořadí vrcholů už od vzniku. Dřívější
+    recalc_face_normals se u ostrovů slepených z dotýkajících se dílů (po remove_doubles)
+    spletl a některé díly otočil naruby – zezadu odříznuté stěny pak byly vidět skrz.
+    Tady rozhoduje znaménko objemu: záporný objem = ostrov je naruby."""
+    bm.faces.index_update()
+    bm.faces.ensure_lookup_table()
+    seen = set()
+    for f0 in bm.faces:
+        if f0.index in seen:
+            continue
+        island, stack = [], [f0]
+        seen.add(f0.index)
+        while stack:
+            f = stack.pop()
+            island.append(f)
+            for v in f.verts:
+                for g in v.link_faces:
+                    if g.index not in seen:
+                        seen.add(g.index)
+                        stack.append(g)
+        vol = 0.0
+        for f in island:
+            vs = [v.co for v in f.verts]
+            for i in range(1, len(vs) - 1):
+                vol += vs[0].dot(vs[i].cross(vs[i + 1]))
+        if vol < -1e-9:
+            bmesh.ops.reverse_faces(bm, faces=island)
+
+
 class Prop:
     def __init__(self, name):
         self.name = name
@@ -205,7 +237,7 @@ class Prop:
         # vrcholy jsou v souřadnicích Godotu relativně k "location" (také v Godotu)
         bm.transform(Matrix.Translation(-Vector(location)))
         bm.transform(G2B)
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        orient_outward(bm)
         me = bpy.data.meshes.new(self.name)
         bm.to_mesh(me)
         bm.free()

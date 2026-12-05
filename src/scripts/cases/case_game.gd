@@ -146,6 +146,50 @@ func _ready() -> void:
 	_on_case_changed()
 	if "--benchmark" in OS.get_cmdline_user_args():
 		_benchmark()
+	elif "--walk" in OS.get_cmdline_user_args():
+		_walk_benchmark()
+
+
+## Trasa přes všechny místnosti (do hloubky, s návratem přes stejné dveře).
+func _walk_benchmark() -> void:
+	for d: HingedDoor in level.doors.values():
+		d.locked = false
+		d.set_open(true, 20.0, false)
+	var centers := {}
+	for r: String in level.room_rects:
+		var rc: Rect2 = level.room_rects[r]
+		centers[r] = Vector3(rc.get_center().x, 0.05, rc.get_center().y)
+	var route := [["start", player.global_position]]
+	var seen := {}
+	var visit := func(self_ref: Callable, r: String) -> void:
+		seen[r] = true
+		route.append([file.room_name(r), centers[r], true])
+		for dp: Vector3 in level.room_doors[r]:
+			var other := ""
+			for o: String in level.room_doors:
+				if o != r and dp in level.room_doors[o]:
+					other = o
+			if other == "" or seen.has(other):
+				continue
+			route.append([file.room_name(r), dp + Vector3(0, 0.05, 0)])
+			self_ref.call(self_ref, other)
+			route.append([file.room_name(r), dp + Vector3(0, 0.05, 0)])
+			route.append([file.room_name(r), centers[r]])
+	var start_role := level.role_at(player.global_position)
+	visit.call(visit, start_role if start_role != "" else "V")
+	var journal := func(rec: Callable) -> void:
+		for tab: Array in desk.TABS:
+			desk.open_desk("journal", "")
+			desk._tab = tab[0]
+			desk._redraw()
+			for k in 20:
+				await get_tree().process_frame
+				rec.call("deník", tab[0])
+			desk.close_desk()
+			for k in 10:
+				await get_tree().process_frame
+				rec.call("deník", "zavřeno")
+	await Benchmark.walk(get_tree(), player, route, "prochazka", "spis " + String(file.c.get("code", "")), journal)
 
 
 func _benchmark() -> void:

@@ -66,3 +66,72 @@ static func run(tree: SceneTree, player: Node3D, stops: Array, label: String, ex
 	f2.store_string("\n".join(csv))
 	print(txt)
 	tree.quit()
+
+
+## Realistická procházka: hráč jde rychlostí chůze místnost po místnosti přes dveře, v každé se
+## rozhlédne, nakonec otevře deník na všech záložkách. Zapisuje každý zásek (snímek > 25 ms)
+## s místem a činností, protože právě záseky hráč vnímá jako „sekání“, ne průměrné FPS.
+static func walk(tree: SceneTree, player: Node3D, route: Array, label: String, extra := "", journal: Callable = Callable()) -> void:
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	var vp := tree.root.get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(vp, true)
+	var rows := []
+	var spikes := PackedStringArray()
+	var t0 := Time.get_ticks_msec()
+	var rec := func(place: String, what: String) -> void:
+		var d := tree.root.get_process_delta_time() * 1000.0
+		rows.append(d)
+		if d > 25.0:
+			spikes.append("%6.1f s  %6.1f ms  %s – %s (gpu %.1f ms, objekty %d)" % [(Time.get_ticks_msec() - t0) / 1000.0, d, place, what,
+				RenderingServer.viewport_get_measured_render_time_gpu(vp), Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)])
+	# první 3 s po načtení zvlášť (sestavení shaderů, SDFGI) – i ty hráč vidí
+	var t := 0.0
+	while t < 3.0:
+		await tree.process_frame
+		t += tree.root.get_process_delta_time()
+		rec.call("start", "po načtení")
+	var load_frames := rows.size()
+	for i in range(route.size() - 1):
+		var a: Vector3 = route[i][1]
+		var b: Vector3 = route[i + 1][1]
+		var place: String = route[i + 1][0]
+		var dist := a.distance_to(b)
+		var yaw := atan2(-(b.x - a.x), -(b.z - a.z))
+		var s := 0.0
+		while s < dist:
+			await tree.process_frame
+			var d := tree.root.get_process_delta_time()
+			s += d * 3.2
+			player.global_position = a.lerp(b, minf(s / dist, 1.0))
+			player.rotation.y = lerp_angle(player.rotation.y, yaw, minf(d * 8.0, 1.0))
+			rec.call(place, "chůze")
+		if route[i + 1].size() > 2:   # střed místnosti: rozhlédnout se
+			var st: float = player.rotation.y
+			var u := 0.0
+			while u < 3.0:
+				await tree.process_frame
+				u += tree.root.get_process_delta_time()
+				player.rotation.y = st + TAU * u / 3.0
+				rec.call(place, "rozhlížení")
+	var walk_frames := rows.size()
+	if journal.is_valid():
+		await journal.call(rec)
+	var ms := rows.slice(load_frames, walk_frames)
+	ms.sort()
+	var n := ms.size()
+	var total := 0.0
+	for x: float in ms:
+		total += x
+	var size := tree.root.get_visible_rect().size
+	var txt := "Procházka %s – %s %s\n" % [label, Time.get_datetime_string_from_system(), extra]
+	txt += "okno %dx%d, renderer %s, GPU %s\n" % [size.x, size.y, RenderingServer.get_current_rendering_method(), RenderingServer.get_video_adapter_name()]
+	txt += "vysoká kvalita %s, GI %s, odrazy %s, prach %s\n" % [GameState.high_quality, GameState.gi, GameState.reflections, GameState.dust]
+	txt += "chůze: snímků %d | medián %.2f ms | p95 %.2f | p99 %.2f | p99.9 %.2f | nad 25 ms: %d | nad 50 ms: %d | max %.1f | průměr FPS %.1f\n" % [
+		n, ms[n / 2], ms[int(n * 0.95)], ms[int(n * 0.99)], ms[mini(n - 1, int(n * 0.999))],
+		ms.filter(func(x: float) -> bool: return x > 25.0).size(), ms.filter(func(x: float) -> bool: return x > 50.0).size(),
+		ms[n - 1], 1000.0 * n / total]
+	txt += "záseky (> 25 ms):\n" + "\n".join(spikes) + "\n"
+	var f := FileAccess.open("user://benchmark_%s.txt" % label, FileAccess.WRITE)
+	f.store_string(txt)
+	print(txt)
+	tree.quit()

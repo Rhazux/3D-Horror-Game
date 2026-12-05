@@ -412,6 +412,7 @@ func _autosave() -> void:
 		return
 	file.player_pos = player.global_position
 	file.player_yaw = player.rotation.y
+	file.last_room = level.room_name_at(player.global_position)
 	file.save()
 
 

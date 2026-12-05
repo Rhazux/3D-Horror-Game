@@ -233,7 +233,8 @@ func _build_ui() -> void:
 	if not save.is_empty():
 		var sc: Dictionary = save["case"]
 		var lvn: String = CaseLibrary.LEVELS[int(sc["level"])]["name"]
-		_menu.add_child(UITheme.button("Pokračovat – %s (%s)" % [sc["title"], lvn], func() -> void:
+		var where: String = String(save.get("last_room", ""))
+		_menu.add_child(UITheme.button("Pokračovat – %s (%s%s)" % [sc["title"], lvn, (", " + where) if where != "" else ""], func() -> void:
 			CaseSession.pending_save = save
 			_start_scene("res://scenes/case_game.tscn")))
 	_menu.add_child(UITheme.button("Nový případ", _open_cases.bind("new")))

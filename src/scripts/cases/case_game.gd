@@ -36,10 +36,14 @@ func _ready() -> void:
 	# --- 1. příprava ověřeného spisu
 	loading.set_progress(0.02, "Ověřuji spis")
 	var save: Dictionary = CaseSession.pending_save
+	var pending: Dictionary = CaseSession.pending_case
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--case-code=") and pending.is_empty() and save.is_empty():
+			pending = G.from_code(a.substr(12))
 	if not save.is_empty():
 		file = CaseFileScript.from_dict(save)
 	else:
-		file = CaseFileScript.new(CaseSession.pending_case)
+		file = CaseFileScript.new(pending)
 	CaseSession.pending_save = {}
 	CaseSession.pending_case = {}
 	if file.c.is_empty():
@@ -139,6 +143,49 @@ func _ready() -> void:
 		hud.show_title(file.c["title"].to_upper(), "Návrat k rozpracovanému spisu")
 		GameState.set_objective(file.c["open"])
 	_on_case_changed()
+	if "--benchmark" in OS.get_cmdline_user_args():
+		_benchmark()
+
+
+## Opakovatelné měření: hráč postupně stojí v rohu každé místnosti a otočí se dokola.
+## Zapíše délky snímků do user://benchmark.txt a hru ukončí.
+func _benchmark() -> void:
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	await get_tree().create_timer(3.0).timeout
+	var times := PackedFloat32Array()
+	var worst := 0.0
+	var worst_at := ""
+	var rooms: Array = level.room_rects.keys()
+	for r: String in rooms:
+		var rect: Rect2 = level.room_rects[r]
+		var p := Vector3(rect.position.x + 1.2, 0.05, rect.position.y + 1.2)
+		if not _floor_ok(p):
+			p = Vector3(rect.get_center().x, 0.05, rect.get_center().y)
+		player.global_position = p
+		var t := 0.0
+		var start := player.rotation.y
+		while t < 6.0:
+			await get_tree().process_frame
+			var d := get_process_delta_time()
+			t += d
+			player.rotation.y = start + TAU * t / 6.0
+			times.append(d * 1000.0)
+			if d * 1000.0 > worst:
+				worst = d * 1000.0
+				worst_at = file.room_name(r)
+	var sorted_t := Array(times)
+	sorted_t.sort()
+	var n := sorted_t.size()
+	var over := sorted_t.filter(func(x: float) -> bool: return x > 33.3).size()
+	var vp := get_viewport().get_visible_rect().size
+	var txt := "Benchmark %s\nspis %s, %d snímků, okno %dx%d, renderer %s, GPU %s\nvysoká kvalita %s, GI %s, odrazy %s, prach %s, VSync %s\nmedián %.2f ms, p95 %.2f ms, p99 %.2f ms, snímků nad 33,3 ms: %d, nejhorší %.2f ms (%s)\nprůměr FPS %.1f\n" % [
+		Time.get_datetime_string_from_system(), file.c.get("code", ""), n, vp.x, vp.y, RenderingServer.get_current_rendering_method(), RenderingServer.get_video_adapter_name(),
+		GameState.high_quality, GameState.gi, GameState.reflections, GameState.dust, GameState.vsync,
+		sorted_t[n / 2], sorted_t[int(n * 0.95)], sorted_t[int(n * 0.99)], over, worst, worst_at, 1000.0 / (Array(times).reduce(func(a: float, b: float) -> float: return a + b, 0.0) / n)]
+	var f := FileAccess.open("user://benchmark.txt", FileAccess.WRITE)
+	f.store_string(txt)
+	print(txt)
+	get_tree().quit()
 
 
 func _floor_ok(p: Vector3) -> bool:

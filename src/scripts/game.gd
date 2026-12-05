@@ -52,6 +52,15 @@ func _ready() -> void:
 	hud.show_title("POSLEDNÍ SLUŽBA", "Nemocnice sv. Anny   /   Spis pokoje 104")
 	GameState.show_message("Rodina zítra dostane úmrtní spis. Máš jednu noc prověřit, co se stalo na pokoji 104.", 7.5)
 	GameState.timing = true
+	if "--benchmark" in OS.get_cmdline_user_args():
+		for z in level.zones.values():
+			z.monitoring = false
+		var stops := []
+		for id: String in HospitalLevel.ROOMS:
+			var r: Array = HospitalLevel.ROOMS[id]
+			stops.append([id, Vector3(r[0] + 1.0, 0.05, r[1] + 1.0)])
+		await Benchmark.run(get_tree(), player, stops, "pribeh")
+		return
 	director.start_intro()
 
 

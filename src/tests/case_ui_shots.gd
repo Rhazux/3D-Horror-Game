@@ -19,6 +19,10 @@ func _ready() -> void:
 		if a.begins_with("--out="): out = a.substr(6)
 	DirAccess.make_dir_recursive_absolute(out)
 	GameState.calibrated = true
+	if "--fast" in OS.get_cmdline_user_args():
+		GameState.gi = false
+		GameState.reflections = false
+		GameState.high_quality = false
 	var menu: Node = load("res://scenes/main_menu.tscn").instantiate()
 	get_tree().root.add_child.call_deferred(menu)
 	await get_tree().create_timer(9.0).timeout
@@ -49,25 +53,29 @@ func _ready() -> void:
 	for e: Dictionary in c["evidence"]:
 		if e["kind"] == "sample":
 			game.file.lab_compare(e["id"], (c["persons"][0] as Dictionary)["id"])
-	game._open("journal", "soupis")
-	await get_tree().create_timer(0.6).timeout
-	await _shot("05_zapisnik_stopa")
-	game.desk._tab = "osa"
-	game.desk._redraw()
-	await _shot("06_casova_osa")
+	var known: Array = game.file.known_persons()
+	for p: Dictionary in known:
+		game.file.hear(p["id"])
+	game.file.set_mark(known[0]["id"], "out")
+	game.file.set_mark(known[1]["id"], "sus")
+	game.file.notes["soupis"] = "Vrátná hlídala jediný vchod – okruh je uzavřený."
+	game._open("journal")
+	for t in ["spis", "podezreli", "dukazy", "osa", "souvislosti"]:
+		game.desk._tab = t
+		if t == "souvislosti":
+			game.desk._link_a = "soupis"
+			game.desk._link_b = "ohledani"
+		game.desk._redraw()
+		await _shot("05_denik_" + t)
 	game.desk.close_desk()
 	game._open("terminal")
-	game.desk._tab = "lab"
-	game.desk._redraw()
-	await _shot("07_laborator")
-	game.desk._tab = "zaver"
-	game.desk._redraw()
-	await _shot("08_zaver")
+	for t in ["lab", "zaver"]:
+		game.desk._tab = t
+		game.desk._redraw()
+		await _shot("07_terminal_" + t)
 	game.desk.close_desk()
 	game._open("phone")
-	var known: Array = game.file.known_persons()
 	game.desk._person = known[0]["id"]
-	game.file.hear(known[0]["id"])
 	game.desk._redraw()
 	await _shot("09_vyslech")
 	print("DONE")

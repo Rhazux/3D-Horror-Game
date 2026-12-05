@@ -3,14 +3,14 @@ extends CanvasLayer
 ## Načítací obrazovka s průběhem stavby nemocnice a tipy.
 
 const TIPS := [
-	"J otevře vyšetřovací spis. Laboratorní stanici najdeš ve vyšetřovně.",
-	"Hraj se sluchátky. Zvuky prozradí, odkud se co blíží.",
+	"J otevře deník: podezřelí, důkazy, časová osa a souvislosti na jednom místě.",
+	"Koho podklady vylučují, si v deníku sám přeškrtni razítkem VYLOUČEN.",
+	"Kdo zamlčel návštěvu, nemusel vraždit. Hledej vysvětlení ve světě.",
+	"Každý list jde obrátit. Na rubu bývá to podstatné.",
+	"Laboratorní shoda říká, komu vzorek patří – ne kdy a proč se tam dostal.",
+	"Závěr podepíšeš na laboratorním terminálu: kdo, kde, kdy a proč.",
+	"Hraj se sluchátky. Zvuky prozradí, odkud se co ozývá.",
 	"Baterku zapneš a vypneš klávesou F.",
-	"Shift = běh. Někdy je lepší neohlížet se.",
-	"Čti poznámky. Kód k vyšetřovně v nich někde je.",
-	"Všechny hodiny v nemocnici se zastavily ve stejnou chvíli.",
-	"Zvonek na pokoji 104 má vlastní baterii.",
-	"Když světla začnou blikat, nejsi tu sám.",
 ]
 
 var _bar: ProgressBar

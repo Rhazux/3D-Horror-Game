@@ -122,6 +122,14 @@ godot --headless --path src --script res://tests/case_coverage.gd
 godot --headless --path src res://tests/case_playtest.tscn -- --level=1 --seed=5 --cases=2
 ```
 
+## Vyšetřovací deník, prolínání a výkon (v0.9)
+
+- **Jen případy.** Hlavní menu nabízí *Pokračovat*, *Nový případ* a *Archiv spisů*; pevný příběh pokoje 104 v menu už není.
+- **Deník** (`scripts/cases/case_journal.gd`) nahradil starý stůl s panely. Je to rozevřená kožená kniha (návrh 1720 × 1000 bodů, škáluje se na každé rozlišení) se záložkami *Spis, Podezřelí, Důkazy, Časová osa, Souvislosti, Výslech*. Textury papíru, kůže, polaroidů, pásky, razítek a ikon kreslí `assets-raw/graphics/generate_ui.py` (Pillow) do `src/assets/ui/`. Písma: Anton (nadpisy), Crimson Text (text a rukopisné poznámky), TeX Gyre Cursor (strojopis), Liberation Mono (CRT terminál).
+- **Menu případu** (`case_menu.gd`) je manilová složka: volba obtížnosti, převzetí spisu s polaroidem oběti, razítkem DŮVĚRNÉ a nákresem známých místností.
+- **Prolínání.** Kontrola `tests/clip_audit.py` nad výpisem scény (`tests/dump_scene.tscn -- --case=KÓD`) našla na mapách případů rostliny a venkovní dveře ve zdi, předměty zapuštěné do desek a převrácenou židli v pultu. Opraveno: skutečná výška horní plochy se čte ze sítě modelu, půdorys pultu do L se počítá celý, náhodný nepořádek se při nedostatku místa raději vynechá, modelům s přesahem (rostlina) se přidá odstup od zdi. Na čtyřech kontrolních spisech (`S13-AAAAM-A`, `S23-AAADL-A`, `S33-AAAAZ-A`, `S43-AAAA9-A`) je 0 průniků mezi objekty při zavřených i otevřených dveřích. Prádelní vozík v `hospital_props.py` má nově oddělené složené prádlo a přehoz.
+- **Výkon beze změny vzhledu.** `scripts/level/static_batcher.gd` po postavení mapy slije nepohyblivé sítě stejného materiálu v jedné místnosti do jedné (dveře, sbíratelné předměty, světla, stopy a průhledné materiály vynechá) – méně volání vykreslování při stejném obrazu. Dál platí okluze stěnami, vzdálenostní útlum stínů a obtisků a stíny jen u vybraných světel. Měření: `Posledni-sluzba.exe -- --case-code=S33-AAAAZ-A --benchmark` zapíše `benchmark_pripad.txt` do uživatelských dat.
+
 ## Verze
 
 | Verze | Obsah |
@@ -133,6 +141,7 @@ godot --headless --path src res://tests/case_playtest.tscn -- --level=1 --seed=5
 | v0.5-beta | oprava blikajících ploch, vybavení stěn a stropů (≈ 400 detailů), obklady, praskliny, plíseň, díry v podhledu, suť a střepy |
 | v0.6-beta | realistické světlo: globální osvětlení, odrazy, adaptace oka, barevné ladění, různé zářivky, jiskry, nouzová světla, bouřka, déšť, přízemní mlha, prach v baterce |
 | v0.7-beta | kapitola Poslední služba, fyzické stopy, laboratorní porovnání, rekonstrukce a dvě zakončení |
+| **v0.9-beta** | Jen případy; kožený vyšetřovací deník se záložkami (podezřelí, důkazy, osa, souvislosti, výslech), menu jako spisová složka, nová písma; opravy prolínání modelů a sloučení statických sítí kvůli výkonu |
 | **v0.8-beta** | Nový případ: 4 obtížnosti, 6 rodin × 2 varianty, 4 dispozice, generátor s řešičem a kontrolou jednoznačnosti, mapa podle spisu, výslechy, místo svědka, archiv a kódy spisů, ukládání, přístupnost, build pro Windows |
 | v1.0-final | plán: testování s hráči, ladění, build pro Windows, propagace |
 

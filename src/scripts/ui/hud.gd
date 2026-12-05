@@ -44,7 +44,8 @@ func _ready() -> void:
 	_prompt.offset_top = 26
 	_prompt.offset_bottom = 60
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_prompt.add_theme_font_size_override("font_size", 22)
+	_prompt.add_theme_font_size_override("font_size", 24)
+	_prompt.add_theme_font_override("font", load("res://assets/fonts/CrimsonText-SemiBold.ttf"))
 	_prompt.add_theme_color_override("font_color", Color(0.92, 0.9, 0.84))
 	_prompt.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	_prompt.add_theme_constant_override("shadow_offset_x", 2)
@@ -55,10 +56,13 @@ func _ready() -> void:
 	_obj_box.position = Vector2(48, 40)
 	_obj_box.add_theme_constant_override("separation", 2)
 	root.add_child(_obj_box)
-	var head := UITheme.label("AKTUÁLNÍ ÚKOL", 15, Color(0.75, 0.25, 0.2))
-	head.add_theme_font_override("font", load(UITheme.FONT_BOLD))
+	var head := UITheme.label("AKTUÁLNÍ ÚKOL", 18, Color(0.85, 0.3, 0.24))
+	head.add_theme_font_override("font", load("res://assets/fonts/Anton-Regular.ttf"))
 	_obj_box.add_child(head)
-	_obj_label = UITheme.label("", 22, Color(0.86, 0.86, 0.82))
+	_obj_label = UITheme.label("", 25, Color(0.9, 0.88, 0.82))
+	_obj_label.add_theme_font_override("font", load("res://assets/fonts/CrimsonText-Italic.ttf"))
+	_obj_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_obj_label.custom_minimum_size.x = 520
 	_obj_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	_obj_label.add_theme_constant_override("shadow_offset_x", 2)
 	_obj_label.add_theme_constant_override("shadow_offset_y", 2)
@@ -72,7 +76,9 @@ func _ready() -> void:
 	_msg.offset_top = -170
 	_msg.offset_bottom = -120
 	_msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_msg.add_theme_font_size_override("font_size", 24)
+	_msg.add_theme_font_size_override("font_size", 27)
+	_msg.add_theme_font_override("font", load("res://assets/fonts/CrimsonText-Italic.ttf"))
+	_msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_msg.add_theme_color_override("font_color", Color(0.9, 0.88, 0.82))
 	_msg.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 1))
 	_msg.add_theme_constant_override("shadow_offset_x", 2)
@@ -80,7 +86,8 @@ func _ready() -> void:
 	_msg.modulate.a = 0.0
 	root.add_child(_msg)
 
-	_case_status = UITheme.label("", 18, Color(0.84, 0.89, 0.79))
+	_case_status = UITheme.label("", 19, Color(0.88, 0.84, 0.74))
+	_case_status.add_theme_font_override("font", load("res://assets/fonts/Anton-Regular.ttf"))
 	_case_status.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	_case_status.offset_left = 48
 	_case_status.offset_top = -72
@@ -184,10 +191,12 @@ func _on_inventory() -> void:
 func show_title(title: String, sub: String) -> void:
 	for c in _title.get_children():
 		c.queue_free()
-	var t := UITheme.title_label(title, 72, Color(0.85, 0.85, 0.8))
+	var t := UITheme.title_label(title, 84, Color(0.9, 0.88, 0.82))
+	t.add_theme_font_override("font", load("res://assets/fonts/Anton-Regular.ttf"))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.add_child(t)
-	var s := UITheme.label(sub, 24, UITheme.TEXT_DIM)
+	var s := UITheme.label(sub, 26, Color(0.75, 0.7, 0.62))
+	s.add_theme_font_override("font", load("res://assets/fonts/CrimsonText-Italic.ttf"))
 	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.add_child(s)
 	var tw := create_tween()

@@ -9,12 +9,23 @@ var _off := 0
 
 
 func _ready() -> void:
-	level = HospitalLevel.new()
+	var base := "/tmp/scene_dump"
+	var code := ""
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--case="):
+			code = a.substr(7)
+	if code != "":
+		var cl := CaseLevel.new()
+		cl.setup_case(preload("res://scripts/cases/case_generator.gd").from_code(code))
+		level = cl
+		base = "/tmp/case_dump"
+		OS.set_environment("NO_BATCH", "1")
+	else:
+		level = HospitalLevel.new()
 	add_child(level)
 	await level.build()
-	var base := "/tmp/scene_dump"
 	if "--open" in OS.get_cmdline_user_args():
-		base = "/tmp/scene_dump_open"
+		base += "_open"
 		for d in level.doors.values():
 			(d as HingedDoor)._pivot.rotation.y = deg_to_rad((d as HingedDoor).open_angle)
 	for i in 3:

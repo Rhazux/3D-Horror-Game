@@ -22,6 +22,10 @@ func _ready() -> void:
 	get_tree().paused = false
 	# Měření a testy: hra spuštěná s „-- --case-code=… --benchmark“ jde rovnou do spisu.
 	for a in OS.get_cmdline_user_args():
+		if a == "--story-benchmark":
+			GameState.calibrated = true
+			GameState.change_scene.call_deferred("res://scenes/game.tscn")
+			return
 		if a.begins_with("--case-code="):
 			GameState.calibrated = true
 			GameState.change_scene.call_deferred("res://scenes/case_game.tscn")
@@ -45,6 +49,7 @@ func _ready() -> void:
 	level = HospitalLevel.new()
 	add_child(level)
 	await level.build(true)
+	StaticBatcher.merge(level, func(p: Vector3) -> String: return level.room_name_at(p))
 	for n: String in ["corrA_0", "corrA_2", "corrA_3", "lobby_c"]:
 		(level.lights[n] as CeilingLight).power_on(0.5)
 	level.exit_sign_mat.emission_energy_multiplier = 3.0
@@ -223,7 +228,8 @@ func _build_ui() -> void:
 	_title = UITheme.title_label("ABANDONED\nHOSPITAL", 108, Color(0.86, 0.86, 0.82))
 	_title.add_theme_constant_override("line_spacing", -22)
 	title_box.add_child(_title)
-	var tag := UITheme.label("Každá noc v této budově skončila jinak. Převezmi spis a zjisti, která.", 19, Color(0.62, 0.6, 0.56))
+	var tag := UITheme.label("Každá noc v této budově skončila jinak. Převezmi spis a zjisti, která.", 24, Color(0.72, 0.68, 0.6))
+	tag.add_theme_font_override("font", load("res://assets/fonts/CrimsonText-Italic.ttf"))
 	col.add_child(tag)
 	var line := ColorRect.new()
 	line.color = Color(0.7, 0.16, 0.12, 0.85)
@@ -244,7 +250,6 @@ func _build_ui() -> void:
 			CaseSession.pending_save = save
 			_start_scene("res://scenes/case_game.tscn")))
 	_menu.add_child(UITheme.button("Nový případ", _open_cases.bind("new")))
-	_menu.add_child(UITheme.button("Příběhový případ – Poslední služba", _start))
 	_menu.add_child(UITheme.button("Archiv spisů", _open_cases.bind("archive")))
 	_menu.add_child(UITheme.button("Nastavení", func() -> void: _show_side(SettingsPanel.new())))
 	_menu.add_child(UITheme.button("Jas", func() -> void: add_child(CalibrationScreen.new())))

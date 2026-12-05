@@ -1,18 +1,18 @@
 class_name CaseMenu
 extends Control
 ## Služebna: volba obtížnosti, převzetí spisu (briefing) a archiv spisů.
+## Vzhled: otevřená papírová složka na stole – štítky, strojopis, razítka, polaroid oběti.
 
 const G := preload("res://scripts/cases/case_generator.gd")
 const CaseFileScript := preload("res://scripts/cases/case_file.gd")
-const INK := Color("#192c29")
-const PAPER := Color("#e8e3d4")
-const SHELL := Color("#132423")
-const WELL := Color("#1c3431")
-const EDGE := Color("#536b60")
-const LIGHT := Color("#f2f1e7")
-const SOFT := Color("#bfd0bf")
-const MINT := Color("#a9e8c7")
-const AMBER := Color("#ffcc8e")
+const UI := "res://assets/ui/"
+const F := "res://assets/fonts/"
+const DESIGN := Vector2(1600, 940)
+const INK := Color("#26211b")
+const INK_SOFT := Color("#5b4a33")
+const INK_BLUE := Color("#1f3550")
+const RED := Color("#a3241c")
+const LEVEL_COLORS := [Color("#4f7a4a"), Color("#3f6385"), Color("#b5822c"), Color("#a3241c")]
 
 static var open_new_on_menu := false
 static var prepared: Dictionary = {}     # připravený spis (opakované otevření náhledu = stejný obsah)
@@ -20,38 +20,83 @@ static var prepared: Dictionary = {}     # připravený spis (opakované otevře
 signal closed
 
 var _level := 0
-var _panel := PanelContainer.new()
-var _body := VBoxContainer.new()
+var _root := Control.new()
+var _left := VBoxContainer.new()
+var _right := VBoxContainer.new()
 var _busy := false
-var _transcript := false
-var _bold: Font
-var _mono: Font
+var _f_title: Font
+var _f_body: Font
+var _f_italic: Font
+var _f_semi: Font
+var _f_type: Font
+var _tex := {}
+
+
+func _t(n: String) -> Texture2D:
+	if not _tex.has(n):
+		_tex[n] = load(UI + n)
+	return _tex[n]
+
+
+func _sz(n: int) -> int:
+	return n + (4 if GameState.text_large else 0)
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	_bold = load("res://assets/fonts/LiberationSans-Bold.ttf")
-	_mono = load("res://assets/fonts/LiberationMono-Regular.ttf")
+	_f_title = load(F + "Anton-Regular.ttf")
+	_f_body = load(F + "CrimsonText-Regular.ttf")
+	_f_italic = load(F + "CrimsonText-Italic.ttf")
+	_f_semi = load(F + "CrimsonText-SemiBold.ttf")
+	_f_type = load(F + "texgyrecursor-bold.otf")
 	theme = _theme()
 	var shade := ColorRect.new()
-	shade.color = Color(0.0, 0.02, 0.02, 0.78)
+	shade.color = Color(0.0, 0.0, 0.0, 0.8)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
-	add_child(_panel)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = SHELL
-	sb.border_color = EDGE
-	sb.set_border_width_all(1)
-	sb.border_width_top = 3
-	sb.set_content_margin_all(22)
-	_panel.add_theme_stylebox_override("panel", sb)
-	var sc := ScrollContainer.new()
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_panel.add_child(sc)
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 12)
-	sc.add_child(_body)
+	_root.size = DESIGN
+	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_root)
+	var tab := Panel.new()
+	var tsb := StyleBoxTexture.new()
+	tsb.texture = _t("folder_manila.png")
+	tab.add_theme_stylebox_override("panel", tsb)
+	tab.position = Vector2(80, 6)
+	tab.size = Vector2(420, 70)
+	_root.add_child(tab)
+	var tl := _lbl("ODDĚLENÍ ZNOVUOTEVŘENÝCH SPISŮ", 20, INK_SOFT, _f_title)
+	tl.position = Vector2(100, 20)
+	_root.add_child(tl)
+	var back := TextureRect.new()
+	back.texture = _t("folder_manila.png")
+	back.stretch_mode = TextureRect.STRETCH_SCALE
+	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	back.position = Vector2(40, 50)
+	back.size = Vector2(1520, 880)
+	_root.add_child(back)
+	for i in 2:
+		var sheet := TextureRect.new()
+		sheet.texture = _t("sheet_typed.png" if i == 1 else "page_plain.png")
+		sheet.stretch_mode = TextureRect.STRETCH_SCALE
+		sheet.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		sheet.position = Vector2(76 + i * 744, 80 + i * 6)
+		sheet.size = Vector2(716, 830)
+		sheet.rotation = deg_to_rad(-0.6 if i == 0 else 0.5)
+		_root.add_child(sheet)
+	for side in 2:
+		var sc := ScrollContainer.new()
+		sc.position = Vector2(116 + side * 744, 110)
+		sc.size = Vector2(640, 780)
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		_root.add_child(sc)
+		var box: VBoxContainer = _left if side == 0 else _right
+		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		box.add_theme_constant_override("separation", 12)
+		sc.add_child(box)
+	var esc := _lbl("[Esc]  zpět", 18, Color(0.9, 0.85, 0.75, 0.7), _f_title)
+	esc.position = Vector2(DESIGN.x - 170, DESIGN.y - 2)
+	_root.add_child(esc)
 	resized.connect(_fit)
 	_fit()
 	_level = GameState.last_level if GameState.last_level >= 0 else 0
@@ -59,9 +104,9 @@ func _ready() -> void:
 
 func _fit() -> void:
 	var vp := get_viewport_rect().size
-	var w := minf(vp.x - 80, 1160)
-	_panel.position = Vector2((vp.x - w) * 0.5, 36)
-	_panel.size = Vector2(w, vp.y - 72)
+	var s := minf(vp.x / DESIGN.x, vp.y / (DESIGN.y + 30)) * 0.97
+	_root.scale = Vector2(s, s)
+	_root.position = (vp - DESIGN * s) * 0.5
 
 
 func _unhandled_input(e: InputEvent) -> void:
@@ -76,39 +121,34 @@ func _close() -> void:
 
 
 func _clear() -> void:
-	for ch in _body.get_children():
-		ch.queue_free()
+	for box: VBoxContainer in [_left, _right]:
+		for ch in box.get_children():
+			box.remove_child(ch)
+			ch.queue_free()
 
 
 # ------------------------------------------------------------ volba obtížnosti
 func show_difficulty() -> void:
 	_clear()
-	_add(_label("NOVÝ PŘÍPAD", 40, LIGHT, _bold))
-	_add(_para("Vyber obtížnost. Kliknutí jen změní náhled – spis vznikne až po potvrzení. Při první službě doporučujeme Začátečníka.", 18, SOFT))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	_add(row)
+	_left.add_child(_heading("NOVÝ PŘÍPAD", 64))
+	_left.add_child(_hand("Vyber si, jak těžkou službu dnes vezmeš.", 30, INK_BLUE))
 	for i in CaseLibrary.LEVELS.size():
-		var lv: Dictionary = CaseLibrary.LEVELS[i]
-		var b := Button.new()
-		b.toggle_mode = true
-		b.button_pressed = i == _level
-		b.custom_minimum_size = Vector2(250, 120)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.text = "%s%s\n%d podezřelí · %d místností\nzavádějící linie: %d\n%s" % [lv["name"], "  (doporučeno)" if i == 0 and GameState.last_level < 0 else "", lv["suspects"], lv["rooms"], lv["decoys"], lv["time"]]
-		b.pressed.connect(func() -> void:
-			_level = i
-			show_difficulty())
-		row.add_child(b)
+		_left.add_child(_level_card(i))
 	var lv: Dictionary = CaseLibrary.LEVELS[_level]
-	_add(_label(lv["name"], 30, AMBER, _bold))
-	_add(_para(lv["text"], 20, LIGHT))
-	_add(_para("Nápověda: " + lv["hint"], 17, SOFT))
-	_add(_para("Prostor: servisní vestibul a %d místností s vyšetřovacím obsahem. Délka první služby je odhad (%s) – nic neběží na čas a čtení se nepenalizuje. Spis jde kdykoli odložit a vrátit se." % [lv["rooms"], lv["time"]], 17, SOFT))
-	_add(HSeparator.new())
-	_add(_label("Přístupnost (platí pro všechny obtížnosti)", 18, LIGHT, _bold))
-	var acc := HFlowContainer.new()
-	acc.add_theme_constant_override("h_separation", 18)
+	_right.add_child(_lbl(String(lv["name"]).to_upper(), 52, LEVEL_COLORS[_level], _f_title))
+	_right.add_child(_typed(lv["text"], 21))
+	var facts := GridContainer.new()
+	facts.columns = 2
+	facts.add_theme_constant_override("h_separation", 26)
+	facts.add_theme_constant_override("v_separation", 4)
+	for row: Array in [["Podezřelí", str(lv["suspects"])], ["Místnosti s vyšetřováním", str(lv["rooms"])], ["Zavádějící linie", str(lv["decoys"])], ["Odhad první služby", lv["time"]]]:
+		facts.add_child(_lbl(row[0], 22, INK_SOFT, _f_italic))
+		facts.add_child(_lbl(row[1], 26, INK, _f_title))
+	_right.add_child(facts)
+	_right.add_child(_para("Nápověda: " + lv["hint"], 20, INK))
+	_right.add_child(_para("Nic neběží na čas a čtení se nepenalizuje. Spis jde kdykoli odložit a vrátit se k němu.", 19, INK_SOFT))
+	_right.add_child(_rule())
+	_right.add_child(_lbl("PŘÍSTUPNOST", 22, INK, _f_title))
 	for opt: Array in [["Titulky se zdrojem", GameState.subtitles, func(v: bool) -> void: GameState.subtitles = v],
 			["Větší písmo", GameState.text_large, func(v: bool) -> void: GameState.text_large = v],
 			["Klidný režim (méně blikání a lekaček)", GameState.calm_motion, func(v: bool) -> void:
@@ -120,20 +160,57 @@ func show_difficulty() -> void:
 		cb.toggled.connect(func(v: bool) -> void:
 			(opt[2] as Callable).call(v)
 			GameState.save_settings())
-		acc.add_child(cb)
-	_add(acc)
+		_right.add_child(cb)
+	_right.add_child(_rule())
 	var bh := HBoxContainer.new()
 	bh.add_theme_constant_override("separation", 14)
-	var ok := Button.new()
-	ok.text = "Převzít spis (%s)" % lv["name"]
+	var ok := _big_button("PŘEVZÍT SPIS", LEVEL_COLORS[_level])
 	ok.pressed.connect(_confirm_level)
 	bh.add_child(ok)
-	var back := Button.new()
-	back.text = "Zpět"
+	var back := _ink_button("Zpět", 24)
 	back.pressed.connect(_close)
 	bh.add_child(back)
-	_add(bh)
+	_right.add_child(bh)
 	ok.grab_focus.call_deferred()
+
+
+func _level_card(i: int) -> Control:
+	var lv: Dictionary = CaseLibrary.LEVELS[i]
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(600, 104)
+	var sel := i == _level
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(1, 1, 1, 0.0) if not sel else Color(LEVEL_COLORS[i], 0.14)
+	sb.border_color = LEVEL_COLORS[i] if sel else Color(0.15, 0.13, 0.1, 0.35)
+	sb.set_border_width_all(3 if sel else 1)
+	sb.border_width_left = 14
+	sb.set_corner_radius_all(4)
+	sb.set_content_margin_all(12)
+	sb.content_margin_left = 28
+	sb.content_margin_bottom = 40
+	var hv := sb.duplicate() as StyleBoxFlat
+	hv.bg_color = Color(LEVEL_COLORS[i], 0.1)
+	hv.border_color = LEVEL_COLORS[i]
+	b.add_theme_stylebox_override("normal", sb)
+	b.add_theme_stylebox_override("hover", hv)
+	b.add_theme_stylebox_override("pressed", hv)
+	b.add_theme_stylebox_override("focus", hv)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.add_theme_font_override("font", _f_title)
+	b.add_theme_font_size_override("font_size", _sz(32))
+	b.add_theme_color_override("font_color", INK)
+	b.add_theme_color_override("font_hover_color", LEVEL_COLORS[i])
+	b.add_theme_color_override("font_focus_color", INK)
+	b.text = String(lv["name"]).to_upper()
+	var sub := _lbl("%d podezřelí  ·  %d místností  ·  %s%s" % [lv["suspects"], lv["rooms"], lv["time"], "   —   doporučeno pro první službu" if i == 0 and GameState.last_level < 0 else ""], 19, INK_SOFT, _f_italic)
+	sub.position = Vector2(30, 62)
+	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(sub)
+	b.pressed.connect(func() -> void:
+		_level = i
+		GameState.play_2d("paper", -12.0, randf_range(0.95, 1.1))
+		show_difficulty())
+	return b
 
 
 func _confirm_level() -> void:
@@ -149,10 +226,11 @@ func _confirm_level() -> void:
 		CaseSession.gen_log = log
 		if c.is_empty():
 			_busy = false
-			_add(_para("Spis se nepodařilo sestavit. Diagnostika: " + "; ".join(log), 16, AMBER))
+			_right.add_child(_para("Spis se nepodařilo sestavit. Diagnostika: " + "; ".join(log), 16, RED))
 			return
 		prepared = c
 	_busy = false
+	GameState.play_2d("paper", -6.0, 0.85)
 	show_briefing(prepared)
 
 
@@ -160,79 +238,69 @@ func _confirm_level() -> void:
 func show_briefing(c: Dictionary) -> void:
 	_clear()
 	var lv: Dictionary = CaseLibrary.LEVELS[int(c["level"])]
-	_add(_label("SPIS %s   ·   %s   ·   %s" % [c["code"], lv["name"], c["layout_name"]], 15, MINT, _mono))
-	_add(_label(String(c["title"]).to_upper(), 42, LIGHT, _bold))
 	var top := HBoxContainer.new()
-	top.add_theme_constant_override("separation", 22)
-	_add(top)
-	var col := VBoxContainer.new()
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_theme_constant_override("separation", 10)
-	top.add_child(col)
-	col.add_child(_para("Hlášení přijala služba v noci události. Dnešní návštěva: %s." % Time.get_date_string_from_system(), 16, SOFT))
-	col.add_child(_para("Oběť: %s, %s." % [c["victim"]["name"], c["victim"]["role"]], 20, LIGHT))
-	col.add_child(_para("Proč se spis znovu otevírá: " + c["reason"], 18, SOFT))
-	col.add_child(_para("Známá věta: " + c["known"], 18, SOFT))
-	col.add_child(_para("Otevřená otázka: " + c["open"], 20, AMBER))
+	top.add_child(_lbl("SPIS  %s" % c["code"], 22, INK_SOFT, _f_type))
+	var sp := Control.new()
+	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(sp)
+	top.add_child(_lbl(String(lv["name"]).to_upper(), 24, LEVEL_COLORS[int(c["level"])], _f_title))
+	_left.add_child(top)
+	_left.add_child(_heading(String(c["title"]).to_upper(), 60))
+	var vrow := HBoxContainer.new()
+	vrow.add_theme_constant_override("separation", 20)
+	vrow.add_child(_polaroid(_portrait_for(c["victim"]["name"], c["victim"]["gender"]), 170, -3.0))
+	var vc := VBoxContainer.new()
+	vc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vc.add_child(_lbl("OBĚŤ", 20, RED, _f_title))
+	vc.add_child(_lbl(c["victim"]["name"], 36, INK, _f_semi))
+	vc.add_child(_lbl(String(c["victim"]["role"]), 24, INK_SOFT, _f_italic))
+	vc.add_child(_stamp_img("stamp_duverne.png", 220))
+	vrow.add_child(vc)
+	_left.add_child(vrow)
+	_left.add_child(_hand("Proč se spis otevírá znovu:", 24, INK_SOFT))
+	_left.add_child(_para(c["reason"], 22, INK))
+	_left.add_child(_hand("Otevřená otázka: " + c["open"], 30, INK_BLUE))
 	if int(c["level"]) <= 1:
-		col.add_child(_para("První úkol: " + c["first_task"], 18, MINT))
+		_left.add_child(_hand("→ " + c["first_task"], 26, RED))
 	if c.get("repeat_admitted", false):
-		col.add_child(_para("Upozornění: dostupné originální varianty pro tuto obtížnost jsou vyčerpané, tento spis se podobá nedávnému.", 15, AMBER))
-	var mapbox := VBoxContainer.new()
-	mapbox.add_child(_label("Známá část budovy", 16, SOFT))
+		_left.add_child(_para("Upozornění: dostupné originální varianty pro tuto obtížnost jsou vyčerpané, tento spis se podobá nedávnému.", 17, RED))
+	_right.add_child(_lbl("HLÁŠENÍ SLUŽBY", 26, INK, _f_title))
+	_right.add_child(_typed(c["report"], 19))
+	_right.add_child(_para("Známé od začátku: " + c["known"], 19, INK_SOFT))
+	_right.add_child(_lbl("Dnešní návštěva: %s" % Time.get_date_string_from_system(), 18, INK_SOFT, _f_type))
 	var m := _MiniMap.new()
 	m.case_data = c
-	m.custom_minimum_size = Vector2(300, 240)
-	mapbox.add_child(m)
-	mapbox.add_child(_para("Dorazíš do: %s → %s" % [c["room_names"]["V"], c["room_names"]["R"]], 16, MINT))
-	top.add_child(mapbox)
-	if _transcript:
-		var pc := PanelContainer.new()
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = PAPER
-		sb.set_content_margin_all(14)
-		pc.add_theme_stylebox_override("panel", sb)
-		var l := _para("PŘEPIS HLÁŠENÍ\n\n" + c["report"], 19, INK)
-		l.add_theme_font_override("font", _mono)
-		pc.add_child(l)
-		_add(pc)
+	m.custom_minimum_size = Vector2(560, 250)
+	_right.add_child(m)
+	_right.add_child(_hand("Dorazíš do: %s → %s" % [c["room_names"]["V"], c["room_names"]["R"]], 24, INK_BLUE))
 	var bh := HBoxContainer.new()
 	bh.add_theme_constant_override("separation", 12)
-	var play := Button.new()
-	play.text = "Přehrát hlášení"
+	var play := _ink_button("▶  Přehrát hlášení", 22)
 	play.pressed.connect(func() -> void: _play_report(c))
 	bh.add_child(play)
-	var read := Button.new()
-	read.text = "Přečíst přepis" if not _transcript else "Skrýt přepis"
-	read.pressed.connect(func() -> void:
-		_transcript = not _transcript
-		show_briefing(c))
-	bh.add_child(read)
-	var go := Button.new()
-	go.text = "Vstoupit do nemocnice"
+	var back := _ink_button("Zpět", 22)
+	back.pressed.connect(show_difficulty)
+	bh.add_child(back)
+	_right.add_child(bh)
+	var go := _big_button("VSTOUPIT DO NEMOCNICE", RED)
 	go.pressed.connect(func() -> void:
 		if _busy:
 			return
 		_busy = true
 		go.disabled = true
 		_enter(c))
-	bh.add_child(go)
-	var back := Button.new()
-	back.text = "Zpět"
-	back.pressed.connect(show_difficulty)
-	bh.add_child(back)
-	_add(bh)
-	_add(_para("Kód spisu můžeš zkopírovat a později si stejný spis zahrát znovu (Archiv spisů). Kód neprozrazuje řešení.", 15, SOFT))
+	_right.add_child(go)
+	_right.add_child(_para("Kód spisu (vlevo nahoře) ti dovolí zahrát si stejný spis znovu. Řešení neprozrazuje.", 16, INK_SOFT))
 	go.grab_focus.call_deferred()
 
 
 func _play_report(c: Dictionary) -> void:
 	GameState.play_2d("phone_ring", -20.0, 1.25)
 	var sentences: PackedStringArray = String(c["report"]).split(". ")
-	var cap := _para("", 20, AMBER)
-	_add(cap)
+	var cap := _hand("", 24, RED)
+	_right.add_child(cap)
 	for s in sentences:
-		if not is_inside_tree():
+		if not is_inside_tree() or not is_instance_valid(cap):
 			return
 		cap.text = "[Hlášení služby]  " + s.strip_edges() + ("" if s.ends_with(".") else ".")
 		GameState.play_2d("sheet_rustle", -26.0)
@@ -242,7 +310,6 @@ func _play_report(c: Dictionary) -> void:
 
 
 func _enter(c: Dictionary) -> void:
-	# rozehraný spis se před založením dalšího odloží do archivu
 	CaseSession.shelve_current()
 	G.push_history(c)
 	CaseSession.pending_case = c
@@ -253,66 +320,66 @@ func _enter(c: Dictionary) -> void:
 # ------------------------------------------------------------ archiv
 func show_archive() -> void:
 	_clear()
-	_add(_label("ARCHIV SPISŮ", 40, LIGHT, _bold))
+	_left.add_child(_heading("ARCHIV SPISŮ", 60))
 	var a := CaseSession.archive()
 	if a.is_empty():
-		_add(_para("Archiv je zatím prázdný.", 18, SOFT))
+		_left.add_child(_hand("Archiv je zatím prázdný.", 28, INK_BLUE))
 	for x: Dictionary in a:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 12)
+		var box := VBoxContainer.new()
 		var lvn: String = CaseLibrary.LEVELS[int(x.get("level", 0))]["name"]
-		var t := _para("%s  ·  %s  ·  %s  ·  %s  ·  podkladů %d  ·  %s" % [x["code"], x["title"], lvn, x["status"], int(x.get("found", 0)), String(x.get("date", "")).left(16)], 17, LIGHT)
-		row.add_child(t)
+		var head := HBoxContainer.new()
+		head.add_child(_lbl(String(x["title"]).to_upper(), 28, INK, _f_title))
+		var sp := Control.new()
+		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head.add_child(sp)
+		head.add_child(_lbl(String(x["status"]).to_upper(), 20, Color("#1e5a3c") if x["status"] == "uzavřený" else RED, _f_title))
+		box.add_child(head)
+		box.add_child(_lbl("%s  ·  %s  ·  podkladů %d  ·  %s" % [x["code"], lvn, int(x.get("found", 0)), String(x.get("date", "")).left(16)], 18, INK_SOFT, _f_type))
+		for n: String in x.get("notes", []):
+			box.add_child(_hand("„%s“" % n, 22, INK_BLUE))
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
 		if x["status"] == "rozpracovaný" and not (x.get("save", {}) as Dictionary).is_empty():
-			var b := Button.new()
-			b.text = "Pokračovat"
+			var b := _ink_button("Pokračovat", 20)
 			b.pressed.connect(func() -> void:
 				CaseSession.shelve_current()
 				CaseSession.pending_save = x["save"]
 				GameState.change_scene("res://scenes/case_game.tscn"))
 			row.add_child(b)
-		var r := Button.new()
-		r.text = "Hrát znovu (známé řešení)"
+		var r := _ink_button("Hrát znovu (známé řešení)", 20)
 		r.pressed.connect(func() -> void: _open_code(x["code"]))
 		row.add_child(r)
-		_add(row)
-		for n: String in x.get("notes", []):
-			_add(_para("    poznámka: „%s“" % n, 15, SOFT))
-	_add(HSeparator.new())
-	_add(_label("Otevřít spis podle kódu", 20, LIGHT, _bold))
-	var hb := HBoxContainer.new()
+		box.add_child(row)
+		box.add_child(_rule())
+		_left.add_child(box)
+	_right.add_child(_heading("OTEVŘÍT PODLE KÓDU", 44))
+	_right.add_child(_para("Každý spis má kód. Stejný kód vždy otevře stejný případ – i na jiném počítači.", 20, INK_SOFT))
 	var le := LineEdit.new()
-	le.placeholder_text = "např. S13-ABCDE-A"
-	le.custom_minimum_size.x = 300
-	hb.add_child(le)
-	var ob := Button.new()
-	ob.text = "Otevřít"
+	le.placeholder_text = "např. S23-ABCDE-F"
+	le.add_theme_font_override("font", _f_type)
+	le.add_theme_font_size_override("font_size", _sz(28))
+	_right.add_child(le)
+	var ob := _ink_button("Otevřít spis", 24)
 	ob.pressed.connect(func() -> void: _open_code(le.text))
-	hb.add_child(ob)
-	_add(hb)
-	var back := Button.new()
-	back.text = "Zpět"
+	_right.add_child(ob)
+	var back := _ink_button("Zpět", 24)
 	back.pressed.connect(_close)
-	_add(back)
+	_right.add_child(back)
 
 
 func _open_code(code: String) -> void:
 	var c := G.from_code(code)
 	if c.is_empty() or c.has("error"):
-		_add(_para(c.get("error", "Neplatný kód spisu."), 17, AMBER))
+		_right.add_child(_hand(c.get("error", "Neplatný kód spisu."), 24, RED))
 		return
 	show_briefing(c)
 
 
-# ------------------------------------------------------------ pomocné
-func _add(c: Control) -> void:
-	_body.add_child(c)
-
-
-func _label(t: String, size: int, col: Color, font: Font = null) -> Label:
+# ------------------------------------------------------------ prvky
+func _lbl(t: String, size: int, col: Color, font: Font = null) -> Label:
 	var l := Label.new()
 	l.text = t
-	l.add_theme_font_size_override("font_size", size + (4 if GameState.text_large else 0))
+	l.add_theme_font_size_override("font_size", _sz(size))
 	l.add_theme_color_override("font_color", col)
 	if font:
 		l.add_theme_font_override("font", font)
@@ -320,46 +387,168 @@ func _label(t: String, size: int, col: Color, font: Font = null) -> Label:
 
 
 func _para(t: String, size: int, col: Color) -> Label:
-	var l := _label(t, size, col)
+	var l := _lbl(t, size, col, _f_body)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.custom_minimum_size.x = 260
+	l.custom_minimum_size.x = 300
 	return l
+
+
+func _hand(t: String, size: int, col: Color) -> Label:
+	var l := _para(t, size, col)
+	l.add_theme_font_override("font", _f_italic)
+	return l
+
+
+func _typed(t: String, size: int) -> Label:
+	var l := _para(t, size, INK)
+	l.add_theme_font_override("font", _f_type)
+	return l
+
+
+func _heading(t: String, size: int) -> Control:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 0)
+	var l := _lbl(t, size, INK, _f_title)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 300
+	v.add_child(l)
+	var line := ColorRect.new()
+	line.color = Color(0.64, 0.14, 0.11, 0.85)
+	line.custom_minimum_size = Vector2(minf(t.length() * size * 0.42, 600), 4)
+	line.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	v.add_child(line)
+	return v
+
+
+func _rule() -> Control:
+	var r := ColorRect.new()
+	r.color = Color(0.15, 0.13, 0.1, 0.25)
+	r.custom_minimum_size = Vector2(0, 2)
+	return r
+
+
+func _stamp_img(file: String, w: float) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = _t(file)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+	t.custom_minimum_size = Vector2(w, w * t.texture.get_height() / t.texture.get_width())
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return t
+
+
+func _portrait_for(name: String, gender: String) -> Texture2D:
+	return _t("portraits/%s_%d.png" % ["f" if gender == "f" else "m", absi(name.hash()) % 8])
+
+
+func _polaroid(img: Texture2D, w: float, tilt: float) -> Control:
+	var holder := Control.new()
+	holder.custom_minimum_size = Vector2(w + 40, w * 1.22 + 20)
+	var card := PanelContainer.new()
+	var sb := StyleBoxTexture.new()
+	sb.texture = _t("polaroid.png")
+	sb.content_margin_left = 10
+	sb.content_margin_right = 10
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 26
+	card.add_theme_stylebox_override("panel", sb)
+	card.position = Vector2(6, 8)
+	card.size = Vector2(w, w * 1.2)
+	card.pivot_offset = card.size * 0.5
+	card.rotation = deg_to_rad(tilt)
+	holder.add_child(card)
+	var pic := TextureRect.new()
+	pic.texture = img
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	card.add_child(pic)
+	var tape := TextureRect.new()
+	tape.texture = _t("tape.png")
+	tape.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tape.position = Vector2(w * 0.5 - 45, -12)
+	tape.size = Vector2(100, 30)
+	card.add_child(tape)
+	return holder
+
+
+func _ink_button(t: String, size: int) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.add_theme_font_override("font", _f_semi)
+	b.add_theme_font_size_override("font_size", _sz(size))
+	b.add_theme_color_override("font_color", INK)
+	b.add_theme_color_override("font_hover_color", RED)
+	b.add_theme_color_override("font_focus_color", RED)
+	var n := StyleBoxFlat.new()
+	n.bg_color = Color(0.15, 0.12, 0.08, 0.06)
+	n.border_color = Color(0.15, 0.13, 0.1, 0.55)
+	n.border_width_bottom = 2
+	n.set_content_margin_all(8)
+	n.content_margin_left = 16
+	n.content_margin_right = 16
+	var h := n.duplicate() as StyleBoxFlat
+	h.bg_color = Color(0.64, 0.14, 0.11, 0.12)
+	h.border_color = RED
+	b.add_theme_stylebox_override("normal", n)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("pressed", h)
+	b.add_theme_stylebox_override("focus", h)
+	return b
+
+
+func _big_button(t: String, col: Color) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.custom_minimum_size = Vector2(0, 70)
+	b.add_theme_font_override("font", _f_title)
+	b.add_theme_font_size_override("font_size", _sz(32))
+	b.add_theme_color_override("font_color", Color("#f4ecd8"))
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_focus_color", Color.WHITE)
+	b.add_theme_color_override("font_disabled_color", Color("#f4ecd8"))
+	var n := StyleBoxFlat.new()
+	n.bg_color = col
+	n.set_corner_radius_all(4)
+	n.set_content_margin_all(12)
+	n.content_margin_left = 30
+	n.content_margin_right = 30
+	n.shadow_color = Color(0, 0, 0, 0.35)
+	n.shadow_size = 6
+	n.shadow_offset = Vector2(3, 4)
+	var h := n.duplicate() as StyleBoxFlat
+	h.bg_color = col.lightened(0.15)
+	b.add_theme_stylebox_override("normal", n)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("pressed", h)
+	b.add_theme_stylebox_override("focus", h)
+	b.add_theme_stylebox_override("disabled", n)
+	return b
 
 
 func _theme() -> Theme:
 	var t := Theme.new()
-	t.default_font = load("res://assets/fonts/LiberationSans-Regular.ttf")
-	t.default_font_size = 19 + (4 if GameState.text_large else 0)
-	var n := StyleBoxFlat.new()
-	n.bg_color = WELL
-	n.border_color = EDGE
-	n.set_border_width_all(1)
-	n.set_corner_radius_all(3)
-	n.set_content_margin_all(10)
-	var hv := n.duplicate() as StyleBoxFlat
-	hv.bg_color = WELL.lightened(0.12)
-	hv.border_color = MINT
-	var pr := n.duplicate() as StyleBoxFlat
-	pr.bg_color = Color("#2d5249")
-	pr.border_color = AMBER
-	pr.set_border_width_all(2)
-	t.set_stylebox("normal", "Button", n)
-	t.set_stylebox("hover", "Button", hv)
-	t.set_stylebox("pressed", "Button", pr)
-	t.set_stylebox("focus", "Button", hv)
-	t.set_color("font_color", "Button", LIGHT)
-	t.set_color("font_pressed_color", "Button", AMBER)
-	t.set_color("font_hover_color", "Button", Color.WHITE)
-	t.set_color("font_color", "Label", LIGHT)
-	t.set_color("font_color", "CheckBox", LIGHT)
-	var le := n.duplicate() as StyleBoxFlat
-	le.bg_color = Color("#0e1b1a")
+	t.default_font = load(F + "CrimsonText-Regular.ttf")
+	t.default_font_size = _sz(22)
+	t.set_color("font_color", "Label", INK)
+	t.set_color("font_color", "CheckBox", INK)
+	t.set_color("font_hover_color", "CheckBox", RED)
+	t.set_color("font_pressed_color", "CheckBox", INK)
+	t.set_color("font_focus_color", "CheckBox", INK)
+	t.set_font("font", "CheckBox", load(F + "CrimsonText-SemiBold.ttf"))
+	t.set_font_size("font_size", "CheckBox", _sz(22))
+	var le := StyleBoxFlat.new()
+	le.bg_color = Color(1, 1, 1, 0.25)
+	le.border_color = Color(0.12, 0.2, 0.32, 0.6)
+	le.border_width_bottom = 2
+	le.set_content_margin_all(8)
 	t.set_stylebox("normal", "LineEdit", le)
+	t.set_stylebox("focus", "LineEdit", le)
+	t.set_color("font_color", "LineEdit", INK_BLUE)
 	return t
 
 
-## Orientační mapa: známý je jen vestibul a první místnost, zbytek budovy jako obrys.
+## Orientační plánek tužkou: známý je jen vestibul a první místnost, zbytek budovy jako obrys.
 class _MiniMap extends Control:
 	var case_data: Dictionary
 
@@ -371,15 +560,20 @@ class _MiniMap extends Control:
 		for r: String in roles:
 			maxx = maxi(maxx, int(plan["points"][r][0]))
 			maxy = maxi(maxy, int(plan["points"][r][1]))
-		var cell := minf(size.x / (maxx + 1), size.y / (maxy + 1)) - 4
-		var font := ThemeDB.fallback_font
+		var cell := minf(size.x / (maxx + 1), size.y / (maxy + 1)) - 6
+		var font: Font = load("res://assets/fonts/CrimsonText-Italic.ttf")
+		var ink := Color(0.15, 0.13, 0.1, 0.45)
 		for r: String in roles:
 			var p: Array = plan["points"][r]
-			var rect := Rect2(Vector2(int(p[0]), int(p[1])) * (cell + 4), Vector2(cell, cell))
-			var known: bool = r in ["V", "R"]
-			draw_rect(rect, Color(0.66, 0.91, 0.78, 0.25) if known else Color(1, 1, 1, 0.05))
-			draw_rect(rect, Color(0.66, 0.91, 0.78, 0.9) if known else Color(1, 1, 1, 0.18), false, 1.5)
-			var label: String = case_data["room_names"][r] if known else "?"
-			draw_multiline_string(font, rect.position + Vector2(5, 16), label, HORIZONTAL_ALIGNMENT_LEFT, cell - 10, 12, 4, Color(0.95, 0.95, 0.9))
+			var rect := Rect2(Vector2(int(p[0]), int(p[1])) * (cell + 6), Vector2(cell, cell))
+			if r in ["V", "R"]:
+				draw_rect(rect, Color(0.12, 0.2, 0.32, 0.12))
+				draw_rect(rect, Color(0.12, 0.2, 0.32, 0.9), false, 2.5)
+				draw_multiline_string(font, rect.position + Vector2(6, 22), case_data["room_names"][r], HORIZONTAL_ALIGNMENT_LEFT, cell - 10, 14, 3, Color(0.12, 0.2, 0.32))
+			else:
+				var pts := [rect.position, rect.position + Vector2(rect.size.x, 0), rect.end, rect.position + Vector2(0, rect.size.y), rect.position]
+				for i in 4:
+					draw_dashed_line(pts[i], pts[i + 1], ink, 1.5, 8.0)
+				draw_string(font, rect.get_center() + Vector2(-6, 8), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 28, ink)
 			if r == "V":
-				draw_circle(rect.get_center() + Vector2(0, 10), 5, Color(1.0, 0.8, 0.55))
+				draw_circle(rect.get_center() + Vector2(0, 16), 7, Color(0.64, 0.14, 0.11))

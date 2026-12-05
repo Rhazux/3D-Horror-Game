@@ -34,6 +34,7 @@ var player_pos := Vector3.ZERO
 var player_yaw := 0.0
 var play_time := 0.0
 var last_room := ""
+var marks := {}                  # pid -> "out" (vyloučen) / "sus" (podezřelý) – hráčovo vlastní označení
 
 
 func _init(case_data: Dictionary = {}) -> void:
@@ -183,6 +184,14 @@ func lab_compare(sample_id: String, who: String) -> Dictionary:
 	lab_log.append(text)
 	changed.emit()
 	return {"ok": match_ok, "text": text, "sample": a, "card": b}
+
+
+func set_mark(pid: String, m: String) -> void:
+	if m == "":
+		marks.erase(pid)
+	else:
+		marks[pid] = m
+	changed.emit()
 
 
 func hear(pid: String) -> void:
@@ -339,7 +348,7 @@ func to_dict() -> Dictionary:
 	return {"schema": SCHEMA, "case": c, "found": found, "found_info": found_info, "unread": unread, "analysed": analysed,
 		"lab_log": lab_log, "heard": heard, "asked": asked, "links": links, "notes": notes, "hints_used": hints_used,
 		"attempts": attempts, "solved": solved, "played_events": played_events, "opened_doors": opened_doors,
-		"player": [player_pos.x, player_pos.y, player_pos.z, player_yaw], "play_time": play_time, "last_room": last_room,
+		"player": [player_pos.x, player_pos.y, player_pos.z, player_yaw], "play_time": play_time, "last_room": last_room, "marks": marks,
 		"inventory": GameState.inventory, "saved_at": Time.get_datetime_string_from_system(false, true)}
 
 
@@ -364,6 +373,7 @@ static func from_dict(d: Dictionary):
 	f.player_yaw = float(p[3])
 	f.play_time = float(d.get("play_time", 0.0))
 	f.last_room = String(d.get("last_room", ""))
+	f.marks = d.get("marks", {})
 	return f
 
 

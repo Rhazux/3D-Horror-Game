@@ -1,0 +1,1204 @@
+extends Control
+## Vyšetřovatelský deník (J) ve stylu fyzického zápisníku: kožené desky, dvě papírové
+## stránky, záložky. Laboratorní terminál má vlastní obrazovku s fosforovým písmem.
+## Pauzu a myš spravuje řadič scény (case_game.gd).
+
+signal closed
+signal shelve_requested
+signal finished_requested(action: String)
+
+const UI := "res://assets/ui/"
+const F := "res://assets/fonts/"
+const DESIGN := Vector2(1720, 1000)
+const INK := Color("#26211b")
+const INK_SOFT := Color("#5b5246")
+const INK_BLUE := Color("#1f3550")
+const RED := Color("#a3241c")
+const PAPER := Color("#e8dfc8")
+const CRT := Color("#7dffb0")
+const CRT_DIM := Color("#3f9c6b")
+const CRT_BG := Color("#04140c")
+const TABS := [["spis", "SPIS"], ["podezreli", "PODEZŘELÍ"], ["dukazy", "DŮKAZY"], ["osa", "ČASOVÁ OSA"], ["souvislosti", "SOUVISLOSTI"], ["vyslech", "VÝSLECH"]]
+const TAB_COLORS := {"spis": Color("#b8432f"), "podezreli": Color("#c58a2c"), "dukazy": Color("#4f7a4a"), "osa": Color("#3f6385"), "souvislosti": Color("#7a4f7a"), "vyslech": Color("#5f5f52")}
+
+var f
+var mode := "journal"
+var _tab := "spis"
+var _sel := ""
+var _flip := false
+var _person := ""
+var _sample := ""
+var _link_a := ""
+var _link_b := ""
+var _filter := ""
+var _hint_level := 0
+var _hint_text := ""
+var _status_text := ""
+var _acc := {"who": "", "place": "", "window": "", "dispute": "", "support": []}
+var _dirty := false
+
+var _root := Control.new()
+var _book := Control.new()
+var _left := VBoxContainer.new()
+var _right := VBoxContainer.new()
+var _tabbar := VBoxContainer.new()
+var _crt := Control.new()
+var _crt_body := VBoxContainer.new()
+var _crt_tabs := HBoxContainer.new()
+var _f_title: Font
+var _f_body: Font
+var _f_italic: Font
+var _f_semi: Font
+var _f_type: Font
+var _f_type_b: Font
+var _f_mono: Font
+var _tex := {}
+
+
+func setup(case_file) -> void:
+	f = case_file
+	f.changed.connect(func() -> void: _dirty = true)
+
+
+func _t(name: String) -> Texture2D:
+	if not _tex.has(name):
+		_tex[name] = load(UI + name)
+	return _tex[name]
+
+
+func _sz(n: int) -> int:
+	return n + (4 if GameState.text_large else 0)
+
+
+func _ready() -> void:
+	hide()
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	_f_title = load(F + "Anton-Regular.ttf")
+	_f_body = load(F + "CrimsonText-Regular.ttf")
+	_f_italic = load(F + "CrimsonText-Italic.ttf")
+	_f_semi = load(F + "CrimsonText-SemiBold.ttf")
+	_f_type = load(F + "texgyrecursor-bold.otf")
+	_f_type_b = load(F + "texgyrecursor-bold.otf")
+	_f_mono = load(F + "LiberationMono-Regular.ttf")
+	theme = _paper_theme()
+	var shade := ColorRect.new()
+	shade.color = Color(0.0, 0.0, 0.0, 0.78)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(shade)
+	_root.size = DESIGN
+	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_root)
+	_build_book()
+	_build_crt()
+	var hint := _lbl("[J]  /  [Esc]   zavřít deník", 18, Color(0.85, 0.8, 0.7, 0.75), _f_title)
+	hint.position = Vector2(DESIGN.x - 330, DESIGN.y - 34)
+	_root.add_child(hint)
+	resized.connect(_fit)
+	_fit()
+
+
+func _fit() -> void:
+	var vp := get_viewport_rect().size
+	var s := minf(vp.x / DESIGN.x, vp.y / DESIGN.y) * 0.98
+	_root.scale = Vector2(s, s)
+	_root.position = (vp - DESIGN * s) * 0.5
+
+
+# ------------------------------------------------------------ kostra deníku
+func _build_book() -> void:
+	_book.size = DESIGN
+	_root.add_child(_book)
+	var cover := NinePatchRect.new()
+	cover.texture = _t("leather.png")
+	cover.position = Vector2(20, 18)
+	cover.size = Vector2(1520, 964)
+	_book.add_child(cover)
+	var stitch := ReferenceRect.new()
+	stitch.border_color = Color(0.55, 0.45, 0.32, 0.5)
+	stitch.border_width = 2.0
+	stitch.editor_only = false
+	stitch.position = cover.position + Vector2(10, 10)
+	stitch.size = cover.size - Vector2(20, 20)
+	_book.add_child(stitch)
+	for i in 2:
+		var page := TextureRect.new()
+		page.texture = _t("page_plain.png" if i == 0 else "page_ruled.png")
+		page.stretch_mode = TextureRect.STRETCH_SCALE
+		page.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		page.position = Vector2(40 + i * 740, 34)
+		page.size = Vector2(740, 932)
+		_book.add_child(page)
+	# hřbet – stín mezi stránkami
+	var spine := TextureRect.new()
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	g.colors = PackedColorArray([Color(0, 0, 0, 0), Color(0, 0, 0, 0.45), Color(0, 0, 0, 0)])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 64
+	gt.height = 8
+	spine.texture = gt
+	spine.stretch_mode = TextureRect.STRETCH_SCALE
+	spine.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	spine.position = Vector2(740, 34)
+	spine.size = Vector2(80, 932)
+	spine.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_book.add_child(spine)
+	for side in 2:
+		var sc := ScrollContainer.new()
+		sc.position = Vector2(84 + side * 742, 66)
+		sc.size = Vector2(652, 872)
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		_book.add_child(sc)
+		var box: VBoxContainer = _left if side == 0 else _right
+		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		box.add_theme_constant_override("separation", 12)
+		sc.add_child(box)
+	_tabbar.position = Vector2(1520, 70)
+	_tabbar.add_theme_constant_override("separation", 8)
+	_book.add_child(_tabbar)
+
+
+func _build_crt() -> void:
+	_crt.size = DESIGN
+	_crt.visible = false
+	_root.add_child(_crt)
+	var case_ := Panel.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color("#cfc6ad")
+	sb.set_corner_radius_all(34)
+	sb.border_color = Color("#8f876f")
+	sb.set_border_width_all(6)
+	sb.shadow_color = Color(0, 0, 0, 0.6)
+	sb.shadow_size = 30
+	case_.add_theme_stylebox_override("panel", sb)
+	case_.position = Vector2(110, 20)
+	case_.size = Vector2(1500, 960)
+	_crt.add_child(case_)
+	var screen := Panel.new()
+	var ss := StyleBoxFlat.new()
+	ss.bg_color = CRT_BG
+	ss.set_corner_radius_all(40)
+	ss.border_color = Color("#141410")
+	ss.set_border_width_all(14)
+	screen.add_theme_stylebox_override("panel", ss)
+	screen.position = Vector2(170, 70)
+	screen.size = Vector2(1380, 820)
+	_crt.add_child(screen)
+	var brand := _lbl("ZDRAVOTNICKÁ TECHNIKA  ·  LABORATORNÍ STANICE LS-3", 18, Color("#5c5546"), _f_title)
+	brand.position = Vector2(180, 905)
+	_crt.add_child(brand)
+	var led := ColorRect.new()
+	led.color = Color("#69ff8f")
+	led.position = Vector2(1500, 912)
+	led.size = Vector2(14, 14)
+	_crt.add_child(led)
+	_crt_tabs.position = Vector2(230, 110)
+	_crt_tabs.add_theme_constant_override("separation", 18)
+	_crt.add_child(_crt_tabs)
+	var sc := ScrollContainer.new()
+	sc.position = Vector2(230, 170)
+	sc.size = Vector2(1260, 690)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_crt.add_child(sc)
+	_crt_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_crt_body.add_theme_constant_override("separation", 10)
+	sc.add_child(_crt_body)
+	# řádkování a vinětace obrazovky
+	var lines := ColorRect.new()
+	lines.position = screen.position + Vector2(14, 14)
+	lines.size = screen.size - Vector2(28, 28)
+	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sh := Shader.new()
+	sh.code = "shader_type canvas_item;\nvoid fragment(){ float l = step(0.5, fract(UV.y * 260.0)); vec2 d = UV - 0.5; float v = smoothstep(0.75, 0.25, length(d * vec2(1.0, 1.2))); COLOR = vec4(0.0, 0.0, 0.0, 0.16 * l + 0.55 * (1.0 - v)); }"
+	var sm := ShaderMaterial.new()
+	sm.shader = sh
+	lines.material = sm
+	_crt.add_child(lines)
+
+
+# ------------------------------------------------------------ otevření a zavření
+func open_desk(m: String, focus := "") -> void:
+	mode = m
+	_status_text = ""
+	_hint_text = ""
+	_hint_level = 0
+	match m:
+		"terminal":
+			_tab = "lab" if _has_unanalysed() else "zaver"
+		"phone":
+			_tab = "vyslech"
+		_:
+			if focus != "":
+				_tab = "dukazy"
+			elif _tab in ["lab", "zaver", "vyslech"]:
+				_tab = "spis"
+	if focus != "":
+		_sel = focus
+		_flip = false
+	show()
+	GameState.play_2d("paper", -8.0, 0.9)
+	_redraw()
+
+
+func close_desk() -> void:
+	hide()
+	closed.emit()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or event.is_action_pressed("journal")):
+		get_viewport().set_input_as_handled()
+		close_desk()
+
+
+func _process(_d: float) -> void:
+	if visible and _dirty:
+		_dirty = false
+		_redraw()
+
+
+func _has_unanalysed() -> bool:
+	for e: Dictionary in f.found_evidence():
+		if e["kind"] == "sample" and not f.analysed.has(e["id"]):
+			return true
+	return false
+
+
+func _clear(box: Container) -> void:
+	for ch in box.get_children():
+		box.remove_child(ch)
+		ch.queue_free()
+
+
+func _redraw() -> void:
+	var terminal := mode == "terminal"
+	_book.visible = not terminal
+	_crt.visible = terminal
+	if terminal:
+		_draw_crt()
+		return
+	_clear(_tabbar)
+	for t: Array in TABS:
+		if t[0] == "vyslech" and mode != "phone" and f.heard.is_empty():
+			continue
+		_tabbar.add_child(_tab_button(t[0], t[1]))
+	_clear(_left)
+	_clear(_right)
+	match _tab:
+		"spis": _page_spis()
+		"podezreli": _page_suspects()
+		"dukazy": _page_evidence()
+		"osa": _page_timeline()
+		"souvislosti": _page_links()
+		"vyslech": _page_interview()
+		_: _page_spis()
+
+
+func _tab_button(id: String, text: String) -> Control:
+	var b := Button.new()
+	var active := _tab == id
+	var col: Color = TAB_COLORS[id]
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = col if active else col.darkened(0.35)
+	sb.corner_radius_top_right = 10
+	sb.corner_radius_bottom_right = 10
+	sb.content_margin_left = 22
+	sb.content_margin_right = 16
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 10
+	sb.shadow_color = Color(0, 0, 0, 0.45)
+	sb.shadow_size = 6
+	sb.shadow_offset = Vector2(3, 3)
+	for st: String in ["normal", "hover", "pressed", "focus"]:
+		var s2 := sb.duplicate() as StyleBoxFlat
+		if st == "hover":
+			s2.bg_color = col.lightened(0.1)
+		b.add_theme_stylebox_override(st, s2)
+	b.custom_minimum_size = Vector2(186 if active else 170, 62)
+	b.text = text
+	if id == "dukazy" and not f.unread.is_empty():
+		b.text += "  •%d" % f.unread.size()
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.add_theme_font_override("font", _f_title)
+	b.add_theme_font_size_override("font_size", _sz(22))
+	b.add_theme_color_override("font_color", Color("#f4ecd8"))
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_pressed_color", Color.WHITE)
+	b.pressed.connect(func() -> void:
+		_tab = id
+		_status_text = ""
+		GameState.play_2d("paper", -12.0, randf_range(0.95, 1.1))
+		_redraw())
+	return b
+
+
+# ------------------------------------------------------------ stránka SPIS
+func _page_spis() -> void:
+	var c: Dictionary = f.c
+	var lv: Dictionary = CaseLibrary.LEVELS[int(c["level"])]
+	var top := HBoxContainer.new()
+	top.add_child(_lbl("SPIS  %s" % c.get("code", ""), 20, INK_SOFT, _f_type_b))
+	var sp := Control.new()
+	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(sp)
+	top.add_child(_lbl(lv["name"].to_upper(), 20, RED, _f_title))
+	_left.add_child(top)
+	_left.add_child(_heading(String(c["title"]).to_upper(), 58))
+	_left.add_child(_lbl("%s  ·  %s" % [c["family_title"], c["layout_name"]], 19, INK_SOFT, _f_italic))
+	var vrow := HBoxContainer.new()
+	vrow.add_theme_constant_override("separation", 18)
+	var v: Dictionary = c["victim"]
+	vrow.add_child(_polaroid(_portrait_for(v["name"], v["gender"]), "", 150, -3.0, false))
+	var vcol := VBoxContainer.new()
+	vcol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vcol.add_child(_lbl("OBĚŤ", 18, RED, _f_title))
+	vcol.add_child(_lbl(v["name"], 34, INK, _f_semi))
+	vcol.add_child(_lbl(String(v["role"]), 22, INK_SOFT, _f_italic))
+	vrow.add_child(vcol)
+	_left.add_child(vrow)
+	_left.add_child(_typed(c["report"], 19))
+	_left.add_child(_para("Známé od začátku: " + c["known"], 21, INK_SOFT))
+	if f.solved:
+		_left.add_child(_stamp_img("stamp_uzavreno.png", 260))
+	# pravá stránka – otevřená otázka, úkol, nápověda
+	_right.add_child(_heading("OTEVŘENÁ OTÁZKA", 34))
+	_right.add_child(_hand(c["open"], 34, INK_BLUE))
+	_right.add_child(_para(c["reason"], 21, INK))
+	if int(c["level"]) <= 1 and f.found.size() < 3:
+		_right.add_child(_hand("→ " + c["first_task"], 26, RED))
+	_right.add_child(_rule())
+	_right.add_child(_heading("NÁPOVĚDA", 28))
+	_right.add_child(_para("Tři stupně: otázka, místo, konkrétní porovnání. Bez nápovědy nic neztratíš.", 18, INK_SOFT))
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 10)
+	for i in [1, 2, 3]:
+		var b := _ink_button(["Otázka", "Místo", "Porovnání"][i - 1], 22)
+		b.disabled = i > _hint_level + 1
+		b.pressed.connect(func() -> void:
+			_hint_level = maxi(_hint_level, i)
+			_hint_text = f.hint(i)
+			_redraw())
+		hb.add_child(b)
+	_right.add_child(hb)
+	if _hint_text != "":
+		_right.add_child(_note_card(_hint_text))
+	_right.add_child(_rule())
+	if f.solved:
+		_right.add_child(_heading("CO SE TÉ NOCI STALO", 28))
+		_right.add_child(_para(c["story"], 22, INK))
+		_right.add_child(_hand(c["consequence"], 26, INK_BLUE))
+		var hb2 := HBoxContainer.new()
+		hb2.add_theme_constant_override("separation", 14)
+		for a: Array in [["novy", "Nový případ"], ["menu", "Návrat na oddělení"]]:
+			var b := _ink_button(a[1], 24)
+			b.pressed.connect(func() -> void: finished_requested.emit(a[0]))
+			hb2.add_child(b)
+		_right.add_child(hb2)
+	else:
+		_right.add_child(_para("Podezřelí: %d známých  ·  Důkazy: %d  ·  Nápovědy: %d" % [f.known_persons().size(), f.found_evidence().size(), f.hints_used], 19, INK_SOFT))
+		var shelve := _ink_button("Odložit spis a vrátit se na oddělení", 22)
+		shelve.pressed.connect(func() -> void: shelve_requested.emit())
+		_right.add_child(shelve)
+
+
+# ------------------------------------------------------------ stránka PODEZŘELÍ
+func _page_suspects() -> void:
+	var known: Array = f.known_persons()
+	_left.add_child(_heading("PODEZŘELÍ", 52))
+	if known.is_empty():
+		_left.add_child(_hand("Zatím nikoho neznám. Jména najdu v soupisu osob na recepci.", 28, INK_BLUE))
+		return
+	_left.add_child(_para("Klikni na fotografii. Koho podklady vylučují, si sám přeškrtni.", 19, INK_SOFT))
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 10)
+	if _person == "" or f.person(_person).is_empty():
+		_person = known[0]["id"]
+	var i := 0
+	for p: Dictionary in known:
+		var card := _polaroid(_portrait_for(p["name"], p["gender"]), "%s\n%s" % [p["name"], p["role"]], 168, [-3.0, 2.0, -1.0, 3.0, -2.0, 1.5][i % 6], true, f.marks.get(p["id"], ""), p["id"] == _person)
+		card.gui_input.connect(func(ev: InputEvent) -> void:
+			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+				_person = p["id"]
+				GameState.play_2d("paper", -14.0)
+				_redraw())
+		grid.add_child(card)
+		i += 1
+	_left.add_child(grid)
+	var remaining: int = (f.c["persons"] as Array).size() - known.size()
+	if remaining > 0 and not f.has("soupis"):
+		_left.add_child(_hand("Možná tu byl ještě někdo další…", 24, INK_SOFT))
+	# pravá stránka – karta osoby
+	var p: Dictionary = f.person(_person)
+	_right.add_child(_heading(String(p["name"]).to_upper(), 42))
+	_right.add_child(_lbl(String(p["role"]), 24, INK_SOFT, _f_italic))
+	var marks := HBoxContainer.new()
+	marks.add_theme_constant_override("separation", 10)
+	for mk: Array in [["sus", "Podezřelý"], ["out", "Vyloučit"], ["", "Bez označení"]]:
+		var b := _ink_button(mk[1], 21)
+		b.toggle_mode = true
+		b.button_pressed = f.marks.get(_person, "") == mk[0]
+		b.pressed.connect(func() -> void:
+			f.set_mark(_person, mk[0])
+			GameState.play_2d("keypad_beep", -20.0, 0.6))
+		marks.add_child(b)
+	_right.add_child(marks)
+	_right.add_child(_rule())
+	_right.add_child(_heading("VÝPOVĚĎ", 26))
+	if f.heard.has(_person):
+		for line: String in p["statement"]:
+			_right.add_child(_typed("„%s“" % line, 18))
+	else:
+		_right.add_child(_hand("Výpověď zatím nemám – spojím se přes služební linku.", 24, INK_BLUE))
+	for k: String in f.asked:
+		if k.begins_with(_person + "|"):
+			_right.add_child(_para("K podkladu „%s“:" % f.ev(k.get_slice("|", 1))["title"], 18, INK_SOFT))
+			_right.add_child(_typed("„%s“" % f.asked[k], 18))
+	var mentions := []
+	for e: Dictionary in f.found_evidence():
+		if (e["front"] + e["back"]).contains(p["name"]):
+			mentions.append(e)
+	if not mentions.is_empty():
+		_right.add_child(_heading("ZMÍNĚN V PODKLADECH", 24))
+		for e: Dictionary in mentions:
+			var b := _ink_button("→  " + e["title"], 21)
+			b.pressed.connect(func() -> void:
+				_tab = "dukazy"
+				_sel = e["id"]
+				_flip = false
+				_redraw())
+			_right.add_child(b)
+
+
+# ------------------------------------------------------------ stránka DŮKAZY
+func _page_evidence() -> void:
+	var list: Array = f.found_evidence()
+	_left.add_child(_heading("DŮKAZY", 52))
+	if list.is_empty():
+		_left.add_child(_hand("Zatím nic. Stopy leží na stolech, pultech a v policích – a na podlaze.", 28, INK_BLUE))
+		_right.add_child(_hand("Prohledej místnost baterkou a stiskni E u předmětu.", 26, INK_SOFT))
+		return
+	var rooms := {}
+	for e: Dictionary in list:
+		rooms[e["room"]] = true
+	var chips := HFlowContainer.new()
+	chips.add_theme_constant_override("h_separation", 8)
+	for r: String in [""] + rooms.keys():
+		var b := _ink_button("Vše" if r == "" else f.room_name(r), 18)
+		b.toggle_mode = true
+		b.button_pressed = _filter == r
+		b.pressed.connect(func() -> void:
+			_filter = r
+			_redraw())
+		chips.add_child(b)
+	_left.add_child(chips)
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
+	if _sel == "" or not f.has(_sel):
+		_sel = list[0]["id"]
+	for e: Dictionary in list:
+		if _filter != "" and e["room"] != _filter:
+			continue
+		grid.add_child(_evidence_card(e))
+	_left.add_child(grid)
+	# pravá stránka – list dokumentu
+	f.mark_read(_sel)
+	var e: Dictionary = f.ev(_sel)
+	var head := HBoxContainer.new()
+	var ic := TextureRect.new()
+	ic.texture = _t("icon_%s.png" % _icon_kind(e["kind"]))
+	ic.custom_minimum_size = Vector2(54, 54)
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	head.add_child(ic)
+	var hc := VBoxContainer.new()
+	hc.add_child(_heading(String(e["title"]).to_upper(), 30))
+	hc.add_child(_lbl("%s  ·  pramen: %s" % [f.room_name(e["room"]), f.origin_name(e)], 18, INK_SOFT, _f_italic))
+	head.add_child(hc)
+	_right.add_child(head)
+	_right.add_child(_sheet(e["back"] if _flip else e["front"], _flip))
+	if e["kind"] == "sample":
+		var res := "Vzorek zatím nebyl porovnán. Odnes ho k laboratornímu terminálu."
+		if f.analysed.has(_sel):
+			var who: String = f.analysed[_sel]
+			res = "Laboratoř: vzorek patří – %s." % (f.c["victim"]["name"] if who == "victim" else f.person(who)["name"])
+		_right.add_child(_hand(res, 24, RED))
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 12)
+	var flip := _ink_button("Obrátit list" if not _flip else "Zpět na líc", 22)
+	flip.pressed.connect(func() -> void:
+		_flip = not _flip
+		GameState.play_2d("paper", -10.0)
+		_redraw())
+	hb.add_child(flip)
+	if e["kind"] == "tape":
+		var play := _ink_button("▶  Přehrát úsek", 22)
+		play.pressed.connect(func() -> void: GameState.play_2d("tape_start", -8.0))
+		hb.add_child(play)
+	_right.add_child(hb)
+	_right.add_child(_lbl("Moje poznámka:", 20, INK_SOFT, _f_italic))
+	var note := LineEdit.new()
+	note.text = f.notes.get(_sel, "")
+	note.placeholder_text = "kdy a proč mi to přestalo sedět…"
+	note.add_theme_font_override("font", _f_italic)
+	note.add_theme_font_size_override("font_size", _sz(24))
+	note.text_changed.connect(func(t: String) -> void: f.notes[_sel] = t)
+	_right.add_child(note)
+
+
+func _icon_kind(k: String) -> String:
+	return {"doc": "doc", "photo": "photo", "tape": "tape", "sample": "sample", "seat": "seat", "overlay": "overlay"}.get(k, "doc")
+
+
+func _evidence_card(e: Dictionary) -> Control:
+	var card := PanelContainer.new()
+	var sb := StyleBoxTexture.new()
+	sb.texture = _t("polaroid.png")
+	sb.content_margin_left = 10
+	sb.content_margin_right = 10
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 8
+	card.add_theme_stylebox_override("panel", sb)
+	card.custom_minimum_size = Vector2(196, 150)
+	if e["id"] == _sel:
+		card.modulate = Color(1.08, 1.04, 0.92)
+		card.add_theme_stylebox_override("panel", _outline_box(sb, RED))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	card.add_child(v)
+	var ic := TextureRect.new()
+	ic.texture = _t("icon_%s.png" % _icon_kind(e["kind"]))
+	ic.custom_minimum_size = Vector2(0, 60)
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	v.add_child(ic)
+	var t := _lbl(e["title"], 18, INK, _f_semi)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.custom_minimum_size.x = 170
+	v.add_child(t)
+	var r := _lbl(f.room_name(e["room"]), 15, INK_SOFT, _f_italic)
+	r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(r)
+	if f.unread.has(e["id"]):
+		var st := _stamp_img("stamp_nove.png", 74)
+		st.position = Vector2(126, -18)
+		st.set_as_top_level(false)
+		card.add_child(st)
+		st.size_flags_horizontal = Control.SIZE_SHRINK_END
+		st.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	card.mouse_filter = Control.MOUSE_FILTER_STOP
+	card.gui_input.connect(func(ev: InputEvent) -> void:
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+			_sel = e["id"]
+			_flip = false
+			GameState.play_2d("paper", -14.0)
+			_redraw())
+	return card
+
+
+# ------------------------------------------------------------ ČASOVÁ OSA
+func _page_timeline() -> void:
+	_left.add_child(_heading("ČASOVÁ OSA", 52))
+	_left.add_child(_para("Co je kde napsané, seřazené podle času. Co spolu souvisí, rozhoduješ ty.", 19, INK_SOFT))
+	var rows := []
+	for e: Dictionary in f.found_evidence():
+		for fa: Dictionary in e["facts"]:
+			match String(fa["t"]):
+				"window":
+					rows.append([fa["window"], e["title"], "událost v intervalu"])
+				"alibi":
+					var nm: Array = (fa["persons"] as Array).map(func(pid: String) -> String: return f.person(pid)["name"])
+					rows.append([fa["window"], e["title"], "jinde po celý interval: " + ", ".join(nm)])
+	if rows.is_empty():
+		_left.add_child(_hand("Zatím žádný čas. Hledej hodiny, knihy událostí a záznamy.", 26, INK_BLUE))
+	rows.sort_custom(func(a: Array, b: Array) -> bool: return String(a[0]) < String(b[0]))
+	var last := ""
+	for r: Array in rows:
+		if r[0] != last:
+			last = r[0]
+			var h := HBoxContainer.new()
+			var dot := _lbl("●", 26, RED, _f_title)
+			h.add_child(dot)
+			h.add_child(_lbl(r[0], 30, INK, _f_title))
+			_left.add_child(h)
+		var row := HBoxContainer.new()
+		var bar := ColorRect.new()
+		bar.color = Color(0.64, 0.14, 0.11, 0.6)
+		bar.custom_minimum_size = Vector2(3, 0)
+		row.add_child(bar)
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_child(_lbl("  " + r[1], 21, INK, _f_semi))
+		var d := _para("  " + r[2], 19, INK_SOFT)
+		col.add_child(d)
+		row.add_child(col)
+		_left.add_child(row)
+	_right.add_child(_heading("MOJE POZNÁMKY", 34))
+	var any := false
+	for id: String in f.notes:
+		if String(f.notes[id]).strip_edges() == "":
+			continue
+		any = true
+		_right.add_child(_lbl(f.ev(id)["title"], 19, INK_SOFT, _f_semi))
+		_right.add_child(_hand(f.notes[id], 26, INK_BLUE))
+	if not any:
+		_right.add_child(_hand("Poznámky si píšu u jednotlivých důkazů.", 24, INK_SOFT))
+
+
+# ------------------------------------------------------------ SOUVISLOSTI
+func _page_links() -> void:
+	var list: Array = f.found_evidence()
+	_left.add_child(_heading("SOUVISLOSTI", 52))
+	_left.add_child(_para("Polož dva podklady vedle sebe: podporují se, odporují si, nebo je to zatím nejasné? Rozhodnutí můžeš odvolat.", 19, INK_SOFT))
+	if list.size() < 2:
+		_left.add_child(_hand("Potřebuji aspoň dva podklady.", 26, INK_BLUE))
+		return
+	_left.add_child(_picker(list, _link_a, func(id: String) -> void: _link_a = id))
+	if _link_a != "":
+		_left.add_child(_sheet(f.ev(_link_a)["front"], false, 15))
+	_right.add_child(_heading(" ", 52))
+	_right.add_child(_picker(list, _link_b, func(id: String) -> void: _link_b = id))
+	if _link_b != "":
+		_right.add_child(_sheet(f.ev(_link_b)["front"], false, 15))
+	if _link_a != "" and _link_b != "" and _link_a != _link_b:
+		var vb := HBoxContainer.new()
+		vb.add_theme_constant_override("separation", 10)
+		for v: String in ["podporuje", "odporuje", "zatím nejasné"]:
+			var b := _ink_button(v.capitalize(), 22)
+			b.pressed.connect(func() -> void:
+				f.link(_link_a, _link_b, v)
+				GameState.play_2d("paper", -12.0))
+			vb.add_child(b)
+		_right.add_child(vb)
+	for i in f.links.size():
+		var l: Dictionary = f.links[i]
+		var row := HBoxContainer.new()
+		var col := INK_BLUE if l["verdict"] == "podporuje" else (RED if l["verdict"] == "odporuje" else INK_SOFT)
+		row.add_child(_para("„%s“  —  %s  —  „%s“" % [f.ev(l["a"])["title"], l["verdict"], f.ev(l["b"])["title"]], 20, col))
+		var x := _ink_button("✕", 20)
+		x.pressed.connect(func() -> void: f.unlink(i))
+		row.add_child(x)
+		_left.add_child(row)
+
+
+func _picker(list: Array, current: String, on_pick: Callable) -> OptionButton:
+	var ob := OptionButton.new()
+	ob.add_item("– vyber podklad –")
+	ob.set_item_metadata(0, "")
+	var i := 1
+	for e: Dictionary in list:
+		ob.add_item(e["title"])
+		ob.set_item_metadata(i, e["id"])
+		if e["id"] == current:
+			ob.select(i)
+		i += 1
+	ob.item_selected.connect(func(idx: int) -> void:
+		on_pick.call(String(ob.get_item_metadata(idx)))
+		_redraw())
+	return ob
+
+
+# ------------------------------------------------------------ VÝSLECH (služební linka)
+func _page_interview() -> void:
+	var known: Array = f.known_persons()
+	_left.add_child(_heading("VÝSLECH", 52))
+	if known.is_empty():
+		_left.add_child(_hand("Nemám koho volat. Jména najdu v soupisu na recepci.", 26, INK_BLUE))
+		return
+	if mode != "phone":
+		_left.add_child(_para("Přepisy hovorů. Nové otázky položíš u služební linky.", 19, INK_SOFT))
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 12)
+	for p: Dictionary in known:
+		var card := _polaroid(_portrait_for(p["name"], p["gender"]), p["name"], 140, randf_range(-2, 2), true, f.marks.get(p["id"], ""), p["id"] == _person)
+		card.gui_input.connect(func(ev: InputEvent) -> void:
+			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+				_person = p["id"]
+				if mode == "phone":
+					f.hear(p["id"])
+					GameState.play_2d("phone_ring", -22.0, 1.3)
+				_redraw())
+		grid.add_child(card)
+	_left.add_child(grid)
+	if _person == "" or f.person(_person).is_empty():
+		_right.add_child(_hand("Vyber člověka vlevo.", 28, INK_SOFT))
+		return
+	var p: Dictionary = f.person(_person)
+	_right.add_child(_lbl("PŘEPIS HOVORU", 20, RED, _f_title))
+	_right.add_child(_heading("%s" % String(p["name"]).to_upper(), 36))
+	if not f.heard.has(_person):
+		_right.add_child(_hand("Hovor ještě neproběhl.", 26, INK_SOFT))
+		return
+	for line: String in p["statement"]:
+		_right.add_child(_typed("%s:  „%s“" % [String(p["short"]).to_upper(), line], 18))
+	for k: String in f.asked:
+		if k.begins_with(_person + "|"):
+			_right.add_child(_para("VYŠETŘOVATEL předkládá: „%s“" % f.ev(k.get_slice("|", 1))["title"], 18, INK_BLUE))
+			_right.add_child(_typed("%s:  „%s“" % [String(p["short"]).to_upper(), f.asked[k]], 18))
+	if mode == "phone":
+		_right.add_child(_rule())
+		_right.add_child(_lbl("Předložit podklad:", 22, INK, _f_semi))
+		var flow := HFlowContainer.new()
+		flow.add_theme_constant_override("h_separation", 8)
+		for e: Dictionary in f.found_evidence():
+			var key := "%s|%s" % [_person, e["id"]]
+			var b := _ink_button(("✓ " if f.asked.has(key) else "") + e["title"], 18)
+			b.pressed.connect(func() -> void:
+				f.ask(_person, e["id"])
+				GameState.play_2d("paper", -14.0))
+			flow.add_child(b)
+		_right.add_child(flow)
+
+
+# ------------------------------------------------------------ TERMINÁL
+func _draw_crt() -> void:
+	_clear(_crt_tabs)
+	for t: Array in [["lab", "[ LABORATOŘ ]"], ["zaver", "[ ZÁVĚREČNÝ PROTOKOL ]"]]:
+		var b := Button.new()
+		b.text = t[1]
+		b.flat = true
+		b.add_theme_font_override("font", _f_mono)
+		b.add_theme_font_size_override("font_size", _sz(26))
+		b.add_theme_color_override("font_color", CRT if _tab == t[0] else CRT_DIM)
+		b.add_theme_color_override("font_hover_color", Color.WHITE)
+		b.pressed.connect(func() -> void:
+			_tab = t[0]
+			_status_text = ""
+			GameState.play_2d("keypad_beep", -18.0)
+			_redraw())
+		_crt_tabs.add_child(b)
+	_clear(_crt_body)
+	if _tab == "zaver":
+		_crt_verdict()
+	else:
+		_crt_lab()
+	if _status_text != "":
+		var s := _crt_text("> " + _status_text, 22, Color("#ffd28a"))
+		_crt_body.add_child(s)
+
+
+func _crt_text(t: String, size: int, col: Color = CRT) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 600
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.add_theme_font_override("font", _f_mono)
+	l.add_theme_font_size_override("font_size", _sz(size))
+	l.add_theme_color_override("font_color", col)
+	l.add_theme_color_override("font_shadow_color", Color(col.r, col.g, col.b, 0.35))
+	l.add_theme_constant_override("shadow_outline_size", 6)
+	return l
+
+
+func _crt_button(t: String) -> Button:
+	var b := Button.new()
+	b.text = t
+	var n := StyleBoxFlat.new()
+	n.bg_color = Color(0, 0, 0, 0)
+	n.border_color = CRT_DIM
+	n.set_border_width_all(2)
+	n.set_content_margin_all(8)
+	var h := n.duplicate() as StyleBoxFlat
+	h.bg_color = Color(0.2, 0.6, 0.38, 0.35)
+	h.border_color = CRT
+	for st: String in ["normal", "focus"]:
+		b.add_theme_stylebox_override(st, n)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("pressed", h)
+	b.add_theme_font_override("font", _f_mono)
+	b.add_theme_font_size_override("font_size", _sz(20))
+	b.add_theme_color_override("font_color", CRT)
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	return b
+
+
+func _crt_lab() -> void:
+	var samples: Array = f.found_evidence().filter(func(e: Dictionary) -> bool: return e["kind"] == "sample")
+	_crt_body.add_child(_crt_text("SROVNÁNÍ VZORKŮ  ·  3 FIKTIVNÍ ZNAKY  ·  SHODA URČÍ PŮVOD, NE ČAS ANI DŮVOD", 18, CRT_DIM))
+	if samples.is_empty():
+		_crt_body.add_child(_crt_text("ŽÁDNÝ VZOREK V PŘIHRÁDCE.\nOdeber stopu z místa činu odběrovou sadou (E) a přines ji sem.", 26))
+		return
+	if _sample == "" or not f.has(_sample):
+		_sample = samples[0]["id"]
+	var a: Array = f.sample_profile(_sample)
+	var big := _crt_text("VZOREK %s   [ %s | %s | %s ]   %s" % [f.ev(_sample).get("code", "A"), a[0], a[1], a[2], f.room_name(f.ev(_sample)["room"]).to_upper()], 34)
+	_crt_body.add_child(big)
+	var cards := [["victim", f.c["victim"]["name"] + " (oběť)"]]
+	for p: Dictionary in f.known_persons():
+		cards.append([p["id"], p["name"]])
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 30)
+	grid.add_theme_constant_override("v_separation", 8)
+	for card: Array in cards:
+		var pr: Array = f.profile(card[0])
+		grid.add_child(_crt_text(String(card[1]).to_upper(), 22))
+		var prof := _crt_text("[ %s | %s | %s ]" % pr, 26)
+		prof.custom_minimum_size.x = 260
+		grid.add_child(prof)
+		var b := _crt_button("POROVNAT")
+		b.pressed.connect(func() -> void:
+			var r: Dictionary = f.lab_compare(_sample, card[0])
+			GameState.play_2d("keypad_ok" if r["ok"] else "keypad_err", -12.0)
+			_status_text = r["text"])
+		grid.add_child(b)
+	_crt_body.add_child(grid)
+	for t: String in f.lab_log.slice(maxi(0, f.lab_log.size() - 3)):
+		_crt_body.add_child(_crt_text("· " + t, 17, CRT_DIM))
+
+
+func _crt_verdict() -> void:
+	if f.solved:
+		_crt_body.add_child(_crt_text("PROTOKOL PODEPSÁN. SPIS UZAVŘEN.", 34))
+		_crt_body.add_child(_crt_text(f.c["story"], 22))
+		_crt_body.add_child(_crt_text(f.c["consequence"], 22, Color("#ffd28a")))
+		var hb := HBoxContainer.new()
+		hb.add_theme_constant_override("separation", 16)
+		for a: Array in [["novy", "NOVÝ PŘÍPAD"], ["spis", "ZOBRAZIT SPIS"], ["menu", "NÁVRAT NA ODDĚLENÍ"]]:
+			var b := _crt_button(a[1])
+			b.pressed.connect(func() -> void:
+				if a[0] == "spis":
+					mode = "journal"
+					_tab = "spis"
+					_redraw()
+				else:
+					finished_requested.emit(a[0]))
+			hb.add_child(b)
+		_crt_body.add_child(hb)
+		return
+	_crt_body.add_child(_crt_text("ZÁVĚREČNÝ PROTOKOL  ·  odpověz na 4 otázky a přilož aspoň 2 podklady z různých pramenů", 18, CRT_DIM))
+	var known: Array = f.known_persons()
+	var opts := {
+		"who": known.map(func(p: Dictionary) -> Array: return [p["id"], p["name"]]),
+		"place": (f.c["places"] as Array).map(func(r: String) -> Array: return [r, f.room_name(r)]),
+		"window": (f.c["windows"] as Array).map(func(w: String) -> Array: return [w, w]),
+		"dispute": (f.c["disputes"] as Array).map(func(d: Dictionary) -> Array: return [d["id"], d["text"]]),
+	}
+	var labels := {"who": "KDO TO BYL", "place": "KDE K ČINU DOŠLO", "window": "V JAKÉM INTERVALU", "dispute": "O JAKÝ SPOR ŠLO"}
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 24)
+	grid.add_theme_constant_override("v_separation", 10)
+	for k: String in ["who", "place", "window", "dispute"]:
+		grid.add_child(_crt_text(labels[k] + ":", 22))
+		var ob := OptionButton.new()
+		ob.custom_minimum_size = Vector2(620, 0)
+		ob.add_theme_font_override("font", _f_mono)
+		ob.add_theme_font_size_override("font_size", _sz(20))
+		ob.add_theme_color_override("font_color", CRT)
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.05, 0.18, 0.11)
+		sb.border_color = CRT_DIM
+		sb.set_border_width_all(2)
+		sb.set_content_margin_all(8)
+		for st: String in ["normal", "hover", "pressed", "focus"]:
+			ob.add_theme_stylebox_override(st, sb)
+		ob.add_item("— nevybráno —")
+		ob.set_item_metadata(0, "")
+		var i := 1
+		for o: Array in opts[k]:
+			ob.add_item(o[1])
+			ob.set_item_metadata(i, o[0])
+			if o[0] == _acc[k]:
+				ob.select(i)
+			i += 1
+		ob.item_selected.connect(func(idx: int) -> void: _acc[k] = String(ob.get_item_metadata(idx)))
+		grid.add_child(ob)
+	_crt_body.add_child(grid)
+	_crt_body.add_child(_crt_text("PŘILOŽENÉ PODKLADY:", 22))
+	var flow := HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 10)
+	flow.add_theme_constant_override("v_separation", 6)
+	for e: Dictionary in f.found_evidence():
+		var b := _crt_button(("[X] " if e["id"] in _acc["support"] else "[ ] ") + e["title"])
+		b.pressed.connect(func() -> void:
+			if e["id"] in _acc["support"]:
+				_acc["support"].erase(e["id"])
+			else:
+				_acc["support"].append(e["id"])
+			_redraw())
+		flow.add_child(b)
+	_crt_body.add_child(flow)
+	var sign := _crt_button(">>  PODEPSAT ZÁVĚREČNÝ PROTOKOL  <<")
+	sign.pressed.connect(func() -> void:
+		var r: Dictionary = f.evaluate(_acc["who"], _acc["place"], _acc["window"], _acc["dispute"], _acc["support"])
+		_status_text = r["text"]
+		GameState.play_2d("nurse_bell" if r["ok"] else "keypad_err", -14.0, 0.85)
+		_redraw())
+	_crt_body.add_child(sign)
+	for at: Dictionary in f.attempts.slice(maxi(0, f.attempts.size() - 2)):
+		_crt_body.add_child(_crt_text("· předchozí pokus: " + at["text"], 16, CRT_DIM))
+
+
+# ------------------------------------------------------------ prvky papíru
+func _lbl(t: String, size: int, col: Color, font: Font = null) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_size_override("font_size", _sz(size))
+	l.add_theme_color_override("font_color", col)
+	if font:
+		l.add_theme_font_override("font", font)
+	return l
+
+
+func _para(t: String, size: int, col: Color) -> Label:
+	var l := _lbl(t, size, col, _f_body)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.custom_minimum_size.x = 300
+	return l
+
+
+func _hand(t: String, size: int, col: Color) -> Label:
+	var l := _para(t, size, col)
+	l.add_theme_font_override("font", _f_italic)
+	return l
+
+
+func _heading(t: String, size: int) -> Control:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 0)
+	var l := _lbl(t, size, INK, _f_title)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 300
+	v.add_child(l)
+	var line := ColorRect.new()
+	line.color = Color(0.64, 0.14, 0.11, 0.85)
+	line.custom_minimum_size = Vector2(minf(t.length() * size * 0.45, 600), 3)
+	line.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	v.add_child(line)
+	return v
+
+
+func _rule() -> Control:
+	var r := ColorRect.new()
+	r.color = Color(0.15, 0.13, 0.1, 0.25)
+	r.custom_minimum_size = Vector2(0, 2)
+	return r
+
+
+func _typed(t: String, size: int) -> Label:
+	var l := _para(t, size, INK)
+	l.add_theme_font_override("font", _f_type)
+	return l
+
+
+func _sheet(text: String, back: bool, size := 18) -> Control:
+	var pc := PanelContainer.new()
+	var sb := StyleBoxTexture.new()
+	sb.texture = _t("sheet_back.png" if back else "sheet_typed.png")
+	sb.content_margin_left = 28
+	sb.content_margin_right = 28
+	sb.content_margin_top = 26
+	sb.content_margin_bottom = 26
+	pc.add_theme_stylebox_override("panel", sb)
+	var v := VBoxContainer.new()
+	pc.add_child(v)
+	if back:
+		v.add_child(_lbl("RUB", 16, RED, _f_title))
+	v.add_child(_typed(text, size))
+	var tape := TextureRect.new()
+	tape.texture = _t("tape.png")
+	tape.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tape.position = Vector2(220, -18)
+	tape.size = Vector2(150, 40)
+	tape.rotation = deg_to_rad(-3)
+	tape.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pc.add_child(tape)
+	tape.top_level = false
+	return pc
+
+
+func _note_card(t: String) -> Control:
+	var pc := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color("#f3e9a6")
+	sb.set_content_margin_all(18)
+	sb.shadow_color = Color(0, 0, 0, 0.3)
+	sb.shadow_size = 6
+	sb.shadow_offset = Vector2(3, 4)
+	pc.add_theme_stylebox_override("panel", sb)
+	pc.rotation = deg_to_rad(-1.2)
+	pc.add_child(_hand(t, 25, INK_BLUE))
+	return pc
+
+
+func _ink_button(t: String, size: int) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.add_theme_font_override("font", _f_semi)
+	b.add_theme_font_size_override("font_size", _sz(size))
+	b.add_theme_color_override("font_color", INK)
+	b.add_theme_color_override("font_hover_color", RED)
+	b.add_theme_color_override("font_pressed_color", RED)
+	b.add_theme_color_override("font_disabled_color", Color(0.35, 0.32, 0.28, 0.45))
+	var n := StyleBoxFlat.new()
+	n.bg_color = Color(0.15, 0.12, 0.08, 0.06)
+	n.border_color = Color(0.15, 0.13, 0.1, 0.55)
+	n.border_width_bottom = 2
+	n.set_content_margin_all(8)
+	n.content_margin_left = 14
+	n.content_margin_right = 14
+	var h := n.duplicate() as StyleBoxFlat
+	h.bg_color = Color(0.64, 0.14, 0.11, 0.12)
+	h.border_color = RED
+	var p := h.duplicate() as StyleBoxFlat
+	p.bg_color = Color(0.64, 0.14, 0.11, 0.2)
+	p.set_border_width_all(2)
+	b.add_theme_stylebox_override("normal", n)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("pressed", p)
+	b.add_theme_stylebox_override("focus", h)
+	b.add_theme_stylebox_override("disabled", n)
+	return b
+
+
+func _stamp_img(file: String, w: float) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = _t(file)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+	var tex: Texture2D = t.texture
+	t.custom_minimum_size = Vector2(w, w * tex.get_height() / tex.get_width())
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return t
+
+
+func _portrait_for(name: String, gender: String) -> Texture2D:
+	var h := absi(name.hash())
+	return _t("portraits/%s_%d.png" % ["f" if gender == "f" else "m", h % 8])
+
+
+## Polaroid s fotkou, popiskem psaným rukou, páskou a případným razítkem.
+func _polaroid(img: Texture2D, caption: String, w: float, tilt: float, clickable: bool, mark := "", selected := false) -> Control:
+	var holder := Control.new()
+	var h := w * 1.18 + (46.0 if caption != "" else 10.0)
+	holder.custom_minimum_size = Vector2(w + 16, h + 12)
+	var card := PanelContainer.new()
+	var sb := StyleBoxTexture.new()
+	sb.texture = _t("polaroid.png")
+	sb.content_margin_left = 9
+	sb.content_margin_right = 9
+	sb.content_margin_top = 9
+	sb.content_margin_bottom = 6
+	card.add_theme_stylebox_override("panel", sb if not selected else _outline_box(sb, RED))
+	# rám nese kartu i lepicí pásku a razítko (PanelContainer by je roztáhl přes celou fotku)
+	var frame := Control.new()
+	frame.position = Vector2(6, 6)
+	frame.size = Vector2(w, h)
+	frame.pivot_offset = frame.size * 0.5
+	frame.rotation = deg_to_rad(tilt)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(frame)
+	card.size = Vector2(w, h)
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(card)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	card.add_child(v)
+	var pic := TextureRect.new()
+	pic.texture = img
+	pic.custom_minimum_size = Vector2(w - 18, (w - 18) * 1.13)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	if mark == "out":
+		pic.modulate = Color(0.6, 0.6, 0.6)
+	v.add_child(pic)
+	if caption != "":
+		var parts := caption.split("\n")
+		var l := _lbl(parts[0], 20 if w > 150 else 17, INK, _f_semi)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.clip_text = true
+		l.custom_minimum_size.x = w - 18
+		v.add_child(l)
+		if parts.size() > 1:
+			var r := _lbl(parts[1], 15, INK_SOFT, _f_italic)
+			r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			r.clip_text = true
+			r.custom_minimum_size.x = w - 18
+			v.add_child(r)
+	var tape := TextureRect.new()
+	tape.texture = _t("tape.png")
+	tape.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tape.position = Vector2(w * 0.5 - 40, -12)
+	tape.size = Vector2(90, 28)
+	tape.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(tape)
+	if mark != "":
+		var st := _stamp_img("stamp_vyloucen.png" if mark == "out" else "stamp_podezrely.png", w * 0.95)
+		st.position = Vector2(4, w * 0.4)
+		frame.add_child(st)
+	holder.mouse_filter = Control.MOUSE_FILTER_STOP if clickable else Control.MOUSE_FILTER_IGNORE
+	if clickable:
+		holder.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		holder.mouse_entered.connect(func() -> void: frame.scale = Vector2(1.04, 1.04))
+		holder.mouse_exited.connect(func() -> void: frame.scale = Vector2.ONE)
+	return holder
+
+
+func _outline_box(base: StyleBoxTexture, col: Color) -> StyleBoxTexture:
+	var s := base.duplicate() as StyleBoxTexture
+	s.modulate_color = Color(1.0, 0.93, 0.85)
+	return s
+
+
+func _paper_theme() -> Theme:
+	var t := Theme.new()
+	t.default_font = load(F + "CrimsonText-Regular.ttf")
+	t.default_font_size = _sz(22)
+	t.set_color("font_color", "Label", INK)
+	var le := StyleBoxFlat.new()
+	le.bg_color = Color(1, 1, 1, 0.0)
+	le.border_color = Color(0.12, 0.2, 0.32, 0.6)
+	le.border_width_bottom = 2
+	le.set_content_margin_all(6)
+	t.set_stylebox("normal", "LineEdit", le)
+	t.set_stylebox("focus", "LineEdit", le)
+	t.set_color("font_color", "LineEdit", INK_BLUE)
+	t.set_color("font_placeholder_color", "LineEdit", Color(0.3, 0.3, 0.3, 0.5))
+	var ob := StyleBoxFlat.new()
+	ob.bg_color = Color(0.15, 0.12, 0.08, 0.08)
+	ob.border_color = Color(0.15, 0.13, 0.1, 0.6)
+	ob.border_width_bottom = 2
+	ob.set_content_margin_all(8)
+	for st: String in ["normal", "hover", "pressed", "focus"]:
+		t.set_stylebox(st, "OptionButton", ob)
+	t.set_color("font_color", "OptionButton", INK)
+	t.set_color("font_hover_color", "OptionButton", RED)
+	t.set_font("font", "OptionButton", load(F + "CrimsonText-SemiBold.ttf"))
+	t.set_font_size("font_size", "OptionButton", _sz(22))
+	var pm := StyleBoxFlat.new()
+	pm.bg_color = Color("#efe6cf")
+	pm.border_color = Color("#5b5246")
+	pm.set_border_width_all(2)
+	pm.set_content_margin_all(8)
+	t.set_stylebox("panel", "PopupMenu", pm)
+	t.set_color("font_color", "PopupMenu", INK)
+	t.set_color("font_hover_color", "PopupMenu", RED)
+	t.set_font("font", "PopupMenu", load(F + "CrimsonText-Regular.ttf"))
+	t.set_font_size("font_size", "PopupMenu", _sz(22))
+	var hov := StyleBoxFlat.new()
+	hov.bg_color = Color(0.64, 0.14, 0.11, 0.15)
+	t.set_stylebox("hover", "PopupMenu", hov)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.15, 0.12, 0.08, 0.25)
+	sb.content_margin_left = 6
+	t.set_stylebox("scroll", "VScrollBar", sb)
+	var gr := StyleBoxFlat.new()
+	gr.bg_color = Color(0.3, 0.25, 0.2, 0.6)
+	gr.set_corner_radius_all(3)
+	gr.content_margin_left = 6
+	t.set_stylebox("grabber", "VScrollBar", gr)
+	t.set_stylebox("grabber_highlight", "VScrollBar", gr)
+	t.set_stylebox("grabber_pressed", "VScrollBar", gr)
+	return t

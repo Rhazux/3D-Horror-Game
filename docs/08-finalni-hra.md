@@ -4,7 +4,11 @@
 
 > Stav: **v0.8-beta** (prosinec 2026). Finální verze 1.0 přijde po testech s hráči (fáze 4).
 
-## Co je ve verzi 0.8-beta hratelné
+## Co je ve verzi 0.9-beta hratelné
+
+Od verze 0.9 je hra jen o případech (menu: Pokračovat, Nový případ, Archiv spisů) a všechny poznatky se vedou ve vyšetřovacím deníku. Popis níže z verze 0.8 platí dál.
+
+### Verze 0.8-beta
 
 | Režim | Obsah |
 |---|---|

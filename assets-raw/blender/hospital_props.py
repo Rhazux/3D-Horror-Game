@@ -824,17 +824,18 @@ def linen_cart():
     for x in (-0.35, 0.35):
         p.tube((x, 0.99, -0.25), (x, 0.99, 0.25), 0.012, "chrome")
     # látkový pytel zavěšený na rámu, uvnitř prádlo
-    p.box((0.66, 0.78, 0.46), (0, 0.6, 0), "curtain")
+    p.box((0.66, 0.70, 0.46), (0, 0.55, 0), "curtain")
     for x in (-0.33, 0.33):
         p.box((0.02, 0.06, 0.48), (x, 0.97, 0), "curtain")
     for z in (-0.23, 0.23):
         p.box((0.68, 0.06, 0.02), (0, 0.97, z), "curtain")
-    p.sphere(1.0, (-0.12, 0.97, -0.05), "sheet", scale=(0.2, 0.08, 0.16), seg=16, rings=8)
-    p.sphere(1.0, (0.13, 0.96, 0.07), "sheet", scale=(0.18, 0.07, 0.14), seg=16, rings=8)
-    p.sphere(1.0, (0.02, 0.99, -0.02), "mattress", scale=(0.14, 0.06, 0.1), seg=14, rings=8)
-    # prostěradlo přehozené přes okraj
-    p.box((0.3, 0.012, 0.12), (0.1, 1.01, 0.26), "sheet", rot=(-10, 0, 0))
-    p.box((0.3, 0.35, 0.012), (0.1, 0.84, 0.335), "sheet")
+    # složené prádlo uvnitř pytle – kusy vedle sebe, žádný se neprotíná, vršek pod lemem
+    for (x, z, w, d, h, mat) in ((-0.165, -0.1, 0.28, 0.2, 0.07, "sheet"), (0.155, -0.1, 0.26, 0.19, 0.06, "sheet"),
+                                 (-0.15, 0.11, 0.25, 0.17, 0.05, "mattress"), (0.15, 0.11, 0.27, 0.18, 0.065, "sheet")):
+        p.box((w, h, d), (x, 0.901 + h * 0.5, z), mat)
+    # prostěradlo přehozené přes přední trubku: vodorovně nad trubkou a svisle před ní
+    p.box((0.3, 0.008, 0.07), (0.1, 1.0105, 0.245), "sheet")
+    p.box((0.3, 0.3, 0.008), (0.1, 0.865, 0.2665), "sheet")
     return p
 
 

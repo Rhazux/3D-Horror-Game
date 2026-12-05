@@ -4,7 +4,7 @@ extends Node3D
 
 const G := preload("res://scripts/cases/case_generator.gd")
 const CaseFileScript := preload("res://scripts/cases/case_file.gd")
-const Desk := preload("res://scripts/cases/case_desk.gd")
+const Desk := preload("res://scripts/cases/case_journal.gd")
 
 var level: CaseLevel
 var player: Player
@@ -84,8 +84,9 @@ func _ready() -> void:
 	player.name = "Player"
 	add_child(player)
 	var tf: Transform3D = level.spawn
-	if not save.is_empty() and _floor_ok(file.player_pos):
-		tf = Transform3D(Basis(Vector3.UP, file.player_yaw), file.player_pos)
+	var restored := _near_free(file.player_pos) if not save.is_empty() else Vector3.INF
+	if restored != Vector3.INF:
+		tf = Transform3D(Basis(Vector3.UP, file.player_yaw), restored)
 	elif not _floor_ok(tf.origin):
 		report["spawn_fallback"] = true
 	player.global_transform = Transform3D(Basis(Vector3.UP, tf.basis.get_euler().y), tf.origin)
@@ -147,48 +148,33 @@ func _ready() -> void:
 		_benchmark()
 
 
-## Opakovatelné měření: hráč postupně stojí v rohu každé místnosti a otočí se dokola.
-## Zapíše délky snímků do user://benchmark.txt a hru ukončí.
 func _benchmark() -> void:
-	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	await get_tree().create_timer(3.0).timeout
-	var times := PackedFloat32Array()
-	var worst := 0.0
-	var worst_at := ""
-	var rooms: Array = level.room_rects.keys()
-	for r: String in rooms:
+	var stops := []
+	for r: String in level.room_rects:
 		var rect: Rect2 = level.room_rects[r]
 		var p := Vector3(rect.position.x + 1.2, 0.05, rect.position.y + 1.2)
 		if not _floor_ok(p):
 			p = Vector3(rect.get_center().x, 0.05, rect.get_center().y)
-		player.global_position = p
-		var t := 0.0
-		var start := player.rotation.y
-		while t < 6.0:
-			await get_tree().process_frame
-			var d := get_process_delta_time()
-			t += d
-			player.rotation.y = start + TAU * t / 6.0
-			times.append(d * 1000.0)
-			if d * 1000.0 > worst:
-				worst = d * 1000.0
-				worst_at = file.room_name(r)
-	var sorted_t := Array(times)
-	sorted_t.sort()
-	var n := sorted_t.size()
-	var over := sorted_t.filter(func(x: float) -> bool: return x > 33.3).size()
-	var vp := get_viewport().get_visible_rect().size
-	var txt := "Benchmark %s\nspis %s, %d snímků, okno %dx%d, renderer %s, GPU %s\nvysoká kvalita %s, GI %s, odrazy %s, prach %s, VSync %s\nmedián %.2f ms, p95 %.2f ms, p99 %.2f ms, snímků nad 33,3 ms: %d, nejhorší %.2f ms (%s)\nprůměr FPS %.1f\n" % [
-		Time.get_datetime_string_from_system(), file.c.get("code", ""), n, vp.x, vp.y, RenderingServer.get_current_rendering_method(), RenderingServer.get_video_adapter_name(),
-		GameState.high_quality, GameState.gi, GameState.reflections, GameState.dust, GameState.vsync,
-		sorted_t[n / 2], sorted_t[int(n * 0.95)], sorted_t[int(n * 0.99)], over, worst, worst_at, 1000.0 / (Array(times).reduce(func(a: float, b: float) -> float: return a + b, 0.0) / n)]
-	var f := FileAccess.open("user://benchmark.txt", FileAccess.WRITE)
-	f.store_string(txt)
-	print(txt)
-	get_tree().quit()
+		stops.append([file.room_name(r), p])
+	await Benchmark.run(get_tree(), player, stops, "pripad", "spis " + String(file.c.get("code", "")))
 
 
-func _floor_ok(p: Vector3) -> bool:
+## Uložená poloha, případně nejbližší volné místo do 0,6 m (hráč mohl stát těsně u nábytku).
+func _near_free(p: Vector3) -> Vector3:
+	if p == Vector3.ZERO:
+		return Vector3.INF
+	if _floor_ok(p, 0.26):
+		return p
+	for r: float in [0.2, 0.4, 0.6]:
+		for k in 8:
+			var a := TAU * float(k) / 8.0
+			var q := p + Vector3(cos(a), 0, sin(a)) * r
+			if _floor_ok(q, 0.26):
+				return q
+	return Vector3.INF
+
+
+func _floor_ok(p: Vector3, radius := 0.32) -> bool:
 	if p == Vector3.ZERO:
 		return false
 	var q := PhysicsRayQueryParameters3D.create(p + Vector3(0, 1.0, 0), p + Vector3(0, -0.6, 0))
@@ -197,7 +183,7 @@ func _floor_ok(p: Vector3) -> bool:
 		return false
 	# nesmí stát v nábytku: kapsle od podlahy do 1,7 m
 	var shape := CapsuleShape3D.new()
-	shape.radius = 0.32
+	shape.radius = radius
 	shape.height = 1.7
 	var sq := PhysicsShapeQueryParameters3D.new()
 	sq.shape = shape

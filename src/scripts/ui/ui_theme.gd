@@ -4,7 +4,7 @@ extends RefCounted
 
 const FONT_REGULAR := "res://assets/fonts/LiberationSans-Regular.ttf"
 const FONT_BOLD := "res://assets/fonts/LiberationSans-Bold.ttf"
-const FONT_TITLE := "res://assets/fonts/LiberationSansNarrow-Bold.ttf"
+const FONT_TITLE := "res://assets/fonts/Anton-Regular.ttf"
 const FONT_NOTE := "res://assets/fonts/LiberationMono-Regular.ttf"
 const TEXT := Color(0.8, 0.82, 0.78)
 const TEXT_DIM := Color(0.55, 0.58, 0.55)

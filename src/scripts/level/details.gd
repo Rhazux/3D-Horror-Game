@@ -1,0 +1,329 @@
+class_name LevelDetails
+extends RefCounted
+## Drobné detaily, které dělají z místností skutečnou nemocnici: zásuvky, vypínače,
+## hasicí přístroje, dávkovače dezinfekce, nouzová světla, nástěnky, větrací mřížky,
+## hlásiče kouře, sprinklery, praskliny, plíseň, zatečené skvrny, šmouhy, suť a střepy.
+##
+## Každý předmět se před vložením změří (osa zarovnaný kvádr) a porovná se se vším, co
+## už v místnosti je (nábytek, cedulky, rámy dveří, okna, madla, světla). Když by se
+## čímkoli prolnul, nevloží se. Výsledek kontroluje i tests/clip_audit.py.
+
+const H := HospitalLevel.H
+const FACE := HospitalLevel.T * 0.5   # vzdálenost povrchu zdi od osy zdi
+const MARGIN := 0.006
+
+var level: HospitalLevel
+var occupied: Array[AABB] = []
+var rng := RandomNumberGenerator.new()
+var placed := 0
+var skipped := 0
+
+
+func _init(l: HospitalLevel) -> void:
+	level = l
+	rng.seed = 2026
+
+
+func run() -> void:
+	_collect(level)
+	for id: String in HospitalLevel.ROOMS:
+		var r: Array = HospitalLevel.ROOMS[id]
+		var corridor: bool = id in ["corrA", "corrB", "lobby"]
+		for side in _sides(r):
+			_wall_side(id, side, corridor)
+		_ceiling(id, r, corridor)
+	_floor_clutter()
+
+
+# ------------------------------------------------------------------ obsazený prostor
+func _collect(n: Node) -> void:
+	for c in n.get_children():
+		if c is VisualInstance3D and (c as Node3D).is_visible_in_tree() and not (c is Decal) and not (c is Light3D):
+			var a := (c as VisualInstance3D).get_aabb()
+			var g: AABB = (c as Node3D).global_transform * a
+			var big := 0
+			for k in 3:
+				if g.size[k] > 1.6:
+					big += 1
+			# zdi, podlahy a stropy (přímé díly úrovně se 2 velkými rozměry) se neberou – na ně se věci věší
+			var structural := c.get_parent() == level and big >= 2
+			if not structural and g.size.length() > 0.001:
+				occupied.append(g)
+		_collect(c)
+
+
+func _free(box: AABB) -> bool:
+	var b := box.grow(-MARGIN)
+	for o in occupied:
+		if o.intersects(b):
+			return false
+	return true
+
+
+func _reserve(box: AABB) -> void:
+	occupied.append(box)
+
+
+# ------------------------------------------------------------------ zdi
+## Vnitřní povrchy zdí místnosti: [počátek, směr podél zdi, normála do místnosti, délka, osa_otvorů, čára]
+func _sides(r: Array) -> Array:
+	var x0: float = r[0]
+	var z0: float = r[1]
+	var x1: float = r[2]
+	var z1: float = r[3]
+	return [
+		{"a": Vector3(x0 + FACE, 0, z0 + FACE), "dir": Vector3(1, 0, 0), "n": Vector3(0, 0, 1), "len": x1 - x0 - 2 * FACE, "axis": "x", "line": z0, "from": x0 + FACE},
+		{"a": Vector3(x0 + FACE, 0, z1 - FACE), "dir": Vector3(1, 0, 0), "n": Vector3(0, 0, -1), "len": x1 - x0 - 2 * FACE, "axis": "x", "line": z1, "from": x0 + FACE},
+		{"a": Vector3(x0 + FACE, 0, z0 + FACE), "dir": Vector3(0, 0, 1), "n": Vector3(1, 0, 0), "len": z1 - z0 - 2 * FACE, "axis": "z", "line": x0, "from": z0 + FACE},
+		{"a": Vector3(x1 - FACE, 0, z0 + FACE), "dir": Vector3(0, 0, 1), "n": Vector3(-1, 0, 0), "len": z1 - z0 - 2 * FACE, "axis": "z", "line": x1, "from": z0 + FACE},
+	]
+
+
+func _openings_on(side: Dictionary) -> Array:
+	var out := []
+	for o: Array in HospitalLevel.OPENINGS:
+		if o[0] != side["axis"]:
+			continue
+		var oline: float = o[2] if side["axis"] == "x" else o[1]
+		var oc: float = o[1] if side["axis"] == "x" else o[2]
+		if absf(oline - float(side["line"])) > 0.01:
+			continue
+		var s: float = oc - float(o[3]) * 0.5 - float(side["from"])
+		var e: float = oc + float(o[3]) * 0.5 - float(side["from"])
+		if e < 0.0 or s > float(side["len"]):
+			continue
+		out.append({"s": s, "e": e, "door": float(o[4]) < 0.01, "top": float(o[5])})
+	return out
+
+
+## AABB předmětu na zdi: t = poloha podél zdi, y = střed, w/h = rozměry, d = hloubka od zdi.
+func _wall_box(side: Dictionary, t: float, y: float, w: float, h: float, d: float) -> AABB:
+	var p: Vector3 = side["a"] + side["dir"] * t + side["n"] * 0.001
+	var along: Vector3 = side["dir"] * w
+	var out: Vector3 = side["n"] * d
+	var a := AABB(p - along * 0.5 + Vector3(0, y - h * 0.5, 0), Vector3.ZERO)
+	a = a.expand(p + along * 0.5 + Vector3(0, y + h * 0.5, 0))
+	a = a.expand(p - along * 0.5 + out + Vector3(0, y - h * 0.5, 0))
+	a = a.expand(p + along * 0.5 + out + Vector3(0, y + h * 0.5, 0))
+	return a
+
+
+func _rot_for(side: Dictionary) -> float:
+	var n: Vector3 = side["n"]
+	return rad_to_deg(atan2(n.x, n.z))
+
+
+## Vloží model na zeď, pokud je místo volné. Model má záda v z = 0 a míří do +Z.
+func _try_wall(side: Dictionary, model: String, t: float, y: float, w: float, h: float, d: float, origin_y := 0.0, collide := false) -> bool:
+	if t - w * 0.5 < 0.05 or t + w * 0.5 > float(side["len"]) - 0.05:
+		skipped += 1
+		return false
+	var box := _wall_box(side, t, y, w, h, d)
+	if not _free(box):
+		skipped += 1
+		return false
+	var pos: Vector3 = side["a"] + side["dir"] * t + side["n"] * 0.001
+	pos.y = y - h * 0.5 + origin_y
+	Props.spawn(level, model, pos, _rot_for(side), collide)
+	_reserve(box)
+	placed += 1
+	return true
+
+
+func _wall_side(id: String, side: Dictionary, corridor: bool) -> void:
+	var ops := _openings_on(side)
+	var length: float = side["len"]
+	# vypínač vedle každých dveří (z obou stran zdi – každá místnost svou stranu)
+	for o: Dictionary in ops:
+		if not o["door"]:
+			continue
+		for t in [float(o["e"]) + 0.22, float(o["s"]) - 0.22]:
+			if _try_wall(side, "light_switch", t, 1.12, 0.08, 0.08, 0.025, 0.04):
+				break
+		if corridor:
+			# dezinfekce na druhé straně dveří, nouzové světlo nad dveřmi
+			for t in [float(o["s"]) - 0.3, float(o["e"]) + 0.42]:
+				if _try_wall(side, "sanitizer", t, 1.35, 0.12, 0.26, 0.12, 0.13):
+					break
+			var mid := (float(o["s"]) + float(o["e"])) * 0.5
+			_try_wall(side, "emergency_light", mid, float(o["top"]) + 0.2, 0.32, 0.16, 0.13, 0.08)
+	# zásuvky po ~2,4 m
+	var t := 0.6 + rng.randf_range(0.0, 0.8)
+	while t < length - 0.4:
+		if _clear_of_openings(ops, t, 0.3):
+			_try_wall(side, "wall_outlet", t, 0.32, 0.08, 0.08, 0.02, 0.04)
+		t += rng.randf_range(2.0, 2.9)
+	# hasicí přístroje na chodbách po ~8 m (s cedulkou nad sebou)
+	if corridor and length > 5.0:
+		t = 2.0 + rng.randf_range(0.0, 1.5)
+		while t < length - 1.0:
+			if _clear_of_openings(ops, t, 0.5):
+				if _try_wall(side, "fire_extinguisher", t, 1.33, 0.2, 0.62, 0.2):
+					var sbox := _wall_box(side, t, 1.86, 0.3, 0.15, 0.03)
+					if _free(sbox):
+						var sp: Vector3 = side["a"] + side["dir"] * t + side["n"] * 0.012
+						sp.y = 1.86
+						Geo.sign_plate(level, "HASICÍ PŘÍSTROJ", sp, _rot_for(side), 0.28, 0.12, Color(0.72, 0.08, 0.06), Color(0.97, 0.95, 0.9), 40)
+						_reserve(sbox)
+					t += 7.0
+					continue
+			t += 1.2
+	# nástěnka v kancelářských místnostech a na sesterně
+	if id in ["nurse", "staff", "office", "records"] and length > 3.0:
+		for k in 6:
+			var tt := rng.randf_range(1.0, length - 1.0)
+			if _clear_of_openings(ops, tt, 0.7) and _try_wall(side, "cork_board", tt, 1.55, 1.0, 0.7, 0.04, 0.35):
+				break
+	# větrací mřížka u stropu
+	if rng.randf() < 0.45 and length > 2.0:
+		var tv := rng.randf_range(0.6, length - 0.6)
+		if _clear_of_openings(ops, tv, 0.4):
+			_try_wall(side, "wall_vent", tv, H - 0.35, 0.42, 0.26, 0.04, 0.13)
+	_wall_decals(id, side, ops)
+
+
+func _clear_of_openings(ops: Array, t: float, pad: float) -> bool:
+	for o: Dictionary in ops:
+		if t > float(o["s"]) - pad and t < float(o["e"]) + pad:
+			return false
+	return true
+
+
+func _wall_decals(id: String, side: Dictionary, ops: Array) -> void:
+	var length: float = side["len"]
+	var n: Vector3 = side["n"]
+	# šmouhy od nábytku a vozíků v pásu u podlahy
+	var t := rng.randf_range(0.3, 2.0)
+	while t < length - 0.5:
+		var w := rng.randf_range(0.8, 2.2)
+		if _clear_of_openings(ops, t, w * 0.5) and _decal_free(side, t, 0.35, w, 0.4):
+			_wall_decal("decal_scuff.png", side, t, rng.randf_range(0.25, 0.45), w, 0.4, Color(1, 1, 1, rng.randf_range(0.5, 0.9)))
+		t += rng.randf_range(2.5, 5.0)
+	# praskliny
+	if rng.randf() < 0.55:
+		var tc := rng.randf_range(0.6, length - 0.6)
+		if _clear_of_openings(ops, tc, 0.6) and _decal_free(side, tc, 2.2, 1.0, 1.4):
+			_wall_decal("decal_crack.png", side, tc, rng.randf_range(1.6, 2.4), 1.0, 1.4, Color.WHITE)
+	# plíseň v rozích u stropu
+	for corner in [0.35, length - 0.35]:
+		if rng.randf() < 0.4 and _decal_free(side, corner, H - 0.35, 0.9, 0.7):
+			_wall_decal("decal_mold.png", side, corner, H - 0.35, 0.9, 0.7, Color(1, 1, 1, 0.9))
+	# hororové stopy u pokoje 104
+	if id == "r104" or (id == "corrA" and n.x < 0.0):
+		if rng.randf() < 0.6:
+			var th := rng.randf_range(0.8, length - 0.8)
+			if _clear_of_openings(ops, th, 0.4) and _decal_free(side, th, 1.3, 0.3, 0.45):
+				_wall_decal("decal_handprint.png", side, th, rng.randf_range(1.1, 1.5), 0.28, 0.4, Color(1, 1, 1, 0.8))
+	if id == "r104" and n.x < 0.0:
+		var ts := length * 0.5
+		if _decal_free(side, ts, 0.9, 0.5, 0.6):
+			_wall_decal("decal_scratches.png", side, ts, 0.85, 0.45, 0.6, Color.WHITE)
+
+
+## Obtisk na zdi smí ležet jen tam, kde u zdi nic nestojí (jinak by se promítl i na nábytek).
+func _decal_free(side: Dictionary, t: float, y: float, w: float, h: float) -> bool:
+	if t - w * 0.5 < 0.02 or t + w * 0.5 > float(side["len"]) - 0.02:
+		return false
+	return _free(_wall_box(side, t, y, w, h, 0.18))
+
+
+func _wall_decal(file: String, side: Dictionary, t: float, y: float, w: float, h: float, mod: Color) -> void:
+	var p: Vector3 = side["a"] + side["dir"] * t
+	p.y = y
+	var d := Geo.wall_decal(level, file, p, side["n"], w, h, mod)
+	d.size.y = 0.16
+
+
+# ------------------------------------------------------------------ strop
+func _ceiling(id: String, r: Array, corridor: bool) -> void:
+	var x0: float = r[0] + 0.4
+	var x1: float = r[2] - 0.4
+	var z0: float = r[1] + 0.4
+	var z1: float = r[3] - 0.4
+	var c := Vector3((x0 + x1) * 0.5, H, (z0 + z1) * 0.5)
+	# hlásič kouře poblíž středu
+	for k in 8:
+		var p := c + Vector3(rng.randf_range(-1.2, 1.2), 0, rng.randf_range(-1.2, 1.2))
+		if _try_ceiling("smoke_detector", p, 0.13, 0.05):
+			break
+	# sprinklery v mřížce 3 m
+	var x := x0 + 0.8
+	while x < x1:
+		var z := z0 + 0.8
+		while z < z1:
+			_try_ceiling("sprinkler", Vector3(x, H, z), 0.07, 0.055)
+			z += 3.0
+		x += 3.0
+	# větrací mřížka ve stropě
+	if not corridor:
+		for k in 6:
+			var p := Vector3(rng.randf_range(x0, x1), H, rng.randf_range(z0, z1))
+			if _try_ceiling("wall_vent", p, 0.45, 0.04, true):
+				break
+	# chybějící deska podhledu (díra zarovnaná do rastru 0,6 m) s visícím kabelem
+	var holes := [Vector3(6.2, H, -16.2), Vector3(22.5, H, 9.6)] if id in ["corrA", "corrB"] else []
+	if rng.randf() < 0.3:
+		holes.append(Vector3(rng.randf_range(x0, x1), H, rng.randf_range(z0, z1)))
+	for hp: Vector3 in holes:
+		if hp.x < x0 - 0.3 or hp.x > x1 + 0.3 or hp.z < z0 - 0.3 or hp.z > z1 + 0.3:
+			continue
+		var gp := Vector3((floorf(hp.x / 0.6) + 0.5) * 0.6, H, (floorf(hp.z / 0.6) + 0.5) * 0.6)
+		var hb := AABB(gp - Vector3(0.35, 0.75, 0.35), Vector3(0.7, 0.75, 0.7))
+		if _free(hb):
+			Geo.decal(level, "decal_ceiling_hole.png", gp, Vector3(0.72, 0.12, 0.72), Vector3(180, 0, 0))
+			var cl := rng.randf_range(0.35, 0.65)
+			Geo.cyl(level, 0.006, cl, gp + Vector3(rng.randf_range(-0.15, 0.15), -cl * 0.5, rng.randf_range(-0.15, 0.15)), Mats.plastic(Color(0.05, 0.05, 0.05)), Vector3(rng.randf_range(-12, 12), 0, rng.randf_range(-12, 12)), 6)
+			_reserve(hb)
+	# zatečené skvrny na podhledu
+	var count := 2 if corridor else 1
+	for k in count:
+		if rng.randf() < 0.7:
+			var p := Vector3(rng.randf_range(x0, x1), H, rng.randf_range(z0, z1))
+			var s := rng.randf_range(0.8, 1.8)
+			if _free(AABB(p - Vector3(s * 0.5, 0.12, s * 0.5), Vector3(s, 0.12, s))):
+				var d := Geo.decal(level, "decal_ceiling_stain.png", p, Vector3(s, 0.2, s), Vector3(180, rng.randf_range(0, 360), 0), Color(1, 1, 1, 0.85))
+				d.upper_fade = 0.1
+				d.lower_fade = 0.1
+
+
+func _try_ceiling(model: String, p: Vector3, size: float, depth: float, vent := false) -> bool:
+	var box := AABB(p - Vector3(size * 0.5, depth + 0.002, size * 0.5), Vector3(size, depth, size))
+	# odstup od svítidel a všeho, co visí ze stropu
+	if not _free(box.grow(0.12)):
+		skipped += 1
+		return false
+	if vent:
+		Props.spawn(level, model, p, rng.randf_range(0, 1) * 90.0, false, {}, Vector3(90, 0, 0))
+	else:
+		Props.spawn(level, model, p, 0.0, false)
+	_reserve(box)
+	placed += 1
+	return true
+
+
+# ------------------------------------------------------------------ podlaha
+func _floor_clutter() -> void:
+	# suť pod spadlými podhledy, střepy pod rozbitými okny, převrácené židle
+	var spots := [
+		["debris_pile", Vector3(6.6, 0.0, -16.0)], ["debris_pile", Vector3(22.9, 0.0, 9.9)],
+		["debris_pile", Vector3(31.3, 0.0, 9.3)], ["broken_glass", Vector3(-2.3, 0.0, -3.4)],
+		["broken_glass", Vector3(13.4, 0.0, -8.6)], ["broken_glass", Vector3(1.0, 0.0, 13.3)],
+		["broken_glass", Vector3(24.9, 0.0, 17.3)], ["debris_pile", Vector3(19.2, 0.0, 13.0)],
+	]
+	# převrácené židle (leží na opěradle)
+	for c: Array in [[Vector3(2.3, 0.28, 11.2), 35.0], [Vector3(-0.6, 0.28, -23.2), -60.0], [Vector3(1.6, 0.28, -9.4), 120.0]]:
+		var cp: Vector3 = c[0]
+		var cb := AABB(cp - Vector3(0.55, 0.28, 0.55) + Vector3(0, 0.002, 0), Vector3(1.1, 0.5, 1.1))
+		if _free(cb):
+			Props.spawn(level, "chair", cp, c[1], true, {}, Vector3(-90, 0, 0))
+			_reserve(cb)
+			placed += 1
+	for s: Array in spots:
+		var p: Vector3 = s[1]
+		var box := AABB(p - Vector3(0.45, 0.0, 0.45) + Vector3(0, 0.001, 0), Vector3(0.9, 0.1, 0.9))
+		if _free(box):
+			Props.spawn(level, s[0], p, rng.randf_range(0, 360), false)
+			_reserve(box)
+			placed += 1
+		else:
+			skipped += 1

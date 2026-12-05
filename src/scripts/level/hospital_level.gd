@@ -141,7 +141,7 @@ func build_async(progress: Callable, menu_mode: bool = false) -> void:
 		["Recepce", _lobby], ["Chodba A", _corridor_a], ["Pokoje 103 a 104", _patient_rooms],
 		["Denní místnost", _staff_room], ["Sesterna", _nurse_station], ["Vyšetřovna", _exam_room],
 		["Údržba a kancelář", _janitor_office], ["Oddělení B", _wing_b], ["Operační sál", _or_room],
-		["Márnice", _morgue], ["Technická místnost", _tech_room], ["Venku", _outside], ["Detaily", _decals],
+		["Márnice", _morgue], ["Technická místnost", _tech_room], ["Venku", _outside], ["Detaily", _decals], ["Vybavení stěn a stropů", _details],
 	]
 	for i in steps.size():
 		progress.call(float(i) / steps.size(), steps[i][0])
@@ -225,8 +225,8 @@ func _wall_mat(room: int) -> Material:
 	match String(ROOMS[_room_ids[room]][5]):
 		"green": return Mats.wall_green()
 		"concrete": return Mats.pbr("concrete", 0.45, true, Color(0.85, 0.85, 0.85))
-		"or": return Mats.pbr("wall_cream", 0.4, true, Color(0.85, 0.95, 0.95))
-		"morgue": return Mats.pbr("wall_cream", 0.4, true, Color(0.8, 0.9, 0.92))
+		"or": return Mats.pbr("wall_tiles", 1.6667, true, Color(1.0, 1.0, 0.94), 1.0, 0.8)
+		"morgue": return Mats.pbr("wall_tiles", 1.6667, true, Color(0.95, 0.95, 0.88), 1.0, 0.8)
 	return Mats.wall_cream()
 
 
@@ -513,7 +513,7 @@ func _window(c: Vector3, along_x: bool, w: float, bottom: float, top: float, inw
 	if w > 1.3:
 		Geo.box(n, Vector3(0.05, h, 0.1), Vector3(0, cy, 0), fm)
 	Geo.box(n, Vector3(w - 0.08, h - 0.08, 0.012), Vector3(0, cy, 0), Mats.glass(), Vector3.ZERO, false)
-	Geo.box(n, Vector3(w + 0.1, 0.04, 0.22), Vector3(0, bottom - 0.02, dz * 0.1), Mats.metal_cream())
+	Geo.box(n, Vector3(w + 0.1, 0.04, 0.22), Vector3(0, bottom - 0.015, dz * 0.1), Mats.metal_cream())
 	if h > 1.0:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = int(c.x * 13.0 + c.z * 7.0)
@@ -656,7 +656,7 @@ func _lobby() -> void:
 	_papers(Vector3(-0.9, 0, 10.6), 4, 0.8, 21)
 	lobby_chair = Props.spawn(self, "chair", Vector3(8.4, 0, 10.4), -35)
 	chair_target = Transform3D(Basis.from_euler(Vector3(0, PI, 0)), Vector3(6.0, 0, 5.3))
-	Props.spawn(self, "elevator", Vector3(13.9, 0, 12.6), -90, false)
+	Props.spawn(self, "elevator", Vector3(13.883, 0, 12.6), -90, false)
 	var el := MessageSpot.new().setup(Vector3(0.4, 2.4, 1.6), "Přivolat výtah", "Tlačítko nereaguje. Na dveřích je cedule: MIMO PROVOZ.", "flashlight_click")
 	add_child(el)
 	el.position = Vector3(13.85, 1.2, 12.6)
@@ -1035,6 +1035,12 @@ func _decals() -> void:
 	Geo.decal(self, "decal_footprints.png", Vector3(6.6, 0, -1.0), Vector3(0.7, 0.3, 1.6), Vector3(0, 70, 0), Color(1, 1, 1, 0.8))
 	Geo.decal(self, "decal_footprints.png", Vector3(5.7, 0, 1.8), Vector3(0.7, 0.3, 1.6), Vector3(0, 15, 0), Color(1, 1, 1, 0.7))
 	Geo.decal(self, "decal_footprints.png", Vector3(25.5, 0, 10.6), Vector3(0.7, 0.3, 1.6), Vector3(0, 180, 0), Color(1, 1, 1, 0.8))
+
+
+func _details() -> void:
+	var d := LevelDetails.new(self)
+	d.run()
+	print("Detaily: vloženo %d, přeskočeno (nevešlo se) %d" % [d.placed, d.skipped])
 
 
 func _zones() -> void:

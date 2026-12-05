@@ -47,6 +47,12 @@ func _ready() -> void:
 		if (r[2] - r[0]) > 8.0 or (r[3] - r[1]) > 8.0:
 			shots.append([id + "_c", Vector3(r[0] + m, 1.65, r[3] - m), c])
 			shots.append([id + "_d", Vector3(r[2] - m, 1.65, r[1] + m), c])
+	# detailní záběry míst, kde se dřív něco prolínalo
+	if only.is_empty():
+		shots.append(["z_recepce_pult", Vector3(13.2, 1.3, 10.6), Vector3(11.0, 0.6, 8.2)])
+		shots.append(["z_recepce_konec", Vector3(13.6, 0.9, 8.6), Vector3(12.9, 0.5, 8.0)])
+		shots.append(["z_dvere_b", Vector3(11.8, 1.6, 10.0), Vector3(14.0, 1.2, 10.0)])
+		shots.append(["z_chodba_a_detail", Vector3(6.9, 1.6, -3.0), Vector3(4.6, 1.2, -6.0)])
 	for s in shots:
 		cam.position = s[1]
 		cam.look_at(s[2])

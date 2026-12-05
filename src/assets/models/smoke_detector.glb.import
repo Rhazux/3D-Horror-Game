@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cxslc4bfex22f"
-path="res://.godot/imported/double_door_chained.glb-024b17f782f1dc17bf6367652bccb469.scn"
+uid="uid://0tfn4julej1h"
+path="res://.godot/imported/smoke_detector.glb-f824c0122f0a25f105e2b7ce77a225f0.scn"
 
 [deps]
 
-source_file="res://assets/models/double_door_chained.glb"
-dest_files=["res://.godot/imported/double_door_chained.glb-024b17f782f1dc17bf6367652bccb469.scn"]
+source_file="res://assets/models/smoke_detector.glb"
+dest_files=["res://.godot/imported/smoke_detector.glb-f824c0122f0a25f105e2b7ce77a225f0.scn"]
 
 [params]
 

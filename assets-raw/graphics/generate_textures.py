@@ -478,6 +478,160 @@ def menu_background(W=1920, H=1080):
     save_rgb("menu_bg.png", np.dstack([v * 0.8, v * 1.0, v * 0.95]))
 
 
+# ---------------------------------------------------------------- v4: detaily pro realističtější mapu
+def decal_crack(size=512, seed=41):
+    """Rozvětvená prasklina v omítce."""
+    rng = np.random.default_rng(seed)
+    img = Image.new("L", (size, size), 0)
+    d = ImageDraw.Draw(img)
+
+    def branch(x, y, ang, length, width, depth):
+        for _ in range(int(length)):
+            nx = x + np.cos(ang) * 6
+            ny = y + np.sin(ang) * 6
+            d.line([x, y, nx, ny], fill=255, width=max(1, int(width)))
+            x, y = nx, ny
+            ang += rng.normal(0, 0.35)
+            width *= 0.985
+            if depth < 4 and rng.random() < 0.06:
+                branch(x, y, ang + rng.choice([-1, 1]) * rng.uniform(0.5, 1.1), length * 0.45, width * 0.7, depth + 1)
+    branch(size * 0.5, size * 0.05, np.pi / 2 + rng.normal(0, 0.2), 75, 5.5, 0)
+    a = np.asarray(img, dtype=np.float64) / 255.0
+    halo = blur(a, 3)
+    alpha = np.clip(a * 0.95 + halo * 0.5, 0, 1)
+    rgb = np.dstack([0.08 + 0.1 * (1 - a), 0.07 + 0.09 * (1 - a), 0.06 + 0.07 * (1 - a)])
+    save_rgba("decal_crack.png", np.dstack([rgb, alpha]))
+
+
+def decal_mold(size=512, seed=42):
+    r = radial(size)
+    n = fnoise(size, 1.4, seed=seed)
+    f = fnoise(size, 0.6, seed=seed + 1)
+    spots = smooth(0.55, 0.75, n * 0.7 + f * 0.3)
+    a = np.clip(spots * (1.2 - r) * 1.3, 0, 1) * 0.9
+    rgb = mix(col((0.10, 0.12, 0.07)), col((0.22, 0.22, 0.12)), f)
+    save_rgba("decal_mold.png", np.dstack([rgb, a]))
+
+
+def decal_handprint(size=256):
+    """Zaschlý tmavý otisk ruky."""
+    img = Image.new("L", (size, size), 0)
+    d = ImageDraw.Draw(img)
+    cx, cy = size * 0.5, size * 0.66
+    d.ellipse([cx - 34, cy - 30, cx + 34, cy + 42], fill=230)
+    # prsty: (směr x, délka, šířka) – rozevřené, oddělené mezerami
+    fingers = [(-0.55, 62, 7), (-0.18, 82, 7), (0.1, 86, 7), (0.38, 74, 6), (1.25, 52, 8)]
+    for k, (dx, ln, w) in enumerate(fingers):
+        bx = cx + (-24 + k * 15 if k < 4 else 30)
+        by = cy - 22 if k < 4 else cy + 5
+        ang = np.arctan2(-1.0, dx) if k < 4 else -0.55
+        ex, ey = bx + np.cos(ang) * ln, by + np.sin(ang) * ln
+        d.line([bx, by, ex, ey], fill=225, width=w * 2)
+        d.ellipse([ex - w, ey - w, ex + w, ey + w], fill=225)
+    # šmouha dolů (ruka sjela po zdi)
+    for t in range(14):
+        d.ellipse([cx - 28 + t * 0.6, cy + 30 + t * 5, cx + 22 + t * 0.4, cy + 44 + t * 5], fill=int(140 - t * 8))
+    img = img.filter(ImageFilter.GaussianBlur(2.5))
+    a = np.asarray(img, dtype=np.float64) / 255.0
+    n = fnoise(size, 1.0, seed=43)
+    a = np.clip(a * (0.45 + 0.7 * n), 0, 1) * 0.85
+    rgb = np.dstack([0.22 + 0 * a, 0.06 + 0 * a, 0.04 + 0 * a])
+    save_rgba("decal_handprint.png", np.dstack([rgb, a]))
+
+
+def decal_scuff(size=512, seed=44):
+    """Černé šmouhy od koleček a nábytku (protáhlé)."""
+    n = fnoise(size, 2.0, aniso=(8.0, 1.0), seed=seed)
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float64)
+    band = np.exp(-((yy - size / 2) / (size * 0.22)) ** 2)
+    a = np.clip(smooth(0.55, 0.85, n) * band * 1.2, 0, 1) * 0.45
+    rgb = np.dstack([0.05 + 0 * a, 0.05 + 0 * a, 0.05 + 0 * a])
+    save_rgba("decal_scuff.png", np.dstack([rgb, a]))
+
+
+def decal_ceiling_stain(size=512, seed=45):
+    """Zatečená skvrna se žlutohnědými prstenci."""
+    r = radial(size)
+    n = fnoise(size, 1.8, seed=seed)
+    rr = r + (n - 0.5) * 0.35
+    rings = (np.sin(rr * 22) * 0.5 + 0.5) * smooth(0.95, 0.4, rr)
+    a = np.clip(smooth(0.95, 0.55, rr) * 0.55 + rings * 0.35, 0, 1) * 0.85
+    rgb = mix(col((0.45, 0.33, 0.16)), col((0.30, 0.20, 0.09)), rings)
+    save_rgba("decal_ceiling_stain.png", np.dstack([rgb, a]))
+
+
+def decal_scratches(size=512, seed=46):
+    """Škrábance nehty ve zdi – horor."""
+    rng = np.random.default_rng(seed)
+    img = Image.new("L", (size, size), 0)
+    d = ImageDraw.Draw(img)
+    for k in range(4):
+        x0 = size * 0.3 + k * 38 + rng.normal(0, 4)
+        y0 = size * 0.12 + rng.normal(0, 8)
+        pts = [(x0, y0)]
+        for t in range(1, 20):
+            pts.append((x0 + np.sin(t * 0.2 + k) * 6 + t * 1.2, y0 + t * 19))
+        d.line(pts, fill=255, width=5 - (k % 2))
+    img = img.filter(ImageFilter.GaussianBlur(1.2))
+    a = np.asarray(img, dtype=np.float64) / 255.0
+    rgb = np.dstack([0.12 + 0 * a, 0.08 + 0 * a, 0.06 + 0 * a])
+    save_rgba("decal_scratches.png", np.dstack([rgb, a * 0.9]))
+
+
+def fire_label(W=256, H=128):
+    img = Image.new("RGB", (W, H), (180, 20, 15))
+    d = ImageDraw.Draw(img)
+    try:
+        f = ImageFont.truetype(os.path.join(FONTS, "LiberationSansNarrow-Bold.ttf"), 34)
+    except Exception:
+        f = ImageFont.load_default()
+    d.text((W / 2, H / 2), "HASICÍ\nPŘÍSTROJ", fill=(250, 250, 245), font=f, anchor="mm", align="center")
+    img.save(os.path.join(OUT, "label_fire.png"))
+
+
+def wall_tiles(size=1024, tiles=8, seed=47):
+    """Keramický obklad (operační sál, márnice): spáry, odštípnuté a chybějící dlaždice, špína."""
+    rng = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float64)
+    t = size / tiles
+    gx = np.minimum(xx % t, t - xx % t)
+    gy = np.minimum(yy % t, t - yy % t)
+    g = np.minimum(gx, gy)
+    grout = 1 - smooth(2.0, 4.5, g)
+    bevel = smooth(4.0, 12.0, g)
+    ix = (xx // t).astype(int)
+    iy = (yy // t).astype(int)
+    tone = rng.uniform(0.92, 1.04, (tiles, tiles))[iy, ix]
+    missing = (rng.random((tiles, tiles)) < 0.035)[iy, ix]
+    chipped = (rng.random((tiles, tiles)) < 0.12)[iy, ix]
+    n = fnoise(size, 2.0, seed=seed)
+    fine = fnoise(size, 0.7, seed=seed + 1)
+    base = col((0.80, 0.85, 0.83)) * tone[:, :, None] * (0.95 + 0.08 * fine[:, :, None])
+    chip = chipped & (smooth(0.62, 0.66, n * 0.6 + fine * 0.4) > 0.5) & (g < t * 0.3)
+    alb = mix(base, col((0.42, 0.40, 0.36)), grout * 0.9)
+    alb = mix(alb, col((0.55, 0.52, 0.46)), chip * 1.0)
+    alb = mix(alb, col((0.33, 0.32, 0.29)), missing * 1.0)
+    grime = smooth(0.5, 0.9, fnoise(size, 2.4, seed=seed + 2))
+    alb = mix(alb, alb * 0.6, grime * 0.5)
+    height = bevel * 0.6 - grout * 0.3 - missing * 0.4 - chip * 0.25 + fine * 0.03
+    rough = 0.18 + grout * 0.6 + grime * 0.25 + missing * 0.5 + chip * 0.4
+    save_set("wall_tiles", alb, height, rough, 4.0)
+
+
+def decal_ceiling_hole(size=512, seed=48):
+    """Díra po vypadlé desce podhledu: tmavý otvor s rozlámaným okrajem a vláknitou hranou."""
+    n = fnoise(size, 1.2, seed=seed)
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float64)
+    c = (size - 1) / 2
+    d = np.maximum(np.abs(xx - c), np.abs(yy - c)) / c
+    edge = d + (n - 0.5) * 0.25
+    hole = smooth(0.78, 0.74, edge)
+    rim = np.clip(smooth(0.9, 0.78, edge) - hole, 0, 1)
+    rgb = mix(col((0.62, 0.58, 0.5)), col((0.015, 0.014, 0.012)), hole)
+    a = np.clip(hole + rim * 0.85, 0, 1)
+    save_rgba("decal_ceiling_hole.png", np.dstack([rgb, a]))
+
+
 if __name__ == "__main__":
     print("Generuji textury do", OUT)
     wall_paint("wall_green", (0.56, 0.63, 0.57))
@@ -508,4 +662,13 @@ if __name__ == "__main__":
     icon_cutters()
     icon_tech_key()
     menu_background()
+    decal_crack()
+    decal_mold()
+    decal_handprint()
+    decal_scuff()
+    decal_ceiling_stain()
+    decal_scratches()
+    fire_label()
+    wall_tiles()
+    decal_ceiling_hole()
     print("Hotovo.")

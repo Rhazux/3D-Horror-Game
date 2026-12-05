@@ -312,7 +312,7 @@ COLL = reset_collection()
 # ================================================================= MODELY
 def caster(p, x, z, y=0.0, r=0.045):
     p.box((0.03, 0.06, 0.05), (x, y + r + 0.03, z), "chrome")
-    p.cyl(r, 0.03, (x, y + r, z), "rubber", rot=(0, 0, 90), seg=12)
+    p.cyl(r, 0.024, (x, y + r, z), "rubber", rot=(0, 0, 90), seg=12)
 
 
 def bottle(p, x, y, z, r, h, mat, cap="plastic_black", kind=0):
@@ -502,10 +502,10 @@ def bed(name="bed", sheet=True, lump=False):
         # prostěradlo + deka se záhybem, převis po stranách
         p.box((0.9, 0.012, 1.5), (0, top + 0.006, 0.2), "sheet")
         for sx in (-1, 1):
-            p.box((0.012, 0.13, 1.42), (sx * 0.456, top - 0.055, 0.22), "sheet")
+            p.box((0.012, 0.13, 1.42), (sx * 0.458, top - 0.057, 0.22), "sheet")
         p.box((0.92, 0.04, 0.9), (0, top + 0.03, 0.45), "sheet")
         p.box((0.92, 0.05, 0.2), (0, top + 0.035, -0.06), "sheet", rot=(-4, 0, 0))
-        p.box((0.92, 0.18, 0.012), (0, top - 0.06, 0.955), "sheet")
+        p.box((0.92, 0.17, 0.012), (0, top - 0.055, 0.955), "sheet")
         # polštář
         p.push((0, 0.5, -0.55), (-12, 0, 0))
         p.sphere(1.0, (0, 0.2, -0.24), "sheet", scale=(0.3, 0.06, 0.17), seg=20, rings=10)
@@ -613,19 +613,34 @@ def desk():
 
 
 def reception_counter():
-    """Recepční pult ve tvaru L. Přední část míří do +Z."""
+    """Recepční pult ve tvaru L. Přední strana míří do +Z, boční rameno vlevo (-X) dozadu.
+    Všechny díly na sebe navazují bez ploch ve stejné rovině (žádné prosvítání)."""
     p = Prop("reception_counter")
-    p.box((3.6, 1.05, 0.12), (0, 0.525, 0.24), "wood")
-    p.box((3.7, 0.04, 0.42), (0, 1.07, 0.18), "wood")
-    p.box((3.6, 0.72, 0.6), (0, 0.36, -0.1), "metal_cream")
-    p.box((3.6, 0.03, 0.62), (0, 0.735, -0.1), "wood")
-    p.box((3.6, 0.1, 0.02), (0, 0.05, 0.3), "dark_metal")
-    p.box((0.12, 1.05, 2.0), (-1.74, 0.525, -1.1), "wood")
-    p.box((0.42, 0.04, 2.1), (-1.78, 1.07, -1.1), "wood")
-    p.box((0.6, 0.72, 2.0), (-1.4, 0.36, -1.1), "metal_cream")
-    p.box((0.62, 0.03, 2.0), (-1.4, 0.735, -1.1), "wood")
-    for x in (-1.2, -0.2, 0.8):
-        p.box((0.03, 0.9, 0.01), (x, 0.5, 0.305), "dark_metal")
+    H = 1.05
+    # přední stěna pultu (dřevo) s tmavými spárami a zapuštěným soklem
+    p.box((3.66, H - 0.08, 0.06), (0, 0.08 + (H - 0.08) / 2, 0.27), "wood")
+    p.box((3.6, 0.08, 0.04), (0, 0.04, 0.255), "dark_metal")
+    for x in (-1.2, -0.4, 0.4, 1.2):
+        p.box((0.018, H - 0.2, 0.004), (x, 0.62, 0.302), "dark_metal")
+    # horní římsa
+    p.box((3.74, 0.04, 0.42), (0, H + 0.02, 0.16), "wood")
+    p.box((3.74, 0.012, 0.012), (0, H - 0.006, 0.364), "dark_metal")
+    # pravé čelo
+    p.box((0.06, H, 0.66), (1.8, H / 2, -0.09), "wood")
+    # pracovní deska za pultem s korpusem
+    p.box((3.5, 0.66, 0.56), (0.02, 0.38, -0.1), "metal_cream")
+    p.box((3.44, 0.05, 0.5), (0.02, 0.025, -0.12), "dark_metal")
+    p.box((3.52, 0.03, 0.62), (0.02, 0.725, -0.1), "wood")
+    # zásuvkový kontejner (čela míří k recepční, do -Z)
+    for k, y in enumerate((0.58, 0.4, 0.2)):
+        p.box((0.44, 0.16 if k < 2 else 0.22, 0.012), (1.35, y, -0.386), "metal_white")
+        p.box((0.12, 0.018, 0.022), (1.35, y + 0.04, -0.4), "chrome")
+    # levé rameno L (jde dozadu)
+    p.box((0.06, H, 2.3), (-1.8, H / 2, -0.85), "wood")
+    p.box((0.42, 0.04, 2.36), (-1.76, H + 0.02, -0.86), "wood")
+    p.box((0.56, 0.66, 1.86), (-1.48, 0.38, -1.1), "metal_cream")
+    p.box((0.6, 0.03, 1.92), (-1.48, 0.725, -1.1), "wood")
+    p.box((0.62, H, 0.06), (-1.5, H / 2, -2.03), "wood")
     return p
 
 
@@ -716,7 +731,7 @@ def med_cabinet():
             else:
                 x += 0.1
     for x in (-0.22, 0.22):
-        p.box((0.43, 1.75, 0.01), (x, 0.97, 0.205), "glass")
+        p.box((0.42, 1.71, 0.01), (x, 0.97, 0.205), "glass")
         p.box((0.43, 0.03, 0.025), (x, 1.845, 0.205), "metal_white")
         p.box((0.43, 0.03, 0.025), (x, 0.11, 0.205), "metal_white")
     p.box((0.02, 0.1, 0.03), (-0.03, 1.0, 0.225), "chrome")
@@ -930,7 +945,9 @@ def plant_dead():
         p.pop()
         p.pop()
     for i in range(6):
-        p.box((0.06, 0.003, 0.1), (rnd.uniform(-0.4, 0.4), 0.002, rnd.uniform(-0.4, 0.4)), "dead_plant", rot=(0, rnd.uniform(0, 180), 0))
+        a = rnd.uniform(0, 2 * math.pi)
+        rr = rnd.uniform(0.24, 0.42)
+        p.box((0.06, 0.003, 0.1), (math.cos(a) * rr, 0.003 + i * 0.0007, math.sin(a) * rr), "dead_plant", rot=(0, rnd.uniform(0, 180), 0))
     return p
 
 
@@ -989,7 +1006,7 @@ def tv_wall():
 def sink_mirror():
     p = Prop("sink_mirror")
     p.box((0.55, 0.14, 0.42), (0, 0.84, 0.21), "ceramic")
-    p.box((0.42, 0.02, 0.3), (0, 0.9, 0.22), "metal_white")
+    p.box((0.42, 0.003, 0.3), (0, 0.9115, 0.22), "metal_white")
     p.cyl(0.07, 0.75, (0, 0.38, 0.17), "ceramic", seg=16, r_top=0.09)
     p.cyl(0.015, 0.16, (0, 0.98, 0.06), "chrome", seg=8)
     p.tube((0, 1.05, 0.06), (0, 1.05, 0.18), 0.012, "chrome")
@@ -1123,8 +1140,8 @@ def door_leaf(name="door_leaf", w=1.095, h=2.19):
     t = 0.05
     leaf_with_window(p, w, h, t, w / 2, 1.55, 0.24, 0.5, "metal_cream")
     # hrany (ABS lem)
-    p.box((0.012, h, t + 0.002), (w - 0.006, h / 2, 0), "plastic_beige")
-    p.box((w, 0.012, t + 0.002), (w / 2, h - 0.006, 0), "plastic_beige")
+    p.box((0.012, h - 0.01, t + 0.002), (w - 0.005, h / 2, 0), "plastic_beige")
+    p.box((w - 0.016, 0.012, t + 0.002), (w / 2 - 0.004, h - 0.005, 0), "plastic_beige")
     for side in (-1, 1):
         zf = side * t / 2
         # okopový plech
@@ -1223,8 +1240,8 @@ def call_panel():
 def elevator():
     p = Prop("elevator")
     p.box((1.5, 2.4, 0.06), (0, 1.2, 0.03), "metal_white")
-    p.box((1.2, 2.15, 0.02), (0, 1.075, 0.065), "chrome")
-    p.box((0.006, 2.15, 0.025), (0, 1.075, 0.07), "dark_metal")
+    p.box((1.2, 2.14, 0.02), (0, 1.075, 0.065), "chrome")
+    p.box((0.006, 2.13, 0.025), (0, 1.075, 0.07), "dark_metal")
     p.box((1.6, 0.25, 0.08), (0, 2.5, 0.04), "metal_white")
     p.box((0.12, 0.25, 0.02), (0.95, 1.2, 0.01), "chrome")
     for y in (1.25, 1.15):
@@ -1549,7 +1566,8 @@ def morgue_fridge():
             p.box((0.82, 0.6, 0.04), (x, y, 0.02), "steel")
             p.box((0.06, 0.18, 0.05), (x + 0.3, y, 0.06), "chrome")
             p.box((0.18, 0.08, 0.005), (x - 0.2, y + 0.2, 0.042), "paper")
-    p.box((0.82, 0.6, 0.01), (0, 0.38, -0.02), "dark_metal")
+    # prázdná šachta vysunutého boxu (tmavá, aby po vysunutí nebylo vidět bílé čelo skříně)
+    p.box((0.8, 0.58, 0.78), (0, 0.38, -0.387), "dark_metal")
     p.box((W + 0.1, 0.1, D + 0.05), (0, Hh + 0.05, -D / 2), "steel")
     return p
 
@@ -1560,7 +1578,7 @@ def morgue_drawer():
     p.box((0.82, 0.6, 0.04), (0, 0, 0.02), "steel")
     p.box((0.06, 0.18, 0.05), (0.3, 0, 0.06), "chrome")
     p.box((0.18, 0.08, 0.005), (-0.2, 0.2, 0.042), "paper")
-    p.box((0.7, 0.03, 1.9), (0, -0.25, -0.95), "steel")
+    p.box((0.7, 0.03, 1.86), (0, -0.25, -0.97), "steel")
     p.capsule((0, -0.13, -1.6), (0, -0.13, -0.35), 0.13, "body_bag", 0.11)
     p.sphere(0.12, (0, -0.12, -1.72), "body_bag", scale=(1.0, 0.8, 1.0))
     p.box((0.01, 0.01, 1.4), (0, -0.01, -1.0), "chrome")
@@ -1734,12 +1752,12 @@ def kitchen_counter():
         p.box((0.004, 0.75, 0.01), (x - 0.3, 0.45, 0.302), "dark_metal")
         p.box((0.12, 0.02, 0.03), (x + 0.15, 0.78, 0.31), "chrome")
     p.box((0.5, 0.02, 0.4), (0.45, 0.895, 0), "steel")
-    p.box((0.44, 0.16, 0.34), (0.45, 0.82, 0), "dark_metal")
+    p.box((0.44, 0.16, 0.34), (0.45, 0.8, 0), "dark_metal")
     p.cyl(0.015, 0.22, (0.45, 1.0, -0.22), "chrome")
     p.tube((0.45, 1.1, -0.22), (0.45, 1.1, -0.08), 0.012, "chrome")
     # kávovar a hrnky
     p.box((0.22, 0.32, 0.25), (-0.55, 1.06, -0.1), "plastic_black")
-    p.cyl(0.07, 0.12, (-0.55, 0.96, 0.03), "glass", seg=14)
+    p.cyl(0.07, 0.12, (-0.55, 0.963, 0.03), "glass", seg=14)
     for k in range(3):
         p.cyl(0.04, 0.09, (-0.15 + k * 0.12, 0.945, 0.12), rot=(0, 0, 0), mat=["ceramic", "red_plastic", "blue_plastic"][k], seg=12)
     return p
@@ -1932,7 +1950,7 @@ def ward_door_leaf():
         hx = w - 0.12
         for yy in (0.92, 1.32):
             p.cyl(0.012, 0.05, (hx, yy, zf + side * 0.027), "chrome", rot=(90, 0, 0), seg=10)
-            p.cyl(0.024, 0.006, (hx, yy, zf + side * 0.003), "chrome", rot=(90, 0, 0), seg=12)
+            p.cyl(0.024, 0.006, (hx, yy, zf + side * 0.0045), "chrome", rot=(90, 0, 0), seg=12)
         p.cyl(0.013, 0.5, (hx, 1.12, zf + side * 0.055), "chrome", seg=12)
         p.sphere(0.013, (hx, 1.37, zf + side * 0.055), "chrome", seg=10, rings=6)
         p.sphere(0.013, (hx, 0.87, zf + side * 0.055), "chrome", seg=10, rings=6)
@@ -2014,6 +2032,140 @@ def workbench():
         p.tube((-0.5, y0, 0.05), (-0.5, y1, 0.05), 0.008, "plastic_black")
         p.tube((-0.2, y0, 0.05), (-0.2, y1, 0.05), 0.008, "plastic_black")
     p.box((0.2, 0.004, 0.28), (0.15, 0.907, 0.1), "paper", rot=(0, 12, 0))
+    return p
+
+
+def fire_extinguisher():
+    """Hasicí přístroj na držáku. Záda na zdi (z = 0), spodek přístroje ve výšce 0."""
+    p = Prop("fire_extinguisher")
+    p.box((0.06, 0.32, 0.012), (0, 0.42, 0.006), "dark_metal")
+    p.box((0.13, 0.03, 0.09), (0, 0.33, 0.055), "dark_metal")
+    p.cyl(0.075, 0.5, (0, 0.27, 0.095), "red_plastic", seg=24)
+    p.sphere(0.075, (0, 0.52, 0.095), "red_plastic", scale=(1, 0.45, 1), seg=24, rings=8)
+    p.cyl(0.02, 0.05, (0, 0.57, 0.095), "dark_metal", seg=12)
+    p.box((0.13, 0.015, 0.03), (0.03, 0.605, 0.095), "dark_metal", rot=(0, 0, 8))
+    p.box((0.11, 0.012, 0.028), (0.025, 0.585, 0.095), "dark_metal", rot=(0, 0, -6))
+    p.cyl(0.012, 0.025, (0, 0.59, 0.13), "ceramic", rot=(90, 0, 0), seg=12)
+    # hadice kolem přístroje
+    pts = [(0.02, 0.585, 0.12), (0.08, 0.55, 0.15), (0.09, 0.4, 0.16), (0.08, 0.2, 0.15), (0.06, 0.08, 0.12)]
+    for a, b in zip(pts[:-1], pts[1:]):
+        p.tube(a, b, 0.009, "plastic_black", seg=8)
+    p.cyl(0.012, 0.05, (0.06, 0.06, 0.12), "plastic_black", seg=8)
+    p.box((0.09, 0.12, 0.002), (0, 0.28, 0.1705), "paper")
+    p.box((0.07, 0.02, 0.002), (0, 0.38, 0.1705), "yellow_plastic")
+    return p
+
+
+def sanitizer():
+    """Dávkovač dezinfekce na zeď. Záda v z = 0, střed ve výšce 0."""
+    p = Prop("sanitizer")
+    p.box((0.12, 0.26, 0.012), (0, 0, 0.006), "plastic_beige")
+    p.box((0.11, 0.24, 0.09), (0, 0.0, 0.057), "ceramic")
+    p.box((0.07, 0.05, 0.01), (0, -0.07, 0.106), "plastic_teal")
+    p.box((0.05, 0.02, 0.05), (0, -0.125, 0.07), "plastic_black")
+    p.box((0.06, 0.08, 0.002), (0, 0.06, 0.103), "glass")
+    return p
+
+
+def wall_vent():
+    """Větrací mřížka (do stropu nebo na zeď). Počátek = povrch, mřížka míří do +Z."""
+    p = Prop("wall_vent")
+    for y in (-0.115, 0.115):
+        p.box((0.42, 0.03, 0.012), (0, y, 0.006), "metal_white")
+    for x in (-0.195, 0.195):
+        p.box((0.03, 0.2, 0.012), (x, 0, 0.006), "metal_white")
+    p.box((0.36, 0.2, 0.004), (0, 0, 0.003), "plastic_black")
+    for k in range(8):
+        p.box((0.36, 0.008, 0.03), (0, -0.0875 + k * 0.025, 0.01), "metal_white", rot=(35, 0, 0))
+    for x in (-0.19, 0.19):
+        for y in (-0.11, 0.11):
+            p.cyl(0.005, 0.004, (x, y, 0.014), "chrome", rot=(90, 0, 0), seg=8)
+    return p
+
+
+def emergency_light():
+    """Nouzové světlo nad dveřmi (dvě lampy). Záda na zdi (z = 0)."""
+    p = Prop("emergency_light")
+    p.box((0.32, 0.12, 0.06), (0, 0, 0.03), "plastic_beige")
+    for x in (-0.11, 0.11):
+        p.box((0.06, 0.05, 0.05), (x, -0.02, 0.085), "plastic_beige", rot=(-25, 0, 0))
+        p.box((0.05, 0.04, 0.006), (x, -0.03, 0.111), "lamp_glass", rot=(-25, 0, 0))
+    p.box((0.008, 0.008, 0.002), (0.0, 0.03, 0.0605), "lamp_red")
+    return p
+
+
+def cork_board():
+    """Nástěnka s papíry a připínáčky. Záda na zdi (z = 0), střed ve výšce 0."""
+    p = Prop("cork_board")
+    p.box((1.0, 0.7, 0.02), (0, 0, 0.01), "wood")
+    p.box((0.94, 0.64, 0.004), (0, 0, 0.022), "cardboard")
+    rnd = _random.Random(55)
+    spots = [(-0.33, 0.15), (-0.08, 0.17), (0.2, 0.14), (0.36, -0.12), (-0.3, -0.15), (0.0, -0.12)]
+    for i, (x, y) in enumerate(spots):
+        w, h = rnd.uniform(0.13, 0.2), rnd.uniform(0.16, 0.24)
+        p.box((w, h, 0.002), (x, y, 0.0252 + i * 0.0004), "paper", rot=(0, 0, rnd.uniform(-8, 8)))
+        p.cyl(0.006, 0.008, (x, y + h / 2 - 0.02, 0.03), rnd.choice(["red_plastic", "blue_plastic", "yellow_plastic"]), rot=(90, 0, 0), seg=8)
+    return p
+
+
+def light_switch():
+    """Vypínač a zásuvka (dva modely v jednom: vypínač nahoře). Záda na zdi (z = 0)."""
+    p = Prop("light_switch")
+    p.box((0.08, 0.08, 0.01), (0, 0, 0.005), "plastic_beige")
+    p.box((0.03, 0.045, 0.008), (0, 0.0, 0.012), "plastic_beige", rot=(6, 0, 0))
+    return p
+
+
+def wall_outlet():
+    p = Prop("wall_outlet")
+    p.box((0.08, 0.08, 0.012), (0, 0, 0.006), "plastic_beige")
+    p.cyl(0.026, 0.004, (0, 0, 0.0135), "ceramic", rot=(90, 0, 0), seg=16)
+    for x in (-0.009, 0.009):
+        p.cyl(0.003, 0.003, (x, 0, 0.0155), "plastic_black", rot=(90, 0, 0), seg=6)
+    return p
+
+
+def smoke_detector():
+    """Hlásič kouře na stropě (počátek = strop, visí dolů)."""
+    p = Prop("smoke_detector")
+    p.cyl(0.06, 0.03, (0, -0.015, 0), "ceramic", seg=20)
+    p.cyl(0.045, 0.012, (0, -0.036, 0), "ceramic", seg=20)
+    p.cyl(0.004, 0.003, (0.02, -0.0435, 0), "lamp_red", seg=6)
+    return p
+
+
+def sprinkler():
+    p = Prop("sprinkler")
+    p.cyl(0.03, 0.006, (0, -0.003, 0), "chrome", seg=12)
+    p.cyl(0.008, 0.04, (0, -0.026, 0), "brass", seg=8)
+    p.cyl(0.016, 0.003, (0, -0.048, 0), "brass", seg=10)
+    return p
+
+
+def debris_pile():
+    """Hromádka sutě a úlomků podhledu (malá). Počátek = podlaha."""
+    p = Prop("debris_pile")
+    rnd = _random.Random(61)
+    for k in range(14):
+        a = rnd.uniform(0, 2 * math.pi)
+        r = rnd.uniform(0.0, 0.35)
+        s = rnd.uniform(0.03, 0.08)
+        p.box((s, s * 0.6, s * 0.9), (math.cos(a) * r, s * 0.3, math.sin(a) * r), rnd.choice(["rubble", "ceramic", "rubble"]), rot=(rnd.uniform(-20, 20), rnd.uniform(0, 180), rnd.uniform(-20, 20)))
+    for k in range(4):
+        a = rnd.uniform(0, 2 * math.pi)
+        p.box((0.2, 0.012, 0.16), (math.cos(a) * 0.25, 0.006 + k * 0.013, math.sin(a) * 0.25), "ceramic", rot=(0, rnd.uniform(0, 180), 0))
+    return p
+
+
+def broken_glass():
+    """Střepy na podlaze. Počátek = podlaha."""
+    p = Prop("broken_glass")
+    rnd = _random.Random(62)
+    for k in range(18):
+        a = rnd.uniform(0, 2 * math.pi)
+        r = rnd.uniform(0.0, 0.45)
+        s = rnd.uniform(0.02, 0.09)
+        p.box((s, 0.003, s * rnd.uniform(0.3, 0.9)), (math.cos(a) * r, 0.0018 + k * 0.0002, math.sin(a) * r), "glass", rot=(0, rnd.uniform(0, 180), 0))
     return p
 
 
@@ -2102,6 +2254,18 @@ BUILDERS = [
     lambda: oil_drum("oil_drum_blue", "blue_plastic", True),
     electric_panel,
     workbench,
+    # v4 – detaily stěn a stropů
+    fire_extinguisher,
+    sanitizer,
+    wall_vent,
+    emergency_light,
+    cork_board,
+    light_switch,
+    wall_outlet,
+    smoke_detector,
+    sprinkler,
+    debris_pile,
+    broken_glass,
 ]
 
 
@@ -2115,7 +2279,7 @@ def main():
             if prop is None:  # model se exportoval sám (složené modely)
                 ok += 1
                 continue
-            small = prop.name in ("fuse", "key", "fuse_lever", "bolt_cutters", "keypad", "chain_lock")
+            small = prop.name in ("fuse", "key", "fuse_lever", "bolt_cutters", "keypad", "chain_lock", "light_switch", "wall_outlet", "smoke_detector", "sprinkler", "sanitizer", "broken_glass", "debris_pile", "wall_vent", "emergency_light")
             prop.finish(bevel=0.0015 if small else 0.006, grid_pos=((i % cols) * 3.0, -(i // cols) * 3.0))
             ok += 1
         except Exception as e:  # pokračuj s dalšími modely

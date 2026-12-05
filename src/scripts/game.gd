@@ -7,6 +7,7 @@ var hud: HUD
 var director: HorrorDirector
 var end_screen: EndScreen
 var loading: LoadingScreen
+var investigation := preload("res://scripts/investigation/field_investigation.gd").new()
 
 
 func _ready() -> void:
@@ -43,10 +44,13 @@ func _ready() -> void:
 	add_child(director)
 	director.setup(level, player, hud)
 	director.escaped.connect(_on_escaped)
+	add_child(investigation)
+	investigation.setup(level, player, hud)
 
 	await get_tree().create_timer(0.6).timeout
 	loading.finish()
-	hud.show_title("NEMOCNICE SV. ANNY", "Oddělení A  ·  23:47")
+	hud.show_title("POSLEDNÍ SLUŽBA", "Nemocnice sv. Anny   /   Spis pokoje 104")
+	GameState.show_message("Rodina zítra dostane úmrtní spis. Máš jednu noc prověřit, co se stalo na pokoji 104.", 7.5)
 	GameState.timing = true
 	director.start_intro()
 
@@ -56,4 +60,4 @@ func _on_escaped() -> void:
 	GameState.set_flag("escaped")
 	GameState.record_result(true)
 	player.set_controls(false)
-	end_screen.show_end()
+	end_screen.show_end(investigation.file.solved)

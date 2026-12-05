@@ -194,6 +194,9 @@ func _run() -> void:
 	print("caught events: ", game.director.fired.keys())
 	_tp(Vector3(6, 0, 12.6), Vector3(6, 1.2, 14))
 	L.exit_door.interact(_p())
+	# Tento průchod testuje vědomý odchod s otevřeným spisem.
+	if game.investigation._exit_offer.visible:
+		game.investigation._exit_offer.get_ok_button().pressed.emit()
 	await _wait(2.3)
 	_tp(Vector3(6, 0, 15.6), Vector3(6, 1.2, 20))
 	await _wait(1.0)
@@ -202,4 +205,13 @@ func _run() -> void:
 	_state("end")
 	await _shot("19_end", 0.5)
 	print("ESCAPED=", GameState.has_flag("escaped"), " TIME=", GameState.play_time)
-	get_tree().quit()
+	# Při zrychleném testu necháme zvukovému vláknu čas ukončit přehrávání.
+	get_tree().unload_current_scene()
+	for sound in GameState.get_children():
+		if sound is AudioStreamPlayer:
+			sound.stop()
+			sound.queue_free()
+	for frame in 12:
+		OS.delay_msec(10)
+		await get_tree().process_frame
+	get_tree().quit(0 if GameState.has_flag("escaped") and not GameState.has_flag("case_solved") else 1)

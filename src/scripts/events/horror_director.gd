@@ -99,7 +99,7 @@ func _once(id: String) -> bool:
 
 
 func _wait(t: float) -> void:
-	await get_tree().create_timer(t).timeout
+	await get_tree().create_timer(t, false).timeout
 
 
 ## Velký jumpscare: křik, úder, třesení kamery, záblesk a zkreslení obrazu.
@@ -121,7 +121,7 @@ func _flicker_lights(names: Array, time: float) -> void:
 				l.set_level(0.05 if randf() < 0.5 else 1.0)
 		var dt := randf_range(0.04, 0.15)
 		t += dt
-		await get_tree().create_timer(dt).timeout
+		await get_tree().create_timer(dt, false).timeout
 	for n: String in names:
 		var l: CeilingLight = level.lights[n]
 		if l.is_on:
@@ -513,7 +513,10 @@ func _on_lobby() -> void:
 		_music.create_tween().tween_property(_music, "volume_db", -30.0, 4.0)
 		await _wait(0.6)
 		level.nurse_bell.ring_once(8.0)
-		GameState.show_message("Otevři vstupní dveře!", 3.0)
+		if GameState.has_flag("case_solved"):
+			GameState.show_message("Vynes podepsaný spis z nemocnice.", 4.0)
+		else:
+			GameState.show_message("Teď můžeš odejít. Pokud chceš dokončit spis, vrať se do vyšetřovny.", 5.0)
 
 
 # ================================================================ 14. finále
@@ -521,6 +524,14 @@ func _on_exit() -> void:
 	if not GameState.has_flag("exit_open") or not _once("escaped"):
 		return
 	player.set_controls(false)
+	if GameState.has_flag("case_solved"):
+		ghost.vanish()
+		_music.stop()
+		level.nurse_bell.stop()
+		GameState.play_3d("nurse_bell", level.nurse_bell.global_position, -14.0, 0.85)
+		await _wait(1.3)
+		escaped.emit()
+		return
 	await _wait(0.6)
 	player.look_toward(player.global_position + Vector3(0, 1.6, -3.0), 0.35)
 	await _wait(0.4)
@@ -547,7 +558,7 @@ func _update_objective() -> void:
 	elif g.has_flag("chase"):
 		t = "UTEČ! Běž zpátky do recepce a otevři vstupní dveře."
 	elif g.has_flag("gen_on"):
-		t = "Vrať se do recepce a otevři vstupní dveře."
+		t = "Vynes podepsaný spis z nemocnice." if g.has_flag("case_solved") else "Vyřeš případ v laboratoři. Dveře v recepci už mají proud."
 	elif g.has_item("tech_key") or g.has_flag("tech_unlocked"):
 		t = "Odemkni technickou místnost a spusť generátor."
 	elif g.has_flag("tried_tech_door"):
@@ -582,5 +593,5 @@ func _update_objective() -> void:
 	elif g.has_flag("doors_closed"):
 		t = "Vstupní dveře se zavřely. Zkus je otevřít."
 	else:
-		t = "Zjisti, odkud se ozývá zvonek."
+		t = "Prohlédni pult recepce a zjisti, kdo zvonil z pokoje 104."
 	g.set_objective(t)

@@ -7,12 +7,12 @@ zarizeni;fuse_box;Rozvaděč;Sesterna;otevřít → vložit pojistku → zapnout
 zarizeni;keypad;Číselný zámek;Sesterna (u dveří vyšetřovny);kód 0317;odemkne vyšetřovnu
 zarizeni;chain;Řetěz na dveřích oddělení B;Recepce;štípací kleště;otevře oddělení B
 zarizeni;generator;Záložní generátor;Technická místnost;3 pokusy;rozsvítí oddělení B, napájí vstupní dveře, spustí honičku
-zarizeni;exit_door;Vstupní posuvné dveře;Recepce;generátor běží;otevřou se, průchod = konec hry
+zarizeni;exit_door;Vstupní posuvné dveře;Recepce;generátor běží;volba odchodu s otevřeným nebo podepsaným spisem
 zarizeni;nurse_bell;Sesterský zvonek;Pokoj 104;zvoní od začátku;lze ztišit, utichne po sebrání klíče
 zarizeni;phone;Telefon;Kancelář primáře;zvoní po obnovení proudu (A);zvednutí = šepot
 poznamka;chart;Karta pacienta;Pokoj 104;—;čas úmrtí 3:17 (nápověda ke kódu)
 poznamka;diary103;Deník pacienta;Pokoj 103;—;příběh
-poznamka;diary_nurse;Deník sestry M. Horákové;Denní místnost;—;příběh + nápověda ke kódu
+poznamka;diary_nurse;Deník noční sestry;Denní místnost;—;příběh + nápověda ke kódu
 poznamka;note;Vzkaz pro noční službu;Sesterna;—;pojistky ve vyšetřovně, kód = čas HHMM
 poznamka;janitor;Lísteček údržbáře;Údržba;—;klíč od technické místnosti je na patologii
 poznamka;report;Interní zpráva primáře;Kancelář;—;příběh (zatajení)
@@ -33,3 +33,13 @@ udalost;drawer;Vysunutý box;Márnice;vstup;box s vakem se sám vysune
 udalost;body;VELKÝ JUMPSCARE – tělo se posadí;Márnice;sebrání klíče;křik, záblesk, blikání světel
 udalost;chase;HONIČKA;Chodba B;generátor + vstup na chodbu;zářivky zhasínají, duch pronásleduje hráče
 udalost;final;VELKÝ JUMPSCARE – finále;Východ;průchod dveřmi;duch před obličejem, zatmění, konec
+dukaz;transfer;Převozní lístek 061;Recepce;interakce;záznam do spisu
+dukaz;blood_room;Vzorek A z lůžka;Pokoj 104;odběr na bočnici;vzorek k porovnání
+dukaz;recording;Poslední volání ze 104;Sesterna;interakce se záznamníkem;přepis do spisu
+dukaz;carbon;Průklep pod savákem;Kancelář primáře;interakce;záznam do spisu
+dukaz;blood_archive;Vzorek B z vnitřního úchytu B/17;Kartotéka oddělení B;odběr na zásuvce;vzorek k porovnání
+dukaz;statement;Novákova obálka B/17;Kartotéka oddělení B;interakce;záznam do spisu
+dukaz;ledger;Výpis zkoušky spojení;Technická místnost;interakce;záznam do spisu
+zarizeni;terminal;Laboratorní terminál;Vyšetřovna;proud A po zapnutí jističe;porovnání vzorků a podpis verdiktu
+protokol;report_room;Shoda A;Vyšetřovna;vzorek A a shodná osobní karta;důkaz do rekonstrukce
+protokol;report_archive;Shoda B;Vyšetřovna;vzorek B a shodná osobní karta;důkaz do rekonstrukce

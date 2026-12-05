@@ -4,134 +4,53 @@
 
 ## Formální název projektu
 
-**Explore Abandoned Hospital**
+**Explore Abandoned Hospital**. Daniel Verner, 2026, VOŠ, SPŠ a SOŠ Varnsdorf. Kapitola **Poslední služba** sleduje případ pokoje 104.
 
 ## Marketingový úvodník
 
-Nemocnice je už dávno zavřená. Přesto se z jejího opuštěného oddělení ozývá zvonek pro přivolání sestry. Vstoupíš dovnitř, abys zjistil, odkud zvuk přichází. Dveře se za tebou zavřou a jejich ovládání přestane reagovat.
+V 03:10 měl pacient Josef Novák odjet z interny. O sedm minut později někdo na jeho lůžku stiskl tlačítko hovoru. Dnes je nemocnice sv. Anny prázdná. Rodina má ráno převzít úmrtní spis a požádala tě, abys zjistil, co se na pokoji 104 skutečně stalo. V přítmí recepce najdeš lístek s iniciálami sestry. Jenže někdo už před tebou rozhodl, kam máš jít a koho máš podezírat.
 
-S baterkou v ruce prozkoumej prázdné místnosti, najdi potřebné předměty a obnov napájení dveří. Pozorně sleduj své okolí. Ze sousedního pokoje se ozývají kroky a některé věci při návratu nejsou tam, kde původně byly.
-
-Najdi cestu ven z oddělení, které možná není tak opuštěné, jak se zdá.
+Vezmi baterku a odběrovou sadu. Za dveřmi oddělení B leží původní rozpis noční služby. Jestli ho vyneseš ven, může po letech změnit víc než jediný úmrtní list.
 
 ## Popis hry
 
-### Základní myšlenka
+V 3D hororu pro jednoho hráče budu spojovat průzkum, vyšetřování a návrat do známých míst za změněného světla. V nemocnici hráč řeší dvě konkrétní věci. Obnovuje proud, aby mohl otevřít východ, a shromažďuje důkazy o poslední noci bývalého vrátného Josefa Nováka. Odchodu s vyřešeným případem předchází podepsání závěru v počítači vyšetřovny.
 
-Chci vytvořit krátkou 3D hororovou hru z pohledu první osoby pro jednoho hráče. Hra bude zaměřená na průzkum prostředí, hledání předmětů a budování napětí.
-
-Hráč se ocitne uvnitř opuštěné nemocnice. Kvůli nefunkčnímu elektrickému pohonu vstupních dveří bude muset obnovit jejich napájení, aby se dostal ven.
-
-Předpokládaná délka prvního hraní bude přibližně 5–10 minut.
-
-### Prostředí a velikost mapy
-
-Mapa bude obsahovat maximálně čtyři malé propojené prostory. Recepce a vstupní chodba budou tvořit jeden společný prostor.
-
-| Prostor | Vybavení a účel |
+| Místo | Co v něm hráč dělá |
 | --- | --- |
-| Recepce se vstupní částí | Pult, židle a vstupní dveře. Zde hráč začne a na konci odejde. |
-| Pokoj pacientů | Postele, noční stolek a osobní věci. Hráč zde najde klíč od sesterny. |
-| Sesterna | Stůl, skříňky a rozvodná skříň. Zde hráč obnoví napájení. |
-| Vyšetřovna | Vyšetřovací lehátko a staré vybavení. Hráč zde najde náhradní pojistku. |
+| Recepce, pokoje interny | Porovná první verzi událostí se stopami u lůžka a najde klíč od sesterny. |
+| Sesterna a vyšetřovna | Získá přepis posledního hovoru, rozluští kód, opraví napájení a na terminálu porovná vzorky. |
+| Kancelář primáře a údržba | Prohlédne pracovní podklady k převozu a otevře si přístup na oddělení B. |
+| Kartotéka oddělení B, márnice a technická místnost | Zajistí další vzorek, spojí výpověď se starším případem a ověří pohyb noční směny. Spuštěním generátoru zprovozní východ. |
 
-Z recepce povedou dveře do pokoje pacientů a sesterny. Ze sesterny bude přístupná vyšetřovna. Celá hra se bude odehrávat uvnitř této části budovy.
+Hráč ovládá pohyb přes WASD, sprint přes Shift, baterku přes F a světové interakce přes E. Zápisník s důkazy otevře klávesou J. Pro každý závěr v rekonstrukci vybere dva různé nálezy. Chybný pokus umožní přehodnotit teorii bez ztráty důkazů. U východu si může zvolit i dřívější konec s neuzavřeným případem.
 
-### Pohyb a ovládání
-
-Hráč bude ovládat postavu z pohledu první osoby. Pomocí klávesnice se bude pohybovat po místnostech a myší se rozhlížet.
-
-Stěny, dveře a větší vybavení budou mít kolize, aby jimi postava nemohla procházet.
-
-| Klávesa nebo zařízení | Akce |
-| --- | --- |
-| W, A, S, D | Pohyb |
-| Myš | Rozhlížení |
-| E | Interakce s předměty, dveřmi a zařízeními |
-| F | Zapnutí a vypnutí baterky |
-| Esc | Pozastavení hry a otevření nabídky |
-
-### Herní možnosti
-
-- **Průzkum prostředí:** Hráč bude procházet místnosti a hledat předměty potřebné k pokračování.
-- **Baterka:** Od začátku bude mít baterku, kterou půjde zapínat a vypínat. Pro krátký průchod bude mít neomezenou kapacitu.
-- **Interakce:** Při zamíření na použitelný předmět se zobrazí krátká výzva. Hráč bude moci otevírat dveře, sbírat předměty, číst poznámky a používat zařízení.
-- **Předměty:** Klíč a pojistka se po sebrání automaticky uloží a na správném místě použijí.
-- **Úkoly:** Aktuální cíl se zobrazí stručným textem. Cedulky a poznámka v sesterně pomohou s orientací.
-- **Hororové události:** Vybrané akce spustí zvuk, změnu osvětlení nebo přesunutí předmětu mimo hráčův výhled.
-- **Opakované hraní:** Po dokončení půjde hru spustit znovu nebo ukončit.
-
-### Cíl hráče a průběh hry
-
-Hlavním cílem bude obnovit napájení vstupních dveří a opustit nemocniční oddělení.
-
-1. Hráč začne v recepci a zjistí, že vstupní dveře nereagují.
-2. V pokoji pacientů najde klíč od sesterny.
-3. Odemkne sesternu a zjistí, že v rozvodné skříni chybí pojistka.
-4. Podle krátké poznámky vyhledá náhradní pojistku ve vyšetřovně.
-5. Vrátí se do sesterny, vloží pojistku a obnoví napájení.
-6. Projde zpět do recepce, otevře vstupní dveře a dokončí hru.
-
-Průchod doplním několika hororovými událostmi. Po sebrání klíče se například ozvou kroky ze sousední místnosti. Při návratu do recepce bude jedna židle stát na jiném místě.
-
-Každá událost se během jednoho hraní spustí pouze jednou. Průchod východovými dveřmi zobrazí závěrečnou obrazovku.
+Říjnový návrh začínal čtyřmi propojenými prostory, klíčem a pojistkou. V betaverzi je mapa rozdělena do patnácti prostorů včetně obou chodeb. Rozšíření příběhu využívá dosavadní místnosti. Nové průchody s lidmi změří čas potřebný pro přečtení, porovnání a vlastní úsudek.
 
 ## Popis audiovizuálu
 
-### Vizuální stránka
+Přes dveře a zašlý nemocniční nábytek povedou hráče čitelné názvy místností. Zelenošedé stěny a studené světlo oddělení doplní papír průpisových formulářů, modrý inkoust a světlo starého laboratorního terminálu. Důkazy mají v zápisníku plný čitelný přepis. Hráč může identifikovat profil i bez spoléhání na barvu.
 
-Prostředí vytvořím ve 3D. V Blenderu připravím modely místností, dveří, postelí, stolů, skříněk a dalších předmětů.
-
-Nemocnice bude působit zanedbaně a dlouho neudržovaně. Použiju zašlé stěny, oprýskanou barvu, špinavou podlahu, rezavé vybavení a rozházené věci.
-
-Barevnost bude tvořit hlavně šedá, vybledlá zelená a studené modré odstíny. Jednotlivé místnosti budou mít rozpoznatelné vybavení, aby se v nich hráč dokázal orientovat.
-
-Před obnovením napájení bude hlavním světlem baterka, doplněná slabým světlem z oken. Po opravě se rozsvítí část stropních světel a jedno může krátce zablikat.
-
-Rozhraní bude obsahovat malý zaměřovací bod, výzvy k interakci, aktuální úkol a informace o sebraných předmětech.
-
-### Zvuková stránka
-
-Použiju zvuky kroků, vrzání dveří, kapající vody, kovových ran a větru za okny. Zvuky rozmístím do prostoru tak, aby hráč vnímal směr, odkud přicházejí.
-
-Výrazným motivem bude nemocniční zvonek s vlastním bateriovým napájením. Ze sousedních místností se budou ozývat zvuky, i když v nich hráč nikoho neuvidí.
-
-Napětí podpoří jemný hluboký zvuk v pozadí a krátké výraznější efekty během vybraných událostí. Celkovou hlasitost půjde upravit v nabídce.
+Ústředním zvukem je pacientský zvonek. Podle jeho směru hráč hledá lůžko. Později ho prostorové kroky, déšť u oken a rozbíhající se generátor vedou přes stejné místo za jiných podmínek. Přepis posledního hovoru nese přesný čas i obě repliky potřebné k řešení.
 
 ## Chystané použité technologie
 
-| Technologie | Plánované využití |
+| Technologie | Využití |
 | --- | --- |
-| Godot | Sestavení mapy, osvětlení, zvuky, kolize, rozhraní a propojení celé hry |
-| GDScript | Pohyb hráče, interakce, postup úkolů a spouštění událostí |
-| Blender | Tvorba modelů prostředí, nábytku a předmětů |
-| Git a GitHub | Ukládání verzí projektu a organizace souborů |
-| Markdown | Zápis dokumentace |
-
-Hru plánuji připravit pro Windows.
-
-Nejprve vytvořím jednoduchý prototyp a zprovozním celý průchod od začátku po konec. Potom doplním podrobnější modely, textury, osvětlení a zvuky.
+| Godot 4, GDScript | Hra pro Windows, pohyb a kolize, světla, zvuk, evidence, laboratorní rozhraní a závěry. |
+| Blender a Python | Modely nábytku, ducha a vyšetřovacích rekvizit. |
+| Python s Pillow, NumPy a SciPy | Tvorba tiskovin a materiálů prostředí, příprava zvuků. |
+| Git a GitHub | Historie projektu, verzování zdrojů a školní dokumentace. |
 
 ## Dvě hypotézy
 
-Po vydání první hratelné verze nechám hru vyzkoušet deset lidí, kteří ji ještě nehráli. Všichni budou hrát stejnou verzi samostatně, se zapnutým zvukem a bez předchozího vysvětlení řešení.
+Test proběhne s deseti lidmi, kteří tuto verzi ještě nehráli. Každý dostane stejnou sestavu hry, zapnutý zvuk a pokyn zjistit, co se stalo na pokoji 104. Může používat všechny nápovědy hry. Pozorovatel změří stopkami čas od začátku ovládání postavy po odchod z budovy včetně času stráveného čtením a vyšetřováním. Zapíše druh zakončení a případnou pomoc zvlášť.
 
-### Hypotéza 1 – hororová atmosféra
+| Hypotéza | Jak ji vyhodnotím |
+| --- | --- |
+| **1. Alespoň 7 z 10 hráčů při prvním průchodu ohodnotí napětí známkou 4 nebo 5 na pětibodové škále.** | Po skončení se zeptám „Jak silné napětí jsi při hraní cítil?“ Jednička znamená žádné napětí, pětka velmi silné. Spočítám odpovědi 4 a 5. |
+| **2. Alespoň 8 z 10 hráčů samostatně odejde s uzavřeným spisem a vlastními slovy vysvětlí jeden rozpor v převozním lístku.** | U každého zapíšu zakončení a odpověď na otázku, co se s lístkem neshodovalo. Uznám například čas posledního volání nebo rozdíl mezi originálem a průklepem. |
 
-**Předpokládám, že alespoň 7 z 10 hráčů ohodnotí napětí při hraní známkou 4 nebo 5 na pětibodové škále.**
+Hypotéza platí při dosažení uvedeného počtu. U druhé se dokončení a vysvětlení počítají společně za každého hráče. Původní říjnová hypotéza sledovala samostatný útěk do deseti minut. Pro verzi s vyšetřováním se čas zaznamenává jako samostatný naměřený údaj. Výsledky lidských testů zatím čekají na vyplnění.
 
-Po hraní položím každému otázku: „Jak silné napětí jsi při hraní cítil?“
-
-Hodnocení bude od 1 – žádné napětí do 5 – velmi silné napětí.
-
-Hypotézu v tomto testu potvrdím, pokud alespoň sedm hráčů vybere hodnotu 4 nebo 5. Při nižším počtu ji vyvrátím.
-
-### Hypotéza 2 – srozumitelnost postupu
-
-**Předpokládám, že alespoň 8 z 10 hráčů dokončí hru při prvním hraní do 10 minut bez pomoci jiné osoby.**
-
-Čas budu měřit od získání ovládání postavy po zobrazení závěrečné obrazovky. Zaznamenám čas, dokončení hry a případnou pomoc jiné osoby. Nápovědy přímo ve hře budou povolené.
-
-Hypotézu v tomto testu potvrdím, pokud podmínku splní alespoň osm hráčů. Při nižším počtu ji vyvrátím.
-
-[Zpět na hlavní stránku projektu](../README.md) · [Kapitola 1 – Základní koncepce](../docs/01-koncepce.md)
+[Kritéria a výsledky](../docs/09-zaver.md)

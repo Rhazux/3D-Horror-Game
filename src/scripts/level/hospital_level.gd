@@ -130,19 +130,30 @@ var exit_sign_light: OmniLight3D
 var exit_sign_mat: StandardMaterial3D
 var notes := {}            # id -> NoteItem
 var _room_ids: Array = []
+var _wall_vertices := PackedVector3Array()
+var _wall_indices := PackedInt32Array()
+var _forward_plus := false
+var _menu_background := false
+var _fog_built := false
 
 
 # ================================================================ stavba
 ## Postupná stavba (aby mohla běžet načítací obrazovka). progress(0..1, text)
 func build_async(progress: Callable, menu_mode: bool = false) -> void:
 	add_to_group("quality_listeners")
+	_menu_background = menu_mode
 	var steps := [
 		["Prostředí", _environment], ["Zdi a podlahy", _shell], ["Okna", _windows], ["Světla", _lights],
 		["Recepce", _lobby], ["Chodba A", _corridor_a], ["Pokoje 103 a 104", _patient_rooms],
 		["Denní místnost", _staff_room], ["Sesterna", _nurse_station], ["Vyšetřovna", _exam_room],
 		["Údržba a kancelář", _janitor_office], ["Oddělení B", _wing_b], ["Operační sál", _or_room],
-		["Márnice", _morgue], ["Technická místnost", _tech_room], ["Venku", _outside], ["Detaily", _decals], ["Vybavení stěn a stropů", _details], ["Odrazy světla", _reflection_probes], ["Přízemní mlha", _fog_volumes],
+		["Márnice", _morgue], ["Technická místnost", _tech_room], ["Venku", _outside], ["Detaily", _decals], ["Vybavení stěn a stropů", _details], ["Odrazy světla", _reflection_probes],
 	]
+	if menu_mode:
+		# Kamera hlavní nabídky stojí na recepci a dívá se chodbou A.
+		var visible_steps := [_environment, _shell, _windows, _lights, _lobby, _corridor_a,
+			_outside, _decals, _details, _reflection_probes]
+		steps = steps.filter(func(step: Array) -> bool: return step[1] in visible_steps)
 	for i in steps.size():
 		progress.call(float(i) / steps.size(), steps[i][0])
 		(steps[i][1] as Callable).call()
@@ -160,6 +171,7 @@ func build(menu_mode: bool = false) -> void:
 
 # ================================================================ prostředí
 func _environment() -> void:
+	_forward_plus = RenderingServer.get_current_rendering_method() == "forward_plus"
 	env = Environment.new()
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(0.004, 0.006, 0.01)
@@ -169,17 +181,14 @@ func _environment() -> void:
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.tonemap_exposure = 1.3
 	env.tonemap_white = 6.0
-	env.ssao_enabled = true
 	env.ssao_radius = 1.2
 	env.ssao_intensity = 2.2
-	env.ssil_enabled = true
 	env.ssil_radius = 3.0
 	env.ssil_intensity = 0.8
 	env.glow_enabled = true
 	env.glow_intensity = 0.7
 	env.glow_bloom = 0.04
 	env.glow_hdr_threshold = 1.1
-	env.volumetric_fog_enabled = true
 	env.volumetric_fog_density = 0.022
 	env.volumetric_fog_albedo = Color(0.75, 0.8, 0.85)
 	env.volumetric_fog_anisotropy = 0.5
@@ -214,7 +223,7 @@ func _environment() -> void:
 	we.environment = env
 	# přizpůsobení oka: v tmě se obraz pomalu „rozkouká“, po rozsvícení oslní
 	var cam_attr := CameraAttributesPractical.new()
-	cam_attr.auto_exposure_enabled = true
+	cam_attr.auto_exposure_enabled = _forward_plus
 	cam_attr.auto_exposure_scale = 0.18
 	cam_attr.auto_exposure_speed = 0.9
 	cam_attr.auto_exposure_min_sensitivity = 100.0
@@ -235,13 +244,22 @@ func _environment() -> void:
 func apply_quality(hq: bool) -> void:
 	if env == null:
 		return
-	env.volumetric_fog_enabled = hq
-	env.ssao_enabled = hq
-	env.ssil_enabled = hq and not GameState.gi
-	env.sdfgi_enabled = GameState.gi
-	env.ssr_enabled = GameState.reflections
+	var gi_active := _forward_plus and GameState.gi
+	env.volumetric_fog_enabled = _forward_plus and hq
+	if env.volumetric_fog_enabled and not _menu_background and not _fog_built:
+		_fog_volumes()
+	env.ssao_enabled = _forward_plus and hq
+	env.ssil_enabled = _forward_plus and hq and not gi_active
+	env.sdfgi_enabled = gi_active
+	env.ssr_enabled = _forward_plus and GameState.reflections
+	# Levnější cesta si zachová lehký studený opar v hloubce chodby.
+	env.fog_enabled = not env.volumetric_fog_enabled
+	env.fog_density = 0.007
+	env.fog_light_color = Color(0.12, 0.17, 0.23)
+	env.fog_light_energy = 0.34
+	get_viewport().msaa_3d = Viewport.MSAA_4X if hq else Viewport.MSAA_DISABLED
 	# s globálním osvětlením je umělé „okolní“ světlo nižší – tmu dělá skutečný odraz světla
-	env.ambient_light_energy = 0.22 if GameState.gi else 0.38
+	env.ambient_light_energy = 0.22 if gi_active else 0.38
 	env.adjustment_brightness = GameState.brightness
 	for p in _probes:
 		p.visible = GameState.reflections
@@ -338,6 +356,15 @@ func _shell() -> void:
 				i2 += 1
 			_run("x", z, x0 + i * CELL, x0 + i2 * CELL, a, b)
 			i = i2
+	# Jedna síť ze skutečně neprůhledných částí zdí. Otvory zůstávají průhledné
+	# i po otevření dveří a výhled skrz okna nevyžaduje žádná pravidla pro místnosti.
+	var shell_occluder := ArrayOccluder3D.new()
+	shell_occluder.set_arrays(_wall_vertices, _wall_indices)
+	var instance := OccluderInstance3D.new()
+	instance.name = "StenyOkluze"
+	instance.occluder = shell_occluder
+	add_child(instance)
+	get_viewport().use_occlusion_culling = true
 	_doors()
 
 
@@ -417,6 +444,17 @@ func _wall_piece(a: Vector2, dir: Vector2, along_x: bool, s: float, e: float, y0
 	var l := e - s
 	var mid := a + dir * ((s + e) * 0.5)
 	var h := y1 - y0
+	# O centimetr menší obrys uvnitř zdi chrání tenké hrany a rámy dveří.
+	var inset := 0.01
+	if e - s > 2.0 * inset and h > 2.0 * inset:
+		var start := a + dir * (s + inset)
+		var end := a + dir * (e - inset)
+		var base := _wall_vertices.size()
+		_wall_vertices.append_array(PackedVector3Array([
+			Vector3(start.x, y0 + inset, start.y), Vector3(end.x, y0 + inset, end.y),
+			Vector3(end.x, y1 - inset, end.y), Vector3(start.x, y1 - inset, start.y)]))
+		for index: int in [0, 1, 2, 0, 2, 3, 2, 1, 0, 3, 2, 0]:
+			_wall_indices.append(base + index)
 	var half := T * 0.5
 	for side in 2:
 		var off := -half * 0.5 if side == 0 else half * 0.5
@@ -772,7 +810,7 @@ func _patient_rooms() -> void:
 	_curtain(Vector3(-0.4, 0, -6.85), Vector3(-0.4, 0, -5.0), 1.0)
 	_curtain(Vector3(-2.8, 0, 0.45), Vector3(-1.6, 0, 0.45), 2.0)
 	_note("chart", Vector3(-1.55, 0.705, -1.4), 80, "Karta pacienta – pokoj 104",
-		"Pacient: Josef Novák, 81 let\nPokoj: 104, lůžko 1 (u okna)\n\nPřijat: 2. 11.\n\nPozn. sestry:\nPacient opakovaně zvoní i v noci.\nZvonek byl odpojen od sítě,\nmá ale vlastní baterii.\n\nÚMRTÍ: 13. 11. ve 3:17\nPříčina: selhání srdce.\nPacient zvonil 40 minut. Nikdo nepřišel.\n\n(rukou připsáno)\nLůžko je prázdné. Kdo tedy zvoní?")
+		"Pacient: Josef Novák, 81 let\nPokoj 104, lůžko u okna\nPřijat 2. listopadu\n\nVýpis z uzavřeného spisu\n13. listopadu, 03:17\nPříčina uvedená v prvotním hlášení: selhání srdce.\n\nPoslední žádost pacienta, zapsaná při příjmu: „Až pro mě přijde dcera, dejte jí tu obálku.“\n\nTelefon pokoje sdílí hodiny s ústřednou.")
 	_papers(Vector3(0.5, 0, -2.0), 4, 1.0, 41)
 	drip_positions.append(Vector3(-0.2, 2.95, -6.4))
 	# --- pokoj 103
@@ -787,7 +825,7 @@ func _patient_rooms() -> void:
 	wheelchair103 = Props.spawn(self, "wheelchair", Vector3(2.6, 0, -15.8), -20)
 	_curtain(Vector3(-2.8, 0, -12.9), Vector3(-1.2, 0, -12.9), 3.0)
 	_note("diary103", Vector3(-2.59, 0.755, -14.2), 100, "Útržek z deníku pacienta (pokoj 103)",
-		"12. listopadu\n\nPan Novák od vedle zase celou noc zvonil.\nSestra Horáková říkala, že to dělá schválně,\nať si nevšímáme.\n\n13. listopadu\n\nVe tři ráno zvonění najednou přestalo.\nRáno ho odvezli dolů na patologii.\n\nV noci jsem slyšel, jak zvonek zazvonil znovu.\nNa pokoji 104 už přitom nikdo neležel.")
+		"12. listopadu\n\nPán odvedle si ode mě půjčil tužku. Prý celý život pouštěl lidi do práce a dneska si ještě vzpomíná, kdo kterou noc nepřišel.\n\n13. listopadu\n\nPo třetí zvonili. Na chodbě jsem slyšel jen jedny boty. Vozík na převoz má uražené kolečko, jeho rachot poznám i přes zavřené dveře. Ten jsem neslyšel.")
 	_papers(Vector3(1.0, 0, -12.5), 4, 1.0, 42)
 
 
@@ -833,8 +871,8 @@ func _staff_room() -> void:
 	Props.spawn(self, "locker_bank", Vector3(-3.0 + WB + 0.25, 0, -24.4), 90)
 	Props.spawn(self, "radiator", Vector3(-2.88, 0, -21.5), 90)
 	Props.spawn(self, "wall_clock", Vector3(2.0, 2.35, -17.11), 180, false)
-	_note("diary_nurse", Vector3(0.75, 0.762, -21.6), 20, "Deník sestry M. Horákové",
-		"13. 11. – noční služba\n\nNovák zase zvonil. Já už nemohla.\nZavřela jsem se tady a pustila si rádio.\n\nKdyž jsem ve 3:20 přišla na 104, bylo pozdě.\n\nPrimář to celé zametl pod koberec.\nKód od vyšetřovny jsme pak nastavili\nna čas, kdy jsme ho ztratili.\nAť si to každý den připomínáme.\n\nOd té doby to zvoní. Každou noc.")
+	_note("diary_nurse", Vector3(0.75, 0.762, -21.6), 20, "Deník sestry Evy Malé",
+		"13. listopadu\n\nVe tři ráno jsem zkoušela nové spojení ze sálu. Slova jsem četla nahlas, dokud se mi ze strojovny neozval Pavel. Celé to nahrával dispečink.\n\nKdyž se mě pak ptali na podpis pod převozem, ukázali mi jen vrchní list. Kdo má ten druhý?\n\nKód do vyšetřovny jsme nastavili na čas posledního volání. Čtyři číslice.\n\nEva")
 	_papers(Vector3(1.5, 0, -23.5), 3, 0.7, 51)
 
 
@@ -852,7 +890,7 @@ func _nurse_station() -> void:
 	Props.spawn(self, "wall_clock", Vector3(7.61, 2.35, -3.0), 90, false)
 	Props.spawn(self, "whiteboard", Vector3(7.61, 1.55, 1.9), 90, false)
 	Props.spawn(self, "radiator", Vector3(13.88, 0, 2.5), -90)
-	Geo.label(self, "ROZPIS SLUŽEB – LISTOPAD\nPo  M. Horáková\nÚt  J. Kříž\nSt  M. Horáková\nČt  ???\n\nPOKOJ 104 – ZVONEK ZASE ZVONÍ!\nlůžko 1 je přece prázdné...",
+	Geo.label(self, "ROZPIS SLUŽEB – LISTOPAD\nPo  E. Malá\nÚt  J. Kříž\nSt  E. Malá\nČt  ???\n\nPOKOJ 104 – ZVONEK ZASE ZVONÍ!\nlůžko 1 je přece prázdné...",
 		Vector3(7.65, 1.58, 1.9), Vector3(0, 90, 0), 30, 0.0016, Color(0.1, 0.18, 0.55))
 	_sign("VYŠETŘOVNA", Vector3(11.0, 2.45, -4.88), 0, 0.9)
 	fuse_box = FuseBox.new()
@@ -861,7 +899,7 @@ func _nurse_station() -> void:
 	add_child(fuse_box)
 	Geo.sign_plate(self, "ROZVADĚČ", Vector3(13.88, 2.05, -2.4), -90, 0.5, 0.12, Color(0.85, 0.7, 0.1), Color(0.1, 0.1, 0.1), 48)
 	_note("note", Vector3(10.75, 0.752, 3.3), 165, "Vzkaz pro noční službu",
-		"Pro noční službu:\n\nRozvaděč u okna zase vyhodil pojistku.\nBez proudu nejdou otevřít ani vstupní dveře!\n\nNáhradní pojistky jsou ve VYŠETŘOVNĚ\n– plechová krabička na skříňce u zdi.\n\nKód na dveřích vyšetřovny je pořád stejný.\nČas, na který nikdo z nás nezapomene.\n(4 číslice, HHMM)\n\n– sestra M. H.")
+		"Pro noční službu:\n\nRozvaděč u okna zase vyhodil pojistku.\nBez proudu nejdou otevřít ani vstupní dveře!\n\nNáhradní pojistky jsou ve VYŠETŘOVNĚ\n– plechová krabička na skříňce u zdi.\n\nKód na dveřích vyšetřovny je pořád stejný.\nČas, na který nikdo z nás nezapomene.\n(4 číslice, HHMM)\n\n– sestra E. M.")
 	_papers(Vector3(10.0, 0, 0.5), 5, 1.2, 61)
 
 
@@ -900,7 +938,7 @@ func _janitor_office() -> void:
 	Props.spawn(self, "cardboard_box", Vector3(8.15, 0.37, -16.48), 20, true)
 	_pickup("cutters", "bolt_cutters", Vector3(10.13, 0.556, -15.6), 0, 1.0)
 	_note("janitor", Vector3(9.15, 0.988, -12.37), 180, "Lísteček na regálu",
-		"Kleště beru s sebou na B,\nten řetěz na dveřích je stejně k ničemu.\n\nKlíč od technické místnosti\nnechávám na patologii u pitevního stolu,\ntam ho nikdo nehledá.\n\n– Franta, údržba")
+		"Kleště beru s sebou na B,\nten řetěz na dveřích je stejně k ničemu.\n\nKlíč od technické místnosti\nnechávám na patologii u pitevního stolu,\ntam ho nikdo nehledá.\n\n– Pavel Král, údržba")
 	# kancelář primáře (x 7.5..14, z -26..-17)
 	Props.spawn(self, "desk", Vector3(11.5, 0, -26.0 + WB + 0.37), 0)
 	Props.spawn(self, "office_chair", Vector3(11.5, 0, -24.55), 180)
@@ -925,7 +963,7 @@ func _janitor_office() -> void:
 	phone.rotation_degrees.y = 15
 	add_child(phone)
 	_note("report", Vector3(11.4, 0.752, -25.35), 5, "Interní zpráva primáře (DŮVĚRNÉ)",
-		"Věc: úmrtí pacienta J. Nováka, pokoj 104\n\nPacient zemřel 13. 11. ve 3:17.\nZáznam o zvonění pacienta z dokumentace\nODSTRANIT.\n\nSestra M. H. bude převedena.\nPokoj 104 zůstane prázdný.\n\nPozn.: údržba hlásí, že zvonek na 104\nzvoní i po odpojení. Řešit nebudeme.\n\nOddělení se k 1. 12. uzavírá.")
+		"Kancelář primáře\nEvidence průpisů\n\nBílé listy patří na recepci. Modré zůstávají tady, pod savákem na pravé straně stolu.\n\nPokud se originál a průpis liší, archivujte oba.\n\nOddělení B bude od 1. prosince uzavřeno. V. Havel")
 
 
 # ================================================================ oddělení B
@@ -959,7 +997,7 @@ func _wing_b() -> void:
 	Props.spawn(self, "desk_lamp", Vector3(19.3, 0.75, 7.95), 200, false)
 	Props.spawn(self, "cardboard_box", Vector3(19.4, 0, 3.6), 15)
 	_note("records", Vector3(18.6, 0.752, 7.75), 190, "Spis: Novák Josef, nar. 1931",
-		"Diagnóza: srdeční selhání\nPokoj 104, lůžko 1\n\nZáznamy z noci 12./13. 11. CHYBÍ.\n\nNa okraji tužkou:\n\"Zvonil 40 minut. Ve 3:17 přestal.\nNikdo nepřišel. Teď chodí on za námi.\"")
+		"Lůžko 104, oddělení A.\n\nPůvodní závěr převzatý z příjmové knihy: srdeční selhání. Běžný archiv už další listy neobsahuje.\n\nTužkou na obalu: „Složky B mají vlastní číslování. Zásuvka sedmnáct má štítek otočený dozadu.“")
 	_papers(Vector3(17.5, 0, 6.0), 7, 1.0, 83)
 	# sklad (x 14..21, z 11.5..18)
 	Props.spawn(self, "janitor_shelf", Vector3(14.0 + WB + 0.2, 0, 14.0), 90)
@@ -1115,7 +1153,8 @@ func lightning_flash(strength: float = 1.0) -> void:
 
 ## Odrazové sondy – každá místnost si jednou „vyfotí“ své okolí pro odrazy v kovu a dlaždicích.
 func _reflection_probes() -> void:
-	for id: String in ROOMS:
+	var room_ids := ["lobby", "corrA"] if _menu_background else ROOMS.keys()
+	for id: String in room_ids:
 		var r: Array = ROOMS[id]
 		var rp := ReflectionProbe.new()
 		rp.size = Vector3(r[2] - r[0], H, r[3] - r[1])
@@ -1127,12 +1166,23 @@ func _reflection_probes() -> void:
 		rp.update_mode = ReflectionProbe.UPDATE_ONCE
 		rp.intensity = 0.7
 		rp.max_distance = 30.0
+		rp.visible = GameState.reflections
 		add_child(rp)
 		_probes.append(rp)
 
 
 ## Přízemní mlha – v márnici chlad od chladicích boxů, na zavalené chodbě prach.
 func _fog_volumes() -> void:
+	_fog_built = true
+	# Všechny místnosti používají stejnou jemnou strukturu mlhy.
+	var noise := NoiseTexture3D.new()
+	var field := FastNoiseLite.new()
+	field.frequency = 0.08
+	noise.noise = field
+	noise.width = 64
+	noise.height = 32
+	noise.depth = 64
+	noise.seamless = true
 	for f: Array in [["morgue", 0.05, 0.55, Color(0.75, 0.82, 0.9)], ["corrB", 0.03, 0.5, Color(0.8, 0.78, 0.72)], ["tech", 0.025, 0.9, Color(0.7, 0.68, 0.62)], ["storage", 0.03, 0.7, Color(0.78, 0.76, 0.7)]]:
 		var r: Array = ROOMS[f[0]]
 		var fv := FogVolume.new()
@@ -1143,22 +1193,14 @@ func _fog_volumes() -> void:
 		m.density = f[1]
 		m.albedo = f[3]
 		m.edge_fade = 0.6
-		var nt := NoiseTexture3D.new()
-		var fn := FastNoiseLite.new()
-		fn.frequency = 0.08
-		nt.noise = fn
-		nt.width = 64
-		nt.height = 32
-		nt.depth = 64
-		nt.seamless = true
-		m.density_texture = nt
+		m.density_texture = noise
 		fv.material = m
 		add_child(fv)
 
 
 func _details() -> void:
 	var d := LevelDetails.new(self)
-	d.run()
+	d.run(["lobby", "corrA"] if _menu_background else ROOMS.keys())
 	print("Detaily: vloženo %d, přeskočeno (nevešlo se) %d" % [d.placed, d.skipped])
 
 

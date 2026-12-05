@@ -44,6 +44,8 @@ func _ready() -> void:
 	level.exit_sign_mat.emission_energy_multiplier = 3.0
 	_build_ui()
 	_make_dust()
+	add_to_group("settings_listeners")
+	apply_settings()
 	_ghost = Ghost.new()
 	add_child(_ghost)
 	_music = AudioStreamPlayer.new()
@@ -78,7 +80,7 @@ func _process(delta: float) -> void:
 		if _ghost_t <= 0.0:
 			_ghost_t = randf_range(22.0, 38.0)
 			_ghost_peek()
-	if _dust:
+	if _dust and _dust.visible:
 		_dust.global_position = cam.global_position - cam.global_transform.basis.z * 2.0
 	if _title:
 		_glitch -= delta
@@ -89,9 +91,18 @@ func _process(delta: float) -> void:
 
 
 ## Prach poletující ve světle baterky.
+func apply_settings() -> void:
+	if _dust:
+		_dust.emitting = GameState.dust
+		_dust.visible = GameState.dust
+
+
 func _make_dust() -> void:
 	_dust = GPUParticles3D.new()
-	_dust.amount = 180
+	_dust.amount = 120
+	_dust.fixed_fps = 20
+	_dust.emitting = GameState.dust
+	_dust.visible = GameState.dust
 	_dust.lifetime = 9.0
 	_dust.preprocess = 9.0
 	_dust.local_coords = false
@@ -193,7 +204,7 @@ func _build_ui() -> void:
 	col.position = Vector2(110, 140)
 	col.add_theme_constant_override("separation", 4)
 	_root.add_child(col)
-	var pre := UITheme.label("EXPLORE", 30, Color(0.7, 0.2, 0.16))
+	var pre := UITheme.label("EXPLORE   /   POSLEDNÍ SLUŽBA", 30, Color(0.7, 0.2, 0.16))
 	pre.add_theme_font_override("font", load(UITheme.FONT_TITLE))
 	col.add_child(pre)
 	var title_box := Control.new()
@@ -206,7 +217,7 @@ func _build_ui() -> void:
 	_title = UITheme.title_label("ABANDONED\nHOSPITAL", 108, Color(0.86, 0.86, 0.82))
 	_title.add_theme_constant_override("line_spacing", -22)
 	title_box.add_child(_title)
-	var tag := UITheme.label("Pan Novák z pokoje 104 zvonil čtyřicet minut. Nikdo nepřišel.", 19, Color(0.62, 0.6, 0.56))
+	var tag := UITheme.label("03:10 podle lístku odvezli pacienta. Ve 03:17 ještě volal z lůžka.", 19, Color(0.62, 0.6, 0.56))
 	col.add_child(tag)
 	var line := ColorRect.new()
 	line.color = Color(0.7, 0.16, 0.12, 0.85)
@@ -218,7 +229,7 @@ func _build_ui() -> void:
 	_menu = VBoxContainer.new()
 	_menu.add_theme_constant_override("separation", 4)
 	col.add_child(_menu)
-	_menu.add_child(UITheme.button("Hrát", _start))
+	_menu.add_child(UITheme.button("Otevřít případ 104", _start))
 	_menu.add_child(UITheme.button("Nastavení", func() -> void: _show_side(SettingsPanel.new())))
 	_menu.add_child(UITheme.button("Jas", func() -> void: add_child(CalibrationScreen.new())))
 	_menu.add_child(UITheme.button("Autoři", func() -> void: _show_side(_credits_panel())))
@@ -262,7 +273,7 @@ func _credits_panel() -> Control:
 	vb.add_child(UITheme.title_label("AUTOŘI", 40))
 	for line: Array in [["Hra, design, programování", "Daniel Verner"], ["3D modely", "Blender (skript hospital_props.py)"],
 			["Textury, zvuky a hudba", "vlastní procedurální tvorba"], ["Engine", "Godot Engine (MIT)"],
-			["Fonty", "Liberation Fonts (SIL OFL 1.1)"], ["Škola", "VOŠ, SPŠ a SOŠ Varnsdorf, předmět PHR"]]:
+			["Fonty", "Liberation Sans, Mono a Narrow"], ["Škola", "VOŠ, SPŠ a SOŠ Varnsdorf, předmět PHR"]]:
 		var h := UITheme.label(line[0], 15, UITheme.TEXT_DIM)
 		vb.add_child(h)
 		var v := UITheme.label(line[1], 21)

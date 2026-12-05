@@ -64,8 +64,18 @@ func _ready() -> void:
 	_light.distance_fade_enabled = true
 	_light.distance_fade_begin = 28.0
 	_light.distance_fade_length = 6.0
+	_light.distance_fade_shadow = 13.0
 	_light.visible = false
 	add_child(_light)
+	if not hanging:
+		_make_halo()
+	if broken or hanging:
+		_make_sparks()
+	apply_quality(GameState.high_quality)
+	set_process(false)
+
+
+func _make_halo() -> void:
 	# jemná záře kolem difuzoru – ve mlze vypadá jako opar kolem zářivky
 	_halo = MeshInstance3D.new()
 	var q := QuadMesh.new()
@@ -84,11 +94,9 @@ func _ready() -> void:
 	_halo.material_override = hm
 	_halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_halo.visible = false
-	if not hanging:
-		add_child(_halo)
-	if broken or hanging:
-		_make_sparks()
-	apply_quality(GameState.high_quality)
+	_halo.visibility_range_end = 25.0
+	_halo.visibility_range_end_margin = 3.0
+	add_child(_halo)
 
 
 static var _halo_tex: Texture2D
@@ -114,6 +122,8 @@ static func _halo_texture() -> Texture2D:
 ## Jiskry z utrženého / rozbitého svítidla (po obnovení proudu občas zajiskří).
 func _make_sparks() -> void:
 	_sparks = GPUParticles3D.new()
+	_sparks.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_sparks.fixed_fps = 30
 	_sparks.amount = 28
 	_sparks.lifetime = 0.9
 	_sparks.one_shot = true
@@ -136,7 +146,9 @@ func _make_sparks() -> void:
 	var crt := GradientTexture1D.new()
 	crt.gradient = cr
 	pm.color_ramp = crt
-	pm.collision_mode = ParticleProcessMaterial.COLLISION_RIGID
+	var use_gpu_collision := RenderingServer.get_current_rendering_method() == "forward_plus"
+	if use_gpu_collision:
+		pm.collision_mode = ParticleProcessMaterial.COLLISION_RIGID
 	pm.collision_friction = 0.4
 	pm.collision_bounce = 0.35
 	_sparks.process_material = pm
@@ -153,10 +165,11 @@ func _make_sparks() -> void:
 	_sparks.draw_pass_1 = mesh
 	_sparks.visibility_aabb = AABB(Vector3(-2, -4, -2), Vector3(4, 4.5, 4))
 	add_child(_sparks)
-	var col := GPUParticlesCollisionBox3D.new()
-	col.size = Vector3(6, 0.2, 6)
-	col.position = Vector3(0, -H_FLOOR - 0.1, 0)
-	add_child(col)
+	if use_gpu_collision:
+		var col := GPUParticlesCollisionBox3D.new()
+		col.size = Vector3(6, 0.2, 6)
+		col.position = Vector3(0, -H_FLOOR - 0.1, 0)
+		add_child(col)
 	_spark_light = OmniLight3D.new()
 	_spark_light.light_color = Color(1.0, 0.72, 0.4)
 	_spark_light.omni_range = 4.0
@@ -171,6 +184,9 @@ const H_FLOOR := 3.0
 
 func spark() -> void:
 	if _sparks == null or not is_inside_tree():
+		return
+	var camera := get_viewport().get_camera_3d()
+	if camera == null or camera.global_position.distance_squared_to(global_position) > 32.0 * 32.0:
 		return
 	_sparks.restart()
 	_sparks.emitting = true
@@ -217,6 +233,7 @@ func power_on(delay: float = 0.0) -> void:
 	if delay > 0.0:
 		await get_tree().create_timer(delay).timeout
 	_powered = true
+	set_process(_sparks != null or flicker)
 	if broken:
 		spark()
 		GameState.play_3d("light_pop", global_position, -6.0)
@@ -251,6 +268,7 @@ func kill() -> void:
 	GameState.play_3d("light_pop", global_position, 0.0)
 	if _sparks == null:
 		_make_sparks()
+	set_process(_powered)
 	spark()
 	set_level(1.6)
 	await get_tree().create_timer(0.06).timeout

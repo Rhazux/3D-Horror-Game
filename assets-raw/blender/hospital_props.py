@@ -2290,4 +2290,5 @@ def main():
     return ok, failed
 
 
-RESULT = main()
+if __name__ == "__main__":
+    RESULT = main()

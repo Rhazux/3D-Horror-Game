@@ -8,19 +8,13 @@
 
 ## Marketingový úvodník
 
-Nemocnice je už dávno zavřená. Přesto se z jejího opuštěného oddělení ozývá zvonek pro přivolání sestry. Vstoupíš dovnitř, abys zjistil, odkud zvuk přichází. Dveře se za tebou zavřou a jejich ovládání přestane reagovat.
-
-S baterkou v ruce prozkoumej prázdné místnosti, najdi potřebné předměty a obnov napájení dveří. Pozorně sleduj své okolí. Ze sousedního pokoje se ozývají kroky a některé věci při návratu nejsou tam, kde původně byly.
-
-Najdi cestu ven z oddělení, které možná není tak opuštěné, jak se zdá.
+V záznamech nemocnice se neshodují dva časy. Recepce uvádí převoz pacienta v 03:10, ale jeho lůžko volalo do sesterny ještě v 03:17. Kterou verzi někdo připravil pro ty, kteří přijdou až po něm?
 
 ## Hrubý popis a pointa hry
 
-Krátká 3D hororová hra z pohledu první osoby pro jednoho hráče. Hra je zaměřená na průzkum prostředí, hledání předmětů a budování napětí. Hráč se ocitne uvnitř opuštěné nemocnice. Kvůli nefunkčnímu elektrickému pohonu vstupních dveří musí obnovit jejich napájení, aby se dostal ven.
+V kapitole Poslední služba požádá Novákova rodina hráče o prověření případu před předáním úmrtního spisu. Do nemocnice si přinese baterku a odběrovou sadu. Oprava napájení mu zpřístupňuje další důkazy i cestu ven. Analýza porovnává dva herní vzorky se čtyřmi osobními kartami. Čtyři otázky ve spise vedou od rozporné dokumentace k rekonstrukci jednání lidí. Pachatele hráč označí na terminálu a může si vybrat, zda z nemocnice vynese podepsaný spis.
 
-Předpokládaná délka prvního hraní je přibližně **5–10 minut** (verze 2).
-
-Pointou je zvonek na pokoji 104: zvoní z lůžka, na kterém už nikdo neleží. Hráč nikdy nikoho neuvidí – napětí stojí jen na zvucích, světle a drobných změnách prostředí.
+Jsou zde dvě různě dlouhé trasy: útěk s otevřeným spisem a úplné vyšetření zakončené odchodem. Dobu obou tras určí měření s novými hráči.
 
 ## Úvodní studie (proveditelnost, zdroje, technologie)
 
@@ -35,11 +29,11 @@ Pointou je zvonek na pokoji 104: zvoní z lůžka, na kterém už nikdo neleží
 | Platforma | PC – Windows | cílová platforma podle zadání |
 | Verzování | Git + GitHub | podle pokynů předmětu |
 
-**Rozsah:** mapa má čtyři malé propojené prostory, což je pro jednoho autora a jeden školní rok zvládnutelné. Hlavní riziko (tvorba velkého množství 3D obsahu) je vyřešeno skriptovaným modelováním a procedurálními texturami.
+**Rozsah.** První prototyp používal čtyři propojené prostory. Beta rozšířila únik o oddělení B a kapitola Poslední služba využívá obě oddělení při sběru důkazů.
 
 ## Prostředí a velikost mapy
 
-Ve verzi 1 (Alpha) měla mapa čtyři prostory. Ve **verzi 2 (Beta)** je rozšířená zhruba **třikrát**: má 15 místností a asi 1000 m², a herní doba se tím prodloužila na 5–10 minut.
+Mapa tvoří patnáct pojmenovaných prostorů včetně chodeb.
 
 | Část | Místnosti |
 |---|---|
@@ -54,13 +48,14 @@ Oddělení B je na začátku zamčené řetězem. Schodiště je zatopené a nou
 
 ```
 src/
-├── project.godot              # nastavení projektu, ovládání (WASD, E, F, Esc)
+├── project.godot              # nastavení projektu, ovládání (WASD, J, E, F, Esc)
 ├── scenes/
 │   ├── main_menu.tscn         # hlavní menu (3D pozadí)
 │   └── game.tscn              # samotná hra
 ├── scripts/
 │   ├── autoload/game_state.gd # globální stav: příznaky, inventář, nastavení, zvuk, přechody
 │   ├── level/                 # stavba mapy (zdi, okna, světla, rozmístění modelů)
+│   ├── investigation/         # spis případu, zápisník a laboratorní terminál
 │   ├── player/player.gd       # pohyb, baterka, interakce
 │   ├── interact/              # dveře, vstupní dveře, předměty, poznámky, rozvaděč, zvonek
 │   ├── events/                # režisér událostí, ambientní zvuky, spouštěcí zóny, okluze zvuku

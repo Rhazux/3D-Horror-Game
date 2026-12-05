@@ -39,16 +39,16 @@ func interact(player: Node) -> void:
 	if player is Player:
 		(player as Player).shake(0.25, 0.35)
 	GameState.play_3d("generator_pull", global_position + Vector3(-0.35, 0.6, 0.4), 0.0, randf_range(0.95, 1.05))
-	await get_tree().create_timer(0.55).timeout
+	await get_tree().create_timer(0.55, false).timeout
 	if attempts < 3:
 		GameState.play_3d("generator_sputter", global_position + Vector3(0, 0.6, 0), 0.0, 1.0 + attempts * 0.05)
 		GameState.show_message("Motor zakašlal a zhasl. Zkus to znovu." if attempts == 1 else "Skoro to chytlo...")
 		failed_attempt.emit(attempts)
-		await get_tree().create_timer(1.2).timeout
+		await get_tree().create_timer(1.2, false).timeout
 		_busy = false
 		return
 	GameState.play_3d("generator_start", global_position + Vector3(0, 0.6, 0), 2.0)
-	await get_tree().create_timer(1.6).timeout
+	await get_tree().create_timer(1.6, false).timeout
 	running = true
 	_loop = AudioStreamPlayer3D.new()
 	_loop.stream = GameState.loop_stream("generator_loop")

@@ -9,4 +9,4 @@
 | Hypotéza | Kritérium | Výsledek |
 |---|---|---|
 | 1 – hororová atmosféra | alespoň 7 z 10 hráčů ohodnotí napětí známkou 4 nebo 5 | čeká na testování |
-| 2 – srozumitelnost postupu | alespoň 8 z 10 hráčů dokončí hru do 10 minut bez pomoci | čeká na testování (čas se zapisuje do `playtests.csv`) |
+| 2 – srozumitelnost postupu | alespoň 8 z 10 hráčů samostatně odnese uzavřený spis a vysvětlí jeden rozpor v převozním lístku | čeká na testování |

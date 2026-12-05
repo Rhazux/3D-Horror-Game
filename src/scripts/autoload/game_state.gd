@@ -40,6 +40,7 @@ var flags := {}
 var inventory: Array[String] = []
 var play_time := 0.0
 var timing := false
+var reading_case := false
 var objective := ""
 
 var _sound_cache := {}
@@ -56,7 +57,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if timing and not get_tree().paused:
+	if timing and (not get_tree().paused or reading_case):
 		play_time += delta
 
 
@@ -66,6 +67,7 @@ func reset_run() -> void:
 	inventory.clear()
 	play_time = 0.0
 	timing = false
+	reading_case = false
 	objective = ""
 
 
@@ -114,7 +116,7 @@ func format_time(t: float) -> String:
 	return "%d:%02d" % [floori(s / 60.0), s % 60]
 
 
-## Zapíše výsledek průchodu do user://playtests.csv (pro ověření hypotézy 2).
+## Čas zahrnuje čtení spisu a laboratorní práci i při pozastaveném světě.
 func record_result(completed: bool) -> void:
 	var exists := FileAccess.file_exists(RESULTS_PATH)
 	var f := FileAccess.open(RESULTS_PATH, FileAccess.READ_WRITE if exists else FileAccess.WRITE)

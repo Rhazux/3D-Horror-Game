@@ -29,16 +29,19 @@ func _ready() -> void:
 	_root.add_child(_box)
 
 
-func show_end() -> void:
+func show_end(solved: bool) -> void:
 	await GameState.fade_to(1.0, 2.5).finished
 	_root.visible = true
 	_root.modulate.a = 0.0
 	for c in _box.get_children():
 		c.queue_free()
-	var t := UITheme.title_label("DOSTAL SES VEN... ?", 80, Color(0.88, 0.88, 0.84))
+	var t := UITheme.title_label("SPIS 104 UZAVŘEN" if solved else "OTEVŘENÝ PŘÍPAD", 74, Color(0.88, 0.88, 0.84))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_box.add_child(t)
-	var s := UITheme.label("Pan Novák zvonil čtyřicet minut. Nikdo nepřišel. Teď už zvoní jen pro tebe.", 22, UITheme.TEXT_DIM)
+	var epilogue := "Za dveřmi ještě jednou zaslechneš zvonek. Rodina dostane původní zprávu a ve spise zůstane jediná věta: selhání srdce."
+	if solved:
+		epilogue = "V 06:12 předáváš dceři Josefa Nováka obálku, kterou měl její otec ráno odnést komisi. Čte poslední řádek dvakrát. „Tohle je jeho podpis.“ Poprvé za celou noc je na lince 104 ticho."
+	var s := UITheme.label(epilogue, 23, UITheme.TEXT_DIM)
 	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	s.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_box.add_child(s)
@@ -66,7 +69,8 @@ func show_end() -> void:
 	_music.volume_db = -4.0
 	add_child(_music)
 	_music.play()
-	GameState.play_2d("nurse_bell", -18.0)
+	if not solved:
+		GameState.play_2d("nurse_bell", -18.0)
 	var tw := create_tween()
 	tw.tween_property(_root, "modulate:a", 1.0, 2.0)
 	await tw.finished

@@ -1,6 +1,6 @@
 # Explore Abandoned Hospital
 
-Krátká 3D hororová hra z pohledu první osoby, odehrávající se uvnitř opuštěné nemocnice.
+Český detektivní horor z pohledu první osoby. V nemocnici sv. Anny někdo přepsal příběh poslední noci na pokoji 104. Obnov napájení budovy a zjisti, kdo chtěl, aby se převoznímu lístku věřilo víc než pacientovi.
 
 ![Hlavní menu hry](docs/images/menu.png)
 
@@ -34,23 +34,28 @@ Krátká 3D hororová hra z pohledu první osoby, odehrávající se uvnitř opu
 | Autor | Daniel Verner |
 | Rok | 2026 |
 | Škola | VOŠ, SPŠ a SOŠ Varnsdorf |
-| Žánr | Atmosférický horor z pohledu první osoby |
+| Žánr | Detektivní horor z pohledu první osoby |
 | Počet hráčů | Jeden hráč |
 | Cílová platforma | PC – Windows |
-| Stav projektu | Fáze 3 – obsah a audiovizuál (v0.6-beta) |
+| Stav projektu | Kapitola Poslední služba (v0.7-beta) |
 | Licence | MIT |
 
 ## Popis hry
 
-Nemocnice sv. Anny je už dávno zavřená, přesto se z jejího oddělení ozývá zvonek pro přivolání sestry. Hráč vstoupí dovnitř, dveře se za ním zabouchnou a jejich ovládání přestane reagovat.
+Na recepci leží lístek, podle něhož Josef Novák v 03:10 opustil pokoj 104. Ústředna z jeho pokoje zaznamenala hovor ještě v 03:17. Rodina má ráno převzít úmrtní spis. Na její žádost strávíš v nemocnici jednu noc, abys zjistil, co se tehdy stalo.
 
-S baterkou v ruce prochází dvě opuštěná oddělení: 15 místností včetně operačního sálu a márnice. Hledá klíče, luští kód, obnovuje proud a nakonec musí nastartovat záložní generátor. Z poznámek postupně skládá příběh pana Nováka z pokoje 104, který zemřel ve 3:17, protože na jeho zvonění nikdo nepřišel. Atmosféru tvoří tma, prostorové zvuky, duch s procedurálními animacemi, propracované jumpscary a závěrečná honička. Délka prvního hraní je přibližně 5–10 minut.
+Baterkou prohledáváš dvě oddělení. Za chodu opravuješ proud, sbíráš listiny a vlastní sadou odebíráš dva vzorky krve. Po nahození jističe v sesterně na laboratorním terminálu porovnáš jejich fiktivní profily s kartotékou čtyř lidí. V zápisníku spojíš vždy dva důkazy, které dokládají společný závěr. Případ můžeš podepsat, až když dokážeš vysvětlit poslední místo oběti, původ převozního lístku, motiv a alibi noční směny.
+
+Po zprovoznění východu lze odejít s podepsaným případem nebo vědomě ukončit pátrání s otevřeným spisem. Slepé první průchody nové verze s hráči teprve určí běžnou délku vyšetřování.
 
 | | |
 |---|---|
+| ![Zápisník případu](docs/images/zapisnik_pripadu.png) | ![Porovnání vzorků na terminálu](docs/images/terminal_vzorky.png) |
 | ![Pokoj 104](docs/images/pokoj104_klic.png) | ![Chodba](docs/images/chodba.png) |
 | ![Duch](docs/images/duch.png) | ![Márnice](docs/images/marnice.png) |
 | ![Operační sál](docs/images/operacni_sal.png) | ![Mapa shora](docs/images/mapa_shora.png) |
+
+![Laboratorní stanice v noční nemocnici](docs/images/laborator_v_noci.png)
 
 ## Ovládání
 
@@ -59,23 +64,22 @@ S baterkou v ruce prochází dvě opuštěná oddělení: 15 místností včetn�
 | W, A, S, D | Pohyb |
 | Shift | Běh |
 | Myš | Rozhlížení |
-| E | Interakce s předměty, dveřmi a zařízeními |
+| E | Prohlédnout důkaz, odebrat vzorek nebo použít zařízení |
+| J | Otevřít nebo zavřít zápisník případu |
 | F | Zapnutí a vypnutí baterky |
 | Esc | Pozastavení hry a otevření nabídky |
 
 ## Spuštění
 
-**Hraní:** stáhni hotovou verzi pro Windows z [GitHub Releases](../../releases) a spusť `.exe`.
+Ve vydaném balíčku pro Windows x64 rozbal celý ZIP do jedné složky a spusť `Posledni-sluzba.exe`. Herní data `Posledni-sluzba.pck` mají být vedle programu.
 
-**Ze zdrojových kódů:**
-1. Nainstaluj [Godot 4](https://godotengine.org/) (verze 4.3 nebo novější).
-2. V Project Manageru zvol **Import** a vyber soubor `src/project.godot`.
-3. Spusť projekt klávesou **F5**.
+Pro spuštění zdrojové verze v editoru použij tento postup.
 
-**Znovuvytvoření assetů (volitelné):**
-- 3D modely: Blender → Scripting → otevřít `assets-raw/blender/hospital_props.py` → Run Script
-- textury: `python assets-raw/graphics/generate_textures.py`
-- zvuky a hudba: `python assets-raw/sounds/generate_sounds.py` (vyžaduje numpy, scipy, ffmpeg)
+1. Otevři Godot 4.7.2. V Project Manageru zvol **Import** a vyber `src/project.godot`.
+2. Počkej na dokončení prvního importu a stiskni **F5**.
+3. V hlavním menu spusť hru. U ovladatelných předmětů se po zamíření objeví výzva.
+
+Modely, textury a herní zvuky jsou již součástí projektu. Jejich zdrojové generátory jsou v `assets-raw/`. Formuláře, panel terminálu a krvavou stopu lze znovu vytvořit příkazem `python assets-raw/graphics/investigation_prints.py` s knihovnou Pillow.
 
 ## Technologie
 
@@ -98,7 +102,7 @@ S baterkou v ruce prochází dvě opuštěná oddělení: 15 místností včetn�
 │   ├── data/               # herní data a tabulky (CSV)
 │   └── images/             # schémata a screenshoty
 ├── assets-raw/             # zdrojové a pracovní soubory mimo engine
-│   ├── blender/            # skript pro tvorbu 92 modelů v Blenderu (vč. ducha) + náhled bez Blenderu (tools/)
+│   ├── blender/            # zdroje modelů nemocnice, ducha a vyšetřovacích rekvizit
 │   ├── graphics/           # generátor textur a půdorysu
 │   ├── sounds/             # generátor zvuků (a hudby)
 │   └── music/              # pracovní verze hudby
@@ -108,7 +112,7 @@ S baterkou v ruce prochází dvě opuštěná oddělení: 15 místností včetn�
 │   ├── assets/             # finální assety (textury, zvuky, hudba, modely .glb, fonty)
 │   └── tests/              # automatický průchod hrou, kontrola prolínání modelů, ukázky
 ├── promo/                  # propagační materiály (web, bannery, video)
-└── builds/                 # pouze lokálně – hotové buildy jsou v GitHub Releases
+└── builds/                 # lokální exporty
 ```
 
 ## Dokumentace
@@ -128,9 +132,10 @@ S baterkou v ruce prochází dvě opuštěná oddělení: 15 místností včetn�
 
 - **Autor:** Daniel Verner
 - **3D modely, textury, zvuky a hudba:** vlastní tvorba (generováno skripty v `assets-raw/`), bez cizích assetů.
-- **Fonty:** Liberation Sans, Liberation Sans Narrow, Liberation Mono – © Red Hat, licence [SIL Open Font License 1.1](https://github.com/liberationfonts/liberation-fonts/blob/main/LICENSE).
+- Liberation Sans (Regular, Bold) a Liberation Mono (Regular), verze 2.1.5. © 2010 Google Corporation, © 2012 Red Hat, Inc. [SIL Open Font License 1.1](https://github.com/liberationfonts/liberation-fonts/blob/main/LICENSE)
+- Liberation Sans Narrow Bold, verze 1.07.5. © 2010 Oracle and/or its affiliates. [Liberation Fonts License pro větev 1.x](https://github.com/liberationfonts/liberation-1.7-fonts/blob/master/License.txt)
 - **Engine:** [Godot Engine](https://godotengine.org/) – licence MIT.
 
 ## Licence
 
-Projekt je zveřejněn pod licencí [MIT](LICENSE).
+Kód projektu má licenci [MIT](LICENSE). Texty licencí písem v balíčku pro Windows jsou v souborech `Licence/Liberation-OFL.txt` a `Licence/Liberation-Narrow.txt`.

@@ -3,6 +3,7 @@ extends CanvasLayer
 ## Načítací obrazovka s průběhem stavby nemocnice a tipy.
 
 const TIPS := [
+	"J otevře vyšetřovací spis. Laboratorní stanici najdeš ve vyšetřovně.",
 	"Hraj se sluchátky. Zvuky prozradí, odkud se co blíží.",
 	"Baterku zapneš a vypneš klávesou F.",
 	"Shift = běh. Někdy je lepší neohlížet se.",

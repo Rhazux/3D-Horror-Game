@@ -130,10 +130,8 @@ static func sign_plate(parent: Node, text: String, pos: Vector3, rot_y: float, w
 	# šroubky v rozích
 	var sm := Mats.chrome()
 	for sx in [-1.0, 1.0]:
-		for sy in [-1.0, 1.0]:
+		for sy in ([0.0] if height < 0.16 else [-1.0, 1.0]):
 			var sp := Vector3(sx * (width * 0.5 - 0.022), sy * (height * 0.5 - 0.022), 0.0095)
-			if height < 0.16:
-				sp.y = 0.0
 			cyl(n, 0.006, 0.004, sp, sm, Vector3(90, 0, 0), 8)
 	# text – přizpůsobit velikost
 	var margin := 0.045 if height >= 0.16 else 0.03
@@ -165,6 +163,9 @@ static func decal(parent: Node, file: String, pos: Vector3, size: Vector3, rot: 
 	d.upper_fade = 0.3
 	d.lower_fade = 0.3
 	d.cull_mask = 1
+	d.distance_fade_enabled = true
+	d.distance_fade_begin = 16.0
+	d.distance_fade_length = 6.0
 	parent.add_child(d)
 	return d
 

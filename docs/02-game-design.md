@@ -6,7 +6,7 @@
 
 - Hráč nemůže zemřít a nemá životy. Hra je o průzkumu, hádankách a napětí, ne o boji.
 - Duch může hráče při honičce dostihnout. Následuje jumpscare a duch se objeví o kus dál, hra pokračuje.
-- Cílem je spustit záložní generátor, obnovit napájení vstupních dveří a uprchnout z nemocnice.
+- Hráč obnoví napájení východu záložním generátorem. K úplnému zakončení musí vyšetřit smrt na pokoji 104 a výsledný případ na terminálu podepsat.
 - Předměty (klíč, pojistka, kleště, klíč od technické místnosti) se po sebrání uloží a na správném místě se použijí.
 - Baterka má neomezenou kapacitu. Při některých událostech na chvíli zhasne a nejde zapnout.
 - Každá hororová událost se během jednoho hraní spustí jen jednou.
@@ -20,16 +20,32 @@
 | Myš | Rozhlížení |
 | E | Interakce s předměty, dveřmi a zařízeními |
 | F | Zapnutí a vypnutí baterky |
+| J | Otevřít či zavřít zápisník případu |
 | Esc | Pozastavení hry a nabídka |
 | 0–9, Enter, Backspace | Zadávání kódu na číselném zámku |
 
 ## Příběh
 
-Pan **Josef Novák** (81 let) ležel na pokoji 104. V noci z 12. na 13. listopadu zvonil na sestru 40 minut, nikdo ale nepřišel. Ve **3:17** zemřel. Primář záznam o zvonění z dokumentace odstranil a oddělení se později uzavřelo. Zvonek na pokoji 104 má vlastní baterii a zvoní dál. Všechny hodiny v nemocnici se zastavily ve 3:17.
+Hra začíná rozporem. Převozní lístek uvádí pokoj 104 jako prázdný od 03:10. Ústředna z tohoto pokoje zaznamenala poslední hovor až v 03:17. Josef Novák, bývalý vrátný a později pacient, chtěl předat komisi dokument ze staršího úmrtí. V evidenci vystupují pacient a tři členové směny. Rozlišení doby hovoru, tělesné stopy a původu dokumentu dovolí hráči ověřit, kdo kam patřil.
 
-Hráč se příběh dozvídá z poznámek: karta pacienta, deník pacienta z vedlejšího pokoje, deník sestry Horákové, vzkaz pro noční službu, lísteček údržbáře, interní zpráva primáře a spis v kartotéce.
+### Rekonstrukce případu (obsahuje řešení)
 
-## Průběh hry (cíl 5–10 minut)
+| Otázka | Dvojice dokladů | Závěr |
+| --- | --- | --- |
+| Kde byl Novák při posledním volání? | Protokol A z lůžka + přepis z linky 104 | Krev patří Novákovi. Jeho hlas se z téhož pokoje ozývá i po čase převozu. |
+| Kdo nastražil falešnou stopu? | Převozní lístek 061 + průklep z kanceláře | Číslo formuláře a čára na rohu se shodují. Havel si vyhradil doplnění iniciál sestry a odkaz na výtah. |
+| Proč někomu na obálce záleželo? | Výpověď B/17 + protokol B ze zásuvky | Původní prázdný rozpis vyvrací Havlovo hlášení. Jeho krev je na vnitřním úchytu zásuvky. |
+| Kde v té době byli zbývající dva zaměstnanci? | Přepis z linky 104 + výpis z dispečinku | Na operačním sále a ve strojovně zněly ve stejnou minutu hlasy Evy Malé a Pavla Krále. |
+
+Profily v terminálu jsou smyšlené tříčástové kódy vytvořené pro hru. Některé karty se v části kódu shodují. Připsání osoby ke vzorku vyžaduje shodu všech částí. Samotný laboratorní výsledek neurčuje čas ani důvod přítomnosti člověka.
+
+Havel zabil Nováka v noci z 12. na 13. listopadu. Pacient ho v posledním hovoru osloví, odmítne mu dát obálku a volá o pomoc. Pozdější lékařská revize potvrzuje násilné úmrtí. Hráč podepíše případ až po doložení všech čtyř závěrů. Chybné porovnání, špatná dvojice důkazů ani nepodložené označení člověka nemažou dosavadní práci.
+
+### Dvě zakončení
+
+Po nastartování generátoru se hráč vrátí k východu. S podepsaným případem předá ráno výpověď Novákově dceři a očistí neprávem obviněnou sestru. S otevřeným případem může vědomě odejít, nebo se vrátit k chybějícím stopám. Dokončení samotné analýzy v laboratoři hru neukončuje.
+
+## Otevření nemocnice a cesta ven
 
 | # | Cíl | Kde | Mechanika |
 |---|---|---|---|
@@ -79,4 +95,4 @@ Napětí podporuje i „úroveň strachu“: po událostech hráč slyší tluko
 
 ## Měření pro hypotézy
 
-Hra po dokončení zapíše čas průchodu do `user://playtests.csv` (ve Windows `%APPDATA%\Godot\app_userdata\Explore Abandoned Hospital\playtests.csv`). Čas se měří od získání ovládání po průchod vstupními dveřmi. Automatický test (`src/tests/autotest.tscn`) projde celou hru „ideální“ cestou za ~95 s herního času. Skutečný hráč s hledáním a čtením poznámek hraje odhadem 6–10 minut.
+Hra do `user://playtests.csv` ukládá čas od převzetí postavy do útěku, včetně práce v zápisníku a u terminálu. Hodiny stojí při pauze i během potvrzování předčasného odchodu. Při slepém testování pozorovatel zvlášť zaznamená zvolené zakončení, schopnost vysvětlit rozpor v evidenci a hodnocení napětí. Automatický průchod kontroluje stavový postup a nedává odhad hráčské délky. [Hypotézy a způsob hodnocení](../01-ideovy-plan/README.md#dvě-hypotézy)

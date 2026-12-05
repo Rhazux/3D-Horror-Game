@@ -21,7 +21,7 @@
 
 ## Modely (Blender)
 
-Skript `assets-raw/blender/hospital_props.py` vytvoří **92 modelů** a každý vyexportuje jako `.glb` do `src/assets/models/`. Ve scéně Blenderu zůstanou seřazené v mřížce, takže je lze ručně dál upravovat.
+Skript `assets-raw/blender/hospital_props.py` vytváří modely nábytku a vybavení a každý vyexportuje jako `.glb` do `src/assets/models/`. Ve scéně Blenderu zůstanou seřazené v mřížce, takže je lze ručně dál upravovat.
 
 - **Nábytek a vybavení** se skládá z kvádrů, válců, prstenců a trubek, se zkosením hran (Bevel) a vyhlazením podle úhlu.
 - **Organické tvary** (duch, zakrytá těla v márnici) vznikají z kapslí a koulí, které se spojí modifikátorem **Remesh (voxel)** a vyhladí modifikátorem **Smooth**.
@@ -33,6 +33,16 @@ Spuštění: Blender → Scripting → Open `assets-raw/blender/hospital_props.p
 **Žádné blikající plochy (z-fighting):** když dvě stěny různých dílů leží přesně ve stejné rovině a míří stejným směrem, grafická karta nedokáže rozhodnout, která je vpředu, a podle úhlu kamery prosvítá jednou jedna, jednou druhá (např. bílý plech skrz dřevo pultu). `src/tests/zfight_audit.py` takové dvojice hledá v modelech (`/tmp/model_preview`) i v celé mapě (`--dump`). Ve v0.5 je v modelech **0** takových míst (dříve 68).
 
 **Kontrola bez Blenderu:** `assets-raw/blender/tools/preview_models.py` spustí stejný skript s náhradními moduly (`bpy`, `bmesh`, `mathutils`) a modely uloží jako `.obj`. Tak lze geometrii zkontrolovat (`src/tests/model_sheet.tscn` vyrenderuje každý model zepředu i zezadu, `src/tests/clip_audit.py --models=…` hledá díly prostrčené skrz desky) ještě před exportem v Blenderu.
+
+### Vyšetřovací rekvizity
+
+Papírové desky, obálka, stolní záznamník a laboratorní terminál mají vlastní 3D modely. Převozní lístek i jeho průklep nesou číslo 061. Originál a průklep mají různou barvu papíru, takže hráč pozná kopii při návratu na místo. Na zápisníku a monitoru může všechny stopy přečíst ve větším písmu. Číselné části profilu se porovnávají přímo vedle osobní karty.
+
+Zdroj geometrie je v `assets-raw/blender/investigation_props.py`. Kresby tiskopisů, monitoru a krevní stopy vytváří `assets-raw/graphics/investigation_prints.py`.
+
+| Zápisník při průzkumu | Práce s laboratorním terminálem |
+| --- | --- |
+| ![Zápisník s přepisem důkazu](images/zapisnik_pripadu.png) | ![Vzorek a osobní karta](images/terminal_vzorky.png) |
 
 ### Postava ducha
 
@@ -73,6 +83,20 @@ Generátor vytváří pro každý materiál trojici **albedo + normal map + roug
 | ostatní | plakáty, papíry, ušpiněné sklo, maska baterky, ikony předmětů, papír poznámky |
 
 Materiály používají **triplanární mapování**, takže modely ani zdi nepotřebují UV mapy.
+
+## Výkon kapitoly Poslední služba
+
+Neprůhledné úseky zdí zakrývají geometrii místností za nimi. Otvory dveří a oken v těchto tvarech zůstávají volné. Stíny vybraných světel se zeslabují od 13 metrů a drobné obtisky postupně mizí mezi 16 a 22 metry. Všechny čtyři lokální mlhy sdílejí jednu 3D texturu šumu. Nízká kvalita vypíná 4× MSAA. Režim Compatibility používá hloubkovou mlhu. V pozadí hlavního menu vznikají dvě odrazové sondy a drobné rekvizity se vytvářejí jen pro viditelnou recepci a chodbu A.
+
+**Měření stejného pohledu s vypnutým a zapnutým zakrýváním stěnami**
+
+| Pohled | Kreslicí příkazy bez zakrývání | Se zakrýváním | Vykreslená primitiva bez zakrývání | Se zakrýváním |
+| --- | ---: | ---: | ---: | ---: |
+| Recepce | 766 | 766 | 100 780 | 100 780 |
+| Pokoj 104 | 884 | 219 | 123 608 | 31 816 |
+| Chodba B | 391 | 242 | 54 076 | 31 792 |
+
+Podmínky měření: Godot 4.7.2, Linux, Forward+ přes Vulkan 1.4.305, softwarový ovladač llvmpipe, okno 320 × 180, nízká kvalita, vypnuté globální osvětlení a odrazy. Test načítá prostředí bez vyšetřovacích předmětů, nechá kameru na stejném místě a změní jediný přepínač. Měří množství kreslené geometrie. Snímková frekvence celé hry na Windows vyžaduje samostatné měření. Reprodukce z kořene repozitáře: `godot --path src res://tests/occlusion_benchmark.tscn` s grafickým výstupem.
 
 ## Osvětlení (v0.6)
 

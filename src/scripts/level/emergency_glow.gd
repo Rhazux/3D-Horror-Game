@@ -45,13 +45,19 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_t -= delta
+	if _t > 0.0:
+		return
+	var camera := get_viewport().get_camera_3d()
+	if camera == null or camera.global_position.distance_squared_to(global_position) > 28.0 * 28.0:
+		_t = 0.5
+		return
 	if dying:
-		if _t <= 0.0:
-			var on := randf() > 0.3
-			_t = randf_range(0.04, 0.2) if randf() < 0.75 else randf_range(1.0, 4.0)
-			light_energy = _base if on else 0.02
-			_lens.emission_energy_multiplier = 2.5 if on else 0.15
+		var on := randf() > 0.3
+		_t = randf_range(0.04, 0.2) if randf() < 0.75 else randf_range(1.0, 4.0)
+		light_energy = _base if on else 0.02
+		_lens.emission_energy_multiplier = 2.5 if on else 0.15
 	else:
+		_t = 0.12
 		# pomalé „dýchání“ slábnoucí baterie
 		var k := 0.9 + 0.1 * sin(Time.get_ticks_msec() * 0.0011 + position.x)
 		light_energy = _base * k

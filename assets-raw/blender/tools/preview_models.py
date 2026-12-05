@@ -29,7 +29,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].isidentifier() else "
 ONLY = [a for a in sys.argv[1:] if a.isidentifier()]
 os.makedirs(OUT, exist_ok=True)
 
-code = open(SRC, encoding="utf-8").read().replace("RESULT = main()", "")
+code = open(SRC, encoding="utf-8").read()
 g = {"__name__": "hospital_props", "__file__": SRC}
 exec(compile(code, SRC, "exec"), g)
 CYL_UP = g["CYL_UP"]

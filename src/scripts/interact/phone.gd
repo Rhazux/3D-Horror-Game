@@ -59,5 +59,5 @@ func interact(_p: Node) -> void:
 	_player.stop()
 	_handset.position.y = 0.2
 	GameState.play_2d("whisper", 2.0)
-	GameState.show_message("*šepot*  „Proč jste nepřišla, sestřičko...?“", 4.5)
+	GameState.show_message("*šepot*  „Tu obálku jí dejte. Řekněte jí, že jsem ji chtěl donést sám.“", 4.5)
 	answered.emit()

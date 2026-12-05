@@ -66,7 +66,7 @@ func interact(_player: Node) -> void:
 			GameState.show_message("Odemčeno.")
 			unlocked.emit()
 			_busy = true
-			await get_tree().create_timer(0.7).timeout
+			await get_tree().create_timer(0.7, false).timeout
 			_busy = false
 			set_open(true)
 		else:

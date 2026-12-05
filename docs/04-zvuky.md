@@ -49,4 +49,8 @@ Všechny zvuky jsou **syntetizované** skriptem `assets-raw/sounds/generate_soun
 | jiskření (v0.6) | praskavé elektrické výboje z utržených a rozbitých zářivek |
 | další | invalidní vozík, vrzání operační lampy, zhasnutí baterky, poryv větru, zvuk menu |
 
+### Zvuky případu Poslední služba
+
+Při odběru zazní šelest obálky a cvaknutí uzávěru (`sample_seal.wav`). Záznamník v sesterně při prvním prohlédnutí přehraje rozběh pásku, šum a zvuk mechanismu (`tape_start.wav`). Novákův rozhovor je zpřístupněn textovým přepisem v zápisníku. Obě zvukové stopy reprodukuje generátor `assets-raw/sounds/investigation_sounds.py`.
+
 Hrubé (nekomprimované) verze smyček se ukládají do `assets-raw/sounds/wav/` (není v Gitu – lze znovu vygenerovat), finální assety do `src/assets/sounds/` (krátké efekty WAV, smyčky OGG Vorbis).

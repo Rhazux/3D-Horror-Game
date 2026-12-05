@@ -40,7 +40,7 @@ func try_code(entered: String) -> bool:
 		GameState.play_3d("keypad_ok", global_position, -2.0)
 		if door:
 			door.locked = false
-			await get_tree().create_timer(0.8).timeout
+			await get_tree().create_timer(0.8, false).timeout
 			GameState.play_3d("door_unlock", door.handle_pos(), -2.0)
 			door.set_open(true)
 		unlocked.emit()

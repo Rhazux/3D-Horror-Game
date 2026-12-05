@@ -13,7 +13,9 @@ const FACE := HospitalLevel.T * 0.5   # vzdálenost povrchu zdi od osy zdi
 const MARGIN := 0.006
 
 var level: HospitalLevel
-var occupied: Array[AABB] = []
+# Dvoumetrové buňky na podlaze omezí test na nejbližší vybavení. Přesný test je stále 3D.
+const GRID_CELL := 2.0
+var occupied := {}
 var rng := RandomNumberGenerator.new()
 var placed := 0
 var skipped := 0
@@ -27,9 +29,9 @@ func _init(l: HospitalLevel) -> void:
 var glows := 0
 
 
-func run() -> void:
+func run(room_ids: Array) -> void:
 	_collect(level)
-	for id: String in HospitalLevel.ROOMS:
+	for id: String in room_ids:
 		var r: Array = HospitalLevel.ROOMS[id]
 		var corridor: bool = id in ["corrA", "corrB", "lobby"]
 		for side in _sides(r):
@@ -51,20 +53,35 @@ func _collect(n: Node) -> void:
 			# zdi, podlahy a stropy (přímé díly úrovně se 2 velkými rozměry) se neberou – na ně se věci věší
 			var structural := c.get_parent() == level and big >= 2
 			if not structural and g.size.length() > 0.001:
-				occupied.append(g)
+				_reserve(g)
 		_collect(c)
 
 
 func _free(box: AABB) -> bool:
 	var b := box.grow(-MARGIN)
-	for o in occupied:
-		if o.intersects(b):
-			return false
+	var first := _cell(b.position)
+	var last := _cell(b.end)
+	for x in range(first.x, last.x + 1):
+		for z in range(first.y, last.y + 1):
+			for other: AABB in occupied.get(Vector2i(x, z), []):
+				if other.intersects(b):
+					return false
 	return true
 
 
 func _reserve(box: AABB) -> void:
-	occupied.append(box)
+	var first := _cell(box.position)
+	var last := _cell(box.end)
+	for x in range(first.x, last.x + 1):
+		for z in range(first.y, last.y + 1):
+			var cell := Vector2i(x, z)
+			if not occupied.has(cell):
+				occupied[cell] = []
+			occupied[cell].append(box)
+
+
+func _cell(point: Vector3) -> Vector2i:
+	return Vector2i(floori(point.x / GRID_CELL), floori(point.z / GRID_CELL))
 
 
 # ------------------------------------------------------------------ zdi

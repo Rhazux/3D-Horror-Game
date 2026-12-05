@@ -10,6 +10,7 @@ const TRACK_Z := -0.19   # křídla jezdí 19 cm před osou zdi (uvnitř budovy)
 var is_open := true
 var powered := false
 var fault_message := ""
+var before_open: Callable
 var _left: AnimatableBody3D
 var _right: AnimatableBody3D
 var _lamp_mat: StandardMaterial3D
@@ -75,6 +76,8 @@ func interact(_player: Node) -> void:
 		GameState.play_3d("door_locked", global_position + Vector3(0, 1.1, -0.1), -4.0, 0.8)
 		GameState.show_message(fault_message if fault_message != "" else "Dveře nereagují. Ovládání je bez proudu.", 4.0)
 		tried_without_power.emit()
+		return
+	if before_open.is_valid() and not before_open.call():
 		return
 	open_doors()
 

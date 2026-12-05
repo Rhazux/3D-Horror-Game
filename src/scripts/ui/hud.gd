@@ -12,6 +12,7 @@ var _inv: HBoxContainer
 var _title: VBoxContainer
 var _msg_tween: Tween
 var _focused := false
+var _case_status: Label
 
 
 func _ready() -> void:
@@ -79,6 +80,16 @@ func _ready() -> void:
 	_msg.modulate.a = 0.0
 	root.add_child(_msg)
 
+	_case_status = UITheme.label("", 18, Color(0.84, 0.89, 0.79))
+	_case_status.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	_case_status.offset_left = 48
+	_case_status.offset_top = -72
+	_case_status.offset_right = 660
+	_case_status.add_theme_color_override("font_shadow_color", Color.BLACK)
+	_case_status.add_theme_constant_override("shadow_offset_y", 2)
+	root.add_child(_case_status)
+	case_status(0, false)
+
 	_inv = HBoxContainer.new()
 	_inv.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	_inv.offset_left = -600
@@ -105,6 +116,10 @@ func _ready() -> void:
 	GameState.inventory_changed.connect(_on_inventory)
 	if GameState.objective != "":
 		_on_objective(GameState.objective)
+
+
+func case_status(count: int, solved: bool) -> void:
+	_case_status.text = "[J]  Spis 104   /   " + ("případ uzavřen" if solved else "zajištěné stopy  %d/7" % count)
 
 
 func bind(p: Player) -> void:

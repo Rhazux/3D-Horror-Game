@@ -86,6 +86,8 @@ func _ready() -> void:
 	flashlight.spot_attenuation = 0.75
 	flashlight.shadow_enabled = true
 	flashlight.shadow_bias = 0.03
+	flashlight.shadow_blur = 1.3
+	flashlight.light_size = 0.04       # malá žárovka = jemně změkčené okraje stínů
 	flashlight.light_projector = load("res://assets/textures/flashlight_cookie.png")
 	flashlight.light_volumetric_fog_energy = 1.4
 	flashlight.light_specular = 0.6
@@ -99,6 +101,8 @@ func _ready() -> void:
 	bounce.light_volumetric_fog_energy = 0.0
 	bounce.top_level = true
 	add_child(bounce)
+	_make_dust()
+	apply_settings()
 
 	_breath = AudioStreamPlayer.new()
 	_breath.stream = GameState.loop_stream("breath_fast_loop")
@@ -112,6 +116,64 @@ func _ready() -> void:
 
 func apply_settings() -> void:
 	cam.fov = GameState.fov
+	if _dust:
+		_dust.emitting = GameState.dust
+		_dust.visible = GameState.dust
+
+
+var _dust: GPUParticles3D
+
+
+## Prach poletující ve vzduchu kolem hráče – viditelný hlavně v kuželu baterky.
+func _make_dust() -> void:
+	_dust = GPUParticles3D.new()
+	_dust.amount = 420
+	_dust.lifetime = 9.0
+	_dust.preprocess = 9.0
+	_dust.local_coords = false
+	_dust.fixed_fps = 30
+	var pm := ParticleProcessMaterial.new()
+	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pm.emission_box_extents = Vector3(4.5, 1.6, 4.5)
+	pm.gravity = Vector3(0, -0.006, 0)
+	pm.direction = Vector3(0, 1, 0)
+	pm.spread = 180.0
+	pm.initial_velocity_min = 0.0
+	pm.initial_velocity_max = 0.035
+	pm.turbulence_enabled = true
+	pm.turbulence_noise_strength = 0.4
+	pm.turbulence_noise_scale = 3.0
+	pm.turbulence_noise_speed = Vector3(0.02, 0.01, 0.02)
+	pm.turbulence_influence_min = 0.02
+	pm.turbulence_influence_max = 0.06
+	pm.scale_min = 0.5
+	pm.scale_max = 1.4
+	var a := Curve.new()
+	a.add_point(Vector2(0.0, 0.0))
+	a.add_point(Vector2(0.15, 1.0))
+	a.add_point(Vector2(0.85, 1.0))
+	a.add_point(Vector2(1.0, 0.0))
+	var at := CurveTexture.new()
+	at.curve = a
+	pm.alpha_curve = at
+	_dust.process_material = pm
+	var q := QuadMesh.new()
+	q.size = Vector2(0.006, 0.006)
+	var m := StandardMaterial3D.new()
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.vertex_color_use_as_albedo = true
+	m.albedo_color = Color(0.95, 0.9, 0.82, 0.85)
+	m.roughness = 1.0
+	m.disable_receive_shadows = true
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
+	q.material = m
+	_dust.draw_pass_1 = q
+	_dust.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_dust.visibility_aabb = AABB(Vector3(-6, -3, -6), Vector3(12, 6, 12))
+	head.add_child(_dust)
+	_dust.emitting = GameState.dust
+	_dust.visible = GameState.dust
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -256,7 +318,7 @@ func _process(delta: float) -> void:
 			var n: Vector3 = hit["normal"]
 			bounce.global_position = bounce.global_position.lerp(p + n * 0.4, clampf(delta * 10.0, 0, 1))
 			var dist := from.distance_to(p)
-			bounce.light_energy = lerpf(0.3, 0.06, clampf(dist / 12.0, 0, 1))
+			bounce.light_energy = lerpf(0.3, 0.06, clampf(dist / 12.0, 0, 1)) * (0.45 if GameState.gi else 1.0)  # se SDFGI se odraz baterky počítá sám
 			var k := lerpf(0.16, 1.0, smoothstep(0.35, 3.2, dist))
 			_flash_k = lerpf(_flash_k, k, clampf(delta * 8.0, 0, 1))
 		else:

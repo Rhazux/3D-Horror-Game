@@ -141,7 +141,7 @@ func build_async(progress: Callable, menu_mode: bool = false) -> void:
 		["Recepce", _lobby], ["Chodba A", _corridor_a], ["Pokoje 103 a 104", _patient_rooms],
 		["Denní místnost", _staff_room], ["Sesterna", _nurse_station], ["Vyšetřovna", _exam_room],
 		["Údržba a kancelář", _janitor_office], ["Oddělení B", _wing_b], ["Operační sál", _or_room],
-		["Márnice", _morgue], ["Technická místnost", _tech_room], ["Venku", _outside], ["Detaily", _decals], ["Vybavení stěn a stropů", _details],
+		["Márnice", _morgue], ["Technická místnost", _tech_room], ["Venku", _outside], ["Detaily", _decals], ["Vybavení stěn a stropů", _details], ["Odrazy světla", _reflection_probes], ["Přízemní mlha", _fog_volumes],
 	]
 	for i in steps.size():
 		progress.call(float(i) / steps.size(), steps[i][0])
@@ -187,8 +187,39 @@ func _environment() -> void:
 	env.adjustment_enabled = true
 	env.adjustment_contrast = 1.08
 	env.adjustment_saturation = 0.85
+	# barevné ladění: stíny do studené modrozelené, světla lehce teplá (jako u filmu)
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.18, 0.5, 0.82, 1.0])
+	grad.colors = PackedColorArray([Color(0.0, 0.012, 0.02), Color(0.13, 0.19, 0.21), Color(0.5, 0.51, 0.5), Color(0.85, 0.83, 0.78), Color(1.0, 0.98, 0.94)])
+	var gt := GradientTexture1D.new()
+	gt.gradient = grad
+	gt.width = 256
+	env.adjustment_color_correction = gt
+	# globální osvětlení: světlo zářivek, baterky i měsíce se odráží od stěn a podlahy
+	env.sdfgi_use_occlusion = true
+	env.sdfgi_min_cell_size = 0.12
+	env.sdfgi_cascades = 4
+	env.sdfgi_y_scale = Environment.SDFGI_Y_SCALE_75_PERCENT
+	env.sdfgi_energy = 0.9
+	env.sdfgi_normal_bias = 1.2
+	env.sdfgi_probe_bias = 1.1
+	env.sdfgi_bounce_feedback = 0.45
+	env.sdfgi_read_sky_light = false
+	# odrazy na lesklé podlaze, kovu a kalužích
+	env.ssr_max_steps = 72
+	env.ssr_fade_in = 0.12
+	env.ssr_fade_out = 2.5
+	env.ssr_depth_tolerance = 0.25
 	var we := WorldEnvironment.new()
 	we.environment = env
+	# přizpůsobení oka: v tmě se obraz pomalu „rozkouká“, po rozsvícení oslní
+	var cam_attr := CameraAttributesPractical.new()
+	cam_attr.auto_exposure_enabled = true
+	cam_attr.auto_exposure_scale = 0.18
+	cam_attr.auto_exposure_speed = 0.9
+	cam_attr.auto_exposure_min_sensitivity = 100.0
+	cam_attr.auto_exposure_max_sensitivity = 800.0
+	we.camera_attributes = cam_attr
 	add_child(we)
 	moon = DirectionalLight3D.new()
 	moon.light_color = Color(0.55, 0.66, 0.95)
@@ -206,8 +237,15 @@ func apply_quality(hq: bool) -> void:
 		return
 	env.volumetric_fog_enabled = hq
 	env.ssao_enabled = hq
-	env.ssil_enabled = hq
+	env.ssil_enabled = hq and not GameState.gi
+	env.sdfgi_enabled = GameState.gi
+	env.ssr_enabled = GameState.reflections
+	# s globálním osvětlením je umělé „okolní“ světlo nižší – tmu dělá skutečný odraz světla
+	env.ambient_light_energy = 0.22 if GameState.gi else 0.38
 	env.adjustment_brightness = GameState.brightness
+	for p in _probes:
+		p.visible = GameState.reflections
+	get_tree().call_group("ceiling_lights", "apply_quality", hq)
 
 
 # ================================================================ zdi z mřížky
@@ -1035,6 +1073,87 @@ func _decals() -> void:
 	Geo.decal(self, "decal_footprints.png", Vector3(6.6, 0, -1.0), Vector3(0.7, 0.3, 1.6), Vector3(0, 70, 0), Color(1, 1, 1, 0.8))
 	Geo.decal(self, "decal_footprints.png", Vector3(5.7, 0, 1.8), Vector3(0.7, 0.3, 1.6), Vector3(0, 15, 0), Color(1, 1, 1, 0.7))
 	Geo.decal(self, "decal_footprints.png", Vector3(25.5, 0, 10.6), Vector3(0.7, 0.3, 1.6), Vector3(0, 180, 0), Color(1, 1, 1, 0.8))
+
+
+var _probes: Array[ReflectionProbe] = []
+var _flashing := false
+
+
+## Blesk za okny: měsíční světlo několikrát prudce zesílí a zbělá, okny dopadnou ostré stíny
+## rámů a žaluzií, pak (podle vzdálenosti bouřky) zahřmí.
+func lightning_flash(strength: float = 1.0) -> void:
+	if _flashing or moon == null or not is_inside_tree():
+		return
+	_flashing = true
+	var base_e := moon.light_energy
+	var base_c := moon.light_color
+	var base_fog := moon.light_volumetric_fog_energy
+	var base_amb := env.ambient_light_energy
+	moon.light_color = Color(0.82, 0.88, 1.0)
+	var pulses := randi_range(2, 4)
+	for i in pulses:
+		var k := strength * randf_range(0.6, 1.0) * (1.0 if i == 0 else 0.75)
+		moon.light_energy = base_e + 9.0 * k
+		moon.light_volumetric_fog_energy = base_fog + 4.0 * k
+		env.ambient_light_energy = base_amb + 0.35 * k
+		await get_tree().create_timer(randf_range(0.04, 0.09)).timeout
+		moon.light_energy = base_e + 1.2 * k
+		env.ambient_light_energy = base_amb + 0.05 * k
+		await get_tree().create_timer(randf_range(0.05, 0.16)).timeout
+	var tw := create_tween().set_parallel()
+	tw.tween_property(moon, "light_energy", base_e, 0.5)
+	tw.tween_property(moon, "light_volumetric_fog_energy", base_fog, 0.5)
+	tw.tween_property(moon, "light_color", base_c, 0.5)
+	tw.tween_property(env, "ambient_light_energy", base_amb, 0.5)
+	await tw.finished
+	_flashing = false
+	# hrom dorazí se zpožděním (zvuk je pomalejší než světlo)
+	await get_tree().create_timer(randf_range(0.4, 2.6) / strength).timeout
+	var n := 1 if strength > 0.85 else randi_range(2, 3)
+	GameState.play_2d("thunder_%d" % n, linear_to_db(clampf(strength, 0.3, 1.0)) - 4.0, randf_range(0.9, 1.05), "Ambient")
+
+
+## Odrazové sondy – každá místnost si jednou „vyfotí“ své okolí pro odrazy v kovu a dlaždicích.
+func _reflection_probes() -> void:
+	for id: String in ROOMS:
+		var r: Array = ROOMS[id]
+		var rp := ReflectionProbe.new()
+		rp.size = Vector3(r[2] - r[0], H, r[3] - r[1])
+		rp.position = Vector3((r[0] + r[2]) * 0.5, H * 0.5, (r[1] + r[3]) * 0.5)
+		rp.origin_offset = Vector3(0, -H * 0.5 + 1.5, 0)
+		rp.box_projection = true
+		rp.interior = true
+		rp.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
+		rp.update_mode = ReflectionProbe.UPDATE_ONCE
+		rp.intensity = 0.7
+		rp.max_distance = 30.0
+		add_child(rp)
+		_probes.append(rp)
+
+
+## Přízemní mlha – v márnici chlad od chladicích boxů, na zavalené chodbě prach.
+func _fog_volumes() -> void:
+	for f: Array in [["morgue", 0.05, 0.55, Color(0.75, 0.82, 0.9)], ["corrB", 0.03, 0.5, Color(0.8, 0.78, 0.72)], ["tech", 0.025, 0.9, Color(0.7, 0.68, 0.62)], ["storage", 0.03, 0.7, Color(0.78, 0.76, 0.7)]]:
+		var r: Array = ROOMS[f[0]]
+		var fv := FogVolume.new()
+		fv.size = Vector3(r[2] - r[0], f[2] * 2.0, r[3] - r[1])
+		fv.position = Vector3((r[0] + r[2]) * 0.5, 0.0, (r[1] + r[3]) * 0.5)
+		fv.shape = RenderingServer.FOG_VOLUME_SHAPE_ELLIPSOID
+		var m := FogMaterial.new()
+		m.density = f[1]
+		m.albedo = f[3]
+		m.edge_fade = 0.6
+		var nt := NoiseTexture3D.new()
+		var fn := FastNoiseLite.new()
+		fn.frequency = 0.08
+		nt.noise = fn
+		nt.width = 64
+		nt.height = 32
+		nt.depth = 64
+		nt.seamless = true
+		m.density_texture = nt
+		fv.material = m
+		add_child(fv)
 
 
 func _details() -> void:

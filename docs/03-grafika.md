@@ -74,6 +74,25 @@ Generátor vytváří pro každý materiál trojici **albedo + normal map + roug
 
 Materiály používají **triplanární mapování**, takže modely ani zdi nepotřebují UV mapy.
 
+## Osvětlení (v0.6)
+
+Mapa se staví až při spuštění hry, proto v ní nejdou „zapéct“ lightmapy jako v Blenderu nebo Unity. Místo toho hra používá osvětlení počítané za běhu:
+
+| Efekt | Jak je udělaný | K čemu je |
+|---|---|---|
+| **Globální osvětlení (SDFGI)** | Godot si z geometrie postaví vzdálenostní pole a počítá, kam se světlo odrazí | světlo zářivky zabarví i protější zeď, kužel baterky prosvětlí celou místnost, kouty zůstanou opravdu tmavé |
+| **Odrazy** | odrazy v prostoru obrazovky (SSR) + v každé místnosti jedna odrazová sonda s promítnutím do kvádru | lesklá dlažba, kov a kaluže odrážejí zářivky a okna |
+| **Adaptace oka** | automatická expozice kamery | po vstupu do tmy se obraz pomalu „rozkouká“, po rozsvícení chvíli oslní |
+| **Barevné ladění** | křivka barev: stíny do studené modrozelené, světla do teplé | filmový vzhled jako v hororech |
+| **Zářivky** | každá jinak stará (studená, zažloutlá, zelenavá, slabší), opar kolem difuzoru, měkké stíny, vypínání v dálce | žádné dvě chodby nevypadají stejně |
+| **Jiskry** | částice s kolizí s podlahou + krátký oranžový záblesk + zvuk | utržená a rozbitá svítidla po obnovení proudu jiskří |
+| **Nouzová světla** | slabá oranžová světla na baterii nad dveřmi chodeb, některá dodělávají a problikávají | i bez proudu jsou v mlze malé teplé ostrůvky |
+| **Bouřka** | měsíční světlo na zlomek vteřiny mnohonásobně zesílí → okny dopadnou ostré stíny rámů a žaluzií, pak se zpožděním zahřmí | jumpscare bez ducha, ukáže na okamžik celou místnost |
+| **Přízemní mlha** | objemy mlhy s 3D šumem (márnice, chodba B, sklad, technická místnost) | studený opar od chladicích boxů, prach |
+| **Prach** | 420 drobných částic kolem hráče, svítí jen tam, kam dopadne světlo | typický „prach v baterce“ |
+
+Náročné efekty jdou vypnout v **Nastavení → Video** (globální osvětlení, odrazy, prach, vysoká kvalita).
+
 ## Ukázky
 
 | | |
@@ -86,4 +105,6 @@ Materiály používají **triplanární mapování**, takže modely ani zdi nepo
 | ![Chodba B s cedulkami](images/chodba_b.png) | ![Technická místnost](images/technicka.png) |
 | ![Údržba – regál s kleštěmi](images/udrzba.png) | ![Recepční pult](images/recepce_pult.png) |
 | ![Dveře oddělení B s řetězem](images/dvere_b_retez.png) | ![Chodba – hasicí přístroje, dávkovače, vypínače](images/chodba_detaily.png) |
-| ![Márnice s obkladem](images/marnice_obklad.png) | |
+| ![Márnice s obkladem](images/marnice_obklad.png) | ![v0.6 – chodba s odraženým světlem a barevným laděním](images/v06_chodba_gi.png) |
+| ![v0.6 – chodba B bez proudu, nouzová světla na baterii](images/v06_nouzova_svetla.png) | ![v0.6 – márnice s přízemní mlhou a odrazy](images/v06_marnice_mlha.png) |
+| ![v0.6 – recepce, zelená cedule EXIT a zářivky různého stáří](images/v06_recepce.png) | |

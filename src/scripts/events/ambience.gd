@@ -1,12 +1,13 @@
 class_name Ambience
 extends Node
-## Zvuková atmosféra: hluboký drone, vítr za okny, kapání vody a občasné vzdálené zvuky.
+## Zvuková atmosféra: hluboký drone, vítr a déšť za okny, bouřka s blesky, kapání vody a občasné vzdálené zvuky.
 
 var level: HospitalLevel
 var player: Player
 var _drips: Array[Vector3] = []
 var _drip_t := 2.0
 var _distant_t := 25.0
+var _storm_t := 18.0
 var _drone: AudioStreamPlayer
 
 
@@ -31,6 +32,16 @@ func setup(l: HospitalLevel, p: Player) -> void:
 		add_child(w)
 		w.global_position = wp
 		w.play(randf_range(0.0, 20.0))
+		# déšť bubnující do skla
+		var rn := AudioStreamPlayer3D.new()
+		rn.stream = GameState.loop_stream("rain_loop")
+		rn.bus = "Ambient"
+		rn.volume_db = -13.0
+		rn.unit_size = 2.0
+		rn.max_distance = 12.0
+		add_child(rn)
+		rn.global_position = wp
+		rn.play(randf_range(0.0, 18.0))
 
 
 func _process(delta: float) -> void:
@@ -39,6 +50,10 @@ func _process(delta: float) -> void:
 		_drip_t = randf_range(1.8, 4.5)
 		var p: Vector3 = _drips[randi() % _drips.size()]
 		GameState.play_3d("drip_%d" % randi_range(1, 3), Vector3(p.x, 0.05, p.z), -8.0, randf_range(0.85, 1.15), 2.0, 14.0)
+	_storm_t -= delta
+	if _storm_t <= 0.0:
+		_storm_t = randf_range(35.0, 75.0)
+		level.lightning_flash(randf_range(0.45, 1.0))
 	_distant_t -= delta
 	if _distant_t <= 0.0:
 		_distant_t = randf_range(28.0, 50.0)

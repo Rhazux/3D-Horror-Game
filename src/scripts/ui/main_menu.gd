@@ -14,6 +14,7 @@ var _music: AudioStreamPlayer
 var _glitch := 0.0
 var _ghost: Ghost
 var _ghost_t := 14.0
+var _storm_t := 6.0
 var _dust: GPUParticles3D
 
 
@@ -67,6 +68,11 @@ func _process(delta: float) -> void:
 		if fmod(_t, 9.0) > 8.6:
 			f = 0.15 if randf() < 0.5 else 1.0
 		light.light_energy = lerpf(light.light_energy, 2.4 * f, 0.5)
+	if level and level.moon:
+		_storm_t -= delta
+		if _storm_t <= 0.0:
+			_storm_t = randf_range(16.0, 30.0)
+			level.lightning_flash(randf_range(0.5, 1.0))
 	if _ghost:
 		_ghost_t -= delta
 		if _ghost_t <= 0.0:

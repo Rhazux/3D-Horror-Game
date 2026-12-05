@@ -24,6 +24,9 @@ func _init(l: HospitalLevel) -> void:
 	rng.seed = 2026
 
 
+var glows := 0
+
+
 func run() -> void:
 	_collect(level)
 	for id: String in HospitalLevel.ROOMS:
@@ -114,7 +117,7 @@ func _rot_for(side: Dictionary) -> float:
 
 
 ## Vloží model na zeď, pokud je místo volné. Model má záda v z = 0 a míří do +Z.
-func _try_wall(side: Dictionary, model: String, t: float, y: float, w: float, h: float, d: float, origin_y := 0.0, collide := false) -> bool:
+func _try_wall(side: Dictionary, model: String, t: float, y: float, w: float, h: float, d: float, origin_y := 0.0, collide := false, overrides: Dictionary = {}) -> bool:
 	if t - w * 0.5 < 0.05 or t + w * 0.5 > float(side["len"]) - 0.05:
 		skipped += 1
 		return false
@@ -124,7 +127,7 @@ func _try_wall(side: Dictionary, model: String, t: float, y: float, w: float, h:
 		return false
 	var pos: Vector3 = side["a"] + side["dir"] * t + side["n"] * 0.001
 	pos.y = y - h * 0.5 + origin_y
-	Props.spawn(level, model, pos, _rot_for(side), collide)
+	Props.spawn(level, model, pos, _rot_for(side), collide, overrides)
 	_reserve(box)
 	placed += 1
 	return true
@@ -146,7 +149,15 @@ func _wall_side(id: String, side: Dictionary, corridor: bool) -> void:
 				if _try_wall(side, "sanitizer", t, 1.35, 0.12, 0.26, 0.12, 0.13):
 					break
 			var mid := (float(o["s"]) + float(o["e"])) * 0.5
-			_try_wall(side, "emergency_light", mid, float(o["top"]) + 0.2, 0.32, 0.16, 0.13, 0.08)
+			# každé druhé nouzové světlo ještě svítí (na baterii), každé páté z nich dodělává
+			var lit := glows % 2 == 0 and glows < 28
+			var lens := EmergencyGlow.lens_material() if lit else null
+			if _try_wall(side, "emergency_light", mid, float(o["top"]) + 0.2, 0.32, 0.16, 0.13, 0.08, false, {"lamp_glass": lens} if lit else {}):
+				if lit:
+					var gp: Vector3 = side["a"] + side["dir"] * mid + side["n"] * 0.17
+					gp.y = float(o["top"]) + 0.2 - 0.07
+					EmergencyGlow.attach(level, gp, glows % 5 == 4, lens)
+				glows += 1
 	# zásuvky po ~2,4 m
 	var t := 0.6 + rng.randf_range(0.0, 0.8)
 	while t < length - 0.4:

@@ -37,7 +37,7 @@ Krátká 3D hororová hra z pohledu první osoby, odehrávající se uvnitř opu
 | Žánr | Atmosférický horor z pohledu první osoby |
 | Počet hráčů | Jeden hráč |
 | Cílová platforma | PC – Windows |
-| Stav projektu | Fáze 3 – obsah a audiovizuál (v0.5-beta) |
+| Stav projektu | Fáze 3 – obsah a audiovizuál (v0.6-beta) |
 | Licence | MIT |
 
 ## Popis hry

@@ -26,6 +26,9 @@ var mouse_sensitivity := 1.0
 var sfx_volume := 1.0
 var fullscreen := false
 var high_quality := true
+var gi := true            # globální osvětlení (SDFGI) – světlo se odráží od stěn
+var reflections := true   # odrazy na podlaze (SSR) a odrazové sondy
+var dust := true          # prach poletující ve světle
 var vsync := true
 var fov := 75.0
 var brightness := 1.0
@@ -135,6 +138,9 @@ func load_settings() -> void:
 	mouse_sensitivity = cfg.get_value("input", "sensitivity", mouse_sensitivity)
 	fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
 	high_quality = cfg.get_value("video", "high_quality", high_quality)
+	gi = cfg.get_value("video", "gi", gi)
+	reflections = cfg.get_value("video", "reflections", reflections)
+	dust = cfg.get_value("video", "dust", dust)
 	sfx_volume = cfg.get_value("audio", "sfx", sfx_volume)
 	vsync = cfg.get_value("video", "vsync", vsync)
 	fov = cfg.get_value("video", "fov", fov)
@@ -150,6 +156,9 @@ func save_settings() -> void:
 	cfg.set_value("input", "sensitivity", mouse_sensitivity)
 	cfg.set_value("video", "fullscreen", fullscreen)
 	cfg.set_value("video", "high_quality", high_quality)
+	cfg.set_value("video", "gi", gi)
+	cfg.set_value("video", "reflections", reflections)
+	cfg.set_value("video", "dust", dust)
 	cfg.set_value("audio", "sfx", sfx_volume)
 	cfg.set_value("video", "vsync", vsync)
 	cfg.set_value("video", "fov", fov)

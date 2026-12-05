@@ -44,6 +44,9 @@ Všechny zvuky jsou **syntetizované** skriptem `assets-raw/sounds/generate_soun
 | číselný zámek | pípnutí, potvrzení, chyba |
 | márnice | vysouvání boxu (kolečka + skřípění), šustění prostěradla |
 | telefon | starý zvonkový telefon (kladívko + dva zvonky) |
+| bouřka (v0.6) | tři hromy – blízký s ostrým práskem a dva vzdálené dunivé s ozvěnami; přichází se zpožděním po blesku |
+| déšť (v0.6) | smyčka deště bubnujícího do oken (šum + jednotlivé kapky + voda v okapu), u každého okna prostorově |
+| jiskření (v0.6) | praskavé elektrické výboje z utržených a rozbitých zářivek |
 | další | invalidní vozík, vrzání operační lampy, zhasnutí baterky, poryv větru, zvuk menu |
 
 Hrubé (nekomprimované) verze smyček se ukládají do `assets-raw/sounds/wav/` (není v Gitu – lze znovu vygenerovat), finální assety do `src/assets/sounds/` (krátké efekty WAV, smyčky OGG Vorbis).

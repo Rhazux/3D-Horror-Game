@@ -11,6 +11,7 @@
 5. **Rozšíření (v0.3-beta):** mapa 3× větší, delší příběh, nové mechaniky (kódový zámek, řetěz, generátor, sprint), duch s animacemi, propracované jumpscary, honička, načítací obrazovka, rozšířené nastavení, kalibrace jasu.
 6. **Ladění vzhledu (v0.4-beta):** automatická kontrola prolínání celé mapy, přepracované modely, cedulky s textem, který se vždy vejde, dveře přesně do otvorů, baterka bez přepalu u zdí, zařízení prázdných místností, živější hlavní menu.
 7. **Realismus (v0.5-beta):** `level/details.gd` automaticky vybaví všechny místnosti (≈ 400 předmětů: zásuvky, vypínače, hasicí přístroje, dávkovače, nouzová světla, nástěnky, mřížky, hlásiče kouře, sprinklery, suť, střepy, převrácené židle) a přidá obtisky. Každý předmět se před vložením změří a porovná se vším, co už v místnosti je – co by se prolnulo, se nevloží. Oprava blikajících ploch (z-fighting) v modelech i v mapě.
+8. **Světlo a atmosféra (v0.6-beta):** globální osvětlení (SDFGI – světlo se odráží od stěn a podlah), odrazy (SSR + odrazová sonda v každé místnosti), přizpůsobení oka tmě (automatická expozice), filmové barevné ladění, různě staré zářivky (studené, zažloutlé, zelenavé), opar kolem zářivek, jiskřící utržená svítidla, nouzová světla na baterii, bouřka s blesky a deštěm, přízemní mlha v márnici a skladech, prach poletující v kuželu baterky, měkčí stíny.
 
 ## Stavba mapy
 
@@ -74,7 +75,8 @@ Výsledek: celý průchod proběhne bez chyb. Kontrola prolínání ve v0.3 naš
 | v0.2-alpha | herní smyčka, modely z Blenderu, textury, zvuky, hudba, menu |
 | v0.3-beta | 3× větší mapa, delší příběh, duch a jumpscary, honička, nové modely a zvuky, načítací obrazovka, nastavení |
 | v0.4-beta | oprava všech prolínání (automatická kontrola), přepracované modely, nové rekvizity, cedulky, menu s prachem a přízrakem |
-| **v0.5-beta** | oprava blikajících ploch, vybavení stěn a stropů (≈ 400 detailů), obklady, praskliny, plíseň, díry v podhledu, suť a střepy (aktuální) |
+| v0.5-beta | oprava blikajících ploch, vybavení stěn a stropů (≈ 400 detailů), obklady, praskliny, plíseň, díry v podhledu, suť a střepy |
+| **v0.6-beta** | realistické světlo: globální osvětlení, odrazy, adaptace oka, barevné ladění, různé zářivky, jiskry, nouzová světla, bouřka, déšť, přízemní mlha, prach v baterce (aktuální) |
 | v1.0-final | plán: testování s hráči, ladění, build pro Windows, propagace |
 
 ![Pohled shora na mapu](images/mapa_shora.png)

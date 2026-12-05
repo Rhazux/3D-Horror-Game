@@ -413,6 +413,58 @@ def whisper_breath():
     return reverb(x, 2.0, 0.4)
 
 
+def spark():
+    """Elektrické jiskření: rychlé praskavé výboje s kovovým cvaknutím."""
+    d = 0.7
+    x = np.zeros(int(d * SR))
+    r = np.random.default_rng(77)
+    for _ in range(14):
+        p = int(r.uniform(0, 0.45) * SR)
+        n = int(r.uniform(0.004, 0.02) * SR)
+        x[p:p + n] += hp(r.normal(0, 1, n), 2500) * r.uniform(0.3, 1.0)
+    x += bp(noise(d), 3000, 9000) * env_exp(d, 0.12) * 0.25
+    return reverb(x, 0.8, 0.18)
+
+
+def thunder(i):
+    """Hrom v dálce: prvotní prásk (u bližších) a dlouhé nízké dunění s ozvěnami."""
+    d = 7.0 + i
+    r = np.random.default_rng(300 + i)
+    t = t_axis(d)
+    rumble = lp(r.normal(0, 1, len(t)), 140 - i * 25, 3)
+    swell = np.minimum(t / (0.25 + 0.4 * i), 1.0) * np.exp(-t / (1.6 + 0.5 * i))
+    mod = 0.55 + 0.45 * np.abs(lp(r.normal(0, 1, len(t)), 3.0, 1)) * 8
+    x = rumble * swell * np.clip(mod, 0, 2)
+    for k in range(4):
+        o = int(r.uniform(0.6, 3.5) * SR)
+        y = np.zeros_like(x)
+        y[o:] = x[:-o] * r.uniform(0.25, 0.5)
+        x += lp(y, 220)
+    if i == 0:
+        crack = bp(r.normal(0, 1, len(t)), 300, 4500) * env_exp(d, 0.08) * 0.9
+        x += crack
+    return reverb(x, 3.0, 0.35, 900)
+
+
+def rain_loop(dur=20.0):
+    """Déšť venku slyšený přes okna: šum kapek, kapky o parapet, okapová voda."""
+    r = np.random.default_rng(55)
+    t = t_axis(dur + 2)
+    base = lp(hp(noise(dur + 2), 400), 5200) * 0.35
+    base *= 0.85 + 0.15 * np.sin(2 * np.pi * t / 9.0)
+    x = base
+    for _ in range(int(dur * 18)):
+        p = int(r.uniform(0, dur + 1.9) * SR)
+        f = r.uniform(1800, 5200)
+        n = int(0.03 * SR)
+        tt = np.arange(n) / SR
+        ping = np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.006) * r.uniform(0.03, 0.12)
+        x[p:p + n] += ping[: len(x[p:p + n])]
+    gutter = lp(noise(dur + 2), 900) * 0.12 * (0.7 + 0.3 * np.sin(2 * np.pi * t / 4.3))
+    x = lp(x + gutter, 7000)
+    return loopify(x, 2.0)
+
+
 # ---------------------------------------------------------------- loops
 def wind_loop(dur=24.0):
     t = t_axis(dur + 2)
@@ -822,6 +874,10 @@ if __name__ == "__main__":
     save_ogg("heartbeat_loop", heartbeat_loop(), peak=0.9)
     save_ogg("breath_fast_loop", breath_fast_loop(), peak=0.7)
     save_ogg("generator_loop", generator_loop(), peak=0.8)
+    save("spark", spark(), 0.6)
+    for i in range(3):
+        save(f"thunder_{i + 1}", thunder(i), 0.95)
+    save_ogg("rain_loop", rain_loop(), peak=0.6)
     print("Generuji hudbu do", MUS)
     save_ogg("chase_theme", music_chase(), MUS, 0.85)
     mono, st = music_menu()

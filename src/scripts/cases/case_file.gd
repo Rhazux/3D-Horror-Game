@@ -650,6 +650,18 @@ func _refute(k: String, ans: String, v: Dictionary) -> String:
 	return t + tail
 
 
+## Co samotné přílohy dokazují k jedné otázce (zbývající možnosti).
+func _proves_text(k: String, sols: Array, left: Dictionary) -> String:
+	if sols.is_empty():
+		return "Přílohy si navzájem odporují."
+	var names: Array = left.keys().map(func(x: String) -> String: return "neznámý člověk zvenčí" if x == NG.UNKNOWN else answer_text(k, x))
+	if names.size() == 1:
+		return "Tvé přílohy samy dokazují: %s." % names[0]
+	if names.size() > 6:
+		return "Tvé přílohy nechávají otevřených %d možností – nikoho podstatně nevylučují." % names.size()
+	return "Tvé přílohy připouštějí: %s." % ", ".join(names)
+
+
 ## Stopa obviněného bez spojení s činem: doložená je jen přítomnost (krev) nebo kontakt (otisk).
 func _presence_note(ans: String, sup: Array) -> String:
 	var t := ""
@@ -840,7 +852,7 @@ func grade() -> Dictionary:
 			left[sl[i]] = true
 		dims_out.append({"key": k, "name": dim_name(k), "answer": ans, "answer_text": answer_text(k, ans), "truth_text": answer_text(k, truth[i]),
 			"state": st, "why": why, "decisive": dec,
-			"proves": ("Přílohy si navzájem odporují." if sols.is_empty() else ("Přílohy připouštějí: " + ", ".join(left.keys().map(func(x: String) -> String: return "neznámý člověk zvenčí" if x == NG.UNKNOWN else answer_text(k, x))) + "."))})
+			"proves": _proves_text(k, sols, left)})
 	var sup_list := []
 	for id: String in draft["support"]:
 		sup_list.append(ev(id).get("title", id))

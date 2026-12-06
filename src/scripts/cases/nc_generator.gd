@@ -627,7 +627,7 @@ static func _mech_otisk(ctx: Dictionary, culprit: String, alt: String, W: Array)
 	var place: String = c["truth"]["place"]
 	var rn: String = c["room_names"][place]
 	_ev(ctx, "pouzdro", "print", place, "predmet_obj", "Pouzdro služebního klíče",
-		"Kovové pouzdro na klíč od místnosti „%s“, leželo u dveří. Na hladké straně je zřetelný otisk prstu." % rn,
+		"Kovové pouzdro na klíč od místnosti „%s“, leželo na místě činu ({misto}). Na hladké straně je zřetelný otisk prstu." % rn,
 		"Zbytek povrchu je setřený, jako by pouzdro naposledy někdo držel v rukavici. Pouzdro patří ke klíči, který se vydává na podpis.", "pouzdro",
 		[{"t": "print_trace", "marks": prof, "object": "pouzdro"}], {"code": "O-01", "print_of": alt, "marks": prof})
 	var t_out: int = W[0] - r.randi_range(100, 150) * 60
@@ -708,7 +708,7 @@ static func _mech_krev(ctx: Dictionary, culprit: String, alt: String, W: Array, 
 			pr = _blood_profile(key, p["id"], 7 + k)
 		used[str(pr.slice(0, 2))] = true
 		profiles[p["id"]] = pr
-	_sample(ctx, "krev_utocnika", place, "Kapky krve u dveří", culprit, cprof, 2)
+	_sample(ctx, "krev_utocnika", place, "Cizí kapky krve", culprit, cprof, 2)
 	_cards(ctx, "krev", [], profiles)
 	var a0: int = W[0] - r.randi_range(10, 30) * 60
 	var a1: int = W[1] + r.randi_range(10, 30) * 60
@@ -913,6 +913,9 @@ static func _place_all(ctx: Dictionary) -> void:
 					e["spot"] = "f%d" % i
 					e["floor_pos"] = [D.FLOOR_POS[i][0], D.FLOOR_POS[i][1]]
 					e["spot_label"] = "%s – %s" % [c["room_names"][e["room"]], D.FLOOR_POS[i][2]]
+					# název i text stopy podle skutečného místa (žádné „u dveří“, když leží jinde)
+					e["title"] = "%s – %s" % [String(e.get("title_base", e["title"])), D.FLOOR_POS[i][2]]
+					e["front"] = "Zaschlá krevní stopa v místnosti „%s“, %s. Lze odebrat vzorek." % [c["room_names"][e["room"]], D.FLOOR_POS[i][2]]
 					break
 			continue
 		var rooms: Array = D.CARRIER_ROOMS.get(e["carrier"], ["R", "S", "A"]).duplicate()
@@ -939,6 +942,7 @@ static func _place_all(ctx: Dictionary) -> void:
 			e["spot_t"] = pos[1]
 			e["spot_model"] = furn[0]
 			e["spot_label"] = "%s – %s %s" % [c["room_names"][room], furn[1], D.SIDE_NAME[pos[0]]]
+			e["front"] = String(e["front"]).replace("{misto}", "%s %s" % [furn[1], D.SIDE_NAME[pos[0]]])
 			ok = true
 			break
 		if not ok:

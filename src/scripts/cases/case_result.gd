@@ -94,6 +94,8 @@ func _header(r: Dictionary, meta: Dictionary) -> void:
 	_box.add_child(P.lbl(verdict, 30, P.GREEN if ok == of else P.INK, "semi"))
 	_box.add_child(P.lbl("Nalezeno %d z %d podkladů · přiloženo %d · vyplněno %d z %d odpovědí" % [int(r.get("found", 0)), int(r.get("total", 0)),
 		(r.get("support", []) as Array).size(), int(r.get("answered", 0)), of], 20, P.INK_SOFT, "type"))
+	var sup: Array = r.get("support", [])
+	_box.add_child(P.lbl("Přiložil/a jsi: " + (", ".join(sup.map(func(x: String) -> String: return "„%s“" % x)) if not sup.is_empty() else "nic"), 20, P.INK_SOFT, "body", true))
 	_box.add_child(P.rule())
 
 
@@ -116,6 +118,8 @@ func _dim(d: Dictionary) -> void:
 	if st != "Správně doloženo" and st != "Správně, chybí opora":
 		ans += "   ·   Správně: " + String(d["truth_text"])
 	v.add_child(P.lbl(ans, 24, P.INK, "semi", true))
+	if String(d.get("proves", "")) != "" and st != "Bez odpovědi":
+		v.add_child(P.lbl(String(d["proves"]), 20, P.INK_SOFT, "italic", true))
 	v.add_child(P.lbl(String(d["why"]), 22, P.INK_BLUE, "body", true))
 	var dec: Array = d.get("decisive", [])
 	if dec.is_empty():
@@ -123,7 +127,8 @@ func _dim(d: Dictionary) -> void:
 	var tog := P.button("Rozhodující podklady (%d) ▸" % dec.size(), 18)
 	v.add_child(tog)
 	var list := VBoxContainer.new()
-	list.visible = false
+	list.visible = st != "Správně doloženo"   # u mezery ukaž rovnou, co chybělo a kde to leželo
+	tog.text = "Rozhodující podklady (%d) %s" % [dec.size(), "▾" if list.visible else "▸"]
 	list.add_theme_constant_override("separation", 6)
 	v.add_child(list)
 	for e: Dictionary in dec:

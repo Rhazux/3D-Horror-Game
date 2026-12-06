@@ -302,7 +302,10 @@ func _cross(d: Dictionary, t0: float, t1: float) -> void:
 				if s == "rele2":
 					get_tree().create_timer(0.25, true).timeout.connect(func() -> void: GameState.play_2d("keypad_beep", -12.0, 0.5))
 				if _show_sound:
-					(d["ui"]["sound"] as Label).text = "[zvuk: %s · %s]" % ["dvojí cvaknutí relé" if s == "rele2" else "cvaknutí relé", _clock(d)]
+					var cap := "dvojí cvaknutí relé" if s == "rele2" else "cvaknutí relé"
+					if e.get("common", false):
+						cap = "dvojí zabzučení ústředny, pak cvaknutí relé"
+					(d["ui"]["sound"] as Label).text = "[zvuk: %s · %s]" % [cap, _clock(d)]
 
 
 func _blink(d: Dictionary, n: int) -> void:

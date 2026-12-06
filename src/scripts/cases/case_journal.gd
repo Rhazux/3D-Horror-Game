@@ -997,8 +997,9 @@ func _crt_verdict() -> void:
 		"window": (f.c["windows"] as Array).map(func(w: String) -> Array: return [w, w]),
 		"dispute": (f.c.get("disputes", []) as Array).map(func(d: Dictionary) -> Array: return [d["id"], d["text"]]),
 		"item": (f.c.get("items_list", []) as Array).map(func(d: Dictionary) -> Array: return [d["id"], d["text"]]),
+		"sync": (f.c.get("sync_options", []) as Array).map(func(d: Dictionary) -> Array: return [d["id"], d["text"]]),
 	}
-	var labels := {"who": "KDO TO BYL", "place": "KDE K ČINU DOŠLO", "window": "V JAKÉM INTERVALU", "dispute": "O JAKÝ SPOR ŠLO", "item": "ČÍM"}
+	var labels := {"who": "KDO TO BYL", "place": "KDE K ČINU DOŠLO", "window": "V JAKÉM INTERVALU", "dispute": "O JAKÝ SPOR ŠLO", "item": "ČÍM", "sync": "HODINY KAMERY"}
 	var order: Array = ["who", "place", "window", "dispute"]
 	if f.is_new():
 		labels["who"] = "KOHO OBVIŇUJEŠ?"

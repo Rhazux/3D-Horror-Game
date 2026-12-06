@@ -2,10 +2,10 @@ extends RefCounted
 ## Data nových spisů (generátor N): jména, role, místnosti pavilonů, místa stop,
 ## šablony alibi a předmětů. Vše je fiktivní a ručně navržené.
 
-const GEN_VERSION := 1
+const GEN_VERSION := 2   # 1 = 0.11 (zmrazeno v nc_gen_v1.gd), 2 = 0.12
 
 const DIFFS := [
-	{"name": "Začátečník", "people": 6, "mechs": ["krev", "otisk"], "time": "exact", "place_split": false, "groups": false,
+	{"name": "Začátečník", "people": 6, "mechs": ["krev", "otisk", "synchronizace"], "time": "exact", "place_split": false, "groups": false,
 		"rules": "Šest jmen. Čas činu je úředně doložený hned v úvodním spisu. Jedno rozhodující porovnání v laboratoři a jasná alibi.",
 		"est": "20–30 min"},
 	{"name": "Vyšetřovatel", "people": 8, "mechs": ["synchronizace", "cislo", "otisk", "krev"], "time": "exact", "place_split": false, "groups": false,
@@ -14,7 +14,7 @@ const DIFFS := [
 	{"name": "Specialista", "people": 12, "mechs": ["synchronizace", "cislo", "otisk", "krev"], "time": "found", "place_split": true, "groups": false,
 		"rules": "Dvanáct jmen. Známý je jen čas nálezu – skutečné okno činu odvodíš. Místo nálezu a místo činu se mohou lišit.",
 		"est": "45–60 min"},
-	{"name": "Expert", "people": 20, "mechs": ["cislo", "krev"], "time": "found", "place_split": true, "groups": true,
+	{"name": "Expert", "people": 20, "mechs": ["cislo", "krev", "otisk", "synchronizace"], "time": "found", "place_split": true, "groups": true,
 		"rules": "Dvacet jmen. Celé směny se prověřují podle rozpisu, víc časových údajů a mezi posledními dvěma je třeba doložit konkrétní vztah k činu.",
 		"est": "60–90 min"},
 ]
@@ -92,6 +92,36 @@ const DATES := ["14. října 1996", "3. listopadu 1994", "21. února 1998", "9. 
 const ITEMS := [["svitilna", "těžká služební svítilna", true], ["hasak", "hasák z dílny", true], ["klic", "klíč od rozvodny v kovovém pouzdře", true],
 	["stojan", "kovový stojan na infuze", false], ["sluchatko", "telefonní sluchátko", false], ["svicen", "mosazný svícen", false]]
 
+# ------------------------------------------------------------ příběh (pravidla v2)
+## Proč se spis otevírá znovu: [id, text]. {v} = oběť (1. pád), {v2} = oběť (2. pád).
+const REASONS := [
+	["dopis", "Do archivu přišel nepodepsaný dopis: „Ten večer nebyl{a_v} {v} v pavilonu sám{a_v2}. Ptejte se, kdo měl klíče.“"],
+	["pitva", "Při revizi starých pitevních zpráv si soudní lékař všiml, že zranění neodpovídá pádu, jak stojí v hlášení."],
+	["rodina", "Sestra {v2} podala stížnost: hlášení služby si protiřečí a nikdo z nich nebyl nikdy vyslechnut znovu."],
+	["inventura", "Při inventuře se v uzavřené skříni našla zapečetěná krabice s podklady, které do původního spisu nikdy nedošly."],
+	["pojistovna", "Pojišťovna odmítla vyplatit pojistku: podle ní se čas v hlášení nedá sladit s jinými záznamy té noci."],
+	["svedek", "Bývalý zaměstnanec pavilonu se po letech ozval, že tu noc viděl něco, co do hlášení nikdo nezapsal."],
+	["audit", "Audit archivu našel u spisu chybějící přílohy – a podpis, který patří někomu, kdo tu noc oficiálně neměl službu."],
+]
+## Původní závěr, který se teď prověřuje: [id, text]. {alt} = jméno, {alt_rel} = vztah.
+const ORIGINAL := [
+	["nehoda", "Původní vyšetřování spis uzavřelo jako nešťastnou náhodu."],
+	["vetrelec", "Původní vyšetřování skončilo u neznámého vetřelce zvenčí, který se nikdy nenašel."],
+	["podezreni", "Původní vyšetřovatel podezíral {alt}, protože {alt_rel}. Nic ale nedoložil a spis odložil."],
+	["podezreni", "Už tehdy se na chodbách šeptalo o {alt_loc}: {alt_rel}. Do spisu se to dostalo jen jako poznámka bez důkazu."],
+]
+## Veřejně známý vztah k oběti (motiv, který hráč zná z výpovědí). {a} = rodová koncovka.
+const RELATIONS := [
+	"se ten týden s obětí pohádal{a} kvůli rozpisu služeb",
+	"dlužil{a} oběti větší částku a odkládal{a} splátky",
+	"na n{ho_ni} oběť podala stížnost u vedení pavilonu",
+	"soupeřil{a} s obětí o místo vedoucího směny",
+	"oběť n{ho_ni} přistihla u skříně s léky a slíbila to nahlásit",
+	"měl{a} s obětí dlouholetý vztah, který oběť krátce předtím ukončila",
+	"se s obětí přel{a} o přesčasy, které oběť odmítla podepsat",
+	"oběť n{ho_ni} veřejně zesměšnila na poradě",
+]
+
 # ------------------------------------------------------------ místa stop
 ## Místo = role místnosti + stěna + poloha podél ní (0,2 / 0,8) + kus nábytku s deskou.
 ## Stejné místo v jiném spisu = stejná místnost, stěna a poloha, ne stejné ID objektu.
@@ -117,7 +147,7 @@ const CARRIER_ROOMS := {
 	"soupis": ["R"], "rozpis": ["R", "S", "X"], "hovory": ["S", "R"], "obchuzky": ["R", "T"], "osetrovna": ["L", "S"],
 	"dilna": ["T", "L"], "vyjezd": ["R", "V"], "porada": ["X", "A", "S"], "inventura": ["T", "A"], "vydejka": ["T", "A"],
 	"kody": ["R", "S", "A"], "kody2": ["X", "S", "R"], "pasek": ["S", "A"], "pasek_rec": ["R", "S", "A"], "vypadky": ["T", "S"],
-	"vypadky2": ["T", "L"], "karty_krev": ["L", "A", "S"], "karty_otisk": ["R", "A", "L"], "vraceni": ["T", "R"], "neuplna": ["S", "L", "R"],
+	"vypadky2": ["T", "L"], "serizeni": ["R", "S", "V"], "predani": ["R", "V", "S"], "pozorovani": ["X", "S", "A"], "kontrola_tabule": ["R", "V", "T"], "karty_krev": ["L", "A", "S"], "karty_otisk": ["R", "A", "L"], "vraceni": ["R", "T", "A"], "neuplna": ["S", "L", "R"],
 	"protokol": ["*place"], "ohledani": ["*find"], "predmet_obj": ["*place", "T", "A"],
 }
 

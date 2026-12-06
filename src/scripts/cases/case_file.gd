@@ -60,7 +60,7 @@ func is_new() -> bool:
 
 
 func gen():
-	return NG if is_new() else G
+	return NG.rules_for(c) if is_new() else G
 
 
 # ------------------------------------------------------------ dotazy
@@ -452,7 +452,7 @@ func dims() -> Array:
 
 func dim_name(k: String) -> String:
 	if is_new():
-		return {"who": "Koho obviňuješ", "item": "Čím", "place": "Kde k činu došlo", "window": "Kdy se to stalo"}[k]
+		return {"who": "Koho obviňuješ", "item": "Čím", "place": "Kde k činu došlo", "window": "Kdy se to stalo", "sync": "Jak jdou hodiny kamery proti recepci"}[k]
 	return DIM_NAMES[k]
 
 
@@ -468,6 +468,10 @@ func answer_text(k: String, v: String) -> String:
 			return person(v).get("name", v)
 		"place":
 			return room_name(v)
+		"sync":
+			for o: Dictionary in c.get("sync_options", []):
+				if o["id"] == v:
+					return o["text"]
 		"dispute":
 			for d: Dictionary in c["disputes"]:
 				if d["id"] == v:
@@ -560,6 +564,31 @@ func _clue_status(id: String) -> String:
 	return "found" if has(id) else "missed"
 
 
+## Krátká poznámka, jak naložil hráč s podkladem: přiložil / našel, ale nepřiložil / nenašel (a kde ležel).
+func _clue_note(id: String) -> String:
+	var e := ev(id)
+	if e.is_empty():
+		return ""
+	match _clue_status(id):
+		"cited":
+			return "ten jsi k závěru přiložil%s" % _pg("", "a")
+		"found":
+			return "ten jsi našel%s, ale k závěru nepřiložil%s" % [_pg("", "a"), _pg("", "a")]
+	return "ten jsi nenašel%s – ležel: %s" % [_pg("", "a"), e.get("spot_label", room_name(e["room"]))]
+
+
+## Rod hráče neznáme – texty používají tvar „našel/a“ jen jako neutrální lomítko.
+func _pg(m: String, f: String) -> String:
+	return m + ("/" + f if f != "" else "")
+
+
+func _lab_says(trace: String, pid: String) -> String:
+	for r: Dictionary in lab_results:
+		if r["trace"] == trace and r["pid"] == pid:
+			return String(r["result"])
+	return ""
+
+
 func _gname(pid: String, m: String, fem: String) -> String:
 	return fem if person(pid).get("gender", "m") == "f" else m
 
@@ -593,6 +622,12 @@ func _refute(k: String, ans: String, v: Dictionary) -> String:
 				return "%s určuje předmět činu jinak: %s." % [src, answer_text("item", v["item"])] + tail
 			"circle":
 				return "Úvodní spis a soupis vrátnice jmenují všechny uvnitř – jiný člověk dovnitř nemohl." + tail
+			"key_holder":
+				return _refute_key(ans, v)
+			"sync_time":
+				var si: Dictionary = c.get("sync_info", {})
+				return "Po srovnání hodin podle jediné společné události (kamera %s, recepce %s) a podle hodin recepce seřízených rozhlasem proběhl útok ve %s – mimo interval %s." % [
+					si.get("cam_common", "?"), si.get("rec_common", "?"), NG.tstr(int(v["at"]), true), ans] + tail
 	match String(v["t"]):
 		"circle":
 			t = "%s vyjmenovává, kdo byl ten večer uvnitř – %s mezi nimi není." % [src, answer_text("who", ans)]
@@ -613,6 +648,106 @@ func _refute(k: String, ans: String, v: Dictionary) -> String:
 		_:
 			t = "%s této odpovědi odporuje." % src
 	return t + tail
+
+
+## Stopa obviněného bez spojení s činem: doložená je jen přítomnost (krev) nebo kontakt (otisk).
+func _presence_note(ans: String, sup: Array) -> String:
+	var t := ""
+	for id: String in sup:
+		var e := ev(id)
+		if not e["kind"] in ["sample", "print"] or _lab_says(id, ans) != "shoda":
+			continue
+		if e["kind"] == "sample":
+			var work: String = String(person(ans).get("workroom", ""))
+			t += "Krev %s (%s) se shoduje s kartou – %s. Dokládá ale jen, že tam %s krvácel%s%s. " % [e.get("code", ""), e.get("spot_label", ""), answer_text("who", ans),
+				answer_text("who", ans), _gname(ans, "", "a"), (" (v místnosti „%s“ navíc běžně pracuje)" % room_name(work)) if work != "" else ""]
+			var oh := ev("ohledani")
+			if not oh.is_empty() and oh["facts"].any(func(f: Dictionary) -> bool: return f["t"] == "attacker_bled") and not "ohledani" in sup:
+				t += "S činem ji spojuje teprve ohledání (útočník se při zápase pořezal); %s. " % _clue_note("ohledani")
+		else:
+			t += "Otisk %s dokládá, že se %s předmětu dotýkal%s – ne kdy. " % [e.get("code", ""), answer_text("who", ans), _gname(ans, "", "a")]
+	return t
+
+
+## Obvinění, které klíčová stopa vyvrací: kdo měl klíč v rozhodné době. Text se skládá
+## z hráčových skutečných nálezů (laboratoř, výdejka, vrácení) – nic si nevymýšlí.
+func _refute_key(ans: String, v: Dictionary) -> String:
+	var who := answer_text("who", ans)
+	var holders: Array = (v["persons"] as Array).map(func(x: String) -> String: return answer_text("who", x))
+	var parts := []
+	var pz := ev("pouzdro")
+	if not pz.is_empty() and pz.get("print_of", "") == ans:
+		if _lab_says("pouzdro", ans) == "shoda":
+			parts.append("Správně jsi určil%s, komu patří otisk na pouzdře – %s. Ten dokládá, že se %s pouzdra dotýkal%s – ne kdy, ani že klíč držel%s v rozhodné době." % [_pg("", "a"), who, who, _gname(ans, "", "a"), _gname(ans, "", "a")])
+		elif has("pouzdro"):
+			parts.append("Otisk na pouzdře patří %s (shodu ukáže porovnání s daktyloskopickou kartou). Dokládá kontakt s pouzdrem, ne čas." % who)
+		else:
+			parts.append("Na pouzdře klíče je otisk %s – pouzdro jsi nesebral%s (leželo: %s). Otisk by dokládal kontakt, ne čas." % [who, _pg("", "a"), pz.get("spot_label", "")])
+	var vk := ev("vydejka_klic")
+	var held_before := false
+	for kh: Dictionary in _key_facts("key_hold"):
+		if kh["person"] == ans and kh["_src"] == "vydejka_klic":
+			held_before = true
+	if held_before and not vk.is_empty():
+		parts.append("Z výdejky vyplývá, že %s měl%s stejný klíč už dřív (%s)." % [who, _gname(ans, "", "a"), _clue_note("vydejka_klic")])
+	for rid: String in ["vraceni", "kontrola_tabule"]:
+		var re := ev(rid)
+		if re.is_empty():
+			continue
+		parts.append("Pro držení v rozhodnou dobu je důležitý podklad „%s“ – klíč se vrátil na tabuli dřív, než čin začal; %s." % [re["title"], _clue_note(rid)])
+	for sid: Variant in v.get("srcs", [v["_src"]]):
+		var se := ev(String(sid))
+		if not se.is_empty() and String(sid) != "vydejka_klic":
+			parts.append("V rozhodné době klíč držel%s %s – „%s“; %s." % ["" if holders.size() > 1 else _gname(c["truth"]["person"], "", "a"), ", ".join(holders), se["title"], _clue_note(String(sid))])
+			break
+	if parts.is_empty():
+		return "Do zamčené místnosti vešel jen ten, kdo měl v rozhodné době klíč: %s." % ", ".join(holders)
+	return " ".join(parts)
+
+
+func _key_facts(t: String) -> Array:
+	var out := []
+	for e: Dictionary in c["evidence"]:
+		for f: Dictionary in e["facts"]:
+			if f["t"] == t:
+				var ff := f.duplicate()
+				ff["_src"] = e["id"]
+				out.append(ff)
+	return out
+
+
+## Otázka na srovnání hodin (pravidla v2, spisy se dvěma záznamy).
+func _grade_sync(ans: String, sup: Array) -> Dictionary:
+	var si: Dictionary = c.get("sync_info", {})
+	var off: int = int(si.get("off", 0))
+	var d_off := "%d min %02d s" % [absi(off) / 60, absi(off) % 60]
+	var ahead := "napřed" if off > 0 else "pozadu"
+	var need := ["zaznam_mista", "zaznam_recepce", "vypadky"]
+	var dec := []
+	for id: String in need:
+		var e := ev(id)
+		dec.append({"id": id, "title": e["title"], "room": room_name(e["room"]), "where": e.get("spot_label", ""), "excerpt": _excerpt(e), "status": _clue_status(id)})
+	var common := "Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v %s a na recepci v %s, takže kamera jde o %s %s." % [si.get("cam_common", "?"), si.get("rec_common", "?"), d_off, ahead]
+	if ans == "":
+		return {"state": ST_EMPTY, "why": "Otázka zůstala bez odpovědi. " + common, "decisive": dec}
+	if ans == "spravne":
+		var miss := need.filter(func(id: String) -> bool: return not id in sup)
+		if miss.is_empty():
+			return {"state": ST_OK, "why": "Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. " + common, "decisive": dec}
+		return {"state": ST_WEAK, "why": "Posun sedí, ale bez přiložených podkladů %s ho nikdo neověří (jen podle nich je jisté, že jde o tutéž chvíli). " % ", ".join(miss.map(func(id: String) -> String: return "„%s“ (%s)" % [ev(id)["title"], _clue_note(id)])), "decisive": dec}
+	var why := ""
+	match ans:
+		"obracene":
+			why = "Obrátil%s jsi znaménko. %s Čas z kamery proto převedeš na recepci tak, že %s %s. Útok je na kameře v %s, na recepci tedy v %s – ne v čase, který vyjde s opačným znaménkem. V tu chvíli seděl%s u pultu %s." % [
+				_pg("", "a"), common, "odečteš" if off > 0 else "přičteš", d_off, si.get("cam_attack", "?"), si.get("rec_attack", "?"),
+				_gname(si.get("real_person", ""), "", "a"), answer_text("who", si.get("real_person", ""))]
+		"jednotlive":
+			why = "Jednotlivé krátké výpadky byly podle provozní knihy během noci několikrát – kamera má svůj ve %s, recepce ve %s, ale jsou to dva různé výpadky (bez zabzučení ústředny). Posun z nich nevychází. %s" % [si.get("cam_single", "?"), si.get("rec_single", "?"), common]
+		"nelze":
+			why = "Srovnat to jde: provozní kniha rozvodny uvádí jediný dvojitý výpadek se zabzučením ústředny (%s). %s" % [_clue_note("vypadky"), common]
+		_:
+			why = common
+	return {"state": ST_WRONG, "why": why, "decisive": dec}
 
 
 ## Vyhodnotí odevzdaný protokol. Každá ze čtyř otázek dostane jeden ze čtyř stavů.
@@ -638,6 +773,13 @@ func grade() -> Dictionary:
 	for k: String in dims():
 		var i := _tix(k)
 		var ans := String(draft.get(k, ""))
+		if k == "sync":
+			var gs := _grade_sync(ans, sup)
+			if gs["state"] == ST_OK:
+				ok_n += 1
+			dims_out.append({"key": k, "name": dim_name(k), "answer": ans, "answer_text": answer_text(k, ans), "truth_text": answer_text(k, "spravne"),
+				"state": gs["state"], "why": gs["why"], "decisive": gs["decisive"]})
+			continue
 		var dec := []
 		for id: String in decisive(i):
 			var e := ev(id)
@@ -671,7 +813,7 @@ func grade() -> Dictionary:
 						miss.append("„%s“ (nalezeno, nepřiloženo)" % d["title"])
 					elif d["status"] == "missed":
 						miss.append("„%s“ (nenalezeno, %s)" % [d["title"], d["where"]] if is_new() else "„%s“ (nenalezeno, místnost %s)" % [d["title"], d["room"]])
-				if k == "who" and sample_only:
+				if k == "who" and sample_only and not is_new():
 					why = "Odpověď sedí, ale opíráš ji hlavně o krevní stopu. Shoda vzorku dokládá jeho původ, ne vinu. "
 				elif k == "who" and person_origins.size() < 2 and not is_new():
 					why = "Odpověď sedí, ale osobu musí potvrdit aspoň dva nezávislé prameny (ne dva opisy jednoho záznamu). "
@@ -679,16 +821,26 @@ func grade() -> Dictionary:
 					var rest := {}
 					for sl: Array in sols:
 						rest[sl[0]] = true
-					var nrest := maxi(0, rest.size() - 1)
-					why = "Správný tip, ale přiložené podklady nevylučují %d %s. " % [nrest, "další jméno" if nrest == 1 else ("další jména" if nrest < 5 else "dalších jmen")]
+					var others: Array = rest.keys().filter(func(x: String) -> bool: return x != ans and x != NG.UNKNOWN).map(func(x: String) -> String: return answer_text("who", x))
+					var nrest := others.size()
+					if not rest.has(ans) and not others.is_empty():
+						why = "Správné jméno, ale z přiložených podkladů vychází někdo jiný: %s. Tvé přílohy tedy obvinění nepodpírají. " % ", ".join(others)
+					else:
+						why = "Správný tip, ale přiložené podklady nevylučují %d %s%s. " % [nrest, "další jméno" if nrest == 1 else ("další jména" if nrest < 5 else "dalších jmen"),
+							(" (%s)" % ", ".join(others)) if not others.is_empty() and others.size() <= 4 else ""]
+					why += _presence_note(ans, sup)
 				else:
 					why = "Odpověď sedí, ale přiložené podklady ji samy neprokazují. "
 				if not miss.is_empty():
 					why += "Chybělo: " + "; ".join(miss) + "."
 				elif k == "place" and has("vzorek") and not analysed.has("vzorek"):
 					why += "Vzorek z místa činu zůstal neanalyzovaný."
+		var left := {}
+		for sl: Array in sols:
+			left[sl[i]] = true
 		dims_out.append({"key": k, "name": dim_name(k), "answer": ans, "answer_text": answer_text(k, ans), "truth_text": answer_text(k, truth[i]),
-			"state": st, "why": why, "decisive": dec})
+			"state": st, "why": why, "decisive": dec,
+			"proves": ("Přílohy si navzájem odporují." if sols.is_empty() else ("Přílohy připouštějí: " + ", ".join(left.keys().map(func(x: String) -> String: return "neznámý člověk zvenčí" if x == NG.UNKNOWN else answer_text(k, x))) + "."))})
 	var sup_list := []
 	for id: String in draft["support"]:
 		sup_list.append(ev(id).get("title", id))

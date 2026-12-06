@@ -89,7 +89,7 @@ func _ready() -> void:
 		tf = Transform3D(Basis(Vector3.UP, file.player_yaw), restored)
 	elif not _floor_ok(tf.origin):
 		report["spawn_fallback"] = true
-	player.global_transform = Transform3D(Basis(Vector3.UP, tf.basis.get_euler().y), tf.origin)
+	player.teleport(Transform3D(Basis(Vector3.UP, tf.basis.get_euler().y), tf.origin))
 	report["spawn"] = player.global_position
 	hud = HUD.new()
 	add_child(hud)
@@ -129,8 +129,10 @@ func _ready() -> void:
 	var amb := Ambience.new()
 	add_child(amb)
 	amb.setup(level, player)
+	loading.set_progress(0.97, "Hotovo")
+	await _prewarm()
 	loading.set_progress(1.0, "Hotovo")
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.3).timeout
 	loading.finish()
 	GameState.timing = true
 	_ready_done = true
@@ -360,11 +362,41 @@ func _unhandled_input(event: InputEvent) -> void:
 		_stand_up()
 
 
+## Zahřátí za načítací obrazovkou: kamera se rozhlédne v každé místnosti (sestaví se
+## shadery, stíny a globální osvětlení) a deník vykreslí všechny záložky (rasterizace písem).
+## Bez toho by se první pohled do nové místnosti nebo první otevření deníku zaseklo.
+func _prewarm() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var cam := Camera3D.new()
+	cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	cam.fov = GameState.fov
+	cam.far = 90.0
+	add_child(cam)
+	cam.current = true
+	for r: String in level.room_rects:
+		var rc: Rect2 = level.room_rects[r]
+		for k in 4:
+			cam.global_transform = Transform3D(Basis(Vector3.UP, k * PI * 0.5), Vector3(rc.get_center().x, 1.6, rc.get_center().y))
+			await get_tree().process_frame
+	var keep: String = desk._tab
+	for tab: Array in desk.TABS:
+		desk._tab = tab[0]
+		desk.show()
+		desk._redraw()
+		await get_tree().process_frame
+	desk._tab = keep
+	desk.hide()
+	cam.queue_free()
+	player.cam.current = true
+
+
 # ------------------------------------------------------------ místo svědka
 func _sit(id: String) -> void:
 	_seated = true
 	player.set_controls(false)
 	_seat_cam = Camera3D.new()
+	_seat_cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_seat_cam.fov = GameState.fov
 	add_child(_seat_cam)
 	_seat_cam.global_transform = player.cam.global_transform

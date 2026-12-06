@@ -31,6 +31,7 @@ var high_quality := true
 var gi := true            # globální osvětlení (SDFGI) – světlo se odráží od stěn
 var reflections := true   # odrazy na podlaze (SSR) a odrazové sondy
 var dust := true          # prach poletující ve světle
+var auto_resolution := true   # při poklesu pod 60 FPS snížit vnitřní rozlišení 3D (FSR 2)
 var vsync := true
 var fov := 75.0
 var brightness := 1.0
@@ -60,6 +61,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_setup_audio_buses()
 	_setup_fade()
+	_match_physics_to_display()
 	_migrate_user_data()
 	load_settings()
 	apply_settings()
@@ -149,6 +151,7 @@ func load_settings() -> void:
 	mouse_sensitivity = cfg.get_value("input", "sensitivity", mouse_sensitivity)
 	fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
 	high_quality = cfg.get_value("video", "high_quality", high_quality)
+	auto_resolution = cfg.get_value("video", "auto_resolution", auto_resolution)
 	gi = cfg.get_value("video", "gi", gi)
 	reflections = cfg.get_value("video", "reflections", reflections)
 	dust = cfg.get_value("video", "dust", dust)
@@ -172,6 +175,7 @@ func save_settings() -> void:
 	cfg.set_value("input", "sensitivity", mouse_sensitivity)
 	cfg.set_value("video", "fullscreen", fullscreen)
 	cfg.set_value("video", "high_quality", high_quality)
+	cfg.set_value("video", "auto_resolution", auto_resolution)
 	cfg.set_value("video", "gi", gi)
 	cfg.set_value("video", "reflections", reflections)
 	cfg.set_value("video", "dust", dust)
@@ -335,3 +339,14 @@ func _migrate_user_data() -> void:
 		var dst := "user://" + f
 		if FileAccess.file_exists(src) and not FileAccess.file_exists(dst):
 			DirAccess.copy_absolute(src, ProjectSettings.globalize_path(dst))
+
+
+## Pohyb hráče běží ve fyzice. Při 60 tikách a 144Hz displeji by se kamera posouvala
+## jen každý druhý až třetí snímek („sekání“ i při vysokém FPS). Fyzika proto tiká
+## stejně rychle jako displej (60–240 Hz); je lehká, takže to nic nestojí.
+func _match_physics_to_display() -> void:
+	var hz := DisplayServer.screen_get_refresh_rate()
+	if hz < 30.0:
+		hz = 60.0
+	Engine.physics_ticks_per_second = clampi(int(round(hz)), 60, 240)
+	Engine.max_physics_steps_per_frame = maxi(6, Engine.physics_ticks_per_second / 20)

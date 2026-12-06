@@ -35,12 +35,31 @@ static func _material_ok(m: Material) -> bool:
 		var s := m as StandardMaterial3D
 		if s.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
 			return false
-		if s.uv1_triplanar and not s.uv1_world_triplanar:
-			return false
 		if s.billboard_mode != BaseMaterial3D.BILLBOARD_DISABLED:
 			return false
 		return true
 	return false
+
+
+## Materiál s lokálním triplanárním mapováním: v sloučené síti už „lokální“ prostor neexistuje,
+## proto se použije kopie se světovým triplanárním mapováním. Textury jsou šumy a skvrny bez
+## směru, takže výsledek vypadá stejně – jen fáze vzoru je jiná pro každý kus.
+static var _world_copies := {}
+
+
+static func _batch_material(m: Material) -> Material:
+	var s := m as StandardMaterial3D
+	if s == null or not ((s.uv1_triplanar and not s.uv1_world_triplanar) or (s.uv2_triplanar and not s.uv2_world_triplanar)):
+		return m
+	var id := m.get_instance_id()
+	if not _world_copies.has(id):
+		var c := s.duplicate() as StandardMaterial3D
+		if c.uv1_triplanar:
+			c.uv1_world_triplanar = true
+		if c.uv2_triplanar:
+			c.uv2_world_triplanar = true
+		_world_copies[id] = c
+	return _world_copies[id]
 
 
 static func _collect(n: Node, out: Array) -> void:
@@ -48,7 +67,7 @@ static func _collect(n: Node, out: Array) -> void:
 		return
 	if n is MeshInstance3D:
 		var mi := n as MeshInstance3D
-		if mi.mesh != null and mi.is_visible_in_tree() and mi.skeleton == NodePath("") and mi.visibility_range_end <= 0.0:
+		if mi.mesh != null and mi.is_visible_in_tree() and mi.skin == null and mi.visibility_range_end <= 0.0:
 			out.append(mi)
 	for c in n.get_children():
 		_collect(c, out)
@@ -66,10 +85,13 @@ static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
 		var mats := []
 		for s in surfaces:
 			var m := mi.get_active_material(s)
-			if not _material_ok(m) or mi.mesh.surface_get_primitive_type(s) != Mesh.PRIMITIVE_TRIANGLES:
+			var prim := Mesh.PRIMITIVE_TRIANGLES
+			if mi.mesh is ArrayMesh:
+				prim = (mi.mesh as ArrayMesh).surface_get_primitive_type(s)
+			if not _material_ok(m) or prim != Mesh.PRIMITIVE_TRIANGLES:
 				ok = false
 				break
-			mats.append(m)
+			mats.append(_batch_material(m))
 		if not ok:
 			continue
 		var center := mi.global_transform * mi.get_aabb().get_center()

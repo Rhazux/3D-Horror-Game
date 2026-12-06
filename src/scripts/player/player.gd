@@ -36,6 +36,8 @@ var _sprint_time := 0.0
 var _breath: AudioStreamPlayer
 var _cutscene_tween: Tween
 var _floor_ray: RayCast3D
+var _bob_off := Vector3.ZERO   # houpání hlavy a třes (místní posun kamery)
+var _roll := 0.0
 
 
 func _ready() -> void:
@@ -61,12 +63,17 @@ func _ready() -> void:
 	cam.far = 90.0
 	cam.current = true
 	head.add_child(cam)
+	# Pohyb běží ve fyzice, obraz se kreslí častěji (144 Hz+). Kamera proto není dítě
+	# s interpolací: polohu bere z interpolované hlavy a natočení z aktuální myši,
+	# takže pohyb je plynulý a rozhlížení bez zpoždění.
+	cam.top_level = true
+	cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 
 	ray = RayCast3D.new()
 	ray.target_position = Vector3(0, 0, -REACH)
 	ray.collision_mask = 1 | 2
 	ray.add_exception(self)
-	cam.add_child(ray)
+	head.add_child(ray)   # paprsek interakce visí na hlavě (aktuální stav fyziky), ne na kameře
 
 	_floor_ray = RayCast3D.new()
 	_floor_ray.target_position = Vector3(0, -0.6, 0)
@@ -76,6 +83,7 @@ func _ready() -> void:
 
 	_flash_pivot = Node3D.new()
 	_flash_pivot.top_level = true
+	_flash_pivot.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(_flash_pivot)
 	flashlight = SpotLight3D.new()
 	flashlight.light_color = Color(1.0, 0.93, 0.8)
@@ -231,7 +239,9 @@ func _physics_process(delta: float) -> void:
 	velocity.z = move_toward(velocity.z, target.z, ACCEL * delta)
 	move_and_slide()
 	_head_bob(delta)
+	ray.force_raycast_update()
 	_update_focus()
+	_sync_cam(false)
 	# zadýchání při běhu
 	if is_sprinting():
 		_sprint_time += delta
@@ -281,10 +291,10 @@ func _head_bob(delta: float) -> void:
 		_shake_time -= delta
 		var s := _shake * clampf(_shake_time * 2.0, 0.0, 1.0)
 		shake_off = Vector3(randf_range(-s, s), randf_range(-s, s), 0) * 0.12
-		cam.rotation.z = randf_range(-s, s) * 0.08
+		_roll = randf_range(-s, s) * 0.08
 	else:
-		cam.rotation.z = lerpf(cam.rotation.z, 0.0, delta * 8.0)
-	cam.position = Vector3(cos(_bob_t) * 0.025 * amp, -absf(sin(_bob_t)) * 0.045 * amp + 0.02 * amp, 0) + shake_off
+		_roll = lerpf(_roll, 0.0, delta * 8.0)
+	_bob_off = Vector3(cos(_bob_t) * 0.025 * amp, -absf(sin(_bob_t)) * 0.045 * amp + 0.02 * amp, 0) + shake_off
 	_fov_kick = move_toward(_fov_kick, 0.0, delta * 25.0)
 	var sprint_fov := 6.0 if running else 0.0
 	cam.fov = lerpf(cam.fov, GameState.fov + sprint_fov - _fov_kick, clampf(delta * 6.0, 0, 1))
@@ -303,7 +313,21 @@ func fov_kick(amount: float) -> void:
 	_fov_kick = amount
 
 
+func _sync_cam(interpolated := true) -> void:
+	var origin := head.get_global_transform_interpolated().origin if interpolated else head.global_position
+	var b := Basis(Vector3.UP, global_rotation.y) * Basis(Vector3.RIGHT, head.rotation.x) * Basis(Vector3.BACK, _roll)
+	cam.global_transform = Transform3D(b, origin + b * _bob_off)
+
+
+## Okamžitý přesun hráče (načtení, sednutí): bez dojíždění interpolace.
+func teleport(tf: Transform3D) -> void:
+	global_transform = tf
+	reset_physics_interpolation()
+	_sync_cam()
+
+
 func _process(delta: float) -> void:
+	_sync_cam()
 	var target_t := cam.global_transform
 	target_t.origin += cam.global_transform.basis * Vector3(0.18, -0.2, -0.1)
 	var cur := _flash_pivot.global_transform

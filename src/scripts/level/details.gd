@@ -31,6 +31,18 @@ var glows := 0
 var rooms_override: Dictionary = {}
 var openings_override: Array = []
 var corridors: Array = ["corrA", "corrB", "lobby"]
+## Výzdoba zdí podle role místnosti spisu: [model, výška středu, šířka, výška, hloubka, počet].
+var role_decor := {}
+const DECOR := {
+	"V": [["tv_wall", 2.15, 0.6, 0.49, 0.64, 1], ["wall_clock", 2.1, 0.34, 0.34, 0.06, 1], ["cork_board", 1.55, 1.0, 0.7, 0.04, 1], ["photo_frame", 1.6, 0.2, 0.26, 0.03, 2]],
+	"R": [["wall_clock", 2.1, 0.34, 0.34, 0.06, 1], ["cork_board", 1.55, 1.0, 0.7, 0.04, 2], ["whiteboard", 1.45, 1.4, 0.95, 0.07, 1], ["photo_frame", 1.6, 0.2, 0.26, 0.03, 2]],
+	"O": [["photo_frame", 1.6, 0.2, 0.26, 0.03, 3], ["wall_clock", 2.1, 0.34, 0.34, 0.06, 1], ["cork_board", 1.55, 1.0, 0.7, 0.04, 1]],
+	"S": [["whiteboard", 1.45, 1.4, 0.95, 0.07, 1], ["cork_board", 1.55, 1.0, 0.7, 0.04, 2], ["wall_clock", 2.1, 0.34, 0.34, 0.06, 1], ["photo_frame", 1.6, 0.2, 0.26, 0.03, 3], ["crucifix", 1.9, 0.17, 0.3, 0.02, 1]],
+	"L": [["whiteboard", 1.45, 1.4, 0.95, 0.07, 1], ["wall_clock", 2.1, 0.34, 0.34, 0.06, 1], ["cork_board", 1.55, 1.0, 0.7, 0.04, 1]],
+	"A": [["cork_board", 1.55, 1.0, 0.7, 0.04, 1], ["wall_clock", 2.1, 0.34, 0.34, 0.06, 1], ["photo_frame", 1.6, 0.2, 0.26, 0.03, 2]],
+	"T": [["cork_board", 1.55, 1.0, 0.7, 0.04, 1], ["wall_clock", 2.1, 0.34, 0.34, 0.06, 1]],
+	"X": [["whiteboard", 1.45, 1.4, 0.95, 0.07, 1], ["wall_clock", 2.1, 0.34, 0.34, 0.06, 1], ["photo_frame", 1.6, 0.2, 0.26, 0.03, 4], ["crucifix", 1.9, 0.17, 0.3, 0.02, 1]],
+}
 
 
 func run(room_ids: Array) -> void:
@@ -40,6 +52,8 @@ func run(room_ids: Array) -> void:
 		var corridor: bool = id in corridors
 		for side in _sides(r):
 			_wall_side(id, side, corridor)
+		if not rooms_override.is_empty() and DECOR.has(id):
+			_room_decor(id, r)
 		_ceiling(id, r, corridor)
 	_floor_clutter()
 
@@ -212,6 +226,28 @@ func _wall_side(id: String, side: Dictionary, corridor: bool) -> void:
 		if _clear_of_openings(ops, tv, 0.4):
 			_try_wall(side, "wall_vent", tv, H - 0.35, 0.42, 0.26, 0.04, 0.13)
 	_wall_decals(id, side, ops)
+
+
+## Obrazy, hodiny, nástěnky a tabule rozmístěné po zdech místnosti spisu (s kontrolou
+## kolizí proti nábytku, oknům a dveřím jako každý jiný detail).
+func _room_decor(id: String, r: Array) -> void:
+	var sides := _sides(r)
+	for item: Array in DECOR[id]:
+		var want: int = item[5]
+		var done := 0
+		for tries in 24:
+			if done >= want:
+				break
+			var side: Dictionary = sides[rng.randi() % 4]
+			var length: float = side["len"]
+			var w: float = item[2]
+			if length < w + 1.0:
+				continue
+			var t := rng.randf_range(w * 0.5 + 0.4, length - w * 0.5 - 0.4)
+			if not _clear_of_openings(_openings_on(side), t, w * 0.5 + 0.35):
+				continue
+			if _try_wall(side, item[0], t, item[1], w, item[3], item[4], item[3] * 0.5):
+				done += 1
 
 
 func _clear_of_openings(ops: Array, t: float, pad: float) -> bool:

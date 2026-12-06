@@ -73,6 +73,7 @@ static func run(tree: SceneTree, player: Node3D, stops: Array, label: String, ex
 ## s místem a činností, protože právě záseky hráč vnímá jako „sekání“, ne průměrné FPS.
 static func walk(tree: SceneTree, player: Node3D, route: Array, label: String, extra := "", journal: Callable = Callable()) -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	player.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	var vp := tree.root.get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(vp, true)
 	var rows := []

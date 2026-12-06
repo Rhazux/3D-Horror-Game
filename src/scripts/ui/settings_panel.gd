@@ -13,6 +13,7 @@ func _ready() -> void:
 	var video := _page(tabs, "Obraz")
 	_check(video, "Celá obrazovka", GameState.fullscreen, func(v: bool) -> void: GameState.fullscreen = v)
 	_check(video, "Vertikální synchronizace (VSync)", GameState.vsync, func(v: bool) -> void: GameState.vsync = v)
+	_check(video, "Automatické rozlišení – udrží 60 FPS i na slabším PC (FSR 2)", GameState.auto_resolution, func(v: bool) -> void: GameState.auto_resolution = v)
 	_check(video, "Vysoká kvalita (volumetrická mlha, SSAO, stíny zářivek)", GameState.high_quality, func(v: bool) -> void: GameState.high_quality = v)
 	_check(video, "Globální osvětlení – odražené světlo (SDFGI, náročné)", GameState.gi, func(v: bool) -> void: GameState.gi = v)
 	_check(video, "Odrazy na podlaze a kovu (SSR)", GameState.reflections, func(v: bool) -> void: GameState.reflections = v)

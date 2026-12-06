@@ -257,7 +257,8 @@ func apply_quality(hq: bool) -> void:
 	env.fog_density = 0.007
 	env.fog_light_color = Color(0.12, 0.17, 0.23)
 	env.fog_light_energy = 0.34
-	get_viewport().msaa_3d = Viewport.MSAA_4X if hq else Viewport.MSAA_DISABLED
+	# vyhlazování a rozlišení 3D řídí PerfGovernor (při FSR 2 je MSAA vypnuté)
+	PerfGovernor._applied_msaa = -1
 	# s globálním osvětlením je umělé „okolní“ světlo nižší – tmu dělá skutečný odraz světla
 	env.ambient_light_energy = 0.22 if gi_active else 0.38
 	env.adjustment_brightness = GameState.brightness

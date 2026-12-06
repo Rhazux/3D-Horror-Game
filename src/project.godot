@@ -28,6 +28,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameState="*res://scripts/autoload/game_state.gd"
+PerfGovernor="*res://scripts/autoload/perf_governor.gd"
 
 [display]
 
@@ -86,6 +87,8 @@ pause={
 [physics]
 
 3d/physics_engine="GodotPhysics3D"
+common/physics_interpolation=true
+common/max_physics_steps_per_frame=6
 
 [rendering]
 

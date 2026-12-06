@@ -60,11 +60,17 @@
 
 | | |
 |---|---|
-| ![Volba obtížnosti](docs/images/v09_obtiznost.jpg) | ![Převzetí spisu](docs/images/v09_prevzeti_spisu.jpg) |
+| ![Volba pavilonu – Začátečník](docs/images/v10_02_obtiznost_0.jpg) | ![Volba pavilonu – Expert](docs/images/v10_02_obtiznost_3.jpg) |
+| ![Příjmový pavilon](docs/images/v10_pavilon_prijem.jpg) | ![Provozní křídlo – ústředna](docs/images/v10_pavilon_provoz.jpg) |
+| ![Zásobovací trakt – výdejní okno](docs/images/v10_pavilon_zasobovani.jpg) | ![Hudební pavilon – kůr](docs/images/v10_pavilon_hudba.jpg) |
+| ![Koncept protokolu na terminálu](docs/images/v10_07_terminal_zaver.jpg) | ![Rozhodnutí u venkovních dveří](docs/images/v10_10_odchod.jpg) |
+| ![Volba obtížnosti (v0.9)](docs/images/v09_obtiznost.jpg) | ![Převzetí spisu](docs/images/v09_prevzeti_spisu.jpg) |
 | ![Recepce](docs/images/v09_recepce.jpg) | ![Deník – podezřelí](docs/images/v09_podezreli.jpg) |
 | ![Deník – přehled spisu](docs/images/v09_spis.jpg) | ![Sesterna](docs/images/v09_sesterna.jpg) |
 | ![Deník – důkazy](docs/images/v09_dukazy.jpg) | ![Deník – časová osa](docs/images/v09_osa.jpg) |
 | ![Laboratorní terminál – závěr](docs/images/v09_terminal.jpg) | ![Výslech přes služební linku](docs/images/v09_vyslech.jpg) |
+
+Snímky výsledku protokolu obsahují rozuzlení jednoho spisu, proto tu nejsou – najdeš je v `docs/images/v10_11_vysledek_SPOILER.jpg` a `v10_13_archiv_vysledek_SPOILER.jpg`.
 
 ## Ovládání
 

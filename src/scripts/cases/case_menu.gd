@@ -214,7 +214,7 @@ func _level_card(i: int) -> Control:
 	b.add_theme_color_override("font_hover_color", LEVEL_COLORS[i])
 	b.add_theme_color_override("font_focus_color", INK)
 	b.text = String(lv["name"]).to_upper()
-	var sub := _lbl("%d podezřelí  ·  %d místností  ·  %s%s" % [lv["suspects"], lv["rooms"], lv["time"], "   —   doporučeno pro první službu" if i == 0 and GameState.last_level < 0 else ""], 19, INK_SOFT, _f_italic)
+	var sub := _lbl("%s  ·  %d podezřelí  ·  %d místností  ·  ≈ %s%s" % [lv.get("pav_name", ""), lv["suspects"], lv["rooms"], lv["time"], "   —   doporučeno pro první službu" if i == 0 and GameState.last_level < 0 else ""], 19, INK_SOFT, _f_italic)
 	sub.position = Vector2(30, 62)
 	sub.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(sub)
@@ -341,10 +341,12 @@ func show_archive() -> void:
 		var ttl := String(x["title"]).to_upper()
 		if int(x.get("attempt_no", 0)) > 1:
 			ttl += "  · POKUS %d" % int(x["attempt_no"])
-		head.add_child(_lbl(ttl, 28, INK, _f_title))
-		var sp := Control.new()
-		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		head.add_child(sp)
+		var tl := _lbl(ttl, 28, INK, _f_title)
+		tl.clip_text = true
+		tl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tl.custom_minimum_size.x = 120
+		head.add_child(tl)
 		head.add_child(_lbl(String(x["status"]).to_upper(), 20, Color("#1e5a3c") if x["status"] == "uzavřený" else RED, _f_title))
 		box.add_child(head)
 		box.add_child(_lbl("%s  ·  %s  ·  podkladů %d  ·  %s" % [x["code"], lvn, int(x.get("found", 0)), String(x.get("date", "")).left(16).replace("T", " ")], 18, INK_SOFT, _f_type))

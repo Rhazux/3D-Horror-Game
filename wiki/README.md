@@ -19,10 +19,12 @@ Pracovní znalostní báze ke hře **Odložené spisy**: jak hra funguje, z čeh
 - [Průběh jednoho spisu](hra/prubeh-spisu.md): od výběru obtížnosti po podpis závěru.
 - [Obtížnosti, pavilony a knihovna](hra/obtiznosti-a-knihovna.md): čtyři pavilony, osm půdorysů, 16 variant.
 - [Příběhy a rozuzlení – SPOILER](hra/pribehy-spoiler.md): autorská poznámka, hráči nečíst.
+- [Nové spisy – autorská řešení předávacích kódů (SPOILER)](hra/nove-spisy-reseni-spoiler.md): řešení N121-AAAAB-A, N121-AAAAJ-A, N141-AAAAB-A.
 
 ## Herní systémy
 
-- [Generátor a řešič případů](systemy/generator-a-resic.md): jak vzniká spis a proč má vždy jediné řešení.
+- [Nové spisy (kódy N)](systemy/nove-spisy.md): mapa × obtížnost, úvod po vstupu, krev a otisky, rozmístění, kontrola, kariéra (v0.11).
+- [Generátor a řešič případů](systemy/generator-a-resic.md): jak vzniká spis a proč má vždy jediné řešení (staré kódy S).
 - [Stavba mapy spisu](systemy/stavba-mapy.md): místnosti, dveře, okna, světla, nábytek a stopy.
 - [Důkazy ve světě](systemy/dukazy.md): druhy stop a jak s nimi hráč pracuje.
 - [Vyšetřovací deník a terminál](systemy/vysetrovaci-denik.md): záložky, razítka, poznámky, závěr.
@@ -43,14 +45,16 @@ Pracovní znalostní báze ke hře **Odložené spisy**: jak hra funguje, z čeh
 - [Architektura kódu](technika/architektura.md): složky, autoloady, hlavní skripty.
 - [Výkon a optimalizace](technika/vykon.md): co hra dělá pro plynulost a jak se měří.
 - [Testy a kontroly](technika/testy.md): automatické průchody, snímky, audity modelů.
+- [Testovací protokol v0.11](technika/testovaci-protokol-v0-11.md): regrese, 240 spisů, sabotáže, hraní 8 a 20 jmen, 16 kombinací, rozmístění, kariéra.
 - [Testovací protokol v0.10](technika/testovaci-protokol.md): co přesně se ověřilo a na jakých kódech.
-- [Skript slepého testu](technika/slepy-test.md): 45 minut s kamarádem, který hru neviděl.
+- [Skript slepého testu](technika/slepy-test.md): záznamový list na hodinu s kamarádem, který hru neviděl.
 - [Export a synchronizace s PC](technika/export-a-synchronizace.md): build pro Windows, přenos na notebook.
 
 ## Vývoj
 
 - [Deník vývoje](vyvoj/denik-vyvoje.md): co se kdy změnilo a proč.
 - [Otevřené úkoly](vyvoj/otevrene-ukoly.md): co ještě chybí nebo čeká na ověření.
+- [Předání v0.11](vyvoj/predani-v0-11.md): kde spustit, kódy, první vzorek, připnutí, první odměna, stav ověření.
 - [Předání v0.10](vyvoj/predani-v0-10.md): kde spustit, první spis, co se opravilo, co zbývá, Steam demo.
 
 Related: [README repozitáře](../README.md), [Ideový plán](../01-ideovy-plan/README.md)

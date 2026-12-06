@@ -9,6 +9,17 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+## 2026-12-06 (noc) – v0.11-beta „mapa, obtížnost a důkazy“
+
+- **Nový případ = mapa → obtížnost** (Začátečník 6, Vyšetřovatel 8, Specialista 12, Expert 20 jmen) na všech 4 mapách. Nový generátor (kódy `N…`): časová osa první, čtyři mechanismy (synchronizace dvou záznamů, číslo předmětu, otisk na přenosném předmětu, krev), převzatá fakta podle obtížnosti. Staré kódy `S…` beze změny.
+- **Případ se ukáže až po vstupu** do mapy (úvodní desky, J). Načítání ukazuje jen pavilon.
+- **Krev a otisky** ve třech stavech (pozorováno → porovnáno v laboratoři → úsudek hráče), referenční karty, „Otevřít oba podklady“.
+- **Deník pro 20 jmen**: filtr, seskupení (oddělení po soupisu, směny po rozpisu), porovnání dvou osob, připnutí podkladu s důvodem, vrácení vyškrtnutých, zachovaná poloha. Časová osa se zdrojem a přesností + vlastní hypotézy.
+- **Archivní přehrávač** (posun, rychlost, zápis času, zvuky textem); vylepšení A–B a druhý pult jako odměna.
+- **Protokol podle schématu**: *Koho obviňuješ?*, *Čím*, kde/kdy jen pokud nejsou převzaté. Výsledek se souvislostmi a vysvětlením chyb.
+- **Kariéra** s odměnou jednou na pokus (`run_id`), dorovnáním po pádu a zálohou profilu.
+- Rozmístění stop se mezi novými případy na mapě mění; validátor s kontrolou záměny jmen. Viz [Nové spisy](../systemy/nove-spisy.md), [testovací protokol v0.11](../technika/testovaci-protokol-v0-11.md), [předání v0.11](predani-v0-11.md).
+
 ## 2026-12-06 (večer) – v0.10-beta „dohratelná detektivka“
 
 - **Konec hry přepracován**: terminál už neprozradí příběh, jen ukládá koncept protokolu. Odchod venkovními dveřmi s volbou Zůstat / Upravit protokol / Odložit na později / Odevzdat a odejít. Viz [Závěrečný protokol](../systemy/zaverecny-protokol.md).

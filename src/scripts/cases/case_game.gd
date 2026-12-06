@@ -157,6 +157,8 @@ func _ready() -> void:
 		# nový spis: případ se poprvé ukáže až tady, v deskách po vstupu do mapy
 		if not file.intro_seen:
 			_pause_for_ui()
+			if is_instance_valid(loading) and loading.is_inside_tree():
+				await loading.tree_exited   # desky až po doznění načítací obrazovky
 			_intro.open(file)
 		else:
 			hud.show_title(file.c["title"].to_upper(), "Návrat k rozpracovanému spisu")

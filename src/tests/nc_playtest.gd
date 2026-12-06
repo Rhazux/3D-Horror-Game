@@ -22,7 +22,7 @@ func _ready() -> void:
 		codes = ["N121-AAAAB-A", "N141-AAAAB-A"]
 	CaseSession.archive_path = "user://test_ncplay_archive.json"
 	Career.path = "user://test_ncplay_profile.json"
-	for p: String in [CaseSession.archive_path, Career.path]:
+	for p: String in [CaseSession.archive_path, Career.path, Career.path + ".bak", Career.path + ".tmp"]:
 		if FileAccess.file_exists(p):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 	CaseFileScript.clear_save()
@@ -40,6 +40,8 @@ func _ready() -> void:
 
 
 func _click(root: Node, needle: String) -> bool:
+	await get_tree().process_frame
+	await get_tree().process_frame   # rozvržení a případné překreslení po předchozím kroku
 	var b: Button = null
 	for n in root.find_children("*", "Button", true, false):
 		if (n as Button).is_visible_in_tree() and (n as Button).text.to_lower().contains(needle.to_lower()):
@@ -47,8 +49,6 @@ func _click(root: Node, needle: String) -> bool:
 			break
 	if b == null:
 		return false
-	await get_tree().process_frame
-	await get_tree().process_frame
 	var xf := b.get_viewport().get_screen_transform() * b.get_global_transform_with_canvas()
 	var pos: Vector2 = xf * (b.size * 0.5)
 	var mv := InputEventMouseMotion.new()
@@ -103,6 +103,10 @@ func _play_new(c: Dictionary) -> void:
 	if not game._ready_done:
 		return
 	var f = game.file
+	var wi := 0.0
+	while not game._intro.visible and wi < 5.0:
+		await get_tree().create_timer(0.1, true, false, true).timeout
+		wi += 0.1
 	# --- úvodní desky až po vstupu; převzetí klávesou
 	if not game._intro.visible:
 		_fail("úvodní spis se po vstupu neukázal")
@@ -124,7 +128,7 @@ func _play_new(c: Dictionary) -> void:
 	# --- chůze po místnostech a sběr stop
 	var lv: CaseLevel = game.level
 	var plan: Dictionary = CaseLibrary.plan(c["layout"])
-	var order := ["R"]
+	var order := ["V", "R"]
 	order.append_array((c["roles"] as Array).filter(func(r: String) -> bool: return not r in ["V", "R"]))
 	var visited := {"V": true}
 	var saved_mid := false
@@ -134,8 +138,8 @@ func _play_new(c: Dictionary) -> void:
 	while not order.is_empty() and guard < 40:
 		guard += 1
 		var r: String = order.pop_front()
-		var via := ""
-		for lk: Array in plan["links"]:
+		var via := "V" if r == "V" else ""
+		for lk: Array in ([] if r == "V" else plan["links"]):
 			if lk[0] == r and visited.has(lk[1]) or lk[1] == r and visited.has(lk[0]):
 				via = lk[1] if lk[0] == r else lk[0]
 				if lk[2] != "" and not GameState.has_item(lk[2]):
@@ -145,7 +149,8 @@ func _play_new(c: Dictionary) -> void:
 		if via == "":
 			order.append(r)
 			continue
-		await _open_door_between(via, r)
+		if r != "V":
+			await _open_door_between(via, r)
 		visited[r] = true
 		for it: String in lv.pickup_nodes:
 			var pk = lv.pickup_nodes[it]
@@ -190,7 +195,7 @@ func _play_new(c: Dictionary) -> void:
 				_fail("po načtení nesouhlasí počet stop")
 			_say("  uloženo a načteno uprostřed: %d stop, úvod se neopakoval" % f.found.size())
 	var total: int = (c["evidence"] as Array).filter(func(e: Dictionary) -> bool: return not e["kind"] in ["terminal", "phone", "intro"]).size()
-	_say("  nalezeno %d z %d stop · první stopa pro laboratoř po %.0f s hry" % [f.found_evidence().size(), total, first_sample_t])
+	_say("  nalezeno %d z %d stop · první stopa pro laboratoř %s" % [f.found_evidence().size(), total, ("po %.0f s hry" % first_sample_t) if first_sample_t >= 0 else "– spis nemá krev ani otisk"])
 	if f.found_evidence().size() < total:
 		_fail("nenalezeny všechny stopy: %s" % str((c["evidence"] as Array).filter(func(e: Dictionary) -> bool: return not e["kind"] in ["terminal", "phone", "intro"] and not f.has(e["id"])).map(func(e: Dictionary) -> String: return "%s @ %s" % [e["id"], e.get("spot_label", "")])))
 	# --- laboratoř: dojít k terminálu, klikat
@@ -276,7 +281,10 @@ func _play_new(c: Dictionary) -> void:
 		await _click(dk, "DŮKAZY")
 		dk._sel = rec[0]["id"]
 		dk._redraw()
-		if await _click(dk, "Přehrávač"):
+		var okp := await _click(dk, "Přehrávač")
+		if not okp:
+			_fail("v detailu záznamu chybí tlačítko Přehrávač (záložka %s, vybráno %s, tlačítka %s)" % [dk._tab, dk._sel, str(dk.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.is_visible_in_tree()).map(func(b: Button) -> String: return b.text).slice(0, 30))])
+		if okp:
 			await get_tree().create_timer(0.3).timeout
 			if game._player_ui.visible:
 				await _click(game._player_ui, "+10")

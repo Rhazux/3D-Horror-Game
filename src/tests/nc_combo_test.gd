@@ -134,7 +134,11 @@ func _combo(m: int, d: int) -> void:
 		_fail("spis neodpovídá volbě: mapa %d obtížnost %d" % [int(c["map"]), int(c["diff"])])
 	if (c["persons"] as Array).size() != int(ND.DIFFS[d]["people"]):
 		_fail("počet podezřelých %d místo %d" % [(c["persons"] as Array).size(), int(ND.DIFFS[d]["people"])])
-	await _wait(1.3)
+	var wi := 0.0
+	while not game._intro.visible and wi < 15.0:
+		await _wait(0.25)
+		wi += 0.25
+	await _wait(0.4)
 	if not game._intro.visible:
 		_fail("úvodní desky se po vstupu neukázaly")
 	_say("  %s · %s · %s · %d osob · %s · úvod po vstupu: %s" % [c["code"], c["pav_name"], c["layout_name"], (c["persons"] as Array).size(), c["variant"], "ano" if game._intro.visible else "NE"])

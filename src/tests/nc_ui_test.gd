@@ -27,7 +27,7 @@ func _fail(t: String) -> void:
 func _ready() -> void:
 	CaseSession.archive_path = "user://test_nc_archive.json"
 	Career.path = "user://test_nc_profile.json"
-	for p: String in [CaseSession.archive_path, Career.path]:
+	for p: String in [CaseSession.archive_path, Career.path, Career.path + ".bak", Career.path + ".tmp"]:
 		if FileAccess.file_exists(p):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 	CaseFileScript.clear_save()
@@ -52,6 +52,10 @@ func _run(code: String) -> void:
 	_say("== %s · %s · %s · %d osob · mechanismus %s" % [code, c["pav_name"], c["layout_name"], (c["persons"] as Array).size(), c["variant"]])
 	await _start(c)
 	var f = game.file
+	var wi := 0.0
+	while not game._intro.visible and wi < 5.0:
+		await get_tree().create_timer(0.1, true, false, true).timeout
+		wi += 0.1
 	# 1) úvodní desky až po vstupu do 3D
 	if not game._intro.visible:
 		_fail("úvodní spis se po vstupu neotevřel")

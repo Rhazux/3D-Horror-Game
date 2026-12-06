@@ -39,7 +39,7 @@
 | Žánr | Detektivní horor z pohledu první osoby |
 | Počet hráčů | Jeden hráč |
 | Cílová platforma | PC – Windows |
-| Stav projektu | v0.10-beta |
+| Stav projektu | v0.11-beta |
 | Licence | MIT |
 
 ## Popis hry

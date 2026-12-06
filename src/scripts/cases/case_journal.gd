@@ -1309,6 +1309,28 @@ func _crt_lab_new() -> void:
 	while shown.size() < 3:
 		shown.append("?")
 	_crt_body.add_child(_crt_text("ČITELNÉ ZNAKY:  [ %s ]" % " | ".join(shown), 30))
+	var res: Array = f.lab_results.filter(func(r: Dictionary) -> bool: return r["trace"] == _trace)
+	for r: Dictionary in res.slice(maxi(0, res.size() - 3)):
+		var rr := HBoxContainer.new()
+		rr.add_theme_constant_override("separation", 14)
+		var ob := _crt_button("OTEVŘÍT OBA PODKLADY")
+		ob.pressed.connect(func() -> void:
+			var ref_doc := ""
+			for id: String in f.found:
+				for fa: Dictionary in f.ev(id).get("facts", []):
+					if fa["t"] == "profiles" and (fa["map"] as Dictionary).has(r["pid"]):
+						ref_doc = id
+			mode = "journal"
+			_tab = "dukazy"
+			_sel = _trace
+			_pair = [_trace, ref_doc] if ref_doc != "" else []
+			_redraw())
+		rr.add_child(ob)
+		var rl := _crt_text("· " + String(r["text"]), 16, CRT_DIM)
+		rl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		rl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		rr.add_child(rl)
+		_crt_body.add_child(rr)
 	var refs: Dictionary = f.references(kind)
 	if refs.is_empty():
 		_crt_body.add_child(_crt_text("Žádná referenční karta. Karty personálu se ukládají ve složkách – najdi je v pavilonu.", 20, CRT_DIM))
@@ -1340,30 +1362,10 @@ func _crt_lab_new() -> void:
 			lrow.add_child(_crt_text({"shoda": "= SHODA", "rozpor": "≠ rozpor", "nedostatek": "? málo údajů"}[done[who]], 19, Color("#ffd28a") if done[who] == "shoda" else CRT_DIM))
 		grid.add_child(lrow)
 	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(0, 360)
+	sc.custom_minimum_size = Vector2(0, 290)
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.add_child(grid)
 	_crt_body.add_child(sc)
-	var res: Array = f.lab_results.filter(func(r: Dictionary) -> bool: return r["trace"] == _trace)
-	for r: Dictionary in res.slice(maxi(0, res.size() - 3)):
-		var rr := HBoxContainer.new()
-		rr.add_child(_crt_text("· " + String(r["text"]), 16, CRT_DIM))
-		var ob := _crt_button("OTEVŘÍT OBA PODKLADY")
-		ob.pressed.connect(func() -> void:
-			var ref_doc := ""
-			for id: String in f.found:
-				for fa: Dictionary in f.ev(id).get("facts", []):
-					if fa["t"] == "profiles" and (fa["map"] as Dictionary).has(r["pid"]):
-						ref_doc = id
-			mode = "journal"
-			_tab = "dukazy"
-			_sel = _trace
-			_pair = [_trace, ref_doc] if ref_doc != "" else []
-			_redraw())
-		rr.add_child(ob)
-		_crt_body.add_child(rr)
-
-
 func _page_timeline_new() -> void:
 	_left.add_child(_heading("ČASOVÁ OSA", 50))
 	_left.add_child(_para("Každý čas má svůj zdroj a přesnost. Rozporné zápisy můžou zůstat vedle sebe.", 18, INK_SOFT))

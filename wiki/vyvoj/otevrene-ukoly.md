@@ -16,6 +16,11 @@ aliases: [TODO]
 - [ ] v0.10: měření na PC s RTX 5070 Ti / Ryzen 7 9800X3D (neproběhlo).
 - [ ] v0.10: drobná prolnutí z auditu (3,6 cm výstava × cedule, 2,7 cm plechovka na ponku, 1,9 cm skříňky × rostlina).
 - [ ] v0.10: odhad délky hraní nahradit změřeným časem z hráčských testů.
+- [ ] v0.11: spustit Windows build na notebooku a změřit plynulost (v0.11 zatím neběžela na GPU).
+- [ ] v0.11: slepý test s kódem N121-AAAAB-A a čistým profilem; nahradit odhady délky v kartách obtížností.
+- [ ] v0.11: připomínka nepřečtených podkladů v deníku pro nové spisy (zatím jen počítadlo na záložce).
+- [ ] v0.11: synchronizace dvou záznamů se generuje méně často (22 z 240) než ostatní mechanismy – zvážit vyvážení.
+- [ ] v0.11: u otisku stačí k doložení alibi ostatních; řetěz otisk → výdejka → vrácení je zatím vysvětlení pasti, ne povinný krok.
 - [ ] Menší otvory na spojích některých modelů (hasicí přístroj, stojan na infuze, dveře) – ověřit, jestli jsou ve hře vidět.
 - [ ] Zvážit Jolt Physics: rychlejší fyzika, ale v testu průchodu se jeden předmět nedal zaměřit. Zatím zůstává GodotPhysics.
 

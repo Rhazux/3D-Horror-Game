@@ -3,7 +3,7 @@ extends RefCounted
 ## Předávka mezi menu a scénou případu + archiv spisů (rozpracované i uzavřené).
 
 const ARCHIVE_PATH := "user://case_archive.json"
-static var archive_path := ARCHIVE_PATH      # testy mohou přesměrovat (simulace chyby zápisu)
+static var archive_path := DataDir.p("case_archive.json")      # testy mohou přesměrovat (simulace chyby zápisu)
 const CaseFileScript := preload("res://scripts/cases/case_file.gd")
 
 static var pending_case: Dictionary = {}     # nový přijatý spis

@@ -7,7 +7,8 @@ signal changed
 
 const G := preload("res://scripts/cases/case_generator.gd")
 const NG := preload("res://scripts/cases/nc_generator.gd")
-const SAVE_PATH := "user://case_save.json"
+const SAVE_PATH := "user://case_save.json"   # výchozí; skutečná cesta viz save_path()
+static var save_path_override := ""
 const SCHEMA := 1
 const ORIGIN_NAMES := {"vratnice": "vrátnice", "ohledani": "lékařka a ohledání", "obet": "záznam oběti", "hodiny": "kontrola hodin",
 	"zaznam_cinu": "záznam činu", "prehled": "dobová fotografie", "svedek": "výpověď svědka", "vlastni_pohled": "vlastní ověření",
@@ -611,6 +612,10 @@ func _refute(k: String, ans: String, v: Dictionary) -> String:
 			"group_alibi":
 				return "%s dokládá alibi celé skupiny „%s“; že k ní %s patří, uvádí rozpis směn." % [src, v["group"], answer_text("who", ans)] + tail
 			"sync_alibi":
+				if c.has("sync_info"):
+					var si: Dictionary = c["sync_info"]
+					return "Útok je na kameře místa ve %s. Po srovnání hodin podle jediné společné události (dvojí zabzučení ústředny: kamera %s, recepce %s) to na recepci odpovídá %s – a tehdy seděl%s u pultu %s (%s). Nesrovnaný záznam by ukazoval opak." % [
+						si["cam_attack"], si["cam_common"], si["rec_common"], si["rec_attack"], _gname(ans, "", "a"), answer_text("who", ans), src] + tail
 				return "Po srovnání hodin kamery a recepce podle jedinečné dvojice výpadků světla seděl%s %s v okamžiku útoku u pultu recepce (%s, záznam kamery z místa činu, provozní kniha rozvodny)." % [
 					_gname(ans, "", "a"), answer_text("who", ans), src] + tail
 			"holder":
@@ -935,19 +940,23 @@ static func from_dict(d: Dictionary):
 	return f
 
 
+static func save_path() -> String:
+	return save_path_override if save_path_override != "" else DataDir.p("case_save.json")
+
+
 func save() -> void:
-	var fa := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var fa := FileAccess.open(save_path(), FileAccess.WRITE)
 	fa.store_string(JSON.stringify(to_dict()))
 
 
 static func has_save() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
+	return FileAccess.file_exists(save_path())
 
 
 static func load_save() -> Dictionary:
-	if not FileAccess.file_exists(SAVE_PATH):
+	if not FileAccess.file_exists(save_path()):
 		return {}
-	var fa := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var fa := FileAccess.open(save_path(), FileAccess.READ)
 	var d: Variant = JSON.parse_string(fa.get_as_text())
 	if not d is Dictionary or int(d.get("schema", 0)) != SCHEMA:
 		return {}
@@ -955,5 +964,5 @@ static func load_save() -> Dictionary:
 
 
 static func clear_save() -> void:
-	if FileAccess.file_exists(SAVE_PATH):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+	if FileAccess.file_exists(save_path()):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path()))

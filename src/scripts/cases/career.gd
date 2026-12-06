@@ -10,7 +10,7 @@ extends RefCounted
 
 const PATH := "user://profile.json"
 const LEVELS := [[0, "Elév oddělení"], [120, "Vyšetřovatel"], [320, "Starší vyšetřovatel"], [650, "Vedoucí spisů"]]
-static var path := PATH   # testy mohou přesměrovat
+static var path := DataDir.p("profile.json")   # oddělený profil (--profil=, --data-dir=) nebo testy
 
 
 static func load_profile() -> Dictionary:

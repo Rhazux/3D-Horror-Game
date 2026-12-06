@@ -155,9 +155,9 @@ static func similarity_reject(c: Dictionary, last: Dictionary) -> String:
 
 
 static func load_history() -> Array:
-	if not FileAccess.file_exists(HISTORY_PATH):
+	if not FileAccess.file_exists(DataDir.p("case_history.json")):
 		return []
-	var f := FileAccess.open(HISTORY_PATH, FileAccess.READ)
+	var f := FileAccess.open(DataDir.p("case_history.json"), FileAccess.READ)
 	var d: Variant = JSON.parse_string(f.get_as_text())
 	return d if d is Array else []
 
@@ -167,7 +167,7 @@ static func push_history(c: Dictionary) -> void:
 	h.append(signature(c))
 	while h.size() > 12:
 		h.pop_front()
-	var f := FileAccess.open(HISTORY_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(DataDir.p("case_history.json"), FileAccess.WRITE)
 	f.store_string(JSON.stringify(h, "  "))
 
 

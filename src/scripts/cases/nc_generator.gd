@@ -182,16 +182,16 @@ static func spot_signature(c: Dictionary) -> Dictionary:
 
 
 static func load_history() -> Dictionary:
-	if not FileAccess.file_exists(HISTORY_PATH):
+	if not FileAccess.file_exists(DataDir.p("case_history_nc.json")):
 		return {}
-	var d: Variant = JSON.parse_string(FileAccess.open(HISTORY_PATH, FileAccess.READ).get_as_text())
+	var d: Variant = JSON.parse_string(FileAccess.open(DataDir.p("case_history_nc.json"), FileAccess.READ).get_as_text())
 	return d if d is Dictionary else {}
 
 
 static func push_history(c: Dictionary) -> void:
 	var h := load_history()
 	h[str(c["map"])] = history_entry(c, h.get(str(c["map"]), {}))
-	var f := FileAccess.open(HISTORY_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(DataDir.p("case_history_nc.json"), FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(h))
 

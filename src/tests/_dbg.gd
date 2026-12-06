@@ -1,18 +1,7 @@
 extends SceneTree
 const NG := preload("res://scripts/cases/nc_generator.gd")
-const OT := preload("res://tests/nc_order_test.gd")
 func _init() -> void:
-	var n := 0
-	for i in 200:
-		var c := NG.build_case(i % 4, 1 + (i / 4) % 3, 5000 + i, 0)
-		if c.is_empty() or c["variant"] != "otisk" or not NG.validate(c).is_empty(): continue
-		var ord := OT.room_order(c)
-		var g := NG._gated_rooms(c)
-		var info := []
-		for e in c["evidence"]:
-			if e["id"] in ["vydejka_klic","pouzdro","vraceni","predani","kontrola_tabule","pozorovani"]:
-				info.append("%s@%s(%d)" % [e["id"], e["room"], ord.find(e["room"])])
-		print(c["layout"], " gated ", g, " order ", ord, " ", info)
-		n += 1
-		if n > 8: break
+	for code in ["N112-AAAAW-A","N122-AAAA4-A","N132-AAABF-A","N142-AAAA8-A","N212-AAAAX-A","N222-AAAAB-A","N232-AAAA7-A","N242-AAAA4-A","N312-AAAAW-A","N322-AAABE-A","N332-AAAA4-A","N342-AAABD-A","N412-AAAAX-A","N422-AAABD-A","N432-AAAAW-A","N442-AAAA6-A","N121-AAAAB-A","N121-AAAAJ-A","N141-AAAAB-A"]:
+		var c := NG.from_code(code)
+		print(code, " ", c.get("error", "%s %s %d" % [c["layout_name"], c["variant"], (c["persons"] as Array).size()]))
 	quit()

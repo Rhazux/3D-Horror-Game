@@ -60,9 +60,9 @@ static func run(tree: SceneTree, player: Node3D, stops: Array, label: String, ex
 		var p: Dictionary = per[k]
 		var c := float(p["n"])
 		txt += "%s; %.2f; %.2f; %.2f; %d; %d\n" % [k, p["ms"] / c, p["gpu"] / c, p["cpu"] / c, p["dc"] / c, p["prim"] / c]
-	var f := FileAccess.open("user://benchmark_%s.txt" % label, FileAccess.WRITE)
+	var f := FileAccess.open(DataDir.p("benchmark_%s.txt" % label), FileAccess.WRITE)
 	f.store_string(txt)
-	var f2 := FileAccess.open("user://benchmark_%s.csv" % label, FileAccess.WRITE)
+	var f2 := FileAccess.open(DataDir.p("benchmark_%s.csv" % label), FileAccess.WRITE)
 	f2.store_string("\n".join(csv))
 	print(txt)
 	tree.quit()
@@ -139,7 +139,7 @@ static func walk(tree: SceneTree, player: Node3D, route: Array, label: String, e
 		for m: Array in moments:
 			txt += "  %-34s %6.1f ms / %6.1f ms\n" % [m[0], m[1], m[2]]
 	txt += "záseky (> 25 ms):\n" + "\n".join(spikes) + "\n"
-	var f := FileAccess.open("user://benchmark_%s.txt" % label, FileAccess.WRITE)
+	var f := FileAccess.open(DataDir.p("benchmark_%s.txt" % label), FileAccess.WRITE)
 	f.store_string(txt)
 	print(txt)
 	tree.quit()

@@ -20,21 +20,32 @@ func _ready() -> void:
 			walk = false
 	if codes.is_empty():
 		codes = ["N121-AAAAB-A", "N141-AAAAB-A"]
-	CaseSession.archive_path = "user://test_ncplay_archive.json"
-	Career.path = "user://test_ncplay_profile.json"
+	var tagp := "ncplay"
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--tag="):
+			tagp = a.substr(6)
+	CaseSession.archive_path = "user://test_%s_archive.json" % tagp
+	Career.path = "user://test_%s_profile.json" % tagp
+	CaseFileScript.save_path_override = "user://test_%s_save.json" % tagp
 	for p: String in [CaseSession.archive_path, Career.path, Career.path + ".bak", Career.path + ".tmp"]:
 		if FileAccess.file_exists(p):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 	CaseFileScript.clear_save()
+	var variants: Array = []
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--variants="):
+			variants = Array(a.substr(11).split(","))
 	for code: String in codes:
 		var c: Dictionary = NG.from_code(code)
 		_say("=== SPIS %s · %s · %s · %d osob · %s · viník %s" % [code, c["pav_name"], c["layout_name"], (c["persons"] as Array).size(), c["variant"], _pname(c, c["truth"]["person"])])
 		var t0 := Time.get_ticks_msec()
 		await _play_new(c)
 		_say("  doba průchodu: %.0f s (ušlo %.0f m)" % [(Time.get_ticks_msec() - t0) / 1000.0, walked])
+	for code: String in variants:
+		await _variants(code)
 	_say("chůze: %s, ušlo %.0f m, kliknutí myší %d" % ["skutečný pohyb po podlaze" if walk else "TELEPORT", walked, clicks])
 	_say("NC PLAYTEST: " + ("PASS" if fails.is_empty() else "FAIL (%d)\n  %s" % [fails.size(), "\n  ".join(fails)]))
-	var f := FileAccess.open("user://playtest_nc.log", FileAccess.WRITE)
+	var f := FileAccess.open("user://playtest_%s.log" % tagp, FileAccess.WRITE)
 	f.store_string("\n".join(log_lines))
 	get_tree().quit(0 if fails.is_empty() else 1)
 
@@ -547,6 +558,131 @@ func _archive_check(run_id: String, res: Dictionary) -> void:
 			_fail("výsledek otevřený z archivu neukazuje původní odpovědi")
 	_say("  archiv: pokus %d · %s · odpovědi i přílohy po novém načtení stejné, výsledek otevřen z archivu (%s)" % [int(hits[0].get("attempt_no", 0)), hits[0].get("pav_name", ""), _archive_how])
 	cm.queue_free()
+
+
+func _exit_node() -> Node3D:
+	for ch in game.level.get_children():
+		if ch is StaticBody3D and ch.has_method("interact") and ch.get_script() == load("res://scripts/cases/case_exit.gd"):
+			return ch
+	return null
+
+
+func _open_exit() -> bool:
+	var ex := _exit_node()
+	if ex == null or not await _use(ex, ex.global_position, "východ"):
+		_fail("k východu nešlo dojít")
+		return false
+	await get_tree().create_timer(0.45, true, false, true).timeout
+	if not game._exit_dialog.visible:
+		_fail("východ neotevřel rozhodnutí")
+		return false
+	return true
+
+
+## Další pokusy o tentýž kód u skutečných dveří: prázdný odchod (s opakovaným otevřením voleb
+## Zůstat / Upravit protokol / Odložit na později), chybný závěr, správný bez opory a jiná platná cesta.
+func _variants(code: String) -> void:
+	var c: Dictionary = NG.from_code(code)
+	_say("=== VARIANTY ODCHODU %s · %s · %s" % [code, c["pav_name"], c["variant"]])
+	var before := CaseSession.archive().filter(func(x: Dictionary) -> bool: return x.get("code", "") == code).size()
+	for kind: String in ["prazdny", "chybny", "bez_opory", "alternativni"]:
+		CaseFileScript.clear_save()
+		await _start(c)
+		game.leave_scene = false
+		var wi := 0.0
+		while not game._intro.visible and wi < 5.0:
+			await get_tree().create_timer(0.1, true, false, true).timeout
+			wi += 0.1
+		await get_tree().create_timer(0.5, true, false, true).timeout
+		await _press("interact")
+		await get_tree().create_timer(0.3).timeout
+		var f = game.file
+		if kind != "prazdny":
+			for e: Dictionary in c["evidence"]:
+				if not e["kind"] in ["terminal", "phone"]:
+					f.collect(e["id"], e["room"], 0.0)   # [přímo] sběr – fyzický sběr ověřil hlavní průchod
+					if e["kind"] in ["sample", "print"]:
+						f.processed[e["id"]] = true
+		var blind := c.duplicate(true)
+		blind.erase("truth")
+		blind.erase("alt")
+		var pub: Array = f.known_for_solver()
+		var sols: Array = NG.solve(blind, pub)
+		match kind:
+			"chybny":
+				var tp: String = String(c.get("theory_person", ""))
+				if tp == "" or tp == c["truth"]["person"]:
+					tp = persons_other(c, c["truth"]["person"])
+				f.set_draft("who", tp)
+				for id: String in pub.map(func(e: Dictionary) -> String: return e["id"]):
+					if id != "uvod":
+						f.toggle_support(id)
+			"bez_opory":
+				f.set_draft("who", sols[0][0])
+			"alternativni":
+				var first: Array = _public_minimal(blind, pub, sols[0])
+				var rev := pub.duplicate()
+				rev.reverse()
+				var second: Array = _public_minimal(blind, rev, sols[0])
+				_say("  minimum A %s · minimum B %s" % [str(first), str(second)])
+				var alt_set: Array = second if second != first else pub.map(func(e: Dictionary) -> String: return e["id"]).filter(func(x: String) -> bool: return x != "uvod")
+				_say("  jiná platná cesta: %s" % ("jiné minimum" if second != first else "plné doložení všemi nalezenými podklady (jiné minimum spis nemá)"))
+				for id: String in alt_set:
+					f.toggle_support(id)
+				f.set_draft("who", sols[0][0])
+		if kind != "prazdny":
+			for k: String in f.dims():
+				if k != "who":
+					f.set_draft(k, String(sols[0][NG.DIMS.find(k)]) if k != "sync" else "spravne")
+		if not await _open_exit():
+			return
+		var dlg = game._exit_dialog
+		if kind == "prazdny":
+			# opakované otevření: Zůstat → znovu → Upravit protokol → znovu → Odložit na později → načíst → znovu → Odevzdat
+			await _click(dlg, "Zůstat")
+			await get_tree().create_timer(0.3).timeout
+			if dlg.visible or get_tree().paused:
+				_fail("Zůstat nevrátil ovládání")
+			if not await _open_exit():
+				return
+			await _click(dlg, "Upravit protokol")
+			await get_tree().create_timer(0.3).timeout
+			if not game.desk.visible or game.desk._tab != "zaver":
+				_fail("Upravit protokol neotevřel koncept")
+			await _close_all()
+			if not await _open_exit():
+				return
+			await _click(dlg, "Odložit na později")
+			await get_tree().create_timer(0.4).timeout
+			if not game.report.get("shelved", false):
+				_fail("Odložit na později nic neuložilo")
+			var save := CaseFileScript.load_save()
+			await _start(c, save)
+			game.leave_scene = false
+			if not await _open_exit():
+				return
+			dlg = game._exit_dialog
+			_say("  volby u dveří: Zůstat, Upravit protokol, Odložit na později (a návrat) fungují i po opakovaném otevření")
+		await _click(dlg, "Odevzdat a odejít")
+		await _click(dlg, "Ano, odevzdat")
+		await get_tree().create_timer(0.4).timeout
+		var res: Dictionary = game.report.get("submitted", {})
+		if res.is_empty():
+			_fail("%s: odevzdání neproběhlo" % kind)
+			continue
+		var st: Dictionary = {}
+		for d: Dictionary in res["dims"]:
+			if d["key"] == "who":
+				st = d
+		_say("  %-12s → %s · %s · „%s“" % [kind, res.get("verdict", "?"), st.get("state", "?"), String(st.get("why", "")).left(170)])
+		var want: String = {"prazdny": "Bez odpovědi", "chybny": "Chybný závěr", "bez_opory": "Správně, chybí opora", "alternativni": "Správně doloženo"}[kind]
+		if st.get("state", "") != want:
+			_fail("%s: čekal jsem „%s“, je „%s“" % [kind, want, st.get("state", "")])
+		await _archive_check(game.file.run_id, res)
+		game._result.hide()
+		get_tree().paused = false
+	var after := CaseSession.archive().filter(func(x: Dictionary) -> bool: return x.get("code", "") == code)
+	_say("  archiv: %d samostatných pokusů o %s (čísla %s)" % [after.size() - before, code, str(after.map(func(x: Dictionary) -> int: return int(x.get("attempt_no", 0))))])
 
 
 func persons_other(c: Dictionary, cul: String) -> String:

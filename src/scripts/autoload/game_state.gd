@@ -129,8 +129,8 @@ func format_time(t: float) -> String:
 
 ## Čas zahrnuje čtení spisu a laboratorní práci i při pozastaveném světě.
 func record_result(completed: bool) -> void:
-	var exists := FileAccess.file_exists(RESULTS_PATH)
-	var f := FileAccess.open(RESULTS_PATH, FileAccess.READ_WRITE if exists else FileAccess.WRITE)
+	var exists := FileAccess.file_exists(DataDir.p("playtests.csv"))
+	var f := FileAccess.open(DataDir.p("playtests.csv"), FileAccess.READ_WRITE if exists else FileAccess.WRITE)
 	if f == null:
 		return
 	if exists:
@@ -144,7 +144,7 @@ func record_result(completed: bool) -> void:
 # ------------------------------------------------------------------ nastavení
 func load_settings() -> void:
 	var cfg := ConfigFile.new()
-	if cfg.load(SETTINGS_PATH) != OK:
+	if cfg.load(DataDir.p("settings.cfg")) != OK:
 		return
 	master_volume = cfg.get_value("audio", "master", master_volume)
 	music_volume = cfg.get_value("audio", "music", music_volume)
@@ -190,7 +190,7 @@ func save_settings() -> void:
 	cfg.set_value("access", "calm_motion", calm_motion)
 	cfg.set_value("cases", "last_level", last_level)
 	cfg.set_value("video", "calibrated", calibrated)
-	cfg.save(SETTINGS_PATH)
+	cfg.save(DataDir.p("settings.cfg"))
 
 
 func apply_settings() -> void:
@@ -330,6 +330,8 @@ func change_scene(path: String) -> void:
 ## Do verze 0.9 se hra jmenovala „Explore Abandoned Hospital“ a ukládala do jiné složky.
 ## Při prvním spuštění pod novým názvem přeneseme nastavení, rozehraný spis, archiv a historii.
 func _migrate_user_data() -> void:
+	if not DataDir.is_default():
+		return   # oddělený testovací profil se nikdy neplní daty hráče
 	var engine_dir := "godot" if OS.get_name() in ["Linux", "FreeBSD"] else "Godot"
 	var old_dir := OS.get_data_dir().path_join(engine_dir).path_join("app_userdata/Explore Abandoned Hospital")
 	if not DirAccess.dir_exists_absolute(old_dir):

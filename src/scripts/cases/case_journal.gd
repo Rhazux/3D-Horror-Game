@@ -219,13 +219,16 @@ func _build_crt() -> void:
 
 # ------------------------------------------------------------ otevření a zavření
 func open_desk(m: String, focus := "") -> void:
+	var protocol := m == "protocol"
+	if protocol:
+		m = "terminal"
 	mode = m
 	_status_text = ""
 	_hint_text = ""
 	_hint_level = 0
 	match m:
 		"terminal":
-			_tab = "lab" if _has_unanalysed() else "zaver"
+			_tab = "zaver" if protocol or not _has_unanalysed() else "lab"
 		"phone":
 			_tab = "vyslech"
 		_:
@@ -957,25 +960,9 @@ func _crt_lab() -> void:
 
 
 func _crt_verdict() -> void:
-	if f.solved:
-		_crt_body.add_child(_crt_text("PROTOKOL PODEPSÁN. SPIS UZAVŘEN.", 34))
-		_crt_body.add_child(_crt_text(f.c["story"], 22))
-		_crt_body.add_child(_crt_text(f.c["consequence"], 22, Color("#ffd28a")))
-		var hb := HBoxContainer.new()
-		hb.add_theme_constant_override("separation", 16)
-		for a: Array in [["novy", "NOVÝ PŘÍPAD"], ["spis", "ZOBRAZIT SPIS"], ["menu", "NÁVRAT NA ODDĚLENÍ"]]:
-			var b := _crt_button(a[1])
-			b.pressed.connect(func() -> void:
-				if a[0] == "spis":
-					mode = "journal"
-					_tab = "spis"
-					_redraw()
-				else:
-					finished_requested.emit(a[0]))
-			hb.add_child(b)
-		_crt_body.add_child(hb)
-		return
-	_crt_body.add_child(_crt_text("ZÁVĚREČNÝ PROTOKOL  ·  odpověz na 4 otázky a přilož aspoň 2 podklady z různých pramenů", 18, CRT_DIM))
+	_acc = f.draft
+	_crt_body.add_child(_crt_text("KONCEPT ZÁVĚREČNÉHO PROTOKOLU  ·  ukládá se průběžně, nic se zatím nevyhodnocuje", 18, CRT_DIM))
+	_crt_body.add_child(_crt_text("Protokol odevzdáš u východu ve vestibulu. Do té doby ho můžeš kdykoli měnit.", 17, CRT_DIM))
 	var known: Array = f.known_persons()
 	var opts := {
 		"who": known.map(func(p: Dictionary) -> Array: return [p["id"], p["name"]]),
@@ -1011,7 +998,7 @@ func _crt_verdict() -> void:
 			if o[0] == _acc[k]:
 				ob.select(i)
 			i += 1
-		ob.item_selected.connect(func(idx: int) -> void: _acc[k] = String(ob.get_item_metadata(idx)))
+		ob.item_selected.connect(func(idx: int) -> void: f.set_draft(k, String(ob.get_item_metadata(idx))))
 		grid.add_child(ob)
 	_crt_body.add_child(grid)
 	_crt_body.add_child(_crt_text("PŘILOŽENÉ PODKLADY:", 22))
@@ -1021,22 +1008,11 @@ func _crt_verdict() -> void:
 	for e: Dictionary in f.found_evidence():
 		var b := _crt_button(("[X] " if e["id"] in _acc["support"] else "[ ] ") + e["title"])
 		b.pressed.connect(func() -> void:
-			if e["id"] in _acc["support"]:
-				_acc["support"].erase(e["id"])
-			else:
-				_acc["support"].append(e["id"])
+			f.toggle_support(e["id"])
 			_redraw())
 		flow.add_child(b)
 	_crt_body.add_child(flow)
-	var sign := _crt_button(">>  PODEPSAT ZÁVĚREČNÝ PROTOKOL  <<")
-	sign.pressed.connect(func() -> void:
-		var r: Dictionary = f.evaluate(_acc["who"], _acc["place"], _acc["window"], _acc["dispute"], _acc["support"])
-		_status_text = r["text"]
-		GameState.play_2d("nurse_bell" if r["ok"] else "keypad_err", -14.0, 0.85)
-		_redraw())
-	_crt_body.add_child(sign)
-	for at: Dictionary in f.attempts.slice(maxi(0, f.attempts.size() - 2)):
-		_crt_body.add_child(_crt_text("· předchozí pokus: " + at["text"], 16, CRT_DIM))
+	_crt_body.add_child(_crt_text("STAV KONCEPTU: vyplněno %d ze 4 odpovědí · přiloženo %d podkladů" % [f.draft_filled(), (f.draft["support"] as Array).size()], 20, CRT))
 
 
 # ------------------------------------------------------------ prvky papíru

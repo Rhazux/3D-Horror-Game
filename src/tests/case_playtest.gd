@@ -18,16 +18,18 @@ func _ready() -> void:
 	var seed_v := 5
 	var reverse := false
 	var cases := 1
+	var codes: Array = []
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--level="): lvl = int(a.substr(8))
 		elif a.begins_with("--seed="): seed_v = int(a.substr(7))
 		elif a == "--order=reverse": reverse = true
 		elif a.begins_with("--cases="): cases = int(a.substr(8))
+		elif a.begins_with("--codes="): codes = a.substr(8).split(",")
 	CaseFileScript.clear_save()
 	var history := []
 	var prev: Dictionary = {}
-	for k in cases:
-		var c := G.generate_new(lvl, seed_v + k * 101, history)
+	for k in (codes.size() if not codes.is_empty() else cases):
+		var c := G.from_code(codes[k]) if not codes.is_empty() else G.generate_new(lvl, seed_v + k * 101, history)
 		history.append(G.signature(c))
 		_say("=== SPIS %s  %s/%s  mapa %s  mechanismus %s  viník %s  místo %s" % [c["code"], c["family"], c["variant"], c["layout"], c["mechanism"],
 			_pname(c, c["truth"]["person"]), c["truth"]["place"]])
@@ -77,6 +79,10 @@ func _start(c: Dictionary, save := {}) -> void:
 		t += 0.25
 	if not game._ready_done:
 		_fail("scéna se nenačetla")
+	else:
+		for line: String in game.level.build_log:
+			if line.begins_with("Málo místa"):
+				_fail("%s: %s" % [game.file.c.get("code", ""), line])
 
 
 func _press(action: String) -> void:
@@ -173,7 +179,7 @@ func _play(c: Dictionary, reverse: bool) -> void:
 	if game.report.get("spawn_fallback", false):
 		_fail("výchozí bod nebyl na volné podlaze")
 	# pořadí místností podle dosažitelnosti (klíče se sbírají cestou)
-	var plan: Dictionary = CaseLibrary.PLANS[c["layout"]]
+	var plan: Dictionary = CaseLibrary.plan(c["layout"])
 	var order := ["R"]
 	var rooms_left: Array = (c["roles"] as Array).filter(func(r: String) -> bool: return not r in ["V", "R"])
 	if reverse:
@@ -299,13 +305,62 @@ func _play(c: Dictionary, reverse: bool) -> void:
 				if f.has(fu["evidence"]):
 					_say("  výslech %s k „%s“: %s" % [p["name"], f.ev(fu["evidence"])["title"], f.ask(p["id"], fu["evidence"])])
 		await _close_ui()
-	# závěr: neúplný, chybný (nevinný s alibi nebo slepá stopa), pak správný
+	await _protocol_checks(c, f)
+
+
+## Závěrečný protokol: koncept bez vyhodnocení, smíšený protokol, chybějící opora,
+## alternativní kombinace, obvinění nevinného, odchod dveřmi a archiv.
+func _protocol_checks(c: Dictionary, f) -> void:
 	var t: Dictionary = c["truth"]
-	var support := _support(c, f)
-	var r0: Dictionary = f.evaluate(t["person"], t["place"], t["window"], t["dispute"], support.slice(0, 1))
-	_say("  neúplné podání → %s" % r0["text"])
-	if r0["ok"]:
-		_fail("závěr s jedním podkladem prošel")
+	var all_ids: Array = f.known_for_solver().map(func(e: Dictionary) -> String: return e["id"])
+	# koncept na terminálu nic neprozradí
+	f.set_draft("who", t["person"])
+	if f.solved or not f.result.is_empty():
+		_fail("koncept protokolu vyhodnotil spis")
+	# uložení konceptu přežije save/load
+	game._autosave()
+	var re = CaseFileScript.from_dict(CaseFileScript.load_save())
+	if re.draft["who"] != t["person"]:
+		_fail("koncept protokolu se neuložil")
+	# 1) smíšený protokol: kdo správně, místo chybně, čas prázdný, spor správně
+	var wrong_place := ""
+	for pl: String in c["places"]:
+		if pl != t["place"]:
+			wrong_place = pl
+	var g: Dictionary = f.evaluate(t["person"], wrong_place, "", t["dispute"], all_ids)["result"]
+	var states := (g["dims"] as Array).map(func(d: Dictionary) -> String: return d["state"])
+	_say("  smíšený protokol → %s" % " | ".join(states))
+	for d: Dictionary in g["dims"]:
+		_say("    %s: %s – %s" % [d["name"], d["state"], d["why"]])
+	if states != [f.ST_OK, f.ST_WRONG, f.ST_EMPTY, f.ST_OK]:
+		_fail("smíšený protokol vyhodnocen špatně: %s" % str(states))
+	# 2) správné odpovědi, ale chybí opora osoby (jen jeden podklad)
+	var g2: Dictionary = f.evaluate(t["person"], t["place"], t["window"], t["dispute"], all_ids.slice(0, 1))["result"]
+	_say("  správně bez opory → %s: %s" % [g2["dims"][0]["state"], g2["dims"][0]["why"]])
+	if g2["dims"][0]["state"] != f.ST_WEAK:
+		_fail("osoba bez opory nebyla označena „chybí opora“")
+	# 3) jen krevní stopa u osoby
+	if f.has("vzorek"):
+		var g3: Dictionary = f.evaluate(t["person"], t["place"], t["window"], t["dispute"], ["vzorek"])["result"]
+		if g3["dims"][0]["state"] == f.ST_OK:
+			_fail("krevní stopa sama doložila osobu")
+	# 4) alternativní platná kombinace: vynechat podklad, který není rozhodující
+	var dec0: Array = f.decisive(0)
+	var alt := ""
+	for e: Dictionary in f.known_for_solver():
+		var person_fact := false
+		for fa: Dictionary in e["facts"]:
+			if fa["t"] in G.PERSON_FACTS:
+				person_fact = true
+		if person_fact and not e["id"] in dec0:
+			alt = e["id"]
+			break
+	if alt != "":
+		var g4: Dictionary = f.evaluate(t["person"], t["place"], t["window"], t["dispute"], all_ids.filter(func(x: String) -> bool: return x != alt))["result"]
+		_say("  alternativní kombinace (bez „%s“) → %s" % [f.ev(alt)["title"], g4["dims"][0]["state"]])
+		if g4["dims"][0]["state"] != f.ST_OK:
+			_fail("alternativní platná kombinace nebyla uznána")
+	# 5) obvinění nevinného → vysvětlení alibi / konkrétního podkladu
 	var wrong_p := ""
 	for e: Dictionary in c["evidence"]:
 		for fa: Dictionary in e["facts"]:
@@ -313,17 +368,66 @@ func _play(c: Dictionary, reverse: bool) -> void:
 				wrong_p = fa["person"]
 	if wrong_p == "":
 		wrong_p = c["persons"][0]["id"] if c["persons"][0]["id"] != t["person"] else c["persons"][1]["id"]
-	var rw: Dictionary = f.evaluate(wrong_p, t["place"], t["window"], t["dispute"], support)
-	_say("  chybné obvinění (%s) → %s" % [_pname(c, wrong_p), rw["text"]])
-	if rw["ok"]:
-		_fail("chybné obvinění prošlo")
-	var rok: Dictionary = f.evaluate(t["person"], t["place"], t["window"], t["dispute"], support)
-	_say("  správný závěr → %s" % rok["text"])
-	if not rok["ok"]:
-		_fail("správný závěr neprošel")
+	var g5: Dictionary = f.evaluate(wrong_p, t["place"], t["window"], t["dispute"], all_ids)["result"]
+	_say("  obvinění nevinného (%s) → %s" % [_pname(c, wrong_p), g5["dims"][0]["why"]])
+	if g5["dims"][0]["state"] != f.ST_WRONG or not String(g5["dims"][0]["why"]).contains("„"):
+		_fail("obvinění nevinného nevysvětleno konkrétním podkladem")
+	if f.solved:
+		f.solved = false
+	# 6) skutečný odchod: dveře vestibulu → dialog → Esc, Upravit, Odevzdat
+	f.draft = {"who": t["person"], "place": t["place"], "window": t["window"], "dispute": "", "support": all_ids.duplicate()}
+	var ex: Node3D = null
+	for ch in game.level.get_children():
+		if ch is StaticBody3D and ch.has_method("interact") and ch.get_script() == load("res://scripts/cases/case_exit.gd"):
+			ex = ch
+	if ex == null:
+		_fail("chybí východ ve vestibulu")
+		return
+	if not await _use(ex, ex.global_position, "východ"):
+		return
+	var dlg = game._exit_dialog
+	if not dlg.visible:
+		_fail("východ neotevřel rozhodnutí")
+		return
+	await get_tree().create_timer(0.35).timeout
+	await _press("interact")
+	if not dlg.visible:
+		_fail("opakované E zavřelo rozhodnutí")
+	await _press("ui_cancel")
+	await get_tree().create_timer(0.2).timeout
+	if dlg.visible or get_tree().paused or not game.player.controls_enabled:
+		_fail("Esc u východu nevrátil ovládání")
 	else:
-		_say("  vyprávění: " + c["story"])
-		_say("  následek: " + c["consequence"])
+		_say("  východ: Esc = Zůstat, ovládání obnoveno")
+	await _use(ex, ex.global_position, "východ 2")
+	await get_tree().create_timer(0.35).timeout
+	dlg._choose("edit")
+	await get_tree().process_frame
+	if not game.desk.visible or game.desk._tab != "zaver":
+		_fail("Upravit protokol neotevřel koncept")
+	else:
+		_say("  východ: Upravit protokol otevřel koncept (%d ze 4)" % f.draft_filled())
+	f.set_draft("dispute", t["dispute"])
+	await _close_ui()
+	await get_tree().create_timer(0.2).timeout
+	await _use(ex, ex.global_position, "východ 3")
+	await get_tree().create_timer(0.35).timeout
+	dlg._set_confirm(true)
+	dlg._choose("submit")
+	dlg._choose("submit")   # dvojklik nesmí odevzdat dvakrát
+	await get_tree().create_timer(0.3).timeout
+	var res: Dictionary = game.report.get("submitted", {})
+	if res.is_empty() or not game._result.visible:
+		_fail("odevzdání nezobrazilo výsledek")
+		return
+	_say("  odevzdáno → %d ze 4 doloženo, archiv %s" % [int(res["ok"]), "OK" if game.report.get("archive_ok", false) else "SELHAL"])
+	if int(res["ok"]) != 4:
+		_fail("plně doložený protokol nedostal 4 ze 4")
+	if CaseFileScript.has_save():
+		_fail("po odevzdání zůstala rozehraná pozice")
+	var hits := CaseSession.archive().filter(func(x: Dictionary) -> bool: return x.get("run_id", "") == f.run_id)
+	if hits.size() != 1 or (hits[0]["result"] as Dictionary).is_empty():
+		_fail("výsledek není v archivu")
 	_say("  rozhodný rozpor: " + c["decisive"])
 
 

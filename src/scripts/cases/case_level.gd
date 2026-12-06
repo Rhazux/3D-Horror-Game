@@ -35,7 +35,7 @@ func build_async(progress: Callable, menu_mode: bool = false) -> void:
 	_fog_built = true
 	var steps := [["Osvětlení a ovzduší", _environment], ["Zdi a podlahy traktu", _case_shell],
 		["Dveře a značení", _case_doors], ["Okna", _case_windows], ["Světla", _case_lights],
-		["Vybavení místností", _case_furnish], ["Rozmístění stop", _case_evidence], ["Zařízení místností", _case_dress], ["Drobnosti na stolech", _case_tabletop],
+		["Vybavení místností", _case_furnish], ["Orientační body pavilonu", _case_landmarks], ["Rozmístění stop", _case_evidence], ["Zařízení místností", _case_dress], ["Drobnosti na stolech", _case_tabletop],
 		["Nepořádek a stopy času", _case_clutter], ["Detaily", _case_decals], ["Vybavení stěn a stropů", _case_details],
 		["Sloučení geometrie", _case_batch]]
 	for i in steps.size():
@@ -64,7 +64,7 @@ func role_at(p: Vector3) -> String:
 
 # ================================================================ kostra
 func _plan() -> Dictionary:
-	return Lib.PLANS[case_data["layout"]]
+	return Lib.plan(case_data["layout"])
 
 
 func _active(role: String) -> bool:
@@ -656,12 +656,245 @@ func _sight_setup(r: String) -> void:
 	_blocked[r].append(Rect2(seat.x - 0.4, seat.z - 0.4, 0.8, 0.8))
 	Props.spawn(self, "chair", seat, rad_to_deg(atan2(dir.x, dir.z)))
 	var screen_rot := rad_to_deg(atan2(dir.x, dir.z))
-	Props.spawn(self, "folding_screen", mid, screen_rot)
-	_blocked[r].append(_footprint("folding_screen", mid, screen_rot, 0.2))
+	if case_data.get("blocker", "") == "column":
+		# sloup kůru: neprůhledný, s kolizí, od podlahy ke stropu
+		_column(mid, 0.32)
+		_blocked[r].append(Rect2(mid.x - 0.55, mid.z - 0.55, 1.1, 1.1))
+	else:
+		Props.spawn(self, "folding_screen", mid, screen_rot)
+		_blocked[r].append(_footprint("folding_screen", mid, screen_rot, 0.2))
 	seat_target = target + Vector3(0, 1.0, 0)
 	seat_eye = Transform3D(Basis.looking_at(dir, Vector3.UP), seat + Vector3(0, 1.18, 0))
 	# výklenek označí stará lampa na stojanu a stopy po nábytku
 	Geo.decal(self, "decal_scuff.png", target + Vector3(0, 0.01, 0), Vector3(1.4, 0.4, 1.4))
+
+
+# ================================================================ orientační body
+## Každý pavilon má vlastní poznávací znaky, aby si hráč mapy nepletl:
+## příjem = skleněná přepážka a výstava fotografií, provoz = ústředna a kabelové lávky,
+## zásobování = výdejní okno, značené trasy a regály, hudba = lavice, kůr a sloupy.
+func _case_landmarks() -> void:
+	match String(case_data.get("pavilion", "")):
+		"prijem":
+			_glass_partition("R")
+			for r: String in ["V", "R", "S"]:
+				if _active(r):
+					_exhibition(r, 2 if r == "V" else 1)
+		"provoz":
+			_switchboard("S" if _active("S") else "R")
+			for r: String in ["V", "R", "S", "O"]:
+				if _active(r):
+					_cable_tray(r)
+		"zasobovani":
+			_handover_window("R")
+			for r: String in ["V", "R", "S"]:
+				if _active(r):
+					_route_stripes(r)
+			for r: String in ["S", "T", "A"]:
+				if _active(r):
+					_against_wall(r, "linen_cart", _rng.randi() % 4, _rng.randf_range(0.2, 0.8))
+					_against_wall(r, "records_shelf", _rng.randi() % 4, _rng.randf_range(0.15, 0.85))
+		"hudba":
+			_choir("O")
+			for r: String in ["V", "R"]:
+				if _active(r):
+					for t in [0.3, 0.7]:
+						_against_wall(r, "chair_row", 2 + (_rng.randi() % 2), t)
+
+
+func _column(p: Vector3, radius: float) -> void:
+	var stone := Mats.pbr("concrete", 0.6, true, Color(0.86, 0.83, 0.76))
+	Geo.cyl(self, radius, H, Vector3(p.x, H * 0.5, p.z), stone, Vector3.ZERO, 16)
+	Geo.box(self, Vector3(radius * 2.6, 0.18, radius * 2.6), Vector3(p.x, 0.09, p.z), stone)
+	Geo.box(self, Vector3(radius * 2.6, 0.22, radius * 2.6), Vector3(p.x, H - 0.11, p.z), stone)
+	Geo.collider(self, Vector3(radius * 2.0, H, radius * 2.0), Vector3(p.x, H * 0.5, p.z))
+
+
+func _photo_mat(i: int) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = load("res://assets/ui/vystava_%d.png" % (i % 6 + 1))
+	m.roughness = 0.6
+	return m
+
+
+## Výstava: řada zarámovaných sépiových fotografií se štítkem na zdi.
+func _exhibition(r: String, count: int) -> void:
+	for k in count:
+		var spot := _wall_spot(r, 1.9, 0.06, true)
+		var pos: Vector3 = spot[0]
+		var rot: float = spot[1]
+		var b := Basis(Vector3.UP, deg_to_rad(rot))
+		var fwd := b * Vector3(0, 0, 1)
+		var right := b * Vector3(1, 0, 0)
+		var wall_p := pos - fwd * 0.03
+		for j in 3:
+			var c := wall_p + right * ((j - 1) * 0.62) + Vector3(0, 1.55, 0)
+			Geo.box(self, Vector3(0.52, 0.42, 0.03), c, Mats.dark_metal(), Vector3(0, rot, 0), false)
+			Geo.box(self, Vector3(0.46, 0.345, 0.006), c + fwd * 0.016, _photo_mat(k * 3 + j), Vector3(0, rot, 0), false)
+		Geo.label(self, "VÝSTAVA · 60 LET PAVILONU", wall_p + Vector3(0, 1.98, 0) + fwd * 0.02, Vector3(0, rot, 0), 44)
+
+
+## Skleněná přepážka nad recepčním pultem (Prosklená čekárna i Výstavní chodba).
+func _glass_partition(r: String) -> void:
+	if not _active(r):
+		return
+	var rect: Rect2 = room_rects[r]
+	var c := Vector3(rect.get_center().x, 0, rect.get_center().y - 1.2)
+	var fp := _footprint("reception_counter", c, 0.0, 0.0)
+	var z := fp.position.y + fp.size.y - 0.12
+	var w := fp.size.x - 0.2
+	Geo.box(self, Vector3(w, 0.86, 0.012), Vector3(fp.get_center().x, 1.56, z), Mats.glass(), Vector3.ZERO, false)
+	for x in [-w * 0.5, -w / 6.0, w / 6.0, w * 0.5]:
+		Geo.box(self, Vector3(0.04, 0.9, 0.05), Vector3(fp.get_center().x + x, 1.56, z), Mats.chrome())
+	Geo.box(self, Vector3(w + 0.04, 0.05, 0.06), Vector3(fp.get_center().x, 2.0, z), Mats.chrome())
+	Geo.label(self, "PŘÍJEM PACIENTŮ", Vector3(fp.get_center().x, 2.16, z + 0.03), Vector3.ZERO, 52)
+
+
+## Telefonní ústředna: skříň s polem zdířek, šňůry a cedulka.
+func _switchboard(r: String) -> void:
+	if not _active(r):
+		return
+	var spot := _wall_spot(r, 1.6, 0.5)
+	var pos: Vector3 = spot[0]
+	var rot: float = spot[1]
+	var b := Basis(Vector3.UP, deg_to_rad(rot))
+	var fwd := b * Vector3(0, 0, 1)
+	var right := b * Vector3(1, 0, 0)
+	var wood := Mats.wood()
+	Geo.box(self, Vector3(1.6, 0.8, 0.5), pos + Vector3(0, 0.4, 0), wood, Vector3(0, rot, 0))
+	Geo.box(self, Vector3(1.6, 1.2, 0.16), pos - fwd * 0.17 + Vector3(0, 1.4, 0), wood, Vector3(0, rot, 0))
+	var panel := pos - fwd * 0.085 + Vector3(0, 1.4, 0)
+	Geo.box(self, Vector3(1.4, 1.0, 0.01), panel, Mats.dark_metal(), Vector3(0, rot, 0), false)
+	var brass := Mats.solid(Color(0.62, 0.5, 0.25), 0.4, 0.8)
+	for row in 5:
+		for col in 10:
+			var p := panel + right * (-0.6 + col * 0.133) + Vector3(0, -0.36 + row * 0.18, 0) + fwd * 0.01
+			Geo.cyl(self, 0.018, 0.02, p, brass, Vector3(90, rot, 0), 8)
+	for k in 6:
+		var a := panel + right * _rng.randf_range(-0.6, 0.6) + Vector3(0, _rng.randf_range(-0.36, 0.36), 0) + fwd * 0.03
+		var bpt := pos + fwd * 0.1 + right * _rng.randf_range(-0.7, 0.7) + Vector3(0, 0.81, 0)
+		var mid := (a + bpt) * 0.5
+		var len := a.distance_to(bpt)
+		var m := Geo.cyl(self, 0.006, len, mid, Mats.solid([Color(0.5, 0.1, 0.08), Color(0.1, 0.1, 0.1)][k % 2]), Vector3.ZERO, 5)
+		m.look_at_from_position(mid, bpt, Vector3.UP if absf((bpt - a).normalized().y) < 0.95 else Vector3.RIGHT)
+		m.rotate_object_local(Vector3.RIGHT, PI * 0.5)
+	Geo.label(self, "ÚSTŘEDNA", pos - fwd * 0.09 + Vector3(0, 2.07, 0), Vector3(0, rot, 0), 60)
+	Geo.collider(self, Vector3(1.6, 2.0, 0.5), pos + Vector3(0, 1.0, 0), Vector3(0, rot, 0))
+	_add_access(r, pos + fwd * 0.75)
+
+
+func _add_access(r: String, p: Vector3) -> void:
+	_access[r].append(Rect2(p.x - 0.4, p.z - 0.4, 0.8, 0.8))
+
+
+## Kabelová lávka pod stropem podél delší osy místnosti.
+func _cable_tray(r: String) -> void:
+	var rect: Rect2 = room_rects[r]
+	var along_x := rect.size.x >= rect.size.y
+	var off := _rng.randf_range(-1.2, 1.2)
+	var y := H - 0.32
+	var len := (rect.size.x if along_x else rect.size.y) - 0.4
+	var c := Vector3(rect.get_center().x + (0.0 if along_x else off), y, rect.get_center().y + (off if along_x else 0.0))
+	var rot := Vector3(0, 0 if along_x else 90, 0)
+	var metal := Mats.metal_cream()
+	Geo.box(self, Vector3(len, 0.02, 0.32), c, metal, rot, false)
+	for s in [-1, 1]:
+		var side := Vector3(0, 0.04, 0.16 * s) if along_x else Vector3(0.16 * s, 0.04, 0)
+		Geo.box(self, Vector3(len, 0.08, 0.012), c + side, metal, rot, false)
+	for k in 3:
+		var cs := Vector3(0, 0.025, -0.1 + k * 0.1) if along_x else Vector3(-0.1 + k * 0.1, 0.025, 0)
+		Geo.cyl(self, 0.022, len, c + cs, Mats.solid([Color(0.12, 0.12, 0.12), Color(0.35, 0.1, 0.08), Color(0.15, 0.2, 0.3)][k]), Vector3(0, 0, 90) if along_x else Vector3(90, 0, 0), 6)
+
+
+## Výdejní okno: zeď s otvorem, pultík a cedule „VÝDEJ“.
+func _handover_window(r: String) -> void:
+	if not _active(r):
+		return
+	var spot := _wall_spot(r, 1.5, 0.45)
+	var pos: Vector3 = spot[0]
+	var rot: float = spot[1]
+	var b := Basis(Vector3.UP, deg_to_rad(rot))
+	var fwd := b * Vector3(0, 0, 1)
+	var wall := pos - fwd * 0.12
+	var wm := Mats.metal_cream()
+	Geo.box(self, Vector3(1.5, 0.95, 0.12), wall + Vector3(0, 0.475, 0), wm, Vector3(0, rot, 0))
+	Geo.box(self, Vector3(1.5, 0.55, 0.12), wall + Vector3(0, 2.2, 0), wm, Vector3(0, rot, 0))
+	Geo.box(self, Vector3(0.12, 1.0, 0.12), wall + b * Vector3(-0.69, 1.45, 0), wm, Vector3(0, rot, 0))
+	Geo.box(self, Vector3(0.12, 1.0, 0.12), wall + b * Vector3(0.69, 1.45, 0), wm, Vector3(0, rot, 0))
+	Geo.box(self, Vector3(1.4, 0.04, 0.42), pos + Vector3(0, 0.97, 0), Mats.wood(), Vector3(0, rot, 0))
+	Geo.box(self, Vector3(1.26, 0.92, 0.04), wall + Vector3(0, 1.45, 0) - fwd * 0.05, Mats.dark_metal(), Vector3(0, rot, 0), false)
+	Geo.label(self, "VÝDEJ · PŘÍJEM ZÁSILEK", wall + Vector3(0, 2.3, 0) + fwd * 0.07, Vector3(0, rot, 0), 46)
+	Geo.collider(self, Vector3(1.5, 2.5, 0.45), pos + Vector3(0, 1.25, 0), Vector3(0, rot, 0))
+	_add_access(r, pos + fwd * 0.7)
+
+
+## Barevné trasy na podlaze (žlutá příjem, modrá výdej) ke dveřím místnosti.
+func _route_stripes(r: String) -> void:
+	var rect: Rect2 = room_rects[r]
+	var c := Vector3(rect.get_center().x, 0.004, rect.get_center().y)
+	var cols := [Color(0.85, 0.7, 0.12), Color(0.15, 0.35, 0.7)]
+	for k in 2:
+		var dp: Vector3 = room_doors[r][k % room_doors[r].size()]
+		var a := c + Vector3((k - 0.5) * 0.5, 0, (k - 0.5) * 0.5)
+		var bp := Vector3(dp.x, 0.004, dp.z) + Vector3((k - 0.5) * 0.4, 0, (k - 0.5) * 0.4)
+		var m := Mats.solid(cols[k], 0.9)
+		# dva pravoúhlé úseky
+		var mid := Vector3(bp.x, 0.004 + k * 0.001, a.z)
+		for seg in [[a, mid], [mid, bp]]:
+			var s0: Vector3 = seg[0]
+			var s1: Vector3 = seg[1]
+			var l := s0.distance_to(s1)
+			if l < 0.1:
+				continue
+			var rot := Vector3(0, 0 if absf(s1.x - s0.x) > absf(s1.z - s0.z) else 90, 0)
+			Geo.box(self, Vector3(l + 0.12, 0.003, 0.12), (s0 + s1) * 0.5 + Vector3(0, k * 0.001, 0), m, rot, false)
+
+
+## Kůr: dřevěné stupně u zdi, lavice a dva sloupy.
+func _choir(r: String) -> void:
+	if not _active(r):
+		return
+	var rect: Rect2 = room_rects[r]
+	for side in [0, 1, 2, 3]:
+		var w := 3.2
+		var d := 1.3
+		var pos: Vector3
+		var rot := 0.0
+		match side:
+			0: pos = Vector3(rect.get_center().x, 0, rect.position.y + BACK + d * 0.5)
+			1:
+				pos = Vector3(rect.get_center().x, 0, rect.end.y - BACK - d * 0.5)
+				rot = 180.0
+			2:
+				pos = Vector3(rect.position.x + BACK + d * 0.5, 0, rect.get_center().y)
+				rot = 90.0
+			3:
+				pos = Vector3(rect.end.x - BACK - d * 0.5, 0, rect.get_center().y)
+				rot = -90.0
+		var fw := w if side < 2 else d
+		var fd := d if side < 2 else w
+		var fp := Rect2(pos.x - fw * 0.5, pos.z - fd * 0.5, fw, fd)
+		if not _free(r, fp) or _window_hit(r, fp, 0.5):
+			continue
+		var b := Basis(Vector3.UP, deg_to_rad(rot))
+		var wood := Mats.wood()
+		Geo.box(self, Vector3(w, 0.22, d), pos + Vector3(0, 0.11, 0), wood, Vector3(0, rot, 0))
+		Geo.box(self, Vector3(w, 0.22, d * 0.5), pos + b * Vector3(0, 0.33, -d * 0.25), wood, Vector3(0, rot, 0))
+		Geo.collider(self, Vector3(w, 0.44, d), pos + Vector3(0, 0.22, 0), Vector3(0, rot, 0))
+		Geo.box(self, Vector3(0.05, 0.9, 0.05), pos + b * Vector3(w * 0.5 - 0.1, 0.89, d * 0.45), Mats.dark_metal(), Vector3(0, rot, 0))
+		_blocked[r].append(fp.grow(0.1))
+		break
+	# dva sloupy podél lodi (mimo průchody)
+	var placed := 0
+	for tries in 30:
+		if placed >= 2:
+			break
+		var p := Vector3(_rng.randf_range(rect.position.x + 1.4, rect.end.x - 1.4), 0, _rng.randf_range(rect.position.y + 1.4, rect.end.y - 1.4))
+		var fp := Rect2(p.x - 0.5, p.z - 0.5, 1.0, 1.0)
+		if _free(r, fp.grow(0.4)):
+			_column(p, 0.26)
+			_blocked[r].append(fp)
+			placed += 1
 
 
 # ================================================================ stopy
@@ -720,9 +953,12 @@ func _case_evidence() -> void:
 ## Místo u zdi pro stojící předmět (terminál, telefon). Vrací [pozice, natočení].
 func _wall_spot(role: String, w: float, d: float, wall_mounted := false) -> Array:
 	var rect: Rect2 = room_rects[role]
-	for tries in 40:
+	for tries in 160:
+		# 1. průchod: střed zdí; 2. průchod: celá délka zdi; 3. průchod: menší volné místo před stopou
+		var lo := 0.2 if tries < 40 else 0.04
+		var front_d := 1.0 if tries < 110 else 0.6
 		var side := tries % 4
-		var t := _rng.randf_range(0.2, 0.8)
+		var t := _rng.randf_range(lo, 1.0 - lo)
 		var pos: Vector3
 		var rot := 0.0
 		var off := BACK + d * 0.5
@@ -745,9 +981,9 @@ func _wall_spot(role: String, w: float, d: float, wall_mounted := false) -> Arra
 		var ok := _free(role, fp) if not wall_mounted else _free_wall(role, fp)
 		# před předmětem musí zůstat volné místo, kde hráč stojí (1 m)
 		var facing := Vector3(sin(deg_to_rad(rot)), 0, cos(deg_to_rad(rot)))
-		var front_c := pos + facing * (d * 0.5 + 0.55)
-		var fw2 := 0.8 if side < 2 else 1.0
-		var fd2 := 1.0 if side < 2 else 0.8
+		var front_c := pos + facing * (d * 0.5 + 0.05 + front_d * 0.5)
+		var fw2 := 0.8 if side < 2 else front_d
+		var fd2 := front_d if side < 2 else 0.8
 		var front := Rect2(front_c.x - fw2 * 0.5, front_c.z - fd2 * 0.5, fw2, fd2)
 		ok = ok and _free(role, front)
 		if ok and not _window_hit(role, fp, 2.0):
@@ -755,6 +991,7 @@ func _wall_spot(role: String, w: float, d: float, wall_mounted := false) -> Arra
 				_blocked[role].append(fp)
 			_blocked[role].append(front)
 			return [pos, rot]
+	push_warning("Málo místa u zdi v %s" % role)
 	build_log.append("Málo místa u zdi v %s" % role)
 	return [Vector3(rect.get_center().x, 0, rect.get_center().y), 0.0]
 

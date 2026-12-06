@@ -20,7 +20,8 @@ var _save_t := 0.0
 var _seat_cam: Camera3D
 var _seated := false
 var _ready_done := false
-var _exit_dialog: ConfirmationDialog
+var _exit_dialog: CaseExitDialog
+var _result: CaseResult
 var _pending_scare := ""
 var _last_role := ""
 var report: Dictionary = {}     # diagnostika pro testy
@@ -49,6 +50,9 @@ func _ready() -> void:
 	if file.c.is_empty():
 		GameState.change_scene("res://scenes/main_menu.tscn")
 		return
+	if file.run_id == "":
+		# nový pokus; starší uložená hra bez čísla pokusu navazuje na svůj archivní záznam
+		file.run_id = ("legacy-" + String(file.c.get("code", ""))) if not save.is_empty() else "%d-%d" % [int(Time.get_unix_time_from_system()), randi() % 100000]
 	var errs := G.validate(file.c)
 	report["validate"] = errs
 	if not errs.is_empty():
@@ -256,34 +260,67 @@ func _exit_point() -> void:
 	cs.shape = bs
 	sb.add_child(cs)
 	sb.set("game", self)
-	_exit_dialog = ConfirmationDialog.new()
-	_exit_dialog.process_mode = Node.PROCESS_MODE_ALWAYS
-	add_child(_exit_dialog)
+	var cl := CanvasLayer.new()
+	cl.layer = 30
+	add_child(cl)
+	_exit_dialog = CaseExitDialog.new()
+	cl.add_child(_exit_dialog)
+	_exit_dialog.chosen.connect(_on_exit_choice)
+	_result = CaseResult.new()
+	_result.hide()
+	cl.add_child(_result)
+	_result.action.connect(_on_result_action)
 
 
+## Venkovní dveře: rozhodnutí o odchodu (bez okamžitého vyhodnocení).
 func request_exit() -> void:
+	if _exit_dialog.visible or _result.visible or desk.visible:
+		return
 	_pause_for_ui()
-	if file.solved:
-		_exit_dialog.title = "Odejít z nemocnice"
-		_exit_dialog.dialog_text = "Spis je uzavřený. Odcházíš s důkazy i s odpovědí pro ty, kterým na ní záleží."
-		_exit_dialog.ok_button_text = "Odejít"
-		_exit_dialog.cancel_button_text = "Ještě zůstat"
+	_exit_dialog.open(file)
+
+
+func _on_exit_choice(act: String) -> void:
+	match act:
+		"edit":
+			desk.open_desk("protocol")
+		"shelve":
+			_shelve()
+		"submit":
+			_submit()
+		_:
+			_resume()
+
+
+## Odevzdání protokolu: vyhodnotit, zapsat výsledek do archivu a teprve potom smazat rozehranou pozici.
+func _submit() -> void:
+	_autosave()
+	var r: Dictionary = file.submit()
+	var d: Dictionary = file.to_dict()
+	var ok: bool = CaseSession.archive_put(d, "uzavřený", r)
+	var note := ""
+	if ok:
+		CaseFileScript.clear_save()
 	else:
-		_exit_dialog.title = "Opustit nemocnici?"
-		_exit_dialog.dialog_text = "Případ ještě není uzavřený. Spis se uloží a můžeš se k němu vrátit."
-		_exit_dialog.ok_button_text = "Odložit spis a odejít"
-		_exit_dialog.cancel_button_text = "Pokračovat v pátrání"
-	for s: Signal in [_exit_dialog.confirmed, _exit_dialog.canceled]:
-		for con: Dictionary in s.get_connections():
-			s.disconnect(con["callable"])
-	_exit_dialog.confirmed.connect(func() -> void:
-		if file.solved:
-			_finished("menu")
-		else:
-			_shelve())
-	_exit_dialog.canceled.connect(_resume)
-	_exit_dialog.popup_centered()
-	_exit_dialog.get_cancel_button().grab_focus()
+		file.save()
+		note = "Výsledek se nepodařilo zapsat do archivu. Rozehraná pozice zůstala uložená – zkus to znovu po návratu do hry."
+	report["submitted"] = r
+	report["archive_ok"] = ok
+	var attempt_no := 0
+	for x: Dictionary in CaseSession.archive():
+		if x.get("run_id", "") == file.run_id:
+			attempt_no = int(x.get("attempt_no", 0))
+			break
+	GameState.play_2d("nurse_bell" if r["solved"] else "paper", -12.0, 0.85)
+	_result.show_result(r, {"title": file.c["title"], "code": file.c.get("code", ""), "attempt_no": attempt_no, "pav_name": file.c.get("pav_name", "")}, false, note)
+
+
+func _on_result_action(act: String) -> void:
+	get_tree().paused = false
+	GameState.reading_case = false
+	if act == "novy":
+		CaseMenu.open_new_on_menu = true
+	GameState.change_scene("res://scenes/main_menu.tscn")
 
 
 # ------------------------------------------------------------ interakce se stopami
@@ -532,12 +569,8 @@ func _shelve() -> void:
 
 
 func _finished(action: String) -> void:
-	var d: Dictionary = file.to_dict()
-	CaseSession.archive_put(d, "uzavřený" if file.solved else "rozpracovaný")
-	if file.solved:
-		CaseFileScript.clear_save()
-	else:
-		_autosave()
+	_autosave()
+	CaseSession.archive_put(file.to_dict(), "rozpracovaný")
 	get_tree().paused = false
 	match action:
 		"novy":

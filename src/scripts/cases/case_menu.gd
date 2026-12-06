@@ -132,12 +132,30 @@ func show_difficulty() -> void:
 		_left.add_child(_level_card(i))
 	var lv: Dictionary = CaseLibrary.LEVELS[_level]
 	_right.add_child(_lbl(String(lv["name"]).to_upper(), 52, LEVEL_COLORS[_level], _f_title))
-	_right.add_child(_typed(lv["text"], 21))
+	_right.add_child(_lbl(String(lv.get("pav_name", "")).to_upper(), 26, INK_SOFT, _f_title))
+	var shot_row := HBoxContainer.new()
+	shot_row.add_theme_constant_override("separation", 16)
+	var shot_path := UI + "pavilon_%s.jpg" % lv.get("pavilion", "")
+	if ResourceLoader.exists(shot_path):
+		shot_row.add_child(_polaroid(load(shot_path), 250, -2.0))
+	var typical := G.build_case(_level, 1, 0)
+	if not typical.is_empty():
+		var mv := VBoxContainer.new()
+		var m := _MiniMap.new()
+		m.case_data = typical
+		m.custom_minimum_size = Vector2(280, 170)
+		mv.add_child(m)
+		mv.add_child(_lbl("Typický půdorys – každý spis má vlastní", 16, INK_SOFT, _f_italic))
+		shot_row.add_child(mv)
+	_right.add_child(shot_row)
+	_right.add_child(_typed(String(lv.get("pav_line", lv["text"])), 20))
+	if lv.has("pav_work"):
+		_right.add_child(_lbl("Co tu budeš dělat: " + String(lv["pav_work"]), 19, INK_SOFT, _f_italic))
 	var facts := GridContainer.new()
 	facts.columns = 2
 	facts.add_theme_constant_override("h_separation", 26)
 	facts.add_theme_constant_override("v_separation", 4)
-	for row: Array in [["Podezřelí", str(lv["suspects"])], ["Místnosti s vyšetřováním", str(lv["rooms"])], ["Zavádějící linie", str(lv["decoys"])], ["Odhad první služby", lv["time"]]]:
+	for row: Array in [["Podezřelí", str(lv["suspects"])], ["Místnosti s vyšetřováním", str(lv["rooms"])], ["Zavádějící linie", str(lv["decoys"])], ["Odhad délky (orientačně)", lv["time"]]]:
 		facts.add_child(_lbl(row[0], 22, INK_SOFT, _f_italic))
 		facts.add_child(_lbl(row[1], 26, INK, _f_title))
 	_right.add_child(facts)
@@ -320,13 +338,21 @@ func show_archive() -> void:
 		var box := VBoxContainer.new()
 		var lvn: String = CaseLibrary.LEVELS[int(x.get("level", 0))]["name"]
 		var head := HBoxContainer.new()
-		head.add_child(_lbl(String(x["title"]).to_upper(), 28, INK, _f_title))
+		var ttl := String(x["title"]).to_upper()
+		if int(x.get("attempt_no", 0)) > 1:
+			ttl += "  · POKUS %d" % int(x["attempt_no"])
+		head.add_child(_lbl(ttl, 28, INK, _f_title))
 		var sp := Control.new()
 		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		head.add_child(sp)
 		head.add_child(_lbl(String(x["status"]).to_upper(), 20, Color("#1e5a3c") if x["status"] == "uzavřený" else RED, _f_title))
 		box.add_child(head)
-		box.add_child(_lbl("%s  ·  %s  ·  podkladů %d  ·  %s" % [x["code"], lvn, int(x.get("found", 0)), String(x.get("date", "")).left(16)], 18, INK_SOFT, _f_type))
+		box.add_child(_lbl("%s  ·  %s  ·  podkladů %d  ·  %s" % [x["code"], lvn, int(x.get("found", 0)), String(x.get("date", "")).left(16).replace("T", " ")], 18, INK_SOFT, _f_type))
+		var res: Dictionary = x.get("result", {})
+		if not res.is_empty():
+			box.add_child(_lbl("Protokol: doloženo %d ze 4 odpovědí" % int(res.get("ok", 0)), 20, Color("#1e5a3c") if int(res.get("ok", 0)) == 4 else RED, _f_type))
+		elif x["status"] == "uzavřený":
+			box.add_child(_lbl("Uzavřeno ve starší verzi hry – podrobný protokol se tehdy neukládal.", 18, INK_SOFT, _f_italic))
 		for n: String in x.get("notes", []):
 			box.add_child(_hand("„%s“" % n, 22, INK_BLUE))
 		var row := HBoxContainer.new()
@@ -338,7 +364,11 @@ func show_archive() -> void:
 				CaseSession.pending_save = x["save"]
 				GameState.change_scene("res://scenes/case_game.tscn"))
 			row.add_child(b)
-		var r := _ink_button("Hrát znovu (známé řešení)", 20)
+		if not res.is_empty():
+			var vb := _ink_button("Zobrazit výsledek", 20)
+			vb.pressed.connect(func() -> void: _show_result(x))
+			row.add_child(vb)
+		var r := _ink_button("Hrát znovu (nový pokus)", 20)
 		r.pressed.connect(func() -> void: _open_code(x["code"]))
 		row.add_child(r)
 		box.add_child(row)
@@ -357,6 +387,15 @@ func show_archive() -> void:
 	var back := _ink_button("Zpět", 24)
 	back.pressed.connect(_close)
 	_right.add_child(back)
+
+
+## Výsledek uloženého pokusu (stejná obrazovka jako po odchodu z nemocnice).
+func _show_result(x: Dictionary) -> void:
+	var rs := CaseResult.new()
+	add_child(rs)
+	var lv: Dictionary = CaseLibrary.LEVELS[int(x.get("level", 0))]
+	rs.show_result(x["result"], {"title": x["title"], "code": x["code"], "attempt_no": int(x.get("attempt_no", 0)), "pav_name": lv.get("pav_name", "")}, true)
+	rs.action.connect(func(_a: String) -> void: rs.queue_free())
 
 
 func _open_code(code: String) -> void:
@@ -549,7 +588,7 @@ class _MiniMap extends Control:
 	var case_data: Dictionary
 
 	func _draw() -> void:
-		var plan: Dictionary = CaseLibrary.PLANS[case_data["layout"]]
+		var plan: Dictionary = CaseLibrary.plan(case_data["layout"])
 		var roles: Array = case_data["roles"]
 		var maxx := 0
 		var maxy := 0

@@ -18,34 +18,66 @@ static func archive() -> Array:
 	return d if d is Array else []
 
 
-static func _write(a: Array) -> void:
+static func _write(a: Array) -> bool:
 	var f := FileAccess.open(ARCHIVE_PATH, FileAccess.WRITE)
+	if f == null:
+		return false
 	f.store_string(JSON.stringify(a))
+	f.close()
+	return true
 
 
-## Zapíše (nebo aktualizuje) spis v archivu. Rozpracovaný nese celý uložený stav.
-static func archive_put(save: Dictionary, status: String) -> void:
+static func _same_run(x: Dictionary, run_id: String, code: String) -> bool:
+	var xr := String(x.get("run_id", ""))
+	if xr != "":
+		return xr == run_id
+	# starší záznam bez čísla pokusu: týž pokus jen tehdy, když se rozpracovaný obnovuje
+	return run_id == "legacy-" + code and x.get("code", "") == code and x.get("status", "") == "rozpracovaný"
+
+
+## Zapíše pokus do archivu. Každé hraní spisu je samostatný pokus (run_id) –
+## znovu zahraný kód starší výsledky nepřepisuje. Vrací false, když se zápis nepovedl.
+static func archive_put(save: Dictionary, status: String, result: Dictionary = {}) -> bool:
 	var c: Dictionary = save["case"]
+	var code := String(c.get("code", ""))
+	var run_id := String(save.get("run_id", ""))
 	var a := archive()
-	a = a.filter(func(x: Dictionary) -> bool: return x.get("code", "") != c.get("code", ""))
+	var attempt_no := 0
+	var prev_idx := -1
+	for i in a.size():
+		if _same_run(a[i], run_id, code):
+			prev_idx = i
+			attempt_no = int(a[i].get("attempt_no", 0))
+	if attempt_no == 0:
+		for x: Dictionary in a:
+			if x.get("code", "") == code:
+				attempt_no = maxi(attempt_no, int(x.get("attempt_no", 1)))
+		attempt_no += 1
+	if prev_idx >= 0:
+		a.remove_at(prev_idx)
 	var notes: Array = []
 	for k: String in save.get("notes", {}):
 		if String(save["notes"][k]).strip_edges() != "":
 			notes.append(save["notes"][k])
-	a.push_front({"code": c.get("code", ""), "title": c["title"], "level": int(c["level"]), "status": status,
+	a.push_front({"code": code, "run_id": run_id, "attempt_no": attempt_no, "title": c["title"], "level": int(c["level"]), "status": status,
 		"date": Time.get_datetime_string_from_system(false, true), "found": (save.get("found", []) as Array).size(),
-		"notes": notes, "save": save if status == "rozpracovaný" else {}})
-	while a.size() > 30:
-		a.pop_back()
-	_write(a)
-
-
-static func archive_take(code: String) -> Dictionary:
-	var a := archive()
+		"notes": notes, "result": result, "save": save if status == "rozpracovaný" else {}})
+	# uzavřené výsledky se nemažou; z rozpracovaných se drží nejvýš 30 nejnovějších
+	var open_n := 0
+	var keep := []
 	for x: Dictionary in a:
-		if x.get("code", "") == code:
-			return x.get("save", {})
-	return {}
+		if x.get("status", "") == "rozpracovaný":
+			open_n += 1
+			if open_n > 30:
+				continue
+		keep.append(x)
+	if not _write(keep):
+		return false
+	# ověření: záznam musí jít přečíst zpět
+	for x: Dictionary in archive():
+		if String(x.get("run_id", "")) == run_id and x.get("code", "") == code and x.get("status", "") == status:
+			return true
+	return false
 
 
 ## Před založením dalšího případu odloží rozehraný do archivu (nic se neztratí).

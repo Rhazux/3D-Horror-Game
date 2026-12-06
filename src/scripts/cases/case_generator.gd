@@ -42,13 +42,13 @@ static func _shuffled(arr: Array, parts: Array) -> Array:
 const B32 := "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
 
-static func encode_code(level: int, seed_v: int, attempt: int) -> String:
+static func encode_code(level: int, seed_v: int, attempt: int, ver: int = L.GENERATOR_VERSION) -> String:
 	var s := ""
 	var v := seed_v
 	for i in 5:
 		s = B32[v % 32] + s
 		v /= 32
-	return "S%d%d-%s-%s" % [level + 1, L.GENERATOR_VERSION, s, B32[attempt % 32]]
+	return "S%d%d-%s-%s" % [level + 1, ver, s, B32[attempt % 32]]
 
 
 static func decode_code(code: String) -> Dictionary:
@@ -110,12 +110,13 @@ static func from_code(code: String) -> Dictionary:
 	var d := decode_code(code)
 	if d.is_empty():
 		return {}
-	if int(d["version"]) != L.GENERATOR_VERSION:
-		return {"error": "Kód patří jiné verzi generátoru (%d). Tato hra má verzi %d." % [d["version"], L.GENERATOR_VERSION]}
-	var c := build_case(int(d["level"]), int(d["seed"]), int(d["attempt"]))
+	var ver := int(d["version"])
+	if not ver in L.SUPPORTED_VERSIONS:
+		return {"error": "Kód patří verzi pravidel %d, kterou tato hra nezná (umí %s)." % [ver, ", ".join(L.SUPPORTED_VERSIONS.map(func(v: int) -> String: return str(v)))]}
+	var c := build_case(int(d["level"]), int(d["seed"]), int(d["attempt"]), ver)
 	if c.is_empty() or not validate(c).is_empty():
 		return {"error": "Kód neodpovídá platnému spisu."}
-	c["code"] = encode_code(int(d["level"]), int(d["seed"]), int(d["attempt"]))
+	c["code"] = encode_code(int(d["level"]), int(d["seed"]), int(d["attempt"]), ver)
 	return c
 
 
@@ -171,10 +172,18 @@ static func push_history(c: Dictionary) -> void:
 
 
 # ============================================================ fáze 1+2: autor
-static func _variants() -> Array:
+## Všechny dvojice [rodina, varianta] platné pro danou verzi pravidel a obtížnost.
+## Verze 3: všechny rodiny bez nových variant (kódy z dřívějška dají přesně tentýž spis).
+## Verze 4: jen rodiny pavilonu dané obtížnosti, včetně nových variant.
+static func _variants(ver: int = 3, level: int = 0) -> Array:
 	var out := []
+	var allowed: Array = L.LEVELS[level].get("families4", []) if ver >= 4 else []
 	for fi in L.FAMILIES.size():
+		if ver >= 4 and not L.FAMILIES[fi]["id"] in allowed:
+			continue
 		for vi in (L.FAMILIES[fi]["variants"] as Array).size():
+			if int(L.FAMILIES[fi]["variants"][vi].get("since", 3)) > ver:
+				continue
 			out.append([fi, vi])
 	return out
 
@@ -187,15 +196,23 @@ static func _fmt(t: String, d: Dictionary) -> String:
 	return t.format(d)
 
 
-static func build_case(level: int, seed_v: int, attempt: int) -> Dictionary:
-	var key := [L.GENERATOR_VERSION, level, seed_v, attempt]
+static func build_case(level: int, seed_v: int, attempt: int, ver: int = L.GENERATOR_VERSION) -> Dictionary:
+	var key := [ver, level, seed_v, attempt]
 	var lv: Dictionary = L.LEVELS[level]
-	var pairs := _shuffled(_variants(), key + ["rodina"])
+	var pairs := _shuffled(_variants(ver, level), key + ["rodina"])
+	if pairs.is_empty():
+		return {}
 	var pick: Array = pairs[attempt % pairs.size()]
 	var fam: Dictionary = L.FAMILIES[pick[0]]
 	var var_: Dictionary = fam["variants"][pick[1]]
-	var plan_id: String = _shuffled(fam["plans"], key + ["mapa"])[0]
-	var plan: Dictionary = L.PLANS[plan_id]
+	var plan_id: String
+	if ver >= 4:
+		# dva půdorysy pavilonu se střídají s každým pokusem (jiná trasa i při stejném příběhu)
+		var pl: Array = lv["plans4"]
+		plan_id = pl[(attempt + _h([ver, level, seed_v, "mapa"])) % pl.size()]
+	else:
+		plan_id = _shuffled(fam["plans"], key + ["mapa"])[0]
+	var plan: Dictionary = L.plan(plan_id)
 	var roles := []
 	for r: String in plan["points"]:
 		if int(L.MIN_LEVEL[r]) <= level + 1:
@@ -226,7 +243,9 @@ static func build_case(level: int, seed_v: int, attempt: int) -> Dictionary:
 	for p: Dictionary in persons:
 		pmap[p["id"]] = p
 	var c := {
-		"schema": 1, "gen_version": L.GENERATOR_VERSION, "content": L.CONTENT_VERSION,
+		"schema": 1, "gen_version": ver, "content": L.CONTENT_VERSION,
+		"pavilion": lv.get("pavilion", "") if ver >= 4 else "", "pav_name": lv.get("pav_name", "") if ver >= 4 else "",
+		"hints": var_.get("hints", []), "blocker": var_.get("blocker", "screen"), "landmark": plan.get("landmark", ""),
 		"level": level, "seed": seed_v, "attempt": attempt,
 		"family": fam["id"], "family_title": fam["title"], "variant": var_["key"], "title": var_["title"],
 		"mechanism": var_["mechanism"], "relation": var_["relation"], "question": fam["question"],
@@ -318,11 +337,11 @@ static func build_case(level: int, seed_v: int, attempt: int) -> Dictionary:
 					"Výtisky jsou číslované a vrácené do archivu podepsané. Žádný výtisk nechybí.",
 					"expedice", [{"t": "traits", "map": trait_map.duplicate()}])
 			else:
-				_add(ev, "znak", "photo", "L", "Snímek z chvíle činu",
+				_add(ev, "znak", "photo", "L", var_.get("trait_title", "Snímek z chvíle činu"),
 					_fmt(var_["trait_req"], {"mark": true_mark}),
-					"Na rubu fotografie: číslo políčka, razítko laboratoře a poznámka „vyvoláno ráno po události, nic neretušováno“.",
+					var_.get("trait_back", "Na rubu fotografie: číslo políčka, razítko laboratoře a poznámka „vyvoláno ráno po události, nic neretušováno“."),
 					"zaznam_cinu", [{"t": "trait_req", "trait": true_mark}])
-				_add(ev, "znaky", "photo", "R", "Přehled přítomných a jejich oděvu",
+				_add(ev, "znaky", "photo", "R", var_.get("traits_title", "Přehled přítomných a jejich oděvu"),
 					_fmt(var_["traits"], {"list": "; ".join(listing)}),
 					"Autor snímku si poznamenal čas pořízení – ještě před rozhodným intervalem. Nikdo se poté nepřevlékal, potvrzuje šatna.",
 					"prehled", [{"t": "traits", "map": trait_map.duplicate()}])
@@ -333,8 +352,8 @@ static func build_case(level: int, seed_v: int, attempt: int) -> Dictionary:
 					"Svědek byl ten večer usazen na označeném místě. Židle stojí na stejném místě dodnes.",
 					"svedek", [{"t": "named", "person": named, "refuted_by": "vyhled"}], {"lines": [_fmt(var_["sight"], {"named": pmap[named]["name"]})]})
 				_add(ev, "vyhled", "seat", place, "Místo svědka",
-					"Z výšky očí svědka na označené židli zakrývá místo činu paraván s plátnem. Vidět je jen jeho horní hrana a stín nad ní – tvář ani postavu odtud rozpoznat nelze.",
-					"Ověřeno vlastním pohledem z místa svědka. Jmenovité určení z této pozice není možné.",
+					var_.get("seat_text", "Z výšky očí svědka na označené židli zakrývá místo činu paraván s plátnem. Vidět je jen jeho horní hrana a stín nad ní – tvář ani postavu odtud rozpoznat nelze."),
+					var_.get("seat_back", "Ověřeno vlastním pohledem z místa svědka. Jmenovité určení z této pozice není možné."),
 					"vlastni_pohled", [])
 			if with_mark.size() <= 1 or alibi_texts.size() < 2:
 				groups = [with_mark]
@@ -347,12 +366,12 @@ static func build_case(level: int, seed_v: int, attempt: int) -> Dictionary:
 			var late: String = windows[1 - wi]
 			_add(ev, "hlaseni", "doc", "R", "Zápis první hlídky",
 				_fmt(var_["claim"], {"late_start": late.get_slice(" ", 0)}),
-				"Hlídka připsala: „Hlas jsme poznali. Byl to on.“ Podpis četníka.",
+				var_.get("claim_back", "Hlídka připsala: „Hlas jsme poznali. Byl to on.“ Podpis četníka."),
 				"hlidka", [{"t": "window", "window": late, "refuted_by": "pas"}])
 			_add(ev, "pas", "tape", alibi_rooms[0], "Původní pás s hlášením",
 				var_["replay"], "Štítek kotouče: „Koncové hlášení – ranní záznam“. V denním programu je u večerního hlášení poznámka „ze záznamu“.",
-				"rozhlas", [], {"lines": ["Půjčené nástroje vraťte do modré… skř… skříně."]})
-			_add(ev, "kniha_udalosti", "doc", "S", "Kniha událostí služebny",
+				"rozhlas", [], {"lines": [var_.get("replay_line", "Půjčené nástroje vraťte do modré… skř… skříně.")]})
+			_add(ev, "kniha_udalosti", "doc", "S", var_.get("window_title", "Kniha událostí služebny"),
 				_fmt(var_["window_doc"], {"window": windows[wi]}),
 				"Kniha je vázaná a číslovaná. Mezi zápisy nechybí žádný list.",
 				"sluzebna", [{"t": "window", "window": windows[wi]}])
@@ -375,10 +394,10 @@ static func build_case(level: int, seed_v: int, attempt: int) -> Dictionary:
 				_fmt(var_["card_owner"], {"card": card, "owner": pmap[owner]["name"]}),
 				"Evidence platí od rána toho dne. Změny během dne se zapisují zvlášť.",
 				"evidence_spolku", [{"t": "card_holder", "card": card, "person": owner, "refuted_by": "karta_predani"}])
-			_add(ev, "karta_predani", "doc", alibi_rooms[0], "Záznam o předání",
+			_add(ev, "karta_predani", "doc", alibi_rooms[0], var_.get("handover_title", "Záznam o předání"),
 				_fmt(var_["card_handover"], {"card": card, "owner": pmap[owner]["name"], "holder": hp["name"], "initials": _initials(hp["name"]),
 					"a_owner": _g(pmap[owner]["gender"], "", "a")}),
-				"Svědek předání podepsal záznam. Předaný předmět podle něj nikdo další nepřevzal.",
+				_fmt(var_.get("handover_back", "Svědek předání podepsal záznam. Předaný předmět podle něj nikdo další nepřevzal."), {"initials": _initials(hp["name"])}),
 				"predani", [{"t": "card_holder", "card": card, "person": culprit}])
 			var rest: Array = innocents.slice(1)
 			if rest.size() >= 2:
@@ -442,6 +461,10 @@ static func build_case(level: int, seed_v: int, attempt: int) -> Dictionary:
 			"Zaschlá skvrna na podlaze u místa napadení. Odběrová sada je po ruce.",
 			"Odebraný vzorek označen kódem A. Původ: %s." % room_names[place], "laborator",
 			[], {"sample_of": "victim", "code": "A"})
+	# --- doplňkové autorské podklady bez faktů pro řešič (kontext, skryté detaily)
+	for xd: Array in var_.get("extra_docs", []):
+		var xroom: String = xd[2] if xd[2] in roles else "R"
+		_add(ev, xd[0], xd[1], xroom, xd[3], _fmt(xd[4], base), _fmt(xd[5], base), "kontext_" + String(xd[0]), [])
 	# --- terminál (srovnání vzorků, podpis závěru) a služební linka (výslechy)
 	_add(ev, "terminal", "terminal", "L", "Laboratorní terminál", "Srovnání vzorků a podpis závěrečného protokolu.", "", "zarizeni", [])
 	_add(ev, "linka", "phone", "S", "Služební linka", "Spojení s pamětníky a svědky.", "", "zarizeni", [])
@@ -672,7 +695,7 @@ static func validate(c: Dictionary) -> Array:
 
 ## Projde mapu od vestibulu, sbírá klíčové předměty v dosažených místnostech.
 static func reachable_rooms(c: Dictionary) -> Dictionary:
-	var plan: Dictionary = L.PLANS[c["layout"]]
+	var plan: Dictionary = L.plan(c["layout"])
 	var roles: Array = c["roles"]
 	var reach := {"V": true}
 	var items := {}

@@ -1,0 +1,77 @@
+class_name CaseIntro
+extends Control
+## Desky s úvodním spisem, které hráč dostane hned po vstupu do mapy (nové spisy).
+## Teprve tady se poprvé objeví oběť, hlášení a známé časové údaje.
+
+signal taken
+
+const P := preload("res://scripts/cases/case_paper_ui.gd")
+const NG := preload("res://scripts/cases/nc_generator.gd")
+
+var _locked := false
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	hide()
+
+
+func open(f) -> void:
+	for ch in get_children():
+		remove_child(ch)
+		ch.queue_free()
+	var c: Dictionary = f.c
+	var shade := ColorRect.new()
+	shade.color = Color(0, 0, 0, 0.78)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(shade)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(center)
+	var folder := P.panel(Color("#b89a62"), Color("#6e5530"), 26, 3)
+	center.add_child(folder)
+	var pan := P.panel(P.PAPER, Color("#8a7a5a"), 34)
+	pan.custom_minimum_size = Vector2(1080, 0)
+	folder.add_child(pan)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	pan.add_child(v)
+	v.add_child(P.lbl("ODDĚLENÍ ZNOVUOTEVŘENÝCH SPISŮ  ·  SPIS %s  ·  %s, %s" % [c["code"], c["pav_name"], c["date"]], 17, P.INK_SOFT, "type"))
+	v.add_child(P.lbl(String(c["title"]).to_upper(), 46, P.INK, "title"))
+	v.add_child(P.rule())
+	v.add_child(P.lbl(c["report"], 24, P.INK, "body", true))
+	v.add_child(P.lbl("PŘEVZATÁ FAKTA", 18, P.RED, "type"))
+	v.add_child(P.lbl(c["known"], 21, P.INK_BLUE, "body", true))
+	v.add_child(P.lbl("PRVNÍ OTÁZKA", 18, P.RED, "type"))
+	v.add_child(P.lbl(c["open"], 26, P.INK, "semi", true))
+	var names: Array = (c["persons"] as Array).map(func(p: Dictionary) -> String: return p["name"])
+	v.add_child(P.lbl("Ve službě (%d): %s" % [names.size(), ", ".join(names)], 17, P.INK_SOFT, "italic", true))
+	v.add_child(P.rule())
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 16)
+	var b := P.button("Převzít spis", 26, true)
+	b.pressed.connect(_take)
+	row.add_child(b)
+	row.add_child(P.lbl("Spis i seznam jmen kdykoli znovu otevřeš klávesou J.", 19, P.INK_SOFT, "italic"))
+	v.add_child(row)
+	show()
+	_locked = true
+	b.call_deferred("grab_focus")
+	await get_tree().create_timer(0.4, true, false, true).timeout
+	_locked = false
+
+
+func _take() -> void:
+	if _locked or not visible:
+		return
+	hide()
+	taken.emit()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and (event.is_action_pressed("ui_accept") or event.is_action_pressed("interact") or event.is_action_pressed("journal")):
+		get_viewport().set_input_as_handled()
+		_take()

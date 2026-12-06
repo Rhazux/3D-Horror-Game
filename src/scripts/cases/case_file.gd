@@ -6,6 +6,7 @@ extends RefCounted
 signal changed
 
 const G := preload("res://scripts/cases/case_generator.gd")
+const NG := preload("res://scripts/cases/nc_generator.gd")
 const SAVE_PATH := "user://case_save.json"
 const SCHEMA := 1
 const ORIGIN_NAMES := {"vratnice": "vrátnice", "ohledani": "lékařka a ohledání", "obet": "záznam oběti", "hodiny": "kontrola hodin",
@@ -36,13 +37,30 @@ var player_yaw := 0.0
 var play_time := 0.0
 var last_room := ""
 var marks := {}                  # pid -> "out" (vyloučen) / "sus" (podezřelý) – hráčovo vlastní označení
-var draft := {"who": "", "place": "", "window": "", "dispute": "", "support": []}   # rozpracovaný protokol (bez vyhodnocení)
+var draft := {"who": "", "place": "", "window": "", "dispute": "", "item": "", "support": []}   # rozpracovaný protokol (bez vyhodnocení)
 var result := {}                 # vyhodnocení odevzdaného protokolu (až po odchodu z nemocnice)
 var run_id := ""                 # jeden konkrétní pokus o spis (stejný kód = nový pokus)
+var pins := {}                   # pid -> [{ev, reason}] – hráčem připnuté podklady (nové spisy)
+var lab_results: Array = []      # [{trace, pid, result, marks, ref}] – laboratorní porovnání (nové spisy)
+var processed := {}              # id stopy -> true (odběr/otisk zpracován v laboratoři)
+var timeline_notes: Array = []   # vlastní hypotézy hráče na časové ose
+var seen := {}                   # id -> místnost (stopa zahlédnutá, ale nevzatá)
+var intro_seen := false          # úvodní spis převzat po vstupu do mapy
 
 
 func _init(case_data: Dictionary = {}) -> void:
 	c = case_data
+	if is_new() and not "uvod" in found:
+		found.append("uvod")
+
+
+## Nový typ spisu (kódy N…): jiný řešič, otázky podle schématu, laboratoř s referencemi.
+func is_new() -> bool:
+	return String(c.get("type", "")) == "nove"
+
+
+func gen():
+	return NG if is_new() else G
 
 
 # ------------------------------------------------------------ dotazy
@@ -74,6 +92,8 @@ func origin_name(e: Dictionary) -> String:
 
 ## Lidé, které hráč zná (jejich jméno se objevilo v nalezeném podkladu).
 func known_persons() -> Array:
+	if is_new():
+		return c["persons"]   # seznam lidí ve službě je součástí úvodního spisu
 	var out := []
 	for p: Dictionary in c["persons"]:
 		for id: String in found:
@@ -86,12 +106,21 @@ func known_persons() -> Array:
 
 ## Stopy, které nesou fakta pro závěr (bez zařízení).
 func found_evidence() -> Array:
-	return found.map(func(id: String) -> Dictionary: return ev(id)).filter(func(e: Dictionary) -> bool: return not e["kind"] in ["terminal", "phone"])
+	return found.map(func(id: String) -> Dictionary: return ev(id)).filter(func(e: Dictionary) -> bool: return not e["kind"] in ["terminal", "phone", "intro"])
 
 
 ## Fakta, která hráč opravdu zná (vzorky až po analýze).
 func known_for_solver() -> Array:
 	var out := []
+	if is_new():
+		for id: String in found:
+			var e := ev(id)
+			if e.is_empty() or e["kind"] in ["terminal", "phone"]:
+				continue
+			if e["kind"] in ["sample", "print"] and not processed.has(id):
+				continue   # znaky se čtou až v laboratoři
+			out.append(e)
+		return out
 	for e: Dictionary in found_evidence():
 		if e["kind"] == "sample":
 			if not analysed.has(e["id"]):
@@ -190,6 +219,68 @@ func lab_compare(sample_id: String, who: String) -> Dictionary:
 	return {"ok": match_ok, "text": text, "sample": a, "card": b}
 
 
+## Reference, které hráč opravdu našel (karty, ohledání): {pid/victim: znaky}.
+func references(kind: String) -> Dictionary:
+	var out := {}
+	for id: String in found:
+		var e := ev(id)
+		for fa: Dictionary in e.get("facts", []):
+			if fa["t"] == "profiles" and fa["kind"] == kind:
+				out.merge(fa["map"])
+	return out
+
+
+func trace_kind(id: String) -> String:
+	return "otisk" if ev(id)["kind"] == "print" else "krev"
+
+
+## Laboratorní porovnání nové stopy s nalezenou referencí: shoda / rozpor / nedostatek údajů.
+func lab_compare_ref(trace_id: String, who: String) -> Dictionary:
+	var e := ev(trace_id)
+	var kind := trace_kind(trace_id)
+	var marks: Array = e.get("marks", [])
+	processed[trace_id] = true
+	var refs := references(kind)
+	var label: String = c["victim"]["name"] if who == "victim" else person(who).get("name", who)
+	var res := "nedostatek"
+	var txt := ""
+	if not refs.has(who):
+		txt = "%s × %s: nedostatek údajů – referenční kartu této osoby zatím nemáš." % [e.get("code", ""), label]
+	else:
+		var ref: Array = refs[who]
+		if ref.slice(0, marks.size()) == marks:
+			res = "shoda"
+			txt = "%s × %s: čitelné znaky se shodují (%s). %s" % [e.get("code", ""), label, " · ".join(marks),
+				"Shoda dokládá kontakt s předmětem, ne čas ani důvod." if kind == "otisk" else "Shoda určuje původ krve, ne čas ani vinu."]
+		else:
+			res = "rozpor"
+			txt = "%s × %s: znaky se neshodují (stopa %s, karta %s)." % [e.get("code", ""), label, " · ".join(marks), " · ".join(ref)]
+	if marks.size() < 3 and res == "shoda":
+		txt += " Čitelné jsou jen %d ze 3 znaků – stejně může odpovídat i někdo další." % marks.size()
+	lab_results.append({"trace": trace_id, "pid": who, "result": res, "text": txt})
+	lab_log.append(txt)
+	changed.emit()
+	return {"ok": res == "shoda", "result": res, "text": txt}
+
+
+func pin(pid: String, evid: String, reason: String) -> void:
+	var lst: Array = pins.get(pid, [])
+	for x: Dictionary in lst:
+		if x["ev"] == evid:
+			x["reason"] = reason
+			changed.emit()
+			return
+	lst.append({"ev": evid, "reason": reason})
+	pins[pid] = lst
+	changed.emit()
+
+
+func unpin(pid: String, evid: String) -> void:
+	var lst: Array = pins.get(pid, [])
+	pins[pid] = lst.filter(func(x: Dictionary) -> bool: return x["ev"] != evid)
+	changed.emit()
+
+
 func set_mark(pid: String, m: String) -> void:
 	if m == "":
 		marks.erase(pid)
@@ -240,7 +331,7 @@ func hint(level: int) -> String:
 	# varianta s vlastními stupni nápovědy (otázka → oblast → konkrétní dvojice),
 	# jakmile má hráč základní podklady (soupis, ohledání, poslední záznam oběti)
 	var staged: Array = c.get("hints", [])
-	var basics := has("soupis") and has("ohledani") and has("diktafon")
+	var basics := has("soupis") and has("ohledani") and has("diktafon") and not is_new()
 	if staged.size() >= 3 and basics:
 		return String(staged[clampi(level, 1, 3) - 1])
 	match level:
@@ -249,6 +340,8 @@ func hint(level: int) -> String:
 		2:
 			if e.is_empty():
 				return "Projdi souvislosti: které dva podklady mluví o stejném intervalu nebo stejném znaku?"
+			if e.has("spot_label"):
+				return "Podívej se: %s. Hledej %s." % [e["spot_label"], _kind_name(e["kind"])]
 			return "Podívej se do místnosti „%s“. Hledej %s." % [room_name(e["room"]), _kind_name(e["kind"])]
 		_:
 			if need.has("pair"):
@@ -259,11 +352,35 @@ func hint(level: int) -> String:
 			return "V místnosti „%s“ leží „%s“. Teprve s ním spolu ostatní podklady dávají jediný smysl." % [room_name(e["room"]), e["title"]]
 
 
+## Nápověda nového spisu vychází jen z toho, co hráč už má (a co mu do rozhodnutí chybí).
+func _next_need_new() -> Dictionary:
+	if not has("soupis"):
+		return {"q": "Kdo všechno byl ten večer ve službě?", "e": ev("soupis")}
+	for id: String in c.get("decisive_ids", []):
+		if not has(id):
+			var e: Dictionary = ev(id)
+			var q := "Co by dokázalo vyloučit lidi, kteří ještě zbývají?"
+			if e["kind"] in ["sample", "print"]:
+				q = "Zůstala na místě stopa, kterou může laboratoř porovnat?"
+			elif e.has("recording"):
+				q = "Existuje záznam, který ukazuje, kde kdo v tu chvíli byl?"
+			return {"q": q, "e": e}
+	for e: Dictionary in found_evidence():
+		if e["kind"] in ["sample", "print"] and not processed.has(e["id"]):
+			return {"q": "Komu patří stopa, kterou máš v přihrádce?", "e": ev("terminal")}
+	for e: Dictionary in found_evidence():
+		if e["kind"] in ["sample", "print"] and not lab_results.any(func(r: Dictionary) -> bool: return r["trace"] == e["id"]):
+			return {"q": "S kým se stopa shoduje – a co ta shoda opravdu dokazuje?", "e": ev("terminal")}
+	return {"q": "Kdo zbude, když vyloučíš každého, koho drží souvislý záznam? Připni ke jménům podklady a porovnej dva poslední."}
+
+
 func _kind_name(k: String) -> String:
-	return {"doc": "dokument", "photo": "fotografii", "tape": "záznam", "sample": "stopu pro laboratoř", "seat": "místo, odkud se díval svědek", "overlay": "vzkaz"}.get(k, "podklad")
+	return {"print": "otisk na předmětu", "doc": "dokument", "photo": "fotografii", "tape": "záznam", "sample": "stopu pro laboratoř", "seat": "místo, odkud se díval svědek", "overlay": "vzkaz"}.get(k, "podklad")
 
 
 func _next_need() -> Dictionary:
+	if is_new():
+		return _next_need_new()
 	var order := ["soupis", "ohledani", "diktafon"]
 	var qs := {"soupis": "Kdo všechno mohl být ten večer uvnitř?", "ohledani": "Kde přesně k napadení došlo?", "diktafon": "O co oběti ten večer šlo?"}
 	for id: String in order:
@@ -317,16 +434,31 @@ func toggle_support(id: String) -> void:
 
 func draft_filled() -> int:
 	var n := 0
-	for k: String in DIMS:
+	for k: String in dims():
 		if String(draft.get(k, "")) != "":
 			n += 1
 	return n
+
+
+## Otázky, na které hráč v tomto spisu opravdu odpovídá (podle schématu spisu).
+func dims() -> Array:
+	return c.get("questions", NG.DIMS) if is_new() else DIMS
+
+
+func dim_name(k: String) -> String:
+	if is_new():
+		return {"who": "Koho obviňuješ", "item": "Čím", "place": "Kde k činu došlo", "window": "Kdy se to stalo"}[k]
+	return DIM_NAMES[k]
 
 
 func answer_text(k: String, v: String) -> String:
 	if v == "":
 		return "—"
 	match k:
+		"item":
+			for it: Dictionary in c.get("items_list", []):
+				if it["id"] == v:
+					return it["text"]
 		"who":
 			return person(v).get("name", v)
 		"place":
@@ -357,6 +489,11 @@ func _all_clues() -> Array:
 	return (c["evidence"] as Array).filter(func(e: Dictionary) -> bool: return not e["kind"] in ["terminal", "phone"])
 
 
+## Index otázky v n-tici řešiče.
+func _tix(k: String) -> int:
+	return (NG.DIMS if is_new() else DIMS).find(k)
+
+
 static func _unique_dim(sols: Array, i: int, want: String) -> bool:
 	if sols.is_empty():
 		return false
@@ -374,14 +511,37 @@ func decisive(i: int) -> Array:
 	if _decisive_cache.has(i):
 		return _decisive_cache[i]
 	var all := _all_clues()
-	var want: String = G.truth_tuple(c)[i]
+	var want: String = gen().truth_tuple(c)[i]
 	var out := []
 	for e: Dictionary in all:
 		var rest := all.filter(func(x: Dictionary) -> bool: return x["id"] != e["id"])
-		if not _unique_dim(G.solve(c, rest), i, want):
+		if not _unique_dim(gen().solve(c, rest), i, want):
 			out.append(e["id"])
 	_decisive_cache[i] = out
 	return out
+
+
+## Nejmenší soubor podkladů, který sám dokládá celé řešení (autorské řešení / kontrola testů).
+## Vychází z celého spisu; hráčův stav nemění.
+func minimal_support() -> Array:
+	var GN = gen()
+	var truth: Array = GN.truth_tuple(c)
+	var keep: Array = _all_clues()
+	var ok := func(set_: Array) -> bool:
+		var sols: Array = GN.solve(c, set_)
+		for k: String in dims():
+			if not _unique_dim(sols, _tix(k), truth[_tix(k)]):
+				return false
+		return true
+	if not ok.call(keep):
+		return []
+	for e: Dictionary in keep.duplicate():
+		if e["kind"] == "intro":
+			continue
+		var rest := keep.filter(func(x: Dictionary) -> bool: return x["id"] != e["id"])
+		if ok.call(rest):
+			keep = rest
+	return keep.filter(func(x: Dictionary) -> bool: return x["kind"] != "intro").map(func(x: Dictionary) -> String: return x["id"])
 
 
 func _excerpt(e: Dictionary) -> String:
@@ -406,7 +566,28 @@ func _refute(k: String, ans: String, v: Dictionary) -> String:
 	var e := ev(v["_src"])
 	var src := "„%s“" % e["title"]
 	var tail := " Tento podklad máš ve spisu." if has(e["id"]) else " Tento podklad ve spisu chybí – ležel v místnosti „%s“." % room_name(e["room"])
+	if is_new() and not has(e["id"]):
+		tail = " Tento podklad ve spisu chybí – šel najít: %s." % e.get("spot_label", room_name(e["room"]))
 	var t := ""
+	if is_new():
+		match String(v["t"]):
+			"alibi":
+				return "%s dokládá, že %s byl%s od %s do %s jinde – po celé rozhodné době. To je alibi." % [src, answer_text("who", ans), _gname(ans, "", "a"),
+					NG.tstr(int(v["from"])), NG.tstr(int(v["to"]))] + tail
+			"group_alibi":
+				return "%s dokládá alibi celé skupiny „%s“; že k ní %s patří, uvádí rozpis směn." % [src, v["group"], answer_text("who", ans)] + tail
+			"sync_alibi":
+				return "Po srovnání hodin kamery a recepce podle jedinečné dvojice výpadků světla seděl%s %s v okamžiku útoku u pultu recepce (%s, záznam kamery z místa činu, provozní kniha rozvodny)." % [
+					_gname(ans, "", "a"), answer_text("who", ans), src] + tail
+			"holder":
+				var hn: Array = (v["persons"] as Array).map(func(x: String) -> String: return answer_text("who", x))
+				return "Předmět činu měl%s v rozhodné době podle výdejní knihy a seznamu služebních kódů %s, ne %s." % ["" if hn.size() == 1 else "i", ", ".join(hn), answer_text("who", ans)] + tail
+			"blood":
+				return "Krev útočníka (%s) má čitelné znaky %s, které %s podle referenční karty nemá." % [src, " · ".join(v["marks"]), answer_text("who", ans)] + tail
+			"item":
+				return "%s určuje předmět činu jinak: %s." % [src, answer_text("item", v["item"])] + tail
+			"circle":
+				return "Úvodní spis a soupis vrátnice jmenují všechny uvnitř – jiný člověk dovnitř nemohl." + tail
 	match String(v["t"]):
 		"circle":
 			t = "%s vyjmenovává, kdo byl ten večer uvnitř – %s mezi nimi není." % [src, answer_text("who", ans)]
@@ -431,30 +612,32 @@ func _refute(k: String, ans: String, v: Dictionary) -> String:
 
 ## Vyhodnotí odevzdaný protokol. Každá ze čtyř otázek dostane jeden ze čtyř stavů.
 func grade() -> Dictionary:
-	var truth := G.truth_tuple(c)
+	var GN = gen()
+	var truth: Array = GN.truth_tuple(c)
 	var sup: Array = (draft["support"] as Array).filter(func(id: String) -> bool: return has(id))
-	var attached := known_for_solver().filter(func(e: Dictionary) -> bool: return e["id"] in sup)
-	var sols := G.solve(c, attached)
+	var attached := known_for_solver().filter(func(e: Dictionary) -> bool: return e["id"] in sup or e["kind"] == "intro")
+	var sols: Array = GN.solve(c, attached)
 	var all_facts := _facts(_all_clues())
 	var person_origins := {}
 	var sample_only := false
 	for e: Dictionary in attached:
 		for fa: Dictionary in e["facts"]:
-			if fa["t"] in G.PERSON_FACTS:
+			if fa["t"] in GN.PERSON_FACTS:
 				person_origins[e["origin"]] = true
 	for id: String in sup:
 		var se := ev(id)
 		if se["kind"] == "sample" and se.get("sample_of", "victim") == draft["who"]:
 			sample_only = person_origins.is_empty()
-	var dims := []
+	var dims_out := []
 	var ok_n := 0
-	for i in 4:
-		var k: String = DIMS[i]
+	for k: String in dims():
+		var i := _tix(k)
 		var ans := String(draft.get(k, ""))
 		var dec := []
 		for id: String in decisive(i):
 			var e := ev(id)
-			dec.append({"id": id, "title": e["title"], "room": room_name(e["room"]), "excerpt": _excerpt(e), "status": _clue_status(id)})
+			dec.append({"id": id, "title": e["title"], "room": room_name(e["room"]), "where": e.get("spot_label", room_name(e["room"])),
+				"excerpt": _excerpt(e), "status": _clue_status(id)})
 		var st := ""
 		var why := ""
 		if ans == "":
@@ -464,10 +647,10 @@ func grade() -> Dictionary:
 			st = ST_WRONG
 			var h := truth.duplicate()
 			h[i] = ans
-			why = _refute(k, ans, G.violation(h, all_facts))
+			why = _refute(k, ans, GN.violation(h, all_facts))
 		else:
 			var unique := _unique_dim(sols, i, truth[i])
-			if k == "who" and person_origins.size() < 2:
+			if k == "who" and person_origins.size() < 2 and not is_new():
 				unique = false
 			if unique:
 				st = ST_OK
@@ -480,32 +663,44 @@ func grade() -> Dictionary:
 					if d["status"] == "found":
 						miss.append("„%s“ (nalezeno, nepřiloženo)" % d["title"])
 					elif d["status"] == "missed":
-						miss.append("„%s“ (nenalezeno, místnost %s)" % [d["title"], d["room"]])
+						miss.append("„%s“ (nenalezeno, %s)" % [d["title"], d["where"]] if is_new() else "„%s“ (nenalezeno, místnost %s)" % [d["title"], d["room"]])
 				if k == "who" and sample_only:
 					why = "Odpověď sedí, ale opíráš ji hlavně o krevní stopu. Shoda vzorku dokládá jeho původ, ne vinu. "
-				elif k == "who" and person_origins.size() < 2:
+				elif k == "who" and person_origins.size() < 2 and not is_new():
 					why = "Odpověď sedí, ale osobu musí potvrdit aspoň dva nezávislé prameny (ne dva opisy jednoho záznamu). "
+				elif k == "who" and is_new():
+					var rest := {}
+					for sl: Array in sols:
+						rest[sl[0]] = true
+					why = "Správný tip, ale přiložené podklady nevylučují %d další jména. " % maxi(0, rest.size() - 1)
 				else:
 					why = "Odpověď sedí, ale přiložené podklady ji samy neprokazují. "
 				if not miss.is_empty():
 					why += "Chybělo: " + "; ".join(miss) + "."
 				elif k == "place" and has("vzorek") and not analysed.has("vzorek"):
 					why += "Vzorek z místa činu zůstal neanalyzovaný."
-		dims.append({"key": k, "name": DIM_NAMES[k], "answer": ans, "answer_text": answer_text(k, ans), "truth_text": answer_text(k, truth[i]),
+		dims_out.append({"key": k, "name": dim_name(k), "answer": ans, "answer_text": answer_text(k, ans), "truth_text": answer_text(k, truth[i]),
 			"state": st, "why": why, "decisive": dec})
 	var sup_list := []
 	for id: String in draft["support"]:
 		sup_list.append(ev(id).get("title", id))
-	return {"dims": dims, "ok": ok_n, "solved": ok_n == 4, "support": sup_list, "found": found.size(),
+	var out := {"dims": dims_out, "ok": ok_n, "solved": ok_n == dims().size(), "support": sup_list, "found": found.size(),
 		"total": _all_clues().size(), "answered": draft_filled(), "date": Time.get_datetime_string_from_system(false, true),
 		"story": c["story"], "consequence": c["consequence"], "decisive_text": c.get("decisive", ""), "known": c.get("known", ""), "report": c.get("report", "")}
+	if is_new():
+		out["of"] = dims().size()
+		out["links"] = c.get("links", [])
+		var ws: String = dims_out[0]["state"] if not dims_out.is_empty() and dims_out[0]["key"] == "who" else ""
+		out["verdict"] = {ST_OK: "Doložené obvinění", ST_WEAK: "Správný tip bez dostatečné opory", ST_WRONG: "Chybné obvinění", ST_EMPTY: "Bez obvinění"}.get(ws, "")
+		out["culprit"] = person(c["truth"]["person"]).get("name", "")
+	return out
 
 
 ## Odevzdání: vyhodnotí protokol a uzavře spis (výsledek se uloží do archivu).
 func submit() -> Dictionary:
 	result = grade()
 	solved = result["solved"]
-	attempts.append({"who": draft["who"], "text": "%d ze 4 odpovědí doloženo" % int(result["ok"])})
+	attempts.append({"who": draft["who"], "text": "%d ze %d odpovědí doloženo" % [int(result["ok"]), dims().size()]})
 	changed.emit()
 	return result
 
@@ -525,7 +720,8 @@ func to_dict() -> Dictionary:
 		"lab_log": lab_log, "heard": heard, "asked": asked, "links": links, "notes": notes, "hints_used": hints_used,
 		"attempts": attempts, "solved": solved, "played_events": played_events, "opened_doors": opened_doors, "door_open": door_open,
 		"player": [player_pos.x, player_pos.y, player_pos.z, player_yaw], "play_time": play_time, "last_room": last_room, "marks": marks,
-		"draft": draft, "result": result, "run_id": run_id,
+		"draft": draft, "result": result, "run_id": run_id, "pins": pins, "lab_results": lab_results, "processed": processed,
+		"timeline_notes": timeline_notes, "seen": seen, "intro_seen": intro_seen,
 		"inventory": GameState.inventory, "saved_at": Time.get_datetime_string_from_system(false, true)}
 
 
@@ -558,6 +754,12 @@ static func from_dict(d: Dictionary):
 			f.draft[k] = dr[k]
 	f.result = d.get("result", {})
 	f.run_id = String(d.get("run_id", ""))
+	f.pins = d.get("pins", {})
+	f.lab_results = d.get("lab_results", [])
+	f.processed = d.get("processed", {})
+	f.timeline_notes = d.get("timeline_notes", [])
+	f.seen = d.get("seen", {})
+	f.intro_seen = bool(d.get("intro_seen", false))
 	return f
 
 

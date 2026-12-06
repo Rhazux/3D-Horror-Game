@@ -55,6 +55,13 @@ func _ready() -> void:
 			Geo.box(card, Vector3(0.14, 0.002, 0.09), Vector3(0, 0.0035, -0.004), Mats.solid(Color(0.18, 0.19, 0.18), 0.35))
 			Geo.box(card, Vector3(0.06, 0.0015, 0.035), Vector3(0.025, 0.0048, 0.004), Mats.solid(Color(0.42, 0.42, 0.4), 0.4))
 			_hit(Vector3(0.26, 0.06, 0.2), Vector3(0, 0.02, 0))
+		"print":
+			# kovové pouzdro služebního klíče se štítkem otisku
+			Geo.box(self, Vector3(0.11, 0.025, 0.06), Vector3(0, 0.0125, 0), Mats.chrome(), Vector3.ZERO, false)
+			Geo.box(self, Vector3(0.05, 0.006, 0.018), Vector3(0.075, 0.006, 0), Mats.solid(Color(0.7, 0.6, 0.3), 0.4, 0.8), Vector3.ZERO, false)
+			Geo.box(self, Vector3(0.05, 0.035, 0.003), Vector3(-0.1, 0.02, 0.0), Mats.solid(Color(0.85, 0.85, 0.8), 0.6), Vector3(-25, 0, 0))
+			Geo.label(self, String(data.get("code", "O")), Vector3(-0.1, 0.024, 0.004), Vector3(-25, 0, 0), 40, 0.0011, Color(0.1, 0.1, 0.1))
+			_hit(Vector3(0.3, 0.1, 0.22), Vector3(0, 0.03, 0))
 		"overlay":
 			Geo.paper(self, Vector3(0, 0.002, 0), 0.0, "paper_a.png", 0.24)
 			_hit(Vector3(0.3, 0.06, 0.34), Vector3(0, 0.02, 0))
@@ -104,6 +111,8 @@ func get_prompt() -> String:
 			return "Posadit se na místo svědka" if not collected else "Znovu se podívat z místa svědka"
 		"sample":
 			return "Odebrat vzorek %s" % data.get("code", "A") if not collected else "Prohlédnout místo odběru"
+		"print":
+			return "Sejmout otisk z předmětu (%s)" % data.get("code", "O") if not collected else "Prohlédnout předmět s otiskem"
 		"tape":
 			return "Přehrát záznam" if not collected else "Přehrát záznam znovu"
 		"photo":
@@ -116,6 +125,19 @@ func get_prompt() -> String:
 func interact(_player: Node) -> void:
 	if _busy:
 		return
+	if kind == "print" and not collected:
+		_busy = true
+		GameState.play_3d("paper", global_position, -10.0, 1.4)
+		var brush := Geo.node(self, Vector3(0.0, 0.12, 0.0))
+		Geo.cyl(brush, 0.004, 0.14, Vector3.ZERO, Mats.wood(), Vector3(30, 0, 0), 8)
+		Geo.cyl(brush, 0.014, 0.04, Vector3(0, -0.08, 0.03), Mats.solid(Color(0.15, 0.15, 0.15)), Vector3(30, 0, 0), 8)
+		var mo := create_tween().set_trans(Tween.TRANS_SINE)
+		for k in 3:
+			mo.tween_property(brush, "position:x", 0.04, 0.16)
+			mo.tween_property(brush, "position:x", -0.04, 0.16)
+		await mo.finished
+		brush.queue_free()
+		_busy = false
 	if kind == "sample" and not collected:
 		_busy = true
 		GameState.play_3d("sample_seal", global_position, -6.0)

@@ -5,6 +5,7 @@ extends Node3D
 const G := preload("res://scripts/cases/case_generator.gd")
 const CaseFileScript := preload("res://scripts/cases/case_file.gd")
 const Desk := preload("res://scripts/cases/case_journal.gd")
+const NG := preload("res://scripts/cases/nc_generator.gd")
 
 var level: CaseLevel
 var player: Player
@@ -22,6 +23,8 @@ var _seated := false
 var _ready_done := false
 var _exit_dialog: CaseExitDialog
 var _result: CaseResult
+var _player_ui: CasePlayer
+var _intro: CaseIntro
 var _pending_scare := ""
 var _last_role := ""
 var report: Dictionary = {}     # diagnostika pro testy
@@ -41,7 +44,8 @@ func _ready() -> void:
 	var pending: Dictionary = CaseSession.pending_case
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--case-code=") and pending.is_empty() and save.is_empty():
-			pending = G.from_code(a.substr(12))
+			var code := a.substr(12)
+			pending = NG.from_code(code) if NG.is_code(code) else G.from_code(code)
 	if not save.is_empty():
 		file = CaseFileScript.from_dict(save)
 	else:
@@ -54,7 +58,7 @@ func _ready() -> void:
 	if file.run_id == "":
 		# nový pokus; starší uložená hra bez čísla pokusu navazuje na svůj archivní záznam
 		file.run_id = ("legacy-" + String(file.c.get("code", ""))) if not save.is_empty() else "%d-%d" % [int(Time.get_unix_time_from_system()), randi() % 100000]
-	var errs := G.validate(file.c)
+	var errs: Array = file.gen().validate(file.c)
 	report["validate"] = errs
 	if not errs.is_empty():
 		push_warning("Spis neprošel kontrolou: %s" % "; ".join(errs))
@@ -118,6 +122,9 @@ func _ready() -> void:
 	desk.closed.connect(_resume)
 	desk.shelve_requested.connect(_shelve)
 	desk.finished_requested.connect(_finished)
+	desk.player_requested.connect(func(id: String) -> void:
+		desk.close_desk()
+		open_player(id))
 	file.changed.connect(_on_case_changed)
 	_caption = Label.new()
 	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -146,7 +153,15 @@ func _ready() -> void:
 	GameState.timing = true
 	_ready_done = true
 	var lv: Dictionary = CaseLibrary.LEVELS[int(file.c["level"])]
-	if save.is_empty():
+	if file.is_new():
+		# nový spis: případ se poprvé ukáže až tady, v deskách po vstupu do mapy
+		if not file.intro_seen:
+			_pause_for_ui()
+			_intro.open(file)
+		else:
+			hud.show_title(file.c["title"].to_upper(), "Návrat k rozpracovanému spisu")
+			GameState.set_objective(file.c["open"])
+	elif save.is_empty():
 		hud.show_title(file.c["title"].to_upper(), "%s   /   %s   /   spis %s" % [lv["name"], file.c["room_names"]["R"], file.c["code"]])
 		GameState.set_objective(file.c["first_task"] if int(file.c["level"]) <= 1 else file.c["open"])
 		GameState.show_message("Stojíš ve služebním vestibulu. Cedule ukazuje do místnosti „%s“. Zápisník otevřeš klávesou J." % file.c["room_names"]["R"], 7.0)
@@ -309,6 +324,31 @@ func _exit_point() -> void:
 	_result.hide()
 	cl.add_child(_result)
 	_result.action.connect(_on_result_action)
+	_player_ui = CasePlayer.new()
+	_player_ui.setup(file, Career.player_upgraded())
+	cl.add_child(_player_ui)
+	_player_ui.closed.connect(_resume)
+	_intro = CaseIntro.new()
+	cl.add_child(_intro)
+	_intro.taken.connect(_on_intro_taken)
+
+
+func _on_intro_taken() -> void:
+	file.intro_seen = true
+	_resume()
+	var D: String = DiffName.get(int(file.c["diff"]), "")
+	hud.show_title(file.c["title"].to_upper(), "%s   /   %s   /   spis %s" % [file.c["pav_name"], D, file.c["code"]])
+	GameState.set_objective(file.c["open"])
+	GameState.show_message("Spis máš v deníku (J). Začni u místa nálezu – „%s“ – a u soupisu na vrátnici." % file.room_name(file.c["find_place"]), 8.0)
+	_autosave()
+
+
+const DiffName := {0: "Začátečník", 1: "Vyšetřovatel", 2: "Specialista", 3: "Expert"}
+
+
+func open_player(focus := "") -> void:
+	_pause_for_ui()
+	_player_ui.open_player(focus)
 
 
 ## Venkovní dveře: rozhodnutí o odchodu (bez okamžitého vyhodnocení).
@@ -337,8 +377,11 @@ func _submit() -> void:
 	if not file.result.is_empty():
 		return   # dvojí odevzdání
 	var r: Dictionary = file.submit()
+	r["reward"] = Career.compute(r, file, String(file.c.get("code", "")))
 	var d: Dictionary = file.to_dict()
 	var ok: bool = CaseSession.archive_put(d, "uzavřený", r)
+	if ok and not "--crash-before-profile" in OS.get_cmdline_user_args() and not report.get("crash_before_profile", false):
+		r["career"] = Career.claim(file.run_id, r["reward"])
 	var note := ""
 	if ok:
 		CaseFileScript.clear_save()
@@ -391,8 +434,20 @@ func _on_used(id: String) -> void:
 			_open("phone")
 		"seat":
 			_sit(id)
-		"sample":
+		"print":
 			if file.collect(id, e["room"], GameState.play_time):
+				node.collected = true
+				GameState.show_message("Otisk %s sejmut z předmětu „%s“ (%s). Stav: nezpracováno – porovnáš ho v laboratoři s nalezenými kartami." % [e.get("code", "O"), e["title"], e.get("spot_label", file.room_name(e["room"]))], 7.0)
+				_autosave()
+			_open("journal", id)
+		"sample":
+			if file.is_new() and file.collect(id, e["room"], GameState.play_time):
+				node.collected = true
+				GameState.show_message("Vzorek %s odebrán: %s. Stav: nezpracováno – porovnáš ho v laboratoři." % [e.get("code", "K"), e.get("spot_label", file.room_name(e["room"]))], 7.0)
+				_autosave()
+			elif file.is_new():
+				GameState.show_message("Odtud už vzorek máš.", 3.0)
+			elif file.collect(id, e["room"], GameState.play_time):
 				node.collected = true
 				GameState.show_message("Vzorek %s je zapečetěný a popsaný: místo nálezu – %s. Porovnáš ho na laboratorním terminálu." % [e.get("code", "A"), file.room_name(e["room"])], 6.0)
 				_autosave()
@@ -401,6 +456,12 @@ func _on_used(id: String) -> void:
 		_:
 			var first: bool = file.collect(id, e["room"], GameState.play_time)
 			node.collected = true
+			if e.has("recording"):
+				GameState.play_3d("tape_start", node.global_position, -6.0)
+				if first:
+					_autosave()
+				open_player(id)
+				return
 			if e["kind"] == "tape":
 				GameState.play_3d("tape_start", node.global_position, -6.0)
 				var lines: Array = e.get("lines", [String(e["front"])])

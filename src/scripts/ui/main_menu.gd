@@ -20,6 +20,8 @@ var _dust: GPUParticles3D
 
 func _ready() -> void:
 	get_tree().paused = false
+	# odměny pokusů, které se po pádu nezapsaly do profilu, se dorovnají (každá jen jednou)
+	Career.reconcile()
 	# Měření a testy: hra spuštěná s „-- --case-code=… --benchmark“ jde rovnou do spisu.
 	for a in OS.get_cmdline_user_args():
 		if a == "--story-benchmark":

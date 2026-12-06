@@ -4,6 +4,8 @@ extends Control
 ## Vzhled: otevřená papírová složka na stole – štítky, strojopis, razítka, polaroid oběti.
 
 const G := preload("res://scripts/cases/case_generator.gd")
+const NG := preload("res://scripts/cases/nc_generator.gd")
+const ND := preload("res://scripts/cases/nc_data.gd")
 const CaseFileScript := preload("res://scripts/cases/case_file.gd")
 const UI := "res://assets/ui/"
 const F := "res://assets/fonts/"
@@ -126,9 +128,158 @@ func _clear() -> void:
 
 # ------------------------------------------------------------ volba obtížnosti
 static var _typical := {}   # typický půdorys pro kartu (počítá se jednou)
+static var sel_map := 0     # poslední volba mapy (návrat o krok zpět ji zachová)
+static var sel_diff := 0
 
 
+## Nový případ: 1) mapa → 2) obtížnost → vstup. Mapa ani obtížnost nic nevyzradí o případu.
 func show_difficulty() -> void:
+	show_maps()
+
+
+func _choice(title: String, sub: String, sel: bool, col: Color, cb: Callable) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(600, 96)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(1, 1, 1, 0.0) if not sel else Color(col, 0.14)
+	sb.border_color = col if sel else Color(0.15, 0.13, 0.1, 0.35)
+	sb.set_border_width_all(3 if sel else 1)
+	sb.border_width_left = 14
+	sb.set_corner_radius_all(4)
+	sb.set_content_margin_all(12)
+	sb.content_margin_left = 28
+	sb.content_margin_bottom = 36
+	var hv := sb.duplicate() as StyleBoxFlat
+	hv.bg_color = Color(col, 0.1)
+	hv.border_color = col
+	for st: String in ["normal", "hover", "pressed", "focus"]:
+		b.add_theme_stylebox_override(st, sb if st == "normal" else hv)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.add_theme_font_override("font", _f_title)
+	b.add_theme_font_size_override("font_size", _sz(30))
+	b.add_theme_color_override("font_color", INK)
+	b.add_theme_color_override("font_hover_color", col)
+	b.add_theme_color_override("font_focus_color", INK)
+	b.text = title.to_upper()
+	var sl := _lbl(sub, 18, INK_SOFT, _f_italic)
+	sl.position = Vector2(30, 58)
+	sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(sl)
+	b.pressed.connect(func() -> void:
+		GameState.play_2d("paper", -12.0, randf_range(0.95, 1.1))
+		cb.call())
+	return b
+
+
+func show_maps() -> void:
+	_clear()
+	_left.add_child(_heading("NOVÝ PŘÍPAD", 60))
+	_left.add_child(_lbl("1 / 2  ·  VYBER MAPU", 22, INK_SOFT, _f_title))
+	for i in ND.MAPS.size():
+		var m: Dictionary = ND.MAPS[i]
+		var mi := i
+		_left.add_child(_choice(m["name"], m["landmark"], i == sel_map, Color("#5b4a33"), func() -> void:
+			sel_map = mi
+			show_maps()))
+	var M: Dictionary = ND.MAPS[sel_map]
+	_right.add_child(_lbl(String(M["name"]).to_upper(), 46, INK, _f_title))
+	var shot := UI + "pavilon_%s.jpg" % M["id"]
+	if ResourceLoader.exists(shot):
+		_right.add_child(_polaroid(load(shot), 360, -1.5))
+	_right.add_child(_typed("Dispozice: " + String(M["layout"]), 20))
+	_right.add_child(_para("Orientační bod: " + String(M["landmark"]) + ".", 19, INK_SOFT))
+	var pl: Array = (M["plans"] as Array).map(func(x: String) -> String: return CaseLibrary.plan(x)["name"])
+	_right.add_child(_para("Dvě varianty půdorysu: %s a %s. Kterou dostaneš, určí spis." % [pl[0], pl[1]], 18, INK_SOFT))
+	_right.add_child(_rule())
+	var bh := HBoxContainer.new()
+	bh.add_theme_constant_override("separation", 14)
+	var ok := _big_button("DÁL – OBTÍŽNOST", Color("#5b4a33"))
+	ok.pressed.connect(show_diffs)
+	bh.add_child(ok)
+	var back := _ink_button("Zpět", 24)
+	back.pressed.connect(_close)
+	bh.add_child(back)
+	_right.add_child(bh)
+	ok.grab_focus.call_deferred()
+
+
+func show_diffs() -> void:
+	_clear()
+	var M: Dictionary = ND.MAPS[sel_map]
+	_left.add_child(_heading("NOVÝ PŘÍPAD", 60))
+	_left.add_child(_lbl("2 / 2  ·  OBTÍŽNOST  ·  %s" % String(M["name"]).to_upper(), 22, INK_SOFT, _f_title))
+	for i in ND.DIFFS.size():
+		var d: Dictionary = ND.DIFFS[i]
+		var di := i
+		_left.add_child(_choice(d["name"], "%d skutečných podezřelých  ·  odhad %s" % [int(d["people"]), d["est"]], i == sel_diff, LEVEL_COLORS[i], func() -> void:
+			sel_diff = di
+			show_diffs()))
+	var D: Dictionary = ND.DIFFS[sel_diff]
+	_right.add_child(_lbl(String(D["name"]).to_upper(), 50, LEVEL_COLORS[sel_diff], _f_title))
+	_right.add_child(_typed(D["rules"], 20))
+	var facts := GridContainer.new()
+	facts.columns = 2
+	facts.add_theme_constant_override("h_separation", 26)
+	for row: Array in [["Podezřelí ve spisu", str(D["people"])], ["Čas činu", "úředně doložený" if D["time"] == "exact" else "jen čas nálezu"],
+			["Místo činu", "shodné s místem nálezu" if not D["place_split"] else "může se lišit od nálezu"], ["Odhad délky (orientačně)", D["est"]]]:
+		facts.add_child(_lbl(row[0], 20, INK_SOFT, _f_italic))
+		facts.add_child(_lbl(row[1], 22, INK, _f_title))
+	_right.add_child(facts)
+	_right.add_child(_para("Vše jde vyřešit se základním vybavením. Případ, oběť a stopy uvidíš až po vstupu do mapy.", 18, INK_SOFT))
+	_right.add_child(_rule())
+	for opt: Array in [["Titulky se zdrojem a text zvuků", GameState.subtitles, func(v: bool) -> void: GameState.subtitles = v],
+			["Větší písmo", GameState.text_large, func(v: bool) -> void: GameState.text_large = v]]:
+		var cb := CheckBox.new()
+		cb.text = opt[0]
+		cb.button_pressed = opt[1]
+		cb.toggled.connect(func(v: bool) -> void:
+			(opt[2] as Callable).call(v)
+			GameState.save_settings())
+		_right.add_child(cb)
+	var bh := HBoxContainer.new()
+	bh.add_theme_constant_override("separation", 14)
+	var back := _ink_button("◀ Zpět na mapy", 22)
+	back.pressed.connect(show_maps)
+	bh.add_child(back)
+	var go := _big_button("VSTOUPIT DO NEMOCNICE", RED)
+	go.pressed.connect(_enter_new)
+	bh.add_child(go)
+	_right.add_child(bh)
+	_right.add_child(_profile_card())
+	go.grab_focus.call_deferred()
+
+
+func _profile_card() -> Control:
+	var p := Career.load_profile()
+	var xp := int(p["xp"])
+	var nx := Career.next_at(xp)
+	var t := "Kariéra: %s · %d zkušeností%s · přehrávač: %s" % [Career.level_name(xp), xp, ("" if nx < 0 else " (další úroveň %d)" % nx),
+		"vylepšený" if int(p["equipment"].get("prehravac", 1)) >= 2 else "základní"]
+	return _para(t, 17, INK_SOFT)
+
+
+var last_gen_log: Array = []
+
+
+func _enter_new() -> void:
+	if _busy:
+		return
+	_busy = true
+	GameState.last_level = sel_diff
+	GameState.save_settings()
+	var hist := NG.load_history()
+	last_gen_log = []
+	var c := NG.generate_new(sel_map, sel_diff, randi() % 33554432, hist.get(str(sel_map), {}), last_gen_log)
+	CaseSession.gen_log = last_gen_log
+	if c.is_empty():
+		_busy = false
+		_right.add_child(_para("Spis se nepodařilo sestavit.", 18, RED))
+		return
+	NG.push_history(c)
+	_enter(c)
+
+
+func show_difficulty_legacy() -> void:
 	_clear()
 	_left.add_child(_heading("NOVÝ PŘÍPAD", 64))
 	for i in CaseLibrary.LEVELS.size():
@@ -326,7 +477,8 @@ func _play_report(c: Dictionary) -> void:
 
 func _enter(c: Dictionary) -> void:
 	CaseSession.shelve_current()
-	G.push_history(c)
+	if String(c.get("type", "")) != "nove":
+		G.push_history(c)
 	CaseSession.pending_case = c
 	prepared = {}
 	GameState.change_scene("res://scenes/case_game.tscn")
@@ -401,11 +553,26 @@ func _show_result(x: Dictionary) -> void:
 	var rs := CaseResult.new()
 	add_child(rs)
 	var lv: Dictionary = CaseLibrary.LEVELS[int(x.get("level", 0))]
-	rs.show_result(x["result"], {"title": x["title"], "code": x["code"], "attempt_no": int(x.get("attempt_no", 0)), "pav_name": lv.get("pav_name", "")}, true)
+	rs.show_result(x["result"], {"title": x["title"], "code": x["code"], "attempt_no": int(x.get("attempt_no", 0)), "pav_name": x.get("pav_name", lv.get("pav_name", ""))}, true)
 	rs.action.connect(func(_a: String) -> void: rs.queue_free())
 
 
 func _open_code(code: String) -> void:
+	if NG.is_code(code):
+		var nc := NG.from_code(code)
+		if nc.is_empty() or nc.has("error"):
+			_right.add_child(_hand(nc.get("error", "Neplatný kód spisu."), 24, RED))
+			return
+		_clear()
+		_left.add_child(_heading("SPIS %s" % nc["code"], 54))
+		_left.add_child(_typed("%s · %s · %d podezřelých. Obsah spisu uvidíš až po vstupu do mapy." % [nc["pav_name"], ND.DIFFS[int(nc["diff"])]["name"], (nc["persons"] as Array).size()], 22))
+		var go := _big_button("VSTOUPIT DO NEMOCNICE", RED)
+		go.pressed.connect(func() -> void: _enter(nc))
+		_right.add_child(go)
+		var back := _ink_button("Zpět", 22)
+		back.pressed.connect(show_archive)
+		_right.add_child(back)
+		return
 	var c := G.from_code(code)
 	if c.is_empty() or c.has("error"):
 		_right.add_child(_hand(c.get("error", "Neplatný kód spisu."), 24, RED))

@@ -41,7 +41,7 @@ func build_async(progress: Callable, menu_mode: bool = false) -> void:
 	_fog_built = true
 	var steps := [["Osvětlení a ovzduší", _environment], ["Zdi a podlahy traktu", _case_shell],
 		["Dveře a značení", _case_doors], ["Okna", _case_windows], ["Světla", _case_lights],
-		["Vybavení místností", _case_furnish], ["Orientační body pavilonu", _case_landmarks], ["Rozmístění stop", _case_evidence], ["Zařízení místností", _case_dress], ["Kontrola průchodnosti", _case_access],
+		["Místa stop", _case_spots], ["Vybavení místností", _case_furnish], ["Orientační body pavilonu", _case_landmarks], ["Rozmístění stop", _case_evidence], ["Zařízení místností", _case_dress], ["Kontrola průchodnosti", _case_access],
 		["Drobnosti na stolech", _case_tabletop], ["Nepořádek a stopy času", _case_clutter], ["Kontrola průchodnosti", _case_access], ["Detaily", _case_decals], ["Vybavení stěn a stropů", _case_details],
 		["Sloučení geometrie", _case_batch]]
 	for i in steps.size():
@@ -720,6 +720,52 @@ func _sight_setup(r: String) -> void:
 	Geo.decal(self, "decal_scuff.png", target + Vector3(0, 0.01, 0), Vector3(1.4, 0.4, 1.4))
 
 
+# ================================================================ místa stop (nové spisy)
+var _spot_nodes := {}   # id stopy -> uzel nábytku, na kterém leží
+
+
+## Nábytek pro každé losované místo stopy se staví jako první (pevná stěna a poloha),
+## takže „stejné místo“ ve dvou spisech je opravdu stejné fyzické místo.
+func _case_spots() -> void:
+	if String(case_data.get("type", "")) != "nove":
+		return
+	for e: Dictionary in case_data["evidence"]:
+		if not e.has("spot_side"):
+			continue
+		var n := _against_wall(e["room"], e["spot_model"], int(e["spot_side"]), float(e["spot_t"]), true)
+		if n == null:
+			build_log.append("Místo stopy %s (%s) se nepodařilo postavit" % [e["id"], e.get("spot_label", "")])
+			continue
+		_spot_nodes[e["id"]] = n
+
+
+func _spot_surface(e: Dictionary) -> Dictionary:
+	var n: Node3D = _spot_nodes.get(e["id"])
+	if n == null:
+		return {}
+	for sfc: Dictionary in _surfaces[e["room"]]:
+		if sfc.get("node") == n and sfc["free"]:
+			sfc["free"] = false
+			sfc["keep"] = true
+			return sfc
+	return {}
+
+
+func _floor_at(role: String, frac: Array, size := 0.7) -> Vector3:
+	var rect: Rect2 = room_rects[role]
+	var p0 := Vector2(rect.position.x + rect.size.x * float(frac[0]), rect.position.y + rect.size.y * float(frac[1]))
+	for rad in [0.0, 0.4, 0.8, 1.2, 1.6]:
+		for k in 8:
+			var p: Vector2 = p0 + Vector2(cos(k * TAU / 8.0), sin(k * TAU / 8.0)) * float(rad)
+			var fp := Rect2(p.x - size * 0.5, p.y - size * 0.5, size, size)
+			if _free(role, fp):
+				_blocked[role].append(fp)
+				return Vector3(p.x, 0, p.y)
+			if rad == 0.0:
+				break
+	return Vector3.INF
+
+
 # ================================================================ průchodnost
 ## Ověří, že se hráč od dveří dostane ke každé stopě a pracovní ploše. Kde ne,
 ## odebere nejbližší ozdobný kus nábytku (nikdy ne ten, na kterém leží stopa).
@@ -1128,6 +1174,19 @@ func _case_evidence() -> void:
 				var facing := Vector3(sin(deg_to_rad(t[1])), 0, cos(deg_to_rad(t[1])))
 				node.position = t[0] - facing * 0.075 + Vector3(0, 1.35, 0)
 				node.rotation_degrees.y = t[1]
+			"sample" when e.has("floor_pos"):
+				var sp := _floor_at(role, e["floor_pos"])
+				if sp == Vector3.INF:
+					build_log.append("Nedosažitelné: krevní stopa %s nemá volnou podlahu" % e["id"])
+					sp = Vector3(room_rects[role].get_center().x, 0, room_rects[role].get_center().y)
+				node.position = sp
+				var ring2 := []
+				for d: Vector2 in [Vector2(0.75, 0), Vector2(-0.75, 0), Vector2(0, 0.75), Vector2(0, -0.75)]:
+					ring2.append(Rect2(sp.x + d.x - 0.3, sp.z + d.y - 0.3, 0.6, 0.6))
+				_stands[role].append(ring2)
+			"intro":
+				node.queue_free()
+				continue
 			"sample":
 				var sp := _floor_spot(role, 0.7)
 				if sp == Vector3.INF:
@@ -1143,7 +1202,11 @@ func _case_evidence() -> void:
 			"seat":
 				node.position = seat_eye.origin - Vector3(0, 1.18, 0)
 			_:
-				var s := take_surface(role)
+				var s := _spot_surface(e) if e.has("spot_side") else {}
+				if s.is_empty():
+					if e.has("spot_side"):
+						build_log.append("Stopa %s leží jinde než na svém místě (%s)" % [e["id"], e.get("spot_label", "")])
+					s = take_surface(role)
 				node.position = s["pos"]
 				node.rotation_degrees.y = s["rot"]
 		add_child(node)

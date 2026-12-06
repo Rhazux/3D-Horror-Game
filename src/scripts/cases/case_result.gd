@@ -86,10 +86,14 @@ func _header(r: Dictionary, meta: Dictionary) -> void:
 	sub += " · odevzdáno " + String(r.get("date", "")).left(16).replace("T", " ")
 	_box.add_child(P.lbl(sub, 20, P.INK_SOFT, "type"))
 	var ok := int(r.get("ok", 0))
-	var verdict := "Všechny čtyři odpovědi jsou správné a doložené." if ok == 4 else "Doloženo %d ze 4 odpovědí." % ok
-	_box.add_child(P.lbl(verdict, 34, P.GREEN if ok == 4 else P.INK, "semi"))
-	_box.add_child(P.lbl("Nalezeno %d z %d podkladů · přiloženo %d · vyplněno %d ze 4 odpovědí" % [int(r.get("found", 0)), int(r.get("total", 0)),
-		(r.get("support", []) as Array).size(), int(r.get("answered", 0))], 20, P.INK_SOFT, "type"))
+	var of := int(r.get("of", 4))
+	if r.has("verdict"):
+		_box.add_child(P.lbl(String(r["verdict"]).to_upper(), 40, P.GREEN if r["verdict"] == "Doložené obvinění" else P.RED, "title"))
+		_box.add_child(P.lbl("Hledaná osoba: %s" % r.get("culprit", ""), 28, P.INK, "semi"))
+	var verdict := ("Všechny odpovědi (%d) jsou správné a doložené." % of) if ok == of else "Doloženo %d z %d odpovědí." % [ok, of]
+	_box.add_child(P.lbl(verdict, 30, P.GREEN if ok == of else P.INK, "semi"))
+	_box.add_child(P.lbl("Nalezeno %d z %d podkladů · přiloženo %d · vyplněno %d z %d odpovědí" % [int(r.get("found", 0)), int(r.get("total", 0)),
+		(r.get("support", []) as Array).size(), int(r.get("answered", 0)), of], 20, P.INK_SOFT, "type"))
 	_box.add_child(P.rule())
 
 
@@ -124,7 +128,7 @@ func _dim(d: Dictionary) -> void:
 	v.add_child(list)
 	for e: Dictionary in dec:
 		var s: Array = STATUS_TXT.get(e["status"], ["·", ""])
-		list.add_child(P.lbl("%s  „%s“ – %s · místnost %s" % [s[0], e["title"], s[1], e["room"]], 21, P.INK, "semi", true))
+		list.add_child(P.lbl("%s  „%s“ – %s · %s" % [s[0], e["title"], s[1], e.get("where", "místnost " + String(e["room"]))], 21, P.INK, "semi", true))
 		list.add_child(P.lbl(String(e["excerpt"]), 19, P.INK_SOFT, "italic", true))
 	tog.pressed.connect(func() -> void:
 		list.visible = not list.visible
@@ -136,12 +140,29 @@ func _reconstruction(r: Dictionary) -> void:
 	if String(r.get("report", "")) != "":
 		_box.add_child(P.lbl("Co se léta tvrdilo", 22, P.INK_SOFT, "type"))
 		_box.add_child(P.lbl(String(r["report"]), 22, P.INK, "body", true))
+	if r.has("links"):
+		_box.add_child(P.lbl("Souvislosti, které případ rozhodly", 22, P.INK_SOFT, "type"))
+		for ln: String in r["links"]:
+			_box.add_child(P.lbl("• " + ln, 22, P.INK, "body", true))
 	_box.add_child(P.lbl("Co se skutečně stalo", 22, P.INK_SOFT, "type"))
 	_box.add_child(P.lbl(String(r.get("story", "")), 24, P.INK, "body", true))
 	if String(r.get("decisive_text", "")) != "":
 		_box.add_child(P.lbl("Proč stará verze působila věrohodně a co ji vyvrací", 22, P.INK_SOFT, "type"))
 		_box.add_child(P.lbl(String(r["decisive_text"]), 22, P.INK, "body", true))
 	_box.add_child(P.lbl(String(r.get("consequence", "")), 24, P.INK_BLUE, "italic", true))
+	var rw: Dictionary = r.get("reward", {})
+	if not rw.is_empty():
+		_box.add_child(P.rule())
+		_box.add_child(P.lbl("KARIÉRA VYŠETŘOVATELE", 30, P.INK, "title"))
+		for x: Array in rw.get("reasons", []):
+			_box.add_child(P.lbl("+%d  %s" % [int(x[1]), x[0]], 22, P.GREEN, "semi", true))
+		var cr: Dictionary = r.get("career", {})
+		var prof := Career.load_profile()
+		var xp := int(prof["xp"])
+		var nx := Career.next_at(xp)
+		_box.add_child(P.lbl("Celkem %d zkušeností · %s%s" % [xp, Career.level_name(xp), ("" if nx < 0 else " · další úroveň při %d" % nx)], 22, P.INK, "body", true))
+		for u: String in cr.get("unlocked", []):
+			_box.add_child(P.lbl("Nové vybavení: %s – použiješ ho v dalším spisu (přehrávač záznamů)." % u, 24, P.RED, "semi", true))
 
 
 func _unhandled_input(event: InputEvent) -> void:

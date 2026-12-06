@@ -445,22 +445,25 @@ static func _mech_sync(ctx: Dictionary, culprit: String, alt: String, W: Array, 
 	var cam_start: int = W[0] - 1500 + off
 	var rec_start: int = W[0] - 1500
 	var cam_ev := [
-		{"t": 60, "kind": "obraz", "text": "%s sedí u stolu a píše." % c["victim"]["name"]},
+		{"t": 60, "kind": "obraz", "text": "%s sedí u stolu a píše." % c["victim"]["name"], "set": {"V záběru": c["victim"]["name"]}},
 		{"t": flick + off - cam_start, "kind": "obraz", "text": "Obraz dvakrát krátce potemní.", "flicker": 2},
 		{"t": attack + off - cam_start - 40, "kind": "obraz", "text": "Do záběru vchází postava. Obličej zůstává mimo záběr, vidět je jen rameno a rukáv."},
-		{"t": attack + off - cam_start, "kind": "obraz", "text": "Postava se rozmáchne. Oběť padá ze židle."},
-		{"t": attack + off - cam_start + 25, "kind": "obraz", "text": "Postava odchází ze záběru."},
+		{"t": attack + off - cam_start, "kind": "obraz", "text": "Postava se rozmáchne. Oběť padá ze židle.", "set": {"V záběru": "oběť na zemi, postava bez obličeje"}},
+		{"t": attack + off - cam_start + 25, "kind": "obraz", "text": "Postava odchází ze záběru.", "set": {"V záběru": "oběť na zemi"}},
 		{"t": single + off - cam_start, "kind": "obraz", "text": "Obraz jednou krátce potemní.", "flicker": 1},
 	]
 	var rec_ev := [
-		{"t": flick - rec_start, "kind": "obraz", "text": "Obraz dvakrát krátce potemní; zároveň je slyšet dvojí cvaknutí relé.", "flicker": 2, "sound": "rele2"},
-		{"t": single - rec_start, "kind": "obraz", "text": "Obraz jednou krátce potemní; jedno cvaknutí relé.", "flicker": 1, "sound": "rele1"},
+		{"t": flick - rec_start, "kind": "obraz", "text": "Obraz dvakrát krátce potemní.", "flicker": 2, "sound": "rele2"},
+		{"t": single - rec_start, "kind": "obraz", "text": "Obraz jednou krátce potemní.", "flicker": 1, "sound": "rele1"},
 	]
 	for s: Array in spans:
 		var p: Dictionary = pmap[s[0]]
-		rec_ev.append({"t": int(s[1]) - rec_start, "kind": "obraz", "text": "K pultu si sedá %s (%s)." % [p["name"], p["role"]]})
-		rec_ev.append({"t": int(s[2]) - rec_start, "kind": "obraz", "text": "%s odchází od pultu." % p["name"]})
-	rec_ev.sort_custom(func(a: Dictionary, b2: Dictionary) -> bool: return int(a["t"]) < int(b2["t"]))
+		rec_ev.append({"t": int(s[1]) - rec_start, "kind": "obraz", "text": "K pultu si sedá %s (%s)." % [p["name"], p["role"]], "set": {"U pultu": p["name"]}})
+		rec_ev.append({"t": int(s[2]) - rec_start, "kind": "obraz", "text": "%s odchází od pultu." % p["name"], "set": {"U pultu": "nikdo"}})
+	rec_ev.sort_custom(func(a: Dictionary, b2: Dictionary) -> bool:
+		if int(a["t"]) != int(b2["t"]):
+			return int(a["t"]) < int(b2["t"])
+		return a.get("set", {}).get("U pultu", "") == "nikdo")
 	var place_name: String = c["room_names"][c["truth"]["place"]]
 	_ev(ctx, "zaznam_mista", "tape", "", "pasek", "Záznam kamery – %s" % place_name,
 		"Videopásek z kamery v místnosti „%s“. Kamera má vlastní hodiny, vlevo dole v obraze." % place_name,

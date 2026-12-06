@@ -6,6 +6,7 @@ extends Control
 signal closed
 signal shelve_requested
 signal finished_requested(action: String)
+signal player_requested(id: String)
 
 const UI := "res://assets/ui/"
 const F := "res://assets/fonts/"
@@ -36,6 +37,12 @@ var _hint_text := ""
 var _status_text := ""
 var _acc := {"who": "", "place": "", "window": "", "dispute": "", "support": []}
 var _dirty := false
+var _sfilter := "all"     # nové spisy: filtr jmen (all/open/check/out)
+var _sgroup := "odd"      # seskupení: oddělení / směna
+var _cmp := ""            # druhá osoba pro porovnání vedle sebe
+var _sscroll := 0         # poloha v seznamu jmen (zachová se při návratu z detailu)
+var _pair: Array = []     # dva podklady otevřené vedle sebe (stopa a reference)
+var _trace := ""          # vybraná stopa v laboratoři
 
 var _root := Control.new()
 var _book := Control.new()
@@ -508,6 +515,9 @@ func _duty_log(limit: int) -> void:
 
 # ------------------------------------------------------------ stránka PODEZŘELÍ
 func _page_suspects() -> void:
+	if f.is_new():
+		_page_suspects_new()
+		return
 	var known: Array = f.known_persons()
 	_left.add_child(_heading("PODEZŘELÍ", 52))
 	if known.is_empty():
@@ -624,7 +634,9 @@ func _page_evidence() -> void:
 	head.add_child(hc)
 	_right.add_child(head)
 	_right.add_child(_sheet(e["back"] if _flip else e["front"], _flip))
-	if e["kind"] == "sample":
+	if f.is_new():
+		_evidence_new_extra(e)
+	if e["kind"] == "sample" and not f.is_new():
 		var res := "Vzorek zatím nebyl porovnán. Odnes ho k laboratornímu terminálu."
 		if f.analysed.has(_sel):
 			var who: String = f.analysed[_sel]
@@ -638,7 +650,11 @@ func _page_evidence() -> void:
 		GameState.play_2d("paper", -10.0)
 		_redraw())
 	hb.add_child(flip)
-	if e["kind"] == "tape":
+	if e.has("recording"):
+		var pl := _ink_button("▶  Přehrávač", 22)
+		pl.pressed.connect(func() -> void: player_requested.emit(e["id"]))
+		hb.add_child(pl)
+	elif e["kind"] == "tape":
 		var play := _ink_button("▶  Přehrát úsek", 22)
 		play.pressed.connect(func() -> void: GameState.play_2d("tape_start", -8.0))
 		hb.add_child(play)
@@ -654,7 +670,7 @@ func _page_evidence() -> void:
 
 
 func _icon_kind(k: String) -> String:
-	return {"doc": "doc", "photo": "photo", "tape": "tape", "sample": "sample", "seat": "seat", "overlay": "overlay"}.get(k, "doc")
+	return {"doc": "doc", "photo": "photo", "tape": "tape", "sample": "sample", "seat": "seat", "overlay": "overlay", "print": "sample"}.get(k, "doc")
 
 
 func _evidence_card(e: Dictionary) -> Control:
@@ -706,6 +722,9 @@ func _evidence_card(e: Dictionary) -> Control:
 
 # ------------------------------------------------------------ ČASOVÁ OSA
 func _page_timeline() -> void:
+	if f.is_new():
+		_page_timeline_new()
+		return
 	_left.add_child(_heading("ČASOVÁ OSA", 52))
 	_left.add_child(_para("Co je kde napsané, seřazené podle času. Co spolu souvisí, rozhoduješ ty.", 19, INK_SOFT))
 	var rows := []
@@ -925,6 +944,9 @@ func _crt_button(t: String) -> Button:
 
 
 func _crt_lab() -> void:
+	if f.is_new():
+		_crt_lab_new()
+		return
 	var samples: Array = f.found_evidence().filter(func(e: Dictionary) -> bool: return e["kind"] == "sample")
 	_crt_body.add_child(_crt_text("SROVNÁNÍ VZORKŮ  ·  3 FIKTIVNÍ ZNAKY  ·  SHODA URČÍ PŮVOD, NE ČAS ANI DŮVOD", 18, CRT_DIM))
 	if samples.is_empty():
@@ -968,15 +990,22 @@ func _crt_verdict() -> void:
 		"who": known.map(func(p: Dictionary) -> Array: return [p["id"], p["name"]]),
 		"place": (f.c["places"] as Array).map(func(r: String) -> Array: return [r, f.room_name(r)]),
 		"window": (f.c["windows"] as Array).map(func(w: String) -> Array: return [w, w]),
-		"dispute": (f.c["disputes"] as Array).map(func(d: Dictionary) -> Array: return [d["id"], d["text"]]),
+		"dispute": (f.c.get("disputes", []) as Array).map(func(d: Dictionary) -> Array: return [d["id"], d["text"]]),
+		"item": (f.c.get("items_list", []) as Array).map(func(d: Dictionary) -> Array: return [d["id"], d["text"]]),
 	}
-	var labels := {"who": "KDO TO BYL", "place": "KDE K ČINU DOŠLO", "window": "V JAKÉM INTERVALU", "dispute": "O JAKÝ SPOR ŠLO"}
+	var labels := {"who": "KDO TO BYL", "place": "KDE K ČINU DOŠLO", "window": "V JAKÉM INTERVALU", "dispute": "O JAKÝ SPOR ŠLO", "item": "ČÍM"}
+	var order: Array = ["who", "place", "window", "dispute"]
+	if f.is_new():
+		labels["who"] = "KOHO OBVIŇUJEŠ?"
+		order = ["who"] + (f.dims() as Array).filter(func(k: String) -> bool: return k != "who")
+		for k: String in f.c.get("known_facts", {}):
+			_crt_body.add_child(_crt_text("%s: %s   (převzato z úvodního spisu)" % [labels.get(k, k.to_upper()), f.c["known_facts"][k]], 19, CRT_DIM))
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 24)
 	grid.add_theme_constant_override("v_separation", 10)
-	for k: String in ["who", "place", "window", "dispute"]:
-		grid.add_child(_crt_text(labels[k] + ":", 22))
+	for k: String in order:
+		grid.add_child(_crt_text(labels[k] + ":", 30 if (f.is_new() and k == "who") else 22))
 		var ob := OptionButton.new()
 		ob.custom_minimum_size = Vector2(620, 0)
 		ob.add_theme_font_override("font", _f_mono)
@@ -995,7 +1024,7 @@ func _crt_verdict() -> void:
 		for o: Array in opts[k]:
 			ob.add_item(o[1])
 			ob.set_item_metadata(i, o[0])
-			if o[0] == _acc[k]:
+			if o[0] == String(_acc.get(k, "")):
 				ob.select(i)
 			i += 1
 		ob.item_selected.connect(func(idx: int) -> void: f.set_draft(k, String(ob.get_item_metadata(idx))))
@@ -1012,7 +1041,373 @@ func _crt_verdict() -> void:
 			_redraw())
 		flow.add_child(b)
 	_crt_body.add_child(flow)
-	_crt_body.add_child(_crt_text("STAV KONCEPTU: vyplněno %d ze 4 odpovědí · přiloženo %d podkladů" % [f.draft_filled(), (f.draft["support"] as Array).size()], 20, CRT))
+	if f.is_new() and not f.pins.is_empty():
+		var pa := _crt_button(">> PŘILOŽIT VŠE PŘIPNUTÉ K OBVINĚNÉMU <<")
+		pa.pressed.connect(func() -> void:
+			for x: Dictionary in f.pins.get(String(_acc.get("who", "")), []):
+				if not (x["ev"] in f.draft["support"]):
+					f.toggle_support(x["ev"])
+			_redraw())
+		_crt_body.add_child(pa)
+	_crt_body.add_child(_crt_text("STAV KONCEPTU: vyplněno %d ze %d odpovědí · přiloženo %d podkladů" % [f.draft_filled(), f.dims().size(), (f.draft["support"] as Array).size()], 20, CRT))
+
+
+# ------------------------------------------------------------ nové spisy: podezřelí
+const MARK_TXT := {"": "○ otevřené", "check": "? prověřuji", "out": "✕ vyřazeno", "sus": "? prověřuji"}
+
+
+func _shifts_known() -> bool:
+	for id: String in f.found:
+		for fa: Dictionary in f.ev(id).get("facts", []):
+			if fa["t"] == "roster":
+				return true
+	return false
+
+
+func _mark_of(pid: String) -> String:
+	var m: String = f.marks.get(pid, "")
+	return "check" if m == "sus" else m
+
+
+func _page_suspects_new() -> void:
+	var persons: Array = f.c["persons"]
+	var cnt := {"all": persons.size(), "open": 0, "check": 0, "out": 0}
+	for p: Dictionary in persons:
+		var m := _mark_of(p["id"])
+		cnt["open" if m == "" else m] += 1
+	_left.add_child(_heading("PODEZŘELÍ  (%d)" % persons.size(), 46))
+	var chips := HFlowContainer.new()
+	chips.add_theme_constant_override("h_separation", 6)
+	for fl: Array in [["all", "Všichni"], ["open", "○ Otevření"], ["check", "? Prověřuji"], ["out", "✕ Vyřazení"]]:
+		var b := _ink_button("%s %d" % [fl[1], cnt[fl[0]]], 17)
+		b.toggle_mode = true
+		b.button_pressed = _sfilter == fl[0]
+		b.pressed.connect(func() -> void:
+			_sfilter = fl[0]
+			_redraw())
+		chips.add_child(b)
+	var gb := _ink_button("Seskupit: %s" % ("podle směny" if _sgroup == "smena" else "podle oddělení"), 17)
+	gb.pressed.connect(func() -> void:
+		if _shifts_known():
+			_sgroup = "odd" if _sgroup == "smena" else "smena"
+		_redraw())
+	chips.add_child(gb)
+	_left.add_child(chips)
+	if not _shifts_known():
+		_left.add_child(_para("Směny odemkne nalezený rozpis směn.", 16, INK_SOFT))
+	if cnt["out"] == persons.size():
+		var back := _ink_button("Vyřadil jsi všechny – vrátit všechna vyřazená jména", 19)
+		back.pressed.connect(func() -> void:
+			for p: Dictionary in persons:
+				f.set_mark(p["id"], "")
+			_redraw())
+		_left.add_child(back)
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(0, 560)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var lst := VBoxContainer.new()
+	lst.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(lst)
+	_left.add_child(sc)
+	var groups := {}
+	for p: Dictionary in persons:
+		var m := _mark_of(p["id"])
+		if _sfilter != "all" and _sfilter != ("open" if m == "" else m):
+			continue
+		var g: String = (p["group"] if _sgroup == "smena" and _shifts_known() else p["dept"])
+		groups[g] = groups.get(g, []) + [p]
+	var keys := groups.keys()
+	keys.sort()
+	if _person == "" or f.person(_person).is_empty():
+		_person = persons[0]["id"]
+	for g: String in keys:
+		lst.add_child(_lbl(g.to_upper(), 17, RED, _f_title))
+		for p: Dictionary in groups[g]:
+			var m := _mark_of(p["id"])
+			var pins: int = (f.pins.get(p["id"], []) as Array).size()
+			var b := Button.new()
+			b.flat = p["id"] != _person
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			b.text = "%s  %s — %s, %s%s" % [MARK_TXT[m].left(1), p["name"], p["role"], p["detail"], ("   📌%d" % pins) if pins > 0 else ""]
+			b.add_theme_font_override("font", _f_body)
+			b.add_theme_font_size_override("font_size", _sz(19))
+			b.add_theme_color_override("font_color", INK_SOFT if m == "out" else INK)
+			b.add_theme_color_override("font_hover_color", RED)
+			b.pressed.connect(func() -> void:
+				_sscroll = sc.scroll_vertical
+				_person = p["id"]
+				GameState.play_2d("paper", -16.0)
+				_redraw())
+			lst.add_child(b)
+	sc.scroll_vertical = _sscroll
+	sc.set_deferred("scroll_vertical", _sscroll)
+	sc.get_v_scroll_bar().value_changed.connect(func(v: float) -> void: _sscroll = int(v))
+	if _cmp != "" and _cmp != _person:
+		_compare_page(_person, _cmp)
+	else:
+		_person_page(_person)
+
+
+func _person_page(pid: String) -> void:
+	var p: Dictionary = f.person(pid)
+	_right.add_child(_heading(String(p["name"]).to_upper(), 38))
+	_right.add_child(_lbl("%s · %s" % [p["role"], p["detail"]], 21, INK_SOFT, _f_italic))
+	if _shifts_known():
+		_right.add_child(_lbl("Podle rozpisu: " + String(p["group"]), 19, INK_SOFT, _f_italic))
+	var marks := HBoxContainer.new()
+	marks.add_theme_constant_override("separation", 8)
+	for mk: Array in [["", "○ Otevřené"], ["check", "? Prověřuji"], ["out", "✕ Vyřadit"]]:
+		var b := _ink_button(mk[1], 19)
+		b.toggle_mode = true
+		b.button_pressed = _mark_of(pid) == mk[0]
+		b.pressed.connect(func() -> void:
+			f.set_mark(pid, mk[0])
+			GameState.play_2d("keypad_beep", -20.0, 0.6)
+			_redraw())
+		marks.add_child(b)
+	_right.add_child(marks)
+	_right.add_child(_rule())
+	_right.add_child(_heading("TVRZENÍ OSOBY", 22))
+	if f.heard.has(pid):
+		for line: String in p["statement"]:
+			_right.add_child(_typed("„%s“  (tvrzení – dokud ho nic nepodloží)" % line, 17))
+	else:
+		_right.add_child(_hand("Výpověď zatím nemám – služební linka je v ústředně.", 22, INK_BLUE))
+	_right.add_child(_heading("PŘIPNUTÉ PODKLADY", 22))
+	for x: Dictionary in f.pins.get(pid, []):
+		var row := HBoxContainer.new()
+		var t := _para("📌 %s – %s" % [f.ev(x["ev"]).get("title", x["ev"]), x["reason"] if String(x["reason"]) != "" else "(bez důvodu)"], 18, INK)
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(t)
+		var op := _ink_button("Zdroj", 16)
+		op.pressed.connect(func() -> void:
+			_tab = "dukazy"
+			_sel = x["ev"]
+			_pair = []
+			_redraw())
+		row.add_child(op)
+		var un := _ink_button("Odepnout", 16)
+		un.pressed.connect(func() -> void:
+			f.unpin(pid, x["ev"])
+			_redraw())
+		row.add_child(un)
+		_right.add_child(row)
+	var found: Array = f.found_evidence()
+	if not found.is_empty():
+		var pick := OptionButton.new()
+		for e: Dictionary in found:
+			pick.add_item(String(e["title"]))
+			pick.set_item_metadata(pick.item_count - 1, e["id"])
+		_right.add_child(pick)
+		var reason := LineEdit.new()
+		reason.placeholder_text = "důvod: např. alibi od 22.30, nebo shoda znaků…"
+		reason.add_theme_font_size_override("font_size", _sz(18))
+		_right.add_child(reason)
+		var pb := _ink_button("Připnout podklad k tomuto jménu", 18)
+		pb.pressed.connect(func() -> void:
+			f.pin(pid, String(pick.get_item_metadata(pick.selected)), reason.text.strip_edges())
+			_redraw())
+		_right.add_child(pb)
+	var cmp := OptionButton.new()
+	cmp.add_item("Porovnat vedle sebe s…")
+	cmp.set_item_metadata(0, "")
+	for q: Dictionary in f.c["persons"]:
+		if q["id"] != pid:
+			cmp.add_item(String(q["name"]))
+			cmp.set_item_metadata(cmp.item_count - 1, q["id"])
+	cmp.item_selected.connect(func(ix: int) -> void:
+		_cmp = String(cmp.get_item_metadata(ix))
+		_redraw())
+	_right.add_child(cmp)
+
+
+func _compare_page(a: String, b: String) -> void:
+	_right.add_child(_heading("POROVNÁNÍ DVOU JMEN", 30))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	for pid: String in [a, b]:
+		var p: Dictionary = f.person(pid)
+		var col := VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_child(_lbl(String(p["name"]), 24, INK, _f_title))
+		col.add_child(_para("%s · %s" % [p["role"], p["detail"]], 17, INK_SOFT))
+		col.add_child(_para("Značka: " + MARK_TXT[_mark_of(pid)], 17, INK))
+		if _shifts_known():
+			col.add_child(_para(String(p["group"]), 16, INK_SOFT))
+		if f.heard.has(pid):
+			col.add_child(_para("Tvrdí: „%s“" % p["statement"][0], 16, INK_BLUE))
+		for x: Dictionary in f.pins.get(pid, []):
+			col.add_child(_para("📌 %s – %s" % [f.ev(x["ev"]).get("title", ""), x["reason"]], 16, INK))
+		row.add_child(col)
+	_right.add_child(row)
+	var close := _ink_button("Zavřít porovnání", 19)
+	close.pressed.connect(func() -> void:
+		_cmp = ""
+		_redraw())
+	_right.add_child(close)
+
+
+# ------------------------------------------------------------ nové spisy: důkazy, laboratoř, osa
+func _evidence_new_extra(e: Dictionary) -> void:
+	if e.has("spot_label"):
+		_right.add_child(_para("Nalezeno: " + String(e["spot_label"]), 17, INK_SOFT))
+	if e["kind"] in ["sample", "print"]:
+		var st := "Stav: pozorováno – nezpracováno. Odnes do laboratoře (terminál)."
+		if f.processed.has(e["id"]):
+			st = "Stav: zpracováno – čitelné znaky %s." % " · ".join(e.get("marks", []))
+		_right.add_child(_hand(st, 21, RED))
+		for r: Dictionary in f.lab_results:
+			if r["trace"] == e["id"]:
+				_right.add_child(_para("Porovnáno: " + String(r["text"]), 16, INK))
+		_right.add_child(_para("Úsudek je tvůj: zapiš ho do poznámky nebo připni podklad ke jménu.", 15, INK_SOFT))
+	if _pair.size() == 2 and _pair[0] == e["id"]:
+		var other: Dictionary = f.ev(_pair[1])
+		_right.add_child(_lbl("VEDLE: " + String(other.get("title", "")), 20, INK, _f_semi))
+		_right.add_child(_sheet(other.get("front", ""), false, 15))
+
+
+func _crt_lab_new() -> void:
+	var traces: Array = f.found_evidence().filter(func(e: Dictionary) -> bool: return e["kind"] in ["sample", "print"])
+	_crt_body.add_child(_crt_text("LABORATOŘ · KREVNÍ ZNAKY A OTISKY · POROVNÁNÍ S NALEZENÝMI KARTAMI", 18, CRT_DIM))
+	if traces.is_empty():
+		_crt_body.add_child(_crt_text("ŽÁDNÁ STOPA V PŘIHRÁDCE.\nOdeber krev (E u stopy) nebo sejmi otisk z předmětu a přines ho sem.", 24))
+		return
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	if _trace == "" or not f.has(_trace):
+		_trace = traces[0]["id"]
+	for e: Dictionary in traces:
+		var b := _crt_button(("▶ " if e["id"] == _trace else "") + String(e.get("code", "?")))
+		b.pressed.connect(func() -> void:
+			_trace = e["id"]
+			_redraw())
+		row.add_child(b)
+	_crt_body.add_child(row)
+	var e: Dictionary = f.ev(_trace)
+	var kind: String = f.trace_kind(_trace)
+	_crt_body.add_child(_crt_text("%s · %s · %s" % [e.get("code", ""), "otisk" if kind == "otisk" else "krev", e.get("spot_label", f.room_name(e["room"]))], 24))
+	if not f.processed.has(_trace):
+		var pb := _crt_button(">> ZPRACOVAT STOPU (přečíst znaky) <<")
+		pb.pressed.connect(func() -> void:
+			f.processed[_trace] = true
+			f.changed.emit()
+			GameState.play_2d("keypad_beep", -14.0)
+			_redraw())
+		_crt_body.add_child(pb)
+		return
+	var marks: Array = e.get("marks", [])
+	var shown := marks.duplicate()
+	while shown.size() < 3:
+		shown.append("?")
+	_crt_body.add_child(_crt_text("ČITELNÉ ZNAKY:  [ %s ]" % " | ".join(shown), 30))
+	var refs: Dictionary = f.references(kind)
+	if refs.is_empty():
+		_crt_body.add_child(_crt_text("Žádná referenční karta. Karty personálu se ukládají ve složkách – najdi je v pavilonu.", 20, CRT_DIM))
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 24)
+	var keys: Array = refs.keys()
+	keys.sort_custom(func(x: String, y: String) -> bool: return (x == "victim") or (y != "victim" and String(f.person(x).get("name", "")) < String(f.person(y).get("name", ""))))
+	for who: String in keys:
+		grid.add_child(_crt_text((f.c["victim"]["name"] + " (oběť)") if who == "victim" else String(f.person(who).get("name", who)), 19))
+		grid.add_child(_crt_text("[ %s ]" % " | ".join(refs[who]), 19))
+		var b := _crt_button("POROVNAT")
+		b.pressed.connect(func() -> void:
+			var r: Dictionary = f.lab_compare_ref(_trace, who)
+			GameState.play_2d("keypad_ok" if r["ok"] else "keypad_err", -12.0)
+			_status_text = r["text"]
+			_redraw())
+		grid.add_child(b)
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(0, 300)
+	sc.add_child(grid)
+	_crt_body.add_child(sc)
+	var res: Array = f.lab_results.filter(func(r: Dictionary) -> bool: return r["trace"] == _trace)
+	for r: Dictionary in res.slice(maxi(0, res.size() - 3)):
+		var rr := HBoxContainer.new()
+		rr.add_child(_crt_text("· " + String(r["text"]), 16, CRT_DIM))
+		var ob := _crt_button("OTEVŘÍT OBA PODKLADY")
+		ob.pressed.connect(func() -> void:
+			var ref_doc := ""
+			for id: String in f.found:
+				for fa: Dictionary in f.ev(id).get("facts", []):
+					if fa["t"] == "profiles" and (fa["map"] as Dictionary).has(r["pid"]):
+						ref_doc = id
+			mode = "journal"
+			_tab = "dukazy"
+			_sel = _trace
+			_pair = [_trace, ref_doc] if ref_doc != "" else []
+			_redraw())
+		rr.add_child(ob)
+		_crt_body.add_child(rr)
+
+
+func _page_timeline_new() -> void:
+	_left.add_child(_heading("ČASOVÁ OSA", 50))
+	_left.add_child(_para("Každý čas má svůj zdroj a přesnost. Rozporné zápisy můžou zůstat vedle sebe.", 18, INK_SOFT))
+	var rows := []
+	rows.append([int(f.c["found_time"]), "Nález oběti", "úvodní spis", "úřední"])
+	for k: String in f.c.get("known_facts", {}):
+		if k == "window":
+			rows.append([NG_tparse(String(f.c["known_facts"]["window"]).get_slice(" až ", 0)), "Čas činu " + String(f.c["known_facts"]["window"]), "úvodní spis", "úřední"])
+	var rx := RegEx.new()
+	rx.compile("\\b(2[123])\\.(\\d{2})(?:\\.(\\d{2}))?\\b")
+	for e: Dictionary in f.found_evidence():
+		if e["kind"] in ["sample", "print"] or e.has("recording"):
+			continue
+		var txt: String = String(e["front"])
+		for m in rx.search_all(txt):
+			var t := (int(m.get_string(1)) - 21) * 3600 + int(m.get_string(2)) * 60
+			var prec := "záznam" if not e.get("incomplete", false) else "neúplný záznam"
+			rows.append([t, "%s: %s" % [e["title"], _snip(txt, m.get_start())], f.origin_name(e), prec])
+	for pid: String in f.heard:
+		var p: Dictionary = f.person(pid)
+		rows.append([-1, "%s tvrdí: „%s“" % [p["name"], p["statement"][0]], "výpověď", "tvrzení svědka"])
+	for n: Dictionary in f.timeline_notes:
+		rows.append([int(n.get("t", -1)), String(n["text"]), String(n.get("source", "hypotéza")), String(n.get("precision", "vlastní hypotéza"))])
+	rows.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) < int(b[0]))
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(0, 640)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(v)
+	for r: Array in rows:
+		var t := "—" if int(r[0]) < 0 else NG.tstr(int(r[0]))
+		v.add_child(_lbl("%s   [%s · %s]" % [t, r[3], r[2]], 16, RED if r[3] == "úřední" else INK_SOFT, _f_type))
+		v.add_child(_para(String(r[1]), 18, INK))
+	_left.add_child(sc)
+	_right.add_child(_heading("MOJE HYPOTÉZY", 28))
+	_right.add_child(_para("Zapiš, co si myslíš – osa je pracovní, úplná rekonstrukce přijde až po uzavření.", 17, INK_SOFT))
+	var tin := LineEdit.new()
+	tin.placeholder_text = "čas, např. 22.41"
+	_right.add_child(tin)
+	var hin := LineEdit.new()
+	hin.placeholder_text = "co se podle mě stalo…"
+	_right.add_child(hin)
+	var add := _ink_button("Přidat na osu", 19)
+	add.pressed.connect(func() -> void:
+		var tt := -1
+		if tin.text.strip_edges() != "":
+			var parts := tin.text.strip_edges().replace(":", ".").split(".")
+			if parts.size() >= 2:
+				tt = (int(parts[0]) - 21) * 3600 + int(parts[1]) * 60
+		f.timeline_notes.append({"t": tt, "text": hin.text.strip_edges(), "source": "hypotéza", "precision": "vlastní hypotéza"})
+		f.changed.emit()
+		_redraw())
+	_right.add_child(add)
+
+
+const NG := preload("res://scripts/cases/nc_generator.gd")
+
+
+func NG_tparse(s2: String) -> int:
+	return NG._tparse(s2)
+
+
+func _snip(t: String, at: int) -> String:
+	var a := maxi(0, at - 40)
+	return ("…" if a > 0 else "") + t.substr(a, 110).strip_edges() + "…"
 
 
 # ------------------------------------------------------------ prvky papíru

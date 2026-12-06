@@ -30,7 +30,8 @@ func _find(c: Dictionary, id: String) -> Dictionary:
 
 
 func _ready() -> void:
-	var picks := {"krev": "N121-AAAAF-A", "otisk": "N121-AAAAB-A", "cislo": "N121-AAAAD-A", "synchronizace": "N121-AAAAJ-A", "cislo20": "N141-AAAAD-A", "krev20": "N141-AAAAB-A"}
+	var picks := {"krev": "N121-AAAAF-A", "otisk": "N121-AAAAB-A", "cislo": "N121-AAAAD-A", "synchronizace": "N121-AAAAJ-A", "cislo20": "N141-AAAAD-A", "krev20": "N141-AAAAB-A",
+		"v2_otisk": "N222-AAAAB-A", "v2_sync": "N222-AAAAC-A", "v2_sync12": "N232-AAAAC-A", "v2_krev20": "N242-AAAAE-A", "v2_otisk20": "N242-AAAAC-A", "v2_cislo": "N222-AAAAD-A"}
 	for k: String in picks:
 		var base: Dictionary = NG.from_code(picks[k])
 		_say("== %s %s (%d osob) – původní validace: %s" % [k, picks[k], (base["persons"] as Array).size(), "OK" if NG.validate(base).is_empty() else str(NG.validate(base))])
@@ -56,6 +57,13 @@ func _ready() -> void:
 					var tmp = fa["map"][cul]
 					fa["map"][cul] = fa["map"][alt]
 					fa["map"][alt] = tmp
+					done = true
+				elif fa["t"] == "sync":
+					for sp: Array in fa["spans"]:
+						sp[0] = alt if sp[0] == cul else (cul if sp[0] == alt else sp[0])
+					done = true
+				elif fa["t"] == "key_hold" and fa["person"] in [cul, alt]:
+					fa["person"] = alt if fa["person"] == cul else cul
 					done = true
 				elif fa["t"] in ["alibi", "holder"] and fa.has("persons") and alt in fa["persons"]:
 					fa["persons"] = (fa["persons"] as Array).map(func(x: String) -> String: return cul if x == alt else x)

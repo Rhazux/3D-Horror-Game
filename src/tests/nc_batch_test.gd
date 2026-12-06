@@ -41,7 +41,7 @@ func _init() -> void:
 		if again.get("evidence", []) != c["evidence"] or again.get("persons", []) != c["persons"]:
 			fails += 1
 			print("KÓD NEREPRODUKUJE ", c["code"])
-		last[rr[0]] = NG.spot_signature(c)
+		last[rr[0]] = NG.history_entry(c, last.get(rr[0], {}))
 		stats["mech"][c["variant"]] = stats["mech"].get(c["variant"], 0) + 1
 		stats["plan"][c["layout"]] = stats["plan"].get(c["layout"], 0) + 1
 		if c.get("fallback", false): stats["fallback"] += 1

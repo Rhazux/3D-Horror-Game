@@ -34,7 +34,7 @@ func _init() -> void:
 				out.append("       " + x)
 			if not same.is_empty() or not errs.is_empty() or not rep:
 				fails += 1
-			hist[str(m)] = sig
+			hist[str(m)] = NG.history_entry(c, hist.get(str(m), {}))
 	out.append("ROZMÍSTĚNÍ: " + ("PASS" if fails == 0 else "FAIL (%d)" % fails))
 	print("\n".join(out))
 	var f := FileAccess.open("user://nc_placement_report.txt", FileAccess.WRITE)

@@ -42,6 +42,8 @@ func open(f) -> void:
 	v.add_child(P.lbl(String(c["title"]).to_upper(), 46, P.INK, "title"))
 	v.add_child(P.rule())
 	v.add_child(P.lbl(c["report"], 24, P.INK, "body", true))
+	if String(c.get("original", "")) != "":
+		v.add_child(P.lbl(String(c["original"]), 21, P.INK_SOFT, "italic", true))
 	v.add_child(P.lbl("PŘEVZATÁ FAKTA", 18, P.RED, "type"))
 	v.add_child(P.lbl(c["known"], 21, P.INK_BLUE, "body", true))
 	v.add_child(P.lbl("PRVNÍ OTÁZKA", 18, P.RED, "type"))

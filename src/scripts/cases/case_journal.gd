@@ -373,6 +373,8 @@ func _page_spis() -> void:
 	vrow.add_child(vcol)
 	_left.add_child(vrow)
 	_left.add_child(_typed(c["report"], 19))
+	if String(c.get("original", "")) != "":
+		_left.add_child(_para(String(c["original"]), 18, INK_SOFT))
 	_left.add_child(_para("Známé od začátku: " + c["known"], 21, INK_SOFT))
 	if f.solved:
 		_left.add_child(_stamp_img("stamp_uzavreno.png", 260))

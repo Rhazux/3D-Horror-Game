@@ -114,12 +114,12 @@ const ORIGINAL := [
 const RELATIONS := [
 	"se ten týden s obětí pohádal{a} kvůli rozpisu služeb",
 	"dlužil{a} oběti větší částku a odkládal{a} splátky",
-	"na n{ho_ni} oběť podala stížnost u vedení pavilonu",
+	"na {nej_ni} oběť podala stížnost u vedení pavilonu",
 	"soupeřil{a} s obětí o místo vedoucího směny",
-	"oběť n{ho_ni} přistihla u skříně s léky a slíbila to nahlásit",
+	"oběť {ho_ji} přistihla u skříně s léky a slíbila to nahlásit",
 	"měl{a} s obětí dlouholetý vztah, který oběť krátce předtím ukončila",
 	"se s obětí přel{a} o přesčasy, které oběť odmítla podepsat",
-	"oběť n{ho_ni} veřejně zesměšnila na poradě",
+	"oběť {ho_ji} veřejně zesměšnila na poradě",
 ]
 
 # ------------------------------------------------------------ místa stop

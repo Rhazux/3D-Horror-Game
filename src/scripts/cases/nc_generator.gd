@@ -116,12 +116,21 @@ static func generate_new(map: int, diff: int, seed_v: int, last_spots: Dictionar
 		if fallback.is_empty():
 			fallback = c
 		var same := spots_same(c, last_spots)
-		if same == 0:
+		# střídání: jiný mechanismus než poslední dva spisy na mapě, jiný důvod znovuotevření
+		# a jiná místnost rozhodujícího podkladu (jen dokud to jde; pokusy jsou v kódu)
+		var stale := 0
+		if c["variant"] in (last_spots.get("_mechs", []) as Array) and attempt < MAX_ATTEMPTS / 2:
+			stale += 1
+		if String(c.get("reason_id", "")) == String(last_spots.get("_reason", "")) and attempt < MAX_ATTEMPTS / 2:
+			stale += 1
+		if decisive_room(c) == String(last_spots.get("_dec_room", "")) and attempt < MAX_ATTEMPTS / 2:
+			stale += 1
+		if same == 0 and stale == 0:
 			c["gen_attempts"] = attempt + 1
 			return c
-		log.append("pokus %d: %d stop na stejném místě jako minule" % [attempt, same])
-		if same < best_same:
-			best_same = same
+		log.append("pokus %d: %d stop na stejném místě, %d opakování příběhu" % [attempt, same, stale])
+		if same + stale < best_same:
+			best_same = same + stale
 			best = c
 	if not best.is_empty():
 		best["repeat_spots"] = best_same
@@ -141,9 +150,27 @@ static func spots_same(c: Dictionary, last: Dictionary) -> int:
 	var n := 0
 	var cur := spot_signature(c)
 	for k: String in cur:
-		if last.has(k) and last[k] == cur[k]:
+		if not k.begins_with("_") and last.has(k) and last[k] == cur[k]:
 			n += 1
 	return n
+
+
+## Záznam do historie mapy: rozmístění stop + poslední mechanismy, důvod a místnost hlavního podkladu.
+static func history_entry(c: Dictionary, prev: Dictionary) -> Dictionary:
+	var sig := spot_signature(c)
+	sig["_mechs"] = ([c["variant"]] + (prev.get("_mechs", []) as Array)).slice(0, 2)
+	sig["_reason"] = c.get("reason_id", "")
+	sig["_dec_room"] = decisive_room(c)
+	return sig
+
+
+## Místnost hlavního (rozhodujícího) podkladu – hlídá se, aby se mezi spisy na mapě měnila.
+static func decisive_room(c: Dictionary) -> String:
+	for id: String in c.get("decisive_ids", []):
+		for e: Dictionary in c["evidence"]:
+			if e["id"] == id:
+				return String(e["room"])
+	return ""
 
 
 static func spot_signature(c: Dictionary) -> Dictionary:
@@ -163,7 +190,7 @@ static func load_history() -> Dictionary:
 
 static func push_history(c: Dictionary) -> void:
 	var h := load_history()
-	h[str(c["map"])] = spot_signature(c)
+	h[str(c["map"])] = history_entry(c, h.get(str(c["map"]), {}))
 	var f := FileAccess.open(HISTORY_PATH, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(h))
@@ -570,6 +597,7 @@ static func _mech_cislo(ctx: Dictionary, culprit: String, alt: String, W: Array,
 	c["links"] = ["Předmět činu nese číslo %d. Výdejní kniha ho v rozhodné době vede pod kódem %s." % [no, pmap[culprit]["code"]],
 		"Seznam služebních kódů přiřazuje kód %s jménu %s." % [pmap[culprit]["code"], pmap[culprit]["name"]],
 		"Dřívější držitel čísla %d (%s) ho vrátil v %s, dávno před činem." % [no, pmap[prev]["name"], tstr(t_prev1)]]
+	c["theory_person"] = alt
 	c["decisive_ids"] = ["vydejka"]
 	c["decisive"] = "Předmět byl evidován na oddělení a nesl jen číslo. Rozhodla kombinace výdejní knihy a seznamu kódů."
 
@@ -762,7 +790,7 @@ static func _finish(ctx: Dictionary, culprit: String, alt: String, W: Array, ite
 	var rel_people: Array = [theory, culprit] + _shuf((c["persons"] as Array).map(func(p: Dictionary) -> String: return p["id"]).filter(func(x: String) -> bool: return x != theory and x != culprit), ctx["key"] + ["vztahy_dalsi"]).slice(0, 1 + rs.randi() % 2)
 	for i in rel_people.size():
 		var rp: Dictionary = pmap[rel_people[i]]
-		rp["relation"] = String(rel_pool[i % rel_pool.size()]).replace("{a}", _g(rp["gender"], "", "a")).replace("{ho_ni}", _g(rp["gender"], "ěho", "i"))
+		rp["relation"] = String(rel_pool[i % rel_pool.size()]).replace("{a}", _g(rp["gender"], "", "a")).replace("{nej_ni}", _g(rp["gender"], "něj", "ni")).replace("{ho_ji}", _g(rp["gender"], "ho", "ji"))
 	var reason: Array = D.REASONS[rs.randi() % D.REASONS.size()]
 	var reason_txt: String = String(reason[1]).replace("{v2}", _gen2(v)).replace("{v}", v["name"]).replace("{a_v}", _g(v["gender"], "", "a")).replace("{a_v2}", _g(v["gender"], "", "a"))
 	var orig: Array = D.ORIGINAL[rs.randi() % D.ORIGINAL.size()]

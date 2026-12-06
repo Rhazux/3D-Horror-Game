@@ -146,7 +146,7 @@ func _ready() -> void:
 	for i in 120:
 		var m := i % 4
 		var cc := NG.generate_new(m, 1 + (i / 4) % 3, 3000 + i, last.get(m, {}), [])
-		last[m] = NG.spot_signature(cc)
+		last[m] = NG.history_entry(cc, last.get(m, {}))
 		if not stat.has(cc["variant"]):
 			continue
 		stat[cc["variant"]][0] += 1

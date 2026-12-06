@@ -80,6 +80,10 @@ func _ready() -> void:
 		for dn: String in file.opened_doors:
 			if level.doors.has(dn):
 				level.doors[dn].locked = false
+		for dn: String in file.door_open:
+			if level.doors.has(dn) and not level.doors[dn].locked:
+				var ang: Variant = file.door_open[dn]
+				level.doors[dn].restore_open(float(ang) if (ang is float or ang is int) else 0.0)
 	_exit_point()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
@@ -559,6 +563,10 @@ func _autosave() -> void:
 	file.player_pos = player.global_position
 	file.player_yaw = player.rotation.y
 	file.last_room = level.room_name_at(player.global_position)
+	file.door_open = {}
+	for dn: String in level.doors:
+		if level.doors[dn].is_open:
+			file.door_open[dn] = level.doors[dn].swing
 	file.save()
 
 

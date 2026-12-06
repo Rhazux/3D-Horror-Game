@@ -83,6 +83,26 @@ func _init() -> void:
 		if e["id"] == "cas" or e["id"] == "kniha_udalosti":
 			e["front"] = "Hodiny se zastavily."
 	broken.append(["fakt není v textu", c4])
+	# dva stejně obhajitelní viníci: zmizí podklad, který jediný rozlišuje (znak / karta / výhled)
+	c4 = G.from_code("S14-AAAAB-A")   # mechanismus „znak“: rozlišuje oděv na snímku
+	c4["evidence"] = (c4["evidence"] as Array).filter(func(e: Dictionary) -> bool:
+		for f: Dictionary in e["facts"]:
+			if f["t"] in ["traits", "trait_req", "card_holder", "card_used", "named"]:
+				return false
+		return true)
+	broken.append(["dva stejně obhajitelní viníci", c4])
+	# nedosažitelná stopa: spoj v plánu vede přes roh (dveře se nepostaví)
+	c4 = base.duplicate(true)
+	var bad_plan: Dictionary = CaseLibrary.plan(c4["layout"]).duplicate(true)
+	var dest: String = c4["truth"]["place"]
+	for lk: Array in bad_plan["links"]:
+		if dest in [lk[0], lk[1]]:
+			var other: String = lk[0] if lk[1] == dest else lk[1]
+			var po: Array = bad_plan["points"][other]
+			bad_plan["points"][dest] = [int(po[0]) + 1, int(po[1]) + 1]
+			break
+	c4["plan_override"] = bad_plan
+	broken.append(["nedosažitelná stopa (spoj přes roh)", c4])
 	for b: Array in broken:
 		var errs := G.validate(b[1])
 		if errs.is_empty():

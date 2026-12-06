@@ -22,6 +22,9 @@ var interact_override: Callable
 var prompt_override := ""
 
 var is_open := false
+## Dveře se otevírají od hráče (ne proti němu) – křídlo ho nikdy nevtlačí do kouta.
+@export var swing_away := false
+var swing := 0.0                 # skutečný úhel otevření (znaménko podle strany hráče)
 var _pivot: Node3D
 var _body: AnimatableBody3D
 var _tween: Tween
@@ -71,13 +74,25 @@ func interact(_player: Node) -> void:
 			_busy = true
 			await get_tree().create_timer(0.7, false).timeout
 			_busy = false
+			_aim_swing(_player)
 			set_open(true)
 		else:
 			GameState.play_3d("door_locked", handle_pos(), -3.0)
 			GameState.show_message(locked_message)
 			locked_attempt.emit()
 		return
+	if not is_open:
+		_aim_swing(_player)
 	set_open(not is_open)
+
+
+func _aim_swing(p: Node) -> void:
+	swing = open_angle
+	if not swing_away or not (p is Node3D):
+		return
+	# zavřené křídlo leží v lokální +X; kladný úhel ho otočí do lokální −Z
+	var side := (global_transform.affine_inverse() * (p as Node3D).global_position).z
+	swing = absf(open_angle) * (1.0 if side > 0.0 else -1.0)
 
 
 func set_open(v: bool, speed: float = 1.0, sound: bool = true) -> void:
@@ -88,12 +103,24 @@ func set_open(v: bool, speed: float = 1.0, sound: bool = true) -> void:
 	if sound:
 		GameState.play_3d("door_open" if v else "door_close", handle_pos(), -4.0, randf_range(0.92, 1.06))
 	_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_tween.tween_property(_pivot, "rotation:y", deg_to_rad(open_angle if v else 0.0), 1.2 / speed)
+	if v and swing == 0.0:
+		swing = open_angle
+	_tween.tween_property(_pivot, "rotation:y", deg_to_rad(swing if v else 0.0), 1.2 / speed)
 	_tween.tween_callback(func() -> void: _busy = false)
 	if v:
 		opened.emit()
 	else:
 		closed.emit()
+
+
+## Obnovení z uložené hry: otevřít okamžitě, bez zvuku a bez signálů (kolize se otočí s křídlem).
+func restore_open(angle := 0.0) -> void:
+	if _tween:
+		_tween.kill()
+	is_open = true
+	_busy = false
+	swing = angle if angle != 0.0 else open_angle
+	_pivot.rotation.y = deg_to_rad(swing)
 
 
 ## Prudké zabouchnutí (hororová událost).

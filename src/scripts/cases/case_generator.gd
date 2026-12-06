@@ -364,6 +364,7 @@ static func build_case(level: int, seed_v: int, attempt: int, ver: int = L.GENER
 				groups.append([without[0]])
 		"cas":
 			var late: String = windows[1 - wi]
+			c["decisive"] = String(c["decisive"]).replace("{late}", late.get_slice(" ", 0))
 			_add(ev, "hlaseni", "doc", "R", "Zápis první hlídky",
 				_fmt(var_["claim"], {"late_start": late.get_slice(" ", 0)}),
 				var_.get("claim_back", "Hlídka připsala: „Hlas jsme poznali. Byl to on.“ Podpis četníka."),
@@ -680,6 +681,10 @@ static func validate(c: Dictionary) -> Array:
 	for e: Dictionary in ev:
 		if not e["room"] in roles:
 			errs.append("%s mimo mapu (%s)" % [e["id"], e["room"]])
+	var plan: Dictionary = _plan_of(c)
+	for lk: Array in plan["links"]:
+		if lk[0] in roles and lk[1] in roles and not _adjacent(plan, lk[0], lk[1]):
+			errs.append("plán: spoj %s–%s nevede mezi sousedními místnostmi" % [lk[0], lk[1]])
 	var reach := reachable_rooms(c)
 	for e: Dictionary in ev:
 		if not reach.has(e["room"]):
@@ -694,8 +699,19 @@ static func validate(c: Dictionary) -> Array:
 
 
 ## Projde mapu od vestibulu, sbírá klíčové předměty v dosažených místnostech.
+static func _plan_of(c: Dictionary) -> Dictionary:
+	return c["plan_override"] if c.has("plan_override") else L.plan(c["layout"])
+
+
+## Spoj vede jen mezi sousedními buňkami mřížky – jinak mapa dveře nepostaví.
+static func _adjacent(plan: Dictionary, a: String, b: String) -> bool:
+	var pa: Array = plan["points"][a]
+	var pb: Array = plan["points"][b]
+	return absi(int(pa[0]) - int(pb[0])) + absi(int(pa[1]) - int(pb[1])) == 1
+
+
 static func reachable_rooms(c: Dictionary) -> Dictionary:
-	var plan: Dictionary = L.plan(c["layout"])
+	var plan: Dictionary = _plan_of(c)
 	var roles: Array = c["roles"]
 	var reach := {"V": true}
 	var items := {}
@@ -707,7 +723,7 @@ static func reachable_rooms(c: Dictionary) -> Dictionary:
 				items[it] = true
 				changed = true
 		for lk: Array in plan["links"]:
-			if not (lk[0] in roles and lk[1] in roles):
+			if not (lk[0] in roles and lk[1] in roles) or not _adjacent(plan, lk[0], lk[1]):
 				continue
 			var need: String = lk[2]
 			if need != "" and not items.has(need):

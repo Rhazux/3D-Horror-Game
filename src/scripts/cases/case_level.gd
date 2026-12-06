@@ -10,6 +10,7 @@ const Evidence := preload("res://scripts/cases/case_evidence.gd")
 const C := 8.25                 # rozměr buňky (místnosti) v metrech
 const DOOR_W := 1.2
 const BACK := 0.13              # odstup zadní strany nábytku od osy zdi
+const DOOR_SWING := 90.0        # otevřené křídlo stojí kolmo ke zdi; jeho místo se počítá do průchodnosti
 
 var case_data: Dictionary
 var room_rects := {}            # role -> Rect2 (x, z)
@@ -22,6 +23,9 @@ var spawn_look := Vector3.ZERO
 var build_log: Array[String] = []
 var _blocked := {}              # role -> Array[Rect2] obsazená půda
 var _surfaces := {}             # role -> Array[Dictionary] {pos, rot, free}
+var _stands := {}               # role -> Array[Array[Rect2]]: místa, odkud hráč na stopu dosáhne (stačí jedno z nich)
+var _pad_extra := {}            # Rect2 -> o kolik je zábor větší než skutečná kolize (pro kontrolu průchodnosti)
+var _placed := {}               # role -> Array[[Rect2, Node3D]]: nábytek, který lze kvůli průchodnosti odebrat
 var _rng := RandomNumberGenerator.new()
 
 
@@ -35,8 +39,8 @@ func build_async(progress: Callable, menu_mode: bool = false) -> void:
 	_fog_built = true
 	var steps := [["Osvětlení a ovzduší", _environment], ["Zdi a podlahy traktu", _case_shell],
 		["Dveře a značení", _case_doors], ["Okna", _case_windows], ["Světla", _case_lights],
-		["Vybavení místností", _case_furnish], ["Orientační body pavilonu", _case_landmarks], ["Rozmístění stop", _case_evidence], ["Zařízení místností", _case_dress], ["Drobnosti na stolech", _case_tabletop],
-		["Nepořádek a stopy času", _case_clutter], ["Detaily", _case_decals], ["Vybavení stěn a stropů", _case_details],
+		["Vybavení místností", _case_furnish], ["Orientační body pavilonu", _case_landmarks], ["Rozmístění stop", _case_evidence], ["Zařízení místností", _case_dress], ["Kontrola průchodnosti", _case_access],
+		["Drobnosti na stolech", _case_tabletop], ["Nepořádek a stopy času", _case_clutter], ["Kontrola průchodnosti", _case_access], ["Detaily", _case_decals], ["Vybavení stěn a stropů", _case_details],
 		["Sloučení geometrie", _case_batch]]
 	for i in steps.size():
 		progress.call(float(i) / steps.size(), steps[i][0])
@@ -124,6 +128,8 @@ func _case_shell() -> void:
 		room_doors[r] = []
 		_blocked[r] = []
 		_access[r] = []
+		_stands[r] = []
+		_placed[r] = []
 		_surfaces[r] = []
 		var center := Vector3(rect.get_center().x, 0, rect.get_center().y)
 		var f := Geo.solid_box(self, Vector3(C, 0.1, C), center + Vector3(0, -0.05, 0), _floor_mat(r))
@@ -189,6 +195,14 @@ func _edge(r: String, cell: Vector2i, d: Vector2i, other: String) -> void:
 		var dp := Vector3(mid.x, 0, mid.y)
 		room_doors[r].append(dp)
 		room_doors[other].append(dp)
+		# otevřené křídlo (podle strany hráče do jedné či druhé místnosti) – pro kontrolu průchodnosti
+		var hinge := dp + (Vector3(-0.535, 0, 0) if along_x else Vector3(0, 0, -0.535))
+		var leaf_a := Rect2(hinge.x - 0.06, hinge.z, 0.12, 1.12) if along_x else Rect2(hinge.x, hinge.z - 0.06, 1.12, 0.12)
+		var leaf_b := Rect2(hinge.x - 0.06, hinge.z - 1.12, 0.12, 1.12) if along_x else Rect2(hinge.x - 1.12, hinge.z - 0.06, 1.12, 0.12)
+		for rr: String in [r, other]:
+			for lf: Rect2 in [leaf_a, leaf_b]:
+				if (room_rects[rr] as Rect2).intersects(lf):
+					_blocked[rr].append(lf)
 		_door_record.append([dp, along_x, lk, neg, pos])
 	elif exterior and r != "V":
 		window_positions.append(Vector3(mid.x, 1.6, mid.y))
@@ -213,10 +227,11 @@ func _case_doors() -> void:
 		var dname := "%s_%s" % [lk[0], lk[1]]
 		var hd: HingedDoor
 		if along_x:
-			hd = _door(dname, dp + Vector3(-0.535, 0, 0), 0, 90 if i % 2 == 0 else -90, locked, need, msg)
+			hd = _door(dname, dp + Vector3(-0.535, 0, 0), 0, DOOR_SWING if i % 2 == 0 else -DOOR_SWING, locked, need, msg)
 		else:
-			hd = _door(dname, dp + Vector3(0, 0, -0.535), -90, -90 if i % 2 == 0 else 90, locked, need, msg)
+			hd = _door(dname, dp + Vector3(0, 0, -0.535), -90, -DOOR_SWING if i % 2 == 0 else DOOR_SWING, locked, need, msg)
 		hd.consume_key = false
+		hd.swing_away = true
 		# cedule nad dveřmi z obou stran: název místnosti, do které dveře vedou
 		var neg: String = rec[3]
 		var pos: String = rec[4]
@@ -290,7 +305,7 @@ func _free(role: String, rect: Rect2) -> bool:
 	for b: Rect2 in _access[role]:
 		if b.intersects(rect):
 			return false
-	# průchod u dveří (1,5 m do místnosti)
+	# průchod u dveří (1,1 m do místnosti) a pás podél zdi, kam se křídlo otevírá
 	for dp: Vector3 in room_doors[role]:
 		if Rect2(dp.x - 1.1, dp.z - 1.1, 2.2, 2.2).intersects(rect):
 			return false
@@ -355,6 +370,7 @@ func _against_wall(role: String, model: String, side: int, t: float, surface := 
 		return null
 	_blocked[role].append(fp)
 	var n := Props.spawn(self, model, pos, rot)
+	_placed[role].append([fp, n, model])
 	if surface:
 		_add_surface(role, model, pos, rot, n)
 	return n
@@ -435,7 +451,9 @@ func _center(role: String, model: String, offset: Vector2, rot: float, surface :
 	if not _free(role, fp):
 		return null
 	_blocked[role].append(fp)
+	_pad_extra[fp] = 0.23
 	var n := Props.spawn(self, model, pos, rot)
+	_placed[role].append([fp, n, model])
 	if surface:
 		_add_surface(role, model, pos, rot, n)
 	return n
@@ -478,10 +496,27 @@ func _add_surface(role: String, model: String, pos: Vector3, rot: float, n: Node
 						lz = z
 						lx = x
 		var p := pos + basis * Vector3(lx, h + 0.002, lz)
-		_surfaces[role].append({"pos": p, "rot": rot + _rng.randf_range(-8.0, 8.0), "free": true, "model": model})
 		# před deskou musí zůstat místo, odkud na ni hráč dosáhne
 		var front := pos + basis * Vector3(lx, 0, sz.z * 0.5 + 0.45)
+		if model != "reception_counter":
+			var fr := Rect2(front.x - 0.4, front.z - 0.4, 0.8, 0.8)
+			var own: Rect2 = _blocked[role][-1] if not _blocked[role].is_empty() else Rect2()
+			var taken: bool = not (room_rects[role] as Rect2).grow(-0.1).encloses(fr)
+			for b: Rect2 in _blocked[role]:
+				if b != own and b.intersects(fr):
+					taken = true
+					break
+			if taken:
+				continue   # k desce se nedá přistoupit – zůstane jen jako vybavení
+		_surfaces[role].append({"pos": p, "rot": rot + _rng.randf_range(-8.0, 8.0), "free": true, "model": model, "node": n})
 		_access[role].append(Rect2(front.x - 0.4, front.z - 0.4, 0.8, 0.8))
+		if model == "reception_counter":
+			# pult (do L) je přístupný z několika stran – stačí kterákoli
+			var cf := _footprint(model, pos, rot, 0.0)
+			_stands[role].append([Rect2(cf.get_center().x - 0.4, cf.end.y + 0.15, 0.8, 0.6), Rect2(cf.get_center().x - 0.4, cf.position.y - 0.75, 0.8, 0.6),
+				Rect2(cf.position.x - 0.75, cf.get_center().y - 0.4, 0.6, 0.8), Rect2(cf.end.x + 0.15, cf.get_center().y - 0.4, 0.6, 0.8)])
+		else:
+			_stands[role].append([Rect2(front.x - 0.4, front.z - 0.4, 0.8, 0.8), n])
 
 
 ## Povrch pro stopu – když v místnosti chybí, přidá se malý stolek.
@@ -489,13 +524,19 @@ func take_surface(role: String) -> Dictionary:
 	for s: Dictionary in _surfaces[role]:
 		if s["free"]:
 			s["free"] = false
+			s["keep"] = true
 			return s
-	for tries in 40:
+	for tries in 60:
 		var side := tries % 4
-		if _against_wall(role, ["sideboard", "table_dining", "desk"][tries % 3], side, _rng.randf_range(0.15, 0.85), true) != null:
+		if _against_wall(role, ["sideboard", "table_dining", "desk", "table_low"][tries % 4], side, _rng.randf_range(0.05, 0.95), true) != null:
 			return take_surface(role)
-	build_log.append("V místnosti %s chybí místo na stopu." % role)
+	# u zdí není místo: volně stojící stolek v prostoru místnosti
 	var rect: Rect2 = room_rects[role]
+	for tries in 60:
+		var off := Vector2(_rng.randf_range(-rect.size.x * 0.5 + 1.2, rect.size.x * 0.5 - 1.2), _rng.randf_range(-rect.size.y * 0.5 + 1.2, rect.size.y * 0.5 - 1.2))
+		if _center(role, ["table_low", "table_dining"][tries % 2], off, [0.0, 90.0][(tries / 2) % 2], true) != null:
+			return take_surface(role)
+	build_log.append("Nedosažitelné: v místnosti %s chybí místo na stopu." % role)
 	return {"pos": Vector3(rect.get_center().x, 0.02, rect.get_center().y + 1.5), "rot": 0.0, "free": false}
 
 
@@ -610,15 +651,17 @@ func _case_tabletop() -> void:
 				"photo":
 					Props.spawn(self, "photo_frame", p + Vector3(0, 0.12, 0), rot + 180.0, false, {}, Vector3(-12, 0, 0))
 			sfc["free"] = false
+			sfc["keep"] = true
 
 
 ## Místo ohledání podle rodiny případu (fotopokoj, dílna, kaple, salon, trakt, redakce).
 func _furnish_scene(r: String, fam: String) -> void:
 	match fam:
 		"prazdne_misto":
-			for z in [-1.8, -0.6, 0.6]:
-				_center(r, "chair_row", Vector2(-1.2, z), 0.0)
-				_center(r, "chair_row", Vector2(1.6, z), 0.0)
+			# dva bloky lavic se středovou uličkou (1,3 m) a uličkami u zdí
+			for z in [-1.9, -0.5, 0.9]:
+				_center(r, "chair_row", Vector2(-1.75, z), 0.0)
+				_center(r, "chair_row", Vector2(1.75, z), 0.0)
 			_against_wall(r, "crucifix", 0, 0.5)
 			_against_wall(r, "sideboard", 1, 0.2, true)
 		"hlas_po_zaviraci_dobe":
@@ -654,12 +697,18 @@ func _sight_setup(r: String) -> void:
 	var mid := seat.lerp(target, 0.55)
 	# odstranit blokace, které by kolidovaly (sedačka svědka má přednost)
 	_blocked[r].append(Rect2(seat.x - 0.4, seat.z - 0.4, 0.8, 0.8))
+	var ring := []
+	for d: Vector2 in [Vector2(0.85, 0), Vector2(-0.85, 0), Vector2(0, 0.85), Vector2(0, -0.85)]:
+		ring.append(Rect2(seat.x + d.x - 0.3, seat.z + d.y - 0.3, 0.6, 0.6))
+	_stands[r].append(ring)
 	Props.spawn(self, "chair", seat, rad_to_deg(atan2(dir.x, dir.z)))
 	var screen_rot := rad_to_deg(atan2(dir.x, dir.z))
 	if case_data.get("blocker", "") == "column":
 		# sloup kůru: neprůhledný, s kolizí, od podlahy ke stropu
 		_column(mid, 0.32)
-		_blocked[r].append(Rect2(mid.x - 0.55, mid.z - 0.55, 1.1, 1.1))
+		var crect := Rect2(mid.x - 0.55, mid.z - 0.55, 1.1, 1.1)
+		_blocked[r].append(crect)
+		_pad_extra[crect] = 0.2
 	else:
 		Props.spawn(self, "folding_screen", mid, screen_rot)
 		_blocked[r].append(_footprint("folding_screen", mid, screen_rot, 0.2))
@@ -667,6 +716,173 @@ func _sight_setup(r: String) -> void:
 	seat_eye = Transform3D(Basis.looking_at(dir, Vector3.UP), seat + Vector3(0, 1.18, 0))
 	# výklenek označí stará lampa na stojanu a stopy po nábytku
 	Geo.decal(self, "decal_scuff.png", target + Vector3(0, 0.01, 0), Vector3(1.4, 0.4, 1.4))
+
+
+# ================================================================ průchodnost
+## Ověří, že se hráč od dveří dostane ke každé stopě a pracovní ploše. Kde ne,
+## odebere nejbližší ozdobný kus nábytku (nikdy ne ten, na kterém leží stopa).
+func _case_access() -> void:
+	for r: String in case_data["roles"]:
+		var removed := 0
+		for pass_i in 40:
+			var bad := _unreachable(r)
+			if bad.is_empty():
+				break
+			var target: Vector2 = (bad[0] as Array)[0].get_center()
+			var best := -1
+			# deska bez stopy, ke které se nedá přistoupit, se raději odebere celá
+			var owner: Variant = (bad[0] as Array)[-1]
+			if owner is Node3D and is_instance_valid(owner) and not _holds_something(r, owner):
+				for i in _placed[r].size():
+					if _placed[r][i][1] == owner:
+						best = i
+				_stands[r].erase(bad[0])
+				if best < 0:
+					continue
+			var best_d := INF
+			for i in (_placed[r].size() if best < 0 else 0):
+				var it: Array = _placed[r][i]
+				if not is_instance_valid(it[1]) or _holds_something(r, it[1]) or it[2] in KEEP_MODELS:
+					continue
+				var d: float = (it[0] as Rect2).get_center().distance_to(target)
+				if d < best_d:
+					best_d = d
+					best = i
+			if best < 0:
+				break
+			var it2: Array = _placed[r][best]
+			_blocked[r].erase(it2[0])
+			for sfc: Dictionary in _surfaces[r].duplicate():
+				if sfc.get("node") == it2[1]:
+					_surfaces[r].erase(sfc)
+			(it2[1] as Node3D).queue_free()
+			_placed[r].remove_at(best)
+			removed += 1
+		if removed > 0:
+			build_log.append("Průchodnost %s: odebráno %d kusů nábytku" % [r, removed])
+		if not _unreachable(r).is_empty():
+			_raster_dump = OS.get_environment("RASTER_DEBUG") != ""
+			_unreachable(r)
+			_raster_dump = false
+			push_warning("Nedosažitelné místo v %s: %s (místnost %s)" % [r, str(_unreachable(r)), room_rects[r]])
+			build_log.append("Nedosažitelné místo v %s" % r)
+
+
+const KEEP_MODELS := ["reception_counter", "exam_table"]
+var _raster_dump := false
+
+
+func _holds_something(r: String, n: Node3D) -> bool:
+	for sfc: Dictionary in _surfaces[r]:
+		if sfc.get("node") == n and sfc.get("keep", false):
+			return true
+	return false
+
+
+## Seznam míst (skupin obdélníků), na která se z dveří místnosti nedá dojít.
+func _unreachable(r: String) -> Array:
+	var g := 0.2
+	var rect: Rect2 = room_rects[r]
+	var inner := rect.grow(-0.4)
+	var stand_rects := {}
+	for grp: Array in _stands[r]:
+		for sr: Variant in grp:
+			if sr is Rect2:
+				stand_rects[sr] = true
+	var blockers := []
+	for b: Rect2 in _blocked[r]:
+		if not stand_rects.has(b):
+			blockers.append(b.grow(0.28 - float(_pad_extra.get(b, 0.0))))
+	var nx := int(inner.size.x / g) + 1
+	var nz := int(inner.size.y / g) + 1
+	var free := PackedByteArray()
+	free.resize(nx * nz)
+	for zi in nz:
+		for xi in nx:
+			var pt := inner.position + Vector2(xi * g, zi * g)
+			var ok := 1
+			for b: Rect2 in blockers:
+				if b.has_point(pt):
+					ok = 0
+					break
+			free[zi * nx + xi] = ok
+	var seen := PackedByteArray()
+	seen.resize(nx * nz)
+	var queue: Array[int] = []
+	for dp: Vector3 in room_doors[r]:
+		for zi in nz:
+			for xi in nx:
+				var pt := inner.position + Vector2(xi * g, zi * g)
+				if free[zi * nx + xi] == 1 and pt.distance_to(Vector2(dp.x, dp.z)) < 0.75:
+					seen[zi * nx + xi] = 1
+					queue.append(zi * nx + xi)
+	if r == "V":
+		var sp := Vector2(spawn.origin.x, spawn.origin.z)
+		var si := Vector2i(roundi((sp.x - inner.position.x) / g), roundi((sp.y - inner.position.y) / g))
+		if si.x >= 0 and si.y >= 0 and si.x < nx and si.y < nz:
+			seen[si.y * nx + si.x] = 1
+			queue.append(si.y * nx + si.x)
+	var qi := 0
+	while qi < queue.size():
+		var c := queue[qi]
+		qi += 1
+		var cx := c % nx
+		var cz := c / nx
+		for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var x := cx + d.x
+			var z := cz + d.y
+			if x < 0 or z < 0 or x >= nx or z >= nz:
+				continue
+			var k := z * nx + x
+			if free[k] == 1 and seen[k] == 0:
+				seen[k] = 1
+				queue.append(k)
+	if _raster_dump:
+		var txt := ""
+		for zi in nz:
+			var row := ""
+			for xi in nx:
+				var pt := inner.position + Vector2(xi * g, zi * g)
+				var ch := "#" if free[zi * nx + xi] == 0 else ("o" if seen[zi * nx + xi] == 1 else ".")
+				for grp: Array in _stands[r]:
+					for sr: Variant in grp:
+						if sr is Rect2 and sr.has_point(pt):
+							ch = "S" if ch != "#" else "X"
+				row += ch
+			txt += row + "\n"
+		print("RASTER %s\n%s" % [r, txt])
+		for dp: Vector3 in room_doors[r]:
+			print("dveře ", dp)
+	var bad := []
+	for grp: Array in _stands[r]:
+		var ok := false
+		for sr: Variant in grp:
+			if not sr is Rect2:
+				continue
+			for zi in nz:
+				for xi in nx:
+					if seen[zi * nx + xi] == 1 and sr.has_point(inner.position + Vector2(xi * g, zi * g)):
+						ok = true
+						break
+				if ok:
+					break
+			if ok:
+				break
+		if not ok:
+			if _raster_dump:
+				for sr: Variant in grp:
+					if sr is Rect2:
+						var inside := 0
+						var seen_n := 0
+						for zi in nz:
+							for xi in nx:
+								if sr.has_point(inner.position + Vector2(xi * g, zi * g)):
+									print("   buňka x%d z%d free %d seen %d" % [xi, zi, free[zi * nx + xi], seen[zi * nx + xi]])
+									inside += 1
+									seen_n += int(seen[zi * nx + xi])
+						print("stání %s: buněk %d, dosažených %d" % [sr, inside, seen_n])
+			bad.append(grp)
+	return bad
 
 
 # ================================================================ orientační body
@@ -884,17 +1100,6 @@ func _choir(r: String) -> void:
 		Geo.box(self, Vector3(0.05, 0.9, 0.05), pos + b * Vector3(w * 0.5 - 0.1, 0.89, d * 0.45), Mats.dark_metal(), Vector3(0, rot, 0))
 		_blocked[r].append(fp.grow(0.1))
 		break
-	# dva sloupy podél lodi (mimo průchody)
-	var placed := 0
-	for tries in 30:
-		if placed >= 2:
-			break
-		var p := Vector3(_rng.randf_range(rect.position.x + 1.4, rect.end.x - 1.4), 0, _rng.randf_range(rect.position.y + 1.4, rect.end.y - 1.4))
-		var fp := Rect2(p.x - 0.5, p.z - 0.5, 1.0, 1.0)
-		if _free(r, fp.grow(0.4)):
-			_column(p, 0.26)
-			_blocked[r].append(fp)
-			placed += 1
 
 
 # ================================================================ stopy
@@ -921,6 +1126,10 @@ func _case_evidence() -> void:
 					var rc: Rect2 = room_rects[role]
 					sp = Vector3(rc.get_center().x + 1.2, 0, rc.end.y - 1.1)
 				node.position = sp
+				var ring := []
+				for d: Vector2 in [Vector2(0.75, 0), Vector2(-0.75, 0), Vector2(0, 0.75), Vector2(0, -0.75)]:
+					ring.append(Rect2(sp.x + d.x - 0.3, sp.z + d.y - 0.3, 0.6, 0.6))
+				_stands[role].append(ring)
 			"seat":
 				node.position = seat_eye.origin - Vector3(0, 1.18, 0)
 			_:
@@ -990,6 +1199,7 @@ func _wall_spot(role: String, w: float, d: float, wall_mounted := false) -> Arra
 			if not wall_mounted:
 				_blocked[role].append(fp)
 			_blocked[role].append(front)
+			_stands[role].append([front])
 			return [pos, rot]
 	push_warning("Málo místa u zdi v %s" % role)
 	build_log.append("Málo místa u zdi v %s" % role)
@@ -1005,11 +1215,13 @@ func _case_clutter() -> void:
 			var p := _floor_spot(r, [0.6, 1.9, 0.9, 0.8, 0.5, 0.5][kind])
 			if p == Vector3.INF:
 				continue   # místo se nenašlo – raději nic, než aby se kusy prolínaly
+			var size: float = [0.6, 1.9, 0.9, 0.8, 0.5, 0.5][kind]
+			var cl: Node3D = null
 			match kind:
 				0:
-					Props.spawn(self, "cardboard_box", p, _rng.randf_range(0, 360))
+					cl = Props.spawn(self, "cardboard_box", p, _rng.randf_range(0, 360))
 				1:
-					Props.spawn(self, "chair", p + Vector3(0, 0.28, 0), _rng.randf_range(0, 360), true, {}, Vector3(-90, 0, 0))
+					cl = Props.spawn(self, "chair", p + Vector3(0, 0.28, 0), _rng.randf_range(0, 360), true, {}, Vector3(-90, 0, 0))
 				2:
 					Props.spawn(self, "debris_pile", p, _rng.randf_range(0, 360), false)
 				3:
@@ -1018,7 +1230,9 @@ func _case_clutter() -> void:
 					for k in 3:
 						Geo.paper(self, p + Vector3(_rng.randf_range(-0.25, 0.25), 0.004 + k * 0.002, _rng.randf_range(-0.25, 0.25)), _rng.randf_range(0, 360), ["paper_a.png", "paper_b.png"][k % 2], 0.22)
 				_:
-					Props.spawn(self, "trash_bin", p, _rng.randf_range(0, 360))
+					cl = Props.spawn(self, "trash_bin", p, _rng.randf_range(0, 360))
+			if cl != null:
+				_placed[r].append([Rect2(p.x - size * 0.5, p.z - size * 0.5, size, size), cl, "nepořádek"])
 
 
 ## Vypínače, zásuvky, hasicí přístroje, nástěnky, mřížky, hlásiče, skvrny – stejný

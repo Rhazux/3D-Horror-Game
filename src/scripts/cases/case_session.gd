@@ -3,6 +3,7 @@ extends RefCounted
 ## Předávka mezi menu a scénou případu + archiv spisů (rozpracované i uzavřené).
 
 const ARCHIVE_PATH := "user://case_archive.json"
+static var archive_path := ARCHIVE_PATH      # testy mohou přesměrovat (simulace chyby zápisu)
 const CaseFileScript := preload("res://scripts/cases/case_file.gd")
 
 static var pending_case: Dictionary = {}     # nový přijatý spis
@@ -11,15 +12,15 @@ static var gen_log: Array = []               # diagnostika generátoru pro vývo
 
 
 static func archive() -> Array:
-	if not FileAccess.file_exists(ARCHIVE_PATH):
+	if not FileAccess.file_exists(archive_path):
 		return []
-	var f := FileAccess.open(ARCHIVE_PATH, FileAccess.READ)
+	var f := FileAccess.open(archive_path, FileAccess.READ)
 	var d: Variant = JSON.parse_string(f.get_as_text())
 	return d if d is Array else []
 
 
 static func _write(a: Array) -> bool:
-	var f := FileAccess.open(ARCHIVE_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(archive_path, FileAccess.WRITE)
 	if f == null:
 		return false
 	f.store_string(JSON.stringify(a))

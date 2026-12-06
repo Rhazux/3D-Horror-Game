@@ -25,6 +25,7 @@ var _result: CaseResult
 var _pending_scare := ""
 var _last_role := ""
 var report: Dictionary = {}     # diagnostika pro testy
+var leave_scene := true         # testy: po odložení spisu nepřepínat scénu
 
 
 func _ready() -> void:
@@ -187,7 +188,21 @@ func _walk_benchmark() -> void:
 			route.append([file.room_name(r), centers[r]])
 	var start_role := level.role_at(player.global_position)
 	visit.call(visit, start_role if start_role != "" else "V")
+	var moment := func(rec: Callable, name: String, action: Callable) -> void:
+		action.call()
+		var first := -1.0
+		var worst := 0.0
+		for k in 12:
+			await get_tree().process_frame
+			var d := get_tree().root.get_process_delta_time() * 1000.0
+			rec.call("rozhraní", name)
+			if k == 0:
+				first = d
+			worst = maxf(worst, d)
+		Benchmark.moments.append([name, first, worst])
 	var journal := func(rec: Callable) -> void:
+		await moment.call(rec, "první otevření deníku", func() -> void: desk.open_desk("journal", ""))
+		desk.close_desk()
 		for tab: Array in desk.TABS:
 			desk.open_desk("journal", "")
 			desk._tab = tab[0]
@@ -199,7 +214,24 @@ func _walk_benchmark() -> void:
 			for k in 10:
 				await get_tree().process_frame
 				rec.call("deník", "zavřeno")
-	await Benchmark.walk(get_tree(), player, route, "prochazka", "spis " + String(file.c.get("code", "")), journal)
+	var ui_end := func(rec: Callable) -> void:
+		await journal.call(rec)
+		await moment.call(rec, "první otevření terminálu (protokol)", func() -> void: desk.open_desk("protocol", ""))
+		desk.close_desk()
+		await moment.call(rec, "rozhodnutí u venkovních dveří", func() -> void: _exit_dialog.open(file))
+		_exit_dialog.hide()
+		await moment.call(rec, "otevření výsledku", func() -> void:
+			_result.show_result(file.grade(), {"title": file.c["title"], "code": file.c.get("code", "")}))
+		_result.hide()
+		var holder := {}
+		await moment.call(rec, "návrat do výběru pavilonu", func() -> void:
+			var mm: Node = load("res://scenes/main_menu.tscn").instantiate()
+			holder["m"] = mm
+			get_tree().root.add_child(mm)
+			mm._open_cases("new"))
+		if holder.has("m"):
+			holder["m"].queue_free()
+	await Benchmark.walk(get_tree(), player, route, "prochazka", "spis " + String(file.c.get("code", "")), ui_end)
 
 
 func _benchmark() -> void:
@@ -299,6 +331,8 @@ func _on_exit_choice(act: String) -> void:
 ## Odevzdání protokolu: vyhodnotit, zapsat výsledek do archivu a teprve potom smazat rozehranou pozici.
 func _submit() -> void:
 	_autosave()
+	if not file.result.is_empty():
+		return   # dvojí odevzdání
 	var r: Dictionary = file.submit()
 	var d: Dictionary = file.to_dict()
 	var ok: bool = CaseSession.archive_put(d, "uzavřený", r)
@@ -306,8 +340,13 @@ func _submit() -> void:
 	if ok:
 		CaseFileScript.clear_save()
 	else:
+		# zápis selhal: pozice zůstane ve stavu před odevzdáním, aby šlo odevzdat znovu
+		var keep_r: Dictionary = file.result
+		file.result = {}
+		file.solved = false
 		file.save()
-		note = "Výsledek se nepodařilo zapsat do archivu. Rozehraná pozice zůstala uložená – zkus to znovu po návratu do hry."
+		file.result = keep_r
+		note = "Výsledek se nepodařilo zapsat do archivu. Rozehraná pozice zůstala uložená (před odevzdáním) – po novém spuštění můžeš protokol odevzdat znovu."
 	report["submitted"] = r
 	report["archive_ok"] = ok
 	var attempt_no := 0
@@ -427,7 +466,21 @@ func _prewarm() -> void:
 		desk._redraw()
 		await get_tree().process_frame
 	desk._tab = keep
+	for t2 in ["lab", "zaver"]:
+		desk.mode = "terminal"
+		desk._tab = t2
+		desk._redraw()
+		await get_tree().process_frame
+	desk.mode = "journal"
+	desk._tab = keep
 	desk.hide()
+	# rozhodnutí u dveří a obrazovka výsledku (písma, styly) – za načítací obrazovkou, nic se neukládá
+	_exit_dialog.open(file)
+	await get_tree().process_frame
+	_exit_dialog.hide()
+	_result.show_result(file.grade(), {"title": file.c["title"]})
+	await get_tree().process_frame
+	_result.hide()
 	cam.queue_free()
 	player.cam.current = true
 
@@ -558,8 +611,8 @@ func _caption_show(source: String, text: String) -> void:
 
 
 func _autosave() -> void:
-	if file == null or player == null:
-		return
+	if file == null or player == null or not file.result.is_empty():
+		return   # odevzdaný spis se už neukládá (pozice se po zápisu do archivu maže)
 	file.player_pos = player.global_position
 	file.player_yaw = player.rotation.y
 	file.last_room = level.room_name_at(player.global_position)
@@ -572,8 +625,9 @@ func _autosave() -> void:
 
 func _shelve() -> void:
 	_autosave()
-	CaseSession.archive_put(file.to_dict(), "rozpracovaný")
-	GameState.change_scene("res://scenes/main_menu.tscn")
+	report["shelved"] = CaseSession.archive_put(file.to_dict(), "rozpracovaný")
+	if leave_scene:
+		GameState.change_scene("res://scenes/main_menu.tscn")
 
 
 func _finished(action: String) -> void:

@@ -20,6 +20,8 @@ var pickup_nodes := {}          # id předmětu -> Pickup
 var seat_target := Vector3.ZERO
 var seat_eye := Transform3D.IDENTITY
 var spawn_look := Vector3.ZERO
+var landmark_eye := Vector3.INF   # záběr na poznávací znak pavilonu (karta obtížnosti, snímky)
+var landmark_focus := Vector3.ZERO
 var build_log: Array[String] = []
 var _blocked := {}              # role -> Array[Rect2] obsazená půda
 var _surfaces := {}             # role -> Array[Dictionary] {pos, rot, free}
@@ -964,6 +966,8 @@ func _glass_partition(r: String) -> void:
 		Geo.box(self, Vector3(0.04, 0.9, 0.05), Vector3(fp.get_center().x + x, 1.56, z), Mats.chrome())
 	Geo.box(self, Vector3(w + 0.04, 0.05, 0.06), Vector3(fp.get_center().x, 2.0, z), Mats.chrome())
 	Geo.label(self, "PŘÍJEM PACIENTŮ", Vector3(fp.get_center().x, 2.16, z + 0.03), Vector3.ZERO, 52)
+	landmark_focus = Vector3(fp.get_center().x, 1.3, z)
+	landmark_eye = Vector3(fp.get_center().x + 1.6, 1.65, minf(z + 3.6, rect.end.y - 0.6))
 
 
 ## Telefonní ústředna: skříň s polem zdířek, šňůry a cedulka.
@@ -995,6 +999,8 @@ func _switchboard(r: String) -> void:
 		m.look_at_from_position(mid, bpt, Vector3.UP if absf((bpt - a).normalized().y) < 0.95 else Vector3.RIGHT)
 		m.rotate_object_local(Vector3.RIGHT, PI * 0.5)
 	Geo.label(self, "ÚSTŘEDNA", pos - fwd * 0.09 + Vector3(0, 2.07, 0), Vector3(0, rot, 0), 60)
+	landmark_focus = pos + Vector3(0, 1.3, 0)
+	landmark_eye = pos + fwd * 3.0 + right * 1.3 + Vector3(0, 1.65, 0)
 	Geo.collider(self, Vector3(1.6, 2.0, 0.5), pos + Vector3(0, 1.0, 0), Vector3(0, rot, 0))
 	_add_access(r, pos + fwd * 0.75)
 
@@ -1040,6 +1046,8 @@ func _handover_window(r: String) -> void:
 	Geo.box(self, Vector3(1.4, 0.04, 0.42), pos + Vector3(0, 0.97, 0), Mats.wood(), Vector3(0, rot, 0))
 	Geo.box(self, Vector3(1.26, 0.92, 0.04), wall + Vector3(0, 1.45, 0) - fwd * 0.05, Mats.dark_metal(), Vector3(0, rot, 0), false)
 	Geo.label(self, "VÝDEJ · PŘÍJEM ZÁSILEK", wall + Vector3(0, 2.3, 0) + fwd * 0.07, Vector3(0, rot, 0), 46)
+	landmark_focus = pos + Vector3(0, 1.3, 0)
+	landmark_eye = pos + fwd * 3.2 + b * Vector3(1.4, 0, 0) + Vector3(0, 1.65, 0)
 	Geo.collider(self, Vector3(1.5, 2.5, 0.45), pos + Vector3(0, 1.25, 0), Vector3(0, rot, 0))
 	_add_access(r, pos + fwd * 0.7)
 
@@ -1099,6 +1107,8 @@ func _choir(r: String) -> void:
 		Geo.collider(self, Vector3(w, 0.44, d), pos + Vector3(0, 0.22, 0), Vector3(0, rot, 0))
 		Geo.box(self, Vector3(0.05, 0.9, 0.05), pos + b * Vector3(w * 0.5 - 0.1, 0.89, d * 0.45), Mats.dark_metal(), Vector3(0, rot, 0))
 		_blocked[r].append(fp.grow(0.1))
+		landmark_focus = pos + Vector3(0, 0.9, 0)
+		landmark_eye = pos + b * Vector3(-1.9, 0, 3.6) + Vector3(0, 1.75, 0)
 		break
 
 

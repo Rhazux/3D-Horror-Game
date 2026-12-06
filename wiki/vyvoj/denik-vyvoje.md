@@ -9,6 +9,16 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+## 2026-12-06 (večer) – v0.10-beta „dohratelná detektivka“
+
+- **Konec hry přepracován**: terminál už neprozradí příběh, jen ukládá koncept protokolu. Odchod venkovními dveřmi s volbou Zůstat / Upravit protokol / Odložit na později / Odevzdat a odejít. Viz [Závěrečný protokol](../systemy/zaverecny-protokol.md).
+- **Vyhodnocení po otázkách** ve 4 stavech s konkrétními podklady, rozhodujícími stopami (s místností a úryvkem) a rekonstrukcí. Krev sama osobu nedoloží; alternativní platné kombinace se uznávají.
+- **Archiv pokusů**: stejný kód = nový pokus, výsledek se ukládá a jde znovu otevřít; zápis před smazáním pozice.
+- **4 pavilony × 2 půdorysy** (generátor v4), 4 nové varianty, poznávací znaky ve 3D, karty obtížností se snímky. Kódy v3 se otevírají beze změny.
+- **Hratelnost ověřená chůzí**: playtest už neteleportuje. Našel a opravilo se: dveře, které hráče vtlačily do kouta (teď se otevírají od hráče), půdorys s kaplí sousedící jen přes roh, uličky zablokované lavicemi a křídlem dveří, stopa na podlaze pod krabicí, když chyběla deska, desky bez přístupu. Nová **kontrola průchodnosti** při stavbě mapy.
+- Otevřené dveře se po načtení obnoví otevřené (i úhel).
+- Wiki: [návod pro hráče](../hra/navod-pro-hrace.md), [rozuzlení (spoiler)](../hra/pribehy-spoiler.md), [testovací protokol](../technika/testovaci-protokol.md), [slepý test](../technika/slepy-test.md), [předání v0.10](predani-v0-10.md).
+
 ## 2026-12-06 – plynulost, bohatší místnosti, wiki
 
 - **Sekání vyřešeno u kořene:** fyzika tiká podle obnovovací frekvence displeje, kamera je interpolovaná, shadery a deník se zahřejí za načítací obrazovkou. Viz [Výkon a optimalizace](../technika/vykon.md).

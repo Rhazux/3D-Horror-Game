@@ -237,6 +237,12 @@ func hint(level: int) -> String:
 	hints_used += 1
 	var need := _next_need()
 	var e: Dictionary = need.get("e", {})
+	# varianta s vlastními stupni nápovědy (otázka → oblast → konkrétní dvojice),
+	# jakmile má hráč základní podklady (soupis, ohledání, poslední záznam oběti)
+	var staged: Array = c.get("hints", [])
+	var basics := has("soupis") and has("ohledani") and has("diktafon")
+	if staged.size() >= 3 and basics:
+		return String(staged[clampi(level, 1, 3) - 1])
 	match level:
 		1:
 			return need.get("q", "Mluví všechny tvé podklady o stejné chvíli?")

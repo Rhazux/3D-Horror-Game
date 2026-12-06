@@ -39,14 +39,14 @@
 | Žánr | Detektivní horor z pohledu první osoby |
 | Počet hráčů | Jeden hráč |
 | Cílová platforma | PC – Windows |
-| Stav projektu | v0.9.1-beta |
+| Stav projektu | v0.10-beta |
 | Licence | MIT |
 
 ## Popis hry
 
-**Převzetí spisu.** V menu zvolíš **Nový případ** a jednu ze čtyř obtížností: Začátečník, Vyšetřovatel, Specialista nebo Expert. Obtížnost určuje počet podezřelých, místností a zavádějících stop. Ve spisové složce dostaneš oběť, hlášení služby, důvod, proč se spis otevírá znovu, a otevřenou otázku.
+**Převzetí spisu.** V menu zvolíš **Nový případ** a jeden ze čtyř pavilonů nemocnice – každý je jedna obtížnost: Příjmový pavilon (Začátečník), Provozní křídlo (Vyšetřovatel), Zásobovací trakt (Specialista) a Hudební pavilon (Expert). Karta ukazuje snímek pavilonu, typický půdorys, počet podezřelých, místností a zavádějících stop. Ve spisové složce dostaneš oběť, hlášení služby, důvod, proč se spis otevírá znovu, a otevřenou otázku.
 
-**Vyšetřování v nemocnici.** Budova má jednu ze čtyř dispozic a místnosti zařízené podle konkrétního případu. S baterkou prohledáváš recepci, místo činu, sesternu, laboratoř a podle obtížnosti i archiv, technické zázemí a konzultační sál. Obracíš listy, pouštíš záznamy, odebíráš vzorky a sedáš si na místo svědka, abys ověřil, co odtud mohl vidět. Přes služební linku vyslýcháš pamětníky a předkládáš jim nalezené podklady.
+**Vyšetřování v nemocnici.** Každý pavilon má dva půdorysy a vlastní poznávací znaky (skleněná přepážka a výstava, telefonní ústředna, výdejní okno a značené trasy, kůr a lavice) a místnosti zařízené podle konkrétního případu. S baterkou prohledáváš recepci, místo činu, sesternu, laboratoř a podle obtížnosti i archiv, technické zázemí a konzultační sál. Obracíš listy, pouštíš záznamy, odebíráš vzorky a sedáš si na místo svědka, abys ověřil, co odtud mohl vidět. Přes služební linku vyslýcháš pamětníky a předkládáš jim nalezené podklady.
 
 **Vyšetřovací deník (klávesa J).** Kožená kniha se záložkami:
 - *Spis*: oběť, hlášení, otevřená otázka a třístupňová nápověda.
@@ -54,9 +54,9 @@
 - *Důkazy*: karty s ikonami, filtr podle místností, razítko NOVÉ, list k obrácení a vlastní poznámka.
 - *Časová osa*, *Souvislosti* a *Výslech*.
 
-**Závěr.** Na zeleném CRT terminálu v laboratoři porovnáš vzorky s kartotékou a podepíšeš závěrečný protokol: kdo, kde, v jakém intervalu a o jaký spor šlo. Závěr musí být doložený aspoň dvěma podklady z různých pramenů. Hra ho hodnotí jen podle toho, co jsi opravdu našel.
+**Závěr.** Na zeleném CRT terminálu v laboratoři porovnáš vzorky s kartotékou a průběžně vyplňuješ koncept závěrečného protokolu: kdo, kde, v jakém intervalu a o jaký spor šlo, s přiloženými podklady. Nic se zatím nevyhodnocuje. Protokol odevzdáš u **venkovních dveří vestibulu** (nebo spis odložíš na později). Každá ze čtyř otázek dostane stav *Správně doloženo*, *Správně, chybí opora*, *Chybný závěr* nebo *Bez odpovědi* s vysvětlením podle skutečných podkladů – včetně toho, které jsi přehlédl a kde ležely. Pak následuje rekonstrukce noci.
 
-**Každý spis jiný.** Knihovna má 6 dramatických rodin × 2 dějové varianty, 4 dispozice budovy a 4 obtížnosti. Generátor každý spis před vydáním sám vyřeší jen z dohledatelných stop a přijme ho, jen když vychází jediné řešení. Zároveň hlídá, aby se po sobě neopakovaly podobné případy. Každý spis má kód (např. `S33-AAAAZ-A`), podle kterého jde zahrát znovu. **Archiv spisů** drží odložené i uzavřené spisy.
+**Každý spis jiný.** Knihovna má 6 dramatických rodin a 16 dějových variant, 4 pavilony po 2 půdorysech. Generátor každý spis před vydáním sám vyřeší jen z dohledatelných stop a přijme ho, jen když vychází jediné řešení. Zároveň hlídá, aby se po sobě neopakovaly podobné případy. Každý spis má kód (např. `S14-AAAAB-A`), podle kterého jde zahrát znovu; kódy ze starších verzí se otevírají stejně jako dřív. **Archiv spisů** drží každý pokus zvlášť – i výsledek protokolu, který jde kdykoli znovu otevřít.
 
 | | |
 |---|---|

@@ -38,12 +38,15 @@ func _ready() -> void:
 	fl.shadow_enabled = true
 	cam.add_child(fl)
 	var shots := [["00_spawn", level.spawn.origin + Vector3(0, 1.6, 0), level.spawn_look]]
-	for r: String in level.room_rects:
+	if level.landmark_eye != Vector3.INF:
+		shots.append(["00_landmark", level.landmark_eye, level.landmark_focus])
+	var only_lm := "--landmark-only" in OS.get_cmdline_user_args()
+	for r: String in ([] if only_lm else level.room_rects.keys()):
 		var rect: Rect2 = level.room_rects[r]
 		var ctr := Vector3(rect.get_center().x, 0.9, rect.get_center().y)
 		shots.append([r + "_a", Vector3(rect.position.x + 0.5, 1.65, rect.position.y + 0.5), ctr])
 		shots.append([r + "_b", Vector3(rect.end.x - 0.5, 1.65, rect.end.y - 0.5), ctr])
-	for id: String in level.evidence_nodes:
+	for id: String in ([] if only_lm else level.evidence_nodes.keys()):
 		var n: Node3D = level.evidence_nodes[id]
 		var p := n.global_position
 		shots.append(["ev_" + id, p + Vector3(0.0, 0.9, 0.0) + n.global_basis.z * 0.9, p + Vector3(0, 0.05, 0)])

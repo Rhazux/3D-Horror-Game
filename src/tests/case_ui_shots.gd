@@ -29,8 +29,11 @@ func _ready() -> void:
 	await _shot("01_menu")
 	menu._open_cases("new")
 	await get_tree().create_timer(1.0).timeout
-	await _shot("02_obtiznost")
 	var cm: CaseMenu = menu._cases
+	for lv in 4:
+		cm._level = lv
+		cm.show_difficulty()
+		await _shot("02_obtiznost_%d" % lv)
 	cm._level = 1
 	cm.show_difficulty()
 	cm._confirm_level()
@@ -68,12 +71,50 @@ func _ready() -> void:
 		game.desk._redraw()
 		await _shot("05_denik_" + t)
 	game.desk.close_desk()
+	# koncept protokolu: osoba správně, místo chybně, čas prázdný, spor správně
+	var t0: Dictionary = c["truth"]
+	game.file.set_draft("who", t0["person"])
+	game.file.set_draft("place", "O" if t0["place"] == "S" else "S")
+	game.file.set_draft("dispute", t0["dispute"])
+	for e: Dictionary in game.file.known_for_solver().slice(0, 5):
+		game.file.toggle_support(e["id"])
 	game._open("terminal")
 	for t in ["lab", "zaver"]:
 		game.desk._tab = t
 		game.desk._redraw()
 		await _shot("07_terminal_" + t)
 	game.desk.close_desk()
+	game.request_exit()
+	await get_tree().create_timer(0.5).timeout
+	await _shot("10_odchod")
+	game._exit_dialog._set_confirm(true)
+	await _shot("10b_odchod_potvrzeni")
+	game._exit_dialog._choose("submit")
+	await get_tree().create_timer(0.5).timeout
+	await _shot("11_vysledek_SPOILER")
+	for b in game._result.find_children("*", "Button", true, false):
+		if (b as Button).text.begins_with("Rozhodující"):
+			(b as Button).pressed.emit()
+			break
+	await get_tree().create_timer(0.2).timeout
+	game._result._scroll.scroll_vertical = 420
+	await _shot("11b_vysledek_podklady_SPOILER")
+	game.queue_free()
+	get_tree().paused = false
+	await get_tree().process_frame
+	var menu2: Node = load("res://scenes/main_menu.tscn").instantiate()
+	get_tree().root.add_child(menu2)
+	await get_tree().create_timer(4.0).timeout
+	menu2._open_cases("archive")
+	await get_tree().create_timer(1.0).timeout
+	await _shot("12_archiv")
+	var top: Dictionary = CaseSession.archive()[0]
+	menu2._cases._show_result(top)
+	await get_tree().create_timer(0.5).timeout
+	await _shot("13_archiv_vysledek_SPOILER")
+	print("DONE")
+	get_tree().quit()
+	return
 	game._open("phone")
 	game.desk._person = known[0]["id"]
 	game.desk._redraw()

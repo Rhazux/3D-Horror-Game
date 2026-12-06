@@ -26,7 +26,7 @@ Rozevřená kožená kniha (NinePatch kůže), dvě stránky (čistá a linkovan
 
 ## CRT terminál
 
-Stejný soubor kreslí zelený terminál (`_draw_crt`): porovnání vzorků s kartotékou (zvuky `keypad_ok` / `keypad_err`), závěrečný protokol (výběr kdo / kde / kdy / proč, zaškrtnutí podkladů `[X]`) a podpis.
+Stejný soubor kreslí zelený terminál (`_draw_crt`): porovnání vzorků s kartotékou (zvuky `keypad_ok` / `keypad_err`), koncept závěrečného protokolu (výběr kdo / kde / kdy / proč, zaškrtnutí podkladů `[X]`, stav „vyplněno N ze 4“). Od v0.10 se tu nic nepodepisuje ani nevyhodnocuje – protokol se odevzdává u venkovních dveří, viz [Závěrečný protokol](zaverecny-protokol.md).
 
 ## Technické poznámky
 

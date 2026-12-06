@@ -71,6 +71,9 @@ static func run(tree: SceneTree, player: Node3D, stops: Array, label: String, ex
 ## Realistická procházka: hráč jde rychlostí chůze místnost po místnosti přes dveře, v každé se
 ## rozhlédne, nakonec otevře deník na všech záložkách. Zapisuje každý zásek (snímek > 25 ms)
 ## s místem a činností, protože právě záseky hráč vnímá jako „sekání“, ne průměrné FPS.
+static var moments: Array = []   # [název, první snímek ms, nejhorší z 12 snímků ms]
+
+
 static func walk(tree: SceneTree, player: Node3D, route: Array, label: String, extra := "", journal: Callable = Callable()) -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	player.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -131,6 +134,10 @@ static func walk(tree: SceneTree, player: Node3D, route: Array, label: String, e
 		n, ms[n / 2], ms[int(n * 0.95)], ms[int(n * 0.99)], ms[mini(n - 1, int(n * 0.999))],
 		ms.filter(func(x: float) -> bool: return x > 25.0).size(), ms.filter(func(x: float) -> bool: return x > 50.0).size(),
 		ms[n - 1], 1000.0 * n / total]
+	if not moments.is_empty():
+		txt += "okamžiky rozhraní (první snímek / nejhorší z 12 snímků):\n"
+		for m: Array in moments:
+			txt += "  %-34s %6.1f ms / %6.1f ms\n" % [m[0], m[1], m[2]]
 	txt += "záseky (> 25 ms):\n" + "\n".join(spikes) + "\n"
 	var f := FileAccess.open("user://benchmark_%s.txt" % label, FileAccess.WRITE)
 	f.store_string(txt)

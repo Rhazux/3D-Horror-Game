@@ -9,8 +9,8 @@ aliases: [Save, Archiv]
 
 | Soubor (`user://`) | Obsah | Kdo zapisuje |
 |---|---|---|
-| `case_save.json` | rozehraný spis: nalezené stopy, přečtené, analýzy, výslechy, souvislosti, poznámky, razítka, nápovědy, pokusy, otevřené dveře, poloha a natočení hráče, herní čas | `case_file.gd` (schéma 1), automaticky každých 20 s |
-| `case_archive.json` | odložené a uzavřené spisy: kód, obtížnost, stav, datum, počet nalezených podkladů, poznámky | `case_session.gd → archive_put` |
+| `case_save.json` | rozehraný spis: nalezené stopy, přečtené, analýzy, výslechy, souvislosti, poznámky, razítka, nápovědy, **koncept protokolu (`draft`)**, **číslo pokusu (`run_id`)**, odemčené a **otevřené dveře s úhlem křídla (`door_open`)**, poloha a natočení hráče, herní čas | `case_file.gd` (schéma 1), automaticky každých 20 s a po zavření deníku |
+| `case_archive.json` | pokusy: kód, číslo pokusu, obtížnost, stav, datum, počet podkladů, poznámky, u uzavřených **celý výsledek protokolu** | `case_session.gd → archive_put` |
 | `case_history.json` | podpisy posledních spisů pro hlídání podobnosti | `case_generator.gd` |
 | `settings.cfg` | nastavení obrazu, zvuku, přístupnosti | `game_state.gd` |
 
@@ -18,8 +18,15 @@ aliases: [Save, Archiv]
 
 Od verze 0.9 má projekt vlastní složku `%APPDATA%\Odlozene-spisy\` (`use_custom_user_dir`). `GameState._migrate_user_data()` při prvním spuštění zkopíruje soubory ze staré složky `Godot/app_userdata/Explore Abandoned Hospital`, pokud v nové ještě nejsou.
 
+## Archiv pokusů (v0.10)
+
+- Každé hraní spisu má `run_id`. Stejný kód hraný znovu je **nový pokus** s vlastním záznamem (`attempt_no`), starší výsledek se nepřepíše.
+- Při odevzdání se výsledek nejdřív zapíše a ověří zpětným čtením; teprve pak se maže `case_save.json`. Když zápis selže, pozice zůstane ve stavu před odevzdáním a hráč dostane zprávu.
+- Záznamy ze starších verzí (bez `run_id` a bez výsledku) zůstávají beze změny; archiv u nich píše, že podrobný protokol se tehdy neukládal. Rozpracovaný starý záznam se při obnovení spáruje přes `legacy-<kód>`.
+- Uzavřené pokusy se nemažou, rozpracovaných se drží 30 nejnovějších.
+
 ## Pokračovat
 
-Menu ukáže **Pokračovat**, když existuje `case_save.json`. Obnova vrátí inventář, odebere sebrané předměty, odemkne otevřené dveře a postaví hráče na uložené místo (nebo nejbližší volné, viz `_near_free`).
+Menu ukáže **Pokračovat**, když existuje `case_save.json`. Obnova vrátí inventář, odebere sebrané předměty, odemkne odemčené dveře, **otevřené dveře znovu otevře** (i s kolizí křídla, stejným směrem) a postaví hráče na uložené místo (nebo nejbližší volné, viz `_near_free`). Uložené místo je vždy tam, kam hráč došel, takže nemůže být za zámkem.
 
-Related: [Generátor a řešič případů](generator-a-resic.md), [Architektura kódu](../technika/architektura.md)
+Related: [Závěrečný protokol](zaverecny-protokol.md), [Generátor a řešič případů](generator-a-resic.md), [Architektura kódu](../technika/architektura.md)

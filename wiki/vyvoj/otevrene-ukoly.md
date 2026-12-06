@@ -10,7 +10,10 @@ aliases: [TODO]
 - [x] Ověřit plynulost po úpravách z 6. 12. na autorově notebooku – nejhorší zásek ze 100 ms na 28 ms, viz [Výkon a optimalizace](../technika/vykon.md).
 - [ ] Ověřit v reálném hraní na 144Hz displeji, že pohyb kamery už neposkakuje (měření procházkou to nezachytí, protože hráče posouvá mimo fyziku).
 - [ ] Test se slabší grafikou: jak nízko sjede automatické rozlišení.
-- [ ] Testy s hráči pro hypotézy (10 lidí), viz [ideový plán](../../01-ideovy-plan/README.md).
+- [ ] Testy s hráči pro hypotézy (10 lidí), viz [ideový plán](../../01-ideovy-plan/README.md). Začít [slepým testem](../technika/slepy-test.md).
+- [ ] v0.10: spustit Windows build a měření na PC s RTX 5070 Ti / Ryzen 7 9800X3D (zatím neproběhlo).
+- [ ] v0.10: drobná prolnutí z auditu (3,6 cm výstava × cedule, 2,7 cm plechovka na ponku, 1,9 cm skříňky × rostlina).
+- [ ] v0.10: odhad délky hraní nahradit změřeným časem z hráčských testů.
 - [ ] Menší otvory na spojích některých modelů (hasicí přístroj, stojan na infuze, dveře) – ověřit, jestli jsou ve hře vidět.
 - [ ] Zvážit Jolt Physics: rychlejší fyzika, ale v testu průchodu se jeden předmět nedal zaměřit. Zatím zůstává GodotPhysics.
 

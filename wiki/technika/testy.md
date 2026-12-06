@@ -11,8 +11,9 @@ Testy jsou v `src/tests/` a běží bez okna (`godot --headless`). Snímkové te
 
 | Test | Spuštění | Co ověřuje |
 |---|---|---|
-| Generátor | `godot --headless -s res://tests/case_generator_test.gd` | stovky spisů: jediné řešení, dosažitelnost, rozmanitost, kódy |
-| Průchod spisem | `godot --headless res://tests/case_playtest.tscn -- --level=0..3 --cases=N` | skutečné hraní: hráč dojde ke každé stopě, zamíří paprskem, odemkne dveře, porovná vzorky, podepíše závěr; uloží a obnoví hru |
+| Generátor | `godot --headless -s res://tests/case_generator_test.gd` | 256 spisů: jediné řešení, dosažitelnost, rozmanitost, kódy v3 i v4; 9 záměrně pokažených spisů (mj. karta za vlastními dveřmi, dva stejně obhajitelní viníci, nedosažitelná stopa přes roh) |
+| Průchod spisem | `godot --headless --fixed-fps 60 res://tests/case_playtest.tscn -- --codes=K1,K2… \| --level=0..3 --cases=N [--teleport] [--navdump]` | **skutečná chůze** (A* po podlaze, simulované klávesy, žádný teleport): každá stopa, klíče, zamčené dveře, laboratoř, linka, uložení a obnova v půli (poloha, stopy, otevřené dveře), koncept protokolu, smíšený protokol, chybějící opora, krev bez opory, alternativní kombinace, obvinění nevinného, venkovní dveře (Esc, opakované E, Upravit, dvojí odevzdání), výsledek a archiv |
+| Protokol a archiv | `godot --headless --fixed-fps 60 res://tests/case_flow_test.tscn` | prázdné odevzdání, Zůstat, odložení a obnovení po „restartu“, stejný kód dvakrát, starý záznam beze změny, selhání zápisu archivu, 3× hra ↔ menu bez úniku uzlů |
 | Smoke | `res://tests/case_smoke.tscn` | rychlé postavení spisu |
 | Snímky UI | `res://tests/case_ui_shots.tscn -- --out=DIR --fast` | menu, složka, deník (všechny záložky), terminál, výslech |
 | Prohlídka mapy | `res://tests/case_tour.tscn -- --code=KÓD --out=DIR` | snímek každé místnosti a každé stopy |
@@ -20,6 +21,8 @@ Testy jsou v `src/tests/` a běží bez okna (`godot --headless`). Snímkové te
 | Normály modelů | `python3 tests/glb_normals_audit.py assets/models` | díly naruby, otevřené hrany |
 | Model sheet | `res://tests/model_sheet.tscn -- --dir=glb --only=a,b` | snímky modelů zepředu a zezadu |
 
-Kontrolní spisy pro prolínání: `S13-AAAAM-A`, `S23-AAADL-A`, `S33-AAAAZ-A`, `S43-AAAA9-A`.
+Kontrolní spisy v0.10 (všech 8 půdorysů): `S14-AAAAB-A`, `S14-AAAAC-A`, `S24-AAAAB-A`, `S24-AAAAC-A`, `S34-AAAAB-A`, `S34-AAAAE-A`, `S44-AAAAB-A`, `S44-AAAAC-A`. Výsledky jsou v [testovacím protokolu](testovaci-protokol.md).
+
+Zkratky, které testy používají: laboratoř, výslech a hodnocení protokolu volají přímo funkce spisu (`lab_compare`, `ask`, `evaluate`) místo klikání v okně; tlačítka u východu se mačkají voláním `_choose`. Pohyb po mapě, míření a stisk E jsou skutečné.
 
 Related: [Generátor a řešič případů](../systemy/generator-a-resic.md), [3D modely z Blenderu](../grafika-a-zvuk/modely-blender.md)

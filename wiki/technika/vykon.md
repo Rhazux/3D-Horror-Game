@@ -41,6 +41,7 @@ Měření procházkou na RTX 4060 Laptop ukázalo medián 5,7 ms (≈170 FPS) a 
 
 | Datum | Stroj | Medián | p99 | Záseky > 25 ms |
 |---|---|---|---|---|
-| 6. 12. 2026 (před úpravami) | RTX 4060 Laptop, 1600×900, vše zapnuto | 5,68 ms | 7,93 ms | 3 (start 77 ms, vestibul 77 ms, deník 100 ms) |
+| 6. 12. 2026 (před úpravami) | RTX 4060 Laptop, 1600×900, vše zapnuto | 5,68 ms | 7,93 ms | 3, nejhorší 100 ms (deník), 77 ms (vestibul) |
+| 6. 12. 2026 (v0.9.1, větší a plnější místnosti) | stejný | 5,71 ms | 8,24 ms | během chůze 1 (28 ms), deník 28 ms, nic nad 50 ms |
 
 Related: [Osvětlení a materiály](../grafika-a-zvuk/osvetleni-a-materialy.md), [Stavba mapy spisu](../systemy/stavba-mapy.md), [Testy a kontroly](testy.md)

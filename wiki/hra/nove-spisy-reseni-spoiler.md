@@ -7,6 +7,31 @@ aliases: [Řešení N kódů, Autorské řešení]
 
 # Nové spisy – autorská řešení (SPOILER)
 
+## 0.12 – doporučené kódy (pravidla v2)
+
+### N222-AAAAB-A – otisk, který změní teorii (Provozní pavilon, Spojovací chodba, Vyšetřovatel, 8 jmen)
+
+- Převzato: čas 22.32–22.42, místo činu Zasedací sál. Ptá se: **kdo** a **čím**.
+- Řešení: **Zdeňka Nedvědová**, **telefonní sluchátko**.
+- Teorie: dva lidé bez alibi (Wagnerová, Nedvědová). Výdejka ukazuje, že si klíč vzala **Taťána Wagnerová** ve 20.21 a kolonka „vráceno“ je prázdná. Otisk O-01 na pouzdře klíče se shoduje s její kartou. Navíc se s obětí ten týden pohádala.
+- Obrat: list o vrácení (Provozní archiv, za opisem) ukazuje, že klíč vrátila ve 21.20. Sešit vrátnice (laboratoř, za kartou) ukazuje, že ve 22.25 si klíč z tabule vzala **Zdeňka Nedvědová**. Otisk je z odpolední práce.
+- Minimum: ohledání (zamčené dveře, zámek celý), protokol o předmětu, sešit vrátnice. Jiná platná cesta: vrácení + sešit.
+
+### N322-AAABE-A – poctivá oprava času (Zásobovací pavilon, Předávací síň, Vyšetřovatel, 8 jmen)
+
+- Převzato: čas 22.04–22.14, místo činu Předávací síň. Ptá se: **kdo**, **čím** a **jak jdou hodiny kamery proti recepci**.
+- Řešení: **Petr Vacek**, **hasák z dílny**, kamera jde o **4 min 52 s napřed**.
+- Teorie: na nesrovnaném záznamu recepce sedí v okamžiku útoku (kamera 22.14.06) u pultu Vacek, takže vypadá, že má alibi. Šuškalo se o Libuši Peškové.
+- Obrat: dvojí zabzučení ústředny je na kameře ve 21.54.32 a na recepci ve 21.49.40. Provozní kniha rozvodny dokládá, že taková událost byla jediná. Útok je tedy na recepci ve 22.09.14, kdy u pultu seděla Pešková. Jednotlivé výpadky (22.31.34 a 22.20.14) jsou dva různé, srovnání podle nich je chyba.
+
+### N422-AAABD-A – krev v jiném pavilonu (Hudební pavilon, Chodba za kůrem, Vyšetřovatel, 8 jmen)
+
+- Převzato: čas 21.34–21.44, místo činu Zkušebna. Ptá se: **kdo** a **čím**.
+- Řešení: **Jiří Šťastný**, **kovový stojan na infuze**.
+- Cizí kapky krve ve zkušebně (pod stolem u zdi) mají čitelné znaky A · 17. Ty sedí na Šťastného i na **Simonu Kalinovou**, která měla s obětí vztah. Kalinová má alibi: samostatný list podpisového archu inventury v Notovém archivu. Krev se s činem spojuje přes ohledání (útočník se pořezal).
+
+## 0.11 – předávací kódy (pravidla v1, beze změny)
+
 > [!WARNING]
 > Hráči nečíst. Návod bez rozuzlení je v [návodu pro hráče](navod-pro-hrace.md).
 

@@ -109,16 +109,30 @@ func _combo(m: int, d: int) -> void:
 	var game: Node = null
 	var loading_text := ""
 	var t := 0.0
+	var leak := ""
+	var frames := 0
 	while t < 90.0:
 		var cs := get_tree().current_scene
 		if cs != null and cs.has_method("open_player"):
 			game = cs
 			if loading_text == "":
 				loading_text = _all_text(cs)
-			if game._ready_done:
+			# každý snímek přechodu: nikde na obrazovce (mimo úvodní desky) nesmí být jméno oběti ani název
+			var vis := _visible_text(cs)
+			var cc: Dictionary = game.file.c if game.file != null else {}
+			if not cc.is_empty():
+				for sp: String in [String(cc["victim"]["name"]).to_lower(), String(cc["title"]).to_lower()]:
+					if vis.to_lower().contains(sp) and leak == "":
+						leak = sp + " [" + _leak_node(cs, sp) + ", snímek %d, ready %s]" % [frames, str(game._ready_done)]
+			frames += 1
+			if game._ready_done and game._intro.visible:
 				break
-		await _wait(0.25)
-		t += 0.25
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	if leak != "":
+		_fail("během přechodu se na obrazovce objevilo: " + leak)
+	else:
+		_say("  přechod: %d snímků zkontrolováno, jméno oběti ani název se před deskami neobjevily" % frames)
 	if game == null or not game._ready_done:
 		_fail("hra se nenačetla")
 		return
@@ -164,6 +178,49 @@ func _all_text(root: Node) -> String:
 	for n in root.find_children("*", "", true, false):
 		if n is Label or n is Button or n is RichTextLabel:
 			parts.append(String(n.text))
+	return "\n".join(parts)
+
+
+## Text, který je opravdu vidět (bez úvodních desek, ty smějí případ ukázat).
+func _leak_node(root: Node, sp: String) -> String:
+	for n in root.find_children("*", "", true, false):
+		if (n is Label or n is Button or n is RichTextLabel) and (n as CanvasItem).is_visible_in_tree() and String(n.text).to_lower().contains(sp):
+			var chain := ""
+			var q: Node = n
+			while q != null and q != root:
+				var sc: Script = q.get_script()
+				chain = (sc.resource_path.get_file() if sc != null else q.get_class()) + ("(skryto)" if (q is CanvasLayer and not q.visible) else "") + "/" + chain
+				q = q.get_parent()
+			return chain + " = " + String(n.text).substr(0, 80).replace("\n", " ")
+	return "?"
+
+
+## Neprůhledná načítací obrazovka (vrstva 95, plné krytí) zakrývá vše pod sebou –
+## hra za ní záměrně zahřívá deník. Jakmile začne mizet (alfa < 1), počítá se vše.
+func _cover_layer(root: Node) -> int:
+	for n in root.find_children("*", "CanvasLayer", true, false):
+		if n is LoadingScreen and n.visible and n.get("_root") != null and float(n._root.modulate.a) >= 0.999:
+			return (n as CanvasLayer).layer
+	return -1000000
+
+
+func _visible_text(root: Node) -> String:
+	var parts := []
+	var cover := _cover_layer(root)
+	for n in root.find_children("*", "", true, false):
+		if (n is Label or n is Button or n is RichTextLabel) and (n as CanvasItem).is_visible_in_tree():
+			var p := n.get_parent()
+			var in_intro := false
+			var lay := 0
+			while p != null:
+				if p is CaseIntro:
+					in_intro = true
+				if p is CanvasLayer:
+					lay = (p as CanvasLayer).layer
+					break
+				p = p.get_parent()
+			if not in_intro and lay >= cover:
+				parts.append(String(n.text))
 	return "\n".join(parts)
 
 

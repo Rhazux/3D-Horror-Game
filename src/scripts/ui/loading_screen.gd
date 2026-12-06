@@ -54,10 +54,27 @@ func _ready() -> void:
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_theme_constant_override("separation", 22)
 	_root.add_child(vb)
+	if String(c.get("type", "")) == "nove":
+		# kam jdu a jak náročnou službu jsem zvolil: fotografie pavilonu a rozsah (nic o případu)
+		var shot := "res://assets/ui/pavilon_%s.jpg" % c.get("pavilion", "")
+		if ResourceLoader.exists(shot):
+			var bg2 := TextureRect.new()
+			bg2.texture = load(shot)
+			bg2.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			bg2.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			bg2.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			bg2.modulate = Color(0.32, 0.3, 0.28, 1.0)
+			_root.add_child(bg2)
+			_root.move_child(bg2, 1)
 	var title := UITheme.title_label(name, 76, Color(0.9, 0.88, 0.82))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(title)
+	if String(c.get("type", "")) == "nove":
+		var dnames := ["Začátečník", "Vyšetřovatel", "Specialista", "Expert"]
+		var sub := UITheme.title_label("%s  ·  %d jmen ve službě" % [dnames[clampi(int(c.get("diff", 0)), 0, 3)], (c.get("persons", []) as Array).size()], 28, Color(0.8, 0.76, 0.68))
+		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		vb.add_child(sub)
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 18)

@@ -9,6 +9,15 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+## 2026-12-06 (pozdě v noci) – v0.12-beta „důkazy mění průběh“
+
+- **Pravidla v2** (`N…2-…`): každý spis má teorii, obrat a ověření. Otisk na klíči ukáže držitele z výdejky, vrácení klíče teorii zboří, předávací sešit nebo kontrola tabule ji nahradí. Staré kódy `N…1-…` zmrazené a bajtově stejné (262 ověřeno).
+- **Dva záznamy** se společnou poznatelnou událostí (ústředna, relé) a otázkou na směr posunu; 53 z 240 spisů, vždy mění závěr.
+- **Krev**: přítomnost × čin. **Příběh**: důvody znovuotevření, původní hypotézy, vztahy; opakovaná mapa = jiný případ.
+- **Deník**: filtr Nové, přečteno až po otevření, návrat z originálu k osobě, poznámky k laboratoři, tři časy na ose. **Výsledek**: co přílohy dokazují, otázka po otázce.
+- **Oddělený profil** `--profil=` / `--data-dir=` pro testy a slepý test; atomický zápis kariéry.
+- Všech 16 kombinací prošlo chůzí až po archiv; Windows export změřen proti 0.11 na RTX 4060 Laptop. Viz [testovací protokol v0.12](../technika/testovaci-protokol-v0-12.md), [předání v0.12](predani-v0-12.md).
+
 ## 2026-12-06 (noc) – v0.11-beta „mapa, obtížnost a důkazy“
 
 - **Nový případ = mapa → obtížnost** (Začátečník 6, Vyšetřovatel 8, Specialista 12, Expert 20 jmen) na všech 4 mapách. Nový generátor (kódy `N…`): časová osa první, čtyři mechanismy (synchronizace dvou záznamů, číslo předmětu, otisk na přenosném předmětu, krev), převzatá fakta podle obtížnosti. Staré kódy `S…` beze změny.

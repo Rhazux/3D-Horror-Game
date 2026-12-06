@@ -60,6 +60,13 @@ func _click(root: Node, needle: String) -> bool:
 			break
 	if b == null:
 		return false
+	var scp := b.get_parent()
+	while scp != null and not scp is ScrollContainer:
+		scp = scp.get_parent()
+	if scp:
+		(scp as ScrollContainer).ensure_control_visible(b)   # hráč posune seznam kolečkem
+		await get_tree().process_frame
+		await get_tree().process_frame
 	var xf := b.get_viewport().get_screen_transform() * b.get_global_transform_with_canvas()
 	var pos: Vector2 = xf * (b.size * 0.5)
 	var mv := InputEventMouseMotion.new()

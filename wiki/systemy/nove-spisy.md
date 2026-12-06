@@ -1,13 +1,19 @@
 ---
 title: Nové spisy (kódy N) – mapa, obtížnost, krev a otisky
 date: 2026-12-06
-tags: [systemy, generator, v0-11]
+tags: [systemy, generator, v0-11, v0-12]
 aliases: [Kódy N, Nový generátor, nc_generator]
 ---
 
 # Nové spisy (kódy N)
 
 Od v0.11 vzniká **Nový případ** novým generátorem (`scripts/cases/nc_generator.gd`, data `nc_data.gd`). Staré spisy (kódy `S…`, generátor v3/v4) zůstaly beze změny – otevřou se stejně a hodnotí stejně (ověřuje `tests/regression_test.tscn`).
+
+## Verze pravidel (v1 a v2)
+
+Kód má tvar `N{mapa}{obtížnost}{verze}-SEMENO-POKUS`. Od v0.12 je `GEN_VERSION = 2`: nový případ z menu dostane kód s verzí `2`. Pravidla v1 jsou **zmrazená** v `nc_gen_v1.gd` + `nc_data_v1.gd`; `NG.from_code` předá kód s verzí `1` jim a `NG.rules_for(c)` vrátí správný generátor i pro hodnocení. Sdílený kód tak po aktualizaci dá stejný případ – ověřuje `tests/nc_v1_codes_test.gd` (262 kódů, SHA-256 celého spisu).
+
+Co v2 mění: otisk s výdejkou, vrácením a nezávislým zápisem; dva záznamy se společnou zvukovou událostí a otázkou na směr posunu; krev v pracovní místnosti viníka jako *přítomnost*; příběhová vrstva (důvod znovuotevření, původní hypotéza, vztahy); pozdní podklady za zamčenými dveřmi; obměna při opakované mapě. Podrobně v [Důkazy a obrat](dukazy-a-obrat.md).
 
 ## Volba a stav
 
@@ -49,10 +55,10 @@ Každá stopa má roli (`role_key`) a dostane místnost a místo z ručně přip
 
 ## Kontrola spisu (`validate`)
 
-Na slepé kopii bez pravdy a alternativy: právě jedno řešení; bez rozhodujícího podkladu zbývají přesně dvě jména; okruh lidí je nutný; neúplná kniha nenese fakta; každé jméno má ve světě vazbu; žádný podklad nejmenuje jen pachatele; jména a časy alibi jsou v textu; jména sedí s kódy, kartami, rozpisem a záznamy; každá stopa je dosažitelná a má vlastní místo. Při selhání omezený počet deterministických pokusů, pak ověřená záloha (podíl záloh se měří, v dávce 240 spisů 0).
+Na slepé kopii bez pravdy a alternativy: právě jedno řešení; bez rozhodujícího podkladu zbývají přesně dvě jména; okruh lidí je nutný; neúplná kniha nenese fakta; každé jméno má ve světě vazbu; žádný podklad nejmenuje jen pachatele; v2 navíc `story_checks` (kdo zbývá po teorii, po obratu a po ověření); jména a časy alibi jsou v textu; jména sedí s kódy, kartami, rozpisem a záznamy; každá stopa je dosažitelná a má vlastní místo. Při selhání omezený počet deterministických pokusů, pak ověřená záloha (podíl záloh se měří, v dávce 240 spisů 0).
 
 ## Kariéra
 
 `career.gd`: profil `user://profile.json` (úroveň, XP, výbava). Odměna se spočítá při odevzdání, uloží k archivnímu pokusu a do profilu se připíše **nejvýš jednou podle `run_id`**. Pád mezi archivem a profilem dorovná `Career.reconcile()` při startu menu. Zápis profilu jde přes dočasný soubor a zálohu `.bak`. Úrovně 0 / 120 / 320 / 650 XP; od úrovně 1 vylepšený přehrávač.
 
-Related: [Generátor a řešič (staré spisy)](generator-a-resic.md), [Vyšetřovací deník](vysetrovaci-denik.md), [Závěrečný protokol](zaverecny-protokol.md), [Autorská řešení (SPOILER)](../hra/nove-spisy-reseni-spoiler.md), [Testovací protokol v0.11](../technika/testovaci-protokol-v0-11.md)
+Related: [Generátor a řešič (staré spisy)](generator-a-resic.md), [Vyšetřovací deník](vysetrovaci-denik.md), [Závěrečný protokol](zaverecny-protokol.md), [Autorská řešení (SPOILER)](../hra/nove-spisy-reseni-spoiler.md), [Testovací protokol v0.11](../technika/testovaci-protokol-v0-11.md), [Testovací protokol v0.12](../technika/testovaci-protokol-v0-12.md), [Důkazy a obrat](dukazy-a-obrat.md)

@@ -31,7 +31,12 @@ var report: Dictionary = {}     # diagnostika pro testy
 var leave_scene := true         # testy: po odložení spisu nepřepínat scénu
 
 
+var _t_scene := 0   # ms od startu scény (měření načítání)
+var _t_ready := 0
+
+
 func _ready() -> void:
+	_t_scene = Time.get_ticks_msec()
 	GameState.reset_run()
 	get_tree().paused = false
 	loading = LoadingScreen.new()
@@ -152,6 +157,7 @@ func _ready() -> void:
 	loading.finish()
 	GameState.timing = true
 	_ready_done = true
+	_t_ready = Time.get_ticks_msec()
 	var lv: Dictionary = CaseLibrary.LEVELS[int(file.c["level"])]
 	if file.is_new():
 		# nový spis: případ se poprvé ukáže až tady, v deskách po vstupu do mapy
@@ -179,7 +185,30 @@ func _ready() -> void:
 
 
 ## Trasa přes všechny místnosti (do hloubky, s návratem přes stejné dveře).
+## Nový spis: nejdřív se změří první otevření úvodních desek, desky se převezmou a teprve pak
+## se chodí (jinak by se měřilo s deskami přes obraz). Průchodů je --passes=N (1. = první po startu).
 func _walk_benchmark() -> void:
+	var intro_ms := [-1.0, 0.0]
+	if file.is_new():
+		var w := 0.0
+		while not _intro.visible and w < 10.0:
+			await get_tree().process_frame
+			w += get_tree().root.get_process_delta_time()
+		for k in 12:
+			await get_tree().process_frame
+			var d := get_tree().root.get_process_delta_time() * 1000.0
+			if k == 0:
+				intro_ms[0] = d
+			intro_ms[1] = maxf(intro_ms[1], d)
+		_intro._take()
+		for k in 5:
+			await get_tree().process_frame
+	if intro_ms[0] >= 0.0:
+		Benchmark.moments.append(["první otevření úvodních desek", intro_ms[0], intro_ms[1]])
+	var passes := 1
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--passes="):
+			passes = maxi(1, int(a.substr(9)))
 	for d: HingedDoor in level.doors.values():
 		d.locked = false
 		d.set_open(true, 20.0, false)
@@ -233,6 +262,34 @@ func _walk_benchmark() -> void:
 				rec.call("deník", "zavřeno")
 	var ui_end := func(rec: Callable) -> void:
 		await journal.call(rec)
+		if file.is_new():
+			# deník s plným okruhem jmen, laboratorní porovnání, dva záznamy vedle sebe
+			for e: Dictionary in file.c["evidence"]:
+				if not e["kind"] in ["terminal", "phone", "intro"]:
+					file.collect(e["id"], e["room"], 0.0)
+			await moment.call(rec, "deník – podezřelí (%d jmen)" % (file.c["persons"] as Array).size(), func() -> void:
+				desk.open_desk("journal", "")
+				desk._tab = "podezreli"
+				desk._redraw())
+			desk.close_desk()
+			var traces: Array = file.found_evidence().filter(func(x: Dictionary) -> bool: return x["kind"] in ["sample", "print"])
+			if not traces.is_empty():
+				file.processed[traces[0]["id"]] = true
+				await moment.call(rec, "laboratoř – porovnání se všemi kartami", func() -> void:
+					desk.open_desk("terminal", "")
+					desk._tab = "lab"
+					desk._trace = traces[0]["id"]
+					for pid: String in file.references(file.trace_kind(traces[0]["id"])):
+						file.lab_compare_ref(traces[0]["id"], pid)
+					desk._redraw())
+				desk.close_desk()
+			var recs: Array = file.found_evidence().filter(func(x: Dictionary) -> bool: return x.has("recording"))
+			if recs.size() >= 2:
+				_player_ui.upgraded = true
+				await moment.call(rec, "přehrávač – dva záznamy vedle sebe", func() -> void:
+					_player_ui.open_player(recs[0]["id"])
+					_player_ui._load_deck(1, recs[1]["id"]))
+				_player_ui.close_player()
 		await moment.call(rec, "první otevření terminálu (protokol)", func() -> void: desk.open_desk("protocol", ""))
 		desk.close_desk()
 		await moment.call(rec, "rozhodnutí u venkovních dveří", func() -> void: _exit_dialog.open(file))
@@ -251,7 +308,8 @@ func _walk_benchmark() -> void:
 			cm.show_difficulty())
 		if holder.has("m"):
 			holder["m"].queue_free()
-	await Benchmark.walk(get_tree(), player, route, "prochazka", "spis " + String(file.c.get("code", "")), ui_end)
+	var extra := "spis %s · načítání %.1f s (scéna → ovládání)" % [String(file.c.get("code", "")), (_t_ready - _t_scene) / 1000.0]
+	await Benchmark.walk(get_tree(), player, route, "prochazka", extra, ui_end, passes)
 
 
 func _benchmark() -> void:

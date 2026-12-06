@@ -24,6 +24,15 @@ Rozevřená kožená kniha (NinePatch kůže), dvě stránky (čistá a linkovan
 | Souvislosti | dva podklady vedle sebe: podporuje / odporuje / nejasné |
 | Výslech | otázky přes služební linku, předložení podkladu |
 
+## Nové spisy: práce s dvaceti jmény (0.11–0.12)
+
+- **Nepřečtené podklady**: počítadlo na záložce Důkazy a filtr **„● Nové“**. Podklad se označí jako přečtený až po otevření karty (klik, nebo zobrazení hned po sebrání). Přepnutí záložky nic neoznačí. Bez vybrané karty ukáže pravá strana seznam novinek s místem nálezu.
+- **Podezřelí**: filtr (všichni / otevření / prověřuji / vyřazení) a seskupení podle oddělení, které odemkne soupis, nebo podle směny, kterou odemkne rozpis. Dále porovnání dvou osob, vrácení všech vyškrtnutých a zachovaná poloha seznamu.
+- **Připnutí**: u osoby je seznam připnutých podkladů s vlastním důvodem. U každého je **Otevřít originál**, odkud se tlačítkem **◀ Zpět k osobě** hráč vrátí ke stejné osobě, filtru a poloze v seznamu. Připnutí je hráčovo spojení a hra ho neověřuje ani z něj nic nevyvozuje.
+- **Stopa (krev, otisk)**: tři stavy: 1) nalezeno, 2) zpracováno (čitelné znaky), 3) porovnáno s N kartami. U každého porovnání je výsledek (shoda / rozpor / málo údajů), tlačítko **Karta** (originál karty vedle stopy) a vlastní poznámka. Dál je vidět místo nálezu a minuta vyšetřování, kdy byla stopa nalezena.
+- **Časová osa** rozlišuje tři časy: kdy se to stalo podle zdroje, jakými hodinami to zdroj měřil (u záznamů „podle hodin kamery – nesrovnané“) a kdy hráč podklad našel. Vlastní hypotézy jdou přidat i smazat.
+- Ověřeno v reálném rozložení s obsahem (`tests/nc_ui_layout.tscn`, expertní spis, 20 jmen, rozpracované vyšetřování) při 1600 × 900 i 1280 × 720 s větším písmem. Tlačítka laboratoře, připnutí, návratu z originálu, poslední přílohy protokolu a odevzdání leží na obrazovce.
+
 ## CRT terminál
 
 Stejný soubor kreslí zelený terminál (`_draw_crt`): porovnání vzorků s kartotékou (zvuky `keypad_ok` / `keypad_err`), koncept závěrečného protokolu (výběr kdo / kde / kdy / proč, zaškrtnutí podkladů `[X]`, stav „vyplněno N ze 4“). Od v0.10 se tu nic nepodepisuje ani nevyhodnocuje – protokol se odevzdává u venkovních dveří, viz [Závěrečný protokol](zaverecny-protokol.md).

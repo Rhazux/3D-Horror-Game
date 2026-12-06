@@ -74,7 +74,7 @@ static func run(tree: SceneTree, player: Node3D, stops: Array, label: String, ex
 static var moments: Array = []   # [název, první snímek ms, nejhorší z 12 snímků ms]
 
 
-static func walk(tree: SceneTree, player: Node3D, route: Array, label: String, extra := "", journal: Callable = Callable()) -> void:
+static func walk(tree: SceneTree, player: Node3D, route: Array, label: String, extra := "", journal: Callable = Callable(), passes := 1) -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	player.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	var vp := tree.root.get_viewport_rid()
@@ -95,28 +95,33 @@ static func walk(tree: SceneTree, player: Node3D, route: Array, label: String, e
 		t += tree.root.get_process_delta_time()
 		rec.call("start", "po načtení")
 	var load_frames := rows.size()
-	for i in range(route.size() - 1):
-		var a: Vector3 = route[i][1]
-		var b: Vector3 = route[i + 1][1]
-		var place: String = route[i + 1][0]
-		var dist := a.distance_to(b)
-		var yaw := atan2(-(b.x - a.x), -(b.z - a.z))
-		var s := 0.0
-		while s < dist:
-			await tree.process_frame
-			var d := tree.root.get_process_delta_time()
-			s += d * 3.2
-			player.global_position = a.lerp(b, minf(s / dist, 1.0))
-			player.rotation.y = lerp_angle(player.rotation.y, yaw, minf(d * 8.0, 1.0))
-			rec.call(place, "chůze")
-		if route[i + 1].size() > 2:   # střed místnosti: rozhlédnout se
-			var st: float = player.rotation.y
-			var u := 0.0
-			while u < 3.0:
+	var pass_ranges := []
+	for pi in passes:
+		var p0 := rows.size()
+		player.global_position = route[0][1]
+		for i in range(route.size() - 1):
+			var a: Vector3 = route[i][1]
+			var b: Vector3 = route[i + 1][1]
+			var place: String = route[i + 1][0]
+			var dist := a.distance_to(b)
+			var yaw := atan2(-(b.x - a.x), -(b.z - a.z))
+			var s := 0.0
+			while s < dist:
 				await tree.process_frame
-				u += tree.root.get_process_delta_time()
-				player.rotation.y = st + TAU * u / 3.0
-				rec.call(place, "rozhlížení")
+				var d := tree.root.get_process_delta_time()
+				s += d * 3.2
+				player.global_position = a.lerp(b, minf(s / dist, 1.0))
+				player.rotation.y = lerp_angle(player.rotation.y, yaw, minf(d * 8.0, 1.0))
+				rec.call("%d. průchod · %s" % [pi + 1, place], "chůze")
+			if route[i + 1].size() > 2:   # střed místnosti: rozhlédnout se
+				var st: float = player.rotation.y
+				var u := 0.0
+				while u < 3.0:
+					await tree.process_frame
+					u += tree.root.get_process_delta_time()
+					player.rotation.y = st + TAU * u / 3.0
+					rec.call("%d. průchod · %s" % [pi + 1, place], "rozhlížení")
+		pass_ranges.append([p0, rows.size()])
 	var walk_frames := rows.size()
 	if journal.is_valid():
 		await journal.call(rec)
@@ -134,6 +139,13 @@ static func walk(tree: SceneTree, player: Node3D, route: Array, label: String, e
 		n, ms[n / 2], ms[int(n * 0.95)], ms[int(n * 0.99)], ms[mini(n - 1, int(n * 0.999))],
 		ms.filter(func(x: float) -> bool: return x > 25.0).size(), ms.filter(func(x: float) -> bool: return x > 50.0).size(),
 		ms[n - 1], 1000.0 * n / total]
+	if passes > 1:
+		for pi in pass_ranges.size():
+			var pm: Array = rows.slice(pass_ranges[pi][0], pass_ranges[pi][1])
+			pm.sort()
+			var pn := pm.size()
+			txt += "  %d. průchod%s: snímků %d | medián %.2f | p95 %.2f | p99 %.2f | max %.1f ms\n" % [pi + 1, " (první po spuštění)" if pi == 0 else " (zahřátý)", pn,
+				pm[pn / 2], pm[int(pn * 0.95)], pm[int(pn * 0.99)], pm[pn - 1]]
 	if not moments.is_empty():
 		txt += "okamžiky rozhraní (první snímek / nejhorší z 12 snímků):\n"
 		for m: Array in moments:

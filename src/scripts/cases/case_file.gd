@@ -620,7 +620,7 @@ func _refute(k: String, ans: String, v: Dictionary) -> String:
 					_gname(ans, "", "a"), answer_text("who", ans), src] + tail
 			"holder":
 				var hn: Array = (v["persons"] as Array).map(func(x: String) -> String: return answer_text("who", x))
-				return "Předmět činu měl%s v rozhodné době podle výdejní knihy a seznamu služebních kódů %s, ne %s." % ["" if hn.size() == 1 else "i", ", ".join(hn), answer_text("who", ans)] + tail
+				return "%s spolu se seznamem služebních kódů ukazuje, že předmět činu měl%s v rozhodné době %s, ne %s." % [src, "" if hn.size() == 1 else "i", ", ".join(hn), answer_text("who", ans)] + tail
 			"blood":
 				return "Krev útočníka (%s) má čitelné znaky %s, které %s podle referenční karty nemá." % [src, " · ".join(v["marks"]), answer_text("who", ans)] + tail
 			"item":

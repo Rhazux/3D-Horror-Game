@@ -722,7 +722,7 @@ static func _mech_krev(ctx: Dictionary, culprit: String, alt: String, W: Array, 
 	pa["claim"] = "Mám obvaz od rána, řízl%s jsem se v dílně." % _g(pa["gender"], "", "a")
 	c["links"] = ["Na místě činu je cizí krev; čitelné znaky %s odpovídají jen dvěma lidem." % " · ".join(cprof.slice(0, 2)),
 		"%s má stejné znaky, ale v rozhodné době doložené alibi (%s)." % [pa["name"], tpl[2].to_lower()],
-		"Útočník se podle ohledání pořezal – krev u dveří nemůže být oběti."]
+		"Útočník se podle ohledání při zápase pořezal – cizí krev na místě činu nepatří oběti a spojuje jeho stopu s činem."]
 	c["decisive_ids"] = ["alibi_krev"]
 	c["decisive"] = "Shoda krevních znaků dokazuje jen původ krve. Dva lidé měli stejné čitelné znaky – rozhodlo alibi."
 	if r.randf() < 0.5:
@@ -771,8 +771,8 @@ static func _finish(ctx: Dictionary, culprit: String, alt: String, W: Array, ite
 	var claims := ["měl%s být tou dobou na recepci" % _g(v["gender"], "", "a"), "odešel%s ze služby už před desátou" % _g(v["gender"], "", "a"),
 		"seděl%s celý večer v ústředně" % _g(v["gender"], "", "a"), "byl%s na obchůzce se svítilnou" % _g(v["gender"], "", "a")]
 	var claim: String = claims[_h(ctx["key"] + ["hlaseni"]) % claims.size()]
-	var intro := "%s, %s. Ve %s našla noční služba v místnosti „%s“ mrtv%s %s, %s. Ve služebním hlášení stojí, že %s." % [
-		M["name"], c["date"], tstr(int(c["found_time"])), rn[c["find_place"]], _g(v["gender"], "ého", "ou"), v["role"], v["name"], claim]
+	var intro := "%s, %s. Ve %s našla noční služba v místnosti „%s“ tělo: %s, %s. Ve služebním hlášení stojí, že %s." % [
+		M["name"], c["date"], tstr(int(c["found_time"])), rn[c["find_place"]], v["name"], v["role"], claim]
 	var known_lines := ["Čas nálezu: %s." % tstr(int(c["found_time"]))]
 	if c["known_facts"].has("window"):
 		known_lines.append("Čas činu úředně doložen: %s (přerušený hovor oběti v ústředně)." % wstr(W))
@@ -838,6 +838,8 @@ static func _loc_f(w: String) -> String:
 			return w.left(-String(pair[0]).length()) + pair[1]
 	if w.ends_with("a"):
 		return w.left(-1) + "ě"
+	if w.ends_with("e"):
+		return w.left(-1) + "i"   # Libuše → Libuši, Marie → Marii
 	return w
 
 

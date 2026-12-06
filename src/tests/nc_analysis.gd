@@ -72,7 +72,7 @@ func _init() -> void:
 		var changes := 0
 		for rr: Array in runs:
 			var c := NG.generate_new(rr[0], rr[1], rr[2], last.get(rr[0], {}), [])
-			last[rr[0]] = NG.spot_signature(c)
+			last[rr[0]] = NG.history_entry(c, last.get(rr[0], {}))
 			var recs := (c["evidence"] as Array).filter(func(e: Dictionary) -> bool: return e.has("recording"))
 			if recs.size() < 2:
 				continue

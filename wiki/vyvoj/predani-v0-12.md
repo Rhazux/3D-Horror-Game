@@ -43,7 +43,7 @@ Zadat přes *Archiv spisů → Otevřít podle kódu*. Autorská řešení: [SPO
 ## Skutečný stav ověření
 
 - **Fyzicky prošlé pavilony**: všechny čtyři, každá z 16 kombinací mapa × obtížnost chůzí po podlaze až po archiv, plus 3 staré kódy. Odpovědi test skládal jen z nalezených podkladů. [Testovací protokol v0.12](../technika/testovaci-protokol-v0-12.md).
-- **Windows**: skutečný export na RTX 4060 Laptop, odděleně od uživatelských dat, 0.11 i 0.12 na stejné trase (4 průchody + 8 běhů střídavě). Medián ~7 ms, p95 ~10 ms, p99 ~12 ms u obou verzí stejně – zdánlivý rozdíl 0,5 ms z první série byl pořadím měření, střídavě se nezopakoval; záseky ~50 ms jen po načtení, při prvním pohledu do místnosti a při prvním otevření velkých seznamů (stejné jako v 0.11).
+- **Windows**: skutečný export na RTX 4060 Laptop, odděleně od uživatelských dat, 0.11 i 0.12 na stejné trase (4 průchody + 8 běhů střídavě). Medián ~7 ms, p95 ~10 ms, p99 ~12 ms u obou verzí stejně – zdánlivý rozdíl 0,5 ms z první série byl pořadím měření, střídavě se nezopakoval; finální build ze ZIPu prošel kontrolním měřením (N222-AAAAB-A medián 6,1 ms, p99 11,5 ms); záseky ~50 ms jen po načtení, při prvním pohledu do místnosti a při prvním otevření velkých seznamů (stejné jako v 0.11).
 - **Neověřeno**: RTX 5070 Ti (neběželo), slepý test s člověkem ([list](../technika/slepy-test.md) – automatické klikání v protokolu je automatická kontrola, ne slepý test).
 - Steam: rozhodnutí je na tobě.
 

@@ -25,7 +25,7 @@ Rozlišuj, co který řádek dokazuje: **menu** = skutečné kliknutí přes nab
 | 8 | Obměna | `nc_variety_test.gd` | Opakovaný vstup na stejnou mapu: každý další spis se liší alespoň ve 3 ze 4 prvků (důvod znovuotevření, první hypotéza, místo klíčového nálezu, typ rozhodujícího důkazu). PASS |
 | 9 | Rozmístění | `nc_placement_test.gd` | Texty stop sedí na skutečné místo („{misto}“), pozdní podklady jen v místnostech za předmětem, žádná přednost první místnosti v seznamu. PASS |
 | 10 | Kariéra a profil | `nc_career_test.tscn`, `data_dir_test.tscn` | Atomický zápis s `.tmp`/`.bak`, dorovnání. Testovací profil `--profil=X` zapisuje jen do `user://profily/X/`, výchozí profil se nezmění (kontrola mtime i obsahu). PASS |
-| 11 | 16 kombinací v menu | `nc_combo_test.tscn` | 112 kliknutí; kontrola **každého snímku** přechodu: v menu ani při načítání (ani v mizejícím načítání) není jméno oběti, viníka, čas ani mechanismus. Desky až v hotové scéně. 16 × PASS |
+| 11 | 16 kombinací v menu | `nc_combo_test.tscn` | 112 kliknutí; kontrola **každého snímku** přechodu: v menu ani při načítání (ani v mizejícím načítání) není jméno oběti, viníka, čas ani mechanismus. Desky až v hotové scéně. 16 × PASS (opakováno s finálním buildem). Při opakování test nejdřív hlásil jméno oběti v deníku, který hra záměrně zahřívá **za neprůhlednou** načítací obrazovkou; snímek té chvíle ukázal jen pavilon, takže test teď za plně krytou načítací obrazovkou nepočítá – jakmile začne mizet, kontroluje vše. Deník se schová dřív, než mizení začne |
 | 12 | Rozložení deníku | `nc_ui_layout.tscn` | 1600×900 i 1280×720 s velkým písmem, 20 jmen, nejdelší české jméno, poslední položka seznamu: všechna tlačítka na obrazovce. PASS |
 | 13 | Hraní všech 16 kombinací | `nc_playtest.tscn` | viz tabulka níže. 4 běhy (runA, runA2 s opravou a regresemi v1, runB, np2), celkem 5 105 m chůze po podlaze a 2 504 kliknutí myší. Všechny spisy „Doložené obvinění“ |
 
@@ -117,6 +117,17 @@ Snímků nad 25 ms: 0.11 19 / 9 / 2 / 7, 0.12 3 / 8 / 4 / 5.
 | 8 | 0.11 | 7.15 / 10.56 / 12.29 / 53.2 | 5 |
 
 Medián roste s časem běhu u obou verzí stejně (zahřívání notebooku). Po prvním běhu jsou 0.11 a 0.12 v mediánu 6,8–7,2 ms, p95 ~10 ms a p99 ~12 ms bez rozdílu; průměr běhů 2–8: 0.11 6,98 ms, 0.12 6,85 ms. **Regrese se na stejném místě nezopakovala** – rozdíl z první série způsobilo pořadí měření, ne kód. Kvalita se proto nikde globálně nesnižovala.
+
+### Kontrola finálního buildu (ten, který je v ZIPu)
+
+Měření výše běželo na kandidátovi 0.12 před posledními úpravami textů a načítací obrazovky. Finální `.exe` (MD5 `590b7729…`, na PC ověřeno) prošel kontrolním měřením se stejným nastavením a odděleným `APPDATA`:
+
+| Spis | Načítání | Medián / p95 / p99 / max | Okamžiky rozhraní |
+|---|---|---|---|
+| S14-AAAAB-A (1 průchod) | 4.9 s | 5.66 / 8.49 / 10.60 / 52.9 | – |
+| N222-AAAAB-A (2 průchody: 5.95 · 6.13) | 6.8 s | 6.07 / 10.22 / 11.52 / 49.8 | desky 9.5, deník 18.1, podezřelí (8) 39.9, laboratoř 35.4, terminál 10.8, dveře 6.2, výsledek 14.2 ms |
+
+Bez zhoršení proti kandidátovi.
 
 ### Nové scénáře 0.12 (jen 0.12; v 0.11 neexistují)
 

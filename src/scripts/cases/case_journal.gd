@@ -269,6 +269,11 @@ func _process(_d: float) -> void:
 
 
 func _has_unanalysed() -> bool:
+	if f.is_new():
+		for e: Dictionary in f.found_evidence():
+			if e["kind"] in ["sample", "print"] and (not f.processed.has(e["id"]) or not f.lab_results.any(func(r: Dictionary) -> bool: return r["trace"] == e["id"])):
+				return true
+		return false
 	for e: Dictionary in f.found_evidence():
 		if e["kind"] == "sample" and not f.analysed.has(e["id"]):
 			return true
@@ -999,13 +1004,14 @@ func _crt_verdict() -> void:
 		labels["who"] = "KOHO OBVIŇUJEŠ?"
 		order = ["who"] + (f.dims() as Array).filter(func(k: String) -> bool: return k != "who")
 		for k: String in f.c.get("known_facts", {}):
-			_crt_body.add_child(_crt_text("%s: %s   (převzato z úvodního spisu)" % [labels.get(k, k.to_upper()), f.c["known_facts"][k]], 19, CRT_DIM))
+			var kv := String(f.c["known_facts"][k])
+			_crt_body.add_child(_crt_text("%s: %s   (převzato z úvodního spisu)" % [labels.get(k, k.to_upper()), f.room_name(kv) if k == "place" else kv], 19, CRT_DIM))
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 24)
 	grid.add_theme_constant_override("v_separation", 10)
 	for k: String in order:
-		grid.add_child(_crt_text(labels[k] + ":", 30 if (f.is_new() and k == "who") else 22))
+		grid.add_child(_crt_text(labels[k] + ("" if String(labels[k]).ends_with("?") else ":"), 30 if (f.is_new() and k == "who") else 22))
 		var ob := OptionButton.new()
 		ob.custom_minimum_size = Vector2(620, 0)
 		ob.add_theme_font_override("font", _f_mono)
@@ -1110,11 +1116,14 @@ func _page_suspects_new() -> void:
 	sc.add_child(lst)
 	_left.add_child(sc)
 	var groups := {}
+	var dept_known: bool = f.has("soupis")   # oddělení uvádí až soupis na vrátnici
+	if not dept_known:
+		_left.add_child(_para("Oddělení a role doplní soupis osob ve službě (vrátnice).", 16, INK_SOFT))
 	for p: Dictionary in persons:
 		var m := _mark_of(p["id"])
 		if _sfilter != "all" and _sfilter != ("open" if m == "" else m):
 			continue
-		var g: String = (p["group"] if _sgroup == "smena" and _shifts_known() else p["dept"])
+		var g: String = (p["group"] if _sgroup == "smena" and _shifts_known() else (p["dept"] if dept_known else "Jména z úvodního spisu"))
 		groups[g] = groups.get(g, []) + [p]
 	var keys := groups.keys()
 	keys.sort()
@@ -1128,7 +1137,7 @@ func _page_suspects_new() -> void:
 			var b := Button.new()
 			b.flat = p["id"] != _person
 			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			b.text = "%s  %s — %s, %s%s" % [MARK_TXT[m].left(1), p["name"], p["role"], p["detail"], ("   📌%d" % pins) if pins > 0 else ""]
+			b.text = "%s  %s%s%s" % [MARK_TXT[m].left(1), p["name"], (" — %s, %s" % [p["role"], p["detail"]]) if dept_known else "", ("   📌%d" % pins) if pins > 0 else ""]
 			b.add_theme_font_override("font", _f_body)
 			b.add_theme_font_size_override("font_size", _sz(19))
 			b.add_theme_color_override("font_color", INK_SOFT if m == "out" else INK)
@@ -1151,7 +1160,7 @@ func _page_suspects_new() -> void:
 func _person_page(pid: String) -> void:
 	var p: Dictionary = f.person(pid)
 	_right.add_child(_heading(String(p["name"]).to_upper(), 38))
-	_right.add_child(_lbl("%s · %s" % [p["role"], p["detail"]], 21, INK_SOFT, _f_italic))
+	_right.add_child(_lbl(("%s · %s" % [p["role"], p["detail"]]) if f.has("soupis") else "role a oddělení: v soupisu na vrátnici", 21, INK_SOFT, _f_italic))
 	if _shifts_known():
 		_right.add_child(_lbl("Podle rozpisu: " + String(p["group"]), 19, INK_SOFT, _f_italic))
 	var marks := HBoxContainer.new()
@@ -1303,23 +1312,36 @@ func _crt_lab_new() -> void:
 	var refs: Dictionary = f.references(kind)
 	if refs.is_empty():
 		_crt_body.add_child(_crt_text("Žádná referenční karta. Karty personálu se ukládají ve složkách – najdi je v pavilonu.", 20, CRT_DIM))
-	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 24)
+	var grid := VBoxContainer.new()
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("separation", 4)
 	var keys: Array = refs.keys()
 	keys.sort_custom(func(x: String, y: String) -> bool: return (x == "victim") or (y != "victim" and String(f.person(x).get("name", "")) < String(f.person(y).get("name", ""))))
+	var done := {}
+	for r0: Dictionary in f.lab_results:
+		if r0["trace"] == _trace:
+			done[r0["pid"]] = r0["result"]
 	for who: String in keys:
-		grid.add_child(_crt_text((f.c["victim"]["name"] + " (oběť)") if who == "victim" else String(f.person(who).get("name", who)), 19))
-		grid.add_child(_crt_text("[ %s ]" % " | ".join(refs[who]), 19))
+		var lrow := HBoxContainer.new()
+		lrow.add_theme_constant_override("separation", 18)
 		var b := _crt_button("POROVNAT")
+		b.custom_minimum_size = Vector2(150, 0)
 		b.pressed.connect(func() -> void:
 			var r: Dictionary = f.lab_compare_ref(_trace, who)
 			GameState.play_2d("keypad_ok" if r["ok"] else "keypad_err", -12.0)
 			_status_text = r["text"]
 			_redraw())
-		grid.add_child(b)
+		lrow.add_child(b)
+		var nm := _crt_text((f.c["victim"]["name"] + " (oběť)") if who == "victim" else String(f.person(who).get("name", who)), 19)
+		nm.custom_minimum_size = Vector2(300, 0)
+		lrow.add_child(nm)
+		lrow.add_child(_crt_text("[ %s ]" % " | ".join(refs[who]), 19))
+		if done.has(who):
+			lrow.add_child(_crt_text({"shoda": "= SHODA", "rozpor": "≠ rozpor", "nedostatek": "? málo údajů"}[done[who]], 19, Color("#ffd28a") if done[who] == "shoda" else CRT_DIM))
+		grid.add_child(lrow)
 	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(0, 300)
+	sc.custom_minimum_size = Vector2(0, 360)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.add_child(grid)
 	_crt_body.add_child(sc)
 	var res: Array = f.lab_results.filter(func(r: Dictionary) -> bool: return r["trace"] == _trace)
@@ -1351,7 +1373,7 @@ func _page_timeline_new() -> void:
 		if k == "window":
 			rows.append([NG_tparse(String(f.c["known_facts"]["window"]).get_slice(" až ", 0)), "Čas činu " + String(f.c["known_facts"]["window"]), "úvodní spis", "úřední"])
 	var rx := RegEx.new()
-	rx.compile("\\b(2[123])\\.(\\d{2})(?:\\.(\\d{2}))?\\b")
+	rx.compile("\\b(1[6-9]|2[0-3])\\.(\\d{2})(?:\\.(\\d{2}))?\\b")
 	for e: Dictionary in f.found_evidence():
 		if e["kind"] in ["sample", "print"] or e.has("recording"):
 			continue
@@ -1359,12 +1381,12 @@ func _page_timeline_new() -> void:
 		for m in rx.search_all(txt):
 			var t := (int(m.get_string(1)) - 21) * 3600 + int(m.get_string(2)) * 60
 			var prec := "záznam" if not e.get("incomplete", false) else "neúplný záznam"
-			rows.append([t, "%s: %s" % [e["title"], _snip(txt, m.get_start())], f.origin_name(e), prec])
+			rows.append([t, _snip(txt, m.get_start()), String(e["title"]), prec])
 	for pid: String in f.heard:
 		var p: Dictionary = f.person(pid)
-		rows.append([-1, "%s tvrdí: „%s“" % [p["name"], p["statement"][0]], "výpověď", "tvrzení svědka"])
+		rows.append([NOTIME, "%s tvrdí: „%s“" % [p["name"], p["statement"][0]], "výpověď", "tvrzení svědka"])
 	for n: Dictionary in f.timeline_notes:
-		rows.append([int(n.get("t", -1)), String(n["text"]), String(n.get("source", "hypotéza")), String(n.get("precision", "vlastní hypotéza"))])
+		rows.append([int(n.get("t", NOTIME)), String(n["text"]), String(n.get("source", "hypotéza")), String(n.get("precision", "vlastní hypotéza"))])
 	rows.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) < int(b[0]))
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(0, 640)
@@ -1373,7 +1395,7 @@ func _page_timeline_new() -> void:
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.add_child(v)
 	for r: Array in rows:
-		var t := "—" if int(r[0]) < 0 else NG.tstr(int(r[0]))
+		var t := "—" if int(r[0]) == NOTIME else NG.tstr(int(r[0]))
 		v.add_child(_lbl("%s   [%s · %s]" % [t, r[3], r[2]], 16, RED if r[3] == "úřední" else INK_SOFT, _f_type))
 		v.add_child(_para(String(r[1]), 18, INK))
 	_left.add_child(sc)
@@ -1387,7 +1409,7 @@ func _page_timeline_new() -> void:
 	_right.add_child(hin)
 	var add := _ink_button("Přidat na osu", 19)
 	add.pressed.connect(func() -> void:
-		var tt := -1
+		var tt := NOTIME
 		if tin.text.strip_edges() != "":
 			var parts := tin.text.strip_edges().replace(":", ".").split(".")
 			if parts.size() >= 2:
@@ -1399,6 +1421,7 @@ func _page_timeline_new() -> void:
 
 
 const NG := preload("res://scripts/cases/nc_generator.gd")
+const NOTIME := 999999   # záznam bez času (výpověď, hypotéza bez hodiny) – řadí se na konec
 
 
 func NG_tparse(s2: String) -> int:

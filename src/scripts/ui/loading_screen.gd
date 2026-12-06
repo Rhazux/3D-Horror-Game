@@ -41,6 +41,9 @@ func _ready() -> void:
 	if c.is_empty() and save.has("case"):
 		c = save["case"]
 	var name := String(c.get("title", "Odložené spisy")).to_upper()
+	if String(c.get("type", "")) == "nove":
+		# nový spis: případ (oběť, název) se smí ukázat až v úvodních deskách po vstupu
+		name = String(c.get("pav_name", "Odložené spisy")).to_upper()
 
 	var vb := VBoxContainer.new()
 	vb.set_anchors_and_offsets_preset(Control.PRESET_CENTER)

@@ -1,0 +1,387 @@
+extends "res://tests/case_playtest.gd"
+## Skutečné hraní nového spisu (kódy N) přes scénu: chůze po podlaze, E, klávesa J,
+## kliknutí myší v deníku a v laboratoři, vyškrtnutí a vrácení jména, připnutí podkladu,
+## přehrávač, uložení a načtení, protokol (správný tip bez opory, doložené obvinění,
+## alternativní kombinace, chybné obvinění), odchod dveřmi, výsledek, kariéra a archiv.
+## Kroky, které jdou přímým voláním (bez vstupu), jsou v záznamu označené [přímo].
+## godot --headless --fixed-fps 60 --path src res://tests/nc_playtest.tscn -- --codes=N121-…,N141-…
+
+const NG := preload("res://scripts/cases/nc_generator.gd")
+
+var clicks := 0
+
+
+func _ready() -> void:
+	var codes: Array = []
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--codes="):
+			codes = Array(a.substr(8).split(","))
+		elif a == "--teleport":
+			walk = false
+	if codes.is_empty():
+		codes = ["N121-AAAAB-A", "N141-AAAAB-A"]
+	CaseSession.archive_path = "user://test_ncplay_archive.json"
+	Career.path = "user://test_ncplay_profile.json"
+	for p: String in [CaseSession.archive_path, Career.path]:
+		if FileAccess.file_exists(p):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
+	CaseFileScript.clear_save()
+	for code: String in codes:
+		var c: Dictionary = NG.from_code(code)
+		_say("=== SPIS %s · %s · %s · %d osob · %s · viník %s" % [code, c["pav_name"], c["layout_name"], (c["persons"] as Array).size(), c["variant"], _pname(c, c["truth"]["person"])])
+		var t0 := Time.get_ticks_msec()
+		await _play_new(c)
+		_say("  doba průchodu: %.0f s (ušlo %.0f m)" % [(Time.get_ticks_msec() - t0) / 1000.0, walked])
+	_say("chůze: %s, ušlo %.0f m, kliknutí myší %d" % ["skutečný pohyb po podlaze" if walk else "TELEPORT", walked, clicks])
+	_say("NC PLAYTEST: " + ("PASS" if fails.is_empty() else "FAIL (%d)\n  %s" % [fails.size(), "\n  ".join(fails)]))
+	var f := FileAccess.open("user://playtest_nc.log", FileAccess.WRITE)
+	f.store_string("\n".join(log_lines))
+	get_tree().quit(0 if fails.is_empty() else 1)
+
+
+func _click(root: Node, needle: String) -> bool:
+	var b: Button = null
+	for n in root.find_children("*", "Button", true, false):
+		if (n as Button).is_visible_in_tree() and (n as Button).text.to_lower().contains(needle.to_lower()):
+			b = n
+			break
+	if b == null:
+		return false
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var xf := b.get_viewport().get_screen_transform() * b.get_global_transform_with_canvas()
+	var pos: Vector2 = xf * (b.size * 0.5)
+	var mv := InputEventMouseMotion.new()
+	mv.position = pos
+	mv.global_position = pos
+	Input.parse_input_event(mv)
+	await get_tree().process_frame
+	for pressed: bool in [true, false]:
+		var ev := InputEventMouseButton.new()
+		ev.button_index = MOUSE_BUTTON_LEFT
+		ev.pressed = pressed
+		ev.position = pos
+		ev.global_position = pos
+		Input.parse_input_event(ev)
+		await get_tree().process_frame
+	clicks += 1
+	await get_tree().process_frame
+	return true
+
+
+func _click_button(b: Button) -> void:
+	var xf := b.get_viewport().get_screen_transform() * b.get_global_transform_with_canvas()
+	var pos: Vector2 = xf * (b.size * 0.5)
+	var mv := InputEventMouseMotion.new()
+	mv.position = pos
+	mv.global_position = pos
+	Input.parse_input_event(mv)
+	await get_tree().process_frame
+	for pressed: bool in [true, false]:
+		var ev := InputEventMouseButton.new()
+		ev.button_index = MOUSE_BUTTON_LEFT
+		ev.pressed = pressed
+		ev.position = pos
+		ev.global_position = pos
+		Input.parse_input_event(ev)
+		await get_tree().process_frame
+	clicks += 1
+	await get_tree().process_frame
+
+
+func _close_all() -> void:
+	for i in 3:
+		if game._player_ui.visible or game.desk.visible:
+			await _press("ui_cancel")
+			await get_tree().create_timer(0.2).timeout
+
+
+func _play_new(c: Dictionary) -> void:
+	GameState.inventory.clear()
+	CaseFileScript.clear_save()
+	await _start(c)
+	if not game._ready_done:
+		return
+	var f = game.file
+	# --- úvodní desky až po vstupu; převzetí klávesou
+	if not game._intro.visible:
+		_fail("úvodní spis se po vstupu neukázal")
+	await get_tree().create_timer(0.6, true, false, true).timeout
+	await _press("interact")
+	await get_tree().create_timer(0.3).timeout
+	if game._intro.visible:
+		_fail("E nepřevzal spis")
+	else:
+		_say("  úvod: zobrazen až ve 3D, převzat klávesou E")
+	# --- J otevře deník na úvodní straně
+	await _press("journal")
+	await get_tree().create_timer(0.3).timeout
+	if not game.desk.visible:
+		_fail("J neotevřel deník")
+	else:
+		_say("  J: deník otevřen (%s)" % game.desk._tab)
+	await _close_all()
+	# --- chůze po místnostech a sběr stop
+	var lv: CaseLevel = game.level
+	var plan: Dictionary = CaseLibrary.plan(c["layout"])
+	var order := ["R"]
+	order.append_array((c["roles"] as Array).filter(func(r: String) -> bool: return not r in ["V", "R"]))
+	var visited := {"V": true}
+	var saved_mid := false
+	var guard := 0
+	var first_sample_t := -1.0
+	var t_start := GameState.play_time
+	while not order.is_empty() and guard < 40:
+		guard += 1
+		var r: String = order.pop_front()
+		var via := ""
+		for lk: Array in plan["links"]:
+			if lk[0] == r and visited.has(lk[1]) or lk[1] == r and visited.has(lk[0]):
+				via = lk[1] if lk[0] == r else lk[0]
+				if lk[2] != "" and not GameState.has_item(lk[2]):
+					via = ""
+					continue
+				break
+		if via == "":
+			order.append(r)
+			continue
+		await _open_door_between(via, r)
+		visited[r] = true
+		for it: String in lv.pickup_nodes:
+			var pk = lv.pickup_nodes[it]
+			if is_instance_valid(pk) and lv.role_at(pk.global_position) == r:
+				if await _use(pk, pk.global_position + Vector3(0, 0.05, 0), "předmět " + it) and GameState.has_item(it):
+					_say("  sebráno: %s" % it)
+		for id: String in lv.evidence_nodes:
+			var e: Dictionary = f.ev(id)
+			if e["room"] != r or e["kind"] in ["terminal", "phone"] or f.has(id):
+				continue
+			var n = lv.evidence_nodes[id]
+			if await _use(n, n.global_position + Vector3(0, 0.05, 0), "stopa " + id):
+				var w := 0.0
+				while not f.has(id) and w < 3.0:
+					await get_tree().create_timer(0.2).timeout
+					w += 0.2
+				if e.has("recording") and game._player_ui.visible:
+					_say("  přehrávač se otevřel u záznamu „%s“" % e["title"])
+				await _close_all()
+				if not f.has(id):
+					_fail("stopa %s (%s) se nezapsala" % [id, e.get("spot_label", "")])
+				elif e["kind"] in ["sample", "print"]:
+					if first_sample_t < 0:
+						first_sample_t = GameState.play_time - t_start
+					_say("  %s %s sejmut/odebrán: %s" % ["otisk" if e["kind"] == "print" else "vzorek", e.get("code", ""), e.get("spot_label", "")])
+					var before: int = f.found.size()
+					await _use(n, n.global_position + Vector3(0, 0.05, 0), "opakovaný odběr")
+					await _close_all()
+					if f.found.size() != before:
+						_fail("opakovaný odběr přidal stopu")
+		if not saved_mid and visited.size() >= 3:
+			saved_mid = true
+			game._autosave()
+			var save := CaseFileScript.load_save()
+			var n_found: int = f.found.size()
+			await _start(c, save)
+			lv = game.level
+			f = game.file
+			if game._intro.visible:
+				_fail("úvod se po načtení otevřel znovu")
+			if f.found.size() != n_found:
+				_fail("po načtení nesouhlasí počet stop")
+			_say("  uloženo a načteno uprostřed: %d stop, úvod se neopakoval" % f.found.size())
+	var total: int = (c["evidence"] as Array).filter(func(e: Dictionary) -> bool: return not e["kind"] in ["terminal", "phone", "intro"]).size()
+	_say("  nalezeno %d z %d stop · první stopa pro laboratoř po %.0f s hry" % [f.found_evidence().size(), total, first_sample_t])
+	if f.found_evidence().size() < total:
+		_fail("nenalezeny všechny stopy: %s" % str((c["evidence"] as Array).filter(func(e: Dictionary) -> bool: return not e["kind"] in ["terminal", "phone", "intro"] and not f.has(e["id"])).map(func(e: Dictionary) -> String: return "%s @ %s" % [e["id"], e.get("spot_label", "")])))
+	# --- laboratoř: dojít k terminálu, klikat
+	var term = lv.evidence_nodes["terminal"]
+	if await _use(term, term.global_position + Vector3(0, 0.97, 0), "terminál"):
+		var desk = game.desk
+		if not desk.visible or desk.mode != "terminal":
+			_fail("terminál neotevřel laboratoř")
+		await _click(desk, "[ LABORATOŘ ]")
+		var traces: Array = f.found_evidence().filter(func(e: Dictionary) -> bool: return e["kind"] in ["sample", "print"])
+		for e: Dictionary in traces:
+			if not await _click(desk, String(e.get("code", "?"))):
+				_fail("v laboratoři chybí stopa %s (tlačítka: %s, záložka %s)" % [e.get("code", ""), str(desk.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.is_visible_in_tree()).map(func(b: Button) -> String: return b.text)), desk._tab])
+				continue
+			if not f.processed.has(e["id"]):
+				await _click(desk, "ZPRACOVAT STOPU")
+			if not f.processed.has(e["id"]):
+				_fail("stopu %s nešlo zpracovat kliknutím" % e.get("code", ""))
+			var n_cmp := 0
+			var n_direct := 0
+			for i in 40:
+				await get_tree().process_frame
+				await get_tree().process_frame
+				var bs: Array = desk.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "POROVNAT" and b.is_visible_in_tree())
+				if i >= bs.size():
+					break
+				var b: Button = bs[i]
+				var scp := b.get_parent()
+				while scp != null and not scp is ScrollContainer:
+					scp = scp.get_parent()
+				if scp:
+					(scp as ScrollContainer).ensure_control_visible(b)   # hráč posune seznam kolečkem
+					await get_tree().process_frame
+					await get_tree().process_frame
+				var nres: int = f.lab_results.size()
+				await _click_button(b)
+				if f.lab_results.size() == nres:
+					n_direct += 1
+					var bs2: Array = desk.find_children("*", "Button", true, false).filter(func(x: Button) -> bool: return x.text == "POROVNAT" and x.is_visible_in_tree())
+					if i < bs2.size():
+						(bs2[i] as Button).pressed.emit()   # mimo viditelnou část posuvníku – [přímo]
+				n_cmp += 1
+
+				await get_tree().process_frame
+			var res: Array = f.lab_results.filter(func(x: Dictionary) -> bool: return x["trace"] == e["id"])
+			var shody: Array = res.filter(func(x: Dictionary) -> bool: return x["result"] == "shoda").map(func(x: Dictionary) -> String: return (_pname(c, x["pid"]) if x["pid"] != "victim" else "oběť"))
+			_say("  laboratoř %s: %d porovnání (kliknutím %d, [přímo] %d), shoda: %s" % [e.get("code", ""), res.size(), n_cmp - n_direct, n_direct, ", ".join(shody) if not shody.is_empty() else "žádná"])
+		if await _click(desk, "OTEVŘÍT OBA"):
+			_say("  laboratoř → deník: otevřeny oba podklady vedle sebe (%s)" % str(desk._pair))
+			if desk._pair.size() != 2:
+				_fail("OTEVŘÍT OBA PODKLADY neotevřelo stopu a referenční kartu")
+		await _close_all()
+	# --- deník: podezřelí (vyškrtnout, vrátit, připnout), přehrávač
+	await _press("journal")
+	await get_tree().create_timer(0.3).timeout
+	var dk = game.desk
+	await _click(dk, "PODEZŘELÍ")
+	var cul: String = c["truth"]["person"]
+	var persons: Array = c["persons"]
+	var victim_out: String = persons[0]["id"] if persons[0]["id"] != cul else persons[1]["id"]
+	await _click(dk, String(_pname(c, victim_out)))
+	await _click(dk, "✕ Vyřadit")
+	if f.marks.get(victim_out, "") != "out":
+		_fail("kliknutí na ✕ Vyřadit nevyškrtlo jméno")
+	await _click(dk, "○ Otevřené")
+	if f.marks.get(victim_out, "") != "":
+		_fail("vyškrtnuté jméno nešlo vrátit")
+	else:
+		_say("  deník: %s vyškrtnut a vrácen kliknutím" % _pname(c, victim_out))
+	await _click(dk, "✕ Vyřazení")
+	await _click(dk, "Všichni")
+	await _click(dk, _pname(c, cul))
+	await _click(dk, "Připnout podklad")
+	if (f.pins.get(cul, []) as Array).is_empty():
+		_fail("připnutí podkladu kliknutím nezafungovalo")
+	else:
+		_say("  deník: k %s připnut „%s“" % [_pname(c, cul), f.ev(f.pins[cul][0]["ev"])["title"]])
+		await _click(dk, "Odepnout")
+		if not (f.pins.get(cul, []) as Array).is_empty():
+			_fail("odepnutí nezafungovalo")
+	var rec: Array = f.found_evidence().filter(func(e: Dictionary) -> bool: return e.has("recording"))
+	if not rec.is_empty():
+		await _click(dk, "DŮKAZY")
+		dk._sel = rec[0]["id"]
+		dk._redraw()
+		if await _click(dk, "Přehrávač"):
+			await get_tree().create_timer(0.3).timeout
+			if game._player_ui.visible:
+				await _click(game._player_ui, "+10")
+				_say("  přehrávač z deníku: otevřen, posun +10 s kliknutím")
+			else:
+				_fail("tlačítko Přehrávač neotevřelo přehrávač")
+	await _close_all()
+	await _protocol_new(c, f)
+
+
+func _grade_with(f, who: String, support: Array) -> Dictionary:
+	var keep: Dictionary = f.draft.duplicate(true)
+	f.draft = {"who": who, "support": support.duplicate()}
+	for k: String in f.dims():
+		if k != "who":
+			f.draft[k] = String(f.c["truth"][k])
+	var r: Dictionary = f.grade()
+	f.draft = keep
+	return r
+
+
+func _protocol_new(c: Dictionary, f) -> void:
+	var cul: String = c["truth"]["person"]
+	var all_ids: Array = f.known_for_solver().map(func(e: Dictionary) -> String: return e["id"])
+	var minimal: Array = f.minimal_support()
+	# [přímo] vyhodnocení variant protokolu
+	var g0 := _grade_with(f, cul, [])
+	_say("  [přímo] správný tip bez podkladů → %s · %s" % [g0["verdict"], g0["dims"][0]["why"]])
+	if g0["dims"][0]["state"] == f.ST_OK:
+		_fail("tip bez podkladů byl uznán jako doložený")
+	var g1 := _grade_with(f, cul, minimal)
+	_say("  [přímo] doloženo minimem %s → %s" % [str(minimal), g1["verdict"]])
+	if g1["dims"][0]["state"] != f.ST_OK:
+		_fail("minimální doložení nebylo uznáno")
+	var alt_set: Array = []
+	for id: String in all_ids:
+		var trial: Array = all_ids.filter(func(x: String) -> bool: return x != id)
+		if _grade_with(f, cul, trial)["dims"][0]["state"] == f.ST_OK and not id in minimal:
+			alt_set = trial
+			break
+	var rev: Array = all_ids.duplicate()
+	rev.reverse()
+	var alt2: Array = []
+	for id: String in rev:
+		var t2: Array = (alt2 if not alt2.is_empty() else all_ids).filter(func(x: String) -> bool: return x != id)
+		var ok := true
+		for d: Dictionary in _grade_with(f, cul, t2)["dims"]:
+			if d["state"] != f.ST_OK:
+				ok = false
+		if ok:
+			alt2 = t2
+	if not alt2.is_empty() and alt2 != minimal:
+		_say("  [přímo] alternativní platná kombinace %s → uznána" % str(alt2))
+	elif not alt_set.is_empty():
+		_say("  [přímo] alternativní platná kombinace (bez jednoho podkladu, %d podkladů) → uznána" % alt_set.size())
+	else:
+		_say("  [přímo] alternativní kombinace: případ má jediné minimální doložení")
+	var wrong: String = String(c["alt"]) if c["alt"] is String and c["alt"] != "" else persons_other(c, cul)
+	var gw := _grade_with(f, wrong, all_ids)
+	_say("  [přímo] obvinění nevinného (%s) → %s · %s" % [_pname(c, wrong), gw["dims"][0]["state"], gw["dims"][0]["why"]])
+	if gw["dims"][0]["state"] != f.ST_WRONG or not String(gw["dims"][0]["why"]).contains("„"):
+		_fail("chybné obvinění bez vysvětlení konkrétním podkladem")
+	# protokol v konceptu (terminál) a odevzdání u dveří
+	f.set_draft("who", cul)
+	for k: String in f.dims():
+		if k != "who":
+			f.set_draft(k, String(c["truth"][k]))
+	for id: String in minimal:
+		if not id in f.draft["support"]:
+			f.toggle_support(id)
+	var ex: Node3D = null
+	for ch in game.level.get_children():
+		if ch is StaticBody3D and ch.has_method("interact") and ch.get_script() == load("res://scripts/cases/case_exit.gd"):
+			ex = ch
+	if ex == null or not await _use(ex, ex.global_position, "východ"):
+		_fail("k východu nešlo dojít")
+		return
+	var dlg = game._exit_dialog
+	await get_tree().create_timer(0.4).timeout
+	if not dlg.visible:
+		_fail("východ neotevřel rozhodnutí")
+		return
+	dlg._set_confirm(true)
+	dlg._choose("submit")
+	await get_tree().create_timer(0.4).timeout
+	var res: Dictionary = game.report.get("submitted", {})
+	if res.is_empty() or not game._result.visible:
+		_fail("odevzdání nezobrazilo výsledek")
+		return
+	_say("  odevzdáno u dveří → %s · %s" % [res["verdict"], str((res["dims"] as Array).map(func(d: Dictionary) -> String: return d["state"]))])
+	for l: String in res.get("links", []).slice(0, 3):
+		_say("    souvislost: " + l)
+	var car: Dictionary = res.get("career", {})
+	_say("  kariéra: %s → %s XP (%s)" % [car.get("xp_before", "?"), car.get("xp_after", "?"), ", ".join((res["reward"]["reasons"] as Array).map(func(x: Array) -> String: return "%s +%d" % x))])
+	if not res["solved"]:
+		_fail("doložený protokol nebyl uznán")
+	var hits := CaseSession.archive().filter(func(x: Dictionary) -> bool: return x.get("run_id", "") == f.run_id)
+	if hits.size() != 1:
+		_fail("výsledek není v archivu")
+	else:
+		_say("  archiv: záznam %s · %s" % [hits[0].get("code", ""), hits[0].get("pav_name", "")])
+
+
+func persons_other(c: Dictionary, cul: String) -> String:
+	for p: Dictionary in c["persons"]:
+		if p["id"] != cul:
+			return p["id"]
+	return ""

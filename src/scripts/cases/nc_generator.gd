@@ -30,9 +30,10 @@ static func _g(gender: String, m: String, f: String) -> String:
 
 
 static func tstr(t: int, secs := false) -> String:
-	var h := 21 + t / 3600
-	var m := (t % 3600) / 60
-	var s := t % 60
+	var a := posmod(21 * 3600 + t, 86400)   # časy před 21.00 (např. výdej klíče) i po půlnoci
+	var h := a / 3600
+	var m := (a % 3600) / 60
+	var s := a % 60
 	return ("%d.%02d.%02d" % [h, m, s]) if secs else ("%d.%02d" % [h, m])
 
 
@@ -572,7 +573,7 @@ static func _mech_otisk(ctx: Dictionary, culprit: String, alt: String, W: Array)
 	_cards(ctx, "otisk", [alt, culprit], pprofs)
 	pa["claim"] = "Pouzdro jsem držel%s, klíč jsem ale vrátil%s dávno předtím." % [_g(pa["gender"], "", "a"), _g(pa["gender"], "", "a")]
 	pmap[culprit]["claim"] = "K té místnosti jsem klíč nikdy neměl%s." % _g(pmap[culprit]["gender"], "", "a")
-	c["links"] = ["Otisk na pouzdře patří %s – ale podle výdejky a listu o vrácení měl%s klíč jen do %s." % [pa["name"], _g(pa["gender"], "", "a"), tstr(t_back)],
+	c["links"] = ["Otisk na pouzdře se shoduje s kartou: %s – ale podle výdejky a listu o vrácení měl%s klíč jen do %s." % [pa["name"], _g(pa["gender"], "", "a"), tstr(t_back)],
 		"V rozhodné době ležel%s %s na ošetřovně – časově doložené alibi." % [_g(pa["gender"], "", "a"), pa["name"]],
 		"Klíč pak visel na nehlídané tabuli; ze všech ve službě nemá alibi jen jedna osoba."]
 	c["decisive_ids"] = ["alibi_otisk"]
@@ -992,6 +993,32 @@ static func validate(c: Dictionary) -> Array:
 						errs.append("%s: chybí jméno" % e["id"])
 				if not txt.contains(tstr(int(f["from"]))):
 					errs.append("%s: chybí čas" % e["id"])
+	# vazba jmen na kódy, profily, rozpis a záznamy (záměna jmen v podkladu se musí projevit)
+	var pm := {}
+	for p: Dictionary in c["persons"]:
+		pm[p["id"]] = p
+	for e: Dictionary in ev:
+		var txt := ev_text(e)
+		for f: Dictionary in e["facts"]:
+			match String(f["t"]):
+				"codes":
+					for code: String in f["map"]:
+						if not txt.contains("%s %s" % [code, names[f["map"][code]]]):
+							errs.append("%s: kód %s nesedí se jménem" % [e["id"], code])
+				"profiles":
+					for pid: String in f["map"]:
+						if pid != "victim" and not txt.contains("%s: %s" % [names[pid], " · ".join(f["map"][pid])]):
+							errs.append("%s: karta %s nesedí se jménem" % [e["id"], pid])
+				"roster":
+					for g: String in f["map"]:
+						for pid: String in f["map"][g]:
+							if not txt.contains("%s – %s" % [names[pid], g]):
+								errs.append("%s: rozpis nesedí se jménem" % e["id"])
+				"sync":
+					for sp: Array in f["spans"]:
+						var pp: Dictionary = pm[sp[0]]
+						if not txt.contains("%s (%s)" % [pp["name"], pp["role"]]):
+							errs.append("%s: záznam nesedí se jménem" % e["id"])
 	# dosažitelnost a místa
 	var reach := G.reachable_rooms(c)
 	var spots := {}

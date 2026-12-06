@@ -15,8 +15,13 @@ static var path := PATH   # testy mohou přesměrovat
 
 static func load_profile() -> Dictionary:
 	var d: Variant = null
-	if FileAccess.file_exists(path):
-		d = JSON.parse_string(FileAccess.open(path, FileAccess.READ).get_as_text())
+	for src: String in [path, path + ".bak"]:   # poškozený profil → poslední dobrá záloha
+		if d is Dictionary:
+			break
+		if FileAccess.file_exists(src):
+			var fr := FileAccess.open(src, FileAccess.READ)
+			if fr:
+				d = JSON.parse_string(fr.get_as_text())
 	var p: Dictionary = d if d is Dictionary else {}
 	for k: String in ["xp", "claimed", "completed_codes", "equipment", "history"]:
 		if not p.has(k):
@@ -26,13 +31,22 @@ static func load_profile() -> Dictionary:
 	return p
 
 
+## Zápis přes dočasný soubor: rozepsaný nebo nepovedený zápis nepřepíše dobrý profil.
 static func save_profile(p: Dictionary) -> bool:
-	var f := FileAccess.open(path, FileAccess.WRITE)
+	var tmp := path + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		return false
 	f.store_string(JSON.stringify(p))
 	f.close()
-	return true
+	var chk := FileAccess.open(tmp, FileAccess.READ)
+	if chk == null or not (JSON.parse_string(chk.get_as_text()) is Dictionary):
+		return false
+	chk.close()
+	var g_path := ProjectSettings.globalize_path(path)
+	if FileAccess.file_exists(path):
+		DirAccess.copy_absolute(g_path, g_path + ".bak")
+	return DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), g_path) == OK
 
 
 static func level_of(xp: int) -> int:

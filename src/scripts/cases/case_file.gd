@@ -87,6 +87,11 @@ func room_name(role: String) -> String:
 
 
 func origin_name(e: Dictionary) -> String:
+	if is_new() and not ORIGIN_NAMES.has(e["origin"]):
+		# nové spisy: pramen pojmenuje původní podklad s tímtéž původem (kopie a opisy ho sdílejí)
+		for x: Dictionary in c["evidence"]:
+			if x["origin"] == e["origin"]:
+				return String(x["title"])
 	return ORIGIN_NAMES.get(e["origin"], e["origin"])
 
 
@@ -636,6 +641,8 @@ func grade() -> Dictionary:
 		var dec := []
 		for id: String in decisive(i):
 			var e := ev(id)
+			if e["kind"] == "intro":
+				continue   # úvodní spis je přiložený vždy
 			dec.append({"id": id, "title": e["title"], "room": room_name(e["room"]), "where": e.get("spot_label", room_name(e["room"])),
 				"excerpt": _excerpt(e), "status": _clue_status(id)})
 		var st := ""
@@ -672,7 +679,8 @@ func grade() -> Dictionary:
 					var rest := {}
 					for sl: Array in sols:
 						rest[sl[0]] = true
-					why = "Správný tip, ale přiložené podklady nevylučují %d další jména. " % maxi(0, rest.size() - 1)
+					var nrest := maxi(0, rest.size() - 1)
+					why = "Správný tip, ale přiložené podklady nevylučují %d %s. " % [nrest, "další jméno" if nrest == 1 else ("další jména" if nrest < 5 else "dalších jmen")]
 				else:
 					why = "Odpověď sedí, ale přiložené podklady ji samy neprokazují. "
 				if not miss.is_empty():

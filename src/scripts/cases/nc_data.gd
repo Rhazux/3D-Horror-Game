@@ -146,8 +146,8 @@ const FLOOR_POS := [[0.3, 0.3, "v rohu u stěny"], [0.7, 0.3, "u okna"], [0.5, 0
 const CARRIER_ROOMS := {
 	"soupis": ["R"], "rozpis": ["R", "S", "X"], "hovory": ["S", "R"], "obchuzky": ["R", "T"], "osetrovna": ["L", "S"],
 	"dilna": ["T", "L"], "vyjezd": ["R", "V"], "porada": ["X", "A", "S"], "inventura": ["T", "A"], "vydejka": ["T", "A"],
-	"kody": ["R", "S", "A"], "kody2": ["X", "S", "R"], "pasek": ["S", "A"], "pasek_rec": ["R", "S", "A"], "vypadky": ["T", "S"],
-	"vypadky2": ["T", "L"], "serizeni": ["R", "S", "V"], "predani": ["R", "V", "S"], "pozorovani": ["X", "S", "A"], "kontrola_tabule": ["R", "V", "T"], "karty_krev": ["L", "A", "S"], "karty_otisk": ["R", "A", "L"], "vraceni": ["R", "T", "A"], "neuplna": ["S", "L", "R"],
+	"kody": ["R", "S", "A"], "kody2": ["X", "S", "R"], "pasek": ["S", "A"], "pasek_rec": ["R", "S", "A"], "vypadky": ["T", "S", "A"],
+	"vypadky2": ["T", "L"], "serizeni": ["R", "S", "V", "A"], "predani": ["R", "V", "S", "A", "L"], "pozorovani": ["X", "S", "A", "L"], "kontrola_tabule": ["R", "V", "T", "A"], "karty_krev": ["L", "A", "S"], "karty_otisk": ["R", "A", "L"], "vraceni": ["R", "T", "A", "L"], "neuplna": ["S", "L", "R"],
 	"protokol": ["*place"], "ohledani": ["*find"], "predmet_obj": ["*place", "T", "A"],
 }
 

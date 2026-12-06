@@ -334,6 +334,7 @@ static func build_case(map: int, diff: int, seed_v: int, attempt: int) -> Dictio
 	_ev(ctx, "terminal", "terminal", "L", "pevne", "Laboratorní terminál", "Porovnání vzorků a otisků, koncept závěrečného protokolu.", "", "zarizeni", [])
 	_ev(ctx, "linka", "phone", "S", "pevne", "Služební linka", "Spojení s lidmi ze služby.", "", "zarizeni", [])
 	c["evidence"] = ev
+	ctx["gated"] = _gated_rooms(c)
 	_place_all(ctx)
 	if c.has("error"):
 		return {}
@@ -464,7 +465,7 @@ static func _alibis(ctx: Dictionary, list: Array, W: Array, groups: bool) -> voi
 		var txt: String = String(tpl[3]).replace("{names}", ", ".join(names)).replace("{from}", tstr(a0)).replace("{to}", tstr(a1))
 		txt = txt.replace("{y}", "i" if grp.size() > 1 else _g(pmap[grp[0]]["gender"], "", "a"))
 		_ev(ctx, "alibi%d" % ti, "doc", "", tpl[1], tpl[2] + ("" if ti < tpls.size() else " (%d. list)" % (ti / tpls.size() + 1)), txt,
-			"Záznam je souvislý, bez škrtů. Zdroj: %s." % tpl[4], "alibi_" + tpl[0] + str(ti), [{"t": "alibi", "persons": grp, "from": a0, "to": a1}])
+			"Záznam je souvislý, bez škrtů. Zdroj: %s." % tpl[4], "alibi_" + tpl[0] + str(ti), [{"t": "alibi", "persons": grp, "from": a0, "to": a1}], {"phase": "early"})
 		ti += 1
 
 
@@ -515,18 +516,18 @@ static func _mech_sync(ctx: Dictionary, culprit: String, alt: String, W: Array, 
 		"Videopásek z kamery v místnosti „%s“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon." % place_name,
 		"Štítek: „Hodiny kamery seřízeny naposledy v létě.“", "kamera_mista",
 		[{"t": "cam", "attack": attack + off, "flicker": flick + off}],
-		{"recording": {"device": "kamera v místnosti „%s“" % place_name, "clock": "hodiny kamery", "start": cam_start, "length": 2100, "events": cam_ev, "audio": true}})
+		{"recording": {"device": "kamera v místnosti „%s“" % place_name, "clock": "hodiny kamery", "start": cam_start, "length": 2100, "events": cam_ev, "audio": true}, "phase": "early"})
 	_ev(ctx, "zaznam_recepce", "tape", "", "pasek_rec", "Záznam kamery u pultu recepce",
 		"Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
 		"Na pouzdře: „Hodiny recepce se řídí vlastním budíkem.“", "kamera_recepce",
 		[{"t": "sync", "spans": spans, "flicker": flick, "needs": ["zaznam_mista"]}],
-		{"recording": {"device": "kamera u pultu recepce", "clock": "hodiny recepce", "start": rec_start, "length": 2400, "events": rec_ev, "audio": true}})
+		{"recording": {"device": "kamera u pultu recepce", "clock": "hodiny recepce", "start": rec_start, "length": 2400, "events": rec_ev, "audio": true}, "phase": "early"})
 	_ev(ctx, "vypadky", "doc", "", "vypadky", "Provozní kniha rozvodny",
 		"Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu času.",
-		"Čas elektrikář nezapsal: „Hodiny v rozvodně stojí.“", "rozvodna", [{"t": "flicker_unique"}])
+		"Čas elektrikář nezapsal: „Hodiny v rozvodně stojí.“", "rozvodna", [{"t": "flicker_unique"}], {"phase": "late"})
 	_ev(ctx, "serizeni", "doc", "", "serizeni", "Kniha vrátnice – seřízení hodin",
 		"Ve 21.00 seřídila vrátná hodiny recepce podle časového signálu rozhlasu. Hodiny kamer v pavilonu se neseřizují.",
-		"„Hodiny recepce jdou přesně, ostatní ať si každý přepočítá.“", "serizeni_hodin", [{"t": "clock_ref", "device": "recepce"}])
+		"„Hodiny recepce jdou přesně, ostatní ať si každý přepočítá.“", "serizeni_hodin", [{"t": "clock_ref", "device": "recepce"}], {"phase": "late"})
 	var p_alt: Dictionary = pmap[alt]
 	var p_cul: Dictionary = pmap[culprit]
 	p_alt["claim"] = "V té době jsem byl%s u pultu recepce. Je to na záznamu." % _g(p_alt["gender"], "", "a")
@@ -637,29 +638,29 @@ static func _mech_otisk(ctx: Dictionary, culprit: String, alt: String, W: Array)
 	_ev(ctx, "vydejka_klic", "doc", "", "vydejka", "Výdejka klíčů",
 		"Klíč od místnosti „%s“ vydán v %s, podpis: %s. Kolonka „vráceno“ zůstala v knize prázdná." % [rn, tstr(t_out), pa["name"]],
 		"Výdejka se vede jen při běžném výdeji. Další zápis k tomuto klíči v knize není.", "vydejka_klicu",
-		[{"t": "key_hold", "person": alt, "from": t_out, "key": place}])
+		[{"t": "key_hold", "person": alt, "from": t_out, "key": place}], {"phase": "early"})
 	_ev(ctx, "vraceni", "doc", "", "vraceni", "List o vrácení klíče",
 		"Klíč od místnosti „%s“ vrácen na vrátnici v %s. Vrátil%s %s, převzala a pověsila na tabuli vrátná." % [rn, tstr(t_back), _g(pa["gender"], "", "a"), pa["name"]],
 		"Vrácení se zapisuje na samostatné listy, ne do výdejky.", "vraceni_klice",
-		[{"t": "key_return", "person": alt, "at": t_back, "key": place}])
+		[{"t": "key_return", "person": alt, "at": t_back, "key": place}], {"phase": "late"})
 	var alt_paths := r.randi() % 3   # 0 = jen hlavní cesta, 1 = + kontrola tabule, 2 = + pozorování
 	if alt_paths == 1:
 		_ev(ctx, "kontrola_tabule", "doc", "", "kontrola_tabule", "Záznam noční kontroly tabule klíčů",
 			"Kontrola tabule v %s: klíč od místnosti „%s“ visí na svém háčku. Podpis strážného." % [tstr(t_k), rn],
 			"Strážný kontroluje tabuli při každé obchůzce kolem vrátnice.", "kontrola_tabule",
-			[{"t": "key_board", "at": t_k, "key": place}])
+			[{"t": "key_board", "at": t_k, "key": place}], {"phase": "late"})
 	var others_k: Array = (ctx["ids"] as Array).filter(func(x: String) -> bool: return x != culprit and x != alt)
 	var vr: Dictionary = pmap[others_k[r.randi() % others_k.size()]]
 	_ev(ctx, "predani", "doc", "", "predani", "Náhradní výdej klíče (sešit vrátnice)",
 		"Sešit vrátnice, mimo výdejku: v %s si klíč od místnosti „%s“ z tabule převzal%s %s – „jen na chvilku, vrátím“. Vydal%s %s. Kolonka vrácení prázdná." % [tstr(t_hand), rn, _g(pc["gender"], "", "a"), pc["name"], _g(vr["gender"], "", "a"), vr["name"]],
 		"Náhradní výdej se píše do sešitu vrátnice, když výdejna nářadí nemá službu.", "sesit_vratnice",
-		[{"t": "key_hold", "person": culprit, "from": t_hand, "key": place}, {"t": "key_board", "at": t_hand, "key": place}])
+		[{"t": "key_hold", "person": culprit, "from": t_hand, "key": place}, {"t": "key_board", "at": t_hand, "key": place}], {"phase": "late"})
 	if alt_paths == 2:
 		var t_obs: int = t_hand + r.randi_range(2, 4) * 60
 		_ev(ctx, "pozorovani", "doc", "", "pozorovani", "Zápis z porady – co kdo viděl",
 			"Zápis z ranní porady (zapsal%s %s): uklízečka z vedlejší chodby uvedla, že v %s viděla %s odemykat dveře místnosti „%s“ klíčem z tabule." % [_g(vr["gender"], "", "a"), vr["name"], tstr(t_obs), pc["name"], rn],
 			"Uklízečka nepatřila k nemocniční službě, do soupisu se nezapisovala.", "porada_pozorovani",
-			[{"t": "key_hold", "person": culprit, "from": t_obs, "key": place}])
+			[{"t": "key_hold", "person": culprit, "from": t_obs, "key": place}], {"phase": "late"})
 	_cards(ctx, "otisk", [alt, culprit], pprofs)
 	pa["claim"] = "Klíč od „%s“ jsem měl%s při odpolední práci, pak jsem ho vrátil%s. Večer jsem byl%s sám%s ve skladu, nikdo mě neviděl." % [rn, _g(pa["gender"], "", "a"), _g(pa["gender"], "", "a"), _g(pa["gender"], "", "a"), _g(pa["gender"], "", "a")]
 	pc["claim"] = "K místnosti „%s“ jsem klíč ten večer vůbec neměl%s." % [rn, _g(pc["gender"], "", "a")]
@@ -716,7 +717,7 @@ static func _mech_krev(ctx: Dictionary, culprit: String, alt: String, W: Array, 
 	var tpl: Array = D.ALIBI[r.randi() % D.ALIBI.size()]
 	var txt: String = String(tpl[3]).replace("{names}", pa["name"]).replace("{from}", tstr(a0)).replace("{to}", tstr(a1)).replace("{y}", _g(pa["gender"], "", "a"))
 	_ev(ctx, "alibi_krev", "doc", "", tpl[1], tpl[2] + " – samostatný list", txt, "Zdroj: %s." % tpl[4], "alibi_krev",
-		[{"t": "alibi", "persons": [alt], "from": a0, "to": a1}])
+		[{"t": "alibi", "persons": [alt], "from": a0, "to": a1}], {"phase": "late"})
 	pmap[culprit]["claim"] = "Neporanil%s jsem se, tu krev neznám." % _g(pmap[culprit]["gender"], "", "a")
 	pa["claim"] = "Mám obvaz od rána, řízl%s jsem se v dílně." % _g(pa["gender"], "", "a")
 	c["links"] = ["Na místě činu je cizí krev; čitelné znaky %s odpovídají jen dvěma lidem." % " · ".join(cprof.slice(0, 2)),
@@ -896,6 +897,23 @@ static func _default_claim(p: Dictionary, ctx: Dictionary) -> String:
 
 # ------------------------------------------------------------ rozmístění
 ## Každý podklad dostane věrohodnou místnost a konkrétní místo (stěna + poloha + nábytek).
+## Místnosti, do kterých se nedá dojít bez klíčového předmětu (karta, opis) – „hlouběji“ v mapě.
+static func _gated_rooms(c: Dictionary) -> Array:
+	var links: Array = L.plan(c["layout"])["links"]
+	var open := {"V": true}
+	var grew := true
+	while grew:
+		grew = false
+		for lk: Array in links:
+			if String(lk[2]) != "":
+				continue
+			for pair: Array in [[lk[0], lk[1]], [lk[1], lk[0]]]:
+				if open.has(pair[0]) and not open.has(pair[1]):
+					open[pair[1]] = true
+					grew = true
+	return (c["roles"] as Array).filter(func(r: String) -> bool: return not open.has(r))
+
+
 static func _place_all(ctx: Dictionary) -> void:
 	var c: Dictionary = ctx["c"]
 	var key: Array = ctx["key"]
@@ -921,6 +939,17 @@ static func _place_all(ctx: Dictionary) -> void:
 		var rooms: Array = D.CARRIER_ROOMS.get(e["carrier"], ["R", "S", "A"]).duplicate()
 		if e["room"] != "":
 			rooms = [e["room"]]
+		elif e.has("phase"):
+			# příběh má pořadí: teorie leží v přístupných místnostech, obrat za zamčenými dveřmi
+			var gated: Array = ctx["gated"]
+			var want_late: bool = e["phase"] == "late"
+			var pick: Array = rooms.filter(func(x: String) -> bool: return (x in gated) == want_late)
+			if pick.is_empty() and want_late:
+				pick = ["A", "L"].filter(func(x: String) -> bool: return x in gated)
+				if pick.is_empty():
+					pick = gated.duplicate()
+			if not pick.is_empty():
+				rooms = pick
 		rooms = rooms.map(func(x: String) -> String: return c["truth"]["place"] if x == "*place" else (c["find_place"] if x == "*find" else x))
 		var cands := []
 		for room: String in rooms:

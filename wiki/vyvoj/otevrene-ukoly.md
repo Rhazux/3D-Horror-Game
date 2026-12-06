@@ -11,7 +11,9 @@ aliases: [TODO]
 - [ ] Ověřit v reálném hraní na 144Hz displeji, že pohyb kamery už neposkakuje (měření procházkou to nezachytí, protože hráče posouvá mimo fyziku).
 - [ ] Test se slabší grafikou: jak nízko sjede automatické rozlišení.
 - [ ] Testy s hráči pro hypotézy (10 lidí), viz [ideový plán](../../01-ideovy-plan/README.md). Začít [slepým testem](../technika/slepy-test.md).
-- [ ] v0.10: spustit Windows build a měření na PC s RTX 5070 Ti / Ryzen 7 9800X3D (zatím neproběhlo).
+- [x] v0.10: Windows build spuštěn na notebooku (RTX 4060 Laptop) – běží.
+- [ ] v0.10: zopakovat měření se zavřenými programy; medián vyšel 9,7 ms proti 5,7 ms ve v0.9.1 (nečisté srovnání), viz [testovací protokol](../technika/testovaci-protokol.md).
+- [ ] v0.10: měření na PC s RTX 5070 Ti / Ryzen 7 9800X3D (neproběhlo).
 - [ ] v0.10: drobná prolnutí z auditu (3,6 cm výstava × cedule, 2,7 cm plechovka na ponku, 1,9 cm skříňky × rostlina).
 - [ ] v0.10: odhad délky hraní nahradit změřeným časem z hráčských testů.
 - [ ] Menší otvory na spojích některých modelů (hasicí přístroj, stojan na infuze, dveře) – ověřit, jestli jsou ve hře vidět.

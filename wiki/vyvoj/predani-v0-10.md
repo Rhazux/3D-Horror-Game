@@ -9,7 +9,7 @@ aliases: [Handoff v0.10, Předání]
 
 ## Kde spustit
 
-- **Windows**: rozbal `Odlozene-spisy-0.10-beta-Windows.zip` (exe + pck, `NAVOD.txt`, licence) a spusť `Odlozene-spisy.exe`. Build je vyexportovaný z Linuxu; **na Windows zatím nebyl spuštěn**.
+- **Windows**: rozbal `Odlozene-spisy-0.10-beta-Windows.zip` (exe + pck, `NAVOD.txt`, licence) a spusť `Odlozene-spisy.exe`. Build je vyexportovaný z Linuxu a **na Windows ověřený** na notebooku s RTX 4060 Laptop (měřicí procházka doběhla, návratový kód 0). Na PC s RTX 5070 Ti se nespouštěl.
 - **Projekt**: otevři `src/project.godot` v Godotu 4.7.2.
 - Uložené hry a archiv: `%APPDATA%\Odlozene-spisy\`.
 
@@ -30,7 +30,7 @@ Oprava: dveře se otevírají od hráče, generátor kontroluje sousedství spoj
 
 ## Co zbývá
 
-- Spustit build na Windows a změřit plynulost na RTX 5070 Ti / Ryzen 7 9800X3D (`--walk`, část „okamžiky rozhraní“).
+- Zopakovat měření plynulosti se zavřenými programy (druhé měření vyšlo pomaleji než ve v0.9.1, ale srovnání není čisté) a změřit na PC s RTX 5070 Ti / Ryzen 7 9800X3D.
 - [Slepý test](../technika/slepy-test.md) s člověkem – časy v kartách obtížností jsou zatím odhad.
 - Drobná prolnutí 2–4 cm a další body v [otevřených úkolech](otevrene-ukoly.md).
 
@@ -39,7 +39,7 @@ Oprava: dveře se otevírají od hráče, generátor kontroluje sousedství spoj
 - Hra je jen česky – pro Steam aspoň angličtina (texty jsou v knihovně a skriptech, ne v překladových tabulkách).
 - Chybí ovladač (gamepad) a ověření na Steam Decku.
 - Žádná integrace Steamworks (achievementy, cloudové uložení) – pro demo není nutná, ale cloud by vyžadoval přesunout `user://`.
-- Build není podepsaný (SmartScreen varování) a nebyl spuštěn na Windows.
+- Build není podepsaný (SmartScreen varování).
 - Obchodní stránka: capsule obrázky, trailer, hodnocení obsahu (vražda, horor), poplatek za aplikaci.
 - Ověřit licence všech zdrojů (písma OFL, procedurální zvuky a textury jsou vlastní).
 

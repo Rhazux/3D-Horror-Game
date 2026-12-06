@@ -224,11 +224,14 @@ func _walk_benchmark() -> void:
 			_result.show_result(file.grade(), {"title": file.c["title"], "code": file.c.get("code", "")}))
 		_result.hide()
 		var holder := {}
-		await moment.call(rec, "návrat do výběru pavilonu", func() -> void:
-			var mm: Node = load("res://scenes/main_menu.tscn").instantiate()
-			holder["m"] = mm
-			get_tree().root.add_child(mm)
-			mm._open_cases("new"))
+		await moment.call(rec, "výběr pavilonu (karty)", func() -> void:
+			var cl := CanvasLayer.new()
+			cl.layer = 40
+			add_child(cl)
+			holder["m"] = cl
+			var cm := CaseMenu.new()
+			cl.add_child(cm)
+			cm.show_difficulty())
 		if holder.has("m"):
 			holder["m"].queue_free()
 	await Benchmark.walk(get_tree(), player, route, "prochazka", "spis " + String(file.c.get("code", "")), ui_end)

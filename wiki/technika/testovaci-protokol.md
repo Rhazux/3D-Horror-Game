@@ -67,18 +67,34 @@ Navíc 20 náhodných spisů (5 na obtížnost, `--level=N --cases=5`), všechny
 
 0 / 1 / 0 / 0 / 0 / 0 / 1 / 1 nálezů v 8 kontrolních spisech; zbylé jsou 1,9–3,6 cm (výstava × cedule, plechovka na ponku, skříňky × rostlina) – v [otevřených úkolech](../vyvoj/otevrene-ukoly.md).
 
-## 6. Výkon
+## 6. Windows build a výkon
 
-Měření v tomto prostředí běží na softwarovém vykreslování (lavapipe), takže čísla GPU nic neříkají. Měření na Windows s RTX 5070 Ti / Ryzen 7 9800X3D **neproběhlo** – historická čísla z RTX 4060 jsou ve [výkonu](vykon.md). Okamžiky rozhraní (bez okna, jen CPU, první snímek):
+**Build běží na Windows**: `Odlozene-spisy.exe` (v0.10) spuštěn na autorově notebooku ASUS (Windows, NVIDIA GeForce RTX 4060 Laptop GPU, Vulkan 1.4, Forward+), měřicí procházka doběhla s návratovým kódem 0. První spuštění odhalilo pád (0xC0000005) v měřicí části „návrat do menu“ – měření nahrávalo hlavní menu uprostřed hry; opraveno, druhý běh v pořádku. Na PC s RTX 5070 Ti / Ryzen 7 9800X3D se **neměřilo**.
 
-| Okamžik | v0.10 bez okna |
-|---|---:|
-| první otevření deníku | 96,5 ms (ve hře s oknem se deník zahřívá za načítací obrazovkou) |
-| první otevření terminálu (protokol) | 20,7 ms |
-| rozhodnutí u venkovních dveří | 6,9 ms |
-| otevření výsledku | 47,5 ms |
-| návrat do výběru pavilonu | 26,1 ms |
+Nastavení: okno 1600×900, vysoká kvalita, GI, odrazy, prach zapnuto. Procházka = trasa všemi místnostmi (posun mimo fyziku), pak okamžiky rozhraní.
 
-Od v0.10 se za načítací obrazovkou zahřívá i terminál, dialog u dveří a obrazovka výsledku. Na PC to změří `Odlozene-spisy.exe -- --case-code=S14-AAAAB-A --walk` (soubor `%APPDATA%\Odlozene-spisy\benchmark_prochazka.txt`, část „okamžiky rozhraní“).
+| | v0.9.1 (16:13) | v0.10 (18:37) | v0.10 (18:35) |
+|---|---|---|---|
+| Spis | S23-AAADL-A | S23-AAADL-A | S14-AAAAB-A (Výstavní chodba) |
+| medián | 5,71 ms | 9,68 ms | 10,01 ms |
+| p95 | 7,21 ms | 14,15 ms | 18,69 ms |
+| p99 | 8,24 ms | 17,03 ms | 22,18 ms |
+| nejhorší | 28,2 ms | 49,7 ms | 48,2 ms |
+| snímků nad 25 ms | 1 | 2 | 8 |
+
+> [!WARNING]
+> Srovnání v0.9.1 → v0.10 **není čisté**: při druhém měření běžely na notebooku další programy (Roblox Player, Chrome, Discord) a u záseků je GPU jen 4–8 ms, takže zpomalení je hlavně na straně procesoru. Měření je třeba zopakovat se zavřenými programy a na napájení. Výstavní chodba má navíc průhlednou přepážku a víc dekorací (vyšší p95).
+
+Okamžiky rozhraní (Windows, RTX 4060 Laptop, první snímek / nejhorší z 12):
+
+| Okamžik | S23-AAADL-A | S14-AAAAB-A |
+|---|---:|---:|
+| první otevření deníku | 13,2 ms | 13,7 ms |
+| první otevření terminálu (protokol) | 13,6 ms | 9,3 / 11,0 ms |
+| rozhodnutí u venkovních dveří | 7,2 / 9,2 ms | 7,7 / 9,2 ms |
+| otevření výsledku | 25,3 ms | 22,3 ms |
+| výběr pavilonu (karty) | 51,6 ms | 52,2 ms |
+
+Výběr pavilonu počítal typický půdorys při každém zobrazení karty; od tohoto měření se počítá jen jednou (po měření, neověřeno na PC). Měření zopakuješ: `Odlozene-spisy.exe -- --case-code=S23-AAADL-A --walk` → `%APPDATA%\Odlozene-spisy\benchmark_prochazka.txt`.
 
 Related: [Testy a kontroly](testy.md), [Závěrečný protokol](../systemy/zaverecny-protokol.md), [Slepý test](slepy-test.md)

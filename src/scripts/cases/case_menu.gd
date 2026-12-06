@@ -125,6 +125,9 @@ func _clear() -> void:
 
 
 # ------------------------------------------------------------ volba obtížnosti
+static var _typical := {}   # typický půdorys pro kartu (počítá se jednou)
+
+
 func show_difficulty() -> void:
 	_clear()
 	_left.add_child(_heading("NOVÝ PŘÍPAD", 64))
@@ -138,7 +141,9 @@ func show_difficulty() -> void:
 	var shot_path := UI + "pavilon_%s.jpg" % lv.get("pavilion", "")
 	if ResourceLoader.exists(shot_path):
 		shot_row.add_child(_polaroid(load(shot_path), 250, -2.0))
-	var typical := G.build_case(_level, 1, 0)
+	if not _typical.has(_level):
+		_typical[_level] = G.build_case(_level, 1, 0)
+	var typical: Dictionary = _typical[_level]
 	if not typical.is_empty():
 		var mv := VBoxContainer.new()
 		var m := _MiniMap.new()

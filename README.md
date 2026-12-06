@@ -23,6 +23,7 @@
   - [Kapitola 7 – Propagace](docs/07-propagace.md)
   - [Kapitola 8 – Finální hra](docs/08-finalni-hra.md)
   - [Kapitola 9 – Závěr](docs/09-zaver.md)
+- [Wiki projektu (Obsidian)](wiki/README.md): jak je hra postavená, systém po systému
 - [Autoři a zdroje](#autoři-a-zdroje)
 - [Licence](#licence)
 
@@ -38,7 +39,7 @@
 | Žánr | Detektivní horor z pohledu první osoby |
 | Počet hráčů | Jeden hráč |
 | Cílová platforma | PC – Windows |
-| Stav projektu | v0.9-beta |
+| Stav projektu | v0.9.1-beta |
 | Licence | MIT |
 
 ## Popis hry
@@ -60,7 +61,8 @@
 | | |
 |---|---|
 | ![Volba obtížnosti](docs/images/v09_obtiznost.jpg) | ![Převzetí spisu](docs/images/v09_prevzeti_spisu.jpg) |
-| ![Vstup do nemocnice](docs/images/v08_vstup.jpg) | ![Deník – podezřelí](docs/images/v09_podezreli.jpg) |
+| ![Recepce](docs/images/v09_recepce.jpg) | ![Deník – podezřelí](docs/images/v09_podezreli.jpg) |
+| ![Deník – přehled spisu](docs/images/v09_spis.jpg) | ![Sesterna](docs/images/v09_sesterna.jpg) |
 | ![Deník – důkazy](docs/images/v09_dukazy.jpg) | ![Deník – časová osa](docs/images/v09_osa.jpg) |
 | ![Laboratorní terminál – závěr](docs/images/v09_terminal.jpg) | ![Výslech přes služební linku](docs/images/v09_vyslech.jpg) |
 
@@ -108,6 +110,7 @@ Odlozene-spisy/
 ├── LICENSE                 # licence MIT
 ├── 01-ideovy-plan/         # ideový plán hry
 ├── docs/                   # projektová dokumentace (kapitoly 1–9)
+├── wiki/                   # znalostní báze projektu (Obsidian vault)
 │   ├── data/               # tabulky, protokoly testů, pokrytí knihovny případů
 │   └── images/             # schémata a screenshoty
 ├── assets-raw/             # zdrojové generátory mimo engine
@@ -137,6 +140,8 @@ Odlozene-spisy/
 8. [Propagace](docs/07-propagace.md)
 9. [Finální hra](docs/08-finalni-hra.md)
 10. [Závěr](docs/09-zaver.md)
+
+Podrobná znalostní báze o tom, jak je hra postavená (generátor, mapa, deník, modely, výkon, testy, deník vývoje), je ve [wiki/](wiki/README.md). Celý repozitář jde otevřít v Obsidianu jako vault.
 
 ## Autoři a zdroje
 

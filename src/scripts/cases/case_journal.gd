@@ -369,7 +369,6 @@ func _page_spis() -> void:
 		_right.add_child(_hand("→ " + c["first_task"], 26, RED))
 	_right.add_child(_rule())
 	_right.add_child(_heading("NÁPOVĚDA", 28))
-	_right.add_child(_para("Tři stupně: otázka, místo, konkrétní porovnání. Bez nápovědy nic neztratíš.", 18, INK_SOFT))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 10)
 	for i in [1, 2, 3]:
@@ -396,10 +395,112 @@ func _page_spis() -> void:
 			hb2.add_child(b)
 		_right.add_child(hb2)
 	else:
-		_right.add_child(_para("Podezřelí: %d známých  ·  Důkazy: %d  ·  Nápovědy: %d" % [f.known_persons().size(), f.found_evidence().size(), f.hints_used], 19, INK_SOFT))
+		_overview()
 		var shelve := _ink_button("Odložit spis a vrátit se na oddělení", 22)
 		shelve.pressed.connect(func() -> void: shelve_requested.emit())
 		_right.add_child(shelve)
+
+
+## Přehled stavu vyšetřování: počitadla, místnosti s počtem nalezených podkladů a hráčova
+## vlastní rozhodnutí o podezřelých. Jen to, co hráč už ví – nic neprozrazuje.
+func _overview() -> void:
+	_right.add_child(_heading("PŘEHLED", 28))
+	var found: Array = f.found_evidence()
+	var total := 0
+	for e: Dictionary in f.c["evidence"]:
+		if not e["kind"] in ["terminal", "phone"]:
+			total += 1
+	var waiting := 0
+	for e: Dictionary in found:
+		if e["kind"] == "sample" and not f.analysed.has(e["id"]):
+			waiting += 1
+	var tiles := HBoxContainer.new()
+	tiles.add_theme_constant_override("separation", 12)
+	tiles.add_child(_tile("PODKLADY", "%d / %d" % [found.filter(func(e: Dictionary) -> bool: return not e["kind"] in ["terminal", "phone"]).size(), total], INK))
+	tiles.add_child(_tile("NEPŘEČTENÉ", str(f.unread.size()), RED if f.unread.size() > 0 else INK_SOFT))
+	tiles.add_child(_tile("VZORKY K POROVNÁNÍ", str(waiting), RED if waiting > 0 else INK_SOFT))
+	_right.add_child(tiles)
+	# místnosti: ● nalezeno, ○ ještě chybí
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 22)
+	grid.add_theme_constant_override("v_separation", 2)
+	for r: String in f.c["roles"]:
+		var have := 0
+		var all := 0
+		for e: Dictionary in f.c["evidence"]:
+			if e["room"] == r and not e["kind"] in ["terminal", "phone"]:
+				all += 1
+				if f.has(e["id"]):
+					have += 1
+		if all == 0:
+			continue
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		var nm := _lbl(f.room_name(r), 19, INK if have < all else INK_SOFT, _f_semi)
+		nm.custom_minimum_size.x = 190
+		row.add_child(nm)
+		row.add_child(_lbl("●".repeat(have) + "○".repeat(all - have), 18, RED if have < all else Color("#3d6b3a"), _f_semi))
+		grid.add_child(row)
+	_right.add_child(grid)
+	var sus := 0
+	var out := 0
+	var known: Array = f.known_persons()
+	for p: Dictionary in known:
+		match String(f.marks.get(p["id"], "")):
+			"sus": sus += 1
+			"out": out += 1
+	if not known.is_empty():
+		_right.add_child(_para("Podezřelí: %d podezřelý · %d vyloučen · %d bez rozhodnutí" % [sus, out, known.size() - sus - out], 19, INK_SOFT))
+
+
+func _tile(title: String, value: String, col: Color) -> Control:
+	var pc := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.15, 0.12, 0.08, 0.06)
+	sb.border_color = Color(0.15, 0.12, 0.08, 0.35)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(3)
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 4
+	sb.content_margin_bottom = 6
+	pc.add_theme_stylebox_override("panel", sb)
+	pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", -4)
+	v.add_child(_lbl(title, 14, INK_SOFT, _f_title))
+	v.add_child(_lbl(value, 30, col, _f_title))
+	pc.add_child(v)
+	return pc
+
+
+## Záznam služby: co bylo nalezeno, kde a kdy (herní čas od vstupu), nejnovější nahoře.
+func _duty_log(limit: int) -> void:
+	_right.add_child(_heading("ZÁZNAM SLUŽBY", 34))
+	if f.found.is_empty():
+		_right.add_child(_hand("Zatím nic. Začni recepcí.", 24, INK_SOFT))
+		return
+	var ids: Array = f.found.duplicate()
+	ids.reverse()
+	for id: String in ids.slice(0, limit):
+		var e: Dictionary = f.ev(id)
+		var info: Dictionary = f.found_info.get(id, {})
+		var t := int(float(info.get("t", 0.0)))
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		var tl := _lbl("%02d:%02d" % [t / 60, t % 60], 17, RED, _f_type_b)
+		tl.custom_minimum_size.x = 64
+		row.add_child(tl)
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", -2)
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_child(_lbl(String(e["title"]), 19, INK, _f_semi))
+		col.add_child(_lbl(f.room_name(String(info.get("room", e["room"]))) + ("  ·  nové" if f.unread.has(id) else ""), 15, INK_SOFT, _f_italic))
+		row.add_child(col)
+		_right.add_child(row)
+	if ids.size() > limit:
+		_right.add_child(_lbl("… a %d starších" % (ids.size() - limit), 15, INK_SOFT, _f_italic))
 
 
 # ------------------------------------------------------------ stránka PODEZŘELÍ
@@ -637,7 +738,9 @@ func _page_timeline() -> void:
 		col.add_child(d)
 		row.add_child(col)
 		_left.add_child(row)
-	_right.add_child(_heading("MOJE POZNÁMKY", 34))
+	_duty_log(7)
+	_right.add_child(_rule())
+	_right.add_child(_heading("MOJE POZNÁMKY", 28))
 	var any := false
 	for id: String in f.notes:
 		if String(f.notes[id]).strip_edges() == "":

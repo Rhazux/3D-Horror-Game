@@ -1,0 +1,39 @@
+---
+title: Deník vývoje
+date: 2026-12-06
+tags: [vyvoj, changelog]
+aliases: [Changelog, Historie verzí]
+---
+
+# Deník vývoje
+
+Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
+
+## 2026-12-06 – plynulost, bohatší místnosti, wiki
+
+- **Sekání vyřešeno u kořene:** fyzika tiká podle obnovovací frekvence displeje, kamera je interpolovaná, shadery a deník se zahřejí za načítací obrazovkou. Viz [Výkon a optimalizace](../technika/vykon.md).
+- **Slučování sítí opraveno**: dřív se kvůli výchozí cestě ke kostře neslučovaly sítě vytvořené kódem. Teď ~3× méně objektů na mapě.
+- **Automatické rozlišení (FSR 2)** pro slabší PC, nová volba v Nastavení → Obraz.
+- **Spisy už nelevitují**: výška desky se čte z trojúhelníků modelu přímo pod stopou a hledá se holá deska (ne vestavěný pořadač nebo hrnek).
+- **Bohatší místnosti**: doplňkový nábytek podle role, výzdoba zdí (hodiny, tabule, nástěnky, obrázky, televize), drobnosti na volných stolech, místa před stopami zůstávají volná.
+- **Větší mapy**: místnosti 8,25 m místo 7,5 m.
+- **Deník**: přehled na stránce Spis (počitadla, místnosti s ● nalezeno / ○ chybí, stav podezřelých) a *Záznam služby* na časové ose.
+- **Modely bez děr**: 40 modelů mělo díly naruby a byly z jedné strany průhledné. Opraveno orientací podle objemu.
+- Založena tato **wiki** (Obsidian vault).
+
+## 2026-12-05 – v0.9-beta „Odložené spisy“
+
+- Hra jen o případech, nový název, vlastní složka uložených her s přenosem.
+- Kožený vyšetřovací deník ve stylu Phasmophobie, spisová složka, čisté menu a načítání bez doplňujících textů.
+- Kontrola prolínání map a oprava rostlin, dveří, předmětů v deskách.
+
+## 2026-12-04 – v0.8-beta „Nový případ“
+
+- Generátor a řešič spisů, 6 rodin × 2 varianty, 4 obtížnosti, 4 dispozice.
+- Výslechy, místo svědka, laboratorní terminál, archiv a kódy spisů, přístupnost.
+
+## Do v0.7 – pevný příběh
+
+Průzkum nemocnice a případ pokoje 104 (Josef Novák). Popis v [docs/02-game-design.md](../../docs/02-game-design.md).
+
+Related: [Otevřené úkoly](otevrene-ukoly.md)

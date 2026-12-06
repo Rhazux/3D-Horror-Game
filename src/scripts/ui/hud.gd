@@ -10,6 +10,7 @@ var _obj_label: Label
 var _msg: Label
 var _inv: HBoxContainer
 var _title: VBoxContainer
+var _title_bg: TextureRect   # tmavá skvrna za titulkem (čitelnost proti světlu)
 var _msg_tween: Tween
 var _focused := false
 var _case_status: Label
@@ -107,6 +108,24 @@ func _ready() -> void:
 	_inv.add_theme_constant_override("separation", 26)
 	root.add_child(_inv)
 
+	_title_bg = TextureRect.new()
+	var g := GradientTexture2D.new()
+	g.fill = GradientTexture2D.FILL_RADIAL
+	g.fill_from = Vector2(0.5, 0.5)
+	g.fill_to = Vector2(1.0, 0.5)
+	var gr := Gradient.new()
+	gr.set_color(0, Color(0, 0, 0, 0.66))
+	gr.set_color(1, Color(0, 0, 0, 0))
+	g.gradient = gr
+	_title_bg.texture = g
+	_title_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_title_bg.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_title_bg.offset_left = -820
+	_title_bg.offset_right = 820
+	_title_bg.offset_top = -300
+	_title_bg.offset_bottom = 100
+	_title_bg.modulate.a = 0.0
+	_title_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title = VBoxContainer.new()
 	_title.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_title.offset_left = -600
@@ -116,6 +135,7 @@ func _ready() -> void:
 	_title.alignment = BoxContainer.ALIGNMENT_CENTER
 	_title.modulate.a = 0.0
 	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(_title_bg)
 	root.add_child(_title)
 
 	GameState.objective_changed.connect(_on_objective)
@@ -191,19 +211,25 @@ func _on_inventory() -> void:
 func show_title(title: String, sub: String) -> void:
 	for c in _title.get_children():
 		c.queue_free()
-	var t := UITheme.title_label(title, 84, Color(0.9, 0.88, 0.82))
+	var t := UITheme.title_label(title, 84, Color(0.93, 0.91, 0.85))
 	t.add_theme_font_override("font", load("res://assets/fonts/Anton-Regular.ttf"))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.55))
+	t.add_theme_constant_override("outline_size", 10)
 	_title.add_child(t)
-	var s := UITheme.label(sub, 26, Color(0.75, 0.7, 0.62))
+	var s := UITheme.label(sub, 26, Color(0.86, 0.8, 0.7))
 	s.add_theme_font_override("font", load("res://assets/fonts/CrimsonText-Italic.ttf"))
 	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	s.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	s.add_theme_constant_override("outline_size", 6)
 	_title.add_child(s)
 	var tw := create_tween()
 	tw.tween_interval(0.8)
 	tw.tween_property(_title, "modulate:a", 1.0, 1.5)
+	tw.parallel().tween_property(_title_bg, "modulate:a", 1.0, 1.5)
 	tw.tween_interval(2.5)
 	tw.tween_property(_title, "modulate:a", 0.0, 1.5)
+	tw.parallel().tween_property(_title_bg, "modulate:a", 0.0, 1.5)
 
 
 func _post_mat() -> ShaderMaterial:

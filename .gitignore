@@ -19,3 +19,9 @@ __pycache__/
 
 # Nekomprimované pracovní verze zvuků (lze znovu vygenerovat)
 assets-raw/sounds/wav/
+
+# Obsidian: per-machine state stays local; app.json travels
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/plugins/*/data.json

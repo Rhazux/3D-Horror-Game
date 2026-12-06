@@ -1,0 +1,46 @@
+---
+title: Výkon a optimalizace
+date: 2026-12-06
+tags: [technika, vykon, optimalizace]
+aliases: [Optimalizace, Performance, FPS]
+---
+
+# Výkon a optimalizace
+
+Cíl: plynulá hra na jakémkoli PC **při stejném vzhledu**. Hra proto nesnižuje efekty, ale šetří práci, kterou hráč nevidí.
+
+## Co bylo příčinou „sekání“ (6. 12. 2026)
+
+Měření procházkou na RTX 4060 Laptop ukázalo medián 5,7 ms (≈170 FPS) a jen dva záseky. Sekání tedy nebylo nízké FPS, ale **nerovnoměrný pohyb kamery**:
+
+- Pohyb hráče běží ve fyzice 60× za sekundu, displej notebooku kreslí 144 Hz a víc. Bez interpolace se kamera posunula jen každý 2.–3. snímek, takže obraz poskakoval i při vysokém FPS.
+- První pohled do nové místnosti a první otevření deníku stály 75–100 ms (sestavení shaderů, rasterizace písem).
+
+## Opatření
+
+| Opatření | Kde | Účinek |
+|---|---|---|
+| Fyzika tiká stejně rychle jako displej (60–240 Hz) | `game_state.gd → _match_physics_to_display` | plynulý pohyb na 144/165Hz displejích |
+| Interpolace fyziky + kamera skládaná v `_process` (poloha z interpolované hlavy, natočení z aktuální myši) | `project.godot`, `player.gd → _sync_cam` | plynulost i při kolísavém FPS, rozhlížení bez zpoždění |
+| Zahřátí za načítací obrazovkou: kamera se rozhlédne ve všech místnostech, deník vykreslí všechny záložky | `case_game.gd → _prewarm` | bez záseku při prvním vstupu a prvním otevření deníku |
+| **Slučování statických sítí opravdu všude** | `static_batcher.gd` | z ~730 samostatných sítí na ~250 objektů na mapě |
+| Materiály s lokálním triplanárním mapováním se při slučování přepnou na světové | `static_batcher.gd → _batch_material` | sloučí se i nábytek |
+| Automatické rozlišení: při GPU nad ~15 ms sníží vnitřní rozlišení 3D a dopočítá FSR 2 | `autoload/perf_governor.gd` | 60 FPS i na slabé grafice, UI zůstává ostré |
+| Okluze zdmi, útlum stínů od 13 m, obtisky do 22 m | `hospital_level.gd`, `geo.gd` | méně kreslení za zdmi a v dálce |
+
+> [!NOTE]
+> Slučování dřív skoro nefungovalo: podmínka `skeleton == NodePath("")` vyřadila každou síť vytvořenou v kódu, protože výchozí hodnota je `".."`. Teď se kontroluje `skin == null`.
+
+## Jak měřit
+
+- **Procházka** (realistická chůze přes všechny dveře + deník): `Odlozene-spisy.exe -- --case-code=S23-AAADL-A --walk` → `%APPDATA%\Odlozene-spisy\benchmark_prochazka.txt`. Zapisuje medián, p95/p99, počet snímků nad 25/50 ms a každý zásek s místem a činností.
+- **Stojící trasa**: `--benchmark` → `benchmark_pripad.txt`.
+- Během měření je automatické rozlišení vypnuté (`--walk`, `--benchmark`, `--fixed-res`).
+
+## Naměřeno
+
+| Datum | Stroj | Medián | p99 | Záseky > 25 ms |
+|---|---|---|---|---|
+| 6. 12. 2026 (před úpravami) | RTX 4060 Laptop, 1600×900, vše zapnuto | 5,68 ms | 7,93 ms | 3 (start 77 ms, vestibul 77 ms, deník 100 ms) |
+
+Related: [Osvětlení a materiály](../grafika-a-zvuk/osvetleni-a-materialy.md), [Stavba mapy spisu](../systemy/stavba-mapy.md), [Testy a kontroly](testy.md)

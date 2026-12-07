@@ -172,8 +172,9 @@ func _ready() -> void:
 			hud.show_title(String(Brief.view(file.c).title).to_upper(), tr("brief.saved"))
 			GameState.set_objective(Brief.view(file.c).open)
 	elif save.is_empty():
-		hud.show_title(file.c["title"].to_upper(), "%s   /   %s   /   spis %s" % [lv["name"], file.c["room_names"]["R"], file.c["code"]])
-		GameState.set_objective(file.c["first_task"] if int(file.c["level"]) <= 1 else file.c["open"])
+		var old_brief := Brief.view(file.c)
+		hud.show_title(String(old_brief.title).to_upper(), tr("s.hud.entry").format({"level": Brief.Terms.difficulty(file.c.level), "room": old_brief.room_names.R, "code": file.c.code}))
+		GameState.set_objective(old_brief.first_task if int(file.c.level) <= 1 else old_brief.open)
 		GameState.show_message(tr("hud.entrance").format({"room": Brief.Terms.room(file.c, "R")}), 7.0)
 		_autosave()
 	else:

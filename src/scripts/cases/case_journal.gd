@@ -19,7 +19,7 @@ const PAPER := Color("#e8dfc8")
 const CRT := Color("#7dffb0")
 const CRT_DIM := Color("#3f9c6b")
 const CRT_BG := Color("#04140c")
-const TABS := [["spis", "SPIS"], ["podezreli", "PODEZŘELÍ"], ["dukazy", "DŮKAZY"], ["osa", "ČASOVÁ OSA"], ["souvislosti", "SOUVISLOSTI"], ["vyslech", "VÝSLECH"]]
+const TABS := [["spis", "SPIS"], ["podezreli", "OSOBY"], ["dukazy", "DŮKAZY"], ["osa", "ČASOVÁ OSA"], ["souvislosti", "SOUVISLOSTI"], ["vyslech", "VÝSLECH"]]
 const TAB_COLORS := {"spis": Color("#b8432f"), "podezreli": Color("#c58a2c"), "dukazy": Color("#4f7a4a"), "osa": Color("#3f6385"), "souvislosti": Color("#7a4f7a"), "vyslech": Color("#5f5f52")}
 
 var f
@@ -535,9 +535,9 @@ func _page_suspects() -> void:
 		_page_suspects_new()
 		return
 	var known: Array = f.known_persons()
-	_left.add_child(_heading("PODEZŘELÍ", 52))
+	_left.add_child(_heading(tr("s.ui.people"), 52))
 	if known.is_empty():
-		_left.add_child(_hand("Zatím nikoho neznám. Jména najdu v soupisu osob na recepci.", 28, INK_BLUE))
+		_left.add_child(_hand(tr("s.ui.unknown"), 28, INK_BLUE))
 		return
 	var grid := GridContainer.new()
 	grid.columns = 3
@@ -547,7 +547,7 @@ func _page_suspects() -> void:
 		_person = known[0]["id"]
 	var i := 0
 	for p: Dictionary in known:
-		var card := _polaroid(_portrait_for(p["name"], p["gender"]), "%s\n%s" % [p["name"], p["role"]], 168, [-3.0, 2.0, -1.0, 3.0, -2.0, 1.5][i % 6], true, f.marks.get(p["id"], ""), p["id"] == _person)
+		var card := _polaroid(_portrait_for(p["name"], p["gender"]), "%s\n%s" % [p["name"], Brief.Terms.Legacy.text(p.role)], 168, [-3.0, 2.0, -1.0, 3.0, -2.0, 1.5][i % 6], true, f.marks.get(p["id"], ""), p["id"] == _person)
 		card.gui_input.connect(func(ev: InputEvent) -> void:
 			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 				_person = p["id"]
@@ -558,14 +558,14 @@ func _page_suspects() -> void:
 	_left.add_child(grid)
 	var remaining: int = (f.c["persons"] as Array).size() - known.size()
 	if remaining > 0 and not f.has("soupis"):
-		_left.add_child(_hand("Možná tu byl ještě někdo další…", 24, INK_SOFT))
+		_left.add_child(_hand(tr("s.ui.another"), 24, INK_SOFT))
 	# pravá stránka – karta osoby
 	var p: Dictionary = f.person(_person)
 	_right.add_child(_heading(String(p["name"]).to_upper(), 42))
-	_right.add_child(_lbl(String(p["role"]), 24, INK_SOFT, _f_italic))
+	_right.add_child(_lbl(Brief.Terms.Legacy.text(p.role), 24, INK_SOFT, _f_italic))
 	var marks := HBoxContainer.new()
 	marks.add_theme_constant_override("separation", 10)
-	for mk: Array in [["sus", "Podezřelý"], ["out", "Vyloučit"], ["", "Bez označení"]]:
+	for mk: Array in [["sus", tr("s.ui.sus")], ["out", tr("s.ui.rule")], ["", tr("s.ui.clear")]]:
 		var b := _ink_button(mk[1], 21)
 		b.toggle_mode = true
 		b.button_pressed = f.marks.get(_person, "") == mk[0]
@@ -575,22 +575,22 @@ func _page_suspects() -> void:
 		marks.add_child(b)
 	_right.add_child(marks)
 	_right.add_child(_rule())
-	_right.add_child(_heading("VÝPOVĚĎ", 26))
+	_right.add_child(_heading(tr("s.ui.statement"), 26))
 	if f.heard.has(_person):
 		for line: String in p["statement"]:
 			_right.add_child(_typed("“%s”" % f.EvidenceText.statement(f.c, p, line), 18))
 	else:
-		_right.add_child(_hand("Výpověď zatím nemám – spojím se přes služební linku.", 24, INK_BLUE))
+		_right.add_child(_hand(tr("s.ui.call"), 24, INK_BLUE))
 	for k: String in f.asked:
 		if k.begins_with(_person + "|"):
-			_right.add_child(_para("K podkladu „%s“:" % f.display_ev(k.get_slice("|", 1))["title"], 18, INK_SOFT))
-			_right.add_child(_typed("“%s”" % (tr("phone.nothing") if f.asked[k] == "K tomu nemám co dodat. Na tom papíře nic o mně není." else f.asked[k]), 18))
+			_right.add_child(_para(tr("s.ui.about") % f.display_ev(k.get_slice("|", 1))["title"], 18, INK_SOFT))
+			_right.add_child(_typed("“%s”" % (tr("phone.nothing") if f.asked[k] == "K tomu nemám co dodat. Na tom papíře nic o mně není." else Brief.Terms.Legacy.text(f.asked[k])), 18))
 	var mentions := []
 	for e: Dictionary in f.display_evidence():
 		if (e["front"] + e["back"]).contains(p["name"]):
 			mentions.append(e)
 	if not mentions.is_empty():
-		_right.add_child(_heading("ZMÍNĚN V PODKLADECH", 24))
+		_right.add_child(_heading(tr("s.ui.mentions"), 24))
 		for e: Dictionary in mentions:
 			var b := _ink_button("→  " + e["title"], 21)
 			b.pressed.connect(func() -> void:
@@ -697,7 +697,7 @@ func _page_evidence() -> void:
 		var res := "Vzorek zatím nebyl porovnán. Odnes ho k laboratornímu terminálu."
 		if f.analysed.has(_sel):
 			var who: String = f.analysed[_sel]
-			res = "Laboratoř: vzorek patří – %s." % (f.c["victim"]["name"] if who == "victim" else f.person(who)["name"])
+			res = tr("s.ui.sample_owner") % (f.c["victim"]["name"] if who == "victim" else f.person(who)["name"])
 		_right.add_child(_hand(res, 24, RED))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 12)
@@ -784,18 +784,18 @@ func _page_timeline() -> void:
 		_page_timeline_new()
 		return
 	_left.add_child(_heading(tr("journal.tab.osa"), 52))
-	_left.add_child(_para("Co je kde napsané, seřazené podle času. Co spolu souvisí, rozhoduješ ty.", 19, INK_SOFT))
+	_left.add_child(_para(tr("s.ui.timeline"), 19, INK_SOFT))
 	var rows := []
 	for e: Dictionary in f.display_evidence():
 		for fa: Dictionary in e["facts"]:
 			match String(fa["t"]):
 				"window":
-					rows.append([fa["window"], e["title"], "událost v intervalu"])
+					rows.append([fa["window"], e["title"], tr("s.ui.event")])
 				"alibi":
 					var nm: Array = (fa["persons"] as Array).map(func(pid: String) -> String: return f.person(pid)["name"])
-					rows.append([fa["window"], e["title"], "jinde po celý interval: " + ", ".join(nm)])
+					rows.append([fa["window"], e["title"], tr("s.ui.elsewhere") + ", ".join(nm)])
 	if rows.is_empty():
-		_left.add_child(_hand("Zatím žádný čas. Hledej hodiny, knihy událostí a záznamy.", 26, INK_BLUE))
+		_left.add_child(_hand(tr("s.ui.no_times"), 26, INK_BLUE))
 	rows.sort_custom(func(a: Array, b: Array) -> bool: return String(a[0]) < String(b[0]))
 	var last := ""
 	for r: Array in rows:
@@ -804,7 +804,7 @@ func _page_timeline() -> void:
 			var h := HBoxContainer.new()
 			var dot := _lbl("●", 26, RED, _f_title)
 			h.add_child(dot)
-			h.add_child(_lbl(r[0], 30, INK, _f_title))
+			h.add_child(_lbl(Brief.Terms.Legacy.text(r[0]), 30, INK, _f_title))
 			_left.add_child(h)
 		var row := HBoxContainer.new()
 		var bar := ColorRect.new()
@@ -820,7 +820,7 @@ func _page_timeline() -> void:
 		_left.add_child(row)
 	_duty_log(7)
 	_right.add_child(_rule())
-	_right.add_child(_heading("MOJE POZNÁMKY", 28))
+	_right.add_child(_heading(tr("s.ui.notes"), 28))
 	var any := false
 	for id: String in f.notes:
 		if String(f.notes[id]).strip_edges() == "":
@@ -829,16 +829,16 @@ func _page_timeline() -> void:
 		_right.add_child(_lbl(f.display_ev(id)["title"], 19, INK_SOFT, _f_semi))
 		_right.add_child(_hand(f.notes[id], 26, INK_BLUE))
 	if not any:
-		_right.add_child(_hand("Poznámky si píšu u jednotlivých důkazů.", 24, INK_SOFT))
+		_right.add_child(_hand(tr("s.ui.notes_help"), 24, INK_SOFT))
 
 
 # ------------------------------------------------------------ SOUVISLOSTI
 func _page_links() -> void:
 	var list: Array = f.display_evidence()
-	_left.add_child(_heading("SOUVISLOSTI", 52))
-	_left.add_child(_para("Polož dva podklady vedle sebe: podporují se, odporují si, nebo je to zatím nejasné? Rozhodnutí můžeš odvolat.", 19, INK_SOFT))
+	_left.add_child(_heading(tr("s.ui.connections"), 52))
+	_left.add_child(_para(tr("s.ui.connect_help"), 19, INK_SOFT))
 	if list.size() < 2:
-		_left.add_child(_hand("Potřebuji aspoň dva podklady.", 26, INK_BLUE))
+		_left.add_child(_hand(tr("s.ui.two"), 26, INK_BLUE))
 		return
 	_left.add_child(_picker(list, _link_a, func(id: String) -> void: _link_a = id))
 	if _link_a != "":
@@ -851,7 +851,7 @@ func _page_links() -> void:
 		var vb := HBoxContainer.new()
 		vb.add_theme_constant_override("separation", 10)
 		for v: String in ["podporuje", "odporuje", "zatím nejasné"]:
-			var b := _ink_button(v.capitalize(), 22)
+			var b := _ink_button(Brief.Terms.Legacy.text(v).capitalize(), 22)
 			b.pressed.connect(func() -> void:
 				f.link(_link_a, _link_b, v)
 				GameState.play_2d("paper", -12.0))
@@ -861,7 +861,7 @@ func _page_links() -> void:
 		var l: Dictionary = f.links[i]
 		var row := HBoxContainer.new()
 		var col := INK_BLUE if l["verdict"] == "podporuje" else (RED if l["verdict"] == "odporuje" else INK_SOFT)
-		row.add_child(_para("„%s“  —  %s  —  „%s“" % [f.display_ev(l["a"])["title"], l["verdict"], f.display_ev(l["b"])["title"]], 20, col))
+		row.add_child(_para("„%s“  —  %s  —  „%s“" % [f.display_ev(l["a"])["title"], Brief.Terms.Legacy.text(l["verdict"]), f.display_ev(l["b"])["title"]], 20, col))
 		var x := _ink_button("✕", 20)
 		x.pressed.connect(func() -> void: f.unlink(i))
 		row.add_child(x)
@@ -870,7 +870,7 @@ func _page_links() -> void:
 
 func _picker(list: Array, current: String, on_pick: Callable) -> OptionButton:
 	var ob := OptionButton.new()
-	ob.add_item("– vyber podklad –")
+	ob.add_item(tr("s.ui.select"))
 	ob.set_item_metadata(0, "")
 	var i := 1
 	for e: Dictionary in list:
@@ -921,8 +921,8 @@ func _page_interview() -> void:
 		_right.add_child(_typed("%s:  „%s“" % [String(p["short"]).to_upper(), f.EvidenceText.statement(f.c, p, line)], 18))
 	for k: String in f.asked:
 		if k.begins_with(_person + "|"):
-			_right.add_child(_para("VYŠETŘOVATEL předkládá: „%s“" % f.display_ev(k.get_slice("|", 1))["title"], 18, INK_BLUE))
-			_right.add_child(_typed("%s:  „%s“" % [String(p["short"]).to_upper(), tr("phone.nothing") if f.asked[k] == "K tomu nemám co dodat. Na tom papíře nic o mně není." else f.asked[k]], 18))
+			_right.add_child(_para(tr("s.ui.offered") % f.display_ev(k.get_slice("|", 1))["title"], 18, INK_BLUE))
+			_right.add_child(_typed("%s:  „%s“" % [String(p["short"]).to_upper(), tr("phone.nothing") if f.asked[k] == "K tomu nemám co dodat. Na tom papíře nic o mně není." else Brief.Terms.Legacy.text(f.asked[k])], 18))
 	if mode == "phone":
 		_right.add_child(_rule())
 		_right.add_child(_lbl(tr("phone.present"), 22, INK, _f_semi))
@@ -1006,14 +1006,14 @@ func _crt_lab() -> void:
 		_crt_lab_new()
 		return
 	var samples: Array = f.display_evidence().filter(func(e: Dictionary) -> bool: return e["kind"] == "sample")
-	_crt_body.add_child(_crt_text("SROVNÁNÍ VZORKŮ  ·  3 FIKTIVNÍ ZNAKY  ·  SHODA URČÍ PŮVOD, NE ČAS ANI DŮVOD", 18, CRT_DIM))
+	_crt_body.add_child(_crt_text(tr("s.ui.lab"), 18, CRT_DIM))
 	if samples.is_empty():
-		_crt_body.add_child(_crt_text("ŽÁDNÝ VZOREK V PŘIHRÁDCE.\nOdeber stopu z místa činu odběrovou sadou (E) a přines ji sem.", 26))
+		_crt_body.add_child(_crt_text(tr("s.ui.empty_lab"), 26))
 		return
 	if _sample == "" or not f.has(_sample):
 		_sample = samples[0]["id"]
 	var a: Array = f.sample_profile(_sample)
-	var big := _crt_text("VZOREK %s   [ %s | %s | %s ]   %s" % [f.display_ev(_sample).get("code", "A"), a[0], a[1], a[2], Brief.Terms.room(f.c, f.display_ev(_sample)["room"]).to_upper()], 34)
+	var big := _crt_text(tr("s.ui.sample") % [f.display_ev(_sample).get("code", "A"), a[0], a[1], a[2], Brief.Terms.room(f.c, f.display_ev(_sample)["room"]).to_upper()], 34)
 	_crt_body.add_child(big)
 	var cards := [["victim", f.c["victim"]["name"] + tr("journal.victim_suffix")]]
 	for p: Dictionary in f.known_persons():
@@ -1032,11 +1032,11 @@ func _crt_lab() -> void:
 		b.pressed.connect(func() -> void:
 			var r: Dictionary = f.lab_compare(_sample, card[0])
 			GameState.play_2d("keypad_ok" if r["ok"] else "keypad_err", -12.0)
-			_status_text = r["text"])
+			_status_text = Brief.Terms.Legacy.text(r["text"]))
 		grid.add_child(b)
 	_crt_body.add_child(grid)
 	for t: String in f.lab_log.slice(maxi(0, f.lab_log.size() - 3)):
-		_crt_body.add_child(_crt_text("· " + t, 17, CRT_DIM))
+		_crt_body.add_child(_crt_text("· " + Brief.Terms.Legacy.text(t), 17, CRT_DIM))
 
 
 func _crt_verdict() -> void:
@@ -1048,7 +1048,7 @@ func _crt_verdict() -> void:
 		"who": known.map(func(p: Dictionary) -> Array: return [p["id"], p["name"]]),
 		"place": (f.c["places"] as Array).map(func(r: String) -> Array: return [r, Brief.Terms.room(f.c, r)]),
 		"window": (f.c["windows"] as Array).map(func(w: String) -> Array: return [w, w.replace(" až ", "–").replace(".", ":")]),
-		"dispute": (f.c.get("disputes", []) as Array).map(func(d: Dictionary) -> Array: return [d.id, d.text]),
+		"dispute": (f.c.get("disputes", []) as Array).map(func(d: Dictionary) -> Array: return [d.id, Brief.Terms.Legacy.text(d.text)]),
 		"item": (f.c.get("items_list", []) as Array).map(func(d: Dictionary) -> Array: return [d.id, tr("item." + String(d.id)) if f.is_new() else d.text]),
 		"sync": (f.c.get("sync_options", []) as Array).map(func(d: Dictionary) -> Array: return [d["id"], f.EvidenceText.sync_option(f.c, d.id) if f.c.has("sync_info") else d.text]),
 	}
@@ -1299,7 +1299,7 @@ func _compare_page(a: String, b: String) -> void:
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		col.add_child(_lbl(String(p["name"]), 24, INK, _f_title))
 		col.add_child(_para("%s · %s" % [Brief.Terms.staff(p, "role"), Brief.Terms.staff(p, "duty")], 17, INK_SOFT))
-		col.add_child(_para("Značka: " + MARK_TXT[_mark_of(pid)], 17, INK))
+		col.add_child(_para(tr("s.ui.mark." + _mark_of(pid)), 17, INK))
 		if _shifts_known():
 			col.add_child(_para(String(p["group"]), 16, INK_SOFT))
 		if f.heard.has(pid):
@@ -1308,7 +1308,7 @@ func _compare_page(a: String, b: String) -> void:
 			col.add_child(_para("📌 %s – %s" % [f.display_ev(x["ev"]).get("title", ""), x["reason"]], 16, INK))
 		row.add_child(col)
 	_right.add_child(row)
-	var close := _ink_button("Zavřít porovnání", 19)
+	var close := _ink_button(tr("s.ui.close_compare"), 19)
 	close.pressed.connect(func() -> void:
 		_cmp = ""
 		_redraw())

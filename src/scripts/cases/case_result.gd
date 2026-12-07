@@ -62,6 +62,15 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 		meta.title = brief.title
 		meta.pav_name = brief.pav_name
 		r = Text.view(r, c)
+	if String(meta.get("code", c.get("code", ""))).begins_with("S"):
+		if c.is_empty():
+			var generated := CaseGenerator.from_code(meta.code)
+			if generated.get("title") == meta.get("title"):
+				c = generated
+		meta = meta.duplicate()
+		meta.title = Text.Brief.Terms.Legacy.text(meta.title)
+		meta.pav_name = Text.Brief.Terms.Legacy.text(meta.get("pav_name", ""))
+		r = Text.Brief.Terms.Legacy.result(r, c)
 	_header(r, meta)
 	if note != "":
 		_box.add_child(P.lbl(note, 22, P.RED, "semi", true))
@@ -84,7 +93,8 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 			_first_btn = b
 	_box.add_child(row)
 	show()
-	_first_btn.call_deferred("grab_focus")
+	if _first_btn.is_inside_tree():
+		_first_btn.grab_focus()
 
 
 func _header(r: Dictionary, meta: Dictionary) -> void:

@@ -34,6 +34,8 @@ static func named_in_text(c: Dictionary, source: String) -> Array:
 	return entries.map(func(pair: Array) -> String: return pair[1])
 
 static func statement(c: Dictionary, p: Dictionary, original: String) -> String:
+	if Terms.Legacy.supported(c):
+		return Terms.Legacy.statement(p, original)
 	if c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2]:
 		return original
 	if original.begins_with("Pouzdro jsem držel"):
@@ -107,6 +109,8 @@ static func recording(c: Dictionary, e: Dictionary) -> Dictionary:
 	return rec
 
 static func view(c: Dictionary, e: Dictionary) -> Dictionary:
+	if Terms.Legacy.supported(c):
+		return Terms.Legacy.evidence(e)
 	if e.is_empty() or c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2]:
 		return e
 	var out := e.duplicate()

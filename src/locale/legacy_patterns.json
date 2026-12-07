@@ -1,0 +1,1755 @@
+{
+  "exact": {
+    "Prázdné místo ve sboru": "s.prazdne_misto.title",
+    "Co mohl svědek ze svého místa opravdu vidět?": "s.prazdne_misto.question",
+    "organizátorka": "s.prazdne_misto.role.0",
+    "zpěvačka": "s.prazdne_misto.role.1",
+    "korepetitor": "s.prazdne_misto.role.2",
+    "houslistka": "s.prazdne_misto.role.3",
+    "notový archivář": "s.prazdne_misto.role.4",
+    "konferenciér": "s.prazdne_misto.role.5",
+    "altistka": "s.prazdne_misto.role.6",
+    "klarinetista": "s.prazdne_misto.role.7",
+    "Notový archiv": "s.prazdne_misto.room.A",
+    "Laboratoř": "s.prazdne_misto.room.L",
+    "Kaple": "s.prazdne_misto.room.O",
+    "Předsíň kaple": "s.prazdne_misto.room.R",
+    "Šatna sboru": "s.prazdne_misto.room.S",
+    "Zvuková režie": "s.prazdne_misto.room.T",
+    "Služební vestibul": "s.prazdne_misto.room.V",
+    "Hudebna": "s.prazdne_misto.room.X",
+    "Na výročním koncertě zazněla Rózina skladba. V programu je pod ní poprvé její jméno.": "s.prazdne_misto.odraz.consequence",
+    "Ze židle klarinetisty zakrývá paraván celé místo činu – jeho jmenovité určení neplatí. Rozhoduje popis oděvu od garderobiérky a souvislé záznamy ostatních.": "s.prazdne_misto.odraz.decisive",
+    "zpronevěřené odměny sboru": "s.prazdne_misto.odraz.odmeny.name",
+    "Zítra předám radě potvrzení o odměnách. Sbor ty peníze nikdy nedostal.": "s.prazdne_misto.odraz.odmeny.quote",
+    "autorství skladby pro výroční koncert": "s.prazdne_misto.odraz.skladba.name",
+    "Ta skladba je moje. Zítra to řeknu nahlas, i když se to někomu nebude líbit.": "s.prazdne_misto.odraz.skladba.quote",
+    "V kapli najdi místo svědka a zjisti, jestli odtud vůbec viděl za harmonium.": "s.prazdne_misto.odraz.first_task",
+    "Oznámení podala předsíň kaple. Do prostoru za pódiem vedl jediný hlídaný přístup.": "s.prazdne_misto.odraz.known",
+    "tmavý koncertní oděv": "s.prazdne_misto.odraz.mark.0",
+    "světlý oděv s šerpou": "s.prazdne_misto.odraz.mark.1",
+    "Sbor chce na výroční koncert znovu zazpívat Rózinu skladbu – ale ne dřív, než bude jasné, co se ten večer stalo.": "s.prazdne_misto.odraz.reason",
+    "spolupracovnice": "s.prazdne_misto.odraz.relation",
+    "sbormistryně": "s.prazdne_misto.odraz.victim_role",
+    "Altistka dostala od archivu odpověď. Poprvé po letech šla na zkoušku sboru – sedla si do poslední řady.": "s.prazdne_misto.prima.consequence",
+    "Altistka viděla přímo; znak na oděvu nesla víc lidí, ale jen jeden byl v intervalu bez souvislého záznamu.": "s.prazdne_misto.prima.decisive",
+    "odebrání sóla na výročním koncertu": "s.prazdne_misto.prima.solo.name",
+    "Sólo zítra zpívám já. Rozhodla to rada a nikdo to nezmění podvrženým dopisem.": "s.prazdne_misto.prima.solo.quote",
+    "podvržený anonymní dopis radě": "s.prazdne_misto.prima.dopis.name",
+    "Ten anonym jsem psát nemohla. Zítra ukážu radě, kdo ho opravdu napsal.": "s.prazdne_misto.prima.dopis.quote",
+    "V šatně sboru je výdejka oděvů. Prohlédni ji.": "s.prazdne_misto.prima.first_task",
+    "Oznámení podala předsíň kaple. Organizátorka vedla jmennou prezenci.": "s.prazdne_misto.prima.known",
+    "modrá šála přes ramena": "s.prazdne_misto.prima.mark.0",
+    "černý šátek": "s.prazdne_misto.prima.mark.1",
+    "Viděla altistka útok přímo – a koho?": "s.prazdne_misto.prima.open",
+    "Altistka chce, aby její pozdní výpověď konečně někdo prověřil – i kdyby svědčila proti ní samé.": "s.prazdne_misto.prima.reason",
+    "sestra kolegyně": "s.prazdne_misto.prima.relation",
+    "Píseň bez sólistky": "s.prazdne_misto.prima.title",
+    "sólistka": "s.prazdne_misto.prima.victim_role",
+    "Irena Pátková dostala dopis z archivu. Odpověděla jedinou větou: „Tak jsem aspoň slyšela dobře.“": "s.prazdne_misto.prvni_rada.consequence",
+    "Hobojistka měla pravdu v tom, že slyšela Bedřicha a viděla pohyb. Tvář jí ale zakrýval sloup. Rozhoduje oděv na snímku z režie a souvislé záznamy ostatních.": "s.prazdne_misto.prvni_rada.decisive",
+    "prodej starých varhan sběrateli": "s.prazdne_misto.prvni_rada.varhany.name",
+    "Ty varhany se prodávat nebudou. Zítra to řeknu radě a přinesu posudek.": "s.prazdne_misto.prvni_rada.varhany.quote",
+    "zfalšovaná docházka na zkoušky": "s.prazdne_misto.prvni_rada.zkouska.name",
+    "Docházka sboru se psala za lidi, kteří nepřišli. Zítra to předám vedení.": "s.prazdne_misto.prvni_rada.zkouska.quote",
+    "V kapli stojí zasedací pořádek zkoušky. Najdi místo hobojistky a posaď se na něj.": "s.prazdne_misto.prvni_rada.first_task",
+    "Viděla hobojistka toho člověka, nebo jen slyšela, že tam někdo je?": "s.prazdne_misto.prvni_rada.hints.0",
+    "V kapli si sedni přesně na její místo a podívej se ke kůru.": "s.prazdne_misto.prvni_rada.hints.1",
+    "Porovnej „Výpověď svědka“ s tím, co je vidět z „Místa svědka“, a pak se „Snímkem z režie“.": "s.prazdne_misto.prvni_rada.hints.2",
+    "Oznámení podala předsíň kaple. Do prostoru u kůru vedl jediný hlídaný průchod.": "s.prazdne_misto.prvni_rada.known",
+    "dlouhý tmavý plášť": "s.prazdne_misto.prvni_rada.mark.0",
+    "krátké světlé sako": "s.prazdne_misto.prvni_rada.mark.1",
+    "Co hobojistka ze svého místa opravdu viděla – a co jen slyšela?": "s.prazdne_misto.prvni_rada.open",
+    "Hobojistka Irena Pátková je dnes vážně nemocná. Chce, aby se její výpověď prověřila, dokud může – ať jí dá za pravdu, nebo ne.": "s.prazdne_misto.prvni_rada.reason",
+    "dlouholetý kolega": "s.prazdne_misto.prvni_rada.relation",
+    "Ověřeno vlastním pohledem z místa hobojistky. Pohyb a hlas ano, jméno ne.": "s.prazdne_misto.prvni_rada.seat_back",
+    "Z výšky očí hobojistky zakrývá sloup kůru přesně místo, kde stál Bedřich. Vidět je pohyb a stín na zdi a hlas je slyšet zřetelně – tvář ani postavu ale odtud rozpoznat nelze.": "s.prazdne_misto.prvni_rada.seat_text",
+    "Bez místa v první řadě": "s.prazdne_misto.prvni_rada.title",
+    "Snímek z režie": "s.prazdne_misto.prvni_rada.trait_title",
+    "Zasedací pořádek zkoušky": "s.prazdne_misto.prvni_rada.traits_title",
+    "varhaník": "s.prazdne_misto.prvni_rada.victim_role",
+    "Poslední políčko": "s.posledni_policko.title",
+    "Koho lze na špatném snímku vyloučit a komu věříme, že byl mezitím jinde?": "s.posledni_policko.question",
+    "kurátorka výstavy": "s.posledni_policko.role.0",
+    "dobrovolnice": "s.posledni_policko.role.1",
+    "vrátný": "s.posledni_policko.role.2",
+    "osvětlovač": "s.posledni_policko.role.3",
+    "redaktorka": "s.posledni_policko.role.4",
+    "rámař": "s.posledni_policko.role.5",
+    "tisková mluvčí": "s.posledni_policko.role.6",
+    "student fotografie": "s.posledni_policko.role.7",
+    "Archiv negativů": "s.posledni_policko.room.A",
+    "Fotokomora a laboratoř": "s.posledni_policko.room.L",
+    "Návštěvní pokoj": "s.posledni_policko.room.O",
+    "Recepce výstavy": "s.posledni_policko.room.R",
+    "Čekárna redakce": "s.posledni_policko.room.S",
+    "Technická místnost": "s.posledni_policko.room.T",
+    "Výstavní sál": "s.posledni_policko.room.X",
+    "Pod prázdným místem na stěně výstavy dnes visí ručně dopsané jméno skutečné autorky. Její syn si fotografii odnesl domů.": "s.posledni_policko.visacka.consequence",
+    "Kruhovou výšivku nosily dvě osoby – jednu z nich drží v čekárně souběžný záznam.": "s.posledni_policko.visacka.decisive",
+    "vrácení jména autorce oceněného snímku": "s.posledni_policko.visacka.autorstvi.name",
+    "Chci jí vrátit jméno. Ten snímek neudělal ten, kdo za něj převzal cenu. Zítra to bude na zdi.": "s.posledni_policko.visacka.autorstvi.quote",
+    "odložení otevření výstavy": "s.posledni_policko.visacka.termin.name",
+    "Výstava se neotevře, dokud nebudou popisky pravdivé. Je mi jedno, že to někoho stojí peníze.": "s.posledni_policko.visacka.termin.quote",
+    "Na recepci leží sešit akreditací. Začni u něj.": "s.posledni_policko.visacka.first_task",
+    "Oznámení přišlo z recepce výstavy. Vrátnice ten večer hlídala jediný vstup.": "s.posledni_policko.visacka.known",
+    "kulatá výšivka na rukávu": "s.posledni_policko.visacka.mark.0",
+    "trojúhelníková výšivka": "s.posledni_policko.visacka.mark.1",
+    "Kdo byl u Emila, když zmáčkl spoušť naposledy?": "s.posledni_policko.visacka.open",
+    "Rodina chce vědět, co se v posledních minutách stalo. Redakce chce vědět, čí jméno má viset pod snímkem.": "s.posledni_policko.visacka.reason",
+    "kolegyně": "s.posledni_policko.visacka.relation",
+    "fotograf": "s.posledni_policko.visacka.victim_role",
+    "Hana Lorencová napsala dopis muži, kterého tehdy označila. Poprvé po letech si spolu sedli ke stolu.": "s.posledni_policko.souvislost.consequence",
+    "Z místa svědkyně zakrývá paraván s plátnem celé místo činu. Její jmenovité určení odpadá a rozhoduje oděv na negativu.": "s.posledni_policko.souvislost.decisive",
+    "prodej archivu negativů soukromé sbírce": "s.posledni_policko.souvislost.prodej.name",
+    "Ten archiv se neprodá. Je to práce lidí, kteří tu pracovali. Řekla jsem mu to do očí.": "s.posledni_policko.souvislost.prodej.quote",
+    "falešný podpis na smlouvě o výstavě": "s.posledni_policko.souvislost.podpis.name",
+    "Ten podpis není můj. Zítra to řeknu před všemi a smlouvu roztrhám.": "s.posledni_policko.souvislost.podpis.quote",
+    "V čekárně je zachovaná židle svědkyně. Posaď se na její místo.": "s.posledni_policko.souvislost.first_task",
+    "Oznámení podala vrátnice. Pamětnice seděla za skleněnou stěnou čekárny.": "s.posledni_policko.souvislost.known",
+    "šedý pracovní plášť": "s.posledni_policko.souvislost.mark.0",
+    "tmavé sako": "s.posledni_policko.souvislost.mark.1",
+    "Co mohla svědkyně ze svého místa opravdu vidět?": "s.posledni_policko.souvislost.open",
+    "Pamětnice Hana Lorencová chce před smrtí vědět, jestli tehdy svou výpovědí neublížila nevinnému.": "s.posledni_policko.souvislost.reason",
+    "bývalý žák": "s.posledni_policko.souvislost.relation",
+    "Stín za stojanem": "s.posledni_policko.souvislost.title",
+    "fotografka": "s.posledni_policko.souvislost.victim_role",
+    "Marie Lánová dala otcův poslední snímek do výstavy celý, bez ořezu. Pod něj připsala: „Tohle je to, co táta viděl.“": "s.posledni_policko.svetlo.consequence",
+    "Zvětšenina ze spisu ořízla okraj záběru. Teprve celé políčko ukázalo ruku s obvazem – obvaz neslo víc lidí, ale jen jeden z nich nemá souvislé alibi.": "s.posledni_policko.svetlo.decisive",
+    "falešné popisky pod snímky výstavy": "s.posledni_policko.svetlo.popisky.name",
+    "Pod polovinou snímků je cizí jméno. Zítra ráno je přelepím, i kdyby se výstava neotevřela.": "s.posledni_policko.svetlo.popisky.quote",
+    "zakázka na fotografie pro výroční knihu": "s.posledni_policko.svetlo.zakazka.name",
+    "Tu zakázku nedostane ten, kdo podepsal cizí fotky. Zítra to řeknu řediteli.": "s.posledni_policko.svetlo.zakazka.quote",
+    "Zvětšenina ze spisu": "s.posledni_policko.svetlo.orez.title",
+    "Zvětšenina posledního Cyrilova snímku, jak ji tehdy přiložili do spisu: stativ, prázdné křeslo, roh výstavního panelu. Nic dalšího v záběru není.": "s.posledni_policko.svetlo.orez.front",
+    "Na rubu tužkou: „Výřez 18×24 pro výstavu, okraje odstřiženy.“ Podpis laboranta. Celý negativ si tehdy odnesla rodina.": "s.posledni_policko.svetlo.orez.back",
+    "Na recepci leží zvětšenina ze spisu. Pak ve fotokomoře najdi celé políčko negativu.": "s.posledni_policko.svetlo.first_task",
+    "Je fotografie ze spisu opravdu celý záběr?": "s.posledni_policko.svetlo.hints.0",
+    "Ve fotokomoře leží negativ, který se do spisu nikdy nedostal.": "s.posledni_policko.svetlo.hints.1",
+    "Porovnej „Zvětšeninu ze spisu“ s „Celým políčkem negativu č. 36“ a pak se „Snímkem noční směny výstavy“.": "s.posledni_policko.svetlo.hints.2",
+    "Oznámení přišlo z recepce výstavy. Vrátnice hlídala jediný vstup do pavilonu.": "s.posledni_policko.svetlo.known",
+    "obvaz na levém zápěstí": "s.posledni_policko.svetlo.mark.0",
+    "hodinky na levém zápěstí": "s.posledni_policko.svetlo.mark.1",
+    "Co je na negativu, který se do spisu nikdy nedostal?": "s.posledni_policko.svetlo.open",
+    "Dcera Marie Lánová našla negativy v krabici po matce. Chce vědět, jestli otec poslední snímek dokončil – a kdo stál vedle něj.": "s.posledni_policko.svetlo.reason",
+    "dlouholetá asistentka": "s.posledni_policko.svetlo.relation",
+    "Světlo na posledním snímku": "s.posledni_policko.svetlo.title",
+    "Na obalu negativu Cyrilovým písmem: „36 – poslední. Někdo mi sáhl na stativ.“ Laboratoř potvrzuje, že negativ nebyl nikdy retušován.": "s.posledni_policko.svetlo.trait_back",
+    "Celé políčko negativu č. 36": "s.posledni_policko.svetlo.trait_title",
+    "Snímek noční směny výstavy": "s.posledni_policko.svetlo.traits_title",
+    "nemocniční fotograf": "s.posledni_policko.svetlo.victim_role",
+    "Hlas po zavírací době": "s.hlas_po_zaviraci_dobe.title",
+    "Slyšel svědek člověka právě mluvit, nebo slyšel dřívější hlas?": "s.hlas_po_zaviraci_dobe.question",
+    "vedoucí rozhlasu": "s.hlas_po_zaviraci_dobe.role.0",
+    "údržbář": "s.hlas_po_zaviraci_dobe.role.1",
+    "předsedkyně spolku": "s.hlas_po_zaviraci_dobe.role.2",
+    "účetní": "s.hlas_po_zaviraci_dobe.role.3",
+    "sestra z příjmu": "s.hlas_po_zaviraci_dobe.role.4",
+    "noční vrátný": "s.hlas_po_zaviraci_dobe.role.5",
+    "zapisovatelka": "s.hlas_po_zaviraci_dobe.role.6",
+    "technik ozvučení": "s.hlas_po_zaviraci_dobe.role.7",
+    "Rozhlasová kabina": "s.hlas_po_zaviraci_dobe.room.A",
+    "Dílna": "s.hlas_po_zaviraci_dobe.room.O",
+    "Příjmový sál": "s.hlas_po_zaviraci_dobe.room.R",
+    "Služebna": "s.hlas_po_zaviraci_dobe.room.S",
+    "Kotelna": "s.hlas_po_zaviraci_dobe.room.T",
+    "Zasedací místnost": "s.hlas_po_zaviraci_dobe.room.X",
+    "V kronice dílny je škrtnutá věta o pozdním odchodu. Adamova sestra do ní vlepila jeho poslední pracovní fotku.": "s.hlas_po_zaviraci_dobe.prehravka.consequence",
+    "předání podepsaných závazků kontrole": "s.hlas_po_zaviraci_dobe.prehravka.zavazky.name",
+    "Zítra ty závazky předám kontrole. Bude to znamenat konec spolku, ale podpisy nejsou moje vina.": "s.hlas_po_zaviraci_dobe.prehravka.zavazky.quote",
+    "ztracené nástroje z modré skříně": "s.hlas_po_zaviraci_dobe.prehravka.naradi.name",
+    "Nářadí se ztrácí pořád stejným lidem. Zítra to napíšu vedení i se jmény.": "s.hlas_po_zaviraci_dobe.prehravka.naradi.quote",
+    "Ve služebně je kniha událostí. Porovnej ji s časem hlášení.": "s.hlas_po_zaviraci_dobe.prehravka.first_task",
+    "Oznámení přišlo ze služebny. Hlídka tehdy zapsala čas hlášení z reproduktoru.": "s.hlas_po_zaviraci_dobe.prehravka.known",
+    "Najdi rozdíl mezi posledním hlášením a prvním nálezem.": "s.hlas_po_zaviraci_dobe.prehravka.open",
+    "Adamova sestra chce, aby se v kronice dílny přestalo psát, že ‚odešel pozdě večer sám‘.": "s.hlas_po_zaviraci_dobe.prehravka.reason",
+    "Původní pás s koncovým hlášením ze včerejška. Má stejné přeřeknutí „skř… skříně“ a stejný přestřih za slovem jako večerní vysílání. Denní program uvádí, že pás šel do éteru ze záznamu. Hlas v sále byl přehrávka.": "s.hlas_po_zaviraci_dobe.prehravka.replay",
+    "vedoucí dílen": "s.hlas_po_zaviraci_dobe.prehravka.victim_role",
+    "Bývalá sestra po letech zavolala bratrovi. Řekla mu jen: „Promiň. Už vím, že jsi tam nebyl.“": "s.hlas_po_zaviraci_dobe.linka.consequence",
+    "Hlas šel živě, ale z druhé linky. Rozhodují souvislá alibi ze tří nezávislých zařízení.": "s.hlas_po_zaviraci_dobe.linka.decisive",
+    "zatajené odmítnutí pacienta na příjmu": "s.hlas_po_zaviraci_dobe.linka.prijem.name",
+    "Ten muž neměl odejít bez ošetření. Zítra to napíšu do hlášení, i s tím, kdo mu řekl, ať jde.": "s.hlas_po_zaviraci_dobe.linka.prijem.quote",
+    "přepisování rozpisu služeb": "s.hlas_po_zaviraci_dobe.linka.smeny.name",
+    "Rozpis služeb se přepisoval zpětně. Zítra ho porovnám s výplatami.": "s.hlas_po_zaviraci_dobe.linka.smeny.quote",
+    "V příjmovém sále je soupis osob uzavřeného traktu. Prohlédni ho.": "s.hlas_po_zaviraci_dobe.linka.first_task",
+    "Oznámení podala služebna. Ústředna eviduje, ze které linky hovor šel.": "s.hlas_po_zaviraci_dobe.linka.known",
+    "Odkud ten hlas skutečně přišel – a kdo byl v tu chvíli jinde?": "s.hlas_po_zaviraci_dobe.linka.open",
+    "Bývalá sestra z příjmu chce vědět, zda tehdy nevinně nepodezírala svého bratra.": "s.hlas_po_zaviraci_dobe.linka.reason",
+    "nadřízený": "s.hlas_po_zaviraci_dobe.linka.relation",
+    "Věta z druhé linky": "s.hlas_po_zaviraci_dobe.linka.title",
+    "vedoucí příjmu": "s.hlas_po_zaviraci_dobe.linka.victim_role",
+    "Hlídka připsala: „Hlas jsme poznali, byla to ona.“ Podpis službu konající sestry.": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.claim_back",
+    "Z kroniky zmizela věta o „nespolehlivé vedoucí“. Adélin syn přinesl na oddělení její starý služební odznak.": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.consequence",
+    "Shodné dvojí zaklapnutí okna a zaváhání na obou záznamech ukazují, že večer běžela kopie. Skutečný interval dává kniha přepnutí světel – a v něm alibi z porady neplatí.": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.decisive",
+    "chybějící ampule z noční skříně": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.leky.name",
+    "Z noční skříně mizí ampule. Zítra předám seznam primáři a podepíšu ho svým jménem.": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.leky.quote",
+    "zamlčené úmrtí na pokoji dvanáct": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.pokoj.name",
+    "Pokoj dvanáct nebyl prázdný, když ho zapsali jako prázdný. Zítra to řeknu nahlas.": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.pokoj.quote",
+    "Ve služebně leží kniha přepnutí světel. Porovnej její čas se zápisem hlídky na recepci.": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.first_task",
+    "Víš jistě, kdy ten hlas vznikl?": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.hints.0",
+    "Na ústředně se dochoval ještě jeden záznam.": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.hints.1",
+    "Porovnej zvuk těsně před první větou v „Zápisu první hlídky“ a na „Původním pásu s hlášením“.": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.hints.2",
+    "Oznámení přišlo ze služebny. Hlídka si zapsala čas hlášení z reproduktoru.": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.known",
+    "Kdy ten hlas z rozhlasu doopravdy vznikl?": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.open",
+    "Adélin syn chce vědět, proč matku tehdy v kronice popsali jako nespolehlivou – stojí tam, že „hlásila pokoj, který byl prázdný“.": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.reason",
+    "podřízená": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.relation",
+    "Původní pás z ústředny se včerejším hlášením. Těsně před první větou je slyšet dvojí zaklapnutí okna a uprostřed věty stejné zaváhání „na pokoj… dvanáct“ jako ve večerním vysílání. Denní program uvádí, že večerní hlášení šlo do rozhlasu ze záznamu.": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.replay",
+    "[dvakrát zaklapne okno] Sestry na pokoj… dvanáct, prosím, hned.": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.replay_line",
+    "Hlášení pro prázdný pokoj": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.title",
+    "vedoucí noční směny": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.victim_role",
+    "Kniha přepnutí světel": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.window_title",
+    "Jméno pod sklem": "s.jmeno_pod_sklem.title",
+    "Kdo při neveřejném převzetí jednal za koho?": "s.jmeno_pod_sklem.question",
+    "restaurátorka": "s.jmeno_pod_sklem.role.0",
+    "správce sbírky": "s.jmeno_pod_sklem.role.1",
+    "členka spolku": "s.jmeno_pod_sklem.role.2",
+    "rodinný zmocněnec": "s.jmeno_pod_sklem.role.3",
+    "kustodka": "s.jmeno_pod_sklem.role.4",
+    "pojišťovací znalec": "s.jmeno_pod_sklem.role.5",
+    "notářská koncipientka": "s.jmeno_pod_sklem.role.6",
+    "dopravce": "s.jmeno_pod_sklem.role.7",
+    "Depozitář": "s.jmeno_pod_sklem.room.A",
+    "Dokumentační laboratoř": "s.jmeno_pod_sklem.room.L",
+    "Výstavní salon": "s.jmeno_pod_sklem.room.O",
+    "Podatelna": "s.jmeno_pod_sklem.room.R",
+    "Návštěvní kancelář": "s.jmeno_pod_sklem.room.S",
+    "Restaurátorská dílna": "s.jmeno_pod_sklem.room.T",
+    "Bývalá dětská čekárna": "s.jmeno_pod_sklem.room.X",
+    "bílá schránka s černým lemem": "s.jmeno_pod_sklem.schranka.card",
+    "Panel visí v muzeu. Na tabulce pod ním jsou všechna dětská jména a na rubu pořád to sluníčko.": "s.jmeno_pod_sklem.schranka.consequence",
+    "Jméno na listu patří zmocněnkyni, ale schránku nesla jiná osoba – podepsaná na oddělitelném lístku.": "s.jmeno_pod_sklem.schranka.decisive",
+    "vrácení platby za panel": "s.jmeno_pod_sklem.schranka.platba.name",
+    "Ty peníze musí vrátit. Panel patřil několika rodinám, ne jí samotné.": "s.jmeno_pod_sklem.schranka.platba.quote",
+    "dětská jména na tabulce v muzeu": "s.jmeno_pod_sklem.schranka.jmena.name",
+    "Na tabulku patří všechna dětská jména. Kdo maloval, ten tam bude.": "s.jmeno_pod_sklem.schranka.jmena.quote",
+    "V podatelně leží list předání se jmény účastníků.": "s.jmeno_pod_sklem.schranka.first_task",
+    "Oznámení přišlo z podatelny. Přejímací služba hlídala branku do prostoru předání.": "s.jmeno_pod_sklem.schranka.known",
+    "Kdo nesl bílou schránku s podpisovými listy?": "s.jmeno_pod_sklem.schranka.open",
+    "Dcera jednoho z dětí, které panel malovaly, si pamatuje jen sluníčko podepsané na zadní straně. Chce vědět, komu panel patří.": "s.jmeno_pod_sklem.schranka.reason",
+    "obchodní partnerka": "s.jmeno_pod_sklem.schranka.relation",
+    "muzejní registrátorka": "s.jmeno_pod_sklem.schranka.victim_role",
+    "Přelepený řádek byl odlepen. Vnuk dárkyně si přečetl jméno své babičky nahlas.": "s.jmeno_pod_sklem.klic.consequence",
+    "Hlásič určuje rozhodný interval. Souvislá alibi ze tří zdrojů ponechávají jediného člověka.": "s.jmeno_pod_sklem.klic.decisive",
+    "vrácení daru rodině dárkyně": "s.jmeno_pod_sklem.klic.dar.name",
+    "Ten dar se vrátí rodině. Smlouva o převodu je padělaná a já to zítra dokážu.": "s.jmeno_pod_sklem.klic.dar.quote",
+    "nadhodnocená pojistka vitríny": "s.jmeno_pod_sklem.klic.pojistka.name",
+    "Pojistná částka je nesmysl. Zítra to podepíšu jako znalec a pojišťovna to dostane taky.": "s.jmeno_pod_sklem.klic.pojistka.quote",
+    "Ve výstavním salonu stojí vitrína. Prohlédni přelepený seznam.": "s.jmeno_pod_sklem.klic.first_task",
+    "Oznámení podala podatelna. Dopravce měl ten večer vlastní soupis lidí v budově.": "s.jmeno_pod_sklem.klic.known",
+    "Kdo byl u vitríny, když se přelepoval řádek?": "s.jmeno_pod_sklem.klic.open",
+    "Vnuk dárkyně chce vědět, proč u jejího daru chybí jméno.": "s.jmeno_pod_sklem.klic.reason",
+    "švagr": "s.jmeno_pod_sklem.klic.relation",
+    "Klíč od vitríny": "s.jmeno_pod_sklem.klic.title",
+    "kurátor sbírky": "s.jmeno_pod_sklem.klic.victim_role",
+    "Dvě cesty vozíku": "s.dve_cesty_voziku.title",
+    "Cestoval nemocnicí člověk, nebo jen předmět spojený s jeho jménem?": "s.dve_cesty_voziku.question",
+    "vedoucí prádelny": "s.dve_cesty_voziku.role.0",
+    "řidič vozíku": "s.dve_cesty_voziku.role.1",
+    "švadlena": "s.dve_cesty_voziku.role.2",
+    "skladník": "s.dve_cesty_voziku.role.3",
+    "sanitářka": "s.dve_cesty_voziku.role.4",
+    "kotelník": "s.dve_cesty_voziku.role.5",
+    "Sklad prádla": "s.dve_cesty_voziku.room.A",
+    "Spojovací trakt": "s.dve_cesty_voziku.room.O",
+    "Výdejna prádla": "s.dve_cesty_voziku.room.R",
+    "Příjem zásilek": "s.dve_cesty_voziku.room.S",
+    "Prádelna": "s.dve_cesty_voziku.room.T",
+    "Šicí dílna": "s.dve_cesty_voziku.room.X",
+    "jmenovka „modrá kotva“ na vozíku": "s.dve_cesty_voziku.jmenovka.card",
+    "Bývalé švadleny dostaly první splátku odškodnění. Jedna z nich přinesla do archivu Věřinu fotografii.": "s.dve_cesty_voziku.jmenovka.consequence",
+    "Jmenovka cestovala s vozíkem, ne se svým majitelem. Rozhoduje podpis na staniční průvodce.": "s.dve_cesty_voziku.jmenovka.decisive",
+    "odškodnění bývalých zaměstnankyň": "s.dve_cesty_voziku.jmenovka.odskodne.name",
+    "Ty ženy dostanou, co jim patří. Zítra pošlu vyúčtování i s podpisy.": "s.dve_cesty_voziku.jmenovka.odskodne.quote",
+    "autorství výpovědi o nehodě v prádelně": "s.dve_cesty_voziku.jmenovka.vypoved.name",
+    "Tu výpověď nenapsala ta, pod kterou je podepsaná. Zítra to řeknu vedení.": "s.dve_cesty_voziku.jmenovka.vypoved.quote",
+    "Ve výdejně je sešit se symboly. Najdi ten zdvojený.": "s.dve_cesty_voziku.jmenovka.first_task",
+    "Oznámení přišlo z výdejny prádla. Vrátný vedl soupis lidí v budově.": "s.dve_cesty_voziku.jmenovka.known",
+    "Kdo vezl vozík se jmenovkou, když Věra zemřela?": "s.dve_cesty_voziku.jmenovka.open",
+    "Bývalé zaměstnankyně prádelny dodnes čekají na odškodnění. Věra jim slíbila, že ho vyřídí.": "s.dve_cesty_voziku.jmenovka.reason",
+    "podřízený": "s.dve_cesty_voziku.jmenovka.relation",
+    "kontrolorka": "s.dve_cesty_voziku.jmenovka.victim_role",
+    "Antonínovo jméno se vrátilo do pamětní knihy. Vnučka ho tam dopsala vlastní rukou.": "s.dve_cesty_voziku.kola.consequence",
+    "Vozík do skladu jen přijel odjinud – nic na něm nedokazuje, kdo ho vezl. Rozhoduje interval z brány a souvislá alibi ostatních.": "s.dve_cesty_voziku.kola.decisive",
+    "manko v inventuře prádla": "s.dve_cesty_voziku.kola.inventura.name",
+    "Manko není chyba v počtech. Zítra ukážu, kdo prádlo vyvážel.": "s.dve_cesty_voziku.kola.inventura.quote",
+    "pomluva o krádeži ve skladu": "s.dve_cesty_voziku.kola.pomluva.name",
+    "Ta pomluva o mně padne. Zítra přinesu výpisy a ukážu, kdo ji šířil.": "s.dve_cesty_voziku.kola.pomluva.quote",
+    "U vozíku ve spojovacím traktu je stopa na držadle. Odeber vzorek.": "s.dve_cesty_voziku.kola.first_task",
+    "Oznámení podala výdejna prádla. Brána skladu má vlastní evidenci průchodů.": "s.dve_cesty_voziku.kola.known",
+    "Patřila krev na držadle útočníkovi, nebo vozík jen přijel odjinud?": "s.dve_cesty_voziku.kola.open",
+    "Antonínova vnučka chce vrátit jeho jméno do pamětní knihy, odkud ho tehdy kvůli pomluvě škrtli.": "s.dve_cesty_voziku.kola.reason",
+    "dlouholetá kolegyně": "s.dve_cesty_voziku.kola.relation",
+    "Vozík se zelenými koly": "s.dve_cesty_voziku.kola.title",
+    "vedoucí skladu": "s.dve_cesty_voziku.kola.victim_role",
+    "přepravka s modrou pečetí": "s.dve_cesty_voziku.pecet.card",
+    "Petrova sestra otevřela přepravku až po rozuzlení. Uvnitř byly dopisy dětem z oddělení – rozdala je bývalým sestrám.": "s.dve_cesty_voziku.pecet.consequence",
+    "Štítek nesl jméno majitele, ale přepravka mezitím změnila ruce. Druhá kopie předávacího lístku ukazuje, kdo ji nesl v rozhodné chvíli.": "s.dve_cesty_voziku.pecet.decisive",
+    "ztracená zásilka léků pro dětské oddělení": "s.dve_cesty_voziku.pecet.zasilka.name",
+    "Ta zásilka se neztratila. Zítra řeknu, kdo ji převzal a podepsal se cizím jménem.": "s.dve_cesty_voziku.pecet.zasilka.quote",
+    "falšované záznamy o trasách rozvážky": "s.dve_cesty_voziku.pecet.trasa.name",
+    "Ty trasy nikdo nejezdil. Zítra donesu stav tachometru i s podpisy.": "s.dve_cesty_voziku.pecet.trasa.quote",
+    "Ve výdejně je evidence svěřených předmětů. Zjisti, na čí jméno přepravka zněla.": "s.dve_cesty_voziku.pecet.first_task",
+    "Předávací lístek – druhá kopie": "s.dve_cesty_voziku.pecet.handover_title",
+    "Patřila přepravka v tu chvíli opravdu tomu, čí jméno nese?": "s.dve_cesty_voziku.pecet.hints.0",
+    "Kromě evidence existuje ještě jeden doklad o předání. Hledej tam, kde se zásilky přijímají.": "s.dve_cesty_voziku.pecet.hints.1",
+    "Seřaď „Evidenci svěřených předmětů“, „Předávací lístek – druhá kopie“ a „Záznam z chvíle činu“ podle času.": "s.dve_cesty_voziku.pecet.hints.2",
+    "Oznámení podala výdejna. Vrátný vedl soupis všech, kdo byli v traktu.": "s.dve_cesty_voziku.pecet.known",
+    "Kdo měl přepravku s modrou pečetí v rukou, když Petr zemřel?": "s.dve_cesty_voziku.pecet.open",
+    "Petrova sestra našla přepravku na půdě po rodičích. Pečeť je neporušená a ona chce vědět, komu ji bratr ten den nesl.": "s.dve_cesty_voziku.pecet.reason",
+    "kolega z rozvážky": "s.dve_cesty_voziku.pecet.relation",
+    "Modrá pečeť": "s.dve_cesty_voziku.pecet.title",
+    "nemocniční kurýr": "s.dve_cesty_voziku.pecet.victim_role",
+    "Nedělní vydání": "s.nedelni_vydani.title",
+    "Kdo mohl znát jedinou větu, kterou různá vydání postupně měnila?": "s.nedelni_vydani.question",
+    "sazečka": "s.nedelni_vydani.role.0",
+    "korektor": "s.nedelni_vydani.role.1",
+    "knihovnice": "s.nedelni_vydani.role.2",
+    "tiskař": "s.nedelni_vydani.role.3",
+    "sociální pracovnice": "s.nedelni_vydani.role.4",
+    "pacient a dopisovatel": "s.nedelni_vydani.role.5",
+    "vedoucí klubovny": "s.nedelni_vydani.role.6",
+    "kolportér": "s.nedelni_vydani.role.7",
+    "Archiv tiskovin": "s.nedelni_vydani.room.A",
+    "Redakce časopisu": "s.nedelni_vydani.room.O",
+    "Klubovna pacientů": "s.nedelni_vydani.room.R",
+    "Knihovna pacientů": "s.nedelni_vydani.room.S",
+    "Tiskárna": "s.nedelni_vydani.room.T",
+    "Kancelář vedení": "s.nedelni_vydani.room.X",
+    "Oprava vyšla s půlročním zpožděním. Pamětník ji přečetl nahlas v klubovně a lidé tleskali.": "s.nedelni_vydani.korektura.consequence",
+    "Vzkaz cituje přesně druhou zkoušku. Tu mělo v ruce jen několik lidí – a z nich jediný neměl souvislé alibi.": "s.nedelni_vydani.korektura.decisive",
+    "oprava starého křivého obvinění": "s.nedelni_vydani.korektura.oprava.name",
+    "Zítra vyjde oprava. Ten člověk nic neukradl a já jsem to tehdy otiskl. Je čas to vrátit.": "s.nedelni_vydani.korektura.oprava.quote",
+    "zrušení časopisu vedením": "s.nedelni_vydani.korektura.zruseni.name",
+    "Časopis se nezruší potichu. Zítra otisknu, kdo to chce a proč.": "s.nedelni_vydani.korektura.zruseni.quote",
+    "druhá tisková zkouška": "s.nedelni_vydani.korektura.edition",
+    "V redakci leží vzkaz. Porovnej jeho znění se zkouškami.": "s.nedelni_vydani.korektura.first_task",
+    "Oznámení podala klubovna pacientů. Rozdělovník tiskových zkoušek se zachoval v archivu.": "s.nedelni_vydani.korektura.known",
+    "Které znění věty vzkaz cituje – a kdo ho mohl znát?": "s.nedelni_vydani.korektura.open",
+    "Pamětník, kterého časopis před lety křivě obvinil, chce slyšet poslední odstavce opravy, kterou Jan chystal.": "s.nedelni_vydani.korektura.reason",
+    "dlouholetý přítel": "s.nedelni_vydani.korektura.relation",
+    "redaktor pacientského časopisu": "s.nedelni_vydani.korektura.victim_role",
+    "Z archivu zmizela poznámka o ztraceném exempláři. Bývalý korektor ji osobně roztrhal.": "s.nedelni_vydani.exemplar.consequence",
+    "Zelenou propiskou psali dva lidé; jeden z nich byl po celý interval na souvislém záznamu.": "s.nedelni_vydani.exemplar.decisive",
+    "neproplacené příspěvky pacientů": "s.nedelni_vydani.exemplar.prispevky.name",
+    "Ti lidé psali roky zadarmo. Zítra jim to vedení zaplatí, nebo to otisknu.": "s.nedelni_vydani.exemplar.prispevky.quote",
+    "vyškrtnutý článek o úmrtích na oddělení": "s.nedelni_vydani.exemplar.cenzura.name",
+    "Ten článek vyjde celý. Nikdo mi ho už nebude škrtat.": "s.nedelni_vydani.exemplar.cenzura.quote",
+    "V archivu tiskovin je kniha výpůjček exemplářů.": "s.nedelni_vydani.exemplar.first_task",
+    "Oznámení podala klubovna. Archiv vede výpůjčky exemplářů.": "s.nedelni_vydani.exemplar.known",
+    "poznámky zelenou propiskou": "s.nedelni_vydani.exemplar.mark.0",
+    "poznámky obyčejnou tužkou": "s.nedelni_vydani.exemplar.mark.1",
+    "Čí ruka psala poznámky na exempláři z podlahy?": "s.nedelni_vydani.exemplar.open",
+    "Bývalý korektor chce, aby z archivu zmizela poznámka, že exemplář tehdy ztratil on.": "s.nedelni_vydani.exemplar.reason",
+    "bývalá spolupracovnice": "s.nedelni_vydani.exemplar.relation",
+    "Vrácený exemplář": "s.nedelni_vydani.exemplar.title",
+    "šéfredaktorka": "s.nedelni_vydani.exemplar.victim_role",
+    "Rub dopisu a mladší odpověď: šlo o jiný předmět s jiným inventárním číslem a spor skončil smírem už v poledne. Odpověď je podepsaná „Dobře, nechám to do pátku.“": "s.decoy.vyhruzka.explain",
+    "Ten dopis je hloupý, ale byl o úplně jiné věci. Přečtěte si odpověď.": "s.decoy.vyhruzka.follow",
+    "Dvě křídla": "s.plan.kridla",
+    "Uzavřený okruh": "s.plan.okruh",
+    "Osový trakt": "s.plan.osovy",
+    "Centrální hala": "s.plan.stred",
+    "Prosklená čekárna": "s.plan.cekarna",
+    "Expediční okruh": "s.plan.expedice",
+    "Chodba za kůrem": "s.plan.kur",
+    "Postranní lodě": "s.plan.lode",
+    "Předávací síň": "s.plan.predavaci",
+    "Spojovací chodba": "s.plan.spojovaci",
+    "Křižovatka ústředny": "s.plan.ustredna",
+    "Výstavní chodba": "s.plan.vystavni",
+    "Soupis osob a uzavření traktu": "s.record.0",
+    "Na rubu: „Po celou dobu jsem hlídala jediný přístup. Nikdo další nevešel ani neodešel až do příjezdu pomoci.“ Podpis vrátné, razítko služby.": "s.record.2",
+    "Lékařská zpráva a ohledání": "s.record.3",
+    "Poznámka: místo pozdějšího nálezu věcí oběti je jiné a pro určení místa činu nerozhoduje.": "s.record.5",
+    "Poslední záznam oběti": "s.record.6",
+    "čte": "s.record.10",
+    "nečte": "s.record.11",
+    "Vzkaz z místa činu": "s.record.12",
+    "Na rubu vzkazu je otisk prstů od tiskařské barvy. Písmo je tiskací, záměrně neosobní.": "s.record.13",
+    "Rozdělovník tiskových zkoušek": "s.record.14",
+    "Výtisky jsou číslované a vrácené do archivu podepsané. Žádný výtisk nechybí.": "s.record.15",
+    "Snímek z chvíle činu": "s.record.16",
+    "Na rubu fotografie: číslo políčka, razítko laboratoře a poznámka „vyvoláno ráno po události, nic neretušováno“.": "s.record.17",
+    "Přehled přítomných a jejich oděvu": "s.record.18",
+    "Autor snímku si poznamenal čas pořízení – ještě před rozhodným intervalem. Nikdo se poté nepřevlékal, potvrzuje šatna.": "s.record.19",
+    "Výpověď svědka": "s.record.20",
+    "Svědek byl ten večer usazen na označeném místě. Židle stojí na stejném místě dodnes.": "s.record.21",
+    "Místo svědka": "s.record.22",
+    "Z výšky očí svědka na označené židli zakrývá místo činu paraván s plátnem. Vidět je jen jeho horní hrana a stín nad ní – tvář ani postavu odtud rozpoznat nelze.": "s.record.23",
+    "Ověřeno vlastním pohledem z místa svědka. Jmenovité určení z této pozice není možné.": "s.record.24",
+    "Zápis první hlídky": "s.record.25",
+    "Hlídka připsala: „Hlas jsme poznali. Byl to on.“ Podpis četníka.": "s.record.26",
+    "Původní pás s hlášením": "s.record.27",
+    "Štítek kotouče: „Koncové hlášení – ranní záznam“. V denním programu je u večerního hlášení poznámka „ze záznamu“.": "s.record.28",
+    "Půjčené nástroje vraťte do modré… skř… skříně.": "s.record.29",
+    "Kniha událostí služebny": "s.record.30",
+    "Kniha je vázaná a číslovaná. Mezi zápisy nechybí žádný list.": "s.record.31",
+    "Prezenční list schůze": "s.record.32",
+    "Podpisy jsou vlastnoruční, list potvrdila předsedající.": "s.record.33",
+    "Záznam z chvíle činu": "s.record.34",
+    "Záznam je souvislý od kontrolního záběru prázdného prostoru až po příchod pomoci.": "s.record.35",
+    "Evidence svěřených předmětů": "s.record.36",
+    "Evidence platí od rána toho dne. Změny během dne se zapisují zvlášť.": "s.record.37",
+    "Záznam o předání": "s.record.38",
+    "Svědek předání podepsal záznam. Předaný předmět podle něj nikdo další nepřevzal.": "s.record.39",
+    "Časový protokol": "s.record.41",
+    "Kontrola hodin: odchylka do jedné minuty. Interval zahrnuje celý zaznamenaný děj.": "s.record.42",
+    "Skvrna na kovové hraně": "s.record.45",
+    "Zaschlá skvrna na kovové hraně u místa činu. Odběrová sada je po ruce.": "s.record.46",
+    "Nález k prověření": "s.record.48",
+    "Zápis je pravý. Co znamená, z něj samotného nevyplývá.": "s.record.49",
+    "Vysvětlení okolnosti": "s.record.50",
+    "Skvrna u místa napadení": "s.record.52",
+    "Zaschlá skvrna na podlaze u místa napadení. Odběrová sada je po ruce.": "s.record.53",
+    "Laboratorní terminál": "s.record.54",
+    "Srovnání vzorků a podpis závěrečného protokolu.": "s.record.55",
+    "Služební linka": "s.record.56",
+    "Spojení s pamětníky a svědky.": "s.record.57",
+    "To je jen oblečení. Kolik lidí ho tam asi mělo?": "s.record.71",
+    "Ano, to sedí. Co z toho chcete vyvodit?": "s.record.72",
+    "On mě viděl? Ze svého místa? Běžte si tam sednout a uvidíte sám.": "s.record.75",
+    "To má jednoduché vysvětlení.": "s.record.76",
+    "Ten spor se mě netýkal tolik, jak si myslíte.": "s.record.77",
+    "Otázka zůstala bez odpovědi.": "s.result.empty",
+    "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí.": "s.result.valid",
+    "Odpověď sedí, ale opíráš ji hlavně o krevní stopu. Shoda vzorku dokládá jeho původ, ne vinu.": "s.result.blood",
+    "Odpověď sedí, ale osobu musí potvrdit aspoň dva nezávislé prameny (ne dva opisy jednoho záznamu).": "s.result.sources",
+    "Odpověď sedí, ale přiložené podklady ji samy neprokazují.": "s.result.weak",
+    "Vzorek z místa činu zůstal neanalyzovaný.": "s.result.unanalysed",
+    "Přílohy si navzájem odporují.": "s.result.conflict",
+    "neznámý člověk zvenčí": "s.result.unknown",
+    "Podklady tuto odpověď nevylučují samy o sobě, ale s ostatními zjištěními nesedí.": "s.result.mismatch",
+    "Tento podklad máš ve spisu.": "s.result.found",
+    "podporuje": "s.result.support",
+    "odporuje": "s.result.against_link",
+    "zatím nejasné": "s.result.uncertain",
+    "levý znak": "s.result.left",
+    "prostřední znak": "s.result.middle",
+    "pravý znak": "s.result.right"
+  },
+  "templates": [
+    {
+      "prefix": "Souvislý záběr balkonové kamery. Po celý interval ",
+      "pattern": "^Souvislý záběr balkonové kamery\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) jsou čitelně na pódiu: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.prazdne_misto.odraz.alibi.0"
+    },
+    {
+      "prefix": "Soukromá série snímků návštěvníka z bočního sedadla. Během intervalu ",
+      "pattern": "^Soukromá série snímků návštěvníka z bočního sedadla\\. Během intervalu (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) sedí za sklem režie nebo stojí u pultu: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.prazdne_misto.odraz.alibi.1"
+    },
+    {
+      "prefix": "Při poslední generálce v nemocniční kapli zemřela sbormistryně ",
+      "pattern": "^Při poslední generálce v nemocniční kapli zemřela sbormistryně (.+?)\\. Klarinetista tehdy tvrdil, že z balkonu viděl určitého člověka obejít harmonium\\. Po letech se našel záznam koncertu i fotografie ze zkoušky\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.prazdne_misto.odraz.report"
+    },
+    {
+      "prefix": "Výpověď klarinetisty: „Ze své židle jsem viděl, jak za paraván jde ",
+      "pattern": "^Výpověď klarinetisty: „Ze své židle jsem viděl, jak za paraván jde (.+?)\\. Jsem si jistý\\.“$",
+      "fields": [
+        "named"
+      ],
+      "key": "s.prazdne_misto.odraz.sight"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) vstoupil(a?) za paraván, když se rozsvítila lampa na stojanu\\. Spor se točil kolem jediné věci: (.+?)\\. Klarinetista viděl jen paraván a tušil, koho chce vidět – oděv a souvislé záznamy ostatních ale mluví jasně\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "dispute"
+      ],
+      "key": "s.prazdne_misto.odraz.story"
+    },
+    {
+      "prefix": "Garderobiérka viděla výklenek přímo přes otevřené křídlo dveří: jediná postava v ten okamžik napadla Rózu. Tvář měla odvrácenou, oděv popisuje jako ",
+      "pattern": "^Garderobiérka viděla výklenek přímo přes otevřené křídlo dveří: jediná postava v ten okamžik napadla Rózu\\. Tvář měla odvrácenou, oděv popisuje jako (.+?)\\.$",
+      "fields": [
+        "mark"
+      ],
+      "key": "s.prazdne_misto.odraz.trait_req"
+    },
+    {
+      "prefix": "Obsazovací list generálky potvrzený organizátorkou: kdo měl jaký oděv. ",
+      "pattern": "^Obsazovací list generálky potvrzený organizátorkou: kdo měl jaký oděv\\. (.+?)\\.$",
+      "fields": [
+        "list"
+      ],
+      "key": "s.prazdne_misto.odraz.traits"
+    },
+    {
+      "prefix": "Záznam zvukové režie s hlasy jednotlivých pultů. Po celý interval ",
+      "pattern": "^Záznam zvukové režie s hlasy jednotlivých pultů\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) zpívají nebo hrají: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.prazdne_misto.prima.alibi.0"
+    },
+    {
+      "prefix": "Fotografie z hudebny se stopkami na pultu. Během intervalu ",
+      "pattern": "^Fotografie z hudebny se stopkami na pultu\\. Během intervalu (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) jsou v hudebně: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.prazdne_misto.prima.alibi.1"
+    },
+    {
+      "prefix": "Sólistka ",
+      "pattern": "^Sólistka (.+?) se při zkoušce nevrátila do řady\\. Altistka tehdy mlčela a kryla vlastní sestru\\. Po letech poslala archivu dopis, že ‚viděla rovnou, ne v odrazu‘\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.prazdne_misto.prima.report"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) odvedl(a?) Ludmilu do výklenku během přestávky\\. Spor se točil kolem jediné věci: (.+?)\\. Altistka to viděla přímo z první řady – jen to dlouho neuměla říct\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "dispute"
+      ],
+      "key": "s.prazdne_misto.prima.story"
+    },
+    {
+      "prefix": "Pozdní dopis altistky s přiloženým plánkem jejího místa: z první řady viděla výklenek přímo. Postava měla ",
+      "pattern": "^Pozdní dopis altistky s přiloženým plánkem jejího místa: z první řady viděla výklenek přímo\\. Postava měla (.+?)\\. Plánek a fotografie aranžmá potvrzují přímý výhled\\.$",
+      "fields": [
+        "mark"
+      ],
+      "key": "s.prazdne_misto.prima.trait_req"
+    },
+    {
+      "prefix": "Výdejka šatny sboru – kdo si ten den vyzvedl jaký doplněk: ",
+      "pattern": "^Výdejka šatny sboru – kdo si ten den vyzvedl jaký doplněk: (.+?)\\.$",
+      "fields": [
+        "list"
+      ],
+      "key": "s.prazdne_misto.prima.traits"
+    },
+    {
+      "prefix": "Záznam zvukové režie s hlasy jednotlivých pultů. Po celý interval ",
+      "pattern": "^Záznam zvukové režie s hlasy jednotlivých pultů\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) hrají nebo zpívají: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.prazdne_misto.prvni_rada.alibi.0"
+    },
+    {
+      "prefix": "Varhaník ",
+      "pattern": "^Varhaník (.+?) zemřel během večerní zkoušky v hudebním pavilonu\\. Hobojistka tehdy vypověděla, že z první řady viděla určitého člověka projít ke kůru\\. Její výpověď léta působila jako přímé svědectví\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.prazdne_misto.prvni_rada.report"
+    },
+    {
+      "prefix": "Výpověď hobojistky: „Seděla jsem v první řadě. Slyšela jsem Bedřichův hlas a viděla, jak u sloupu prochází ",
+      "pattern": "^Výpověď hobojistky: „Seděla jsem v první řadě\\. Slyšela jsem Bedřichův hlas a viděla, jak u sloupu prochází (.+?)\\. Poznala jsem ho\\.“$",
+      "fields": [
+        "named"
+      ],
+      "key": "s.prazdne_misto.prvni_rada.sight"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) přišel(a?) k Bedřichovi, když dohrával předehru\\. Spor se točil kolem jediné věci: (.+?)\\. Hobojistka slyšela hlas a viděla pohyb, ale sloup kůru jí zakryl tvář – a jméno, které tehdy řekla, patřilo někomu jinému\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "dispute"
+      ],
+      "key": "s.prazdne_misto.prvni_rada.story"
+    },
+    {
+      "prefix": "Fotografie z režie, kterou nikdo nepřiložil ke spisu: u kůru stojí postava v oděvu, který popisek uvádí jako ",
+      "pattern": "^Fotografie z režie, kterou nikdo nepřiložil ke spisu: u kůru stojí postava v oděvu, který popisek uvádí jako (.+?)\\. Obličej je mimo záběr\\.$",
+      "fields": [
+        "mark"
+      ],
+      "key": "s.prazdne_misto.prvni_rada.trait_req"
+    },
+    {
+      "prefix": "Zasedací pořádek zkoušky s poznámkami inspicientky, kdo měl na sobě co: ",
+      "pattern": "^Zasedací pořádek zkoušky s poznámkami inspicientky, kdo měl na sobě co: (.+?)\\.$",
+      "fields": [
+        "list"
+      ],
+      "key": "s.prazdne_misto.prvni_rada.traits"
+    },
+    {
+      "prefix": "Nepřerušený redakční rozhovor natáčený v čekárně. Tři záblesky zkoušky osvětlení zachytily oba přístroje současně, takže časy sedí na sekundu. Po celý interval ",
+      "pattern": "^Nepřerušený redakční rozhovor natáčený v čekárně\\. Tři záblesky zkoušky osvětlení zachytily oba přístroje současně, takže časy sedí na sekundu\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) jsou v záběru a živě odpovídají: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.posledni_policko.visacka.alibi.0"
+    },
+    {
+      "prefix": "Záznam z kabiny osvětlovačů. Během celého intervalu ",
+      "pattern": "^Záznam z kabiny osvětlovačů\\. Během celého intervalu (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) řídí zkoušku světel a na pásce mluví: (.+?)\\. Kabina je na druhém konci budovy\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.posledni_policko.visacka.alibi.1"
+    },
+    {
+      "prefix": "Den před otevřením výstavy o nemocnici byl v budově nalezen mrtvý fotograf ",
+      "pattern": "^Den před otevřením výstavy o nemocnici byl v budově nalezen mrtvý fotograf (.+?)\\. Redakci zůstal poslední pás filmu\\. V obálce jsou tři políčka a v seznamu výstavy chybí jméno jednoho autora\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.posledni_policko.visacka.report"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) přišel(a?) k Emilovi ve chvíli, kdy dokončoval poslední sérii\\. Spor se točil kolem jediné věci: (.+?)\\. Druhý fotoaparát na stojanu zachytil rukáv s výšivkou – a nikdo jiný s tím znakem nebyl ten večer volný\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "dispute"
+      ],
+      "key": "s.posledni_policko.visacka.story"
+    },
+    {
+      "prefix": "Kontaktní řada z druhého fotoaparátu na stojanu zachytila příchozí postavu u Emilova křesla. Tvář zakrývá stojan, ale na rukávu je zřetelná ",
+      "pattern": "^Kontaktní řada z druhého fotoaparátu na stojanu zachytila příchozí postavu u Emilova křesla\\. Tvář zakrývá stojan, ale na rukávu je zřetelná (.+?)\\. Podle série políček jde o chvíli útoku\\.$",
+      "fields": [
+        "mark"
+      ],
+      "key": "s.posledni_policko.visacka.trait_req"
+    },
+    {
+      "prefix": "Skupinový snímek pořízený těsně před závěrečnou sérií. Pod ním autor vlastní rukou dopsal, kdo nosil jakou výšivku akreditace: ",
+      "pattern": "^Skupinový snímek pořízený těsně před závěrečnou sérií\\. Pod ním autor vlastní rukou dopsal, kdo nosil jakou výšivku akreditace: (.+?)\\.$",
+      "fields": [
+        "list"
+      ],
+      "key": "s.posledni_policko.visacka.traits"
+    },
+    {
+      "prefix": "Kniha výdeje klíčů od archivu s podpisy po každé minutě kontroly. Po celý interval ",
+      "pattern": "^Kniha výdeje klíčů od archivu s podpisy po každé minutě kontroly\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) je v archivu podepsaná skupina: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.posledni_policko.souvislost.alibi.0"
+    },
+    {
+      "prefix": "Pásek z nočního telefonického rozhovoru s tiskárnou. Po celý interval ",
+      "pattern": "^Pásek z nočního telefonického rozhovoru s tiskárnou\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) na lince střídavě mluví: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.posledni_policko.souvislost.alibi.1"
+    },
+    {
+      "prefix": "Fotografka ",
+      "pattern": "^Fotografka (.+?) zemřela během nočního aranžování výstavy\\. Pamětnice tehdy přísahala, že útočníka poznala přes sklo\\. Na nově nalezeném negativu ale stojí stojan přesně mezi ní a křeslem\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.posledni_policko.souvislost.report"
+    },
+    {
+      "prefix": "Výpověď pamětnice Hany Lorencové: „Seděla jsem na své židli naproti místu, kde se to stalo. Byl to ",
+      "pattern": "^Výpověď pamětnice Hany Lorencové: „Seděla jsem na své židli naproti místu, kde se to stalo\\. Byl to (.+?), poznala jsem to podle postavy\\.“$",
+      "fields": [
+        "named"
+      ],
+      "key": "s.posledni_policko.souvislost.sight"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) vešel(a?) za Alžbětou, když balila negativy\\. Spor se točil kolem jediné věci: (.+?)\\. Hana ze své židle viděla jen paraván a stín nad ním – oblečení na negativu ale lhát nemohlo\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "dispute"
+      ],
+      "key": "s.posledni_policko.souvislost.story"
+    },
+    {
+      "prefix": "Negativ z ateliérové kamery: u křesla stojí postava v oblečení, které popisuje přepis jako ",
+      "pattern": "^Negativ z ateliérové kamery: u křesla stojí postava v oblečení, které popisuje přepis jako (.+?)\\. Obličej je mimo rám\\.$",
+      "fields": [
+        "mark"
+      ],
+      "key": "s.posledni_policko.souvislost.trait_req"
+    },
+    {
+      "prefix": "Prezenční fotografie z porady před aranžováním. Popisek vypočítává, kdo měl na sobě co: ",
+      "pattern": "^Prezenční fotografie z porady před aranžováním\\. Popisek vypočítává, kdo měl na sobě co: (.+?)\\.$",
+      "fields": [
+        "list"
+      ],
+      "key": "s.posledni_policko.souvislost.traits"
+    },
+    {
+      "prefix": "Kniha výpůjček promítací místnosti: po celý interval ",
+      "pattern": "^Kniha výpůjček promítací místnosti: po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) běží zkušební promítání a u projektoru se podepisují: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.posledni_policko.svetlo.alibi.0"
+    },
+    {
+      "prefix": "Záznam z ústředny pavilonu – dlouhý hovor s tiskárnou katalogů po celý interval ",
+      "pattern": "^Záznam z ústředny pavilonu – dlouhý hovor s tiskárnou katalogů po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2})\\. Na lince se střídají: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.posledni_policko.svetlo.alibi.1"
+    },
+    {
+      "prefix": "Nemocniční fotograf ",
+      "pattern": "^Nemocniční fotograf (.+?) zemřel v noci před vernisáží výstavy o sto letech nemocnice\\. Ve spisu dodnes leží jen oříznutá zvětšenina jeho posledního snímku\\. Jeho dcera teď přinesla tři políčka původního negativu\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.posledni_policko.svetlo.report"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) přišel(a?) k Cyrilovi, když na stativu chystal poslední snímek\\. Spor se točil kolem jediné věci: (.+?)\\. Přístroj ještě stihl cvaknout – zvětšenina pro spis ale ořízla právě okraj, kde byla ruka s obvazem\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "dispute"
+      ],
+      "key": "s.posledni_policko.svetlo.story"
+    },
+    {
+      "prefix": "Celé políčko negativu č. 36 z dceřiny krabice. Zvětšenina pro spis ho tehdy ořízla. Na levém okraji záběru sahá k Cyrilovu stativu ruka a na ní je zřetelně ",
+      "pattern": "^Celé políčko negativu č\\. 36 z dceřiny krabice\\. Zvětšenina pro spis ho tehdy ořízla\\. Na levém okraji záběru sahá k Cyrilovu stativu ruka a na ní je zřetelně (.+?)\\. Políčko je poslední na pásu – po něm už je film černý\\.$",
+      "fields": [
+        "mark"
+      ],
+      "key": "s.posledni_policko.svetlo.trait_req"
+    },
+    {
+      "prefix": "Dobový snímek noční směny výstavy, pořízený půl hodiny před koncem. Cyril pod něj rukou připsal, kdo co měl ten večer na levém zápěstí: ",
+      "pattern": "^Dobový snímek noční směny výstavy, pořízený půl hodiny před koncem\\. Cyril pod něj rukou připsal, kdo co měl ten večer na levém zápěstí: (.+?)\\.$",
+      "fields": [
+        "list"
+      ],
+      "key": "s.posledni_policko.svetlo.traits"
+    },
+    {
+      "prefix": "Záznam zkoušky ozvučení v příjmovém sále. Během celého intervalu ",
+      "pattern": "^Záznam zkoušky ozvučení v příjmovém sále\\. Během celého intervalu (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) jsou na plném obrazu: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.prehravka.alibi.0"
+    },
+    {
+      "prefix": "Protokol pořadatele živě vysílaného semináře v jiné budově. Souvislý úsek přenosu po celý interval ",
+      "pattern": "^Protokol pořadatele živě vysílaného semináře v jiné budově\\. Souvislý úsek přenosu po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}): vystupují (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.prehravka.alibi.1"
+    },
+    {
+      "prefix": "Zápis první hlídky: „Ve ",
+      "pattern": "^Zápis první hlídky: „Ve (.+?) jsme slyšeli z reproduktoru hlas vedoucího dílen: Půjčené nástroje vraťte do modré skříně\\. Do té doby tedy žil\\.“$",
+      "fields": [
+        "late_start"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.prehravka.claim"
+    },
+    {
+      "prefix": "Hlášení ve ",
+      "pattern": "^Hlášení ve (.+?) pochází ze záznamu\\. Skutečný čas útoku dává dvojité zazvonění – a v něm už alibi ze schůze neplatí\\.$",
+      "fields": [
+        "late"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.prehravka.decisive"
+    },
+    {
+      "prefix": "Prezenční list odpolední schůze, podepsaný i při večerním pokračování. Mezi ",
+      "pattern": "^Prezenční list odpolední schůze, podepsaný i při večerním pokračování\\. Mezi (.+?) byli ve schůzovní síni: (.+?)\\.$",
+      "fields": [
+        "late",
+        "names"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.prehravka.late_alibi"
+    },
+    {
+      "prefix": "Když se ozval hlas vedoucího dílen ",
+      "pattern": "^Když se ozval hlas vedoucího dílen (.+?), v příjmovém sále už čekala první hlídka\\. Adam se toho večera domů nevrátil\\. Část přítomných dodnes věří, že jeho poslední slova slyšela na vlastní uši\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.prehravka.report"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) přišel(a?) do dílny při dvojitém zazvonění\\. Spor se točil kolem jediné věci: (.+?)\\. Hlášení, které všichni pokládali za Adamův hlas, bylo jen ranní přehrávkou – a díky němu si (.+?) postavil(a?) alibi\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "dispute",
+        "culprit_short",
+        "a"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.prehravka.story"
+    },
+    {
+      "prefix": "Kniha událostí služebny: jediné dvojité zazvonění svolávacího zvonku toho večera. Svědkyně ho slyšela přesně ve chvíli útoku. Zapsaný čas spadá do intervalu ",
+      "pattern": "^Kniha událostí služebny: jediné dvojité zazvonění svolávacího zvonku toho večera\\. Svědkyně ho slyšela přesně ve chvíli útoku\\. Zapsaný čas spadá do intervalu (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2})\\.$",
+      "fields": [
+        "window"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.prehravka.window_doc"
+    },
+    {
+      "prefix": "Souvislý film z kontroly kotelny. Po celý interval ",
+      "pattern": "^Souvislý film z kontroly kotelny\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) jsou na něm zřetelně: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.linka.alibi.0"
+    },
+    {
+      "prefix": "Výpověď zapisovatelky u přepisovacího pultu, která všechny osobně znala. Po celý interval ",
+      "pattern": "^Výpověď zapisovatelky u přepisovacího pultu, která všechny osobně znala\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) potvrzuje přítomnost: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.linka.alibi.1"
+    },
+    {
+      "prefix": "Záznam z nočního rozhlasového zkoušení. Během intervalu ",
+      "pattern": "^Záznam z nočního rozhlasového zkoušení\\. Během intervalu (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) mluví do mikrofonu: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.linka.alibi.2"
+    },
+    {
+      "prefix": "Vedoucí příjmu ",
+      "pattern": "^Vedoucí příjmu (.+?) zemřela po zavírací době\\. Její věta zazněla do sálu živě – ale ne z jejího stolu\\. Interní linka ji přenesla z druhého traktu\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.linka.report"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) zastihl(a?) Boženu u telefonu v druhém traktu\\. Spor se točil kolem jediné věci: (.+?)\\. Hlas, který slyšel sál, byl živý – jen odjinud, než si všichni mysleli\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "dispute"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.linka.story"
+    },
+    {
+      "prefix": "Výpis ústředny: Boženina linka se spojila se sálem jen jednou, v intervalu ",
+      "pattern": "^Výpis ústředny: Boženina linka se spojila se sálem jen jednou, v intervalu (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2})\\. Technik potvrzuje, že hodiny ústředny šly přesně\\.$",
+      "fields": [
+        "window"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.linka.window_doc"
+    },
+    {
+      "prefix": "Protokol noční vizity – u každého lůžka podpis. Po celý interval ",
+      "pattern": "^Protokol noční vizity – u každého lůžka podpis\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) obcházejí pokoje: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.alibi.0"
+    },
+    {
+      "prefix": "Záznam porady v jídelně s hodinami na zdi. Po celý interval ",
+      "pattern": "^Záznam porady v jídelně s hodinami na zdi\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) jsou na fotografiích: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.alibi.1"
+    },
+    {
+      "prefix": "Zápis první hlídky: „Ve ",
+      "pattern": "^Zápis první hlídky: „Ve (.+?) z reproduktoru hlas vedoucí směny: Sestry na pokoj… dvanáct, prosím, hned\\. Těsně předtím dvakrát zaklaplo okno\\. Do té doby tedy žila\\.“$",
+      "fields": [
+        "late_start"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.claim"
+    },
+    {
+      "prefix": "Prezenční list noční porady v jídelně. Mezi ",
+      "pattern": "^Prezenční list noční porady v jídelně\\. Mezi (.+?) se podepsali: (.+?)\\.$",
+      "fields": [
+        "late",
+        "names"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.late_alibi"
+    },
+    {
+      "prefix": "Vedoucí noční směny ",
+      "pattern": "^Vedoucí noční směny (.+?) byla nalezena mrtvá ve své kanceláři\\. Hlídka v příjmovém sále ještě slyšela z rozhlasu její hlas, jak svolává sestry k prázdnému pokoji\\. Podle tehdejšího spisu proto žila déle, než ve skutečnosti\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.report"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) přišel(a?) do Adéliny kanceláře, když na chodbě přepnula světla\\. Spor se točil kolem jediné věci: (.+?)\\. Večerní hlášení, které všichni brali jako důkaz, že Adéla ještě žila, bylo kopií včerejšího záznamu – a (.+?) si na něm postavil(a?) alibi\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "dispute",
+        "culprit_short",
+        "a"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.story"
+    },
+    {
+      "prefix": "Kniha přepnutí světel na oddělení: sestra u okna přepnula světla na chodbě jedinkrát toho večera – ve chvíli, kdy z kanceláře vedoucí zazněl křik. Zapsaný čas spadá do intervalu ",
+      "pattern": "^Kniha přepnutí světel na oddělení: sestra u okna přepnula světla na chodbě jedinkrát toho večera – ve chvíli, kdy z kanceláře vedoucí zazněl křik\\. Zapsaný čas spadá do intervalu (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2})\\.$",
+      "fields": [
+        "window"
+      ],
+      "key": "s.hlas_po_zaviraci_dobe.prazdny_pokoj.window_doc"
+    },
+    {
+      "prefix": "Nezávislé video z návštěvní kanceláře. Přes otevřené okno je současně vidět předávací branka. Po celý interval ",
+      "pattern": "^Nezávislé video z návštěvní kanceláře\\. Přes otevřené okno je současně vidět předávací branka\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) jsou v kanceláři: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.jmeno_pod_sklem.schranka.alibi.0"
+    },
+    {
+      "prefix": "Široký kontrolní záběr z podatelny. Po celý interval ",
+      "pattern": "^Široký kontrolní záběr z podatelny\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) stojí na veřejné straně přepážky: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.jmeno_pod_sklem.schranka.alibi.1"
+    },
+    {
+      "prefix": "Stenografický přepis před událostí: „Za spolek se mění osoba pověřená převzetím.“ Obsluha osobně viděla, jak ",
+      "pattern": "^Stenografický přepis před událostí: „Za spolek se mění osoba pověřená převzetím\\.“ Obsluha osobně viděla, jak (.+?) předala (.+?) osobě (.+?), a sledovala schránku až k brance\\. Na oddělitelném lístku příjemce je podpis (.+?)\\.$",
+      "fields": [
+        "owner",
+        "card",
+        "holder",
+        "initials"
+      ],
+      "key": "s.jmeno_pod_sklem.schranka.card_handover"
+    },
+    {
+      "prefix": "Evidence spolku: ",
+      "pattern": "^Evidence spolku: (.+?) je svěřena zmocněnkyni (.+?)\\. Její jméno stojí na obou vyhotoveních předávacího listu\\.$",
+      "fields": [
+        "card",
+        "owner"
+      ],
+      "key": "s.jmeno_pod_sklem.schranka.card_owner"
+    },
+    {
+      "prefix": "Souvislý záznam kamery snímající předávací stůl: Ester napadla osoba nesoucí ",
+      "pattern": "^Souvislý záznam kamery snímající předávací stůl: Ester napadla osoba nesoucí (.+?)\\. Obličej je mimo rám\\. Do ohrazené části vede jediný vstup a ten je po celý záznam v záběru\\.$",
+      "fields": [
+        "card"
+      ],
+      "key": "s.jmeno_pod_sklem.schranka.card_use"
+    },
+    {
+      "prefix": "Muzejní registrátorka ",
+      "pattern": "^Muzejní registrátorka (.+?) přijela převzít malovaný panel z bývalé dětské čekárny\\. Někdo předání zastavil\\. Na pamětní tabulce jsou dvě jména pod sebou a v seznamu hostů je jedno jméno zapsané dvakrát\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.jmeno_pod_sklem.schranka.report"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) převzal(a?) schránku místo zmocněnkyně a s ní i místo u předávacího stolu\\. Spor se točil kolem jediné věci: (.+?)\\. Na listu zůstalo cizí jméno – na lístku příjemce ale vlastní iniciály\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "dispute"
+      ],
+      "key": "s.jmeno_pod_sklem.schranka.story"
+    },
+    {
+      "prefix": "Dopravcův soupis s fotografiemi nakládky. Po celý interval ",
+      "pattern": "^Dopravcův soupis s fotografiemi nakládky\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) nakládají u rampy: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.jmeno_pod_sklem.klic.alibi.0"
+    },
+    {
+      "prefix": "Kniha restaurátorské dílny se zápisy po deseti minutách. Po celý interval ",
+      "pattern": "^Kniha restaurátorské dílny se zápisy po deseti minutách\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) pracují v dílně: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.jmeno_pod_sklem.klic.alibi.1"
+    },
+    {
+      "prefix": "Pásek z telefonické porady s pojišťovnou. Po celý interval ",
+      "pattern": "^Pásek z telefonické porady s pojišťovnou\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) na lince mluví: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.jmeno_pod_sklem.klic.alibi.2"
+    },
+    {
+      "prefix": "Kurátor ",
+      "pattern": "^Kurátor (.+?) zemřel v noci před převozem vitríny s dary pacientů\\. Klíč od vitríny ležel v jeho kapse, ale zámek byl otevřený\\. Seznam darů má jeden řádek přelepený\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.jmeno_pod_sklem.klic.report"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) otevřel(a?) vitrínu ve chvíli, kdy se rozezněl hlásič\\. Spor se točil kolem jediné věci: (.+?)\\. Kurátor to viděl – a nikdo jiný v tu chvíli volný nebyl\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "dispute"
+      ],
+      "key": "s.jmeno_pod_sklem.klic.story"
+    },
+    {
+      "prefix": "Zápis z ostrahy: hlásič na dveřích vitríny se rozezněl jen jednou, v intervalu ",
+      "pattern": "^Zápis z ostrahy: hlásič na dveřích vitríny se rozezněl jen jednou, v intervalu (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2})\\. Hodiny hlásiče kontroloval technik týž den\\.$",
+      "fields": [
+        "window"
+      ],
+      "key": "s.jmeno_pod_sklem.klic.window_doc"
+    },
+    {
+      "prefix": "Záznam z kotelny s hodinami na stěně. Po celý interval ",
+      "pattern": "^Záznam z kotelny s hodinami na stěně\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) jsou na něm: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.dve_cesty_voziku.jmenovka.alibi.0"
+    },
+    {
+      "prefix": "Kniha šicí dílny podepsaná po každé zakázce. Po celý interval ",
+      "pattern": "^Kniha šicí dílny podepsaná po každé zakázce\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) šijí v dílně: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.dve_cesty_voziku.jmenovka.alibi.1"
+    },
+    {
+      "prefix": "Staniční průvodka: v 05.50 předal",
+      "pattern": "^Staniční průvodka: v 05\\.50 předal(a?) (.+?) celý vozík i se jmenovkou osobě (.+?) a podepsal(a?) to\\. Druhá fotografie ukazuje vozík s kotvou už u nového příjemce\\.$",
+      "fields": [
+        "a_owner",
+        "owner",
+        "holder",
+        "a_owner"
+      ],
+      "key": "s.dve_cesty_voziku.jmenovka.card_handover"
+    },
+    {
+      "prefix": "Výdejní sešit: symbol „modrá kotva“ patří osobě ",
+      "pattern": "^Výdejní sešit: symbol „modrá kotva“ patří osobě (.+?)\\. Každý řidič má vlastní symbol\\.$",
+      "fields": [
+        "owner"
+      ],
+      "key": "s.dve_cesty_voziku.jmenovka.card_owner"
+    },
+    {
+      "prefix": "Fotografie návštěvníka pořízená při incidentu: ve spojovacím traktu stojí vozík a na něm ",
+      "pattern": "^Fotografie návštěvníka pořízená při incidentu: ve spojovacím traktu stojí vozík a na něm (.+?)\\. U vozíku je jediný člověk – tvář zakrývá prádlo\\.$",
+      "fields": [
+        "card"
+      ],
+      "key": "s.dve_cesty_voziku.jmenovka.card_use"
+    },
+    {
+      "prefix": "Při rušení prádelny našla kontrolorka ",
+      "pattern": "^Při rušení prádelny našla kontrolorka (.+?) ve výdejním sešitě stejný osobní symbol ve dvou vzdálených traktech\\. Krátce poté zemřela ve spojovacím traktu\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.dve_cesty_voziku.jmenovka.report"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) převzal(a?) vozík s cizí jmenovkou a zastavil(a?) Věru ve spojovacím traktu\\. Spor se točil kolem jediné věci: (.+?)\\. Sešit ukazoval na majitele jmenovky – průvodka ukázala, kdo vozík opravdu vezl\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "a",
+        "dispute"
+      ],
+      "key": "s.dve_cesty_voziku.jmenovka.story"
+    },
+    {
+      "prefix": "Záznam kotelny s hodinami na stěně. Po celý interval ",
+      "pattern": "^Záznam kotelny s hodinami na stěně\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) jsou v kotelně: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.dve_cesty_voziku.kola.alibi.0"
+    },
+    {
+      "prefix": "Pásek telefonní ústředny s noční poradou. Po celý interval ",
+      "pattern": "^Pásek telefonní ústředny s noční poradou\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) na lince mluví: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.dve_cesty_voziku.kola.alibi.1"
+    },
+    {
+      "prefix": "Sešit šicí dílny podepsaný po každé zakázce. Po celý interval ",
+      "pattern": "^Sešit šicí dílny podepsaný po každé zakázce\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) šijí: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.dve_cesty_voziku.kola.alibi.2"
+    },
+    {
+      "prefix": "Vedoucí skladu ",
+      "pattern": "^Vedoucí skladu (.+?) zemřel při noční inventuře\\. Vedle něj stál vozík se zelenými koly – takový měla v budově jen prádelna\\. Na držadle byla krev\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.dve_cesty_voziku.kola.report"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) přivezl(a?) vozík do skladu v čase, kdy projel branou\\. Spor se točil kolem jediné věci: (.+?)\\. Vozík se zelenými koly mátl všechny – ukazoval jen na prádelnu, ne na člověka\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "dispute"
+      ],
+      "key": "s.dve_cesty_voziku.kola.story"
+    },
+    {
+      "prefix": "Evidence brány skladu: vozík se zelenými koly projel bránou jen jednou, v intervalu ",
+      "pattern": "^Evidence brány skladu: vozík se zelenými koly projel bránou jen jednou, v intervalu (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2})\\. Hodiny brány seřizoval vrátný každou směnu\\.$",
+      "fields": [
+        "window"
+      ],
+      "key": "s.dve_cesty_voziku.kola.window_doc"
+    },
+    {
+      "prefix": "Kniha příjmu zásilek: po celý interval ",
+      "pattern": "^Kniha příjmu zásilek: po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) přijímají a podepisují balíky: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.dve_cesty_voziku.pecet.alibi.0"
+    },
+    {
+      "prefix": "Druhá kopie předávacího lístku, nalezená v podšívce přepravky: v 07.05 předal",
+      "pattern": "^Druhá kopie předávacího lístku, nalezená v podšívce přepravky: v 07\\.05 předal(a?) (.+?) přepravku osobě (.+?) a podepsal(a?) to\\. V evidenci tento řádek chybí – první kopie je u něj odstřižená\\.$",
+      "fields": [
+        "a_owner",
+        "owner",
+        "holder",
+        "a_owner"
+      ],
+      "key": "s.dve_cesty_voziku.pecet.card_handover"
+    },
+    {
+      "prefix": "Evidence svěřených předmětů: ",
+      "pattern": "^Evidence svěřených předmětů: (.+?) je zapsaná na jméno (.+?)\\. Štítek s tímto jménem visí na přepravce dodnes\\.$",
+      "fields": [
+        "card",
+        "owner"
+      ],
+      "key": "s.dve_cesty_voziku.pecet.card_owner"
+    },
+    {
+      "prefix": "Fotografie z chodby pořízená technikem při zkoušce osvětlení: ve spojovacím traktu stojí člověk s ",
+      "pattern": "^Fotografie z chodby pořízená technikem při zkoušce osvětlení: ve spojovacím traktu stojí člověk s (.+?) v podpaží a mluví s Petrem\\. Tvář je ve stínu\\.$",
+      "fields": [
+        "card"
+      ],
+      "key": "s.dve_cesty_voziku.pecet.card_use"
+    },
+    {
+      "prefix": "Na rubu iniciály ",
+      "pattern": "^Na rubu iniciály (.+?) a razítko výdejny s časem 07\\.05\\. Kurýrní řád: kdo přepravku převezme, ručí za ni až do dalšího podpisu\\.$",
+      "fields": [
+        "initials"
+      ],
+      "key": "s.dve_cesty_voziku.pecet.handover_back"
+    },
+    {
+      "prefix": "Kurýr ",
+      "pattern": "^Kurýr (.+?) zemřel na konci ranní rozvážky ve spojovacím traktu\\. Po letech se do archivu vrátila jeho zapečetěná přepravka s modrou pečetí\\. Jméno na štítku tehdy stačilo, aby spis ukázal na jednoho člověka\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.dve_cesty_voziku.pecet.report"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) převzal(a?) přepravku s modrou pečetí a čekal(a?) na Petra ve spojovacím traktu\\. Spor se točil kolem jediné věci: (.+?)\\. Štítek ukazoval na majitele – teprve odstřižený řádek předávacího lístku ukázal, kdo přepravku tou dobou nesl\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "a",
+        "dispute"
+      ],
+      "key": "s.dve_cesty_voziku.pecet.story"
+    },
+    {
+      "prefix": "Záznam z tiskárny s počítadlem archů. Po celý interval ",
+      "pattern": "^Záznam z tiskárny s počítadlem archů\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) obsluhují stroj: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.nedelni_vydani.korektura.alibi.0"
+    },
+    {
+      "prefix": "Prezenční kniha knihovny podepisovaná po každém výpůjčním bloku. Po celý interval ",
+      "pattern": "^Prezenční kniha knihovny podepisovaná po každém výpůjčním bloku\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) půjčují: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.nedelni_vydani.korektura.alibi.1"
+    },
+    {
+      "prefix": "Rozdělovník tiskových zkoušek: ",
+      "pattern": "^Rozdělovník tiskových zkoušek: (.+?) odešla v jediném nákladu – výtisky dostali (.+?)\\. Ostatní viděli až jiné znění\\.$",
+      "fields": [
+        "edition",
+        "list"
+      ],
+      "key": "s.nedelni_vydani.korektura.distribution"
+    },
+    {
+      "prefix": "Redaktor ",
+      "pattern": "^Redaktor (.+?) zemřel večer před vydáním posledního čísla\\. Na jeho stole zůstal vzkaz, který cituje větu z úvodníku\\. Sazečka tu větu přes den třikrát přepsala\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.nedelni_vydani.korektura.report"
+    },
+    {
+      "prefix": "Vzkaz na stole cituje úvodník doslova. Po přiložení na prosvětlovací stůl odpovídá jen znění, které měla ",
+      "pattern": "^Vzkaz na stole cituje úvodník doslova\\. Po přiložení na prosvětlovací stůl odpovídá jen znění, které měla (.+?) – první a třetí verze se liší ve slově „vrátit“ / „odčinit“\\.$",
+      "fields": [
+        "edition"
+      ],
+      "key": "s.nedelni_vydani.korektura.sentence"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) napsal(a?) vzkaz větou, kterou znal(a?) jen z druhé zkoušky\\. Spor se točil kolem jediné věci: (.+?)\\. Jan by ji zítra otiskl jinak – a právě to (.+?) prozradilo\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "a",
+        "dispute",
+        "culprit_short"
+      ],
+      "key": "s.nedelni_vydani.korektura.story"
+    },
+    {
+      "prefix": "Telefonický záznam redakční porady s tiskárnou v jiném městě. Po celý interval ",
+      "pattern": "^Telefonický záznam redakční porady s tiskárnou v jiném městě\\. Po celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2}) mluví: (.+?)\\.$",
+      "fields": [
+        "window",
+        "names"
+      ],
+      "key": "s.nedelni_vydani.exemplar.alibi.1"
+    },
+    {
+      "prefix": "Šéfredaktorka ",
+      "pattern": "^Šéfredaktorka (.+?) zemřela v redakci\\. Na podlaze ležel korektorský exemplář s propiskou psanými poznámkami\\. Byly dva – a jeden se do archivu vrátil s cizím rukopisem\\.$",
+      "fields": [
+        "victim"
+      ],
+      "key": "s.nedelni_vydani.exemplar.report"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) přinesl(a?) korektorský exemplář do redakce a nechal(a?) ho na podlaze\\. Spor se točil kolem jediné věci: (.+?)\\. Zelená propiska na okraji byla podpisem, o kterém nevěděl(a?)\\.$",
+      "fields": [
+        "culprit",
+        "a",
+        "a",
+        "dispute",
+        "a"
+      ],
+      "key": "s.nedelni_vydani.exemplar.story"
+    },
+    {
+      "prefix": "Exemplář z podlahy redakce: poznámky na okraji psala ruka, která v době činu exemplář držela – podle zápisu u dveří ho útočník měl v ruce. Typ poznámek: ",
+      "pattern": "^Exemplář z podlahy redakce: poznámky na okraji psala ruka, která v době činu exemplář držela – podle zápisu u dveří ho útočník měl v ruce\\. Typ poznámek: (.+?)\\.$",
+      "fields": [
+        "mark"
+      ],
+      "key": "s.nedelni_vydani.exemplar.trait_req"
+    },
+    {
+      "prefix": "Kniha výpůjček s ukázkou korektorských značek každého čtenáře: ",
+      "pattern": "^Kniha výpůjček s ukázkou korektorských značek každého čtenáře: (.+?)\\.$",
+      "fields": [
+        "list"
+      ],
+      "key": "s.nedelni_vydani.exemplar.traits"
+    },
+    {
+      "prefix": "Vrátnice zapsala, že ",
+      "pattern": "^Vrátnice zapsala, že (.+?) byl(a?) krátce před činem u dveří místnosti „(.+?)“\\. Ve výpovědi to zamlčel(a?)\\.$",
+      "fields": [
+        "p",
+        "a",
+        "place_name",
+        "a"
+      ],
+      "key": "s.decoy.navsteva_dokument.clue"
+    },
+    {
+      "prefix": "Podací deník: ",
+      "pattern": "^Podací deník: (.+?) převzal(a?) u dveří doporučený dokument pro oběť a už ho nikdy nepředal(a?)\\. Proto o návštěvě mlčel(a?)\\. Dokument leží neotevřený v šuplíku a razítko odchodu je dřívější než rozhodný interval\\.$",
+      "fields": [
+        "p",
+        "a",
+        "a",
+        "a"
+      ],
+      "key": "s.decoy.navsteva_dokument.explain"
+    },
+    {
+      "prefix": "Byl",
+      "pattern": "^Byl(a?) jsem tam pro obálku\\. Nepředal(a?) jsem ji a styděl(a?) jsem se to říct\\.$",
+      "fields": [
+        "a",
+        "a",
+        "a"
+      ],
+      "key": "s.decoy.navsteva_dokument.follow"
+    },
+    {
+      "prefix": "Na chodbě zapsali, že ",
+      "pattern": "^Na chodbě zapsali, že (.+?) odcházel(a?) od místnosti „(.+?)“ a nikomu to neřekl(a?)\\.$",
+      "fields": [
+        "p",
+        "a",
+        "place_name",
+        "a"
+      ],
+      "key": "s.decoy.navsteva_blizky.clue"
+    },
+    {
+      "prefix": "Zápis noční sestry: ",
+      "pattern": "^Zápis noční sestry: (.+?) vyzvedl(a?) u dveří svého nemocného příbuzného a odvedl(a?) ho na pokoj\\. Čas odchodu potvrzuje razítko příjmu oddělení – dávno před rozhodným intervalem\\.$",
+      "fields": [
+        "p",
+        "a",
+        "a"
+      ],
+      "key": "s.decoy.navsteva_blizky.explain"
+    },
+    {
+      "prefix": "Chránil",
+      "pattern": "^Chránil(a?) jsem bratra\\. Nechtěl jsem, aby se vědělo, že tu ležel\\.$",
+      "fields": [
+        "a"
+      ],
+      "key": "s.decoy.navsteva_blizky.follow"
+    },
+    {
+      "prefix": "Laboratorní profil skvrny z místa činu odpovídá kartě osoby ",
+      "pattern": "^Laboratorní profil skvrny z místa činu odpovídá kartě osoby (.+?)\\.$",
+      "fields": [
+        "p"
+      ],
+      "key": "s.decoy.krev.clue"
+    },
+    {
+      "prefix": "Fotografie z odpoledne s časovým razítkem: ",
+      "pattern": "^Fotografie z odpoledne s časovým razítkem: (.+?) se při práci řízl(a?) o kovovou hranu a dostal(a?) obvaz\\. Stejná skvrna je na snímku už tehdy – hodiny před činem\\.$",
+      "fields": [
+        "p",
+        "a",
+        "a"
+      ],
+      "key": "s.decoy.krev.explain"
+    },
+    {
+      "prefix": "Ano, krvácel",
+      "pattern": "^Ano, krvácel(a?) jsem tam\\. Odpoledne, při stěhování\\. Ptejte se, kdo mě obvazoval\\.$",
+      "fields": [
+        "a"
+      ],
+      "key": "s.decoy.krev.follow"
+    },
+    {
+      "prefix": "Ve stole leží dopis s podpisem „",
+      "pattern": "^Ve stole leží dopis s podpisem „(.+?)“: „Jestli dnes přijdeš pro tu věc, budeš litovat\\.“$",
+      "fields": [
+        "p"
+      ],
+      "key": "s.decoy.vyhruzka.clue"
+    },
+    {
+      "prefix": "Vrátná osobně sepsala každého, kdo byl při uzavření traktu uvnitř: ",
+      "pattern": "^Vrátná osobně sepsala každého, kdo byl při uzavření traktu uvnitř: (.+?)\\. Oběť: (.+?) \\((.+?)\\)\\.$",
+      "fields": [
+        "names",
+        "victim",
+        "role"
+      ],
+      "key": "s.record.1"
+    },
+    {
+      "prefix": "Lékařka potvrzuje, že ",
+      "pattern": "^Lékařka potvrzuje, že (.+?) zemřel(a?) následkem napadení\\. Poloha těla, převržená židle a stopy zápasu prokazují, že k napadení došlo v místnosti „(.+?)“\\.$",
+      "fields": [
+        "victim",
+        "a",
+        "room"
+      ],
+      "key": "s.record.4"
+    },
+    {
+      "prefix": "Diktafon oběti, poslední nahrávka: „",
+      "pattern": "^Diktafon oběti, poslední nahrávka: „(.+?)“$",
+      "fields": [
+        "quote"
+      ],
+      "key": "s.record.7"
+    },
+    {
+      "prefix": "Na štítku kazety je datum toho večera a iniciály ",
+      "pattern": "^Na štítku kazety je datum toho večera a iniciály (.+?)\\.$",
+      "fields": [
+        "initials"
+      ],
+      "key": "s.record.8"
+    },
+    {
+      "prefix": "Lékařka a záznam hodin na místě: k napadení došlo v intervalu ",
+      "pattern": "^Lékařka a záznam hodin na místě: k napadení došlo v intervalu (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2})\\. Hodiny kontroloval technik týž den\\.$",
+      "fields": [
+        "window"
+      ],
+      "key": "s.record.40"
+    },
+    {
+      "prefix": "Souvislý záznam ",
+      "pattern": "^Souvislý záznam (\\d+)$",
+      "fields": [
+        "number"
+      ],
+      "key": "s.record.43"
+    },
+    {
+      "prefix": "Záznam je nepřerušený. Nezávislá kontrola hodin potvrzuje celý interval ",
+      "pattern": "^Záznam je nepřerušený\\. Nezávislá kontrola hodin potvrzuje celý interval (\\d{1,2}\\.\\d{2} až \\d{1,2}\\.\\d{2})\\.$",
+      "fields": [
+        "window"
+      ],
+      "key": "s.record.44"
+    },
+    {
+      "prefix": "Odebraný vzorek označen kódem A. Původ: ",
+      "pattern": "^Odebraný vzorek označen kódem A\\. Původ: (.+?)\\.$",
+      "fields": [
+        "room"
+      ],
+      "key": "s.record.47"
+    },
+    {
+      "prefix": "Nezávislý dobový záznam, podepsaný jinou osobou než ",
+      "pattern": "^Nezávislý dobový záznam, podepsaný jinou osobou než (.+?)\\.$",
+      "fields": [
+        "name"
+      ],
+      "key": "s.record.51"
+    },
+    {
+      "prefix": "Já a ",
+      "pattern": "^Já a (.+?) jsme se pohádali kvůli tomu, čemu (on|ona) říkal(a?) „(.+?)“\\. Nebudu dělat, že ne\\.$",
+      "fields": [
+        "first",
+        "pronoun",
+        "a",
+        "dispute"
+      ],
+      "key": "s.record.59"
+    },
+    {
+      "prefix": "Kvůli věci, které se říkalo „",
+      "pattern": "^Kvůli věci, které se říkalo „(.+?)“, jsem byl(a?) naštvan([ýá])\\. Ale tohle bych neudělal(a?)\\.$",
+      "fields": [
+        "dispute",
+        "a",
+        "ending",
+        "a"
+      ],
+      "key": "s.record.60"
+    },
+    {
+      "prefix": "Všichni věděli, o co ",
+      "pattern": "^Všichni věděli, o co (.+?) jde: (.+?)\\. Mně se to nelíbilo, to přiznávám\\.$",
+      "fields": [
+        "first",
+        "dispute"
+      ],
+      "key": "s.record.63"
+    },
+    {
+      "prefix": "V rozhodnou dobu jsem byl",
+      "pattern": "^V rozhodnou dobu jsem byl(a?) jinde a jsou na to záznamy\\. Zeptejte se, kdo nás viděl\\.$",
+      "fields": [
+        "a"
+      ],
+      "key": "s.record.64"
+    },
+    {
+      "prefix": "Byl",
+      "pattern": "^Byl(a?) jsem celou dobu sám(a?) v kanceláři\\. Nikdo mě neviděl, ale to přece nic neznamená\\.$",
+      "fields": [
+        "a",
+        "a"
+      ],
+      "key": "s.record.65"
+    },
+    {
+      "prefix": "Prošel",
+      "pattern": "^Prošel(a?) jsem jen chodbou a hned zase odešel(a?)\\. Víc si nepamatuju\\.$",
+      "fields": [
+        "a",
+        "a"
+      ],
+      "key": "s.record.66"
+    },
+    {
+      "prefix": "Kde přesně jsem byl",
+      "pattern": "^Kde přesně jsem byl(a?), už po letech nevím\\. Někde mezi chodbou a šatnou\\.$",
+      "fields": [
+        "a"
+      ],
+      "key": "s.record.67"
+    },
+    {
+      "prefix": "Ano, to jsem já na tom záznamu. V té době jsem nemohl",
+      "pattern": "^Ano, to jsem já na tom záznamu\\. V té době jsem nemohl(a?) být jinde\\. Teď to máte černé na bílém\\.$",
+      "fields": [
+        "a"
+      ],
+      "key": "s.record.69"
+    },
+    {
+      "prefix": "Tohle jsem měl",
+      "pattern": "^Tohle jsem měl(a?) na sobě\\. Ale stejně tak i další lidé – podívejte se pořádně\\.$",
+      "fields": [
+        "a"
+      ],
+      "key": "s.record.70"
+    },
+    {
+      "prefix": "Ano, převzal",
+      "pattern": "^Ano, převzal(a?) jsem to\\. Ale kam jsem s tím šel(a?), je moje věc\\.$",
+      "fields": [
+        "a",
+        "a"
+      ],
+      "key": "s.record.73"
+    },
+    {
+      "prefix": "Bylo to svěřené mně, ale ráno jsem to předal",
+      "pattern": "^Bylo to svěřené mně, ale ráno jsem to předal(a?) dál\\. Je to zapsané\\.$",
+      "fields": [
+        "a"
+      ],
+      "key": "s.record.74"
+    },
+    {
+      "prefix": "",
+      "pattern": "^(.+?) to myslel(a?) vážně\\. Kvůli tomu se tu ten večer všichni hádali\\.$",
+      "fields": [
+        "first",
+        "a"
+      ],
+      "key": "s.record.78"
+    },
+    {
+      "prefix": "Slyšel",
+      "pattern": "^Slyšel(a?) jsem to už tehdy\\. Nikdo z nás nevěděl, jak to dopadne\\.$",
+      "fields": [
+        "a"
+      ],
+      "key": "s.record.79"
+    },
+    {
+      "prefix": "Tvé přílohy nechávají otevřených ",
+      "pattern": "^Tvé\\ přílohy\\ nechávají\\ otevřených\\ (.+?)\\ možností\\ –\\ nikoho\\ podstatně\\ nevylučují\\.$",
+      "fields": [
+        "count"
+      ],
+      "key": "s.result.open"
+    },
+    {
+      "prefix": "„",
+      "pattern": "^„(.+?)“\\ vyjmenovává,\\ kdo\\ byl\\ ten\\ večer\\ uvnitř\\ –\\ (.+?)\\ mezi\\ nimi\\ není\\.$",
+      "fields": [
+        "record",
+        "person"
+      ],
+      "key": "s.result.circle"
+    },
+    {
+      "prefix": "„",
+      "pattern": "^„(.+?)“\\ klade\\ napadení\\ jinam:\\ (.+?)\\.$",
+      "fields": [
+        "record",
+        "room"
+      ],
+      "key": "s.result.place"
+    },
+    {
+      "prefix": "„",
+      "pattern": "^„(.+?)“\\ určuje\\ rozhodný\\ interval\\ jinak:\\ (.+?)\\.$",
+      "fields": [
+        "record",
+        "window"
+      ],
+      "key": "s.result.window"
+    },
+    {
+      "prefix": "„",
+      "pattern": "^„(.+?)“\\ ukazuje\\ jiný\\ spor:\\ (.+?)\\.$",
+      "fields": [
+        "record",
+        "dispute"
+      ],
+      "key": "s.result.dispute"
+    },
+    {
+      "prefix": "„",
+      "pattern": "^„(.+?)“\\ dokládá,\\ že\\ (.+?)\\ byl\\ po\\ celý\\ interval\\ (.+?)\\ jinde\\.\\ To\\ je\\ alibi\\.$",
+      "fields": [
+        "record",
+        "person",
+        "window"
+      ],
+      "key": "s.result.alibi"
+    },
+    {
+      "prefix": "„",
+      "pattern": "^„(.+?)“\\ dokládá,\\ že\\ (.+?)\\ byla\\ po\\ celý\\ interval\\ (.+?)\\ jinde\\.\\ To\\ je\\ alibi\\.$",
+      "fields": [
+        "record",
+        "person",
+        "window"
+      ],
+      "key": "s.result.alibi_f"
+    },
+    {
+      "prefix": "„",
+      "pattern": "^„(.+?)“\\ jmenuje\\ jiného\\ člověka:\\ (.+?)\\.$",
+      "fields": [
+        "record",
+        "person"
+      ],
+      "key": "s.result.named"
+    },
+    {
+      "prefix": "„",
+      "pattern": "^„(.+?)“\\ popisuje\\ znak,\\ který\\ (.+?)\\ nemá\\.$",
+      "fields": [
+        "record",
+        "person"
+      ],
+      "key": "s.result.trait"
+    },
+    {
+      "prefix": "„",
+      "pattern": "^„(.+?)“\\ ukazuje,\\ že\\ kartu\\ v\\ rozhodné\\ chvíli\\ držel\\ někdo\\ jiný\\.$",
+      "fields": [
+        "record"
+      ],
+      "key": "s.result.card"
+    },
+    {
+      "prefix": "„",
+      "pattern": "^„(.+?)“\\ této\\ odpovědi\\ odporuje\\.$",
+      "fields": [
+        "record"
+      ],
+      "key": "s.result.against"
+    },
+    {
+      "prefix": "Tento podklad ve spisu chybí – ležel v místnosti „",
+      "pattern": "^Tento\\ podklad\\ ve\\ spisu\\ chybí\\ –\\ ležel\\ v\\ místnosti\\ „(.+?)“\\.$",
+      "fields": [
+        "room"
+      ],
+      "key": "s.result.missed"
+    },
+    {
+      "prefix": "Vzorek ",
+      "pattern": "^Vzorek\\ (.+?)\\ se\\ shoduje\\ s\\ kartou:\\ (.+?)\\.\\ Shoda\\ určuje\\ původ\\ vzorku,\\ ne\\ to,\\ kdy\\ a\\ proč\\ se\\ na\\ místo\\ dostal\\.$",
+      "fields": [
+        "sample",
+        "person"
+      ],
+      "key": "s.result.lab_match"
+    },
+    {
+      "prefix": "Vzorek ",
+      "pattern": "^Vzorek\\ (.+?)\\ a\\ karta\\ (.+?)\\ se\\ neshodují:\\ liší\\ se\\ (.+?)\\.\\ Zkus\\ jinou\\ kartu\\.$",
+      "fields": [
+        "sample",
+        "person",
+        "markers"
+      ],
+      "key": "s.result.lab_diff"
+    }
+  ]
+}

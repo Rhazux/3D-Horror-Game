@@ -386,7 +386,7 @@ func hint(level: int) -> String:
 	var staged: Array = c.get("hints", [])
 	var basics := has("soupis") and has("ohledani") and has("diktafon") and not is_new()
 	if staged.size() >= 3 and basics:
-		return String(staged[clampi(level, 1, 3) - 1])
+		return EvidenceText.Terms.Legacy.text(staged[clampi(level, 1, 3) - 1])
 	match level:
 		1:
 			return need.get("q", tr("hint.same_time"))
@@ -435,7 +435,7 @@ func _next_need() -> Dictionary:
 	if is_new():
 		return _next_need_new()
 	var order := ["soupis", "ohledani", "diktafon"]
-	var qs := {"soupis": "Kdo všechno mohl být ten večer uvnitř?", "ohledani": "Kde přesně k napadení došlo?", "diktafon": "O co oběti ten večer šlo?"}
+	var qs := {"soupis": tr("s.ui.h1"), "ohledani": tr("s.ui.h2"), "diktafon": tr("s.ui.h3")}
 	for id: String in order:
 		if not has(id):
 			return {"q": qs[id], "e": ev(id)}
@@ -449,16 +449,16 @@ func _next_need() -> Dictionary:
 		if e["kind"] == "seat" or (e["kind"] == "tape" and e["id"] == "pas"):
 			useful = true
 		if useful:
-			return {"q": "Kdo z okruhu přítomných mohl být v rozhodné chvíli jinde – a kdo ne?", "e": e}
+			return {"q": tr("s.ui.h4"), "e": e}
 	# vše nalezeno: najdi dvojici k porovnání
 	var pairs := [["znak", "znaky"], ["veta", "rozdelovnik"], ["karta_vlastnik", "karta_predani"], ["hlaseni", "pas"], ["svedek", "vyhled"]]
 	for p: Array in pairs:
 		if has(p[0]) and has(p[1]):
-			return {"q": "Mluví oba záznamy o stejné věci?", "pair": p}
+			return {"q": tr("s.ui.h5"), "pair": p}
 	for e: Dictionary in found_evidence():
 		if e["kind"] == "sample" and not analysed.has(e["id"]):
-			return {"q": "Komu patří stopa z místa činu?", "e": ev("terminal")}
-	return {"q": "Kdo zbude, když vyloučíš každého, koho drží souvislý záznam?"}
+			return {"q": tr("s.ui.h6"), "e": ev("terminal")}
+	return {"q": tr("s.ui.h7")}
 
 
 # ------------------------------------------------------------ závěr

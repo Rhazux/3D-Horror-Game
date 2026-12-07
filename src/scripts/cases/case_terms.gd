@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Legacy := preload("res://scripts/cases/legacy_text.gd")
 const Data := preload("res://scripts/cases/nc_data.gd")
 
 static func staff(p: Dictionary, field: String) -> String:
@@ -19,6 +20,8 @@ static func section(raw: String) -> String:
 
 ## Display terms for canonical case data. Never write these strings back into a case.
 static func room(c: Dictionary, role: String) -> String:
+	if Legacy.supported(c):
+		return Legacy.text(c.room_names.get(role, role))
 	var key := "room.%s.%s" % [c.get("pavilion", ""), role]
 	var result := String(TranslationServer.translate(key))
 	return String(c.get("room_names", {}).get(role, role)) if result == key else result

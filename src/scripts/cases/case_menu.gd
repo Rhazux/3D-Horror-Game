@@ -208,7 +208,8 @@ func show_maps() -> void:
 	back.pressed.connect(_close)
 	bh.add_child(back)
 	_right.add_child(bh)
-	ok.grab_focus.call_deferred()
+	if ok.is_inside_tree():
+		ok.grab_focus()
 
 
 func show_diffs() -> void:
@@ -255,7 +256,8 @@ func show_diffs() -> void:
 	bh.add_child(go)
 	_right.add_child(bh)
 	_right.add_child(_profile_card())
-	go.grab_focus.call_deferred()
+	if go.is_inside_tree():
+		go.grab_focus()
 
 
 func _profile_card() -> Control:
@@ -350,7 +352,8 @@ func show_difficulty_legacy() -> void:
 	back.pressed.connect(_close)
 	bh.add_child(back)
 	_right.add_child(bh)
-	ok.grab_focus.call_deferred()
+	if ok.is_inside_tree():
+		ok.grab_focus()
 
 
 func _level_card(i: int) -> Control:
@@ -414,15 +417,16 @@ func _confirm_level() -> void:
 
 
 # ------------------------------------------------------------ převzetí spisu
-func show_briefing(c: Dictionary) -> void:
+func show_briefing(original: Dictionary) -> void:
+	var c := Terms.Legacy.brief(original)
 	_clear()
 	var lv: Dictionary = CaseLibrary.LEVELS[int(c["level"])]
 	var top := HBoxContainer.new()
-	top.add_child(_lbl("SPIS  %s" % c["code"], 22, INK_SOFT, _f_type))
+	top.add_child(_lbl(tr("hud.case_id").format({"code": c.code}).to_upper(), 22, INK_SOFT, _f_type))
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(sp)
-	top.add_child(_lbl(String(lv["name"]).to_upper(), 24, LEVEL_COLORS[int(c["level"])], _f_title))
+	top.add_child(_lbl(Terms.difficulty(int(c.level)).to_upper(), 24, LEVEL_COLORS[int(c["level"])], _f_title))
 	_left.add_child(top)
 	_left.add_child(_heading(String(c["title"]).to_upper(), 60))
 	var vrow := HBoxContainer.new()
@@ -430,30 +434,30 @@ func show_briefing(c: Dictionary) -> void:
 	vrow.add_child(_polaroid(_portrait_for(c["victim"]["name"], c["victim"]["gender"]), 170, -3.0))
 	var vc := VBoxContainer.new()
 	vc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vc.add_child(_lbl("OBĚŤ", 20, RED, _f_title))
+	vc.add_child(_lbl(tr("s.ui.victim"), 20, RED, _f_title))
 	vc.add_child(_lbl(c["victim"]["name"], 36, INK, _f_semi))
 	vc.add_child(_lbl(String(c["victim"]["role"]), 24, INK_SOFT, _f_italic))
 	vc.add_child(_stamp_img("stamp_duverne.png", 220))
 	vrow.add_child(vc)
 	_left.add_child(vrow)
-	_left.add_child(_hand("Proč se spis otevírá znovu:", 24, INK_SOFT))
+	_left.add_child(_hand(tr("s.ui.why"), 24, INK_SOFT))
 	_left.add_child(_para(c["reason"], 22, INK))
-	_left.add_child(_hand("Otevřená otázka: " + c["open"], 30, INK_BLUE))
+	_left.add_child(_hand(tr("s.ui.question") + c["open"], 30, INK_BLUE))
 	if int(c["level"]) <= 1:
 		_left.add_child(_hand("→ " + c["first_task"], 26, RED))
 	if c.get("repeat_admitted", false):
-		_left.add_child(_para("Upozornění: dostupné originální varianty pro tuto obtížnost jsou vyčerpané, tento spis se podobá nedávnému.", 17, RED))
-	_right.add_child(_lbl("HLÁŠENÍ SLUŽBY", 26, INK, _f_title))
+		_left.add_child(_para(tr("s.ui.similar"), 17, RED))
+	_right.add_child(_lbl(tr("s.ui.report"), 26, INK, _f_title))
 	_right.add_child(_typed(c["report"], 19))
-	_right.add_child(_para("Známé od začátku: " + c["known"], 19, INK_SOFT))
+	_right.add_child(_para(tr("s.ui.known") + c["known"], 19, INK_SOFT))
 	var m := _MiniMap.new()
 	m.case_data = c
 	m.custom_minimum_size = Vector2(560, 250)
 	_right.add_child(m)
-	_right.add_child(_hand("Dorazíš do: %s → %s" % [c["room_names"]["V"], c["room_names"]["R"]], 24, INK_BLUE))
+	_right.add_child(_hand(tr("s.ui.arrive") % [c["room_names"]["V"], c["room_names"]["R"]], 24, INK_BLUE))
 	var bh := HBoxContainer.new()
 	bh.add_theme_constant_override("separation", 12)
-	var play := _ink_button("▶  Přehrát hlášení", 22)
+	var play := _ink_button(tr("s.ui.play"), 22)
 	play.pressed.connect(func() -> void: _play_report(c))
 	bh.add_child(play)
 	var back := _ink_button(tr("select.back"), 22)
@@ -466,9 +470,10 @@ func show_briefing(c: Dictionary) -> void:
 			return
 		_busy = true
 		go.disabled = true
-		_enter(c))
+		_enter(original))
 	_right.add_child(go)
-	go.grab_focus.call_deferred()
+	if go.is_inside_tree():
+		go.grab_focus()
 
 
 func _play_report(c: Dictionary) -> void:
@@ -479,11 +484,11 @@ func _play_report(c: Dictionary) -> void:
 	for s in sentences:
 		if not is_inside_tree() or not is_instance_valid(cap):
 			return
-		cap.text = "[Hlášení služby]  " + s.strip_edges() + ("" if s.ends_with(".") else ".")
+		cap.text = tr("s.ui.caption") + s.strip_edges() + ("" if s.ends_with(".") else ".")
 		GameState.play_2d("sheet_rustle", -26.0)
 		await get_tree().create_timer(clampf(s.length() * 0.06, 2.0, 6.0)).timeout
 	if is_instance_valid(cap):
-		cap.text = "[Hlášení služby]  Konec hlášení."
+		cap.text = tr("s.ui.stop")
 
 
 func _enter(c: Dictionary) -> void:
@@ -508,7 +513,7 @@ func show_archive() -> void:
 		var lvn := Terms.difficulty(int(x.get("level", 0)))
 		var head := HBoxContainer.new()
 		var victim: String = x.get("victim_name", x.get("save", {}).get("case", {}).get("victim", {}).get("name", ""))
-		var ttl := (tr("brief.title").format({"victim": victim}) if victim != "" and String(x.code).begins_with("N") else String(x.title)).to_upper()
+		var ttl := (tr("brief.title").format({"victim": victim}) if victim != "" and String(x.code).begins_with("N") else Terms.Legacy.text(String(x.title))).to_upper()
 		if int(x.get("attempt_no", 0)) > 1:
 			ttl += tr("archive.attempt").format({"number": x.attempt_no})
 		var tl := _lbl(ttl, 28, INK, _f_title)
@@ -566,7 +571,7 @@ func _show_result(x: Dictionary) -> void:
 	var rs := CaseResult.new()
 	add_child(rs)
 	var lv: Dictionary = CaseLibrary.LEVELS[int(x.get("level", 0))]
-	rs.show_result(x["result"], {"title": x["title"], "code": x["code"], "attempt_no": int(x.get("attempt_no", 0)), "pav_name": x.get("pav_name", lv.get("pav_name", ""))}, true)
+	rs.show_result(x["result"], {"case": x.get("save", {}).get("case", {}), "title": x["title"], "code": x["code"], "attempt_no": int(x.get("attempt_no", 0)), "pav_name": x.get("pav_name", lv.get("pav_name", ""))}, true)
 	rs.action.connect(func(_a: String) -> void: rs.queue_free())
 
 

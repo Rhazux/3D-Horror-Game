@@ -2513,3 +2513,1872 @@ msgstr "Current Objective"
 
 msgid "sign.fire_extinguisher"
 msgstr "FIRE EXTINGUISHER"
+
+msgid "s.prazdne_misto.title"
+msgstr "The Empty Place in the Choir"
+
+msgid "s.prazdne_misto.question"
+msgstr "What could the witness actually see from his seat?"
+
+msgid "s.prazdne_misto.role.0"
+msgstr "organiser"
+
+msgid "s.prazdne_misto.role.1"
+msgstr "singer"
+
+msgid "s.prazdne_misto.role.2"
+msgstr "répétiteur"
+
+msgid "s.prazdne_misto.role.3"
+msgstr "violinist"
+
+msgid "s.prazdne_misto.role.4"
+msgstr "music librarian"
+
+msgid "s.prazdne_misto.role.5"
+msgstr "master of ceremonies"
+
+msgid "s.prazdne_misto.role.6"
+msgstr "alto"
+
+msgid "s.prazdne_misto.role.7"
+msgstr "clarinettist"
+
+msgid "s.prazdne_misto.room.A"
+msgstr "Music archive"
+
+msgid "s.prazdne_misto.room.L"
+msgstr "Laboratory"
+
+msgid "s.prazdne_misto.room.O"
+msgstr "Chapel"
+
+msgid "s.prazdne_misto.room.R"
+msgstr "Chapel vestibule"
+
+msgid "s.prazdne_misto.room.S"
+msgstr "Choir dressing room"
+
+msgid "s.prazdne_misto.room.T"
+msgstr "Sound booth"
+
+msgid "s.prazdne_misto.room.V"
+msgstr "Staff entrance hall"
+
+msgid "s.prazdne_misto.room.X"
+msgstr "Music room"
+
+msgid "s.prazdne_misto.odraz.alibi.0"
+msgstr "Continuous balcony camera footage. Clearly visible on stage throughout {window}: {names}."
+
+msgid "s.prazdne_misto.odraz.alibi.1"
+msgstr "A visitor's sequence of photographs from a side seat. Seated behind the sound-booth glass or standing at the desk throughout {window}: {names}."
+
+msgid "s.prazdne_misto.odraz.consequence"
+msgstr "The choir sang Róza’s piece at the anniversary concert. For the first time, her name appeared beneath it in the programme."
+
+msgid "s.prazdne_misto.odraz.decisive"
+msgstr "The screen blocked the clarinettist’s entire view of the attack. His identification cannot stand. The wardrobe attendant’s description of the clothes and continuous records of the others are decisive."
+
+msgid "s.prazdne_misto.odraz.odmeny.name"
+msgstr "misappropriation of the choir’s fees"
+
+msgid "s.prazdne_misto.odraz.odmeny.quote"
+msgstr "Tomorrow I’ll give the board the receipts for the fees. The choir never received that money."
+
+msgid "s.prazdne_misto.odraz.skladba.name"
+msgstr "authorship of the anniversary concert piece"
+
+msgid "s.prazdne_misto.odraz.skladba.quote"
+msgstr "I wrote that piece. Tomorrow I’ll say so in public, even if somebody objects."
+
+msgid "s.prazdne_misto.odraz.first_task"
+msgstr "Find the witness’s seat in the chapel. Could he have seen behind the harmonium from there?"
+
+msgid "s.prazdne_misto.odraz.known"
+msgstr "The report came from the chapel vestibule. There was a single guarded entrance to the area behind the stage."
+
+msgid "s.prazdne_misto.odraz.mark.0"
+msgstr "dark concert clothes"
+
+msgid "s.prazdne_misto.odraz.mark.1"
+msgstr "light clothing with a sash"
+
+msgid "s.prazdne_misto.odraz.reason"
+msgstr "The choir wants to sing Róza’s piece again at the anniversary concert. First they want to know what happened that night."
+
+msgid "s.prazdne_misto.odraz.relation"
+msgstr "colleague"
+
+msgid "s.prazdne_misto.odraz.report"
+msgstr "Choir director {victim} died during the final dress rehearsal in the hospital chapel. At the time, the clarinettist claimed that from the balcony he had seen someone he recognised go round the harmonium. Years later, a concert recording and rehearsal photographs came to light."
+
+msgid "s.prazdne_misto.odraz.sight"
+msgstr "The clarinettist’s statement: “From my chair I saw {named} go behind the screen. I’m certain.”"
+
+msgid "s.prazdne_misto.odraz.story"
+msgstr "{culprit} went behind the screen as the music-stand lamp came on. The dispute concerned {dispute}. The clarinettist saw only the screen and imagined the person he expected to see. The clothing and continuous records of the others settle the identification."
+
+msgid "s.prazdne_misto.odraz.trait_req"
+msgstr "The wardrobe attendant had a direct view into the alcove through the open door. She saw one person attack Róza. Their face was turned away. She described their clothing as {mark}."
+
+msgid "s.prazdne_misto.odraz.traits"
+msgstr "Dress rehearsal cast list, verified by the organiser. Clothing worn: {list}."
+
+msgid "s.prazdne_misto.odraz.victim_role"
+msgstr "choir director"
+
+msgid "s.prazdne_misto.prima.alibi.0"
+msgstr "Sound-booth recording of the individual sections. Singing or playing throughout {window}: {names}."
+
+msgid "s.prazdne_misto.prima.alibi.1"
+msgstr "Music-room photograph with a stopwatch on the stand. Present in the music room during {window}: {names}."
+
+msgid "s.prazdne_misto.prima.consequence"
+msgstr "The alto received a reply from the archive. For the first time in years she went to choir practice and sat in the back row."
+
+msgid "s.prazdne_misto.prima.decisive"
+msgstr "The alto had a direct view. Several people wore the distinguishing item. Only one lacked a continuous record covering the interval."
+
+msgid "s.prazdne_misto.prima.solo.name"
+msgstr "the loss of the anniversary concert solo"
+
+msgid "s.prazdne_misto.prima.solo.quote"
+msgstr "I’m singing the solo tomorrow. The board decided, and nobody is changing that with a forged letter."
+
+msgid "s.prazdne_misto.prima.dopis.name"
+msgstr "a forged anonymous letter to the board"
+
+msgid "s.prazdne_misto.prima.dopis.quote"
+msgstr "I couldn’t have written that anonymous letter. Tomorrow I’ll show the board who really wrote it."
+
+msgid "s.prazdne_misto.prima.first_task"
+msgstr "Find the clothing issue sheet in the choir dressing room and examine it."
+
+msgid "s.prazdne_misto.prima.known"
+msgstr "The report came from the chapel vestibule. The organiser recorded attendance by name."
+
+msgid "s.prazdne_misto.prima.mark.0"
+msgstr "a blue scarf draped over the shoulders"
+
+msgid "s.prazdne_misto.prima.mark.1"
+msgstr "a black neckerchief"
+
+msgid "s.prazdne_misto.prima.open"
+msgstr "Did the alto see the attack directly? Whom did she see?"
+
+msgid "s.prazdne_misto.prima.reason"
+msgstr "The alto wants someone to check her belated account, even if it implicates her."
+
+msgid "s.prazdne_misto.prima.relation"
+msgstr "a colleague’s sister"
+
+msgid "s.prazdne_misto.prima.report"
+msgstr "Soloist {victim} failed to return to her place during rehearsal. At the time, the alto kept quiet to protect her own sister. Years later she wrote to the archive: “I saw it directly, not in a reflection.”"
+
+msgid "s.prazdne_misto.prima.story"
+msgstr "{culprit} took Ludmila into the alcove during the break. The dispute concerned {dispute}. The alto saw it directly from the front row. It took her years to say so."
+
+msgid "s.prazdne_misto.prima.title"
+msgstr "A Song Without Its Soloist"
+
+msgid "s.prazdne_misto.prima.trait_req"
+msgstr "The alto’s later letter includes a sketch of her seat. She could see directly into the alcove from the front row. The person wore {mark}. The sketch and arrangement photograph confirm that line of sight."
+
+msgid "s.prazdne_misto.prima.traits"
+msgstr "Choir wardrobe issue sheet. Accessories collected that day: {list}."
+
+msgid "s.prazdne_misto.prima.victim_role"
+msgstr "soloist"
+
+msgid "s.prazdne_misto.prvni_rada.alibi.0"
+msgstr "Sound-booth recording of the individual sections. Playing or singing throughout {window}: {names}."
+
+msgid "s.prazdne_misto.prvni_rada.consequence"
+msgstr "Irena Pátková received a letter from the archive. She replied with a single sentence: “At least I heard it right.”"
+
+msgid "s.prazdne_misto.prvni_rada.decisive"
+msgstr "The oboist was right about hearing Bedřich and seeing movement. The pillar obscured the person’s face. The clothing in the booth photograph and the continuous records of the others settle the identification."
+
+msgid "s.prazdne_misto.prvni_rada.varhany.name"
+msgstr "the sale of the old organ to a collector"
+
+msgid "s.prazdne_misto.prvni_rada.varhany.quote"
+msgstr "That organ is not for sale. Tomorrow I’ll tell the board and bring the assessment."
+
+msgid "s.prazdne_misto.prvni_rada.zkouska.name"
+msgstr "falsified rehearsal attendance"
+
+msgid "s.prazdne_misto.prvni_rada.zkouska.quote"
+msgstr "People who never came were marked present at choir practice. Tomorrow I’ll take that to management."
+
+msgid "s.prazdne_misto.prvni_rada.first_task"
+msgstr "Find the rehearsal seating plan in the chapel and sit in the oboist’s place."
+
+msgid "s.prazdne_misto.prvni_rada.hints.0"
+msgstr "Did the oboist see the person, or did she only hear someone there?"
+
+msgid "s.prazdne_misto.prvni_rada.hints.1"
+msgstr "Sit in her exact seat in the chapel and look towards the choir loft."
+
+msgid "s.prazdne_misto.prvni_rada.hints.2"
+msgstr "Compare the witness statement with the view from the witness’s seat, then with the photograph from the sound booth."
+
+msgid "s.prazdne_misto.prvni_rada.known"
+msgstr "The report came from the chapel vestibule. There was a single guarded passage to the choir loft."
+
+msgid "s.prazdne_misto.prvni_rada.mark.0"
+msgstr "a long dark coat"
+
+msgid "s.prazdne_misto.prvni_rada.mark.1"
+msgstr "a short pale jacket"
+
+msgid "s.prazdne_misto.prvni_rada.open"
+msgstr "What could the oboist see from her seat, and what could she only hear?"
+
+msgid "s.prazdne_misto.prvni_rada.reason"
+msgstr "The oboist, Irena Pátková, is now seriously ill. She wants her account checked while she is still alive, whatever the finding."
+
+msgid "s.prazdne_misto.prvni_rada.relation"
+msgstr "a long-standing colleague"
+
+msgid "s.prazdne_misto.prvni_rada.report"
+msgstr "Organist {victim} died during evening rehearsal in the music pavilion. The oboist said that from the front row she had seen a particular person walk towards the choir loft. For years her account was treated as direct testimony."
+
+msgid "s.prazdne_misto.prvni_rada.seat_back"
+msgstr "Checked from the oboist’s seat. Movement was visible and a voice audible. Neither identified the person."
+
+msgid "s.prazdne_misto.prvni_rada.seat_text"
+msgstr "At the oboist’s eye level, a pillar blocks the spot where Bedřich stood. Movement and a shadow on the wall are visible, and the voice carries clearly. Neither face nor figure can be identified from here."
+
+msgid "s.prazdne_misto.prvni_rada.sight"
+msgstr "The oboist’s statement: “I sat in the front row. I heard Bedřich’s voice and saw {named} walk past the pillar. I recognised him.”"
+
+msgid "s.prazdne_misto.prvni_rada.story"
+msgstr "{culprit} approached Bedřich as he finished the prelude. The dispute concerned {dispute}. The oboist heard a voice and saw movement, but the choir-loft pillar blocked her view of the face. The person she named was someone else."
+
+msgid "s.prazdne_misto.prvni_rada.title"
+msgstr "No Seat in the Front Row"
+
+msgid "s.prazdne_misto.prvni_rada.trait_req"
+msgstr "A booth photograph never filed with the case shows someone by the choir loft. The caption describes {mark}. The face is outside the frame."
+
+msgid "s.prazdne_misto.prvni_rada.trait_title"
+msgstr "Sound-booth photograph"
+
+msgid "s.prazdne_misto.prvni_rada.traits"
+msgstr "Rehearsal seating plan. The stage manager annotated what each person wore: {list}."
+
+msgid "s.prazdne_misto.prvni_rada.traits_title"
+msgstr "Rehearsal seating plan"
+
+msgid "s.prazdne_misto.prvni_rada.victim_role"
+msgstr "organist"
+
+msgid "s.posledni_policko.title"
+msgstr "The Last Frame"
+
+msgid "s.posledni_policko.question"
+msgstr "Whom can the poor photograph rule out, and whose presence elsewhere can we establish?"
+
+msgid "s.posledni_policko.role.0"
+msgstr "exhibition curator"
+
+msgid "s.posledni_policko.role.1"
+msgstr "volunteer"
+
+msgid "s.posledni_policko.role.2"
+msgstr "porter"
+
+msgid "s.posledni_policko.role.3"
+msgstr "lighting technician"
+
+msgid "s.posledni_policko.role.4"
+msgstr "editor"
+
+msgid "s.posledni_policko.role.5"
+msgstr "picture framer"
+
+msgid "s.posledni_policko.role.6"
+msgstr "press officer"
+
+msgid "s.posledni_policko.role.7"
+msgstr "photography student"
+
+msgid "s.posledni_policko.room.A"
+msgstr "Negative archive"
+
+msgid "s.posledni_policko.room.L"
+msgstr "Darkroom and laboratory"
+
+msgid "s.posledni_policko.room.O"
+msgstr "Visitors’ room"
+
+msgid "s.posledni_policko.room.R"
+msgstr "Exhibition reception"
+
+msgid "s.posledni_policko.room.S"
+msgstr "Editorial waiting room"
+
+msgid "s.posledni_policko.room.T"
+msgstr "Plant room"
+
+msgid "s.posledni_policko.room.X"
+msgstr "Exhibition hall"
+
+msgid "s.posledni_policko.visacka.alibi.0"
+msgstr "Uninterrupted filmed interview in the waiting room. Both devices caught the same three lighting-test flashes, synchronising their clocks to the second. In shot and answering live throughout {window}: {names}."
+
+msgid "s.posledni_policko.visacka.alibi.1"
+msgstr "Lighting booth recording. Operating the lighting test and speaking on tape throughout {window}: {names}. The booth is at the other end of the building."
+
+msgid "s.posledni_policko.visacka.consequence"
+msgstr "Below an empty space on the exhibition wall someone has written the true photographer’s name by hand. Her son took the photograph home."
+
+msgid "s.posledni_policko.visacka.decisive"
+msgstr "Two people wore the circular embroidery. A simultaneous recording places one of them in the waiting room."
+
+msgid "s.posledni_policko.visacka.autorstvi.name"
+msgstr "restoring the photographer’s credit for the prize-winning picture"
+
+msgid "s.posledni_policko.visacka.autorstvi.quote"
+msgstr "I want her name back on it. Whoever collected the prize didn’t take the picture. Tomorrow the credit goes on the wall."
+
+msgid "s.posledni_policko.visacka.termin.name"
+msgstr "postponing the exhibition opening"
+
+msgid "s.posledni_policko.visacka.termin.quote"
+msgstr "The exhibition won’t open until the captions tell the truth. I don’t care who loses money."
+
+msgid "s.posledni_policko.visacka.first_task"
+msgstr "Start with the accreditation register at reception."
+
+msgid "s.posledni_policko.visacka.known"
+msgstr "Exhibition reception reported the incident. The porter’s lodge guarded the only entrance that evening."
+
+msgid "s.posledni_policko.visacka.mark.0"
+msgstr "a round embroidered sleeve badge"
+
+msgid "s.posledni_policko.visacka.mark.1"
+msgstr "a triangular embroidered badge"
+
+msgid "s.posledni_policko.visacka.open"
+msgstr "Who was with Emil when he released the shutter for the last time?"
+
+msgid "s.posledni_policko.visacka.reason"
+msgstr "The family wants to know what happened in those last minutes. The editors want to know whose name belongs under the picture."
+
+msgid "s.posledni_policko.visacka.relation"
+msgstr "colleague"
+
+msgid "s.posledni_policko.visacka.report"
+msgstr "The day before an exhibition about the hospital opened, photographer {victim} was found dead in the building. The editors kept the last strip of film. The envelope contains three frames, and one photographer’s name is missing from the exhibition list."
+
+msgid "s.posledni_policko.visacka.story"
+msgstr "{culprit} approached Emil as he finished his last series. The dispute concerned {dispute}. The second camera on the stand caught an embroidered sleeve. Everyone else wearing that badge was accounted for that evening."
+
+msgid "s.posledni_policko.visacka.trait_req"
+msgstr "The contact strip from the second camera shows someone approaching Emil’s chair. The stand hides their face, but the sleeve clearly bears {mark}. The sequence places the figure there at the time of the attack."
+
+msgid "s.posledni_policko.visacka.traits"
+msgstr "Group photograph taken just before the final series. The photographer wrote underneath which accreditation badge each person wore: {list}."
+
+msgid "s.posledni_policko.visacka.victim_role"
+msgstr "photographer"
+
+msgid "s.posledni_policko.souvislost.alibi.0"
+msgstr "Archive key register, signed at each minute of the check. The group signed in at the archive throughout {window}: {names}."
+
+msgid "s.posledni_policko.souvislost.alibi.1"
+msgstr "Recording of a night-time telephone call to the printers. Taking turns speaking on the line throughout {window}: {names}."
+
+msgid "s.posledni_policko.souvislost.consequence"
+msgstr "Hana Lorencová wrote to the man she had identified. For the first time in years they sat down together."
+
+msgid "s.posledni_policko.souvislost.decisive"
+msgstr "From the witness’s seat, a fabric screen blocks the entire crime scene. Her identification falls away. The clothing on the negative provides the decisive evidence."
+
+msgid "s.posledni_policko.souvislost.prodej.name"
+msgstr "the sale of the negative archive to a private collection"
+
+msgid "s.posledni_policko.souvislost.prodej.quote"
+msgstr "The archive is not for sale. It holds the work of the people who worked here. I told him to his face."
+
+msgid "s.posledni_policko.souvislost.podpis.name"
+msgstr "a forged signature on the exhibition contract"
+
+msgid "s.posledni_policko.souvislost.podpis.quote"
+msgstr "That isn’t my signature. Tomorrow I’ll say so in front of everyone and tear up the contract."
+
+msgid "s.posledni_policko.souvislost.first_task"
+msgstr "The witness’s chair is still in the waiting room. Sit where she sat."
+
+msgid "s.posledni_policko.souvislost.known"
+msgstr "The porter’s lodge reported the incident. The witness sat behind the glass wall of the waiting room."
+
+msgid "s.posledni_policko.souvislost.mark.0"
+msgstr "a grey work coat"
+
+msgid "s.posledni_policko.souvislost.mark.1"
+msgstr "a dark jacket"
+
+msgid "s.posledni_policko.souvislost.open"
+msgstr "What could the witness actually see from her seat?"
+
+msgid "s.posledni_policko.souvislost.reason"
+msgstr "Before she dies, Hana Lorencová wants to know whether her statement harmed an innocent person."
+
+msgid "s.posledni_policko.souvislost.relation"
+msgstr "former pupil"
+
+msgid "s.posledni_policko.souvislost.report"
+msgstr "Photographer {victim} died during an overnight exhibition set-up. A witness swore she recognised the attacker through the glass. A newly discovered negative places a stand directly between her and the chair."
+
+msgid "s.posledni_policko.souvislost.sight"
+msgstr "Hana Lorencová’s statement: “I was sitting in my chair opposite the spot where it happened. It was {named}. I recognised the figure.”"
+
+msgid "s.posledni_policko.souvislost.story"
+msgstr "{culprit} came in while Alžběta was packing negatives. The dispute concerned {dispute}. From her chair Hana saw only the screen and a shadow above it. The negative preserved the clothing."
+
+msgid "s.posledni_policko.souvislost.title"
+msgstr "The Shadow Behind the Stand"
+
+msgid "s.posledni_policko.souvislost.trait_req"
+msgstr "Studio camera negative. A figure stands by the chair. The transcript describes {mark}. The face falls outside the frame."
+
+msgid "s.posledni_policko.souvislost.traits"
+msgstr "Attendance photograph from the meeting before the set-up. The caption lists the clothing: {list}."
+
+msgid "s.posledni_policko.souvislost.victim_role"
+msgstr "photographer"
+
+msgid "s.posledni_policko.svetlo.alibi.0"
+msgstr "Projection-room loan register. A test screening ran throughout {window}. Signing at the projector: {names}."
+
+msgid "s.posledni_policko.svetlo.alibi.1"
+msgstr "Pavilion switchboard recording. A long call to the catalogue printers covers all of {window}. Taking turns on the line: {names}."
+
+msgid "s.posledni_policko.svetlo.consequence"
+msgstr "Marie Lánová displayed her father’s final photograph uncropped. Underneath she wrote, “This is what Dad saw.”"
+
+msgid "s.posledni_policko.svetlo.decisive"
+msgstr "The enlargement in the file cropped off the edge. The full frame shows a bandaged wrist. Several people wore a bandage, but only one lacks a continuous alibi."
+
+msgid "s.posledni_policko.svetlo.popisky.name"
+msgstr "false exhibition photograph credits"
+
+msgid "s.posledni_policko.svetlo.popisky.quote"
+msgstr "Half the pictures have somebody else’s name under them. Tomorrow morning I’ll replace those labels, even if the exhibition never opens."
+
+msgid "s.posledni_policko.svetlo.zakazka.name"
+msgstr "the photography commission for the anniversary book"
+
+msgid "s.posledni_policko.svetlo.zakazka.quote"
+msgstr "Whoever put their name on somebody else’s pictures won’t get that commission. I’ll tell the director tomorrow."
+
+msgid "s.posledni_policko.svetlo.orez.title"
+msgstr "Enlargement from the case file"
+
+msgid "s.posledni_policko.svetlo.orez.front"
+msgstr "The enlargement of Cyril’s final photograph as originally filed shows a tripod, an empty chair and the corner of an exhibition panel. Nothing else appears in this frame."
+
+msgid "s.posledni_policko.svetlo.orez.back"
+msgstr "Pencilled on the reverse: “18 × 24 exhibition crop. Edges trimmed.” Signed by the laboratory technician. The family took the complete negative at the time."
+
+msgid "s.posledni_policko.svetlo.first_task"
+msgstr "Examine the enlargement at reception, then find the full negative in the darkroom."
+
+msgid "s.posledni_policko.svetlo.hints.0"
+msgstr "Does the photograph on file really show the full frame?"
+
+msgid "s.posledni_policko.svetlo.hints.1"
+msgstr "The darkroom holds a negative that never made it into the file."
+
+msgid "s.posledni_policko.svetlo.hints.2"
+msgstr "Compare the filed enlargement with full negative frame 36, then with the exhibition night-shift photograph."
+
+msgid "s.posledni_policko.svetlo.known"
+msgstr "Exhibition reception reported the incident. The porter’s lodge guarded the pavilion’s only entrance."
+
+msgid "s.posledni_policko.svetlo.mark.0"
+msgstr "a bandage on the left wrist"
+
+msgid "s.posledni_policko.svetlo.mark.1"
+msgstr "a watch on the left wrist"
+
+msgid "s.posledni_policko.svetlo.open"
+msgstr "What is on the negative that was never filed?"
+
+msgid "s.posledni_policko.svetlo.reason"
+msgstr "Marie Lánová found the negatives among her late mother’s things. She wants to know whether her father finished the last photograph and who stood beside him."
+
+msgid "s.posledni_policko.svetlo.relation"
+msgstr "long-serving assistant"
+
+msgid "s.posledni_policko.svetlo.report"
+msgstr "Hospital photographer {victim} died the night before the hospital centenary exhibition opened. Only a cropped enlargement of his final photograph remains on file. His daughter has now brought in three frames from the original negative."
+
+msgid "s.posledni_policko.svetlo.story"
+msgstr "{culprit} approached Cyril as he set up his final shot on the tripod. The dispute concerned {dispute}. The shutter fired, but the filed enlargement cropped out the edge with the bandaged wrist."
+
+msgid "s.posledni_policko.svetlo.title"
+msgstr "Light in the Last Photograph"
+
+msgid "s.posledni_policko.svetlo.trait_back"
+msgstr "Written on the sleeve in Cyril’s hand: “36. Last one. Someone touched my tripod.” The laboratory confirms the negative has never been retouched."
+
+msgid "s.posledni_policko.svetlo.trait_req"
+msgstr "Full negative frame 36 from his daughter’s box. The filed enlargement was cropped. At the left edge a hand reaches for Cyril’s tripod. Clearly visible: {mark}. This is the last exposed frame. The rest of the film is black."
+
+msgid "s.posledni_policko.svetlo.trait_title"
+msgstr "Full negative frame 36"
+
+msgid "s.posledni_policko.svetlo.traits"
+msgstr "Photograph of the exhibition night shift half an hour before the end. Cyril noted what each person wore on their left wrist that evening: {list}."
+
+msgid "s.posledni_policko.svetlo.traits_title"
+msgstr "Exhibition night-shift photograph"
+
+msgid "s.posledni_policko.svetlo.victim_role"
+msgstr "hospital photographer"
+
+msgid "s.hlas_po_zaviraci_dobe.title"
+msgstr "A Voice After Closing"
+
+msgid "s.hlas_po_zaviraci_dobe.question"
+msgstr "Did the witness hear someone speaking live, or a voice recorded earlier?"
+
+msgid "s.hlas_po_zaviraci_dobe.role.0"
+msgstr "broadcast supervisor"
+
+msgid "s.hlas_po_zaviraci_dobe.role.1"
+msgstr "maintenance technician"
+
+msgid "s.hlas_po_zaviraci_dobe.role.2"
+msgstr "association chair"
+
+msgid "s.hlas_po_zaviraci_dobe.role.3"
+msgstr "accountant"
+
+msgid "s.hlas_po_zaviraci_dobe.role.4"
+msgstr "admissions nurse"
+
+msgid "s.hlas_po_zaviraci_dobe.role.5"
+msgstr "night porter"
+
+msgid "s.hlas_po_zaviraci_dobe.role.6"
+msgstr "minutes clerk"
+
+msgid "s.hlas_po_zaviraci_dobe.role.7"
+msgstr "sound technician"
+
+msgid "s.hlas_po_zaviraci_dobe.room.A"
+msgstr "Broadcast booth"
+
+msgid "s.hlas_po_zaviraci_dobe.room.O"
+msgstr "Workshop"
+
+msgid "s.hlas_po_zaviraci_dobe.room.R"
+msgstr "Admissions hall"
+
+msgid "s.hlas_po_zaviraci_dobe.room.S"
+msgstr "Duty office"
+
+msgid "s.hlas_po_zaviraci_dobe.room.T"
+msgstr "Boiler room"
+
+msgid "s.hlas_po_zaviraci_dobe.room.X"
+msgstr "Meeting room"
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.alibi.0"
+msgstr "Sound-check recording in the admissions hall. In full view throughout {window}: {names}."
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.alibi.1"
+msgstr "Organiser’s record of a live seminar in another building. Appearing in the continuous broadcast throughout {window}: {names}."
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.claim"
+msgstr "First patrol log: “At {late_start} we heard the workshop manager over the loudspeaker: ‘Return borrowed tools to the blue cupboard.’ He must still have been alive then.”"
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.consequence"
+msgstr "The line about leaving late has been crossed out in the workshop chronicle. Adam’s sister pasted in the last photograph of him at work."
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.decisive"
+msgstr "The announcement at {late} was a recording. The double bell establishes the actual attack interval. The meeting alibi does not cover it."
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.zavazky.name"
+msgstr "handing signed undertakings to the auditors"
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.zavazky.quote"
+msgstr "Tomorrow I’ll give the auditors those undertakings. It will be the end of the association, but those signatures aren’t my fault."
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.naradi.name"
+msgstr "tools missing from the blue cupboard"
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.naradi.quote"
+msgstr "The same people keep losing tools. Tomorrow I’ll send management their names."
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.first_task"
+msgstr "Compare the duty office event log with the time of the announcement."
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.known"
+msgstr "The duty office reported the incident. The patrol logged the time of the loudspeaker announcement."
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.late_alibi"
+msgstr "Afternoon meeting attendance sheet, also signed when the meeting resumed that evening. Present during {late}: {names}."
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.open"
+msgstr "Find the discrepancy between the final announcement and the initial discovery."
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.reason"
+msgstr "Adam’s sister wants the workshop chronicle corrected. It still says he “left alone late that evening”."
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.replay"
+msgstr "The original tape of yesterday’s closing announcement has the same stumble on “cup… cupboard” and the same cut just after the word as the evening broadcast. The programme lists a recording. The voice in the hall was a replay."
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.report"
+msgstr "The first patrol was already in the admissions hall when workshop manager {victim}’s voice came over the loudspeaker. Adam never came home that evening. Some of those present still believe they heard his last words in person."
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.story"
+msgstr "{culprit} entered the workshop at the double bell. The dispute concerned {dispute}. What everyone took for Adam speaking live was a replay of the morning recording. {culprit_short} used it to establish an alibi."
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.victim_role"
+msgstr "workshop manager"
+
+msgid "s.hlas_po_zaviraci_dobe.prehravka.window_doc"
+msgstr "Duty office event log. The call bell rang twice together only once that evening. A witness heard it at the very moment of the attack. The logged time falls within {window}."
+
+msgid "s.hlas_po_zaviraci_dobe.linka.alibi.0"
+msgstr "Uninterrupted film of the boiler inspection. Clearly visible throughout {window}: {names}."
+
+msgid "s.hlas_po_zaviraci_dobe.linka.alibi.1"
+msgstr "The minutes clerk personally knew everyone at the transcription desk. She confirms the presence of the following throughout {window}: {names}."
+
+msgid "s.hlas_po_zaviraci_dobe.linka.alibi.2"
+msgstr "Night-time broadcast rehearsal recording. Speaking into the microphone during {window}: {names}."
+
+msgid "s.hlas_po_zaviraci_dobe.linka.consequence"
+msgstr "After all those years the former nurse phoned her brother. All she said was, “I’m sorry. Now I know you weren’t there.”"
+
+msgid "s.hlas_po_zaviraci_dobe.linka.decisive"
+msgstr "The voice was live, but came from the other line. Continuous alibis from three independent devices settle the case."
+
+msgid "s.hlas_po_zaviraci_dobe.linka.prijem.name"
+msgstr "concealing the refusal of treatment at admissions"
+
+msgid "s.hlas_po_zaviraci_dobe.linka.prijem.quote"
+msgstr "That man should never have left untreated. Tomorrow I’ll put it in my report, including who told him to go."
+
+msgid "s.hlas_po_zaviraci_dobe.linka.smeny.name"
+msgstr "retrospective alterations to the duty rota"
+
+msgid "s.hlas_po_zaviraci_dobe.linka.smeny.quote"
+msgstr "The duty rota was altered after the shifts. Tomorrow I’ll compare it with the payroll."
+
+msgid "s.hlas_po_zaviraci_dobe.linka.first_task"
+msgstr "Examine the register of people in the closed wing in the admissions hall."
+
+msgid "s.hlas_po_zaviraci_dobe.linka.known"
+msgstr "The duty office reported the incident. The switchboard recorded which line the call came from."
+
+msgid "s.hlas_po_zaviraci_dobe.linka.open"
+msgstr "Where did that voice actually come from, and who was elsewhere at the time?"
+
+msgid "s.hlas_po_zaviraci_dobe.linka.reason"
+msgstr "A former admissions nurse wants to know whether she wrongly suspected her brother."
+
+msgid "s.hlas_po_zaviraci_dobe.linka.relation"
+msgstr "supervisor"
+
+msgid "s.hlas_po_zaviraci_dobe.linka.report"
+msgstr "Head of admissions {victim} died after closing. Her words were broadcast live to the hall, but the call did not come from her desk. An internal line carried it from the other wing."
+
+msgid "s.hlas_po_zaviraci_dobe.linka.story"
+msgstr "{culprit} found Božena at the telephone in the other wing. The dispute concerned {dispute}. The voice heard in the hall was live, but it came from somewhere else."
+
+msgid "s.hlas_po_zaviraci_dobe.linka.title"
+msgstr "Words on the Other Line"
+
+msgid "s.hlas_po_zaviraci_dobe.linka.victim_role"
+msgstr "head of admissions"
+
+msgid "s.hlas_po_zaviraci_dobe.linka.window_doc"
+msgstr "Switchboard log. Božena’s line connected to the hall only once, during {window}. The technician confirms that the switchboard clock was accurate."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.alibi.0"
+msgstr "Night-rounds log with a signature at every bed. Making rounds throughout {window}: {names}."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.alibi.1"
+msgstr "Record of a meeting in the dining room, with a clock on the wall. Appearing in the photographs throughout {window}: {names}."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.claim"
+msgstr "First patrol log: “At {late_start} we heard the shift supervisor over the loudspeaker: ‘Nurses to room… twelve, please. At once.’ Just before that a window clicked shut twice. She must still have been alive then.”"
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.claim_back"
+msgstr "The patrol added: “We recognised her voice. It was her.” Signed by the nurse on duty."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.consequence"
+msgstr "The line calling the supervisor “unreliable” has gone from the chronicle. Adéla’s son brought her old staff badge back to the ward."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.decisive"
+msgstr "The same double click of the window and the same hesitation occur in both recordings. The evening broadcast was a copy. The lighting changeover log gives the actual interval, which the meeting alibi does not cover."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.leky.name"
+msgstr "ampoules missing from the night cabinet"
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.leky.quote"
+msgstr "Ampoules are disappearing from the night cabinet. Tomorrow I’ll give the consultant the list with my signature on it."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.pokoj.name"
+msgstr "a death concealed in room twelve"
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.pokoj.quote"
+msgstr "Room twelve wasn’t empty when they recorded it as empty. Tomorrow I’ll say that out loud."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.first_task"
+msgstr "Compare the time in the duty office lighting changeover log with the patrol entry at reception."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.hints.0"
+msgstr "How do you know when the voice was recorded?"
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.hints.1"
+msgstr "Another recording survives at the switchboard."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.hints.2"
+msgstr "Compare the sound just before the first sentence in the first patrol log with the original announcement tape."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.known"
+msgstr "The duty office reported the incident. The patrol noted when the loudspeaker announcement was heard."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.late_alibi"
+msgstr "Attendance sheet for the night meeting in the dining room. Signing during {late}: {names}."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.open"
+msgstr "When did the person speaking over the loudspeaker actually say those words?"
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.reason"
+msgstr "Adéla’s son wants to know why the chronicle called her unreliable. It says she “called nurses to an empty room”."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.relation"
+msgstr "member of staff reporting to the victim"
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.replay"
+msgstr "Original switchboard tape of yesterday’s announcement. Just before the first sentence the window clicks shut twice. The speaker hesitates on “to room… twelve”, exactly as in the evening broadcast. The daily programme lists the evening announcement as recorded."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.replay_line"
+msgstr "[window clicks shut twice] Nurses to room… twelve, please. At once."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.report"
+msgstr "Night shift supervisor {victim} was found dead in her office. The patrol in the admissions hall later heard her voice calling nurses to an empty room. The original investigators therefore believed she had lived longer than she actually did."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.story"
+msgstr "{culprit} came to Adéla’s office as the corridor lights changed over. The dispute concerned {dispute}. The evening announcement taken as proof that Adéla was alive was a copy of yesterday’s recording. {culprit_short} built an alibi on it."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.title"
+msgstr "A Call to an Empty Room"
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.victim_role"
+msgstr "night shift supervisor"
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.window_doc"
+msgstr "Ward lighting changeover log. The nurse at the window switched the corridor lights just once that evening, when a scream came from the supervisor’s office. The logged time falls within {window}."
+
+msgid "s.hlas_po_zaviraci_dobe.prazdny_pokoj.window_title"
+msgstr "Lighting changeover log"
+
+msgid "s.jmeno_pod_sklem.title"
+msgstr "The Name Behind the Glass"
+
+msgid "s.jmeno_pod_sklem.question"
+msgstr "Who acted on whose behalf at the private handover?"
+
+msgid "s.jmeno_pod_sklem.role.0"
+msgstr "conservator"
+
+msgid "s.jmeno_pod_sklem.role.1"
+msgstr "collection manager"
+
+msgid "s.jmeno_pod_sklem.role.2"
+msgstr "association member"
+
+msgid "s.jmeno_pod_sklem.role.3"
+msgstr "family representative"
+
+msgid "s.jmeno_pod_sklem.role.4"
+msgstr "gallery attendant"
+
+msgid "s.jmeno_pod_sklem.role.5"
+msgstr "insurance assessor"
+
+msgid "s.jmeno_pod_sklem.role.6"
+msgstr "trainee notary"
+
+msgid "s.jmeno_pod_sklem.role.7"
+msgstr "carrier"
+
+msgid "s.jmeno_pod_sklem.room.A"
+msgstr "Collection store"
+
+msgid "s.jmeno_pod_sklem.room.L"
+msgstr "Documentation laboratory"
+
+msgid "s.jmeno_pod_sklem.room.O"
+msgstr "Exhibition salon"
+
+msgid "s.jmeno_pod_sklem.room.R"
+msgstr "Registry"
+
+msgid "s.jmeno_pod_sklem.room.S"
+msgstr "Visitors’ office"
+
+msgid "s.jmeno_pod_sklem.room.T"
+msgstr "Conservation workshop"
+
+msgid "s.jmeno_pod_sklem.room.X"
+msgstr "Former children’s waiting room"
+
+msgid "s.jmeno_pod_sklem.schranka.alibi.0"
+msgstr "Independent video from the visitors’ office. The transfer gate is visible through the open window in the same shot. In the office throughout {window}: {names}."
+
+msgid "s.jmeno_pod_sklem.schranka.alibi.1"
+msgstr "Wide security shot of the registry. Standing on the public side of the counter throughout {window}: {names}."
+
+msgid "s.jmeno_pod_sklem.schranka.card"
+msgstr "a white case with black edging"
+
+msgid "s.jmeno_pod_sklem.schranka.card_handover"
+msgstr "Shorthand transcript made before the incident: “The association has appointed a different person to receive the item.” The attendant saw {owner} hand {card} to {holder} and watched the case all the way to the gate. The detachable recipient’s slip bears the signature {initials}."
+
+msgid "s.jmeno_pod_sklem.schranka.card_owner"
+msgstr "Association register: {card} was entrusted to the representative, {owner}. The same name appears on both copies of the transfer form."
+
+msgid "s.jmeno_pod_sklem.schranka.card_use"
+msgstr "Continuous camera footage of the transfer table. The person carrying {card} attacked Ester. The face is outside the frame. The only entrance to the enclosure remains in shot throughout."
+
+msgid "s.jmeno_pod_sklem.schranka.consequence"
+msgstr "The panel hangs in the museum. The plaque lists every child’s name. The little sun is still on the back."
+
+msgid "s.jmeno_pod_sklem.schranka.decisive"
+msgstr "The form names the authorised representative, but someone else carried the case. The detachable slip bears that recipient’s signature."
+
+msgid "s.jmeno_pod_sklem.schranka.platba.name"
+msgstr "repayment of the money for the panel"
+
+msgid "s.jmeno_pod_sklem.schranka.platba.quote"
+msgstr "She must return the money. The panel belonged to several families, not just to her."
+
+msgid "s.jmeno_pod_sklem.schranka.jmena.name"
+msgstr "the children’s names on the museum plaque"
+
+msgid "s.jmeno_pod_sklem.schranka.jmena.quote"
+msgstr "Every child’s name belongs on the plaque. If they helped paint it, their name goes up."
+
+msgid "s.jmeno_pod_sklem.schranka.first_task"
+msgstr "The transfer form in the registry names the participants."
+
+msgid "s.jmeno_pod_sklem.schranka.known"
+msgstr "The registry reported the incident. Receiving staff guarded the gate to the transfer area."
+
+msgid "s.jmeno_pod_sklem.schranka.open"
+msgstr "Who carried the white case containing the signature sheets?"
+
+msgid "s.jmeno_pod_sklem.schranka.reason"
+msgstr "The daughter of one of the children who painted the panel remembers only a little sun signed on the back. She wants to know who owns the panel."
+
+msgid "s.jmeno_pod_sklem.schranka.relation"
+msgstr "business partner"
+
+msgid "s.jmeno_pod_sklem.schranka.report"
+msgstr "Museum registrar {victim} came to collect a painted panel from the former children’s waiting room. Someone stopped the handover. The plaque bears two names, one below the other. The guest list contains one name twice."
+
+msgid "s.jmeno_pod_sklem.schranka.story"
+msgstr "{culprit} took the case in place of the representative and took their place at the transfer table. The dispute concerned {dispute}. Somebody else’s name remained on the form, but the recipient left their own initials on the slip."
+
+msgid "s.jmeno_pod_sklem.schranka.victim_role"
+msgstr "museum registrar"
+
+msgid "s.jmeno_pod_sklem.klic.alibi.0"
+msgstr "Carrier’s inventory with loading photographs. Loading at the ramp throughout {window}: {names}."
+
+msgid "s.jmeno_pod_sklem.klic.alibi.1"
+msgstr "Conservation workshop register with entries every ten minutes. Working in the workshop throughout {window}: {names}."
+
+msgid "s.jmeno_pod_sklem.klic.alibi.2"
+msgstr "Recording of a telephone meeting with the insurers. Speaking on the line throughout {window}: {names}."
+
+msgid "s.jmeno_pod_sklem.klic.consequence"
+msgstr "The strip covering the entry was removed. The donor’s grandson read his grandmother’s name aloud."
+
+msgid "s.jmeno_pod_sklem.klic.decisive"
+msgstr "The alarm fixes the relevant interval. Continuous alibis from three sources leave one person."
+
+msgid "s.jmeno_pod_sklem.klic.dar.name"
+msgstr "returning the gift to the donor’s family"
+
+msgid "s.jmeno_pod_sklem.klic.dar.quote"
+msgstr "The gift is going back to the family. The transfer agreement is forged and tomorrow I’ll prove it."
+
+msgid "s.jmeno_pod_sklem.klic.pojistka.name"
+msgstr "the inflated insurance valuation of the display case"
+
+msgid "s.jmeno_pod_sklem.klic.pojistka.quote"
+msgstr "That insured value is absurd. Tomorrow I’ll sign my assessment, and the insurer will get a copy too."
+
+msgid "s.jmeno_pod_sklem.klic.first_task"
+msgstr "Examine the covered entry on the list in the exhibition salon display case."
+
+msgid "s.jmeno_pod_sklem.klic.known"
+msgstr "The registry reported the incident. The carrier kept a separate list of people in the building that evening."
+
+msgid "s.jmeno_pod_sklem.klic.open"
+msgstr "Who was by the display case when the entry was covered up?"
+
+msgid "s.jmeno_pod_sklem.klic.reason"
+msgstr "The donor’s grandson wants to know why her gift bears no name."
+
+msgid "s.jmeno_pod_sklem.klic.relation"
+msgstr "brother-in-law"
+
+msgid "s.jmeno_pod_sklem.klic.report"
+msgstr "Curator {victim} died the night before a display case containing patients’ gifts was due to be moved. Its key was in his pocket, yet the lock was open. One entry in the list of gifts had been covered over."
+
+msgid "s.jmeno_pod_sklem.klic.story"
+msgstr "{culprit} opened the display case as its alarm sounded. The dispute concerned {dispute}. The curator saw it happen. Everyone else was accounted for at the time."
+
+msgid "s.jmeno_pod_sklem.klic.title"
+msgstr "The Display Case Key"
+
+msgid "s.jmeno_pod_sklem.klic.victim_role"
+msgstr "collection curator"
+
+msgid "s.jmeno_pod_sklem.klic.window_doc"
+msgstr "Security log. The display-case door alarm sounded only once, during {window}. A technician checked its clock that day."
+
+msgid "s.dve_cesty_voziku.title"
+msgstr "Two Journeys of a Trolley"
+
+msgid "s.dve_cesty_voziku.question"
+msgstr "Did a person cross the hospital, or did an object simply carry their name?"
+
+msgid "s.dve_cesty_voziku.role.0"
+msgstr "laundry manager"
+
+msgid "s.dve_cesty_voziku.role.1"
+msgstr "trolley driver"
+
+msgid "s.dve_cesty_voziku.role.2"
+msgstr "seamstress"
+
+msgid "s.dve_cesty_voziku.role.3"
+msgstr "storekeeper"
+
+msgid "s.dve_cesty_voziku.role.4"
+msgstr "hospital orderly"
+
+msgid "s.dve_cesty_voziku.role.5"
+msgstr "boiler attendant"
+
+msgid "s.dve_cesty_voziku.room.A"
+msgstr "Linen store"
+
+msgid "s.dve_cesty_voziku.room.O"
+msgstr "Connecting wing"
+
+msgid "s.dve_cesty_voziku.room.R"
+msgstr "Linen issue counter"
+
+msgid "s.dve_cesty_voziku.room.S"
+msgstr "Goods receiving"
+
+msgid "s.dve_cesty_voziku.room.T"
+msgstr "Laundry"
+
+msgid "s.dve_cesty_voziku.room.X"
+msgstr "Sewing room"
+
+msgid "s.dve_cesty_voziku.jmenovka.alibi.0"
+msgstr "Boiler-room recording with a clock on the wall. Visible throughout {window}: {names}."
+
+msgid "s.dve_cesty_voziku.jmenovka.alibi.1"
+msgstr "Sewing-room register signed after every job. Sewing in the workshop throughout {window}: {names}."
+
+msgid "s.dve_cesty_voziku.jmenovka.card"
+msgstr "a trolley tag bearing a blue anchor"
+
+msgid "s.dve_cesty_voziku.jmenovka.card_handover"
+msgstr "Ward transfer slip. At 05:50 {owner} handed the whole trolley, tag included, to {holder} and signed the transfer. A second photograph shows the anchor trolley with its new recipient."
+
+msgid "s.dve_cesty_voziku.jmenovka.card_owner"
+msgstr "Issue book. The blue anchor symbol belongs to {owner}. Each driver has a separate symbol."
+
+msgid "s.dve_cesty_voziku.jmenovka.card_use"
+msgstr "A visitor’s photograph taken during the incident shows a trolley in the connecting wing bearing {card}. One person is beside it. Linen hides the face."
+
+msgid "s.dve_cesty_voziku.jmenovka.consequence"
+msgstr "The former seamstresses received their first compensation payment. One brought a photograph of Věra to the archive."
+
+msgid "s.dve_cesty_voziku.jmenovka.decisive"
+msgstr "The tag travelled with the trolley, apart from its registered owner. The signature on the ward transfer slip settles who had it."
+
+msgid "s.dve_cesty_voziku.jmenovka.odskodne.name"
+msgstr "compensation for former employees"
+
+msgid "s.dve_cesty_voziku.jmenovka.odskodne.quote"
+msgstr "Those women will get what they are owed. Tomorrow I’ll send the accounts with the signatures."
+
+msgid "s.dve_cesty_voziku.jmenovka.vypoved.name"
+msgstr "authorship of the statement about the laundry accident"
+
+msgid "s.dve_cesty_voziku.jmenovka.vypoved.quote"
+msgstr "The woman whose name is on that statement didn’t write it. I’ll tell management tomorrow."
+
+msgid "s.dve_cesty_voziku.jmenovka.first_task"
+msgstr "Find the duplicate symbol in the issue book at the linen counter."
+
+msgid "s.dve_cesty_voziku.jmenovka.known"
+msgstr "The linen issue counter reported the incident. The porter kept a register of people in the building."
+
+msgid "s.dve_cesty_voziku.jmenovka.open"
+msgstr "Who was pushing the tagged trolley when Věra died?"
+
+msgid "s.dve_cesty_voziku.jmenovka.reason"
+msgstr "Former laundry employees are still waiting for compensation. Věra promised to arrange it."
+
+msgid "s.dve_cesty_voziku.jmenovka.relation"
+msgstr "member of staff reporting to the victim"
+
+msgid "s.dve_cesty_voziku.jmenovka.report"
+msgstr "As the laundry was being closed, inspector {victim} found the same personal symbol entered in the issue book in two distant wings. Shortly afterwards she died in the connecting wing."
+
+msgid "s.dve_cesty_voziku.jmenovka.story"
+msgstr "{culprit} took the trolley bearing someone else’s tag and intercepted Věra in the connecting wing. The dispute concerned {dispute}. The issue book identified the tag’s owner. The transfer slip established who actually pushed the trolley."
+
+msgid "s.dve_cesty_voziku.jmenovka.victim_role"
+msgstr "inspector"
+
+msgid "s.dve_cesty_voziku.kola.alibi.0"
+msgstr "Boiler-room recording with a clock on the wall. In the boiler room throughout {window}: {names}."
+
+msgid "s.dve_cesty_voziku.kola.alibi.1"
+msgstr "Switchboard tape of the night meeting. Speaking on the line throughout {window}: {names}."
+
+msgid "s.dve_cesty_voziku.kola.alibi.2"
+msgstr "Sewing-room book signed after every job. Sewing throughout {window}: {names}."
+
+msgid "s.dve_cesty_voziku.kola.consequence"
+msgstr "Antonín’s granddaughter wrote his name back into the memorial book herself."
+
+msgid "s.dve_cesty_voziku.kola.decisive"
+msgstr "The trolley came into the store from elsewhere. Nothing on it identifies its driver. The gate interval and the others’ continuous alibis settle the question."
+
+msgid "s.dve_cesty_voziku.kola.inventura.name"
+msgstr "a shortfall in the linen inventory"
+
+msgid "s.dve_cesty_voziku.kola.inventura.quote"
+msgstr "The shortfall isn’t a counting error. Tomorrow I’ll show who was taking the linen away."
+
+msgid "s.dve_cesty_voziku.kola.pomluva.name"
+msgstr "a false allegation of theft from the store"
+
+msgid "s.dve_cesty_voziku.kola.pomluva.quote"
+msgstr "I’ll clear my name. Tomorrow I’ll bring the records and show who spread that story."
+
+msgid "s.dve_cesty_voziku.kola.first_task"
+msgstr "Collect a sample from the mark on the trolley handle in the connecting wing."
+
+msgid "s.dve_cesty_voziku.kola.known"
+msgstr "The linen counter reported the incident. The store gate kept its own passage log."
+
+msgid "s.dve_cesty_voziku.kola.open"
+msgstr "Was the blood on the handle the attacker’s, or did the trolley bring it from elsewhere?"
+
+msgid "s.dve_cesty_voziku.kola.reason"
+msgstr "Antonín’s granddaughter wants his name restored to the memorial book. It was struck out over an allegation."
+
+msgid "s.dve_cesty_voziku.kola.relation"
+msgstr "long-standing colleague"
+
+msgid "s.dve_cesty_voziku.kola.report"
+msgstr "Stores manager {victim} died during the night stocktake. Beside him was a trolley with green wheels, a type used only by the laundry in this building. There was blood on the handle."
+
+msgid "s.dve_cesty_voziku.kola.story"
+msgstr "{culprit} brought the trolley into the store at the time logged by the gate. The dispute concerned {dispute}. The green wheels pointed to the laundry. They did not identify a person."
+
+msgid "s.dve_cesty_voziku.kola.title"
+msgstr "The Green-Wheeled Trolley"
+
+msgid "s.dve_cesty_voziku.kola.victim_role"
+msgstr "stores manager"
+
+msgid "s.dve_cesty_voziku.kola.window_doc"
+msgstr "Store gate log. The green-wheeled trolley passed only once, during {window}. The porter set the gate clock every shift."
+
+msgid "s.dve_cesty_voziku.pecet.alibi.0"
+msgstr "Goods receiving book. Receiving and signing for parcels throughout {window}: {names}."
+
+msgid "s.dve_cesty_voziku.pecet.card"
+msgstr "a crate with a blue seal"
+
+msgid "s.dve_cesty_voziku.pecet.card_handover"
+msgstr "Second copy of the transfer slip, found inside the crate lining. At 07:05 {owner} handed the crate to {holder} and signed the transfer. The register lacks this entry: that line was cut off the first copy."
+
+msgid "s.dve_cesty_voziku.pecet.card_owner"
+msgstr "Property register: {card} is registered to {owner}. The tag bearing that name is still attached to the crate."
+
+msgid "s.dve_cesty_voziku.pecet.card_use"
+msgstr "A technician’s lighting-test photograph shows someone in the connecting wing talking to Petr, carrying {card} under one arm. The face is in shadow."
+
+msgid "s.dve_cesty_voziku.pecet.consequence"
+msgstr "Petr’s sister opened the crate after the case was solved. It contained letters to the children on the ward. She gave them to the former nurses."
+
+msgid "s.dve_cesty_voziku.pecet.decisive"
+msgstr "The tag named the registered owner, but the crate had changed hands. The second copy of the slip identifies its carrier at the relevant time."
+
+msgid "s.dve_cesty_voziku.pecet.zasilka.name"
+msgstr "a missing consignment of medicine for the children’s ward"
+
+msgid "s.dve_cesty_voziku.pecet.zasilka.quote"
+msgstr "That consignment wasn’t lost. Tomorrow I’ll say who took delivery and signed someone else’s name."
+
+msgid "s.dve_cesty_voziku.pecet.trasa.name"
+msgstr "falsified delivery route logs"
+
+msgid "s.dve_cesty_voziku.pecet.trasa.quote"
+msgstr "Nobody drove those routes. Tomorrow I’ll bring the odometer reading and the signatures."
+
+msgid "s.dve_cesty_voziku.pecet.first_task"
+msgstr "Check the property register at the issue counter. In whose name was the crate registered?"
+
+msgid "s.dve_cesty_voziku.pecet.handover_back"
+msgstr "On the reverse are the initials {initials} and the issue counter stamp, timed 07:05. Courier rules make the recipient responsible until the next person signs."
+
+msgid "s.dve_cesty_voziku.pecet.handover_title"
+msgstr "Transfer slip · second copy"
+
+msgid "s.dve_cesty_voziku.pecet.hints.0"
+msgstr "Was the person named on the crate actually holding it then?"
+
+msgid "s.dve_cesty_voziku.pecet.hints.1"
+msgstr "There is a second handover document besides the register. Look where deliveries were received."
+
+msgid "s.dve_cesty_voziku.pecet.hints.2"
+msgstr "Put the property register, the second copy of the transfer slip and the image from the incident in time order."
+
+msgid "s.dve_cesty_voziku.pecet.known"
+msgstr "The issue counter reported the incident. The porter kept a list of everyone in the wing."
+
+msgid "s.dve_cesty_voziku.pecet.open"
+msgstr "Who had the blue-sealed crate when Petr died?"
+
+msgid "s.dve_cesty_voziku.pecet.reason"
+msgstr "Petr’s sister found the crate in her parents’ attic. The seal is intact. She wants to know who her brother was taking it to that day."
+
+msgid "s.dve_cesty_voziku.pecet.relation"
+msgstr "delivery colleague"
+
+msgid "s.dve_cesty_voziku.pecet.report"
+msgstr "Hospital courier {victim} died in the connecting wing at the end of his morning round. Years later his crate, still bearing its blue seal, reached the archive. The name on the tag had been enough for investigators to single someone out."
+
+msgid "s.dve_cesty_voziku.pecet.story"
+msgstr "{culprit} took the blue-sealed crate and waited for Petr in the connecting wing. The dispute concerned {dispute}. The tag named its owner. Only the line cut from the transfer slip established who carried it then."
+
+msgid "s.dve_cesty_voziku.pecet.title"
+msgstr "The Blue Seal"
+
+msgid "s.dve_cesty_voziku.pecet.victim_role"
+msgstr "hospital courier"
+
+msgid "s.nedelni_vydani.title"
+msgstr "The Sunday Edition"
+
+msgid "s.nedelni_vydani.question"
+msgstr "Who could have known the exact sentence that changed between editions?"
+
+msgid "s.nedelni_vydani.role.0"
+msgstr "typesetter"
+
+msgid "s.nedelni_vydani.role.1"
+msgstr "proofreader"
+
+msgid "s.nedelni_vydani.role.2"
+msgstr "librarian"
+
+msgid "s.nedelni_vydani.role.3"
+msgstr "printer"
+
+msgid "s.nedelni_vydani.role.4"
+msgstr "social worker"
+
+msgid "s.nedelni_vydani.role.5"
+msgstr "patient correspondent"
+
+msgid "s.nedelni_vydani.role.6"
+msgstr "clubroom supervisor"
+
+msgid "s.nedelni_vydani.role.7"
+msgstr "newspaper seller"
+
+msgid "s.nedelni_vydani.room.A"
+msgstr "Print archive"
+
+msgid "s.nedelni_vydani.room.O"
+msgstr "Magazine office"
+
+msgid "s.nedelni_vydani.room.R"
+msgstr "Patients’ clubroom"
+
+msgid "s.nedelni_vydani.room.S"
+msgstr "Patients’ library"
+
+msgid "s.nedelni_vydani.room.T"
+msgstr "Print shop"
+
+msgid "s.nedelni_vydani.room.X"
+msgstr "Management office"
+
+msgid "s.nedelni_vydani.korektura.alibi.0"
+msgstr "Print-shop recording with a sheet counter. Operating the press throughout {window}: {names}."
+
+msgid "s.nedelni_vydani.korektura.alibi.1"
+msgstr "Library attendance book signed after each lending session. Issuing loans throughout {window}: {names}."
+
+msgid "s.nedelni_vydani.korektura.consequence"
+msgstr "The correction appeared six months late. The man concerned read it aloud in the clubroom. People applauded."
+
+msgid "s.nedelni_vydani.korektura.decisive"
+msgstr "The note quotes the second proof exactly. Only a few people handled it, and only one of them lacked a continuous alibi."
+
+msgid "s.nedelni_vydani.korektura.oprava.name"
+msgstr "correcting an old false accusation"
+
+msgid "s.nedelni_vydani.korektura.oprava.quote"
+msgstr "The correction comes out tomorrow. That man stole nothing and I printed the accusation. It’s time to put that right."
+
+msgid "s.nedelni_vydani.korektura.zruseni.name"
+msgstr "management’s closure of the magazine"
+
+msgid "s.nedelni_vydani.korektura.zruseni.quote"
+msgstr "They won’t close the magazine quietly. Tomorrow I’ll print who wants it closed and why."
+
+msgid "s.nedelni_vydani.korektura.distribution"
+msgstr "Proof distribution register. There was one print run of the {edition}. Copies went to {list}. Everyone else saw different wording."
+
+msgid "s.nedelni_vydani.korektura.edition"
+msgstr "second printer’s proof"
+
+msgid "s.nedelni_vydani.korektura.first_task"
+msgstr "Compare the note in the magazine office with the proofs."
+
+msgid "s.nedelni_vydani.korektura.known"
+msgstr "The patients’ clubroom reported the incident. The archive retained the proof distribution register."
+
+msgid "s.nedelni_vydani.korektura.open"
+msgstr "Which version of the sentence does the note quote, and who could have known it?"
+
+msgid "s.nedelni_vydani.korektura.reason"
+msgstr "Years ago the magazine falsely accused a man. He wants to hear the last paragraphs of Jan’s planned correction."
+
+msgid "s.nedelni_vydani.korektura.relation"
+msgstr "long-standing friend"
+
+msgid "s.nedelni_vydani.korektura.report"
+msgstr "Editor {victim} died the evening before the final issue went to press. A note on his desk quoted a line from the editorial. The typesetter rewrote that line three times that day."
+
+msgid "s.nedelni_vydani.korektura.sentence"
+msgstr "The note on the desk quotes the editorial verbatim. On the light table it matches only the {edition}. The first and third versions differ over the words “restore” and “atone”."
+
+msgid "s.nedelni_vydani.korektura.story"
+msgstr "{culprit} wrote the note using a sentence known only from the second proof. The dispute concerned {dispute}. Jan would have printed different wording the next day. That was what gave {culprit_short} away."
+
+msgid "s.nedelni_vydani.korektura.victim_role"
+msgstr "editor of the patients’ magazine"
+
+msgid "s.nedelni_vydani.exemplar.alibi.1"
+msgstr "Recording of an editorial telephone meeting with printers in another town. Speaking throughout {window}: {names}."
+
+msgid "s.nedelni_vydani.exemplar.consequence"
+msgstr "The note about the missing copy was removed from the archive. The former proofreader tore it up himself."
+
+msgid "s.nedelni_vydani.exemplar.decisive"
+msgstr "Two people used a green pen. A continuous recording accounts for one throughout the interval."
+
+msgid "s.nedelni_vydani.exemplar.prispevky.name"
+msgstr "unpaid contributions by patients"
+
+msgid "s.nedelni_vydani.exemplar.prispevky.quote"
+msgstr "Those people wrote for years without pay. Tomorrow management pays them, or I’ll print the story."
+
+msgid "s.nedelni_vydani.exemplar.cenzura.name"
+msgstr "a suppressed article about deaths on the ward"
+
+msgid "s.nedelni_vydani.exemplar.cenzura.quote"
+msgstr "That article is going to run in full. Nobody is cutting it again."
+
+msgid "s.nedelni_vydani.exemplar.first_task"
+msgstr "Find the copy loan register in the print archive."
+
+msgid "s.nedelni_vydani.exemplar.known"
+msgstr "The clubroom reported the incident. The archive recorded loans of individual copies."
+
+msgid "s.nedelni_vydani.exemplar.mark.0"
+msgstr "annotations in green ballpoint"
+
+msgid "s.nedelni_vydani.exemplar.mark.1"
+msgstr "annotations in ordinary pencil"
+
+msgid "s.nedelni_vydani.exemplar.open"
+msgstr "Who wrote the notes on the copy found on the floor?"
+
+msgid "s.nedelni_vydani.exemplar.reason"
+msgstr "The former proofreader wants the archive to withdraw its note blaming him for losing the copy."
+
+msgid "s.nedelni_vydani.exemplar.relation"
+msgstr "former colleague"
+
+msgid "s.nedelni_vydani.exemplar.report"
+msgstr "Editor-in-chief {victim} died in the magazine office. A proof copy with handwritten ballpoint notes lay on the floor. There were two copies, and one came back to the archive in somebody else’s handwriting."
+
+msgid "s.nedelni_vydani.exemplar.story"
+msgstr "{culprit} brought the proof copy into the magazine office and left it on the floor. The dispute concerned {dispute}. The green pen in the margin was an unwitting signature."
+
+msgid "s.nedelni_vydani.exemplar.title"
+msgstr "The Returned Copy"
+
+msgid "s.nedelni_vydani.exemplar.trait_req"
+msgstr "Proof copy from the office floor. Its marginal notes were written by the person holding it at the time of the incident. The entry at the door records that the attacker had it in hand. Type of annotation: {mark}."
+
+msgid "s.nedelni_vydani.exemplar.traits"
+msgstr "Loan register, with a sample of each reader’s proofreading marks: {list}."
+
+msgid "s.nedelni_vydani.exemplar.victim_role"
+msgstr "editor-in-chief"
+
+msgid "s.decoy.navsteva_dokument.clue"
+msgstr "The porter’s lodge recorded {p} at the door of the {place_name} shortly before the attack. This visit was omitted from the statement."
+
+msgid "s.decoy.navsteva_dokument.explain"
+msgstr "Incoming mail register: {p} collected a registered document for the victim at the door and never delivered it. That was why the visit went unmentioned. The document lies unopened in a drawer. The departure stamp predates the relevant interval."
+
+msgid "s.decoy.navsteva_dokument.follow"
+msgstr "I went there for the envelope. I didn’t deliver it and I was ashamed to say so."
+
+msgid "s.decoy.navsteva_blizky.clue"
+msgstr "A corridor entry records {p} leaving the {place_name}. The visit went unreported."
+
+msgid "s.decoy.navsteva_blizky.explain"
+msgstr "Night nurse’s entry: {p} collected a sick relative at the door and took him to his room. The ward admission stamp confirms their departure well before the relevant interval."
+
+msgid "s.decoy.navsteva_blizky.follow"
+msgstr "I was protecting my brother. I didn’t want people knowing he was a patient here."
+
+msgid "s.decoy.krev.clue"
+msgstr "The laboratory profile of the stain at the scene matches the reference card for {p}."
+
+msgid "s.decoy.krev.explain"
+msgstr "Time-stamped afternoon photograph: {p} cut a hand on a metal edge while working and received a dressing. The same stain is already visible in the photograph, hours before the attack."
+
+msgid "s.decoy.krev.follow"
+msgstr "Yes, I bled there. That afternoon, while we were moving things. Ask who dressed the cut."
+
+msgid "s.decoy.vyhruzka.clue"
+msgstr "A letter in the desk is signed “{p}”: “If you come for that thing today, you’ll regret it.”"
+
+msgid "s.decoy.vyhruzka.explain"
+msgstr "The reverse of the letter and a later reply concern a different item with a different inventory number. The dispute was settled at noon. The signed reply reads, “All right, I’ll leave it until Friday.”"
+
+msgid "s.decoy.vyhruzka.follow"
+msgstr "It was a stupid letter, but it was about something else entirely. Read the reply."
+
+msgid "s.plan.kridla"
+msgstr "Two Wings"
+
+msgid "s.plan.okruh"
+msgstr "Closed Circuit"
+
+msgid "s.plan.osovy"
+msgstr "Axial Wing"
+
+msgid "s.plan.stred"
+msgstr "Central Hall"
+
+msgid "s.plan.cekarna"
+msgstr "Glazed Waiting Room"
+
+msgid "s.plan.expedice"
+msgstr "Dispatch Circuit"
+
+msgid "s.plan.kur"
+msgstr "Corridor Behind the Choir Loft"
+
+msgid "s.plan.lode"
+msgstr "Side Aisles"
+
+msgid "s.plan.predavaci"
+msgstr "Transfer Hall"
+
+msgid "s.plan.spojovaci"
+msgstr "Connecting Corridor"
+
+msgid "s.plan.ustredna"
+msgstr "Switchboard Junction"
+
+msgid "s.plan.vystavni"
+msgstr "Exhibition Corridor"
+
+msgid "s.record.0"
+msgstr "Attendance and closure register"
+
+msgid "s.record.1"
+msgstr "The porter personally listed everyone inside when the wing was closed: {names}. Victim: {victim} ({role})."
+
+msgid "s.record.2"
+msgstr "Reverse: “I watched the only entrance the whole time. Nobody else came in or went out before help arrived.” Signed by the porter and stamped by the duty office."
+
+msgid "s.record.3"
+msgstr "Medical examiner’s report"
+
+msgid "s.record.4"
+msgstr "The doctor confirms that {victim} died following an assault. The position of the body, the overturned chair and signs of a struggle establish that the attack took place in the {room}."
+
+msgid "s.record.5"
+msgstr "Note: the victim’s belongings were later found elsewhere. That location does not establish where the attack occurred."
+
+msgid "s.record.6"
+msgstr "Victim’s final recording"
+
+msgid "s.record.7"
+msgstr "Last recording on the victim’s dictaphone: “{quote}”"
+
+msgid "s.record.8"
+msgstr "The cassette label bears that evening’s date and the initials {initials}"
+
+msgid "s.record.10"
+msgstr "read the proof"
+
+msgid "s.record.11"
+msgstr "did not read the proof"
+
+msgid "s.record.12"
+msgstr "Note from the scene"
+
+msgid "s.record.13"
+msgstr "On the reverse is a fingerprint in printing ink. The lettering is printed and deliberately impersonal."
+
+msgid "s.record.14"
+msgstr "Proof distribution register"
+
+msgid "s.record.15"
+msgstr "The copies are numbered and were signed back into the archive. Every copy is accounted for."
+
+msgid "s.record.16"
+msgstr "Image from the time of the attack"
+
+msgid "s.record.17"
+msgstr "Reverse: frame number, laboratory stamp and the note “Developed the morning after the incident. No retouching.”"
+
+msgid "s.record.18"
+msgstr "Clothing of those present"
+
+msgid "s.record.19"
+msgstr "The photographer noted the time: the picture predates the relevant interval. Wardrobe staff confirm that nobody changed afterwards."
+
+msgid "s.record.20"
+msgstr "Witness statement"
+
+msgid "s.record.21"
+msgstr "The witness occupied the marked seat that evening. The chair is still in the same position."
+
+msgid "s.record.22"
+msgstr "Witness’s seat"
+
+msgid "s.record.23"
+msgstr "At eye level in the marked chair, a fabric screen blocks the scene of the attack. Only its top edge and a shadow above it are visible. Neither the face nor the figure can be identified from here."
+
+msgid "s.record.24"
+msgstr "Checked from the witness’s seat. It is impossible to identify a person by name from this position."
+
+msgid "s.record.25"
+msgstr "First patrol log"
+
+msgid "s.record.26"
+msgstr "The patrol added: “We recognised the voice. It was him.” Signed by the constable."
+
+msgid "s.record.27"
+msgstr "Original announcement tape"
+
+msgid "s.record.28"
+msgstr "Reel label: “Closing announcement – morning recording”. The daily programme marks the evening announcement as recorded."
+
+msgid "s.record.29"
+msgstr "Return borrowed tools to the blue… cup… cupboard."
+
+msgid "s.record.30"
+msgstr "Duty office event log"
+
+msgid "s.record.31"
+msgstr "The book is bound and numbered. No pages are missing between entries."
+
+msgid "s.record.32"
+msgstr "Meeting attendance sheet"
+
+msgid "s.record.33"
+msgstr "Each participant signed in their own hand. The chair countersigned the sheet."
+
+msgid "s.record.34"
+msgstr "Image from the incident"
+
+msgid "s.record.35"
+msgstr "The recording runs continuously from a check shot of the empty space until help arrives."
+
+msgid "s.record.36"
+msgstr "Property register"
+
+msgid "s.record.37"
+msgstr "This register was current that morning. Transfers later in the day were entered separately."
+
+msgid "s.record.38"
+msgstr "Handover record"
+
+msgid "s.record.39"
+msgstr "A witness signed the handover record. According to the witness, nobody else took the item afterwards."
+
+msgid "s.record.40"
+msgstr "The doctor and the scene clock place the attack within {window}. A technician checked the clock that day."
+
+msgid "s.record.41"
+msgstr "Time verification record"
+
+msgid "s.record.42"
+msgstr "Clock check: accurate to within one minute. The interval covers the entire recorded incident."
+
+msgid "s.record.43"
+msgstr "Continuous record {number}"
+
+msgid "s.record.44"
+msgstr "The record is uninterrupted. An independent clock check confirms the full interval {window}."
+
+msgid "s.record.45"
+msgstr "Stain on a metal edge"
+
+msgid "s.record.46"
+msgstr "A dried stain on a metal edge near the scene of the attack. A sampling kit is available."
+
+msgid "s.record.47"
+msgstr "Sample labelled A. Collected in the {room}."
+
+msgid "s.record.48"
+msgstr "Finding to investigate"
+
+msgid "s.record.49"
+msgstr "The entry is genuine. Its significance cannot be established from this entry alone."
+
+msgid "s.record.50"
+msgstr "Explanation of the finding"
+
+msgid "s.record.51"
+msgstr "Independent contemporary record signed by someone other than {name}."
+
+msgid "s.record.52"
+msgstr "Stain near the scene"
+
+msgid "s.record.53"
+msgstr "A dried stain on the floor near the scene of the attack. A sampling kit is available."
+
+msgid "s.record.54"
+msgstr "Laboratory terminal"
+
+msgid "s.record.55"
+msgstr "Compare samples and sign the final report."
+
+msgid "s.record.56"
+msgstr "Staff telephone"
+
+msgid "s.record.57"
+msgstr "Contact people who were present and other witnesses."
+
+msgid "s.record.59"
+msgstr "{first} and I argued about what they called “{dispute}”. I won’t pretend otherwise."
+
+msgid "s.record.60"
+msgstr "I was angry about what people called “{dispute}”. But I wouldn’t have done this."
+
+msgid "s.record.63"
+msgstr "Everyone knew what mattered to {first}: {dispute}. I admit I didn’t like it."
+
+msgid "s.record.64"
+msgstr "I was elsewhere at the time and there are records. Ask who saw us."
+
+msgid "s.record.65"
+msgstr "I was alone in the office the whole time. Nobody saw me, but that doesn’t prove anything."
+
+msgid "s.record.66"
+msgstr "I only walked down the corridor and left straight away. That’s all I remember."
+
+msgid "s.record.67"
+msgstr "After all these years I can’t remember exactly where I was. Somewhere between the corridor and the cloakroom."
+
+msgid "s.record.69"
+msgstr "Yes, that’s me in the recording. I couldn’t have been anywhere else at the time. Now you have it on record."
+
+msgid "s.record.70"
+msgstr "That is what I wore. But other people wore it too. Look closely."
+
+msgid "s.record.71"
+msgstr "They’re only clothes. How many people there might have worn them?"
+
+msgid "s.record.72"
+msgstr "Yes, that fits. What do you think it proves?"
+
+msgid "s.record.73"
+msgstr "Yes, I took it. Where I went with it is my business."
+
+msgid "s.record.74"
+msgstr "It was entrusted to me, but I passed it on that morning. The transfer is on record."
+
+msgid "s.record.75"
+msgstr "He saw me? From his seat? Go and sit there and see for yourself."
+
+msgid "s.record.76"
+msgstr "There’s a simple explanation."
+
+msgid "s.record.77"
+msgstr "That dispute had less to do with me than you think."
+
+msgid "s.record.78"
+msgstr "{first} meant it. That’s what everyone was arguing about that evening."
+
+msgid "s.record.79"
+msgstr "I heard it at the time. None of us knew how it would end."
+
+msgid "s.hud.entry"
+msgstr "{level}   /   {room}   /   Case {code}"
+
+msgid "s.ui.victim"
+msgstr "VICTIM"
+
+msgid "s.ui.why"
+msgstr "Why the case was reopened"
+
+msgid "s.ui.question"
+msgstr "Open question: "
+
+msgid "s.ui.similar"
+msgstr "You have seen each available variant at this difficulty. This case resembles a recent one."
+
+msgid "s.ui.report"
+msgstr "DUTY REPORT"
+
+msgid "s.ui.known"
+msgstr "Known at the outset: "
+
+msgid "s.ui.arrive"
+msgstr "Arrival: %s → %s"
+
+msgid "s.ui.play"
+msgstr "▶  Play duty report"
+
+msgid "s.ui.caption"
+msgstr "[Duty report]  "
+
+msgid "s.ui.stop"
+msgstr "[Duty report] End of report."
+
+msgid "s.ui.people"
+msgstr "PEOPLE"
+
+msgid "s.ui.unknown"
+msgstr "No names on file yet. Find the attendance register at reception."
+
+msgid "s.ui.another"
+msgstr "Someone else may have been here."
+
+msgid "s.ui.sus"
+msgstr "Investigating"
+
+msgid "s.ui.rule"
+msgstr "Rule Out"
+
+msgid "s.ui.clear"
+msgstr "Clear Mark"
+
+msgid "s.ui.statement"
+msgstr "WITNESS STATEMENT"
+
+msgid "s.ui.call"
+msgstr "No statement yet. Call the witness on the staff telephone."
+
+msgid "s.ui.about"
+msgstr "Asked about “%s”"
+
+msgid "s.ui.mentions"
+msgstr "MENTIONED IN EVIDENCE"
+
+msgid "s.ui.sample_owner"
+msgstr "Laboratory: the sample matches %s."
+
+msgid "s.ui.timeline"
+msgstr "Recorded events in time order. Decide which entries support one another."
+
+msgid "s.ui.event"
+msgstr "event within this interval"
+
+msgid "s.ui.elsewhere"
+msgstr "elsewhere throughout this interval: "
+
+msgid "s.ui.no_times"
+msgstr "No times recorded. Look for clocks, event logs and recordings."
+
+msgid "s.ui.notes"
+msgstr "MY NOTES"
+
+msgid "s.ui.notes_help"
+msgstr "You can add a note to each piece of evidence."
+
+msgid "s.ui.connections"
+msgstr "CONNECTIONS"
+
+msgid "s.ui.connect_help"
+msgstr "Compare two records. Do they support each other, contradict each other or leave the question open? You can change your decision."
+
+msgid "s.ui.two"
+msgstr "Collect at least two records to compare."
+
+msgid "s.ui.select"
+msgstr "– select a record –"
+
+msgid "s.ui.offered"
+msgstr "Investigator presents “%s”"
+
+msgid "s.ui.lab"
+msgstr "SAMPLE COMPARISON · THREE SIMULATED MARKERS · A MATCH ESTABLISHES SOURCE ONLY"
+
+msgid "s.ui.empty_lab"
+msgstr "NO SAMPLE IN TRAY.\nUse the sampling kit at the scene (E), then bring the sample here."
+
+msgid "s.ui.close_compare"
+msgstr "Close Comparison"
+
+msgid "s.ui.sample"
+msgstr "SAMPLE %s   [ %s | %s | %s ]   %s"
+
+msgid "s.ui.h1"
+msgstr "Who could have been inside that evening?"
+
+msgid "s.ui.h2"
+msgstr "Where exactly did the attack take place?"
+
+msgid "s.ui.h3"
+msgstr "What mattered to the victim that evening?"
+
+msgid "s.ui.h4"
+msgstr "Whose presence elsewhere can you establish for the relevant interval?"
+
+msgid "s.ui.h5"
+msgstr "Are both records referring to the same thing?"
+
+msgid "s.ui.h6"
+msgstr "Whose trace was collected at the scene?"
+
+msgid "s.ui.h7"
+msgstr "Who remains after a continuous record accounts for everyone else?"
+
+msgid "s.result.empty"
+msgstr "You left this question unanswered."
+
+msgid "s.result.valid"
+msgstr "Your attachments establish this answer and rule out the alternatives."
+
+msgid "s.result.blood"
+msgstr "Your answer is correct. The blood match establishes whose sample it is. It does not establish guilt."
+
+msgid "s.result.sources"
+msgstr "Your answer is correct. Naming this person requires two independent sources. Two copies of the same record count as one source."
+
+msgid "s.result.weak"
+msgstr "Your answer is correct, but the attachments alone do not establish it."
+
+msgid "s.result.unanalysed"
+msgstr "The sample from the scene was never analysed."
+
+msgid "s.result.conflict"
+msgstr "Your attachments contradict one another."
+
+msgid "s.result.unknown"
+msgstr "an unidentified outsider"
+
+msgid "s.result.open"
+msgstr "Your attachments leave {count} possibilities open and do little to narrow the field."
+
+msgid "s.result.mismatch"
+msgstr "This evidence alone does not rule out your answer, but it does not fit the other findings."
+
+msgid "s.result.circle"
+msgstr "“{record}” lists everyone who was inside that evening. {person} is absent from the list."
+
+msgid "s.result.place"
+msgstr "“{record}” places the assault elsewhere, in {room}."
+
+msgid "s.result.window"
+msgstr "“{record}” establishes a different interval, {window}."
+
+msgid "s.result.dispute"
+msgstr "“{record}” identifies a different dispute, {dispute}."
+
+msgid "s.result.alibi"
+msgstr "“{record}” places {person} elsewhere throughout {window}. That establishes an alibi."
+
+msgid "s.result.alibi_f"
+msgstr "“{record}” places {person} elsewhere throughout {window}. That establishes an alibi."
+
+msgid "s.result.named"
+msgstr "“{record}” names someone else, {person}."
+
+msgid "s.result.trait"
+msgstr "“{record}” describes a feature that {person} does not have."
+
+msgid "s.result.card"
+msgstr "“{record}” shows someone else held the card at the relevant time."
+
+msgid "s.result.against"
+msgstr "“{record}” contradicts this answer."
+
+msgid "s.result.found"
+msgstr "You found this record."
+
+msgid "s.result.missed"
+msgstr "You missed this record. It was in {room}."
+
+msgid "s.result.support"
+msgstr "supports"
+
+msgid "s.result.against_link"
+msgstr "contradicts"
+
+msgid "s.result.uncertain"
+msgstr "inconclusive"
+
+msgid "s.result.lab_match"
+msgstr "Sample {sample} matches the card for {person}. The match establishes the source. It cannot tell you when or why the sample reached the scene."
+
+msgid "s.result.lab_diff"
+msgstr "Sample {sample} does not match the card for {person}. Different features: {markers}. Try another card."
+
+msgid "s.result.left"
+msgstr "left mark"
+
+msgid "s.result.middle"
+msgstr "middle mark"
+
+msgid "s.result.right"
+msgstr "right mark"
+
+msgid "s.ui.mark."
+msgstr "○ Open"
+
+msgid "s.ui.mark.check"
+msgstr "? Checking"
+
+msgid "s.ui.mark.sus"
+msgstr "? Checking"
+
+msgid "s.ui.mark.out"
+msgstr "✕ Ruled out"

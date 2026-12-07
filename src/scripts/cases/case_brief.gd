@@ -21,6 +21,8 @@ static func relationship(p: Dictionary) -> String:
 
 ## Build a read-only view from recorded fields. Do not infer missing legacy choices.
 static func view(c: Dictionary) -> Dictionary:
+	if Terms.Legacy.supported(c):
+		return Terms.Legacy.brief(c)
 	if c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2]:
 		return c
 	var result := c.duplicate()

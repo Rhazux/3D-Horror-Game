@@ -365,9 +365,8 @@ func run():
 			if one:break
 		if one:break
 	print("DISTRICT WALK PASS ",report_lines.size()," attempts · ",snappedf(distance,.1)," m")
-	game.queue_free()
-	await frames(8)
-	quit()
+	current_scene = game
+	root.get_node("GameState").quit_game()
 
 func fieldwork_route(readings:Dictionary,code:String,title:String) -> bool:
 	var site:int=game.c.site

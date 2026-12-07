@@ -68,3 +68,9 @@ První samostatný anglický hráč a poslechový hodnotitel zatím nebyli k dis
 ## Ukončení načtené staré nemocnice
 
 V samostatné kontrole načetl grafický Godot 4.7.2 na Windows s Vulkanem stejný distribuční PCK a kód N222-AAAAB-A. Po převzetí spisu a vstupu do hratelné nemocnice zavolal test produkční GameState.quit_game(). Proces skončil kódem 0. U samostatného dvouprůchodového výkonového režimu se po uložení výsledků na obou EXE projevil 0xC0000374. Příčina ani oprava tohoto diagnostického ukončení nejsou potvrzené.
+
+## Přejímka opraveného exportu 0.15.1
+
+Herní revize `abd3954931da6b98700b8dffef5773d084cd5c34`. SHA-256 Windows ZIPu `313ddc4a4a6cee6943710f7ce4bd63d81f89470ae105c7398427db4dabb2ef1a`. Opakované dva dvojprůchody historického benchmarku skončily návratovým kódem 0. [Podrobnosti měření](fieldwork-vykon.md#oprava-n222-ve-windows-0151)
+
+Na distribučním PCK prošlo znovu všech 20 kombinací pěti map a čtyř obtížností. Automatizovaný průchod ze služebny až po vlastní obvinění a archiv řídil Godot 4.7.2 bez grafického okna. Každý profil na disku obsahoval jeden uzavřený spis za 4/4 a odměnu 80 kreditů se základní výbavou. Grafické Windows EXE samostatně otevřelo a uložilo všech dvacet stejných kódů a při každém spuštění skončilo kódem 0.

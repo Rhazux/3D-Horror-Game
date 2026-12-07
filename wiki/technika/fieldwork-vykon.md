@@ -149,3 +149,14 @@ Jeden nový proces na adresu. Tři záběry ukazují první otevření a dvě da
 ## Ukončení načtené staré nemocnice
 
 V samostatné kontrole načetl grafický Godot 4.7.2 na Windows s Vulkanem stejný distribuční PCK a kód N222-AAAAB-A. Po převzetí spisu a vstupu do hratelné nemocnice zavolal test produkční GameState.quit_game(). Proces skončil kódem 0. U samostatného dvouprůchodového výkonového režimu se po uložení výsledků na obou EXE projevil 0xC0000374. Příčina ani oprava tohoto diagnostického ukončení nejsou potvrzené.
+
+## Oprava N222 ve Windows 0.15.1
+
+Při přímém otevření historického případu vytvořila služebna sedm uzlů před rozhodnutím o přechodu do nemocnice. Obě kamery, světlo, tělo hráče, dva textové štítky a vrstva HUD zůstaly bez rodiče. Windows při ukončení grafického EXE zjistil poškození haldy (0xC0000374). Regresní test vytvoření a uvolnění samotné služebny zachytil sedm osiřelých uzlů v 0.15 a nulu po opravě. Služebna teď vytváří tyto uzly až při skutečném vstupu.
+
+Dvě spuštění distribuovaného EXE z rozbaleného Windows ZIPu použila čerstvé profily. N222-AAAAB-A běžel na RTX 4060 Laptop s Vulkanem, interně 1920 × 1080, v reálném čase. V obou spuštěních se uložil úplný protokol.
+
+| Spuštění | Snímky prvního průchodu | Snímky zahřátého průchodu | Návratový kód Windows |
+| --- | ---: | ---: | ---: |
+| 1 | 8220 | 7602 | 0 |
+| 2 | 7408 | 7386 | 0 |

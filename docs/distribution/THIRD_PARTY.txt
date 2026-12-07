@@ -14,3 +14,4 @@ Shelved Files district extension
 County map, locations, scenarios, field equipment, portraits and film plates were authored for this project. Blender 5.3 sources are under tools/shelved. In-game stills were captured in Godot 4.7.2. Project licence applies. External reference screenshots are excluded.
 
 Fieldwork 0.15: the five workstations, parish survey image, held originals, field case observations and grip changes were authored for Shelved Files. The Blender workstation generator is tools/shelved/build_workstations.py. Original project licence applies.
+The issued torch and articulated leather grip were built from metre-scale swept meshes in tools/shelved/build_torch_grip.py. The project owns this original model.

@@ -147,6 +147,7 @@ func use_world(id:String) -> bool:
 
 func evidence(id:String,readings:Dictionary) -> bool:
 	if not await use_world(id):return false
+	if game.ui.page=="Collect sample":await choose("Seal and file sample")
 	if game.ui.page=="Witness position":
 		if game.c.version==2:
 			await choose("Look towards the door fitting")

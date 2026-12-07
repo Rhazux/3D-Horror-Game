@@ -29,6 +29,7 @@ var swallow_board_release:=false
 var remapping:=""
 var held_tool:Node3D
 var torch_hand:Node3D
+var thumb_motion:Tween
 var gait_phase:=0.0
 var tool_name:=""
 var transferring:=false
@@ -65,7 +66,9 @@ func _ready() -> void:
 	lamp.position=Vector3(.16,-.16,-.05)
 	torch_hand=preload("res://shelved/field_hands.gd").build(cam,player)
 	lamp.reparent(torch_hand,false)
-	lamp.position=Vector3(-.010,.041,-.267)
+	lamp.position=Vector3(-.010,.041,-.278)
+	lamp.shadow_enabled=true
+	lamp.shadow_bias=.015
 	add_child(office_cam)
 	add_child(hud)
 	for label in [prompt,dot]:
@@ -194,6 +197,16 @@ func survey_witness(view:String) -> void:
 		run.witness_views.face_blocked=true
 	save()
 
+func toggle_torch() -> void:
+	lamp.visible=not lamp.visible
+	GameState.play_2d("flashlight_click",-16)
+	var thumb:=torch_hand.find_child("Thumb_Pad",true,false) as Node3D
+	if thumb:
+		if thumb_motion:thumb_motion.kill()
+		thumb.position.y=-.003
+		thumb_motion=create_tween()
+		thumb_motion.tween_property(thumb,"position:y",0.0,.085)
+
 func pose_torch(inspecting:bool) -> void:
 	if not is_instance_valid(torch_hand):return
 	torch_hand.position=Vector3(.20,-.16,.11) if inspecting else Vector3(.21,-.205,-.31)
@@ -241,11 +254,12 @@ func interact(id: String) -> void:
 		"exit":ui.open("Leave the address")
 		_:
 			if not c.is_empty() and c.records.has(id):
-				if id not in run.found:
-					run.found.append(id)
-					run.unread.append(id)
-					run.collected_at[id]=Time.get_datetime_string_from_system()
-					save()
+				if c.version==2 and id in ["blood","trace"] and id not in run.found:
+					ui.record_id=id
+					ui.in_hand=false
+					ui.open("Collect sample")
+					return
+				file_record(id)
 				if id=="context" and c.site==1:
 					var seat:Vector3=world.targets[id].position
 					office_cam.global_transform=Transform3D(Basis.IDENTITY,Vector3(seat.x,1.18,seat.z))
@@ -257,12 +271,19 @@ func interact(id: String) -> void:
 				ui.reverse=false
 				ui.open("Witness position" if id=="context" and c.site==1 else "Record")
 
+func file_record(id:String) -> void:
+	if run.is_empty() or id in run.found:return
+	run.found.append(id)
+	run.unread.append(id)
+	run.collected_at[id]=Time.get_datetime_string_from_system()
+	save()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not world:return
 	if event is InputEventKey and event.echo:return
 	if held:
 		if ui.in_hand and ui.page=="Record" and event.is_action_pressed("flashlight"):
-			lamp.visible=not lamp.visible
+			toggle_torch()
 			get_viewport().set_input_as_handled()
 			return
 		if is_instance_valid(ui.playback):return
@@ -273,6 +294,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			if ui.in_hand and ui.page=="Record":ui.open_field_journal()
 			elif ui.page in ["Field Manual","Evidence & Suspects"]:ui.back()
+			elif not c.is_empty() and ui.page=="Record":ui.go("Evidence & Suspects")
 			else:ui.go("Field Manual")
 		return
 	if event is InputEventMouseMotion:
@@ -287,7 +309,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		focus_board()
 	elif event.is_action_pressed("interact") and not look.is_empty():interact(look.id)
 	elif event.is_action_pressed("interact") and tool_name!="":ui.chosen_tool=tool_name;ui.open("Tool")
-	elif event.is_action_pressed("flashlight"):lamp.visible=not lamp.visible
+	elif event.is_action_pressed("flashlight"):toggle_torch()
 	elif event.is_action_pressed("ui_cancel"):ui.open("Office menu")
 	else:return
 	get_viewport().set_input_as_handled()
@@ -306,7 +328,19 @@ func _physics_process(delta: float) -> void:
 	if pace>.12:
 		gait_phase=fmod(gait_phase+delta*pace*2.7,TAU)
 	var weight:=0.0 if GameState.calm_motion else clampf(pace/3.1,0,1.35)
-	torch_hand.position=torch_hand.position.lerp(Vector3(.21,-.205,-.31)+Vector3(sin(gait_phase)*.009,cos(2*gait_phase)*.006,0)*weight,1-exp(-delta*12))
+	var normal_pose:=Vector3(.21,-.205,-.31)
+	var from_hand:=cam.to_global(Vector3(.20,-.16,.045))
+	var forward_query:=PhysicsRayQueryParameters3D.create(from_hand,from_hand-cam.global_basis.z*.85,1)
+	var obstacle:=get_world_3d().direct_space_state.intersect_ray(forward_query)
+	var withdraw:=0.0
+	if not obstacle.is_empty():
+		withdraw=clampf((.80-from_hand.distance_to(obstacle.position))/.46,0,1)
+	var goal:=normal_pose.lerp(Vector3(.15,-.21,.065),withdraw)
+	goal+=Vector3(sin(gait_phase)*.009,cos(2*gait_phase)*.006,0)*weight*(1-withdraw)
+	torch_hand.position=torch_hand.position.lerp(goal,1-exp(-delta*17))
+	torch_hand.rotation.x=lerpf(torch_hand.rotation.x,-.74*withdraw,1-exp(-delta*17))
+	var lens_query:=PhysicsRayQueryParameters3D.create(cam.global_position,lamp.global_position,1)
+	lamp.light_energy=3.0 if get_world_3d().direct_space_state.intersect_ray(lens_query).is_empty() else 0.0
 	var query:=PhysicsRayQueryParameters3D.create(cam.global_position,cam.global_position-cam.global_basis.z*3.1,3)
 	var hit:=get_world_3d().direct_space_state.intersect_ray(query)
 	look={}

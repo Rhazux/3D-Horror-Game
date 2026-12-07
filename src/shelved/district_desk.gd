@@ -40,6 +40,7 @@ var rendered:=""
 var playback:Control
 var zoomed:=false
 var in_hand:=false
+var sample_kit:Node3D
 var held_original:Node3D
 var field_bookmark:Dictionary={}
 var lifted_prop:Node3D
@@ -176,12 +177,12 @@ func draw_page() -> void:
 	if in_hand and page=="Record":
 		draw_original()
 		return
-	var shade:=ColorRect.new();shade.color=Color(0.045,.065,.060,.05 if page in ["Planning Board","Witness position"] else .76);shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);add_child(shade)
+	var shade:=ColorRect.new();shade.color=Color(0.045,.065,.060,.05 if page in ["Planning Board","Witness position","Collect sample"] else .76);shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);add_child(shade)
 	var margin:=MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for edge in ["left","right"]:margin.add_theme_constant_override("margin_"+edge,64)
 	for edge in ["top","bottom"]:margin.add_theme_constant_override("margin_"+edge,30)
-	if page in ["Planning Board","Witness position"]:margin.anchor_left=.55 if page=="Planning Board" else .45;margin.add_theme_constant_override("margin_left",12);margin.add_theme_constant_override("margin_right",24)
+	if page in ["Planning Board","Witness position","Collect sample"]:margin.anchor_left=.55 if page=="Planning Board" else .45;margin.add_theme_constant_override("margin_left",12);margin.add_theme_constant_override("margin_right",24)
 	add_child(margin)
 	var sheet:=Paper.panel(Color("#e7e1cd"),Color("#635d4b"),22)
 	margin.add_child(sheet)
@@ -201,6 +202,17 @@ func draw_page() -> void:
 		"Replace active file":
 			text(left,"The current investigation will be filed as unfinished. You can resume that exact attempt from the archive.")
 			button(right,"File the active attempt and depart",func():host.depart(pending))
+		"Collect sample":
+			present_sample_kit()
+			var item:Dictionary=host.c.records[record_id]
+			text(left,item.title,25,"title")
+			text(left,"Collection site · "+str(host.c.rooms[item.room]))
+			text(right,"Prepare the issued envelope and confirm the source on the label.")
+			button(right,"Seal and file sample",func():
+				if record_id not in host.run.found:
+					host.file_record(record_id)
+					GameState.play_2d("sample_seal",-16)
+				in_hand=true;reverse=false;zoomed=false;open("Record"))
 		"Witness position":
 			if str(host.c.code).begins_with("SF2"):
 				text(right,"From the witness’s seat",22,"semi")
@@ -514,7 +526,28 @@ func collected() -> void:
 	text(right,"Select an original to examine its source and reverse.")
 	button(right,"Reopen the opening file",func():go("Opening file"))
 
+func present_sample_kit() -> void:
+	sample_kit=Geo.node(host.cam,Vector3(-.14,-.098,-.44))
+	var grip:=Mats.leather(Color("#49382c"))
+	Geo.cyl(sample_kit,.033,.15,Vector3(-.056,-.065,.044),Mats.pbr("sheet",2.4,false,Color("#344944")),Vector3(32,0,-18),14,.042)
+	Geo.box(sample_kit,Vector3(.069,.048,.075),Vector3(-.029,-.016,.005),grip,Vector3(0,0,-18))
+	if record_id=="blood":
+		Geo.cyl(sample_kit,.020,.10,Vector3(0,.026,0),Mats.clear_glass(),Vector3.ZERO,18)
+		Geo.cyl(sample_kit,.018,.036,Vector3(0,-.006,0),Mats.solid(Color("#633929")),Vector3.ZERO,16)
+		Geo.cyl(sample_kit,.022,.018,Vector3(0,.085,0),Mats.rubber(),Vector3.ZERO,18)
+	else:
+		Geo.box(sample_kit,Vector3(.106,.098,.006),Vector3(0,.033,0),Mats.sheet())
+		Geo.box(sample_kit,Vector3(.053,.038,.003),Vector3(.009,.051,.005),Mats.dark_metal())
+	Geo.box(sample_kit,Vector3(.061,.026,.004),Vector3(0,.012,.022),Mats.sheet())
+	Geo.label(sample_kit,"B-09" if record_id=="blood" else "T-17",Vector3(0,.013,.025),Vector3.ZERO,22,.0007)
+	for i in 3:Geo.cyl(sample_kit,.009,.038,Vector3(-.02+i*.012,-.008,.022),grip,Vector3(0,0,-30),9,.007)
+	for mesh in sample_kit.find_children("*","MeshInstance3D",true,false):mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
 func clear_original() -> void:
+	if is_instance_valid(sample_kit):
+		sample_kit.hide()
+		sample_kit.queue_free()
+		sample_kit=null
 	if is_instance_valid(lifted_prop):
 		lifted_prop.show()
 		lifted_prop=null
@@ -583,7 +616,7 @@ func draw_original() -> void:
 		held_original.adjust_distance(zoomed)
 		distance.text="Lower" if zoomed else "Closer")
 	distance.tooltip_text="Raise or lower the original. Drag the paper to angle it towards the light."
-	button(bar,"Torch",func():host.lamp.visible=not host.lamp.visible)
+	button(bar,"Torch",host.toggle_torch)
 	button(bar,"Read transcript",func():go("Transcript"))
 	button(bar,"Put down",back)
 

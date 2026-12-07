@@ -29,7 +29,7 @@ msgid "menu.quit"
 msgstr "Quit"
 
 msgid "menu.credits.heading"
-msgstr "St. Anne’s Case Files"
+msgstr "Shelved Files"
 
 msgid "menu.credits.design"
 msgstr "Game design and programming"
@@ -65,7 +65,7 @@ msgid "brightness.instruction"
 msgstr "Adjust the brightness until the left symbol disappears\nand the middle symbol is barely visible."
 
 msgid "pavilion.prijem.name"
-msgstr "Admissions Pavilion"
+msgstr "St. Anne’s Hospital · Admissions"
 
 msgid "pavilion.prijem.layout"
 msgstr "A glazed reception counter faces the waiting area. Examination rooms run along both wings."
@@ -98,7 +98,7 @@ msgid "room.prijem.X"
 msgstr "Waiting room"
 
 msgid "pavilion.provoz.name"
-msgstr "Operations Pavilion"
+msgstr "St. Anne’s Hospital · Switchboard"
 
 msgid "pavilion.provoz.layout"
 msgstr "Service corridors connect the telephone exchange, workshop and operations office."
@@ -131,7 +131,7 @@ msgid "room.provoz.X"
 msgstr "Operations office"
 
 msgid "pavilion.zasobovani.name"
-msgstr "Supply Pavilion"
+msgstr "St. Anne’s Hospital · Stores"
 
 msgid "pavilion.zasobovani.layout"
 msgstr "Deliveries pass from goods reception through storage to the issue window."
@@ -164,7 +164,7 @@ msgid "room.zasobovani.X"
 msgstr "Handover hall"
 
 msgid "pavilion.hudba.name"
-msgstr "Music Pavilion"
+msgstr "St. Anne’s Hospital · Music Wing"
 
 msgid "pavilion.hudba.layout"
 msgstr "The chapel and choir loft sit between the side aisles and rehearsal rooms."
@@ -176,7 +176,7 @@ msgid "room.hudba.V"
 msgstr "Staff entrance"
 
 msgid "room.hudba.R"
-msgstr "Pavilion reception"
+msgstr "Hospital reception"
 
 msgid "room.hudba.O"
 msgstr "Rehearsal room"
@@ -257,7 +257,7 @@ msgid "sign.goods"
 msgstr "GOODS IN · STORES ISSUE"
 
 msgid "app.title"
-msgstr "St. Anne’s Case Files"
+msgstr "Shelved Files"
 
 msgid "select.unit"
 msgstr "Cold Case Unit"
@@ -275,7 +275,7 @@ msgid "select.back"
 msgstr "Back"
 
 msgid "select.back_maps"
-msgstr "Back to Pavilions"
+msgstr "Back to addresses"
 
 msgid "select.enter"
 msgstr "Enter Hospital"
@@ -2956,7 +2956,7 @@ msgid "s.posledni_policko.svetlo.alibi.0"
 msgstr "Projection-room loan register. A test screening ran throughout {window}. Signing at the projector: {names}."
 
 msgid "s.posledni_policko.svetlo.alibi.1"
-msgstr "Pavilion switchboard recording. A long call to the catalogue printers covers all of {window}. Taking turns on the line: {names}."
+msgstr "Hospital switchboard recording. A long call to the catalogue printers covers all of {window}. Taking turns on the line: {names}."
 
 msgid "s.posledni_policko.svetlo.consequence"
 msgstr "Marie Lánová displayed her father’s final photograph uncropped. Underneath she wrote, “This is what Dad saw.”"

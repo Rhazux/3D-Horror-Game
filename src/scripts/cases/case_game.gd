@@ -61,7 +61,7 @@ func _ready() -> void:
 	CaseSession.pending_save = {}
 	CaseSession.pending_case = {}
 	if file.c.is_empty():
-		GameState.change_scene("res://scenes/main_menu.tscn")
+		GameState.change_scene("res://scenes/records_office.tscn")
 		return
 	if file.run_id == "":
 		# nový pokus; starší uložená hra bez čísla pokusu navazuje na svůj archivní záznam
@@ -477,7 +477,7 @@ func _on_result_action(act: String) -> void:
 	GameState.reading_case = false
 	if act == "novy":
 		CaseMenu.open_new_on_menu = true
-	GameState.change_scene("res://scenes/main_menu.tscn")
+	GameState.change_scene("res://scenes/records_office.tscn")
 
 
 # ------------------------------------------------------------ interakce se stopami
@@ -767,7 +767,7 @@ func _shelve() -> void:
 	_autosave()
 	report["shelved"] = CaseSession.archive_put(file.to_dict(), "rozpracovaný")
 	if leave_scene:
-		GameState.change_scene("res://scenes/main_menu.tscn")
+		GameState.change_scene("res://scenes/records_office.tscn")
 
 
 func _finished(action: String) -> void:
@@ -777,6 +777,6 @@ func _finished(action: String) -> void:
 	match action:
 		"novy":
 			CaseMenu.open_new_on_menu = true
-			GameState.change_scene("res://scenes/main_menu.tscn")
+			GameState.change_scene("res://scenes/records_office.tscn")
 		_:
-			GameState.change_scene("res://scenes/main_menu.tscn")
+			GameState.change_scene("res://scenes/records_office.tscn")

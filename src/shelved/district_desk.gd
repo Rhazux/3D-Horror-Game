@@ -40,7 +40,8 @@ var rendered:=""
 var playback:Control
 var zoomed:=false
 var in_hand:=false
-var sample_kit:Node3D
+var workbench:Node3D
+var ejecting_tape:=false
 var held_original:Node3D
 var field_bookmark:Dictionary={}
 var lifted_prop:Node3D
@@ -60,6 +61,10 @@ func _gui_input(event:InputEvent) -> void:
 	if is_instance_valid(held_original) and event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
 		original_tilt=(original_tilt+event.relative*.005).clamp(Vector2(-.66,-.48),Vector2(.66,.48))
 		held_original.tilt(original_tilt)
+	if record_id in ["blood","trace"] and host.c.version==2:
+		held_original.support.hide()
+		held_original.position.x=.065
+		make_workbench().sample(record_id,true)
 		accept_event()
 		return
 	if event.is_action_pressed("ui_cancel"):accept_event();back()
@@ -174,18 +179,21 @@ func draw_page() -> void:
 	if rendered!="" and is_instance_valid(lscroll):scrolls[rendered]=[lscroll.scroll_vertical,rscroll.scroll_vertical]
 	for n in get_children():remove_child(n);n.queue_free()
 	clear_original()
+	if page=="Tape transport":
+		draw_transport()
+		return
 	if page=="Witness position":
 		draw_witness_position()
 		return
 	if in_hand and page=="Record":
 		draw_original()
 		return
-	var shade:=ColorRect.new();shade.color=Color(0.045,.065,.060,.05 if page in ["Planning Board","Witness position","Collect sample"] else .76);shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);add_child(shade)
+	var shade:=ColorRect.new();shade.color=Color(0.045,.065,.060,.05 if page in ["Planning Board","Witness position","Collect sample","Equipment Counter","Field kit","Tool"] else .76);shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);add_child(shade)
 	var margin:=MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for edge in ["left","right"]:margin.add_theme_constant_override("margin_"+edge,64)
 	for edge in ["top","bottom"]:margin.add_theme_constant_override("margin_"+edge,30)
-	if page in ["Planning Board","Witness position","Collect sample"]:margin.anchor_left=.55 if page=="Planning Board" else .45;margin.add_theme_constant_override("margin_left",12);margin.add_theme_constant_override("margin_right",24)
+	if page in ["Planning Board","Collect sample","Equipment Counter","Field kit","Tool"]:margin.anchor_left=.55 if page=="Planning Board" else .44;margin.add_theme_constant_override("margin_left",12);margin.add_theme_constant_override("margin_right",24)
 	add_child(margin)
 	var sheet:=Paper.panel(Color("#e7e1cd"),Color("#635d4b"),22)
 	margin.add_child(sheet)
@@ -206,7 +214,7 @@ func draw_page() -> void:
 			text(left,"The current investigation will be filed as unfinished. You can resume that exact attempt from the archive.")
 			button(right,"File the active attempt and depart",func():host.depart(pending))
 		"Collect sample":
-			present_sample_kit()
+			make_workbench().sample(record_id)
 			var item:Dictionary=host.c.records[record_id]
 			text(left,item.title,25,"title")
 			text(left,"Collection site · "+str(host.c.rooms[item.room]))
@@ -253,7 +261,9 @@ func draw_page() -> void:
 				button(right,str(action).replace("_"," ").capitalize()+" · "+host.key_name(action),func():host.remapping=action;notice="Press the new key, or Esc to cancel.";draw_page())
 		"Loading":text(left,Files.addresses()[host.c.site].title,36,"title")
 	if page!="Loading":
-		button(foot,"Back",back)
+		if page in ["Equipment Counter","Field kit"]:
+			button(foot,"Back",func():workbench.close_case(back))
+		else:button(foot,"Back",back)
 		if page in ["Evidence & Suspects","Collected","Final report","Timeline"]:
 			for dest in ["Evidence & Suspects","Collected","Timeline","Final report"]:button(foot,dest,switch_page.bind(dest),dest==page)
 			button(foot,"Manual",func():go("Field Manual"))
@@ -327,8 +337,9 @@ func practice() -> void:
 
 func equipment() -> void:
 	var field:bool=not host.c.is_empty()
+	if page in ["Equipment Counter","Field kit"]:make_workbench().case_view(host.run.packed if field else host.state.packed)
 	text(left,"Issued · every departure",24,"title")
-	picture(left,"res://shelved/art/issued_case.png",160)
+
 	text(left,"Torch · journal · lift envelopes · reference cards · original viewer · portable laboratory")
 	if Career.player_upgraded():text(left,"Owned · AP-2 archive player")
 	if field:
@@ -522,28 +533,43 @@ func collected() -> void:
 	text(right,"Select an original to examine its source and reverse.")
 	button(right,"Reopen the opening file",func():go("Opening file"))
 
-func present_sample_kit() -> void:
-	sample_kit=Geo.node(host.cam,Vector3(-.14,-.098,-.44))
-	var grip:=Mats.leather(Color("#49382c"))
-	Geo.cyl(sample_kit,.033,.15,Vector3(-.056,-.065,.044),Mats.pbr("sheet",2.4,false,Color("#344944")),Vector3(32,0,-18),14,.042)
-	Geo.box(sample_kit,Vector3(.069,.048,.075),Vector3(-.029,-.016,.005),grip,Vector3(0,0,-18))
-	if record_id=="blood":
-		Geo.cyl(sample_kit,.020,.10,Vector3(0,.026,0),Mats.clear_glass(),Vector3.ZERO,18)
-		Geo.cyl(sample_kit,.018,.036,Vector3(0,-.006,0),Mats.solid(Color("#633929")),Vector3.ZERO,16)
-		Geo.cyl(sample_kit,.022,.018,Vector3(0,.085,0),Mats.rubber(),Vector3.ZERO,18)
-	else:
-		Geo.box(sample_kit,Vector3(.106,.098,.006),Vector3(0,.033,0),Mats.sheet())
-		Geo.box(sample_kit,Vector3(.053,.038,.003),Vector3(.009,.051,.005),Mats.dark_metal())
-	Geo.box(sample_kit,Vector3(.061,.026,.004),Vector3(0,.012,.022),Mats.sheet())
-	Geo.label(sample_kit,"B-09" if record_id=="blood" else "T-17",Vector3(0,.013,.025),Vector3.ZERO,22,.0007)
-	for i in 3:Geo.cyl(sample_kit,.009,.038,Vector3(-.02+i*.012,-.008,.022),grip,Vector3(0,0,-30),9,.007)
-	for mesh in sample_kit.find_children("*","MeshInstance3D",true,false):mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+func make_workbench() -> Node3D:
+	workbench=preload("res://shelved/field_workbench.gd").new()
+	host.cam.add_child(workbench)
+	workbench.setup()
+	host.torch_hand.hide()
+	if is_instance_valid(host.held_tool):host.held_tool.hide()
+	return workbench
+
+func file_original() -> void:
+	if is_instance_valid(workbench):
+		if not (record_id in ["blood","trace"]):return
+		workbench.stop();workbench.hide();workbench.queue_free();workbench=null
+	make_workbench().file_sheet(held_original,back)
+
+func begin_tape() -> void:
+	ejecting_tape=false
+	go("Tape transport")
+
+func draw_transport() -> void:
+	rendered=""
+	var strip:=Paper.panel(Color("#e7e1cd"),Color("#635d4b"),10)
+	add_child(strip)
+	strip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	strip.grow_vertical=Control.GROW_DIRECTION_BEGIN
+	var bar:=HBoxContainer.new()
+	strip.add_child(bar)
+	text(bar,"Ejecting cassette" if ejecting_tape else "Loading cassette",21,"semi")
+	button(bar,"Back",back)
+	make_workbench().cassette(record_id,ejecting_tape,back if ejecting_tape else show_deck)
 
 func clear_original() -> void:
-	if is_instance_valid(sample_kit):
-		sample_kit.hide()
-		sample_kit.queue_free()
-		sample_kit=null
+	if is_instance_valid(workbench):
+		workbench.stop()
+		workbench.hide()
+		workbench.queue_free()
+		workbench=null
+	host.torch_hand.show()
 	if is_instance_valid(lifted_prop):
 		lifted_prop.show()
 		lifted_prop=null
@@ -603,6 +629,10 @@ func draw_original() -> void:
 			image=crop
 	held_original.build(r,reverse,zoomed,image)
 	held_original.tilt(original_tilt)
+	if record_id in ["blood","trace"] and host.c.version==2:
+		held_original.support.hide()
+		held_original.position.x=.065
+		make_workbench().sample(record_id,true)
 	var backing:=ColorRect.new()
 	backing.color=Color("#ded8c4")
 	backing.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -632,7 +662,8 @@ func draw_original() -> void:
 	distance.tooltip_text="Raise or lower the original. Drag the paper to angle it towards the light."
 	button(bar,"Torch",host.toggle_torch)
 	button(bar,"Read transcript",func():go("Transcript"))
-	button(bar,"Put down",back)
+	if record_id in ["first","second"]:button(bar,"Load cassette",begin_tape)
+	button(bar,"Put down",file_original)
 
 func document() -> void:
 	mark_side()
@@ -651,7 +682,7 @@ func document() -> void:
 	elif record_id=="cards" and not reverse:
 		for i in 2:
 			picture(right,"res://shelved/art/portrait_%d.png"%i,115);text(right,[host.c.portrait_a,host.c.holding][i],18,"type")
-	if record_id in ["first","second"]:button(right,"Play the original recording",show_deck)
+	if record_id in ["first","second"]:button(right,"Play the original recording",begin_tape)
 	if record_id=="roster":text(right,"New person identified · "+str(host.c.names.size())+" signed entries.")
 	button(left,"Compare with another record",func():citations=[record_id];go("Compare sources"))
 	line(right,"Note on this record",host.run.notes.get(record_id,""),func(s):host.run.notes[record_id]=s;host.save())
@@ -706,35 +737,67 @@ func result() -> void:
 func tool() -> void:
 	var f:Dictionary=host.run
 	text(left,chosen_tool,24,"title")
-	button(left,"Put back in the case",func():host.stow_tool();back())
+	var rig:=make_workbench()
+	button(left,"Put back in the case",func():rig.store_tool(func():host.stow_tool();back()))
 	button(left,"Manual entry",func():host.state.manual=chosen_tool;go("Field Manual"))
 	if chosen_tool=="Light frame":
-		if not Files.includes_all(f.found,["copy","original"]) or host.c.variant!=0 or (host.c.version==2 and host.c.site not in [3,4]):text(right,"File an original photograph and its working print to use the frame.");return
-		var panel:=Control.new();panel.custom_minimum_size=Vector2(400,220);right.add_child(panel)
-		var path:="res://shelved/art/reel_%d.png"%frame_index
-		var original:=TextureRect.new();original.texture=load(path);original.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;original.size=Vector2(400,196);panel.add_child(original)
-		var crop:=TextureRect.new();var atlas:=AtlasTexture.new();atlas.atlas=original.texture;atlas.region=Rect2(0,0,714,450);crop.texture=atlas;crop.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;crop.size=Vector2(310.4,196);crop.position=Vector2(register_x,register_y);crop.modulate.a=opacity;panel.add_child(crop)
+		var images:Array=[]
+		var compatible:bool=Files.includes_all(f.found,["copy","original"]) and host.c.variant==0 and (host.c.version==1 or host.c.site in [3,4])
+		var setting:Dictionary=f.get("light_frame",{})
+		opacity=clampf(float(setting.get("opacity",.55)),0,1)
+		register_x=clampf(float(setting.get("x",0)),-100,100)
+		register_y=clampf(float(setting.get("y",0)),-100,100)
+		var mounted:int=clampi(int(setting.get("frame",0)),0,2)
+		if compatible:
+			var master:Texture2D=load("res://shelved/art/reel_%d.png"%mounted)
+			var crop:=AtlasTexture.new()
+			crop.atlas=master
+			crop.region=Rect2(0,0,714,450)
+			images=[master,crop]
+		rig.compare(f.packed,chosen_tool,[],images)
+		if not compatible:
+			text(right,"File an original photograph and its working print to use the frame.")
+			return
+		rig.registration(opacity,register_x,register_y)
+		text(right,"Mounted originals",22,"semi")
+		text(right,host.c.records.copy.title)
+		text(right,host.c.records.original.title)
+		button(right,"Frame %d · advance"%(418+2*mounted),func():
+			f.light_frame={"frame":(mounted+1)%3,"opacity":opacity,"x":register_x,"y":register_y}
+			host.save();draw_page())
 		for control_name in ["Opacity","Horizontal registration","Vertical registration"]:
 			text(left,control_name,17)
 			var slider:=HSlider.new();slider.min_value=0 if control_name=="Opacity" else -100;slider.max_value=100
 			slider.value=opacity*100 if control_name=="Opacity" else register_x if control_name=="Horizontal registration" else register_y
 			slider.value_changed.connect(func(v):
-				if control_name=="Opacity":opacity=v/100.0;crop.modulate.a=opacity
-				elif control_name=="Horizontal registration":register_x=v;crop.position.x=v
-				else:register_y=v;crop.position.y=v)
+				if control_name=="Opacity":opacity=v/100.0
+				elif control_name=="Horizontal registration":register_x=v
+				else:register_y=v
+				rig.registration(opacity,register_x,register_y)
+				f.light_frame={"frame":mounted,"opacity":opacity,"x":register_x,"y":register_y}
+				host.save())
 			left.add_child(slider)
 	else:
-		if f.found.size()<2:text(right,"Collect two records for comparison.");return
+		if f.found.size()<2:
+			rig.compare(f.packed,chosen_tool,[],[])
+			text(right,"Collect two records for comparison.")
+			return
 		var pair:Array=f.get("folio",[f.found[0],f.found[1]])
+		rig.compare(f.packed,chosen_tool,[host.c.records[pair[0]],host.c.records[pair[1]]],[])
 		for i in 2:
 			var col:=left if i==0 else right
 			var opts:Array=f.found.map(func(id):return host.c.records[id].title)
-			picker(col,opts,host.c.records[pair[i]].title,func(title):pair[i]=f.found[opts.find(title)];f.folio=pair;host.save();draw_page())
+			picker(col,opts,host.c.records[pair[i]].title,func(title):
+				var selected= f.found[opts.find(title)]
+				if selected==pair[1-i]:pair[1-i]=pair[i]
+				pair[i]=selected;f.folio=pair;host.save();draw_page())
 			var doc:Dictionary=host.c.records[pair[i]]
 			text(col,doc.source,17,"type");text(col,doc.front);text(col,doc.back,19,"italic")
 
 
 func show_deck() -> void:
+	if is_instance_valid(playback):return
+	clear_original()
 	var adapter=preload("res://shelved/district_deck.gd").new(host.c,host.run)
 	var deck:=CasePlayer.new()
 	playback=deck
@@ -753,6 +816,6 @@ func show_deck() -> void:
 		host.save()
 		for emitter in host.world.find_children("*","AudioStreamPlayer3D",true,false):
 			if emitter.has_meta("room_volume"):emitter.volume_db=emitter.get_meta("room_volume")
-		deck.queue_free();playback=null;show();draw_page())
+		deck.queue_free();playback=null;ejecting_tape=true;show();draw_page())
 	hide();deck.open_player(record_id)
 	deck.restore_bookmark(host.run.get("deck_marks",{}).get(record_id,[]),record_id)

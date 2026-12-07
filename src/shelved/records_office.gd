@@ -430,6 +430,11 @@ func equip_tool(item:String) -> void:
 	cam.add_child(held_tool)
 	held_tool.position=Vector3(-.22,-.20,-.44)
 	held_tool.rotation_degrees=Vector3(24,-12,7)
+	var supporting_hand:=preload("res://shelved/support_hand.gd").new()
+	held_tool.add_child(supporting_hand)
+	supporting_hand.build(true)
+	supporting_hand.position=Vector3(-.13,-.035,.069)
+	supporting_hand.rotation=Vector3(-.41,.03,-.20)
 	ui.chosen_tool=item
 	ui.go("Tool")
 

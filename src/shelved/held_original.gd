@@ -2,6 +2,7 @@ extends Node3D
 
 var rotation_tween:Tween
 var sheet:=Node3D.new()
+var support:=preload("res://shelved/support_hand.gd").new()
 
 func build(record:Dictionary, reverse:bool, close:bool, image:Texture2D=null) -> void:
 	var paper:=StandardMaterial3D.new()
@@ -32,13 +33,11 @@ func build(record:Dictionary, reverse:bool, close:bool, image:Texture2D=null) ->
 	sheet.rotation.y=PI if reverse else 0.0
 	rotation.z=.024
 	adjust_distance(close)
-	var leather:=Mats.leather(Color("#49382c"))
-	var wrist:=Geo.node(self,Vector3(-.144,-.118,-.012))
-	Geo.cyl(wrist,.030,.12,Vector3(-.021,-.050,.019),Mats.pbr("sheet",2.4,false,Color("#344944")),Vector3(0,0,-18),14,.044)
-	Geo.box(wrist,Vector3(.054,.065,.028),Vector3(-.004,.003,.001),leather,Vector3(0,0,-15))
-	Geo.cyl(wrist,.010,.054,Vector3(.020,.028,.021),leather,Vector3(0,0,-30),12,.008)
-	for digit in 3:
-		Geo.cyl(wrist,.008,.040,Vector3(-.011+digit*.013,.035,-.005),leather,Vector3(15,0,-8),10,.006)
+	add_child(support)
+	support.build(true)
+	support.position=Vector3(-.144,-.118,-.012)
+	support.rotation.z=-.22
+	support.set_grip(.32)
 
 func tilt(angles:Vector2) -> void:
 	rotation.x=-angles.y

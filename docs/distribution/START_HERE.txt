@@ -1,5 +1,5 @@
 Shelved Files
-Windows x64 · 0.15 Fieldwork
+Windows x64 · 0.15.1 Fieldwork
 
 Extract the entire ZIP into one folder and run Shelved-Files.exe. Keep the PCK beside the EXE. The game runs offline.
 

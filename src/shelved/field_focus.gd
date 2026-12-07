@@ -11,4 +11,5 @@ func release_controls() -> void:
 			Input.action_release(action)
 	var office=get_parent()
 	office.swallow_board_release=false
-	office.player.velocity=Vector3.ZERO
+	if is_instance_valid(office.player):
+		office.player.velocity=Vector3.ZERO

@@ -5,12 +5,12 @@ const World=preload("res://shelved/district_world.gd")
 const Desk=preload("res://shelved/district_desk.gd")
 const OldFile=preload("res://scripts/cases/case_file.gd")
 var world: Node3D
-var player:=CharacterBody3D.new()
-var cam:=Camera3D.new()
-var lamp:=SpotLight3D.new()
+var player: CharacterBody3D
+var cam: Camera3D
+var lamp: SpotLight3D
 var ui: Control
-var prompt:=Label.new()
-var dot:=Label.new()
+var prompt: Label
+var dot: Label
 var state: Dictionary
 var run: Dictionary={}
 var c: Dictionary={}
@@ -21,8 +21,8 @@ var held:=false
 var look: Dictionary={}
 var since_save:=0.0
 var last_result: Dictionary={}
-var office_cam:=Camera3D.new()
-var hud:=CanvasLayer.new()
+var office_cam: Camera3D
+var hud: CanvasLayer
 var stepping:=0.0
 var acoustic_room:=-2
 var swallow_board_release:=false
@@ -45,6 +45,7 @@ func _ready() -> void:
 	state=Store.read()
 	configure_inputs()
 	add_to_group("settings_listeners")
+	player = CharacterBody3D.new()
 	player.collision_layer=4
 	player.collision_mask=1
 	var shape:=CapsuleShape3D.new()
@@ -55,9 +56,11 @@ func _ready() -> void:
 	col.position.y=.825
 	player.add_child(col)
 	add_child(player)
+	cam = Camera3D.new()
 	player.add_child(cam)
 	cam.fov=GameState.fov
 	cam.position.y=1.62
+	lamp = SpotLight3D.new()
 	cam.add_child(lamp)
 	lamp.spot_range=14
 	lamp.spot_angle=31
@@ -69,8 +72,12 @@ func _ready() -> void:
 	lamp.position=Vector3(-.010,.041,-.278)
 	lamp.shadow_enabled=true
 	lamp.shadow_bias=.015
+	office_cam = Camera3D.new()
 	add_child(office_cam)
+	hud = CanvasLayer.new()
 	add_child(hud)
+	prompt = Label.new()
+	dot = Label.new()
 	for label in [prompt,dot]:
 		hud.add_child(label)
 		label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER

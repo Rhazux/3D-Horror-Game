@@ -49,6 +49,8 @@ static func run(tree: SceneTree, player: Node3D, stops: Array, label: String, ex
 		p["prim"] += r["prim"]
 		per[r["place"]] = p
 	var size := tree.root.get_visible_rect().size
+	var pixels := DisplayServer.window_get_size()
+	var render_size := tree.root.get_texture().get_size()
 	var txt := "Benchmark %s – %s %s\n" % [label, Time.get_datetime_string_from_system(), extra]
 	txt += "okno %dx%d, renderer %s, GPU %s\n" % [size.x, size.y, RenderingServer.get_current_rendering_method(), RenderingServer.get_video_adapter_name()]
 	txt += "client %dx%d px, render target %dx%d px, 3D scale %.2f, MSAA %d, FPS cap %d\n" % [pixels.x, pixels.y, render_size.x, render_size.y, tree.root.scaling_3d_scale, tree.root.msaa_3d, Engine.max_fps]

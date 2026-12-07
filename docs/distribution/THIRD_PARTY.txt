@@ -9,3 +9,6 @@ Anton. The Anton Project Authors; original design by Vernon Adams. SIL Open Font
 Crimson Text. The Crimson Text Project Authors; designed by Sebastian Kosch. SIL Open Font License 1.1. https://github.com/googlefonts/Crimson
 TeX Gyre Cursor. GUST e-foundry. GUST Font License. https://www.gust.org.pl/projects/e-foundry/tex-gyre
 Full notices accompany this build in Licence/.
+
+Shelved Files district extension
+County map, locations, scenarios, field equipment, portraits and film plates were authored for this project. Blender 5.3 sources are under tools/shelved. In-game stills were captured in Godot 4.7.2. Project licence applies. External reference screenshots are excluded.

@@ -9,6 +9,8 @@ var report_lines:Array=[]
 var selected_site:=-1
 var photo_dir:=""
 var one:=false
+var explicit_seed:=0
+var inspect_site:=false
 var production_pack:=""
 var last_pos:=Vector3.ZERO
 var route_level:=-1
@@ -109,6 +111,11 @@ func nearest_room() -> int:
 func use_world(id:String) -> bool:
 	var from:=nearest_room()
 	var to:int=game.world.target_rooms[id]
+	if id=="latch":
+		var nearest:=INF
+		for i in 5:
+			var d:float=game.world.centres[i].distance_to(game.world.targets.latch.position)
+			if d<nearest:nearest=d;to=i
 	var previous:={from:-1}
 	var queue:=[from]
 	while not queue.is_empty() and not previous.has(to):
@@ -125,6 +132,7 @@ func use_world(id:String) -> bool:
 	var body:Node3D=game.world.targets[id]
 	var aim:=body.global_position
 	var stand:=aim+Vector3(0,0,1.35)
+	if id=="latch":stand=aim+(game.world.centres[to]-Vector3(aim.x,0,aim.z)).normalized()*1.35
 	if id=="exit":stand=aim-Vector3(0,0,1.4)
 	if not await step_to(stand):return false
 	var dir:Vector3=(aim-game.cam.global_position).normalized()
@@ -196,15 +204,38 @@ func investigate(site:int,level:int,explicit_code:="") -> bool:
 	await choose("Take the file")
 	var cinema:bool=site==4 and level==1 and int(game.c.variant)==0
 	var reverse_order:bool=cinema and second_trip
+	if inspect_site:
+		if not await use_world("latch"):return false
+		if game.ui.page!="Service door" or game.world.route_open:return fail("Outside handle open without release")
+		await press("ui_cancel")
+		if not await evidence("blood",readings):return false
+		if not await use_world("context"):return false
+		if site==1:
+			var eye:Vector3=game.office_cam.global_position
+			var ray:=PhysicsRayQueryParameters3D.create(eye,eye-game.office_cam.global_basis.z*8.0,1)
+			var hit:Dictionary=game.get_world_3d().direct_space_state.intersect_ray(ray)
+			if not game.office_cam.current or hit.is_empty() or absf(eye.distance_to(hit.position)-1.855)>.08:return fail("Kneeler sight line")
+			await choose("Enter the observation")
+		await press("journal")
+		if game.ui.page!="Field Manual":return fail("J from record detail")
+		await press("ui_cancel")
+		if game.ui.page!="Record":return fail("Esc to record detail")
+		await press("ui_cancel")
 	if reverse_order:
-		for id in ["trace","original","cards"]:
+		for id in ["trace","original","cards","copy"]:
 			if not await evidence(id,readings):return false
 		if not await use_world("lab"):return false
 		await choose("Light frame")
-		for slider in game.ui.find_children("*","HSlider",true,false):slider.value=34
+		var sliders:Array=game.ui.find_children("*","HSlider",true,false)
+		if sliders.size()!=3:return fail("Two collected frames were not mounted")
+		for i in sliders.size():sliders[i].value=[55,11,-7][i]
+		if not is_equal_approx(game.ui.opacity,.55) or game.ui.register_x!=11 or game.ui.register_y!=-7:return fail("Comparison did not move both layers")
+		print("LIGHT FRAME REGISTERED two collected originals · 55% / +11 / -7")
 		await snap("SPOILER-packed-light-frame")
 		await press("ui_cancel");await press("ui_cancel")
+		await snap("tool-in-hand")
 	for id in ["roster","copy","cue","first"]:
+		if readings.has(id):continue
 		if not await evidence(id,readings):return false
 	await press("journal")
 	if not await count_ok(Files.COUNTS[level],"wide",cinema):return false
@@ -224,7 +255,15 @@ func investigate(site:int,level:int,explicit_code:="") -> bool:
 	await press("ui_cancel")
 	for id in ["trace","cards","original","transfer","letter"]:
 		if not readings.has(id) and not await evidence(id,readings):return false
+	if inspect_site:
+		if not await use_world("latch") or not game.world.route_open:return fail("Service release from counterfoil")
+		print("SITE CHECK release, sample and observation passed ",code)
 	if not await use_world("lab"):return false
+	if inspect_site:
+		var suspects_before:=count_names()
+		await choose("Compare B-09 with the blood reference cards")
+		if game.run.blood_sources.size()!=2 or count_names()!=suspects_before:return fail("Sample sources confused with suspects")
+		print("BLOOD two sample sources; suspect count unchanged")
 	await choose("Compare a lift with a reference card")
 	var holder:String=readings.cards.front.split("Signed comparison card: ")[1].split(" —")[0]
 	for id in ["trace","cards"]:await choose(readings[id].title)
@@ -248,7 +287,10 @@ func investigate(site:int,level:int,explicit_code:="") -> bool:
 		await choose("Use all verified findings")
 		if count_names()!=1:return fail("Restore all failed")
 	if cinema:
-		await choose(holder+"    ·   Why?",game.ui.right);await choose("Circle as My Theory");await snap("SPOILER-one-why");game.ui.back()
+		await choose(holder+"    ·   Why?",game.ui.right)
+		await choose("Pin to this person");await choose("Pin to this person")
+		if game.run.pins[holder].size()!=2 or game.run.pins[holder][0].id!=game.run.pins[holder][1].id or count_names()!=1:return fail("Duplicate personal pins changed proof")
+		await choose("Circle as My Theory");await snap("SPOILER-one-why");game.ui.back()
 		await choose(face,game.ui.right);await choose("Circle as My Theory");game.ui.back()
 		if count_names()!=1 or game.run.history.size()<2:return fail("Personal theory contaminated evidence")
 	if game.run.draft[0]!="":return fail("Auto-filled accusation")
@@ -272,6 +314,7 @@ func investigate(site:int,level:int,explicit_code:="") -> bool:
 	var row=game.ui.left.find_children("*","Button",true,false)[0]
 	row.pressed.emit();await frames()
 	if game.ui.archive_item.code!=code:return fail("Wrong archived attempt")
+	if cinema:await snap("SPOILER-archive")
 	report_lines.append({"code":code,"title":title,"answer":answers,"records":evidence_sets,"distance":distance,"archive":game.ui.archive_item.score})
 	game.free_look()
 	return true
@@ -288,6 +331,8 @@ func run():
 		if arg.begins_with("--level="):route_level=int(arg.substr(8))
 		if arg.begins_with("--capture="):photo_dir=arg.substr(10)
 		if arg=="--one":one=true
+		if arg=="--inspect-site":inspect_site=true
+		if arg.begins_with("--seed="):explicit_seed=int(arg.trim_prefix("--seed="))
 		if arg=="--second-trip":second_trip=true
 	game=load("res://scenes/records_office.tscn").instantiate()
 	root.add_child(game)
@@ -306,7 +351,7 @@ func run():
 		if selected_site>=0 and site!=selected_site:continue
 		for level in 4:
 			if route_level>=0 and level!=route_level:continue
-			var ok=await investigate(site,level,Files.code_for(site,level,0) if one else "")
+			var ok=await investigate(site,level,Files.code_for(site,level,explicit_seed) if one else "")
 			if not ok:quit(1);return
 			print("FILED ",JSON.stringify(report_lines[-1]))
 			if one:break

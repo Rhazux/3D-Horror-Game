@@ -1,3 +1,11 @@
+# Shelved Files
+
+Vývojová větev Windows **0.14 Field Preview** začíná ve služebně okresního archivu. Pět adres, čtyři obtížnosti, fyzická výbava a anglický deník Evidence & Suspects. První spis bez spoilerů má kód `SF1-11-00000`.
+
+[Předání a ověřené průchody](wiki/technika/shelved-files-prejimka.md) · [Anglický návod](docs/distribution/START_HERE.txt) · [Galerie](wiki/grafika-a-zvuk/shelved-files.md) · [Výkon](wiki/technika/shelved-files-vykon.md)
+
+## Původní nemocniční hra
+
 # Odložené spisy
 
 Na větvi 0.13 je pracovní anglický titul **St. Anne’s Case Files**. [Windows beta, výsledky a reprodukce měření](wiki/technika/prejimka-v0-13-beta.md).

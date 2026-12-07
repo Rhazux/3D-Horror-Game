@@ -1,3 +1,7 @@
+# Shelved Files · okresní služebna
+
+[Přejímka nové hry a matice 5 × 4](technika/shelved-files-prejimka.md) · [Měření obou verzí](technika/shelved-files-vykon.md) · [Architektura, výbava a export](systemy/shelved-spisy.md) · [Herní snímky](grafika-a-zvuk/shelved-files.md)
+
 ---
 title: Odložené spisy – wiki projektu
 date: 2026-12-07

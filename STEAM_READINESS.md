@@ -1,3 +1,9 @@
+# Shelved Files · stav ověření
+
+0.14 je vývojový Field Preview pro Windows. První hraní anglicky mluvícího člověka a subjektivní poslech šesti ukázek zůstávají otevřené. Předání proběhlo formou lokálního ZIPu a projektové větve.
+
+[Přejímka](wiki/technika/shelved-files-prejimka.md)
+
 # St. Anne’s Case Files · Steam readiness
 
 This is the Windows 0.13 beta. The owner will decide on the final commercial title. No public Steam demo has been submitted.

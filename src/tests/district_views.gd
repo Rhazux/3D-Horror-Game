@@ -21,7 +21,7 @@ func run():
 	game.ui.open("Equipment Counter");await shot("counter")
 	game.free_look()
 	for i in 5:
-		game.depart(Files.code_for(i,1,0))
+		game.depart(Files.code_for(i,1,0,2))
 		while game.ui.page!="Opening file":await process_frame
 		game.free_look()
 		await shot(Files.addresses()[i].id+"-entry")

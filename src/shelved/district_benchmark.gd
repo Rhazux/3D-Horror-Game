@@ -4,6 +4,7 @@ var game
 var site:=-1
 var target:=""
 var detail:Dictionary={"ui":[],"frames":[]}
+var version:=2
 var native:=false
 var large:=false
 var probe
@@ -23,6 +24,7 @@ func run():
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--site="):site=int(arg.substr(7))
 		if arg.begins_with("--json="):target=arg.substr(7)
+		if arg=="--reference-sf1":version=1
 		if arg=="--native":native=true
 		if arg=="--large":large=true
 	if target=="":get_tree().quit(2);return
@@ -36,7 +38,7 @@ func run():
 	if site>=0:
 		start=Time.get_ticks_usec()
 		var files=load("res://shelved/district_case.gd")
-		game.depart(files.code_for(site,3,0))
+		game.depart(files.code_for(site,3,0,version))
 		while game.ui.page!="Opening file":await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		detail.field_load_ms=(Time.get_ticks_usec()-start)/1000.
@@ -76,6 +78,7 @@ func run():
 		await ui_sample("Submit and archive",game.ui.submit,0)
 		await ui_sample("Return to office",game.office,0)
 		await ui_sample("Open updated archive",game.ui.open.bind("Case Archive"),0)
+	detail.case_version=version
 	detail.renderer=RenderingServer.get_current_rendering_method()
 	detail.gpu=RenderingServer.get_video_adapter_name()
 	detail.window=[get_tree().root.size.x,get_tree().root.size.y];detail.logical=[get_tree().root.get_visible_rect().size.x,get_tree().root.get_visible_rect().size.y]

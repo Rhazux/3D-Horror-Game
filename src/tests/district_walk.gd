@@ -10,6 +10,7 @@ var selected_site:=-1
 var photo_dir:=""
 var one:=false
 var explicit_seed:=0
+var version:=1
 var inspect_site:=false
 var production_pack:=""
 var last_pos:=Vector3.ZERO
@@ -146,7 +147,11 @@ func use_world(id:String) -> bool:
 
 func evidence(id:String,readings:Dictionary) -> bool:
 	if not await use_world(id):return false
-	if game.ui.page=="Witness position":await choose("Enter the observation")
+	if game.ui.page=="Witness position":
+		if game.c.version==2:
+			await choose("Look towards the door fitting")
+			await choose("Look towards the visitor’s position")
+		await choose("Enter the observation")
 	if game.ui.page!="Record":return fail("Record failed to open "+id)
 	var shown:Dictionary=game.c.records[id]
 	readings[id]=shown.duplicate()
@@ -165,7 +170,7 @@ func finding(k:String,ids:Array,minutes:int,name_value:String) -> bool:
 		var spin=game.ui.find_children("*","SpinBox",true,false)[0]
 		spin.value=minutes
 	else:await select_value(name_value)
-	if int(game.c.level)>=2 and k!="contact":
+	if int(game.c.level)>=2 and k!="contact" and not (game.c.version==2 and k=="identity" and game.c.site in [0,1,2]):
 		var reference:String="cue" if k in ["first","second"] else "cards" if "cards" in ids else "transfer"
 		await select_value(game.c.records[reference].title)
 	await choose("Verify against the selected records")
@@ -202,6 +207,7 @@ func investigate(site:int,level:int,explicit_code:="") -> bool:
 	var title:String=game.c.story.title
 	print("WALK start ",code," ",game.c.story.title)
 	await choose("Take the file")
+	if game.c.version==2:return await fieldwork_route(readings,code,title)
 	var cinema:bool=site==4 and level==1 and int(game.c.variant)==0
 	var reverse_order:bool=cinema and second_trip
 	if inspect_site:
@@ -217,7 +223,7 @@ func investigate(site:int,level:int,explicit_code:="") -> bool:
 			if not game.office_cam.current or hit.is_empty() or absf(eye.distance_to(hit.position)-1.855)>.08:return fail("Kneeler sight line")
 			await choose("Enter the observation")
 		await press("journal")
-		if game.ui.page!="Field Manual":return fail("J from record detail")
+		if game.ui.page!="Evidence & Suspects":return fail("J from record detail")
 		await press("ui_cancel")
 		if game.ui.page!="Record":return fail("Esc to record detail")
 		await press("ui_cancel")
@@ -331,6 +337,7 @@ func run():
 		if arg.begins_with("--level="):route_level=int(arg.substr(8))
 		if arg.begins_with("--capture="):photo_dir=arg.substr(10)
 		if arg=="--one":one=true
+		if arg=="--fieldwork":version=2
 		if arg=="--inspect-site":inspect_site=true
 		if arg.begins_with("--seed="):explicit_seed=int(arg.trim_prefix("--seed="))
 		if arg=="--second-trip":second_trip=true
@@ -351,7 +358,7 @@ func run():
 		if selected_site>=0 and site!=selected_site:continue
 		for level in 4:
 			if route_level>=0 and level!=route_level:continue
-			var ok=await investigate(site,level,Files.code_for(site,level,explicit_seed) if one else "")
+			var ok=await investigate(site,level,Files.code_for(site,level,explicit_seed,version) if one else "")
 			if not ok:quit(1);return
 			print("FILED ",JSON.stringify(report_lines[-1]))
 			if one:break
@@ -360,3 +367,108 @@ func run():
 	game.queue_free()
 	await frames(8)
 	quit()
+
+func fieldwork_route(readings:Dictionary,code:String,title:String) -> bool:
+	var site:int=game.c.site
+	var backwards:bool=int(code.right(5))%2==1
+	var ids:Array=["roster","copy","cue","first","second","transfer","cards","original","context","period","letter"]
+	if site==4:ids.erase("period")
+	if backwards:ids.reverse()
+	if backwards and site in [1,2]:
+		ids.erase("period" if site==1 else "transfer")
+		ids.push_front("alternate")
+	for id in ids:
+		if not await evidence(id,readings):return false
+	var copy:String=readings.copy.front
+	var window:String
+	# Recover both interval endpoints from records filed by this investigator.
+	var times:=RegEx.new()
+	times.compile("[0-9]{2}:[0-9]{2}–[0-9]{2}:[0-9]{2}")
+	var clock_match:=times.search(readings.cue.back)
+	if not clock_match:return fail("No public interval")
+	window=clock_match.get_string()
+	var local_sources:Array
+	var personal:String=""
+	var reading:String
+	var statement:String
+	var who:String
+	var place:String
+	var identity_links:Array
+	var alternate:String="alternate" if backwards and site in [1,2] else ("period" if site==1 else "transfer")
+	match site:
+		0:
+			reading=readings.context.front.split("EXT ")[1].get_slice(".",0)
+			personal=readings.transfer.front.split("Issued again to ")[1].get_slice(" at ",0)
+			who=personal;local_sources=["context","period","transfer"];statement="The recorded key holder"
+			identity_links=local_sources+["copy"]
+			place=copy.split("in the ")[1].get_slice(".",0)
+		1:
+			var date:=RegEx.new();date.compile("[0-9]{2}/[0-9]{2}/[0-9]{4}")
+			reading=date.search(readings[alternate].back).get_string()
+			statement="Door movement and a face" if readings[alternate].back.contains("30/03/1967") else "Door movement only";local_sources=["transfer","context",alternate]
+			who=readings.cards.front.split(" to ")[-1].get_slice(" before inventory",0)
+			identity_links=["original","cards"]
+			var mapping:String=readings[alternate].front
+			for room in game.c.rooms:
+				if mapping.contains(str(room)+" door"):place=room
+		2:
+			reading=readings.context.front.split("Consignment ")[1].get_slice(".",0)
+			personal=readings.transfer.front.split("Signed out next by ")[1].get_slice(" before",0) if alternate=="transfer" else readings.alternate.front.split("named carrier ")[1].get_slice(" remained",0)
+			who=personal;statement="The last signed carrier";local_sources=["context","period",alternate]
+			identity_links=local_sources+["original"]
+			place=copy.split("in the ")[1].get_slice(".",0)
+		3:
+			var gauge:String=readings.period.front.split("trough at ")[1].left(5)
+			var master:String=readings.context.front.split("stamped ")[1].left(5)
+			reading=str(time_of(gauge)-time_of(master));statement="The two peaks and long trough";local_sources=["context","period"]
+		4:
+			reading=readings.context.front.split("numbered ")[1].replace(",","").replace(".","")
+			var frame_numbers:=reading.split(" ");reading=frame_numbers[0]+"-"+frame_numbers[-1]
+			statement="Brass latch and split sill";local_sources=["context","copy","original"]
+	if site in [3,4]:
+		if readings.original.front.contains("glazing"):
+			who=readings.cards.front.split("Portrait A: ")[1].get_slice(",",0)
+			identity_links=["copy","original","cards"]
+		else:
+			who=readings.transfer.front.split("Issued again to ")[1].get_slice(" at ",0)
+			identity_links=["copy","original","transfer"]
+		place=copy.split("in the ")[1].get_slice(".",0)
+	await press("journal")
+	await choose("Compare collected sources")
+	await select_value(Files.Fieldwork.method(game.c))
+	for id in local_sources:await choose(readings[id].title)
+	var field:LineEdit=game.ui.right.get_children().filter(func(n):return n is LineEdit)[0]
+	field.text="unverified";field.text_changed.emit(field.text)
+	await select_value(statement)
+	if personal!="":await select_value(personal)
+	await choose("Verify against the selected records")
+	if game.run.verified.has("local"):return fail("Wrong reading accepted")
+	field=game.ui.right.get_children().filter(func(n):return n is LineEdit)[0]
+	field.text=reading;field.text_changed.emit(reading)
+	await choose("Verify against the selected records")
+	if not game.run.verified.has("local"):return fail("Local observation "+reading+" / "+str(game.ui.page))
+	if site in [1,2] and not game.run.verified.local.excluded.is_empty():return fail("Observation wrongly excludes a suspect")
+	if not await finding("identity",identity_links,0,who):return fail("Independent identity "+who)
+	var motive:String=readings.letter.back.split("recorded was ")[1].trim_suffix(".")
+	var answers:=[who,place,window,motive]
+	var attachments:Array=[identity_links.duplicate(),["copy"],["copy","cue"],["letter"]]
+	var slot:int=[0,1,0,2,0][site]
+	for id in local_sources:
+		if id not in attachments[slot]:attachments[slot].append(id)
+	await choose("Final report")
+	for i in 4:
+		await choose(Files.QUESTIONS[i],game.ui.left)
+		if not await select_value(answers[i]):return false
+		for id in attachments[i]:await choose(readings[id].title,game.ui.right)
+	await press("ui_cancel")
+	if not await use_world("exit"):return false
+	await choose("Submit report and leave");await choose("Submit my report")
+	if game.last_result.get("score",-1)!=4:return fail("Filed "+str(game.last_result))
+	await choose("Return to records office")
+	await press("planning_board");await choose("Case Archive")
+	var row=game.ui.left.find_children("*","Button",true,false)[0]
+	await choose(row.text,game.ui.left)
+	if game.ui.archive_item.code!=code or game.ui.archive_item.score!=4:return fail("Missing filed attempt")
+	report_lines.append({"code":code,"title":title,"answer":answers,"records":attachments,"distance":distance,"archive":4,"credits":game.state.credits,"packed":game.ui.archive_item.packed})
+	game.free_look()
+	return true

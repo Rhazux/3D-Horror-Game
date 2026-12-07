@@ -28,6 +28,8 @@ var acoustic_room:=-2
 var swallow_board_release:=false
 var remapping:=""
 var held_tool:Node3D
+var torch_hand:Node3D
+var gait_phase:=0.0
 var tool_name:=""
 var transferring:=false
 var boot_time:=Time.get_ticks_usec()
@@ -35,7 +37,7 @@ var boot_time:=Time.get_ticks_usec()
 func _ready() -> void:
 	get_tree().paused=false
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--case-code=") and not arg.begins_with("--case-code=SF1"):
+		if arg.begins_with("--case-code=") and Files.decode(arg.trim_prefix("--case-code=")).is_empty():
 			GameState.change_scene.call_deferred("res://scenes/case_game.tscn")
 			return
 	Career.reconcile()
@@ -61,7 +63,9 @@ func _ready() -> void:
 	lamp.light_energy=3.0
 	lamp.light_color=Color("#fff0cb")
 	lamp.position=Vector3(.16,-.16,-.05)
-	preload("res://shelved/field_hands.gd").build(cam,player)
+	torch_hand=preload("res://shelved/field_hands.gd").build(cam,player)
+	lamp.reparent(torch_hand,false)
+	lamp.position=Vector3(-.010,.041,-.267)
 	add_child(office_cam)
 	add_child(hud)
 	for label in [prompt,dot]:
@@ -82,7 +86,7 @@ func _ready() -> void:
 	ui.hide()
 	office()
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--case-code=SF1"): prepare_code(arg.trim_prefix("--case-code="))
+		if arg.begins_with("--case-code=") and not Files.decode(arg.trim_prefix("--case-code=")).is_empty(): prepare_code(arg.trim_prefix("--case-code="))
 	GameState.set_fade(0)
 	if "--district-benchmark" in OS.get_cmdline_user_args():
 		var driver=load("res://shelved/district_benchmark.gd").new()
@@ -175,7 +179,32 @@ func focus_board() -> void:
 	office_cam.current=true
 	ui.open("Planning Board")
 
+func survey_witness(view:String) -> void:
+	var seat:Vector3=world.targets.context.position
+	var eye:=Vector3(seat.x,1.18,seat.z)
+	var at:=Vector3(seat.x,2.50 if view=="latch" else 1.59,seat.z-3.32)
+	office_cam.look_at_from_position(eye,at,Vector3.UP)
+	office_cam.current=true
+	var query:=PhysicsRayQueryParameters3D.create(eye,at,1)
+	var hit:=get_world_3d().direct_space_state.intersect_ray(query)
+	if not run.has("witness_views"):run.witness_views={}
+	if view=="latch" and hit.is_empty():
+		run.witness_views.latch_visible=true
+	elif view=="face" and not hit.is_empty() and hit.collider.has_meta("witness_screen"):
+		run.witness_views.face_blocked=true
+	save()
+
+func pose_torch(inspecting:bool) -> void:
+	if not is_instance_valid(torch_hand):return
+	torch_hand.position=Vector3(.20,-.16,.11) if inspecting else Vector3(.21,-.205,-.31)
+	torch_hand.rotation=Vector3(.30,.39,0) if inspecting else Vector3.ZERO
+	lamp.light_energy=.065 if inspecting else 3.0
+	if is_instance_valid(held_tool):held_tool.visible=not inspecting
+
 func free_look() -> void:
+	ui.clear_original()
+	ui.field_bookmark.clear()
+	ui.in_hand=false
 	ui.hide()
 	ui.stack.clear()
 	held=false
@@ -200,7 +229,9 @@ func interact(id: String) -> void:
 				ui.notice="The outside handle is locked. The numbered service release is kept with the issue and return counterfoils. The main passage remains open."
 				ui.open("Service door")
 		"board":focus_board()
-		"kit","lab":ui.open("Equipment Counter" if c.is_empty() else "Field kit")
+		"kit","lab":
+			GameState.play_2d("door_unlock",-21)
+			ui.open("Equipment Counter" if c.is_empty() else "Field kit")
 		"practice":ui.open("Reference Desk")
 		"archive":ui.open("Case Archive")
 		"folder":
@@ -219,6 +250,9 @@ func interact(id: String) -> void:
 					var seat:Vector3=world.targets[id].position
 					office_cam.global_transform=Transform3D(Basis.IDENTITY,Vector3(seat.x,1.18,seat.z))
 					office_cam.current=true
+				ui.in_hand=id!="context" or c.site!=1
+				ui.zoomed=false
+				ui.original_tilt=Vector2.ZERO
 				ui.record_id=id
 				ui.reverse=false
 				ui.open("Witness position" if id=="context" and c.site==1 else "Record")
@@ -227,13 +261,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not world:return
 	if event is InputEventKey and event.echo:return
 	if held:
+		if ui.in_hand and ui.page=="Record" and event.is_action_pressed("flashlight"):
+			lamp.visible=not lamp.visible
+			get_viewport().set_input_as_handled()
+			return
 		if is_instance_valid(ui.playback):return
 		if event.is_action_pressed("ui_cancel"):
 			get_viewport().set_input_as_handled()
 			ui.back()
 		elif event.is_action_pressed("journal") and not get_viewport().gui_get_focus_owner() is LineEdit and not get_viewport().gui_get_focus_owner() is TextEdit:
 			get_viewport().set_input_as_handled()
-			if ui.page in ["Field Manual","Evidence & Suspects"]:ui.back()
+			if ui.in_hand and ui.page=="Record":ui.open_field_journal()
+			elif ui.page in ["Field Manual","Evidence & Suspects"]:ui.back()
 			else:ui.go("Field Manual")
 		return
 	if event is InputEventMouseMotion:
@@ -263,6 +302,11 @@ func _physics_process(delta: float) -> void:
 	var v:=player.transform.basis*Vector3(motion.x,0,motion.y)*(4.7 if Input.is_action_pressed("sprint") else 3.1)
 	player.velocity=Vector3(v.x,player.velocity.y-15*delta,v.z)
 	player.move_and_slide()
+	var pace:=Vector2(player.velocity.x,player.velocity.z).length()
+	if pace>.12:
+		gait_phase=fmod(gait_phase+delta*pace*2.7,TAU)
+	var weight:=0.0 if GameState.calm_motion else clampf(pace/3.1,0,1.35)
+	torch_hand.position=torch_hand.position.lerp(Vector3(.21,-.205,-.31)+Vector3(sin(gait_phase)*.009,cos(2*gait_phase)*.006,0)*weight,1-exp(-delta*12))
 	var query:=PhysicsRayQueryParameters3D.create(cam.global_position,cam.global_position-cam.global_basis.z*3.1,3)
 	var hit:=get_world_3d().direct_space_state.intersect_ray(query)
 	look={}
@@ -270,7 +314,11 @@ func _physics_process(delta: float) -> void:
 	prompt.text=key_name("interact")+"  "+str(look.title) if look else (key_name("planning_board")+"   Planning Board     ·     "+key_name("journal")+"   Field Manual" if c.is_empty() else key_name("interact")+"   "+tool_name if tool_name!="" else "")
 	if motion.length()>.1:
 		stepping+=delta
-		if stepping>.52:stepping=0;GameState.play_2d("step_1",-18)
+		if stepping>.52:
+			stepping=0
+			var wood:bool=not c.is_empty() and c.site in [1,4]
+			var sample:="step_%d" if wood else "step_t_%d"
+			GameState.play_2d(sample%randi_range(1,4),-18,randf_range(.83,.94) if wood else randf_range(.94,1.05))
 	var nearest:=0
 	for i in world.centres.size():
 		if player.position.distance_squared_to(world.centres[i])<player.position.distance_squared_to(world.centres[nearest]):nearest=i

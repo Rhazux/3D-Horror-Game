@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Fieldwork=preload("res://shelved/district_fieldwork.gd")
 const NAMES = ["Ada Shaw","Ben Ford","May Cole","Leo Price","Ruth Dale","Tom Reed","Nora Bell","Ellis Ward","Vera Lowe","James West","Ethel Stone","Clive Nash","Dora Miles","Frank Scott","Anne Leigh","Eric Wells","Grace Todd","Jack Snow","Mary Blake","Owen Hart"]
 const COUNTS = [6,8,12,20]
 const CLOCKS = ["20:32–20:34","21:14–21:16","22:06–22:08"]
@@ -11,16 +12,16 @@ static func addresses() -> Array:
 		places = JSON.parse_string(FileAccess.get_file_as_string("res://shelved/addresses.json"))
 	return places
 
-static func code_for(site: int, level: int, seed_value: int) -> String:
-	return "SF1-%d%d-%05d" % [site+1,level+1,seed_value]
+static func code_for(site: int, level: int, seed_value: int, version:=1) -> String:
+	return "SF%d-%d%d-%05d" % [version,site+1,level+1,seed_value]
 
 static func decode(code: String) -> Array:
 	var parts := code.strip_edges().to_upper().split("-")
-	if parts.size()!=3 or parts[0]!="SF1" or parts[1].length()!=2 or parts[2].length()!=5 or not parts[2].is_valid_int(): return []
+	if parts.size()!=3 or parts[0] not in ["SF1","SF2"] or parts[1].length()!=2 or parts[2].length()!=5 or not parts[2].is_valid_int(): return []
 	var site := int(parts[1][0])-1
 	var level := int(parts[1][1])-1
 	var seed_value := int(parts[2])
-	if site<0 or site>=5 or level<0 or level>=4 or seed_value<0 or code_for(site,level,seed_value)!=code.strip_edges().to_upper(): return []
+	if site<0 or site>=5 or level<0 or level>=4 or seed_value<0 or code_for(site,level,seed_value,int(parts[0].right(1)))!=code.strip_edges().to_upper(): return []
 	return [site,level,seed_value]
 
 static func clock_label(minutes: int) -> String:
@@ -100,7 +101,10 @@ static func make(code: String) -> Dictionary:
 	records.original.actor_feature="round spectacles / left part" if variant==0 else seal
 	records.original.pictured_role="single person performing assault"
 	records.transfer.holdings=[{"token":seal,"wearer":holder,"from":start-18,"until":start-8},{"token":seal,"wearer":face,"from":start-5,"until":start+7}]
-	return {"code":code,"version":1,"site":site,"level":level,"variant":variant,"story":story,"rooms":rooms,"names":names,"records":records,"groups":[group_one,group_two],"offset":fast,"interval":interval,"left":left,"right":right,"holding":holder,"portrait_a":face,"token":seal}
+	var case_file:={"code":code,"version":1,"site":site,"level":level,"variant":variant,"story":story,"rooms":rooms,"names":names,"records":records,"groups":[group_one,group_two],"offset":fast,"interval":interval,"left":left,"right":right,"holding":holder,"portrait_a":face,"token":seal}
+
+	if code.to_upper().begins_with("SF2-"):Fieldwork.develop(case_file,seed_value)
+	return case_file
 
 static func record(title: String, source: String, front: String, back: String, room: int, origin: String) -> Dictionary:
 	return {"title":title,"source":source,"front":front,"back":back,"room":room,"origin":origin}
@@ -123,6 +127,9 @@ static func needs(kind: String, variant: int) -> Array:
 # A finding is created only from the displayed sources cited by the player.
 # The list view below reads exclusively the established findings in the attempt.
 static func establish(c: Dictionary, run: Dictionary, kind: String, chosen: Array, offset: int, named: String) -> String:
+	if c.version==2 and kind=="identity":
+		if c.site in [0,1,2]:return Fieldwork.identify(c,run,chosen,named)
+		if c.site==4 and not run.verified.has("local"):return "Register the two images at fixed points before identifying the person."
 	var req:=needs(kind,c.variant)
 	if req.is_empty() or not includes_all(run.found,chosen) or not includes_all(chosen,req): return "Source or context not established."
 	var excluded: Array=[]
@@ -172,7 +179,7 @@ static func reasons(run: Dictionary, person: String) -> Array:
 	var out: Array=[]
 	for kind in run.verified:
 		var finding: Dictionary=run.verified[kind]
-		if run.active.get(kind,false) and person in finding.excluded: out.append(finding)
+		if run.active.get(kind,false) and (person in finding.excluded or (finding.has("person") and kind=="identity" and finding.person!=person)): out.append(finding)
 	return out
 
 static func known(c: Dictionary, run: Dictionary) -> Array:
@@ -183,6 +190,17 @@ static func known(c: Dictionary, run: Dictionary) -> Array:
 static func verdict(c: Dictionary, run: Dictionary) -> Dictionary:
 	var answers=[c.portrait_a,c.rooms[2],c.interval,c.story.motive]
 	var required=[needs("identity",c.variant),["copy"],["copy","cue"],["letter"]]
+	var observation_slot:=-1
+	if c.version==2:
+		if c.site in [0,1,2]:
+			var fallback:Array=[["context","period","transfer","copy"],["original","cards"],["context","period","transfer","original"]][c.site]
+			required[0]=run.verified.get("identity",{}).get("sources",fallback)
+		observation_slot=[0,1,0,2,0][c.site]
+		if c.site==1:required[1]=["copy"]
+		var local_fallback:Array=[["context","period","transfer"],["transfer","context","period"],["context","period","transfer"],["context","period"],["context","copy","original"]][c.site]
+		if c.site==3:required[2]=["copy"]
+		for id in run.verified.get("local",{}).get("sources",local_fallback):
+			if id not in required[observation_slot]:required[observation_slot].append(id)
 	var rows: Array=[]
 	var score:=0
 	for i in 4:
@@ -190,8 +208,19 @@ static func verdict(c: Dictionary, run: Dictionary) -> Dictionary:
 		var citations: Array=run.links[i]
 		var missing: Array=required[i].filter(func(id):return id not in citations)
 		var proof: bool=missing.is_empty() and includes_all(run.found,citations)
+		if i==observation_slot:proof=proof and run.verified.has("local")
 		if i==0: proof=proof and run.verified.has("identity")
 		var state:="Unanswered" if supplied=="" else ("Incorrect" if supplied!=answers[i] else ("Supported" if proof else "Correct, insufficient support"))
 		if state=="Supported": score+=1
-		rows.append({"question":QUESTIONS[i],"answer":supplied,"correct":answers[i],"state":state,"citations":citations.duplicate(),"explanation":required[i].map(func(id):return {"title":c.records[id].title,"text":c.records[id].front,"discovered":id in run.found,"attached":id in citations})})
+		var assessment:String
+		if supplied=="":assessment="No answer was submitted."
+		elif not missing.is_empty():assessment="The submitted attachments leave a gap. Review the sources below."
+		elif supplied!=answers[i]:assessment="The submitted answer conflicts with the cited public record."
+		elif not proof:assessment="The answer is plausible, but its supporting comparison was not established."
+		else:assessment="The cited records support this answer."
+		if i==observation_slot and run.verified.has("local"):assessment+=" "+str(run.verified.local.text)
+		var attached:Array=[]
+		for id in citations:
+			if c.records.has(id):attached.append({"title":c.records[id].title,"required":id in required[i]})
+		rows.append({"assessment":assessment,"submitted":attached,"question":QUESTIONS[i],"answer":supplied,"correct":answers[i],"state":state,"citations":citations.duplicate(),"explanation":required[i].map(func(id):return {"title":c.records[id].title,"text":c.records[id].front+" "+c.records[id].back,"discovered":id in run.found,"attached":id in citations})})
 	return {"run":run.run,"code":c.code,"score":score,"rows":rows,"packed":run.packed.duplicate(),"history":run.history.duplicate(),"notes":run.notes.duplicate(),"citations":run.links.duplicate(),"date":Time.get_datetime_string_from_system()}

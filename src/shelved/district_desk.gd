@@ -39,6 +39,11 @@ var scrolls:Dictionary={}
 var rendered:=""
 var playback:Control
 var zoomed:=false
+var in_hand:=false
+var held_original:Node3D
+var field_bookmark:Dictionary={}
+var lifted_prop:Node3D
+var original_tilt:=Vector2.ZERO
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -46,6 +51,16 @@ func _ready() -> void:
 	manual_data=JSON.parse_string(FileAccess.get_file_as_string("res://shelved/manual.json"))
 
 func _gui_input(event:InputEvent) -> void:
+	if is_instance_valid(held_original) and event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+		zoomed=event.button_index==MOUSE_BUTTON_WHEEL_UP
+		held_original.adjust_distance(zoomed)
+		accept_event()
+		return
+	if is_instance_valid(held_original) and event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+		original_tilt=(original_tilt+event.relative*.005).clamp(Vector2(-.66,-.48),Vector2(.66,.48))
+		held_original.tilt(original_tilt)
+		accept_event()
+		return
 	if event.is_action_pressed("ui_cancel"):accept_event();back()
 
 func open(next:String) -> void:
@@ -60,9 +75,25 @@ func go(next:String) -> void:
 	page=next
 	draw_page()
 
+func open_field_journal() -> void:
+	field_bookmark={"record":record_id,"reverse":reverse,"zoomed":zoomed,"tilt":original_tilt,"stack":stack.duplicate()}
+	in_hand=false
+	open("Evidence & Suspects")
+
 func back() -> void:
 	if page=="Loading":return
 	if stack.size()>0:page=stack.pop_back();draw_page();return
+	if not field_bookmark.is_empty():
+		record_id=field_bookmark.record
+		reverse=field_bookmark.reverse
+		zoomed=field_bookmark.zoomed
+		original_tilt=field_bookmark.tilt
+		stack=field_bookmark.stack
+		field_bookmark={}
+		in_hand=true
+		page="Record"
+		draw_page()
+		return
 	if page=="Filed report" and not showing_archive:
 		host.office();return
 	if page=="Opening file":host.save()
@@ -141,12 +172,16 @@ func column() -> ScrollContainer:
 func draw_page() -> void:
 	if rendered!="" and is_instance_valid(lscroll):scrolls[rendered]=[lscroll.scroll_vertical,rscroll.scroll_vertical]
 	for n in get_children():remove_child(n);n.queue_free()
+	clear_original()
+	if in_hand and page=="Record":
+		draw_original()
+		return
 	var shade:=ColorRect.new();shade.color=Color(0.045,.065,.060,.05 if page in ["Planning Board","Witness position"] else .76);shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);add_child(shade)
 	var margin:=MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for edge in ["left","right"]:margin.add_theme_constant_override("margin_"+edge,64)
 	for edge in ["top","bottom"]:margin.add_theme_constant_override("margin_"+edge,30)
-	if page in ["Planning Board","Witness position"]:margin.anchor_left=.38;margin.add_theme_constant_override("margin_left",12);margin.add_theme_constant_override("margin_right",24)
+	if page in ["Planning Board","Witness position"]:margin.anchor_left=.55 if page=="Planning Board" else .45;margin.add_theme_constant_override("margin_left",12);margin.add_theme_constant_override("margin_right",24)
 	add_child(margin)
 	var sheet:=Paper.panel(Color("#e7e1cd"),Color("#635d4b"),22)
 	margin.add_child(sheet)
@@ -167,7 +202,12 @@ func draw_page() -> void:
 			text(left,"The current investigation will be filed as unfinished. You can resume that exact attempt from the archive.")
 			button(right,"File the active attempt and depart",func():host.depart(pending))
 		"Witness position":
-			text(right,"Stay seated and look past the upper edge of the screen. Record the part of the view you can actually confirm.")
+			if str(host.c.code).begins_with("SF2"):
+				text(right,"From the witness’s seat",22,"semi")
+				button(right,"Look towards the door fitting",func():host.survey_witness("latch"))
+				button(right,"Look towards the visitor’s position",func():host.survey_witness("face"))
+			else:
+				text(right,"Stay seated and look past the upper edge of the screen. Record the part of the view you can actually confirm.")
 			button(right,"Enter the observation",func():open("Record"))
 		"Opening file":
 			text(left,host.c.story.title,30,"title");text(left,"Deceased · "+str(host.c.story.victim))
@@ -183,7 +223,7 @@ func draw_page() -> void:
 		"Compare sources":compare()
 		"Person":person()
 		"Collected":collected()
-		"Record":document()
+		"Record","Transcript":document()
 		"Timeline":timeline()
 		"Final report":report()
 		"Leave the address":
@@ -216,8 +256,18 @@ func draw_page() -> void:
 
 func board() -> void:
 	var places:=Files.addresses()
+	lscroll.hide()
+	body.get_child(1).hide()
 	for i in places.size():
-		button(left,places[i].title,func():host.site=i;draw_page(),host.site==i)
+		var marker:=Paper.button(places[i].title,16,host.site==i)
+		add_child(marker)
+		marker.text=places[i].title
+		marker.tooltip_text=places[i].title
+		marker.pressed.connect(func():host.site=i;draw_page())
+		marker.set_meta("map_address",i)
+		marker.size=marker.get_combined_minimum_size().max(Vector2(90,36))
+		position_pin.call_deferred(marker,i)
+	# Keep keyboard and controller focus on the same address controls as pointer input.
 	var place:Dictionary=places[host.site]
 	text(right,place.title,27,"title")
 	picture(right,"res://shelved/art/"+str(place.id)+".jpg",165)
@@ -232,8 +282,15 @@ func board() -> void:
 	button(right,"Depart",func():
 		var seed_value:=randi_range(0,99998)
 		if host.state.last.get(str(host.site),-1)==seed_value%2:seed_value+=1
-		host.prepare_code(Files.code_for(host.site,host.level,seed_value)))
-	button(left,"Case Archive",func():go("Case Archive"))
+		host.prepare_code(Files.code_for(host.site,host.level,seed_value,2)))
+	button(right,"Case Archive",func():go("Case Archive"))
+
+func position_pin(marker:Button,index:int) -> void:
+	if not is_instance_valid(marker) or not marker.is_inside_tree() or page!="Planning Board":return
+	await get_tree().process_frame
+	if not is_instance_valid(marker) or not marker.is_inside_tree() or page!="Planning Board":return
+	var point:Vector2=host.office_cam.unproject_position(host.world.pin_positions[index])
+	marker.global_position=point-marker.size*.5
 
 func manual() -> void:
 	var selected:String=host.state.manual
@@ -349,7 +406,10 @@ func findings() -> void:
 	if host.c.level==0 and "copy" in f.found and "cue" in f.found:text(left,"Try comparing the working print with the master cue.",18,"italic")
 	var known:=Files.known(host.c,f)
 	var compatible:=known.filter(func(p):return Files.reasons(f,p).is_empty())
-	text(right,"%d known · %d compatible with selected findings" % [known.size(),compatible.size()],23,"semi")
+	if known.is_empty():
+		text(right,"No people identified yet. Examine a record to identify someone.",23,"semi")
+	else:
+		text(right,"%d known · %d compatible with selected findings" % [known.size(),compatible.size()],23,"semi")
 	text(right,"Role under consideration · person who carried out the assault",16,"italic")
 	var box:=line(right,"Find a known person",filter_text,func(s):filter_text=s)
 	var list:=VBoxContainer.new();right.add_child(list)
@@ -361,6 +421,8 @@ func findings() -> void:
 			var label:=p+("    ·   Why?" if why else "")+("    ◯ My Theory" if f.theory==p else "")+("    × Personal mark" if p in f.crossed else "")
 			var b:=button(list,label,func():subject=p;go("Person"))
 			if why:b.modulate=Color(.67,.67,.67)
+		if not known.is_empty() and list.get_child_count()==0:
+			text(list,"No known person matches your search.")
 	populate.call();box.text_changed.connect(func(_s):populate.call())
 
 func person() -> void:
@@ -397,14 +459,35 @@ func compare() -> void:
 			elif not on:citations.erase(id))
 	var kinds:Array=["first","second","contact","identity"]
 	var labels:Array=["Establish continuous alibi · device F","Establish continuous alibi · device S","Identify the source of a lift","Identify the person acting"]
+	if host.c.version==2:
+		kinds.append("local");labels.append(Files.Fieldwork.method(host.c))
+	elif kind=="local":kind="first"
 	picker(right,labels,labels[kinds.find(kind)],func(v):kind=kinds[labels.find(v)];draw_page())
+	if kind=="local":
+		var site:int=host.c.site
+		var reading:Dictionary=f.get("working_observation",{"value":"","choice":"","person":""})
+		f.working_observation=reading
+		text(right,Files.Fieldwork.QUESTIONS[site],20,"semi")
+		line(right,Files.Fieldwork.PROMPTS[site],reading.value,func(v):reading.value=v;host.save())
+		var alternatives:Array=Files.Fieldwork.READINGS[site].duplicate()
+		alternatives.sort()
+		alternatives.push_front("Choose an interpretation")
+		picker(right,alternatives,reading.choice,func(v):reading.choice=v;host.save())
+		if site in [0,2]:
+			var people:Array=["Choose a known person"]+Files.known(host.c,f)
+			picker(right,people,reading.person,func(v):reading.person=v;host.save())
+		button(right,"Verify against the selected records",func():
+			var message:=Files.Fieldwork.verify(host.c,f,citations,reading.value,reading.choice,reading.person)
+			if message.is_empty():notice=f.verified.local.text;host.save();switch_page("Evidence & Suspects")
+			else:notice=message;draw_page())
+		return
 	if kind in ["first","second"]:
 		text(right,"Device minutes ahead of master")
 		var spin:=SpinBox.new();spin.min_value=-30;spin.max_value=30;spin.value=offset;spin.value_changed.connect(func(v):offset=int(v));right.add_child(spin)
 	else:
 		var opts:Array=["Choose a known person"]+Files.known(host.c,f)
 		picker(right,opts,identity,func(s):identity=s)
-	if int(host.c.level)>=2 and kind!="contact":
+	if int(host.c.level)>=2 and kind!="contact" and not (host.c.version==2 and kind=="identity" and host.c.site in [0,1,2]):
 		text(right,"Which independent record checks the clock or identity?",18,"semi")
 		var refs:Array=["Select an independent reference"]+f.found.map(func(id):return host.c.records[id].title)
 		var remembered:String=f.get("source_readings",{}).get(kind,"")
@@ -421,6 +504,7 @@ func compare() -> void:
 		if idea.text.strip_edges()!="":f.history.append(idea.text+" · "+", ".join(citations));host.save();notice="Saved in your timeline.";draw_page())
 
 func show_record(id:String) -> void:
+	in_hand=false
 	record_id=id;reverse=false;frame_index=0;zoomed=false;go("Record")
 
 func collected() -> void:
@@ -430,13 +514,89 @@ func collected() -> void:
 	text(right,"Select an original to examine its source and reverse.")
 	button(right,"Reopen the opening file",func():go("Opening file"))
 
+func clear_original() -> void:
+	if is_instance_valid(lifted_prop):
+		lifted_prop.show()
+		lifted_prop=null
+	host.pose_torch(false)
+	if is_instance_valid(held_original):
+		held_original.hide()
+		held_original.queue_free()
+		held_original=null
+
+func mark_side() -> void:
+	var run:Dictionary=host.run
+	if not run.has("inspected_sides"):run.inspected_sides={}
+	if not run.inspected_sides.has(record_id):run.inspected_sides[record_id]={}
+	var side:="back" if reverse else "front"
+	if not run.inspected_sides[record_id].has(side):
+		run.inspected_sides[record_id][side]=true
+		host.save()
+
+func draw_original() -> void:
+	mark_side()
+	rendered=""
+	var r:Dictionary=host.c.records[record_id]
+	host.run.unread.erase(record_id)
+	host.pose_torch(true)
+	if host.world.originals.has(record_id):
+		lifted_prop=host.world.originals[record_id]
+		lifted_prop.hide()
+	held_original=preload("res://shelved/held_original.gd").new()
+	host.cam.add_child(held_original)
+	var image:Texture2D
+	if r.has("image"):
+		image=load(r.image)
+	if record_id in ["copy","original"] and host.c.variant==0 and (host.c.version==1 or host.c.site in [3,4]):
+		image=load("res://shelved/art/reel_%d.png"%frame_index)
+		if record_id=="copy":
+			var crop:=AtlasTexture.new()
+			crop.atlas=image
+			crop.region=Rect2(0,0,714,450)
+			image=crop
+	held_original.build(r,reverse,zoomed,image)
+	held_original.tilt(original_tilt)
+	var backing:=ColorRect.new()
+	backing.color=Color("#ded8c4")
+	backing.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	add_child(backing)
+	backing.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	backing.offset_top=-74
+	var bar:=HBoxContainer.new()
+	add_child(bar)
+	bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	bar.grow_horizontal=Control.GROW_DIRECTION_BOTH
+	bar.anchor_left=.04
+	bar.anchor_right=.96
+	bar.offset_top=-68
+	bar.offset_bottom=-12
+	var flip:=button(bar,"Show front" if reverse else "Turn over",func():pass)
+	flip.pressed.connect(func():
+		reverse=not reverse
+		held_original.turn(reverse)
+		mark_side()
+		flip.text="Show front" if reverse else "Turn over")
+	flip.grab_focus()
+	var distance:=button(bar,"Lower" if zoomed else "Closer",func():pass)
+	distance.pressed.connect(func():
+		zoomed=not zoomed
+		held_original.adjust_distance(zoomed)
+		distance.text="Lower" if zoomed else "Closer")
+	distance.tooltip_text="Raise or lower the original. Drag the paper to angle it towards the light."
+	button(bar,"Torch",func():host.lamp.visible=not host.lamp.visible)
+	button(bar,"Read transcript",func():go("Transcript"))
+	button(bar,"Put down",back)
+
 func document() -> void:
+	mark_side()
 	var r:Dictionary=host.c.records[record_id]
 	host.run.unread.erase(record_id)
 	text(left,r.title,29,"title");text(left,r.source,17,"type");text(left,r.back if reverse else r.front,25)
 	button(left,"Show front" if reverse else "Turn over",func():reverse=not reverse;draw_page())
 	text(right,"Filed at "+host.c.rooms[int(r.room)],18,"italic")
-	if record_id in ["copy","original"] and host.c.variant==0 and not reverse:
+	if not reverse and r.has("image"):
+		picture(right,r.image,260)
+	if record_id in ["copy","original"] and host.c.variant==0 and not reverse and (host.c.version==1 or host.c.site in [3,4]):
 		var region:=Rect2(0,0,714,450) if record_id=="copy" else Rect2()
 		picture(right,"res://shelved/art/reel_%d.png"%frame_index,490 if zoomed else 260,region)
 		button(right,"Reduce image" if zoomed else "Enlarge image",func():zoomed=not zoomed;draw_page())
@@ -488,6 +648,9 @@ func result() -> void:
 	for row in archive_item.rows:
 		text(left,row.question,20,"semi");text(left,(row.answer if row.answer!="" else "—")+" · "+row.state,18)
 		text(right,row.correct,21,"semi")
+		for detail in row.get("submitted",[]):
+			if not detail.required:text(right,detail.title+" · attached as context",17,"type")
+		if row.has("assessment"):text(right,row.assessment,18,"italic")
 		for source in row.explanation:
 			text(right,source.title+" · "+("Attached" if source.attached else "Found, not attached" if source.discovered else "Disclosed after submission"),17,"type")
 			text(right,source.text,18)
@@ -499,7 +662,7 @@ func tool() -> void:
 	button(left,"Put back in the case",func():host.stow_tool();back())
 	button(left,"Manual entry",func():host.state.manual=chosen_tool;go("Field Manual"))
 	if chosen_tool=="Light frame":
-		if not Files.includes_all(f.found,["copy","original"]) or host.c.variant!=0:text(right,"File an original photograph and its working print to use the frame.");return
+		if not Files.includes_all(f.found,["copy","original"]) or host.c.variant!=0 or (host.c.version==2 and host.c.site not in [3,4]):text(right,"File an original photograph and its working print to use the frame.");return
 		var panel:=Control.new();panel.custom_minimum_size=Vector2(400,220);right.add_child(panel)
 		var path:="res://shelved/art/reel_%d.png"%frame_index
 		var original:=TextureRect.new();original.texture=load(path);original.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;original.size=Vector2(400,196);panel.add_child(original)
@@ -535,5 +698,14 @@ func show_deck() -> void:
 			host.run.history.append(str(marker.recording_id)+" · "+str(marker.t)+" s on device clock")
 		adapter.timeline_notes.clear()
 		host.save())
-	deck.closed.connect(func():deck.queue_free();playback=null;show();draw_page())
+	for emitter in host.world.find_children("*","AudioStreamPlayer3D",true,false):
+		if emitter.has_meta("room_volume"):emitter.volume_db=emitter.get_meta("room_volume")-9.0
+	deck.closed.connect(func():
+		if not host.run.has("deck_marks"):host.run.deck_marks={}
+		host.run.deck_marks[record_id]=deck.bookmark()
+		host.save()
+		for emitter in host.world.find_children("*","AudioStreamPlayer3D",true,false):
+			if emitter.has_meta("room_volume"):emitter.volume_db=emitter.get_meta("room_volume")
+		deck.queue_free();playback=null;show();draw_page())
 	hide();deck.open_player(record_id)
+	deck.restore_bookmark(host.run.get("deck_marks",{}).get(record_id,[]),record_id)

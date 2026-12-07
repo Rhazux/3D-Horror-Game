@@ -18,4 +18,9 @@ static func build(camera:Camera3D,body:CharacterBody3D) -> Node3D:
 	Geo.cyl(hand,.017,.065,Vector3(.028,.031,-.108),leather,Vector3(51,5,20),9)
 	Geo.cyl(hand,.030,.205,Vector3(-.010,.041,-.126),Mats.dark_metal(),Vector3(90,0,0),16)
 	Geo.cyl(hand,.046,.054,Vector3(-.010,.041,-.239),Mats.dark_metal(),Vector3(90,0,0),18,.035)
+	for ring in 3:
+		Geo.cyl(hand,.032,.006,Vector3(-.010,.041,-.166-ring*.014),Mats.rubber(),Vector3(90,0,0),18)
+	Geo.cyl(hand,.044,.010,Vector3(-.010,.041,-.262),Mats.chrome(),Vector3(90,0,0),20)
+	Geo.cyl(hand,.038,.004,Vector3(-.010,.041,-.269),Mats.solid(Color("#cec59e")),Vector3(90,0,0),20)
+	Geo.box(hand,Vector3(.020,.010,.030),Vector3(-.010,.071,-.167),Mats.rubber())
 	return hand

@@ -4,6 +4,8 @@ const Fittings=preload("res://scripts/cases/pavilion_fittings.gd")
 var targets: Dictionary={}
 var centres: Array[Vector3]=[]
 var room_names: Array=[]
+const WORKSTATIONS=["exchange_tray","vestry_press","ramp_scale","gauge_stand","splicing_bench"]
+var pin_positions:Array[Vector3]=[]
 var board_camera:=Transform3D.IDENTITY
 var span:=Vector2(9,8)
 var address_index:=-1
@@ -13,6 +15,7 @@ var route_open:=false
 var latch_slide:=Vector3.RIGHT
 var density:GPUParticles3D
 var props: Dictionary={}
+var originals:Dictionary={}
 
 func target(id: String, title: String, point: Vector3, size: Vector3, room: int) -> void:
 	var body:=Geo.collider(self,size,point,Vector3.ZERO,2)
@@ -23,7 +26,7 @@ func target(id: String, title: String, point: Vector3, size: Vector3, room: int)
 
 func prop(id: String, at: Vector3, angle:=0.0, s:=1.0) -> Node3D:
 	if not props.has(id):
-		var path:="res://assets/models/"+id+".glb" if id not in ["field_case","light_frame","comparison_folio"] else "res://shelved/art/"+id+".glb"
+		var path:="res://assets/models/"+id+".glb" if id not in ["field_case","light_frame","comparison_folio"] and id not in WORKSTATIONS else "res://shelved/art/"+id+".glb"
 		props[id]=load(path)
 	var n: Node3D=props[id].instantiate()
 	add_child(n)
@@ -70,6 +73,7 @@ func sound(path: String, at: Vector3, level: float) -> void:
 	player.stream=stream
 	player.bus="Ambient"
 	player.volume_db=level
+	player.set_meta("room_volume",level)
 	player.max_distance=18
 	player.position=at
 	add_child(player)
@@ -111,6 +115,7 @@ func office(attempts: Array) -> void:
 	Geo.mesh(board,quad,survey,Vector3(0,0,.104))
 	for i in 5:
 		var pin:=Vector3(-1.42+i*.69,[-.10,.33,-.43,.10,-.18][i],.13)
+		pin_positions.append(board.position+pin+Vector3(0,0,.026))
 		Geo.box(board,Vector3(.51,.21,.019),pin,Mats.sheet(),Vector3(0,0,2-i))
 		Geo.label(board,["ST ANNE’S","BLACKTHORN","NORTH QUAY","CINDER BECK","GREYWICK"][i],pin+Vector3(0,0,.018),Vector3.ZERO,25,.00082)
 		Geo.cyl(board,.022,.025,pin+Vector3(0,.096,.018),Mats.solid(Color("#a33b2c")),Vector3(90,0,0))
@@ -123,7 +128,7 @@ func office(attempts: Array) -> void:
 	Geo.cyl(self,.031,.13,stamp+Vector3.UP*.075,Mats.wood())
 	Geo.box(self,Vector3(3.95,.09,.38),board.position+Vector3(0,-1,.12),Mats.wood())
 	target("board","Planning Board",board.position,Vector3(3.8,1.9,.3),0)
-	board_camera=Transform3D(Basis.IDENTITY,board.position+Vector3(.74,0,2.54))
+	board_camera=Transform3D(Basis.IDENTITY,board.position+Vector3(1.40,0,2.70))
 	desk(Vector3(2.3,0,-2.9),2.1)
 	prop("field_case",Vector3(2.3,.91,-2.9),-8,1.55)
 	target("kit","Equipment Counter",Vector3(2.3,1.13,-2.9),Vector3(1.5,.7,.95),0)
@@ -223,21 +228,40 @@ func field(c: Dictionary,packed:Array=[]) -> void:
 			var seat:=centres[4]+Vector3(2.4,0,2.1)
 			Geo.solid_box(self,Vector3(1,.14,.42),seat+Vector3.UP*.46,Mats.wood())
 			Geo.box(self,Vector3(1,.39,.09),seat+Vector3(0,.66,.23),Mats.wood())
-			Geo.solid_box(self,Vector3(1.7,1.78,.09),seat+Vector3(.0,.89,-1.9),Mats.wood())
+			var screen:=Geo.solid_box(self,Vector3(1.7,1.78,.09),seat+Vector3(.0,.89,-1.9),Mats.wood())
+			if str(c.code).begins_with("SF2"):
+				screen.get_child(0).set_meta("witness_screen",true)
+				Geo.box(self,Vector3(1.04,2.62,.08),seat+Vector3(0,1.31,-3.44),Mats.wood())
+				Geo.box(self,Vector3(1.17,.085,.15),seat+Vector3(0,2.65,-3.46),Mats.dark_metal())
+				var ring_finish:=Mats.solid(Color("#bb9849"),.32,.72) if c.variant==0 else Mats.solid(Color("#e1ded1"),.30,.16)
+				Geo.box(self,Vector3(.22,.075,.025),seat+Vector3(0,2.50,-3.37),ring_finish)
+				Geo.torus(self,.052,.079,seat+Vector3(0,2.46,-3.34),ring_finish,Vector3(90,0,0))
+				Geo.box(self,Vector3(.49,.29,.02),seat+Vector3(0,1.58,-3.38),Mats.dark_metal())
+				Geo.box(self,Vector3(.39,.20,.021),seat+Vector3(0,1.58,-3.365),Mats.solid(Color("#171813")))
+				Geo.box(self,Vector3(1.04,2.62,.08),seat+Vector3(-1.36,1.31,-3.44),Mats.wood())
+				Geo.box(self,Vector3(1.17,.085,.15),seat+Vector3(-1.36,2.65,-3.46),Mats.dark_metal())
 			target(id,"Check the marked witness position",seat+Vector3.UP*.74,Vector3(1,.63,.54),4)
 			continue
 		var room:int=record.room
 		var index:int=counts.get(room,0)
 		counts[room]=index+1
-		var p:Vector3=centres[room]+Vector3([-2.15,2.25,-2.35][index],0,[-span.y*.28,-span.y*.28,.95][index])
-		desk(p,1.28)
+		var p:Vector3=centres[room]+Vector3([-2.15,2.25,-2.35,2.5,-1.7][index],0,[-span.y*.28,-span.y*.28,.95,1.30,span.y*.34][index])
+		var work_surface:bool=c.version==2 and id in ["context","period","transfer","original","alternate"]
+		if work_surface:
+			prop(WORKSTATIONS[address_index],p)
+			Geo.collider(self,Vector3(1.24,.85,.67),p+Vector3.UP*.43,Vector3.ZERO,1)
+		else:desk(p,1.28)
 		if id in ["trace","blood"]:
-			prop("tin_box",p+Vector3.UP*.91)
+			originals[id]=prop("tin_box",p+Vector3.UP*.91)
 		elif id in ["first","second"]:
-			prop("case_recorder",p+Vector3.UP*.91)
+			originals[id]=prop("case_recorder",p+Vector3.UP*.91)
 		else:
-			prop("case_folio",p+Vector3.UP*.91)
-		Geo.sign_plate(self,record.title,p+Vector3(0,.88,.36),0,1.17,.155)
+			originals[id]=prop("case_folio",p+Vector3.UP*.91)
+		if not work_surface:
+			Geo.sign_plate(self,record.title,p+Vector3(0,.88,.36),0,1.17,.155)
+		else:
+			var station_label:String=["EXCHANGE","PARISH RECORDS","REGISTERED POST","GAUGE OFFICE","FILM SERVICE"][address_index]
+			Geo.sign_plate(self,station_label,p+Vector3(-.25,.84,.354),0,.41,.071)
 		target(id,record.title,p+Vector3(0,1.03,0),Vector3(1.02,.37,.65),room)
 	var base:=centres[0]+Vector3(span.x*.29,0,span.y*.23)
 	desk(base,1.65)

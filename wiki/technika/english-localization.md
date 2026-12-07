@@ -50,3 +50,7 @@ Při průchodu N222-AAAAB-A se každých osm procesních snímků četly texty v
 Zachycený Label3D může stát mimo zorné pole a ovládací prvek může zakrývat další okno. Sběr navíc nečte písmena z obrázků a nemusí zachytit jednotlivé krátké snímky. Při dalším průchodu zopakovat samostatnou kontrolu textur, výslechu a nestandardních výsledků. Technické přílohy SPOILER-ui-before.jsonl a SPOILER-ui-after.jsonl obsahují jména a řešení.
 
 [Inventura historických spisů řady S](stare-spisy-s-013.md)
+
+## Přejímka 0.13-beta
+
+Historické podklady řady S překládá LegacyText podle celé uložené formulace. Vzory dosazují jména, čas a místo z původního záznamu. CaseFile zpřístupňuje původní i zobrazovanou verzi. Vlastní poznámky, prázdné odpovědi a důvody připnutí se přenášejí doslova. Pozorování každého snímku a události draw, otevřené fyzické listy i samostatné anglické závěry jsou v [přejímce finální hry](prejimka-v0-13-beta.md).

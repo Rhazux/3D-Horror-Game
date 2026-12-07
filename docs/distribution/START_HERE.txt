@@ -19,5 +19,5 @@ The default location is %APPDATA%\Odlozene-spisy. For an independent first play,
 Odlozene-spisy.exe -- --profil=first-english
 Continue with the same profile to resume that attempt.
 
-Build status
-This preview includes English menus, a translated investigation path and a new switchboard. Some case records, prompts and earlier cases still contain Czech. An English-only first play is awaiting acceptance.
+English beta coverage
+The current and historical case formats use British English for the investigation, report and archive. Proper names retain their original spelling. Notes and pin reasons keep the words entered by the player. Automated English-only investigations passed in both formats. Independent first-play feedback is still pending. For a fresh attempt, use a new profile name.

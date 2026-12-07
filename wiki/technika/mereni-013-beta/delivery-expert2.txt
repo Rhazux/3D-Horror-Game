@@ -1,0 +1,24 @@
+Procházka prochazka – 2026-12-07T18:03:02 spis N242-AAAA4-A · načítání 4.9 s (scéna → ovládání)
+okno 1600x900, renderer forward_plus, GPU NVIDIA GeForce RTX 4060 Laptop GPU
+Godot window 1920x1080 px, root viewport texture 2304x1296 px, 3D scale 1.00, MSAA 2, FPS cap 0
+3D internal (1920, 1080), 3D target (1920, 1080), scaling mode 255, logical viewport (1600.0, 900.0), canvas stretch mode 1
+vysoká kvalita true, GI true, odrazy true, prach true
+chůze: snímků 8829 | medián 6.71 ms | p95 8.58 | p99 9.43 | p99.9 11.23 | nad 25 ms: 0 | nad 50 ms: 0 | max 19.3 | průměr FPS 145.0
+slowest 1.0% mean: 95.8 FPS (89 frames)
+slowest 0.1% mean: 77.4 FPS (9 frames)
+Godot static memory: 0.0 MiB, rendering video memory: 1074.1 MiB (end of route)
+okamžiky rozhraní (první snímek / nejhorší z 12 snímků):
+  první otevření úvodních desek         7.7 ms /    7.7 ms
+  první otevření deníku                13.6 ms /   13.6 ms
+  deník – podezřelí (20 jmen)          25.7 ms /   25.7 ms
+  otevření nalezeného dokumentu        20.5 ms /   20.5 ms
+  laboratoř – porovnání se všemi kartami   31.8 ms /   31.8 ms
+  první otevření terminálu (protokol)   14.0 ms /   14.0 ms
+  rozhodnutí u venkovních dveří         6.3 ms /    6.6 ms
+  otevření výsledku                    22.7 ms /   22.7 ms
+  výběr pavilonu (karty)               38.5 ms /   38.5 ms
+záseky (> 25 ms):
+   0.1 s    34.3 ms  start – po načtení (gpu 6.4 ms, objekty 1481)
+  65.2 s    25.7 ms  rozhraní – deník – podezřelí (20 jmen) (gpu 5.9 ms, objekty 2060)
+  65.4 s    31.8 ms  rozhraní – laboratoř – porovnání se všemi kartami (gpu 6.1 ms, objekty 3142)
+  65.8 s    38.5 ms  rozhraní – výběr pavilonu (karty) (gpu 5.9 ms, objekty 1447)

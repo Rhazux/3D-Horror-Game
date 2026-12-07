@@ -57,3 +57,5 @@ Nejbližší funkční krok je otevřít kopii starého uloženého případu S,
 - [Připravenost pro Steam](../../STEAM_READINESS.md)
 - [Licence a původ externích součástí](../../docs/distribution/THIRD_PARTY.txt)
 - [Vývojová větev na GitHubu](https://github.com/Rhazux/3D-Horror-Game/tree/development/0.13-beta)
+
+[Finální Windows beta 0.13, výsledky a srovnání](../technika/prejimka-v0-13-beta.md)

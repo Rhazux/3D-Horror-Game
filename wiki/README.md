@@ -70,3 +70,5 @@ Pracovní znalostní báze ke hře **Odložené spisy**: jak hra funguje, z čeh
 - [Předání v0.10](vyvoj/predani-v0-10.md): kde spustit, první spis, co se opravilo, co zbývá, Steam demo.
 
 Related: [README repozitáře](../README.md), [Ideový plán](../01-ideovy-plan/README.md)
+
+[Finální Windows beta 0.13, výsledky a srovnání](technika/prejimka-v0-13-beta.md)

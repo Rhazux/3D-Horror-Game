@@ -1,6 +1,6 @@
 # Odložené spisy
 
-Na větvi 0.13 je pracovní anglický titul **St. Anne’s Case Files**. [Vývojové předání, spuštění a známá omezení](wiki/vyvoj/predani-v0-13-dev.md).
+Na větvi 0.13 je pracovní anglický titul **St. Anne’s Case Files**. [Windows beta, výsledky a reprodukce měření](wiki/technika/prejimka-v0-13-beta.md).
 
 Český detektivní horor z pohledu první osoby. Převezmeš odložený spis nevyřešené vraždy, vstoupíš do opuštěné nemocnice sv. Anny a z dokumentů, fotografií, záznamů, vzorků a výslechů zjistíš, kdo to byl, kde, kdy a proč. Každý spis je jiný: hra si případ sama sestaví, ověří, že má jediné řešení, a postaví pro něj budovu. Vše, co najdeš, se zapisuje do koženého vyšetřovacího deníku.
 
@@ -41,7 +41,7 @@ Na větvi 0.13 je pracovní anglický titul **St. Anne’s Case Files**. [Vývoj
 | Žánr | Detektivní horor z pohledu první osoby |
 | Počet hráčů | Jeden hráč |
 | Cílová platforma | PC – Windows |
-| Stav projektu | v0.11-beta |
+| Stav projektu | 0.13-beta |
 | Licence | MIT |
 
 ## Popis hry

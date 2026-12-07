@@ -1,11 +1,11 @@
 # St. Anne’s Case Files · Steam readiness
 
-This is a Windows development preview. The owner will decide on the final commercial title. No public Steam demo has been submitted.
+This is the Windows 0.13 beta. The owner will decide on the final commercial title. No public Steam demo has been submitted.
 
 | Store claim | Evidence and state |
 |---|---|
-| English interface | Partially verified. The game selects English on a Czech system. The case picker, reference dossier, laboratory and final-report screens use an offline catalogue. Legacy records and some secondary interface text still require acceptance. |
-| English subtitles | Some environmental cues and camera events have English captions. The complete audio and subtitle path has yet to pass a listening test. |
+| English interface | The game selects English on a Czech system. Public evidence supported a complete report in a historical S case and a current N case. Coverage includes 141 historical cases across six families and 16 variants, plus 278 current cases. Independent first-play feedback remains open. |
+| English subtitles | Paired camera events and A–B repetition matched their English captions in the runtime. Four ambient loops and both tapes were captured from the Windows mix. Subjective listening remains open. |
 | English full audio | No verified English voice cast or full spoken interviews. Written witness statements and synthesised environmental sound are present. |
 | Accessibility | Large text, captions, sensitivity, inverted look, brightness and reduced motion are present. The 20-person journal and terminal passed layout checks at 720p, 1080p and 1440p with large text. Full input and screen-reader coverage is unverified. |
 | Graphics and minimum system | Forward+ with Vulkan on a laptop RTX 4060. No validated minimum specification or measured RTX 5070 Ti desktop result. |

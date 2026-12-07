@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+BUFFERS (1920, 1080) -> (1920, 1080) scaling mode 255
+DISPLAY (1920, 1080) logical (1920.0, 1080.0) texture (1920.0, 1080.0) scale 1.0 canvas 0 dpi 96 hwnd 1246640 ms to ready 5490
+UI {"build":13.851,"frame":22.489,"layout_and_idle":5.127,"page":"People","phases":{"group_and_filters":2.001,"page_body":5.962,"person_buttons":4.014,"remove_previous_page":0.514,"tabs":1.347},"render_submit":3.008,"repeat":0,"to_draw":21.986}
+UI {"build":11.89,"frame":21.536,"layout_and_idle":5.463,"page":"Document","phases":{"page_body":9.909,"remove_previous_page":0.424,"tabs":1.486},"render_submit":3.814,"repeat":0,"to_draw":21.167}
+UI {"build":15.022,"frame":34.58,"layout_and_idle":15.024,"page":"Lab","phases":{},"render_submit":4.077,"repeat":0,"to_draw":34.123}
+UI {"build":9.33,"frame":14.565,"layout_and_idle":2.808,"page":"People","phases":{"group_and_filters":1.946,"page_body":5.084,"person_buttons":0.699,"remove_previous_page":0.384,"tabs":1.208},"render_submit":2.076,"repeat":1,"to_draw":14.214}
+UI {"build":8.229,"frame":13.866,"layout_and_idle":3.252,"page":"Document","phases":{"page_body":6.631,"remove_previous_page":0.428,"tabs":1.105},"render_submit":1.96,"repeat":1,"to_draw":13.441}
+UI {"build":19.269,"frame":27.577,"layout_and_idle":6.019,"page":"Lab","phases":{},"render_submit":1.939,"repeat":1,"to_draw":27.227}
+UI {"build":8.951,"frame":13.895,"layout_and_idle":2.85,"page":"People","phases":{"group_and_filters":1.749,"page_body":5.03,"person_buttons":0.681,"remove_previous_page":0.379,"tabs":1.104},"render_submit":1.607,"repeat":2,"to_draw":13.408}
+UI {"build":8.396,"frame":14.258,"layout_and_idle":3.357,"page":"Document","phases":{"page_body":6.553,"remove_previous_page":0.488,"tabs":1.283},"render_submit":2.035,"repeat":2,"to_draw":13.788}
+UI {"build":18.605,"frame":26.8,"layout_and_idle":5.847,"page":"Lab","phases":{},"render_submit":1.976,"repeat":2,"to_draw":26.428}
+UI {"build":9.031,"frame":13.854,"layout_and_idle":2.79,"page":"People","phases":{"group_and_filters":1.712,"page_body":5.155,"person_buttons":0.684,"remove_previous_page":0.367,"tabs":1.104},"render_submit":1.668,"repeat":3,"to_draw":13.489}
+UI {"build":7.738,"frame":12.964,"layout_and_idle":3.163,"page":"Document","phases":{"page_body":6.202,"remove_previous_page":0.361,"tabs":1.106},"render_submit":1.7,"repeat":3,"to_draw":12.601}
+UI {"build":19.338,"frame":27.605,"layout_and_idle":6.023,"page":"Lab","phases":{},"render_submit":1.864,"repeat":3,"to_draw":27.225}

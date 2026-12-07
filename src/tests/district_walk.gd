@@ -12,6 +12,8 @@ var one:=false
 var production_pack:=""
 var last_pos:=Vector3.ZERO
 var route_level:=-1
+var second_trip:=false
+var saving_restart:=false
 
 func _initialize():run.call_deferred()
 func fail(s:String) -> bool:
@@ -136,6 +138,7 @@ func use_world(id:String) -> bool:
 
 func evidence(id:String,readings:Dictionary) -> bool:
 	if not await use_world(id):return false
+	if game.ui.page=="Witness position":await choose("Enter the observation")
 	if game.ui.page!="Record":return fail("Record failed to open "+id)
 	var shown:Dictionary=game.c.records[id]
 	readings[id]=shown.duplicate()
@@ -154,6 +157,9 @@ func finding(k:String,ids:Array,minutes:int,name_value:String) -> bool:
 		var spin=game.ui.find_children("*","SpinBox",true,false)[0]
 		spin.value=minutes
 	else:await select_value(name_value)
+	if int(game.c.level)>=2 and k!="contact":
+		var reference:String="cue" if k in ["first","second"] else "cards" if "cards" in ids else "transfer"
+		await select_value(game.c.records[reference].title)
 	await choose("Verify against the selected records")
 	return game.run.verified.has(k)
 
@@ -189,6 +195,15 @@ func investigate(site:int,level:int,explicit_code:="") -> bool:
 	print("WALK start ",code," ",game.c.story.title)
 	await choose("Take the file")
 	var cinema:bool=site==4 and level==1 and int(game.c.variant)==0
+	var reverse_order:bool=cinema and second_trip
+	if reverse_order:
+		for id in ["trace","original","cards"]:
+			if not await evidence(id,readings):return false
+		if not await use_world("lab"):return false
+		await choose("Light frame")
+		for slider in game.ui.find_children("*","HSlider",true,false):slider.value=34
+		await snap("SPOILER-packed-light-frame")
+		await press("ui_cancel");await press("ui_cancel")
 	for id in ["roster","copy","cue","first"]:
 		if not await evidence(id,readings):return false
 	await press("journal")
@@ -200,11 +215,15 @@ func investigate(site:int,level:int,explicit_code:="") -> bool:
 	var master:String=readings.cue.front.split("at ")[1].left(5)
 	var local:String=readings.second.front.split("at ")[1].left(5)
 	var adjustment:=time_of(local)-time_of(master)
+	if cinema:
+		if await finding("second",["roster","copy","cue","second"],adjustment+1,""):return fail("Wrong clock alibi")
+		if count_names()!=5:return fail("Wrong clock changed pool")
+		game.ui.back()
 	if not await finding("second",["roster","copy","cue","second"],adjustment,""):return fail("S proof")
 	if not await count_ok(2,"two",cinema):return false
 	await press("ui_cancel")
 	for id in ["trace","cards","original","transfer","letter"]:
-		if not await evidence(id,readings):return false
+		if not readings.has(id) and not await evidence(id,readings):return false
 	if not await use_world("lab"):return false
 	await choose("Compare a lift with a reference card")
 	var holder:String=readings.cards.front.split("Signed comparison card: ")[1].split(" —")[0]
@@ -223,7 +242,15 @@ func investigate(site:int,level:int,explicit_code:="") -> bool:
 	if not await finding("identity",proof,0,face):return fail("Identity proof")
 	if not await count_ok(1,"one",cinema):return false
 	if cinema:
-		game.ui.subject=holder;game.ui.go("Person");await snap("SPOILER-one-why");game.ui.back()
+		var selected:Dictionary=game.run.verified.identity
+		await choose(selected.text)
+		if count_names()!=2:return fail("Inactive identity still excludes")
+		await choose("Use all verified findings")
+		if count_names()!=1:return fail("Restore all failed")
+	if cinema:
+		await choose(holder+"    ·   Why?",game.ui.right);await choose("Circle as My Theory");await snap("SPOILER-one-why");game.ui.back()
+		await choose(face,game.ui.right);await choose("Circle as My Theory");game.ui.back()
+		if count_names()!=1 or game.run.history.size()<2:return fail("Personal theory contaminated evidence")
 	if game.run.draft[0]!="":return fail("Auto-filled accusation")
 	var room:String=readings.copy.front.split("in the ")[1].split(".")[0]
 	var window:String=readings.copy.front.split("interval ")[1].split(".")[0]
@@ -261,9 +288,20 @@ func run():
 		if arg.begins_with("--level="):route_level=int(arg.substr(8))
 		if arg.begins_with("--capture="):photo_dir=arg.substr(10)
 		if arg=="--one":one=true
+		if arg=="--second-trip":second_trip=true
 	game=load("res://scenes/records_office.tscn").instantiate()
 	root.add_child(game)
 	await frames(4)
+	if second_trip:
+		if not await investigate(0,0,"SF1-11-00000"):quit(1);return
+		await press("planning_board");await choose("Equipment Counter")
+		await choose("Buy · 65 credits · balance after purchase 15");await snap("purchase")
+		await choose("Owned · Packed");await snap("packed")
+		if game.state.credits!=15 or "Light frame" not in game.state.packed:quit(1);return
+		game.free_look()
+		if not await investigate(4,1,"SF1-52-00000"):quit(1);return
+		print("SECOND TRIP PASS · earned, bought, packed, used, archived")
+		quit();return
 	for site in 5:
 		if selected_site>=0 and site!=selected_site:continue
 		for level in 4:

@@ -30,6 +30,17 @@ func run():
 		game.cam.look_at(game.world.centres[1]+Vector3(-1.3,1.36,-1.7))
 		game.pitch=game.cam.rotation.x
 		await shot(Files.addresses()[i].id)
+		var survey=load("res://shelved/district_world.gd").new()
+		var empty_case:Dictionary=game.c.duplicate()
+		empty_case.records={}
+		game.world.hide()
+		game.add_child(survey)
+		survey.field(empty_case)
+		game.hud.hide()
+		await shot("survey-"+str(Files.addresses()[i].id))
+		game.hud.show()
+		survey.queue_free()
+		game.world.show()
 		game.office()
 	game.queue_free()
 	for i in 5:await process_frame

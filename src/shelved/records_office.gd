@@ -23,10 +23,14 @@ var since_save:=0.0
 var last_result: Dictionary={}
 var office_cam:=Camera3D.new()
 var hud:=CanvasLayer.new()
-var return_pose: Dictionary={}
 var stepping:=0.0
+var acoustic_room:=-2
 var swallow_board_release:=false
 var remapping:=""
+var held_tool:Node3D
+var tool_name:=""
+var transferring:=false
+var boot_time:=Time.get_ticks_usec()
 
 func _ready() -> void:
 	get_tree().paused=false
@@ -37,6 +41,7 @@ func _ready() -> void:
 	Career.reconcile()
 	state=Store.read()
 	configure_inputs()
+	add_to_group("settings_listeners")
 	player.collision_layer=4
 	player.collision_mask=1
 	var shape:=CapsuleShape3D.new()
@@ -79,12 +84,19 @@ func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--case-code=SF1"): prepare_code(arg.trim_prefix("--case-code="))
 	GameState.set_fade(0)
+	if "--district-benchmark" in OS.get_cmdline_user_args():
+		var driver=load("res://shelved/district_benchmark.gd").new()
+		driver.game=self
+		add_child(driver)
 
 func office() -> void:
+	stow_tool()
 	if world: remove_child(world); world.queue_free()
 	world=World.new()
 	add_child(world)
+	acoustic_room=-2
 	world.office(state.archive)
+	apply_settings()
 	run={}
 	c={}
 	player.position=Vector3(0,.04,2.7)
@@ -114,6 +126,8 @@ func depart(code: String) -> void:
 	enter_field(true)
 
 func enter_field(intro: bool) -> void:
+	if transferring:return
+	transferring=true
 	run=state.attempt
 	c=Files.make(run.code)
 	ui.stack.clear()
@@ -124,7 +138,9 @@ func enter_field(intro: bool) -> void:
 	world.queue_free()
 	world=World.new()
 	add_child(world)
-	world.field(c)
+	world.field(c,run.packed)
+	if run.get("latch",false):world.toggle_latch()
+	apply_settings()
 	var pos: Array=run.position
 	player.position=Vector3(pos[0],pos[1],pos[2]) if pos.size()>=3 else Vector3(0,.05,2.8)
 	player.rotation.y=pos[3] if pos.size()==5 else 0
@@ -133,6 +149,7 @@ func enter_field(intro: bool) -> void:
 	cam.current=true
 	lamp.visible=true
 	free_look()
+	transferring=false
 	if intro:ui.open("Opening file")
 
 func archive_old() -> void:
@@ -176,10 +193,20 @@ func freeze() -> void:
 
 func interact(id: String) -> void:
 	match id:
+		"latch":
+			if "transfer" in run.found or player.position.distance_to(world.centres[5])<player.position.distance_to(world.targets.latch.position)+world.span.x*.40:
+				world.toggle_latch();run.latch=true;save()
+			else:
+				ui.notice="The outside handle is locked. The numbered service release is kept with the issue and return counterfoils. The main passage remains open."
+				ui.open("Service door")
 		"board":focus_board()
 		"kit","lab":ui.open("Equipment Counter" if c.is_empty() else "Field kit")
 		"practice":ui.open("Reference Desk")
 		"archive":ui.open("Case Archive")
+		"folder":
+			ui.archive_item=state.archive[0]
+			ui.showing_archive=true
+			ui.open("Filed report")
 		"exit":ui.open("Leave the address")
 		_:
 			if not c.is_empty() and c.records.has(id):
@@ -220,6 +247,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		swallow_board_release=true
 		focus_board()
 	elif event.is_action_pressed("interact") and not look.is_empty():interact(look.id)
+	elif event.is_action_pressed("interact") and tool_name!="":ui.chosen_tool=tool_name;ui.open("Tool")
 	elif event.is_action_pressed("flashlight"):lamp.visible=not lamp.visible
 	elif event.is_action_pressed("ui_cancel"):ui.open("Office menu")
 	else:return
@@ -239,10 +267,20 @@ func _physics_process(delta: float) -> void:
 	var hit:=get_world_3d().direct_space_state.intersect_ray(query)
 	look={}
 	if hit and hit.collider.has_meta("action"):look={"id":hit.collider.get_meta("action"),"title":hit.collider.get_meta("caption")}
-	prompt.text=key_name("interact")+"  "+str(look.title) if look else (key_name("planning_board")+"   Planning Board     ·     "+key_name("journal")+"   Field Manual" if c.is_empty() else "")
+	prompt.text=key_name("interact")+"  "+str(look.title) if look else (key_name("planning_board")+"   Planning Board     ·     "+key_name("journal")+"   Field Manual" if c.is_empty() else key_name("interact")+"   "+tool_name if tool_name!="" else "")
 	if motion.length()>.1:
 		stepping+=delta
 		if stepping>.52:stepping=0;GameState.play_2d("step_1",-18)
+	var nearest:=0
+	for i in world.centres.size():
+		if player.position.distance_squared_to(world.centres[i])<player.position.distance_squared_to(world.centres[nearest]):nearest=i
+	if nearest!=acoustic_room:
+		acoustic_room=nearest
+		var effect=AudioServer.get_bus_effect(AudioServer.get_bus_index("SFX"),0)
+		if effect is AudioEffectReverb:
+			effect.room_size=.83 if not c.is_empty() and c.site in [1,3,4] and nearest==1 else .48
+			effect.wet=.27 if not c.is_empty() and c.site in [1,3,4] and nearest==1 else .11
+	if world.density.visible:world.density.global_position=player.position+Vector3.UP*1.6
 	since_save+=delta
 	if since_save>12 and motion.length()>.1 and not c.is_empty():since_save=0;save()
 
@@ -294,3 +332,33 @@ func configure_inputs() -> void:
 	for pair in [["journal",6],["interact",0],["flashlight",2]]:
 		var press:=InputEventJoypadButton.new();press.button_index=pair[1]
 		if not InputMap.action_has_event(pair[0],press):InputMap.action_add_event(pair[0],press)
+
+func equip_tool(item:String) -> void:
+	if not item in run.packed:return
+	stow_tool()
+	tool_name=item
+	var model:String="light_frame" if item=="Light frame" else "comparison_folio"
+	held_tool=load("res://shelved/art/"+model+".glb").instantiate()
+	cam.add_child(held_tool)
+	held_tool.position=Vector3(-.22,-.20,-.44)
+	held_tool.rotation_degrees=Vector3(24,-12,7)
+	ui.chosen_tool=item
+	ui.go("Tool")
+
+func stow_tool() -> void:
+	if is_instance_valid(held_tool):held_tool.queue_free()
+	held_tool=null
+	tool_name=""
+
+func apply_settings() -> void:
+	if not world:return
+	cam.fov=GameState.fov
+	get_viewport().msaa_3d=int(GameState.multisample) as Viewport.MSAA
+	for light in world.find_children("*","OmniLight3D",true,false):light.shadow_enabled=GameState.high_quality
+	var node:WorldEnvironment=world.find_children("*","WorldEnvironment",true,false)[0]
+	node.environment.ambient_light_energy=.59*GameState.brightness
+	node.environment.sdfgi_enabled=GameState.gi and GameState.high_quality and DisplayServer.get_name()!="headless"
+	node.environment.ssr_enabled=GameState.reflections
+	world.density.emitting=GameState.dust
+	world.density.visible=GameState.dust
+	node.environment.ssao_enabled=GameState.gi and GameState.high_quality

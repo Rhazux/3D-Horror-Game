@@ -1,18 +1,16 @@
-St. Anne’s Case Files · First-play observation
+Shelved Files · First-play observer sheet
 
-Give the player a fresh profile and this instruction only.
-“Choose a pavilion and a difficulty. Find out what happened, then submit your report when you’re ready.”
+Use a fresh named profile. Give the player this instruction only:
+“Choose an address and a difficulty. Find out what happened, then submit your report when you’re ready.”
 
-Observer sheet
-Date and build __________  Case code __________  Resolution __________
-Record the time and the player's words at each step. Leave the field blank if the player did not reach it.
-1. Chose a pavilion and understood the opening task __________
-2. Located and read the first record __________
-3. Collected a trace and used the laboratory __________
-4. Changed a mark or pinned a record to a person __________
-5. Chose answers and attachments in the report __________
-6. Found the exit and recognised the final confirmation __________
-7. Reopened the correct attempt in the archive __________
-Any prompt, recording or sentence that caused confusion? Copy the wording and note the room or screen. __________
-Which piece of evidence changed your mind? __________
-Did the final report explain why any of your conclusions were wrong or unsupported? __________
+Build ________  Profile ________  Resolution ________  Case code ________
+Record actions and the player's exact words without suggesting a route.
+
+Where did they discover the manual? ______________________________
+What did they issue, buy and pack? _______________________________
+What was the first physical record they examined? _________________
+Which claim did they make and which records did they cite? _________
+Which name did they rule out, and why? ___________________________
+Which piece of evidence changed their mind? ______________________
+What did they misunderstand? Quote the wording. ___________________
+Could they reopen their own filed attempt? ________________________

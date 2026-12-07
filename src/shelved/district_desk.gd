@@ -27,6 +27,7 @@ var frame_index:=0
 var chosen_tool:=""
 var opacity:=.55
 var register_x:=0.0
+var register_y:=0.0
 var active_set:=""
 var left:VBoxContainer
 var right:VBoxContainer
@@ -36,10 +37,8 @@ var lscroll:ScrollContainer
 var rscroll:ScrollContainer
 var scrolls:Dictionary={}
 var rendered:=""
-var leaf:=""
 var playback:Control
 var zoomed:=false
-var typing_focus:Control
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -243,14 +242,16 @@ func manual() -> void:
 	var populate:=func():
 		for n in list.get_children():list.remove_child(n);n.queue_free()
 		for key:String in manual_data.keys()+["Places"]:
-			if (key+" "+str(manual_data.get(key,""))).to_lower().contains(manual_filter.to_lower()):
+			if manual_filter.is_empty() or (key+" "+str(manual_data.get(key,""))).to_lower().contains(manual_filter.to_lower()):
 				button(list,key,func():host.state.manual=key;host.save();draw_page(),key==selected)
 	populate.call();box.text_changed.connect(func(_s):populate.call())
 	text(right,selected,28,"title")
 	if selected=="Places":
 		for a in Files.addresses():text(right,a.title,23,"semi");text(right,a.history);text(right,", ".join(a.rooms),17,"italic")
 	else:text(right,manual_data.get(selected,""))
-	if selected in ["Issued field kit","Light frame","Comparison folio"]:picture(right,"res://shelved/art/issued_case.png",165)
+	if selected in ["Issued field kit","Light frame","Comparison folio"]:
+		var art:String={"Issued field kit":"issued_case","Light frame":"light_frame","Comparison folio":"comparison_folio"}[selected]
+		picture(right,"res://shelved/art/"+art+".png",165)
 	if selected=="Getting Started":text(right,host.key_name("journal")+" · Manual or case journal    "+host.key_name("interact")+" · Examine    "+host.key_name("planning_board")+" · Planning Board")
 	if not host.c.is_empty():button(right,"Reopen the opening file",func():go("Opening file"))
 
@@ -280,7 +281,7 @@ func equipment() -> void:
 				host.run.blood_sources=matches
 				host.save();draw_page())
 		if host.run.has("blood_sources"):text(right,"%d compatible sample sources · "%host.run.blood_sources.size()+", ".join(host.run.blood_sources)+" · time of deposition unknown.")
-		for item in host.run.packed:button(right,item,func():chosen_tool=item;go("Tool"))
+		for item in host.run.packed:button(right,item,host.equip_tool.bind(item))
 		if host.run.packed.is_empty():text(right,"This case contains the issued kit.")
 		button(right,"Read the equipment manual",func():host.state.manual="Issued field kit";go("Field Manual"));return
 	text(right,str(host.state.credits)+" credits   ·   "+str(host.state.packed.size())+" / 2 packed",24,"semi")
@@ -298,7 +299,9 @@ func equipment() -> void:
 				if Store.purchase(host.state,item):notice="Purchased. Pack it separately for the next departure."
 				draw_page())
 			b.disabled=host.state.credits<price
-			if b.disabled:text(right,"Available to buy when you have "+str(price)+" credits.",16)
+			if b.disabled:
+				b.text="Available to buy · "+str(price)+" credits"
+				text(right,"Another "+str(price-int(host.state.credits))+" credits needed.",16)
 	var entry:=line(left,"Loadout name",active_set,func(s):active_set=s)
 	button(left,"Save this loadout",func():
 		if entry.text.strip_edges()!="":host.state.sets[entry.text.strip_edges()]=host.state.packed.duplicate();host.save();draw_page())
@@ -353,7 +356,7 @@ func findings() -> void:
 	var populate:=func():
 		for node in list.get_children():list.remove_child(node);node.queue_free()
 		for p:String in known:
-			if not p.to_lower().contains(filter_text.to_lower()):continue
+			if not filter_text.is_empty() and not p.to_lower().contains(filter_text.to_lower()):continue
 			var why:=Files.reasons(f,p)
 			var label:=p+("    ·   Why?" if why else "")+("    ◯ My Theory" if f.theory==p else "")+("    × Personal mark" if p in f.crossed else "")
 			var b:=button(list,label,func():subject=p;go("Person"))
@@ -401,6 +404,14 @@ func compare() -> void:
 	else:
 		var opts:Array=["Choose a known person"]+Files.known(host.c,f)
 		picker(right,opts,identity,func(s):identity=s)
+	if int(host.c.level)>=2 and kind!="contact":
+		text(right,"Which independent record checks the clock or identity?",18,"semi")
+		var refs:Array=["Select an independent reference"]+f.found.map(func(id):return host.c.records[id].title)
+		var remembered:String=f.get("source_readings",{}).get(kind,"")
+		picker(right,refs,host.c.records[remembered].title if host.c.records.has(remembered) else refs[0],func(value):
+			if not f.has("source_readings"):f.source_readings={}
+			f.source_readings[kind]=f.found[refs.find(value)-1] if refs.find(value)>0 else ""
+			host.save())
 	button(right,"Verify against the selected records",func():
 		var msg:=Files.establish(host.c,f,kind,citations,offset,identity)
 		if msg=="":notice="Verified · "+str(f.verified[kind].text);host.save();switch_page("Evidence & Suspects")
@@ -485,20 +496,22 @@ func result() -> void:
 func tool() -> void:
 	var f:Dictionary=host.run
 	text(left,chosen_tool,24,"title")
+	button(left,"Put back in the case",func():host.stow_tool();back())
 	button(left,"Manual entry",func():host.state.manual=chosen_tool;go("Field Manual"))
 	if chosen_tool=="Light frame":
 		if not Files.includes_all(f.found,["copy","original"]) or host.c.variant!=0:text(right,"File an original photograph and its working print to use the frame.");return
 		var panel:=Control.new();panel.custom_minimum_size=Vector2(400,220);right.add_child(panel)
 		var path:="res://shelved/art/reel_%d.png"%frame_index
 		var original:=TextureRect.new();original.texture=load(path);original.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;original.size=Vector2(400,196);panel.add_child(original)
-		var crop:=TextureRect.new();var atlas:=AtlasTexture.new();atlas.atlas=original.texture;atlas.region=Rect2(0,0,714,450);crop.texture=atlas;crop.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;crop.size=Vector2(310.4,196);crop.position.x=register_x;crop.modulate.a=opacity;panel.add_child(crop)
-		for control_name in ["Opacity","Horizontal registration"]:
+		var crop:=TextureRect.new();var atlas:=AtlasTexture.new();atlas.atlas=original.texture;atlas.region=Rect2(0,0,714,450);crop.texture=atlas;crop.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;crop.size=Vector2(310.4,196);crop.position=Vector2(register_x,register_y);crop.modulate.a=opacity;panel.add_child(crop)
+		for control_name in ["Opacity","Horizontal registration","Vertical registration"]:
 			text(left,control_name,17)
 			var slider:=HSlider.new();slider.min_value=0 if control_name=="Opacity" else -100;slider.max_value=100
-			slider.value=opacity*100 if control_name=="Opacity" else register_x
+			slider.value=opacity*100 if control_name=="Opacity" else register_x if control_name=="Horizontal registration" else register_y
 			slider.value_changed.connect(func(v):
 				if control_name=="Opacity":opacity=v/100.0;crop.modulate.a=opacity
-				else:register_x=v;crop.position.x=v)
+				elif control_name=="Horizontal registration":register_x=v;crop.position.x=v
+				else:register_y=v;crop.position.y=v)
 			left.add_child(slider)
 	else:
 		if f.found.size()<2:text(right,"Collect two records for comparison.");return

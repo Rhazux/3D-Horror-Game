@@ -266,7 +266,7 @@ msgid "select.new"
 msgstr "New Case"
 
 msgid "select.choose"
-msgstr "Choose a pavilion"
+msgstr "Choose a hospital wing"
 
 msgid "select.next"
 msgstr "Choose Difficulty"
@@ -386,7 +386,7 @@ msgid "brief.known.unconfirmed"
 msgstr "The body was found in the {room}. Whether the attack took place there is still open."
 
 msgid "brief.known.roster"
-msgstr "The pavilion was closed. The porter’s register lists {count} people on duty."
+msgstr "The wing was closed. The porter’s register lists {count} people on duty."
 
 msgid "brief.question"
 msgstr "Where was {first} during the last round, and who among the {count} people on duty could have been with the victim at the critical time?"
@@ -395,7 +395,7 @@ msgid "brief.start"
 msgstr "Start in the {room}, where the body was found. Check the duty register in the {desk}."
 
 msgid "brief.reason.dopis"
-msgstr "An unsigned letter reached the archive. “{victim} wasn’t alone in the pavilion that evening. Ask who had the keys.”"
+msgstr "An unsigned letter reached the archive. “{victim} wasn’t alone in the wing that evening. Ask who had the keys.”"
 
 msgid "brief.reason.pitva"
 msgstr "A forensic pathologist reviewing the old post-mortem report noticed that the injury was inconsistent with the reported fall."
@@ -458,7 +458,7 @@ msgid "brief.relationship.1"
 msgstr "The victim was owed a substantial sum and the repayments were overdue."
 
 msgid "brief.relationship.2"
-msgstr "The victim had made a complaint about this person to pavilion management."
+msgstr "The victim had made a complaint about this person to wing management."
 
 msgid "brief.relationship.3"
 msgstr "The two were competing for the shift supervisor’s post."
@@ -695,7 +695,7 @@ msgid "doc.soupis.title"
 msgstr "Duty register"
 
 msgid "doc.soupis.front"
-msgstr "The porter recorded everyone inside when the pavilion was closed ({count} people): {names}."
+msgstr "The porter recorded everyone inside when the wing was closed ({count} people): {names}."
 
 msgid "doc.soupis.back"
 msgstr "“Nobody came in or went out after {time}. I could see the only entrance the whole time.” Signed by the porter."
@@ -1076,7 +1076,7 @@ msgid "journal.compare"
 msgstr "Compare"
 
 msgid "journal.no_cards"
-msgstr "No reference cards on file. Look for staff record folders in the pavilion."
+msgstr "No reference cards on file. Look for staff record folders in the wing."
 
 msgid "journal.hand"
 msgstr "Turn Over"
@@ -1577,7 +1577,7 @@ msgid "staff.role.17"
 msgstr "Building caretaker"
 
 msgid "staff.duty.17"
-msgstr "held the pavilion keys"
+msgstr "held the wing keys"
 
 msgid "staff.role.18"
 msgstr "Rehearsal pianist"
@@ -1631,7 +1631,7 @@ msgid "doc.serizeni.title"
 msgstr "Porter’s log · clock adjustment"
 
 msgid "doc.serizeni.front"
-msgstr "At 21:00 the porter set the reception clock to the radio time signal. The pavilion camera clocks are set independently."
+msgstr "At 21:00 the porter set the reception clock to the radio time signal. The wing camera clocks are set independently."
 
 msgid "doc.serizeni.back"
 msgstr "“Reception keeps the correct time. Anyone using another clock must work out the difference.”"
@@ -1802,7 +1802,7 @@ msgid "result.explain.empty"
 msgstr "You left this question unanswered."
 
 msgid "result.other"
-msgstr "an unidentified person from outside the pavilion"
+msgstr "an unidentified person from outside the wing"
 
 msgid "result.possible"
 msgstr "Your attachments allow these answers: {options}."
@@ -2455,7 +2455,7 @@ msgid "legacy.alibi_otisk.front"
 msgstr "{person} was under observation in the treatment room with a fever from {from} to {to}. Signed by the doctor."
 
 msgid "legacy.alibi_otisk.back"
-msgstr "The treatment room is at the opposite end of the pavilion."
+msgstr "The treatment room is at the opposite end of the wing."
 
 msgid "legacy.zaznam_mista.front"
 msgstr "Video from the {room}. The camera’s own clock appears in the lower left of the picture."
@@ -2743,7 +2743,7 @@ msgid "s.prazdne_misto.prvni_rada.relation"
 msgstr "a long-standing colleague"
 
 msgid "s.prazdne_misto.prvni_rada.report"
-msgstr "Organist {victim} died during evening rehearsal in the music pavilion. The oboist said that from the front row she had seen a particular person walk towards the choir loft. For years her account was treated as direct testimony."
+msgstr "Organist {victim} died during evening rehearsal in the music wing. The oboist said that from the front row she had seen a particular person walk towards the choir loft. For years her account was treated as direct testimony."
 
 msgid "s.prazdne_misto.prvni_rada.seat_back"
 msgstr "Checked from the oboist’s seat. Movement was visible and a voice audible. Neither identified the person."
@@ -2998,7 +2998,7 @@ msgid "s.posledni_policko.svetlo.hints.2"
 msgstr "Compare the filed enlargement with full negative frame 36, then with the exhibition night-shift photograph."
 
 msgid "s.posledni_policko.svetlo.known"
-msgstr "Exhibition reception reported the incident. The porter’s lodge guarded the pavilion’s only entrance."
+msgstr "Exhibition reception reported the incident. The porter’s lodge guarded the wing’s only entrance."
 
 msgid "s.posledni_policko.svetlo.mark.0"
 msgstr "a bandage on the left wrist"

@@ -15,6 +15,8 @@ static func _detect() -> String:
 			return _ensure(a.substr(11).replace("\\\\", "/").trim_suffix("/") + "/")
 		if a.begins_with("--profil="):
 			return _ensure("user://profily/%s/" % a.substr(9).validate_filename())
+	if "--district-benchmark" in OS.get_cmdline_user_args():
+		return _ensure("user://profily/district-benchmark/")
 	return "user://"
 
 

@@ -3,7 +3,6 @@ extends RefCounted
 const NAMES = ["Ada Shaw","Ben Ford","May Cole","Leo Price","Ruth Dale","Tom Reed","Nora Bell","Ellis Ward","Vera Lowe","James West","Ethel Stone","Clive Nash","Dora Miles","Frank Scott","Anne Leigh","Eric Wells","Grace Todd","Jack Snow","Mary Blake","Owen Hart"]
 const COUNTS = [6,8,12,20]
 const CLOCKS = ["20:32–20:34","21:14–21:16","22:06–22:08"]
-const RECORDS = ["roster","copy","cue","first","second","trace","cards","original","letter","transfer"]
 const QUESTIONS = ["Who carried out the assault?","Where did it take place?","What was the incident interval?","What was the dispute about?"]
 static var places: Array = []
 
@@ -68,7 +67,7 @@ static func make(code: String) -> Dictionary:
 		records.original=record("Uncropped reel · frames 418–422","Original · camera C / reel 17","The latch and frame numbers coincide with the copy. Follow the sleeve to the glazing: the reflected face belongs to the single person making the striking movement. The face has round spectacles and a left-side part.","The edge and crop come from one exposure. Use the signed portraits for identification.",3,"reel17")
 	else:
 		records.original=record("Numbered incident sequence","Original · security camera","The uninterrupted image shows the person wearing duty token "+seal+" carrying out the assault in the "+rooms[2]+". The number is legible throughout the sequence.","A token can change hands. Pair this sequence with custody over the full incident, not merely the first issue.",3,"reel17")
-	records.transfer=record("Issue and return counterfoils","Original · custody desk","The clerk issued "+seal+" to "+holder+" at "+clock_label(start-18)+". Returned at "+clock_label(start-8)+". Issued again to "+face+" at "+clock_label(start-5)+". A continuous desk record follows this wearer through "+b+".","The clerk signed as issuer. The last wearer kept the token until "+clock_label(start+7)+". The two carbon leaves describe one transfer register.",1,"custody")
+	records.transfer=record("Issue and return counterfoils","Original · custody desk","The clerk issued "+seal+" to "+holder+" at "+clock_label(start-18)+". Returned at "+clock_label(start-8)+". Issued again to "+face+" at "+clock_label(start-5)+". A continuous desk record follows this wearer through "+b+".","The clerk signed as issuer. The last wearer kept the token until "+clock_label(start+7)+". The two carbon leaves describe one transfer register. A release for the service door is tied to the counterfoil.",1,"custody")
 	records.letter=record("Sealed correspondence","Original · signed correspondence",story.letter,"Filed separately from the duty register. The dispute recorded was "+story.motive+".",3,"letter")
 	var labelled_samples: Array=[cast[0],holder]
 	records.blood=record("Sealed blood sample · B-09","Collected · contemporary evidence envelope","The preserved floor sample was sealed by the scene examiner. Its label records a partial A / D profile. The third marker is unreadable.","The name on the seal is the examiner. Two staff reference cards share the surviving markers. No time of deposition is established.",2,"sample09")
@@ -128,6 +127,10 @@ static func establish(c: Dictionary, run: Dictionary, kind: String, chosen: Arra
 	if req.is_empty() or not includes_all(run.found,chosen) or not includes_all(chosen,req): return "Source or context not established."
 	var excluded: Array=[]
 	var message: String
+	if int(c.level)>=2 and kind in ["first","second","identity"]:
+		var reading: Dictionary=run.get("source_readings",{})
+		var ref: String="cue" if kind in ["first","second"] else ("cards" if c.variant==0 else "transfer")
+		if reading.get(kind,"")!=ref:return "Independent reference not established. Identify the record that checks this reading."
 	var sources: Dictionary={}
 	for id in chosen: sources[id]=c.records[id]
 	if kind in ["first","second"]:

@@ -18,6 +18,7 @@ func run() -> void:
 				var a:=Files.new_attempt(code,[])
 				expect(Files.known(c,a).is_empty(),"Unknown roll")
 				a.found=c.records.keys()
+				a.source_readings={"first":"cue","second":"cue","identity":"cards" if c.variant==0 else "transfer"}
 				var records:Dictionary=c.records
 				var perpetrator:String
 				if c.variant==0:perpetrator=records.cards.front.split("Portrait A: ")[1].split(",")[0]

@@ -492,7 +492,9 @@ func _play_report(c: Dictionary) -> void:
 
 
 func _enter(c: Dictionary) -> void:
-	CaseSession.shelve_current()
+	if not CaseSession.shelve_current():
+		_right.add_child(_typed("The active case could not be filed. Try again.",20))
+		return
 	if String(c.get("type", "")) != "nove":
 		G.push_history(c)
 	CaseSession.pending_case = c
@@ -537,7 +539,9 @@ func show_archive() -> void:
 		if x["status"] == "rozpracovaný" and not (x.get("save", {}) as Dictionary).is_empty():
 			var b := _ink_button(tr("archive.resume"), 20)
 			b.pressed.connect(func() -> void:
-				CaseSession.shelve_current()
+				if not CaseSession.shelve_current():
+					_right.add_child(_typed("The active case could not be filed. Try again.",20))
+					return
 				CaseSession.pending_save = x["save"]
 				GameState.change_scene("res://scenes/case_game.tscn"))
 			row.add_child(b)

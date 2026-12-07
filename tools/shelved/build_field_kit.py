@@ -142,3 +142,23 @@ for i in range(3):
     arm.rotation_euler.y=(i-1)*.30
     reflected_arm.rotation_euler.y=(i-1)*.30
     render("reel_"+str(i),920,450)
+
+# Optional tools are modelled separately so the packed case has a physical inventory.
+for tool in ["light_frame","comparison_folio"]:
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.object.delete(use_global=False)
+    if tool=="light_frame":
+        box("Light box chassis",(0,0,.026),(.32,.23,.052),green)
+        box("Opal glass",(0,0,.054),(.27,.183,.015),paper)
+        for x in [-.145,.145]:
+            box("Registration rail",(x,0,.070),(.018,.19,.018),brass)
+        box("Sliding crossbar",(0,-.058,.075),(.295,.014,.014),foam)
+    else:
+        for x in [-.123,.123]:
+            box("Board",(x,0,.015),(.236,.265,.022),green)
+            box("Sheet",(x,-.008,.032),(.198,.220,.010),paper)
+            box("Spring clip",(x,.098,.052),(.092,.025,.014),brass)
+        box("Hinge",(0,0,.024),(.014,.25,.015),brass)
+    bpy.ops.export_scene.gltf(filepath=str(ROOT/(tool+".glb")),export_format="GLB",export_apply=True)
+    camera((.50,-.56,.64),(0,0,.03),.60)
+    render(tool,520,340)

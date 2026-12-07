@@ -8,6 +8,10 @@ var board_camera:=Transform3D.IDENTITY
 var span:=Vector2(9,8)
 var address_index:=-1
 var target_rooms: Dictionary={}
+var route_door:Node3D
+var route_open:=false
+var latch_slide:=Vector3.RIGHT
+var density:GPUParticles3D
 var props: Dictionary={}
 
 func target(id: String, title: String, point: Vector3, size: Vector3, room: int) -> void:
@@ -19,7 +23,7 @@ func target(id: String, title: String, point: Vector3, size: Vector3, room: int)
 
 func prop(id: String, at: Vector3, angle:=0.0, s:=1.0) -> Node3D:
 	if not props.has(id):
-		var path:="res://assets/models/"+id+".glb" if id!="field_case" else "res://shelved/art/field_case.glb"
+		var path:="res://assets/models/"+id+".glb" if id not in ["field_case","light_frame","comparison_folio"] else "res://shelved/art/"+id+".glb"
 		props[id]=load(path)
 	var n: Node3D=props[id].instantiate()
 	add_child(n)
@@ -40,6 +44,23 @@ func environment() -> void:
 	we.environment=env
 	add_child(we)
 
+	density=GPUParticles3D.new()
+	density.amount=36
+	density.lifetime=5
+	density.preprocess=3
+	density.visibility_aabb=AABB(Vector3(-4,-2,-4),Vector3(8,5,8))
+	var particles:=ParticleProcessMaterial.new()
+	particles.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	particles.emission_box_extents=Vector3(3.2,1.3,3.2)
+	particles.gravity=Vector3(.007,-.009,.002)
+	particles.scale_min=.45;particles.scale_max=1.0
+	density.process_material=particles
+	var fleck:=QuadMesh.new();fleck.size=Vector2(.009,.009)
+	var dust:=StandardMaterial3D.new();dust.billboard_mode=BaseMaterial3D.BILLBOARD_ENABLED
+	dust.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;dust.albedo_color=Color(.75,.72,.63,.36)
+	fleck.material=dust;density.draw_pass_1=fleck;density.position=Vector3(0,1.7,-1)
+	density.emitting=GameState.dust;add_child(density)
+
 func sound(path: String, at: Vector3, level: float) -> void:
 	var player:=AudioStreamPlayer3D.new()
 	var stream=load("res://assets/sounds/"+path)
@@ -47,7 +68,7 @@ func sound(path: String, at: Vector3, level: float) -> void:
 		stream=stream.duplicate()
 		stream.loop_mode=AudioStreamWAV.LOOP_FORWARD
 	player.stream=stream
-	player.bus="Ambience" if AudioServer.get_bus_index("Ambience")>=0 else "SFX"
+	player.bus="Ambient"
 	player.volume_db=level
 	player.max_distance=18
 	player.position=at
@@ -96,6 +117,7 @@ func office(attempts: Array) -> void:
 	prop("records_shelf",Vector3(-5.3,0,-3.6))
 	prop("shelf_binders",Vector3(4.35,0,-3.6))
 	prop("office_chair",Vector3(-4.4,0,-.8),25)
+	Geo.sign_plate(self,"COUNTY RECORDS  /  SHELVED FILES",Vector3(-1.35,3.04,-4.05),0,3.26,.27)
 	var stamp:=Vector3(-3.3,.98,-1.62)
 	Geo.box(self,Vector3(.14,.04,.10),stamp,Mats.dark_metal())
 	Geo.cyl(self,.031,.13,stamp+Vector3.UP*.075,Mats.wood())
@@ -114,7 +136,11 @@ func office(attempts: Array) -> void:
 	Geo.box(self,Vector3(.50,.21,.54),Vector3(4.05,.89,1.35),Mats.metal_green())
 	for i in mini(9,attempts.size()):
 		Geo.box(self,Vector3(.40,.16,.03),Vector3(4.05,1.00,1.2+i*.045),Mats.sheet())
-	target("archive","Case Archive",Vector3(4.65,.95,1.35),Vector3(2,.95,.8),0)
+	target("archive","Case Archive",Vector3(4.9,.95,1.25),Vector3(1.05,1.5,.85),0)
+	if not attempts.is_empty():
+		var tab:=Vector3(4.05,1.17,1.79)
+		Geo.sign_plate(self,attempts[0].code,tab,0,.42,.095)
+		target("folder","Filed attempt · "+str(attempts[0].code),tab,Vector3(.51,.32,.38),0)
 	Geo.sign_plate(self,"CASE ARCHIVE",Vector3(4.65,1.9,1.05),0,1.15,.22)
 	lamp(Vector3(-1.3,3.05,-2.7),true)
 	lamp(Vector3(2.3,2.85,-2.8),true)
@@ -138,28 +164,58 @@ func shell(centre: Vector3, cell: Vector2i, cells: Array, style: int, height: fl
 		var wall_mats: Array=[Mats.wall_cream(),Mats.pbr("concrete",.42,true,Color("#ad9b7e")),Mats.wall_green(),Mats.concrete(),Mats.solid(Color("#633f42"))]
 		for piece in pieces:
 			var size:=Vector3(piece[1],height,.18) if horizontal else Vector3(.18,height,piece[1])
-			Geo.solid_box(self,size,mid+tangent*float(piece[0])+Vector3.UP*height/2,wall_mats[style])
+			var loc:=mid+tangent*float(piece[0])
+			if address_index in [3,4] and cell==Vector2i(0,-1) and side==Vector2i.RIGHT and float(piece[0])>0:
+				Geo.solid_box(self,Vector3(.18,1.55,size.z),loc+Vector3.UP*.775,wall_mats[style])
+				Geo.solid_box(self,Vector3(.18,height-2.67,size.z),loc+Vector3.UP*((height+2.67)/2),wall_mats[style])
+				Geo.solid_box(self,Vector3(.07,1.12,size.z),loc+Vector3.UP*2.11,Mats.clear_glass())
+				Geo.box(self,Vector3(.24,.09,size.z),loc+Vector3.UP*1.56,Mats.wood())
+			else:Geo.solid_box(self,size,loc+Vector3.UP*height/2,wall_mats[style])
 		if open:
 			Geo.box(self,Vector3(2.26,.28,.2) if horizontal else Vector3(.2,.28,2.26),mid+Vector3.UP*2.63,Mats.wood())
 		for beam in [-1,1]:
 			Geo.box(self,Vector3(.13,height,.13),mid+tangent*(length*.42)*beam+Vector3.UP*height/2,Mats.wood() if style in [1,4] else Mats.metal_green())
 
-func field(c: Dictionary) -> void:
+func field(c: Dictionary,packed:Array=[]) -> void:
 	environment()
 	address_index=c.site
 	var address: Dictionary=Files.addresses()[address_index]
-	room_names=address.rooms
+	room_names=address.rooms.duplicate()
 	span=[Vector2(8,8),Vector2(7.5,10),Vector2(10,8),Vector2(10,9),Vector2(9,10)][address_index]
 	var cells:Array=address.cells.map(func(x):return Vector2i(x[0],x[1]))
+	var spare:Vector2i=[Vector2i(-1,0),Vector2i(1,-2),Vector2i(1,0),Vector2i(-1,0),Vector2i(1,0)][address_index]
+	cells.append(spare)
+	room_names.append(["Staff corridor","Vestry passage","Parcel passage","Inspection passage","Service passage"][address_index])
 	for i in cells.size():
 		var origin:=Vector3(cells[i].x*span.x,0,cells[i].y*span.y)
+		if address_index in [3,4] and i==2:origin.y=.90
 		centres.append(origin)
 		var h:float=[3.5,5.7,4.2,5.0,5.8][address_index]
 		shell(origin,cells[i],cells,address_index,h)
 		lamp(origin+Vector3(-1.7,3.0,.6),address_index in [1,4],9)
 		Geo.sign_plate(self,room_names[i],origin+Vector3(-2,1.85,-span.y/2+.18),0,2.05,.32)
-		dress(origin,i)
-		architecture(origin,i)
+		if i<5:
+			dress(origin,i)
+			architecture(origin,i)
+		else:
+			var adjacent:Vector2i=cells[0] if (cells[0]-spare).length_squared()==1 else cells[2]
+			var axis:Vector2i=adjacent-spare
+			var dp:=origin+Vector3(axis.x*span.x/2,0,axis.y*span.y/2)
+			route_door=Geo.node(self,dp,90.0 if axis.x!=0 else 0.0)
+			latch_slide=route_door.basis.x
+			Geo.solid_box(route_door,Vector3(2.17,2.38,.10),Vector3.UP*1.19,Mats.metal_green())
+			Geo.sign_plate(route_door,"SERVICE RELEASE",Vector3(0,1.43,.08),0,.8,.16)
+			Geo.sign_plate(route_door,"SERVICE RELEASE",Vector3(0,1.43,-.08),180,.8,.16)
+			target("latch","Service door · release latch",dp+Vector3.UP*1.1,Vector3(2.18,2.2,.38) if axis.x==0 else Vector3(.38,2.2,2.18),i)
+
+	if address_index in [3,4]:
+		var crossing:Vector3=centres[1]+Vector3(span.x/2-1.42,.40,0)
+		Geo.solid_box(self,Vector3(3.00,.15,1.74),crossing,Mats.pbr("wood",.65),Vector3(0,0,17.4))
+		# A second ramp approaches the raised booth from the service passage in the cinema.
+		if address_index==4:
+			Geo.solid_box(self,Vector3(1.7,.15,3.00),centres[3]+Vector3(0,.40,span.y/2-1.42),Mats.wood(),Vector3(-17.4,0,0))
+			Geo.solid_box(self,Vector3(1.7,.15,3.00),centres[5]+Vector3(0,.40,-span.y/2+1.42),Mats.wood(),Vector3(17.4,0,0))
+
 	var counts: Dictionary={}
 	for id: String in c.records:
 		var record: Dictionary=c.records[id]
@@ -186,12 +242,23 @@ func field(c: Dictionary) -> void:
 	var base:=centres[0]+Vector3(span.x*.29,0,span.y*.23)
 	desk(base,1.65)
 	prop("field_case",base+Vector3.UP*.9,0,1.25)
+	for item_index in packed.size():
+		var equipment_id: String="light_frame" if packed[item_index]=="Light frame" else "comparison_folio"
+		prop(equipment_id,base+Vector3(-.6+item_index*1.17,.92,.19),6,1)
 	target("lab","Field kit · portable laboratory",base+Vector3.UP*1.03,Vector3(1.5,.55,.88),0)
 	var exit_pos:=centres[0]+Vector3(-2,0,span.y/2-.20)
 	prop("door_leaf",exit_pos,180)
 	target("exit","Return to the records office",exit_pos+Vector3.UP*1.1,Vector3(1.5,2.2,.5),0)
 	Geo.sign_plate(self,"FIELD EXIT",exit_pos+Vector3(0,2.48,-.22),180,1.1,.22)
+	sound(["admissions_clock.wav","chapel_air.wav","stores_vent.wav","power_hum_loop.ogg","light_buzz_loop.ogg"][address_index],centres[4]+Vector3(-1,2,-1),-26)
 	sound(["exchange_fan.wav","rain_loop.ogg","wind_loop.ogg","generator_loop.ogg","chapel_air.wav"][address_index],centres[1]+Vector3(2,2,1),-19)
+
+func toggle_latch() -> void:
+	if not route_door or route_open:return
+	route_open=true
+	route_door.position+=latch_slide*2.25
+	targets.latch.set_meta("caption","Service latch · open")
+	GameState.play_3d("door_unlock",route_door.position,-10)
 
 func dress(p: Vector3,i: int) -> void:
 	match address_index:
@@ -295,7 +362,7 @@ func architecture(p:Vector3,i:int) -> void:
 					Geo.sign_plate(self,"REGISTERED POST",p+Vector3(-3.4,1.38,-.3),0,1.45,.23)
 		3:
 			if i in [0,1,2]:window_grid(p+Vector3(2.7,2.9,-4.34),2.9,.95,Color("#b3c5a5"))
-			if i==1:
+			if i==4:
 				# Walkable sloped access to the inspection gantry; the flat route stays open below.
 				var gantry:=p+Vector3(-3.9,.93,.8)
 				Geo.solid_box(self,Vector3(1.45,.17,3.8),gantry,Mats.dark_metal())

@@ -581,6 +581,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _prewarm() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
+	# The first physical sheet otherwise loads its paper texture on the input frame.
+	desk._t("sheet_typed.png")
+	desk._t("sheet_back.png")
 	var cam := Camera3D.new()
 	cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	cam.fov = GameState.fov

@@ -25,3 +25,7 @@ Při srovnání svědkovy židle v S23-AAADL-A se ukázala chyba předchozího e
 Přehrávač přenáší přesah snímku za bod B, zahraje značku přímo na A a titulek časuje podle události. Párová stopa N322-AAABE-A nyní přehrává dvě zabzučení a cvaknutí, které popisuje přepis. Obě časové značky (21:54:32 a 21:49:40) prošly testem. Na Windows byla pořízena šestice skutečných nahrávek herního mixu přes WASAPI. Čtyři prostorové zdroje překročily hranici smyčky při přechodu mezi místnostmi. Subjektivní poslech a slepé hraní člověkem zůstávají otevřené.
 
 Ve zdrojovém exportu e906e07 se při třech návratech do menu drželo osm zvukových uzlů a sedm aktivních zdrojů. Windows přesto při běžném Quit v rychlém testu hlásily 15 živých instancí a 4 prostředky. Úklid před ukončením odstranil hlášení běžného Quit. Vynucený --quit-after obchází obsluhu tlačítka. Přesná měření a obrazové porovnání jsou ve finálním předání.
+
+## První otevření dokumentu
+
+Samostatná sonda naměřila v prvním dokumentu 17,16 ms při načtení textury psacího papíru. Hra nyní připraví přední a zadní stranu listu během načítání případu. Výsledky konečného balíčku jsou v [přejímce](../technika/prejimka-v0-13-beta.md).

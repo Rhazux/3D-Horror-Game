@@ -1,6 +1,6 @@
 ---
 title: Odložené spisy – wiki projektu
-date: 2026-12-06
+date: 2026-12-07
 tags: [moc, index]
 aliases: [Wiki, Rozcestník wiki]
 ---
@@ -11,6 +11,14 @@ Pracovní znalostní báze ke hře **Odložené spisy**: jak hra funguje, z čeh
 
 > [!TIP]
 > Otevři v Obsidianu celou složku repozitáře jako vault (*Open folder as vault*). Odkazy jsou obyčejné relativní markdownové odkazy, takže fungují i na GitHubu a ve VS Code.
+
+## Vývojová verze 0.13
+
+- [Předání, testy a otevřené vady](vyvoj/predani-v0-13-dev.md)
+- [Testy, výkon a diagnostika záseků](technika/testovaci-protokol-v0-13-dev.md)
+- [Srovnávací snímky čtyř pavilonů](grafika-a-zvuk/snimky-v0-13.md)
+- [Architektura anglické lokalizace a slovník](technika/english-localization.md)
+- [Připravenost pro Steam](../STEAM_READINESS.md)
 
 ## Hra
 

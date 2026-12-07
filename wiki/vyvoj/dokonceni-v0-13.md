@@ -7,3 +7,11 @@ Výchozí revize a1da046, zabalená hra e906e07. U S23-AAADL-A byly česky úvod
 Godot 4.7.2 na Windows s parametrem --language cs prošel exportovaný PCK. Kontrola 12 historických vzorků a generovaných spisů pokryla 141 případů, šest rodin a všech 16 variant. S23-AAADL-A skončil výsledkem 4/4 po 196 metrech chůze. N222-AAAAB-A skončil doloženým obviněním po 196 metrech a 24 kliknutích. Zachycení textu na vykreslení a v každém snímku zaznamenalo 278 a 417 různých textů. Historický export vytvořil dva rozdílné uzavřené pokusy a jeden rozehraný. Nový proces otevřel oba výsledky, zachoval prázdnou odpověď, české poznámky i důvod připnutí. Fokus výsledku byl při odebrání obrazovky bez varování.
 
 Automatizovaný průchod používá testovacího řešitele. Samostatné lidské hraní zůstává otevřené.
+
+## Odezva deníku
+
+Etapa angličtiny je v revizi 00a038f. Na N242-AAAA4-A před změnou opakovaně dominovalo vytvoření dvaceti tlačítek jmen (9–11 ms). Expert používá textový seznam, k otevření nenačítá dvacet portrétů. Fonty se načítají při vytvoření deníku. Opakovaně se teď využívají jednotlivé ovládací prvky, dohledané profese a záznamy. Rozečtený dokument již nevyvolá okamžité druhé překreslení.
+
+Windows, RTX 4060 Laptop, Forward+, nezměněné High, N242-AAAA4-A. Z otevřeného deníku uplynulo od volby People po frame_post_draw v původním exportu 26,7 ms. V novém PCK byla první tři měření 20,5 / 19,4 / 21,6 ms a s velkým písmem 20,0 ms. Dokument 46,8 → 36,7–39,2 ms, laboratoř s prvním hromadným porovnáním 45,7 → 27,6–28,9 ms. Původní číslo 50,1 ms z dlouhé procházky zahrnuje zároveň otevření deníku na předchozí stránce a přepnutí na People. Obojí je třeba reportovat samostatně.
+
+CompositorEffect na hráčově kameře odečetl interní 3D rozměr 1920 × 1080 i cílový 1920 × 1080. Win32 GetClientRect hlásil 1920 × 1082 při 96 DPI, Godot velikost okna 1920 × 1080, logické plátno 1600 × 900 a textura kořenového viewportu 2304 × 1296. S vypnutým škálováním plátna byly logický viewport, textura a 3D buffer všechny 1920 × 1080. Načítání a paměť zahrnují celou scénu. Vrchol working set do převzetí spisu byl před změnou 1709 MiB a poté 1663–1685 MiB. Testovací sonda je v src/tests/journal_latency.gd.

@@ -40,6 +40,9 @@ var _dirty := false
 var _sfilter := "all"     # nové spisy: filtr jmen (all/open/check/out)
 var _sgroup := "odd"      # seskupení: oddělení / směna
 var _cmp := ""            # druhá osoba pro porovnání vedle sebe
+var _people_scroll: ScrollContainer
+var _people_rows: VBoxContainer
+var _people_controls := {}
 var _sscroll := 0         # poloha v seznamu jmen (zachová se při návratu z detailu)
 var _pair: Array = []     # dva podklady otevřené vedle sebe (stopa a reference)
 var _trace := ""          # vybraná stopa v laboratoři
@@ -63,6 +66,16 @@ var _f_type: Font
 var _f_type_b: Font
 var _f_mono: Font
 var _tex := {}
+var profile_redraw := false
+var redraw_times := {}
+var _stamp_usec := 0
+
+func _measure_phase(label: String) -> void:
+	if profile_redraw:
+		var now := Time.get_ticks_usec()
+		redraw_times[label] = (now - _stamp_usec) / 1000.0
+		_stamp_usec = now
+
 
 
 const Brief := preload("res://scripts/cases/case_brief.gd")
@@ -292,11 +305,18 @@ func _has_unanalysed() -> bool:
 
 func _clear(box: Container) -> void:
 	for ch in box.get_children():
+		if ch == _people_scroll:
+			_people_scroll.hide()
+			continue
 		box.remove_child(ch)
 		ch.queue_free()
 
 
 func _redraw() -> void:
+	_dirty = false
+	if profile_redraw:
+		redraw_times.clear()
+		_stamp_usec = Time.get_ticks_usec()
 	var terminal := mode == "terminal"
 	_book.visible = not terminal
 	_crt.visible = terminal
@@ -308,8 +328,10 @@ func _redraw() -> void:
 		if t[0] == "vyslech" and mode != "phone" and f.heard.is_empty():
 			continue
 		_tabbar.add_child(_tab_button(t[0], tr("journal.tab." + String(t[0]))))
+	_measure_phase("tabs")
 	_clear(_left)
 	_clear(_right)
+	_measure_phase("remove_previous_page")
 	match _tab:
 		"spis": _page_spis()
 		"podezreli": _page_suspects()
@@ -318,6 +340,7 @@ func _redraw() -> void:
 		"souvislosti": _page_links()
 		"vyslech": _page_interview()
 		_: _page_spis()
+	_measure_phase("page_body")
 
 
 func _tab_button(id: String, text: String) -> Control:
@@ -603,6 +626,9 @@ func _page_suspects() -> void:
 
 # ------------------------------------------------------------ stránka DŮKAZY
 func _page_evidence() -> void:
+	if _opened and _sel != "" and f.has(_sel):
+		f.mark_read(_sel)
+		_dirty = false
 	var list: Array = f.display_evidence()
 	_left.add_child(_heading(tr("journal.tab.dukazy"), 52))
 	if list.is_empty():
@@ -676,7 +702,6 @@ func _page_evidence() -> void:
 			_right.add_child(_para(tr("journal.select_left"), 19, INK_SOFT))
 		return
 	# pravá stránka – list dokumentu (otevřený hráčem → přečteno)
-	f.mark_read(_sel)
 	var e: Dictionary = f.display_ev(_sel)
 	var head := HBoxContainer.new()
 	var ic := TextureRect.new()
@@ -1118,7 +1143,7 @@ const MARK_TXT := {"": "○ otevřené", "check": "? prověřuji", "out": "✕ v
 
 func _shifts_known() -> bool:
 	for id: String in f.found:
-		for fa: Dictionary in f.display_ev(id).get("facts", []):
+		for fa: Dictionary in f.ev(id).get("facts", []):
 			if fa["t"] == "roster":
 				return true
 	return false
@@ -1131,6 +1156,7 @@ func _mark_of(pid: String) -> String:
 
 func _page_suspects_new() -> void:
 	var persons: Array = f.c["persons"]
+	var roster_known := _shifts_known()
 	var cnt := {"all": persons.size(), "open": 0, "check": 0, "out": 0}
 	for p: Dictionary in persons:
 		var m := _mark_of(p["id"])
@@ -1153,7 +1179,7 @@ func _page_suspects_new() -> void:
 		_redraw())
 	chips.add_child(gb)
 	_left.add_child(chips)
-	if not _shifts_known():
+	if not roster_known:
 		_left.add_child(_para(tr("journal.shifts"), 16, INK_SOFT))
 	if cnt["out"] == persons.size():
 		var back := _ink_button(tr("journal.clear_all"), 19)
@@ -1162,13 +1188,17 @@ func _page_suspects_new() -> void:
 				f.set_mark(p["id"], "")
 			_redraw())
 		_left.add_child(back)
-	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(0, 560)
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var lst := VBoxContainer.new()
-	lst.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.add_child(lst)
-	_left.add_child(sc)
+	if _people_scroll == null:
+		_people_scroll = ScrollContainer.new()
+		_people_scroll.custom_minimum_size = Vector2(0, 560)
+		_people_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		_people_rows = VBoxContainer.new()
+		_people_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_people_scroll.add_child(_people_rows)
+		_people_scroll.get_v_scroll_bar().value_changed.connect(func(value: float) -> void:
+			if _people_scroll.is_visible_in_tree(): _sscroll = int(value))
+		_left.add_child(_people_scroll)
+	_left.move_child(_people_scroll, -1)
 	var groups := {}
 	var dept_known: bool = f.has("soupis")   # oddělení uvádí až soupis na vrátnici
 	if not dept_known:
@@ -1177,34 +1207,61 @@ func _page_suspects_new() -> void:
 		var m := _mark_of(p["id"])
 		if _sfilter != "all" and _sfilter != ("open" if m == "" else m):
 			continue
-		var g: String = (p["group"] if _sgroup == "smena" and _shifts_known() else (p["dept"] if dept_known else tr("journal.people_intro")))
-		groups[g] = groups.get(g, []) + [p]
+		var g: String = (p["group"] if _sgroup == "smena" and roster_known else (p["dept"] if dept_known else tr("journal.people_intro")))
+		if not groups.has(g): groups[g] = []
+		groups[g].append(p)
 	var keys := groups.keys()
 	keys.sort()
 	if _person == "" or f.person(_person).is_empty():
 		_person = persons[0]["id"]
+	_measure_phase("group_and_filters")
+	var order := 0
+	var present := {}
 	for g: String in keys:
-		lst.add_child(_lbl(Brief.Terms.section(g).to_upper(), 17, RED, _f_title))
+		var section_key := "section/" + g
+		var heading: Label = _people_controls.get(section_key)
+		if heading == null:
+			heading = _lbl("", 17, RED, _f_title)
+			_people_rows.add_child(heading)
+			_people_controls[section_key] = heading
+		heading.text = Brief.Terms.section(g).to_upper()
+		heading.add_theme_font_size_override("font_size", _sz(17))
+		heading.show()
+		if heading.get_index() != order: _people_rows.move_child(heading, order)
+		order += 1
+		present[section_key] = true
 		for p: Dictionary in groups[g]:
-			var m := _mark_of(p["id"])
-			var pins: int = (f.pins.get(p["id"], []) as Array).size()
-			var b := Button.new()
-			b.flat = p["id"] != _person
-			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			b.text = "%s  %s%s%s" % [MARK_TXT[m].left(1), p["name"], (" — %s, %s" % [Brief.Terms.staff(p, "role"), Brief.Terms.staff(p, "duty")]) if dept_known else "", ("   📌%d" % pins) if pins > 0 else ""]
-			b.add_theme_font_override("font", _f_body)
-			b.add_theme_font_size_override("font_size", _sz(19))
-			b.add_theme_color_override("font_color", INK_SOFT if m == "out" else INK)
-			b.add_theme_color_override("font_hover_color", RED)
-			b.pressed.connect(func() -> void:
-				_sscroll = sc.scroll_vertical
-				_person = p["id"]
-				GameState.play_2d("paper", -16.0)
-				_redraw())
-			lst.add_child(b)
-	sc.scroll_vertical = _sscroll
-	sc.set_deferred("scroll_vertical", _sscroll)
-	sc.get_v_scroll_bar().value_changed.connect(func(v: float) -> void: _sscroll = int(v))
+			var pid: String = p.id
+			var b: Button = _people_controls.get(pid)
+			if b == null:
+				b = Button.new()
+				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+				b.add_theme_font_override("font", _f_body)
+				b.add_theme_color_override("font_hover_color", RED)
+				b.pressed.connect(func() -> void:
+					_person = pid
+					GameState.play_2d("paper", -16.0)
+					_redraw())
+				_people_rows.add_child(b)
+				_people_controls[pid] = b
+			var m := _mark_of(pid)
+			var pins: int = f.pins.get(pid, []).size()
+			b.flat = pid != _person
+			b.text = "%s  %s%s%s" % [MARK_TXT[m].left(1), p.name, (" — %s, %s" % [Brief.Terms.staff(p,"role"), Brief.Terms.staff(p,"duty")]) if dept_known else "", ("   📌%d" % pins) if pins > 0 else ""]
+			if b.get_theme_font_size("font_size") != _sz(19):
+				b.add_theme_font_size_override("font_size", _sz(19))
+			var colour := INK_SOFT if m == "out" else INK
+			if b.get_theme_color("font_color") != colour:
+				b.add_theme_color_override("font_color", colour)
+			b.show()
+			if b.get_index() != order: _people_rows.move_child(b, order)
+			order += 1
+			present[pid] = true
+	for key: String in _people_controls:
+		if not present.has(key): _people_controls[key].hide()
+	_people_scroll.show()
+	_people_scroll.set_deferred("scroll_vertical", _sscroll)
+	_measure_phase("person_buttons")
 	if _cmp != "" and _cmp != _person:
 		_compare_page(_person, _cmp)
 	else:
@@ -1373,7 +1430,7 @@ func _evidence_new_extra(e: Dictionary) -> void:
 ## Podklad s referenční kartou dané osoby (krev / otisk), pokud ho hráč má.
 func _ref_doc(pid: String) -> String:
 	for id: String in f.found:
-		for fa: Dictionary in f.display_ev(id).get("facts", []):
+		for fa: Dictionary in f.ev(id).get("facts", []):
 			if fa["t"] == "profiles" and (fa["map"] as Dictionary).has(pid):
 				return id
 	return ""
@@ -1421,7 +1478,7 @@ func _crt_lab_new() -> void:
 		ob.pressed.connect(func() -> void:
 			var ref_doc := ""
 			for id: String in f.found:
-				for fa: Dictionary in f.display_ev(id).get("facts", []):
+				for fa: Dictionary in f.ev(id).get("facts", []):
 					if fa["t"] == "profiles" and (fa["map"] as Dictionary).has(r["pid"]):
 						ref_doc = id
 			mode = "journal"

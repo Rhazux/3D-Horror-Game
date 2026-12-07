@@ -49,8 +49,15 @@ var seen := {}                   # id -> místnost (stopa zahlédnutá, ale nevz
 var intro_seen := false          # úvodní spis převzat po vstupu do mapy
 
 
+var _records_by_id := {}
+var _persons_by_id := {}
+
 func _init(case_data: Dictionary = {}) -> void:
 	c = case_data
+	for record: Dictionary in c.get("evidence", []):
+		_records_by_id[record.id] = record
+	for entry: Dictionary in c.get("persons", []):
+		_persons_by_id[entry.id] = entry
 	if is_new() and not "uvod" in found:
 		found.append("uvod")
 
@@ -66,10 +73,7 @@ func gen():
 
 # ------------------------------------------------------------ dotazy
 func ev(id: String) -> Dictionary:
-	for e: Dictionary in c["evidence"]:
-		if e["id"] == id:
-			return e
-	return {}
+	return _records_by_id.get(id, {})
 
 
 const EvidenceText := preload("res://scripts/cases/evidence_text.gd")
@@ -90,10 +94,7 @@ func display_evidence() -> Array:
 	return found_evidence().map(func(e: Dictionary) -> Dictionary: return display_ev(e.id))
 
 func person(pid: String) -> Dictionary:
-	for p: Dictionary in c["persons"]:
-		if p["id"] == pid:
-			return p
-	return {}
+	return _persons_by_id.get(pid, {})
 
 
 func has(id: String) -> bool:

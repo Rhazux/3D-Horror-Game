@@ -2474,3 +2474,42 @@ msgstr "The fingerprint records contact. The key was returned before the attack 
 
 msgid "legacy.reason.sync"
 msgstr "The clocks differ. Identify the unique double dip on both tapes before using the reception recording as an alibi."
+
+msgid "overview.heading"
+msgstr "Overview"
+
+msgid "overview.records"
+msgstr "Evidence"
+
+msgid "overview.unread"
+msgstr "Unread"
+
+msgid "overview.samples"
+msgstr "Samples to Compare"
+
+msgid "overview.log"
+msgstr "Duty Log"
+
+msgid "overview.empty"
+msgstr "No entries yet. Start at reception."
+
+msgid "overview.new"
+msgstr "  ·  new"
+
+msgid "overview.older"
+msgstr "Earlier entries: {count}"
+
+msgid "overview.marks"
+msgstr "Your marks · Investigating: {checking} · Ruled out: {out} · Undecided: {open}"
+
+msgid "report.draft_progress"
+msgstr "Draft · Answers completed: {answered}/{total} · Evidence attached: {attached}"
+
+msgid "hud.case_id"
+msgstr "Case {code}"
+
+msgid "hud.current_objective"
+msgstr "Current Objective"
+
+msgid "sign.fire_extinguisher"
+msgstr "FIRE EXTINGUISHER"

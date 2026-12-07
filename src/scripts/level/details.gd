@@ -209,7 +209,7 @@ func _wall_side(id: String, side: Dictionary, corridor: bool) -> void:
 					if _free(sbox):
 						var sp: Vector3 = side["a"] + side["dir"] * t + side["n"] * 0.012
 						sp.y = 1.86
-						Geo.sign_plate(level, "HASICÍ PŘÍSTROJ", sp, _rot_for(side), 0.28, 0.12, Color(0.72, 0.08, 0.06), Color(0.97, 0.95, 0.9), 40)
+						Geo.sign_plate(level, TranslationServer.translate("sign.fire_extinguisher"), sp, _rot_for(side), 0.28, 0.12, Color(0.72, 0.08, 0.06), Color(0.97, 0.95, 0.9), 40)
 						_reserve(sbox)
 					t += 7.0
 					continue

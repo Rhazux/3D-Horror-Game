@@ -361,13 +361,12 @@ func _tab_button(id: String, text: String) -> Control:
 # ------------------------------------------------------------ stránka SPIS
 func _page_spis() -> void:
 	var c: Dictionary = Brief.view(f.c)
-	var lv: Dictionary = CaseLibrary.LEVELS[int(c["level"])]
 	var top := HBoxContainer.new()
-	top.add_child(_lbl("SPIS  %s" % c.get("code", ""), 20, INK_SOFT, _f_type_b))
+	top.add_child(_lbl(tr("hud.case_id").format({"code": c.get("code", "")}).to_upper(), 20, INK_SOFT, _f_type_b))
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(sp)
-	top.add_child(_lbl(lv["name"].to_upper(), 20, RED, _f_title))
+	top.add_child(_lbl(Brief.Terms.difficulty(int(c["level"])).to_upper(), 20, RED, _f_title))
 	_left.add_child(top)
 	_left.add_child(_heading(String(c["title"]).to_upper(), 58))
 	_left.add_child(_lbl("%s  ·  %s" % [c["family_title"], c["layout_name"]], 19, INK_SOFT, _f_italic))
@@ -431,7 +430,7 @@ func _page_spis() -> void:
 ## Přehled stavu vyšetřování: počitadla, místnosti s počtem nalezených podkladů a hráčova
 ## vlastní rozhodnutí o podezřelých. Jen to, co hráč už ví – nic neprozrazuje.
 func _overview() -> void:
-	_right.add_child(_heading("PŘEHLED", 28))
+	_right.add_child(_heading(tr("overview.heading"), 28))
 	var found: Array = f.display_evidence()
 	var total := 0
 	for e: Dictionary in f.c["evidence"]:
@@ -443,9 +442,9 @@ func _overview() -> void:
 			waiting += 1
 	var tiles := HBoxContainer.new()
 	tiles.add_theme_constant_override("separation", 12)
-	tiles.add_child(_tile("PODKLADY", "%d / %d" % [found.filter(func(e: Dictionary) -> bool: return not e["kind"] in ["terminal", "phone"]).size(), total], INK))
-	tiles.add_child(_tile("NEPŘEČTENÉ", str(f.unread.size()), RED if f.unread.size() > 0 else INK_SOFT))
-	tiles.add_child(_tile("VZORKY K POROVNÁNÍ", str(waiting), RED if waiting > 0 else INK_SOFT))
+	tiles.add_child(_tile(tr("overview.records"), "%d / %d" % [found.filter(func(e: Dictionary) -> bool: return not e["kind"] in ["terminal", "phone"]).size(), total], INK))
+	tiles.add_child(_tile(tr("overview.unread"), str(f.unread.size()), RED if f.unread.size() > 0 else INK_SOFT))
+	tiles.add_child(_tile(tr("overview.samples"), str(waiting), RED if waiting > 0 else INK_SOFT))
 	_right.add_child(tiles)
 	# místnosti: ● nalezeno, ○ ještě chybí
 	var grid := GridContainer.new()
@@ -478,7 +477,7 @@ func _overview() -> void:
 			"sus": sus += 1
 			"out": out += 1
 	if not known.is_empty():
-		_right.add_child(_para("Podezřelí: %d podezřelý · %d vyloučen · %d bez rozhodnutí" % [sus, out, known.size() - sus - out], 19, INK_SOFT))
+		_right.add_child(_para(tr("overview.marks").format({"checking": sus, "out": out, "open": known.size() - sus - out}), 19, INK_SOFT))
 
 
 func _tile(title: String, value: String, col: Color) -> Control:
@@ -504,9 +503,9 @@ func _tile(title: String, value: String, col: Color) -> Control:
 
 ## Záznam služby: co bylo nalezeno, kde a kdy (herní čas od vstupu), nejnovější nahoře.
 func _duty_log(limit: int) -> void:
-	_right.add_child(_heading("ZÁZNAM SLUŽBY", 34))
+	_right.add_child(_heading(tr("overview.log"), 34))
 	if f.found.is_empty():
-		_right.add_child(_hand("Zatím nic. Začni recepcí.", 24, INK_SOFT))
+		_right.add_child(_hand(tr("overview.empty"), 24, INK_SOFT))
 		return
 	var ids: Array = f.found.duplicate()
 	ids.reverse()
@@ -523,11 +522,11 @@ func _duty_log(limit: int) -> void:
 		col.add_theme_constant_override("separation", -2)
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		col.add_child(_lbl(String(e["title"]), 19, INK, _f_semi))
-		col.add_child(_lbl(Brief.Terms.room(f.c, String(info.get("room", e["room"]))) + ("  ·  nové" if f.unread.has(id) else ""), 15, INK_SOFT, _f_italic))
+		col.add_child(_lbl(Brief.Terms.room(f.c, String(info.get("room", e["room"]))) + (tr("overview.new") if f.unread.has(id) else ""), 15, INK_SOFT, _f_italic))
 		row.add_child(col)
 		_right.add_child(row)
 	if ids.size() > limit:
-		_right.add_child(_lbl("… a %d starších" % (ids.size() - limit), 15, INK_SOFT, _f_italic))
+		_right.add_child(_lbl(tr("overview.older").format({"count": ids.size() - limit}), 15, INK_SOFT, _f_italic))
 
 
 # ------------------------------------------------------------ stránka PODEZŘELÍ
@@ -1110,7 +1109,7 @@ func _crt_verdict() -> void:
 					f.toggle_support(x["ev"])
 			_redraw())
 		_crt_body.add_child(pa)
-	_crt_body.add_child(_crt_text("STAV KONCEPTU: vyplněno %d ze %d odpovědí · přiloženo %d podkladů" % [f.draft_filled(), f.dims().size(), (f.draft["support"] as Array).size()], 20, CRT))
+	_crt_body.add_child(_crt_text(tr("report.draft_progress").format({"answered": f.draft_filled(), "total": f.dims().size(), "attached": f.draft["support"].size()}), 20, CRT))
 
 
 # ------------------------------------------------------------ nové spisy: podezřelí

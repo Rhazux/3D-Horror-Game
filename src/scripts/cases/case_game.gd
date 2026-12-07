@@ -114,7 +114,7 @@ func _ready() -> void:
 	hud = HUD.new()
 	add_child(hud)
 	hud.bind(player)
-	hud.case_label = "Spis " + String(file.c.get("code", ""))
+	hud.case_label = String(file.c.get("code", ""))
 	hud.case_total = 0
 	pause = PauseMenu.new()
 	pause.case_mode = true

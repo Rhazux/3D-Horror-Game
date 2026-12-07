@@ -97,7 +97,7 @@ func _ready() -> void:
 		_fail("přepnutí na záložku Důkazy označilo podklady jako přečtené")
 	else:
 		_say("  ok: přepnutí na Důkazy nic neoznačilo (%d nepřečtených)" % f.unread.size())
-	await _visible(desk, "● Nové")
+	await _visible(desk, "new record")
 	await _shot("02_dukazy_prehled_nove")
 	desk._filter = "*nove"
 	desk._redraw()
@@ -129,9 +129,9 @@ func _ready() -> void:
 	if ob:
 		ob.pressed.emit()
 		await _w(0.3)
-		await _visible(desk, "◀ Zpět k osobě")
+		await _visible(desk, "◀ Back to")
 		await _shot("06_original_zpet_k_osobe")
-		var bk := _find(desk, "◀ Zpět k osobě")
+		var bk := _find(desk, "◀ Back to")
 		if bk:
 			bk.pressed.emit()
 			await _w(0.3)
@@ -147,13 +147,13 @@ func _ready() -> void:
 		desk._opened = true
 		desk._redraw()
 		await _w(0.3)
-		await _visible(desk, "Karta")
+		await _visible(desk, "Card")
 		await _shot("07_stopa_vysledky_poznamka")
 	# --- časová osa
 	desk._tab = "osa"
 	desk._redraw()
 	await _w(0.3)
-	await _visible(desk, "Přidat na osu")
+	await _visible(desk, "Add to Timeline")
 	await _shot("08_casova_osa")
 	# --- laboratoř a protokol
 	desk.open_desk("terminal")
@@ -215,7 +215,7 @@ func _visible(root: Node, needle: String) -> void:
 
 
 func _visible_btn(b: Button, label: String) -> void:
-	var xf := b.get_viewport().get_screen_transform() * b.get_global_transform_with_canvas()
+	var xf := b.get_global_transform_with_canvas()
 	var r := Rect2(xf * Vector2.ZERO, xf.basis_xform(b.size))
 	var vr: Rect2 = b.get_viewport().get_visible_rect()
 	if not vr.encloses(r.grow(-2)):

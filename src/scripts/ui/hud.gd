@@ -57,7 +57,7 @@ func _ready() -> void:
 	_obj_box.position = Vector2(48, 40)
 	_obj_box.add_theme_constant_override("separation", 2)
 	root.add_child(_obj_box)
-	var head := UITheme.label("AKTUÁLNÍ ÚKOL", 18, Color(0.85, 0.3, 0.24))
+	var head := UITheme.label(tr("hud.current_objective"), 18, Color(0.85, 0.3, 0.24))
 	head.add_theme_font_override("font", load("res://assets/fonts/Anton-Regular.ttf"))
 	_obj_box.add_child(head)
 	_obj_label = UITheme.label("", 25, Color(0.9, 0.88, 0.82))
@@ -145,14 +145,14 @@ func _ready() -> void:
 		_on_objective(GameState.objective)
 
 
-var case_label := "Spis 104"
+var case_label := "104"
 var case_total := 7
 
 
 func case_status(count: int, solved: bool) -> void:
 	# U nového případu hráč celkový počet stop nezná – ukazuje se jen to, co už má.
 	var tail := (tr("hud.secured") % [count, case_total]) if case_total > 0 else (tr("hud.found") % count)
-	_case_status.text = "[J]  %s   /   %s" % [case_label, tr("hud.closed") if solved else tail]
+	_case_status.text = "[J]  %s   /   %s" % [tr("hud.case_id").format({"code": case_label}), tr("hud.closed") if solved else tail]
 
 
 func bind(p: Player) -> void:
@@ -202,7 +202,7 @@ func _on_inventory() -> void:
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		box.add_child(icon)
-		var l := UITheme.label(String(GameState.ITEM_NAMES.get(id, id)), 18)
+		var l := UITheme.label(GameState.item_name(id), 18)
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		box.add_child(l)
 		_inv.add_child(box)

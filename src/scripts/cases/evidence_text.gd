@@ -34,8 +34,12 @@ static func named_in_text(c: Dictionary, source: String) -> Array:
 	return entries.map(func(pair: Array) -> String: return pair[1])
 
 static func statement(c: Dictionary, p: Dictionary, original: String) -> String:
-	if c.get("gen_version", 0) != 2:
+	if c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2]:
 		return original
+	if original.begins_with("Pouzdro jsem držel"):
+		return Brief.message("legacy.claim.held")
+	if original.begins_with("K té místnosti jsem klíč nikdy"):
+		return Brief.message("legacy.claim.key")
 	if original.begins_with("K místnosti „") or original.begins_with("Klíč od „"):
 		for role: String in c.room_names:
 			if original.contains("„%s“" % c.room_names[role]):
@@ -76,6 +80,8 @@ static func recording(c: Dictionary, e: Dictionary) -> Dictionary:
 		var original: String = event.text
 		if event.get("common", false):
 			event.text = Brief.message("deck.event.common")
+		elif int(c.gen_version) == 1 and int(event.get("flicker", 0)) > 0:
+			event.text = Brief.message("legacy.deck.double" if int(event.flicker) == 2 else "legacy.deck.single")
 		elif event.get("flicker", 0) == 1:
 			event.text = Brief.message("deck.event.single")
 		elif original.begins_with("Do záběru vchází"):
@@ -101,7 +107,7 @@ static func recording(c: Dictionary, e: Dictionary) -> Dictionary:
 	return rec
 
 static func view(c: Dictionary, e: Dictionary) -> Dictionary:
-	if e.is_empty() or int(c.get("gen_version", 0)) != 2:
+	if e.is_empty() or c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2]:
 		return e
 	var out := e.duplicate()
 	var id: String = e.id
@@ -111,6 +117,25 @@ static func view(c: Dictionary, e: Dictionary) -> Dictionary:
 		out.spot_label = Brief.message("doc.location", {"room": Terms.room(c, e.room), "spot": values.spot})
 	var facts: Array = e.get("facts", [])
 	var fact: Dictionary = facts[0] if not facts.is_empty() else {}
+	if int(c.gen_version) == 1 and id in ["pouzdro", "vydejka_klic", "vraceni", "alibi_otisk"]:
+		values.room = Terms.room(c, c.truth.place).to_lower()
+		if id in ["vydejka_klic", "vraceni"]:
+			var time_pattern := RegEx.new()
+			time_pattern.compile("\\b\\d{2}\\.\\d{2}\\b")
+			var timestamp := time_pattern.search(e.front)
+			var names := named_in_text(c, e.front)
+			if not timestamp or names.size() != 1:
+				return out
+			values.time = timestamp.get_string().replace(".", ":")
+			values.person = names[0]
+		elif id == "alibi_otisk":
+			values.person = person_name(c, fact.persons[0])
+			values.from = Brief.clock_text(fact.from)
+			values.to = Brief.clock_text(fact.to)
+		out.title = Brief.message("legacy.alibi_otisk.title" if id == "alibi_otisk" else "doc.%s.title" % id)
+		out.front = Brief.message("legacy.%s.front" % id, values)
+		out.back = Brief.message("legacy.%s.back" % id, values)
+		return out
 	match id:
 		"uvod", "terminal", "linka":
 			out.title = Brief.message("doc.%s.title" % id)
@@ -134,18 +159,58 @@ static func view(c: Dictionary, e: Dictionary) -> Dictionary:
 			out.recording = recording(c, e)
 		"vypadky", "serizeni":
 			pass
-		"krev_utocnika":
+		"krev_utocnika", "krev_obeti":
 			if not String(e.spot).begins_with("f") or not String(e.spot).substr(1).is_valid_int():
 				return out
 			values.spot = Brief.message("doc.floor." + String(e.spot).substr(1))
 			values.code = e.code
 			out.spot_label = Brief.message("doc.location", {"room": Terms.room(c, e.room), "spot": values.spot})
 		"alibi_krev":
-			if fact.get("t") != "alibi" or not e.front.begins_with("Inventura ve skladu"):
+			for template: Array in Data.ALIBI:
+				if String(e.title).begins_with(String(template[2]) + " – "):
+					var stem := "alibi.%s." % template[0]
+					out.title = Brief.message("doc.alibi.separate", {"record": Brief.message(stem + "title")})
+					out.front = Brief.message(stem + "front", {"from": Brief.clock_text(fact.from), "to": Brief.clock_text(fact.to), "names": ", ".join(fact.persons.map(func(pid: String) -> String: return person_name(c, pid)))})
+					out.back = Brief.message("doc.alibi.source", {"source": Brief.message(stem + "source")})
+					break
+			return out
+		"hovor_obeti":
+			if fact.get("t") != "window":
 				return out
-			values.from = Brief.clock_text(fact.from)
-			values.to = Brief.clock_text(fact.to)
-			values.names = ", ".join(fact.persons.map(func(pid: String) -> String: return person_name(c, pid)))
+			var start := Brief.Generator._tparse(String(fact.window).get_slice(" až ", 0))
+			values.room = Terms.room(c, c.truth.place).to_lower()
+			values.start = Brief.clock_text(start - 120)
+			values.end = Brief.clock_text(start + 30)
+			values.window = String(fact.window).replace(" až ", "–").replace(".", ":")
+		"vydejka":
+			var entries := PackedStringArray()
+			values.item = Brief.message("item." + String(c.truth.item))
+			for issue: Dictionary in fact.list:
+				var recorded_return := Brief.message("doc.issue.returned", {"time": Brief.clock_text(issue.to)}) if int(issue.to) >= 0 else Brief.message("doc.issue.out")
+				entries.append(Brief.message("doc.issue.row", {"number": issue.no, "time": Brief.clock_text(issue.from), "code": issue.code, "return": recorded_return}))
+			values.entries = "; ".join(entries)
+		"kody", "kody2":
+			var codes := PackedStringArray()
+			for p: Dictionary in c.persons:
+				if fact.map.get(p.code) == p.id:
+					codes.append("%s %s" % [p.code, p.name])
+			values.entries = ", ".join(codes)
+		"ctecka":
+			var listed := PackedStringArray()
+			var recorded: String = e.front.get_slice(": ", 1).trim_suffix(".")
+			for token: String in recorded.split(" a "):
+				if c.persons.any(func(p: Dictionary) -> bool: return p.code == token):
+					listed.append(token)
+			if listed.size() != 2:
+				return out
+			values.room = Terms.room(c, c.truth.place).to_lower()
+			values.window = String(c.truth.window).replace(" až ", "–").replace(".", ":")
+			values.entries = ", ".join(listed)
+		"rozpis":
+			var names := PackedStringArray()
+			for p: Dictionary in c.persons:
+				names.append("%s — %s" % [p.name, Terms.section(p.group)])
+			values.entries = "; ".join(names)
 		"pouzdro":
 			if not values.has("spot"):
 				return out
@@ -178,11 +243,19 @@ static func view(c: Dictionary, e: Dictionary) -> Dictionary:
 			values.names = ", ".join(names)
 			values.count = names.size()
 		_:
-			if fact.get("t") == "alibi":
+			if fact.get("t") == "group_alibi":
+				var label := Brief.message("alibi.%s.title" % String(e.origin).trim_prefix("skupina_"))
+				out.title = Brief.message("doc.group.title", {"record": label})
+				out.front = Brief.message("doc.group.front", {"record": label, "from": Brief.clock_text(fact.from), "to": Brief.clock_text(fact.to), "group": Terms.section(fact.group)})
+				out.back = Brief.message("doc.group.back")
+			elif fact.get("t") == "alibi":
 				for tpl: Array in Data.ALIBI:
 					if String(e.origin).begins_with("alibi_" + String(tpl[0])):
 						var stem := "alibi.%s." % tpl[0]
-						out.title = Brief.message(stem + "title") + String(e.title).trim_prefix(tpl[2]).replace(". list", "")
+						out.title = Brief.message(stem + "title")
+						var sheet := String(e.title).trim_prefix(tpl[2]).strip_edges().trim_prefix("(").get_slice(".", 0)
+						if sheet.is_valid_int():
+							out.title = Brief.message("doc.alibi.sheet", {"record": out.title, "number": sheet})
 						var names: Array = fact.persons.map(func(pid: String) -> String: return person_name(c, pid))
 						out.front = Brief.message(stem + "front", {"from": Brief.clock_text(fact.from), "to": Brief.clock_text(fact.to), "names": ", ".join(names)})
 						out.back = Brief.message("doc.alibi.back", {"source": Brief.message(stem + "source")})
@@ -199,4 +272,6 @@ static func view(c: Dictionary, e: Dictionary) -> Dictionary:
 	if id != "ohledani":
 		out.front = Brief.message("doc.%s.front" % id, values)
 	out.back = Brief.message("doc.%s.back" % id, values)
+	if int(c.gen_version) == 1 and id in ["zaznam_mista", "vypadky"]:
+		out.front = Brief.message("legacy.%s.front" % id, values)
 	return out

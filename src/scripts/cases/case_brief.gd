@@ -21,7 +21,7 @@ static func relationship(p: Dictionary) -> String:
 
 ## Build a read-only view from recorded fields. Do not infer missing legacy choices.
 static func view(c: Dictionary) -> Dictionary:
-	if int(c.get("gen_version", 0)) != 2 or not c.has("last_seen") or not c.has("reason_id"):
+	if c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2]:
 		return c
 	var result := c.duplicate()
 	var victim: Dictionary = c.victim.duplicate()
@@ -32,15 +32,16 @@ static func view(c: Dictionary) -> Dictionary:
 	if role_index >= 0:
 		victim.role = message("brief.role.%d" % role_index)
 	parameters.role = victim.role
-	parameters.reason = message("brief.reason." + String(c.reason_id), parameters)
+	parameters.reason = message("brief.reason." + String(c.reason_id), parameters) if c.has("reason_id") else message("legacy.reason")
 	result.reason = parameters.reason
 	for p: Dictionary in c.persons:
-		if p.id == c.last_seen.person:
+		if c.has("last_seen") and p.id == c.last_seen.person:
 			parameters.witness = p.name
 		if p.id == c.get("theory_person", c.get("alt", "")):
 			parameters.person = p.name
 			parameters.relation = relationship(p)
-	parameters.seen = clock_text(c.last_seen.t)
+	if c.has("last_seen"):
+		parameters.seen = clock_text(c.last_seen.t)
 	# The original duty report is hearsay. Identify its actual wording in a saved file.
 	var markers := {"na recepci": "desk", "před desátou": "left", "celý večer v ústředně": "exchange", "na obchůzce se svítilnou": "rounds"}
 	for marker: String in markers:
@@ -49,16 +50,19 @@ static func view(c: Dictionary) -> Dictionary:
 			break
 	if parameters.has("claim") and parameters.has("witness"):
 		result.report = message("brief.report", parameters)
+	elif parameters.has("claim") and int(c.gen_version) == 1:
+		result.report = message("legacy.report", parameters)
 	result.victim = victim
 	result.title = message("brief.title", parameters)
 	result.pav_name = Terms.pavilion(c.pavilion)
 	var date_index := Data.DATES.find(c.date)
 	if date_index >= 0:
 		result.date = message("date.%d" % date_index)
-	var original_key: String = c.original_id
-	if original_key == "podezreni":
-		original_key = "rumour" if String(c.original).begins_with("Už tehdy") else "suspicion"
-	result.original = message("brief.original." + original_key, parameters)
+	if c.has("original_id"):
+		var original_key: String = c.original_id
+		if original_key == "podezreni":
+			original_key = "rumour" if String(c.original).begins_with("Už tehdy") else "suspicion"
+		result.original = message("brief.original." + original_key, parameters)
 	var lines := PackedStringArray([message("brief.known.discovery", parameters)])
 	if c.known_facts.has("window"):
 		parameters.window = String(c.known_facts.window).replace(" až ", "–").replace(".", ":")

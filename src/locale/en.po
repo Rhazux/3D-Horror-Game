@@ -2327,3 +2327,150 @@ msgstr "the witness telephone"
 
 msgid "hint.kind.intro"
 msgstr "the opening file"
+
+msgid "doc.hovor_obeti.title"
+msgstr "Itemised record of the victim’s last call"
+
+msgid "doc.hovor_obeti.front"
+msgstr "Line in the {room}. The victim’s call began at {start} and broke off mid-sentence at {end}. There were no further connections."
+
+msgid "doc.hovor_obeti.back"
+msgstr "Switchboard operator’s note: “We set the exchange clock by the radio each morning.” Relevant interval: {window}."
+
+msgid "doc.krev_obeti.title"
+msgstr "Blood on the floor · {spot}"
+
+msgid "doc.krev_obeti.front"
+msgstr "Dried blood in the {room}, {spot}. A sample can be collected."
+
+msgid "doc.krev_obeti.back"
+msgstr "Sample {code}. The readable markers can be determined in the laboratory."
+
+msgid "doc.vydejka.title"
+msgstr "Tools and torches issue register"
+
+msgid "doc.vydejka.front"
+msgstr "Night issues · {item}. {entries}."
+
+msgid "doc.vydejka.back"
+msgstr "Stores recorded the item number and staff code. Names were kept separately."
+
+msgid "doc.issue.row"
+msgstr "No. {number}, issued to {code} at {time}, {return}"
+
+msgid "doc.issue.returned"
+msgstr "returned at {time}"
+
+msgid "doc.issue.out"
+msgstr "no return recorded"
+
+msgid "doc.kody.title"
+msgstr "Staff code register"
+
+msgid "doc.kody.front"
+msgstr "Staff codes used by stores: {entries}."
+
+msgid "doc.kody.back"
+msgstr "Codes are assigned for the whole year."
+
+msgid "doc.kody2.title"
+msgstr "Night duty roster with staff codes"
+
+msgid "doc.kody2.front"
+msgstr "Night duty copy of the staff codes: {entries}."
+
+msgid "doc.kody2.back"
+msgstr "Second copy for the shift supervisor."
+
+msgid "doc.ctecka.title"
+msgstr "Corridor card-reader log"
+
+msgid "doc.ctecka.front"
+msgstr "The reader on the way to the {room} recorded these cards during {window}: {entries}."
+
+msgid "doc.ctecka.back"
+msgstr "Only card codes are recorded."
+
+msgid "doc.rozpis.title"
+msgstr "Departmental shift roster"
+
+msgid "doc.rozpis.front"
+msgstr "Staff on duty that evening: {entries}."
+
+msgid "doc.rozpis.back"
+msgstr "This roster can be used to group staff by shift in your journal."
+
+msgid "doc.group.title"
+msgstr "{record} · whole shift"
+
+msgid "doc.group.front"
+msgstr "{record}, {from}–{to}. The entire {group} attended. Individuals were not named. Consult the shift roster for membership."
+
+msgid "doc.group.back"
+msgstr "The shift roster identifies who belonged to each group."
+
+msgid "doc.alibi.separate"
+msgstr "{record} · separate sheet"
+
+msgid "doc.alibi.source"
+msgstr "Source: {source}."
+
+msgid "doc.alibi.sheet"
+msgstr "{record} · sheet {number}"
+
+msgid "legacy.reason"
+msgstr "The case has been reopened because the duty report conflicts with the evidence at the scene."
+
+msgid "legacy.report"
+msgstr "At {time}, the night shift found {victim}, a {role}, dead in the {room}. {claim}"
+
+msgid "legacy.claim.held"
+msgstr "I handled the case, but I returned the key long before that."
+
+msgid "legacy.claim.key"
+msgstr "I never had a key to that room."
+
+msgid "legacy.pouzdro.front"
+msgstr "Metal case for the key to the {room}, found by the door. A clear fingerprint is visible on the smooth side."
+
+msgid "legacy.pouzdro.back"
+msgstr "The key for this case is issued against a signature."
+
+msgid "legacy.vydejka_klic.front"
+msgstr "Key to the {room} issued at {time}. Signed for by {person}."
+
+msgid "legacy.vydejka_klic.back"
+msgstr "No further issue is entered for this key. The record does not say who took it from the board later."
+
+msgid "legacy.vraceni.front"
+msgstr "Key to the {room} returned to the board at {time}. Returned by {person} and received at the porter’s lodge."
+
+msgid "legacy.vraceni.back"
+msgstr "The key board hangs in the corridor. It is unattended at night."
+
+msgid "legacy.alibi_otisk.title"
+msgstr "Treatment room register · night duty"
+
+msgid "legacy.alibi_otisk.front"
+msgstr "{person} was under observation in the treatment room with a fever from {from} to {to}. Signed by the doctor."
+
+msgid "legacy.alibi_otisk.back"
+msgstr "The treatment room is at the opposite end of the pavilion."
+
+msgid "legacy.zaznam_mista.front"
+msgstr "Video from the {room}. The camera’s own clock appears in the lower left of the picture."
+
+msgid "legacy.vypadky.front"
+msgstr "One double lighting dip tonight. The two dips followed each other, each lasting less than a second. All the other dips were single."
+
+msgid "legacy.deck.double"
+msgstr "The picture dims twice in quick succession."
+
+msgid "legacy.deck.single"
+msgstr "The picture briefly dims once."
+
+msgid "legacy.reason.otisk"
+msgstr "The fingerprint records contact. The key was returned before the attack and hung on an unattended board. The treatment room register accounts for the earlier holder at the relevant time."
+
+msgid "legacy.reason.sync"
+msgstr "The clocks differ. Identify the unique double dip on both tapes before using the reception recording as an alibi."

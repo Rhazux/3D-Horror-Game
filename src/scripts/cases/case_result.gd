@@ -56,7 +56,7 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 		var original := Text.Brief.Generator.from_code(meta.code)
 		if original.get("title", "") == meta.get("title", "") and original.has("truth"):
 			c = original
-	if c.get("gen_version", 0) == 2:
+	if c.get("gen") == "N" and int(c.get("gen_version", 0)) in [1, 2]:
 		var brief := Text.Brief.view(c)
 		meta = meta.duplicate()
 		meta.title = brief.title

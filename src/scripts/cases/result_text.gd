@@ -20,7 +20,7 @@ static func answer(c: Dictionary, key: String, id: String) -> String:
 
 ## Only project the original result. Found/cited flags always come from the historical attempt.
 static func view(result: Dictionary, c: Dictionary) -> Dictionary:
-	if c.get("gen_version", 0) != 2 or not c.has("truth"):
+	if c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2] or not c.has("truth"):
 		return result
 	var out := result.duplicate(true)
 	var evidence := {}
@@ -71,7 +71,9 @@ static func view(result: Dictionary, c: Dictionary) -> Dictionary:
 	var ids: Array = c.get("decisive_ids", []).duplicate()
 	if c.variant == "otisk":
 		ids = ["vydejka_klic", "vraceni"] + ids
-	elif c.variant == "synchronizace":
+	elif c.variant == "cislo":
+		ids = ["vydejka", "kody"]
+	elif c.variant == "synchronizace" and c.has("sync_info"):
 		var si: Dictionary = c.sync_info
 		links.append(Brief.message("result.clock_pair", {"cam": String(si.cam_common).replace(".", ":"), "desk": String(si.rec_common).replace(".", ":"), "offset": Evidence.sync_option(c, "spravne")}))
 		links.append(Brief.message("result.time_pair", {"cam": String(si.cam_attack).replace(".", ":"), "desk": String(si.rec_attack).replace(".", ":"), "person": Evidence.person_name(c, si.real_person)}))
@@ -85,4 +87,6 @@ static func view(result: Dictionary, c: Dictionary) -> Dictionary:
 		out.decisive_text = Brief.message("result.reason." + String(c.variant))
 	elif String(c.decisive).begins_with("Předmět byl evidován"):
 		out.decisive_text = Brief.message("result.reason.vydej")
+	if int(c.gen_version) == 1 and c.variant in ["synchronizace", "otisk"]:
+		out.decisive_text = Brief.message("legacy.reason.sync" if c.variant == "synchronizace" else "legacy.reason.otisk")
 	return out

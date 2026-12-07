@@ -561,7 +561,9 @@ func _archive_check(run_id: String, res: Dictionary) -> void:
 			await get_tree().process_frame
 		_archive_how = how
 		var shown: Array = cm.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
-		var ok := (res["dims"] as Array).all(func(d: Dictionary) -> bool: return shown.any(func(t: String) -> bool: return t.contains(String(d["answer_text"]))))
+		var displayed := preload("res://scripts/cases/result_text.gd").view(ar, NG.from_code(hits[0].code))
+		var ok := (displayed.dims as Array).all(func(d: Dictionary) -> bool: return shown.any(func(t: String) -> bool: return t.contains(tr("result.yours").format({"answer": d.answer_text}))))
+		ok = ok and (displayed.support as Array).all(func(title: String) -> bool: return shown.any(func(t: String) -> bool: return t.contains(title)))
 		if not ok:
 			_fail("výsledek otevřený z archivu neukazuje původní odpovědi")
 	_say("  archiv: pokus %d · %s · odpovědi i přílohy po novém načtení stejné, výsledek otevřen z archivu (%s)" % [int(hits[0].get("attempt_no", 0)), hits[0].get("pav_name", ""), _archive_how])

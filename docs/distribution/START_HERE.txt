@@ -1,0 +1,23 @@
+St. Anne’s Case Files
+Windows x64 development build · 0.13-beta-dev
+
+Extract the entire ZIP into one folder. Start Odlozene-spisy.exe. Keep Odlozene-spisy.pck beside it. The game runs offline. Headphones make local sounds easier to place.
+
+Starting a case
+Choose New Case, a pavilion and a difficulty. Choose Enter Hospital. Read the opening file in the hospital and press E to take it. The first page tells you what was reported and suggests where to start. Case Archive also accepts a case code. N222-AAAAB-A opens the Operations Pavilion reference investigation.
+
+Investigating
+Move with W, A, S and D. Look with the mouse. Shift runs. F switches the torch. Look at a document, sample, door or piece of equipment and press E when its prompt appears. Use the duty roster to put names to job titles. Examine both sides of a record. The telephone lets you ask about the evidence you have found. Recordings have their own clocks.
+
+J opens the case journal. In People, select someone to mark or rule out, pin an original and write down why it matters. Your mark records your own working theory. In Evidence, open a card to read it. At a laboratory terminal, process a sample or print and compare it with the reference cards you have collected. Read what the comparison actually establishes.
+
+Finishing
+Draft the final report at a terminal. Select an answer for each question you wish to answer and attach the records that support it. Return to the exterior doors in the entrance hall. Keep Investigating returns to the ward. Edit Final Report reopens the draft. Save for Later keeps the case open. Submit Report and Leave asks for confirmation before showing the outcome. Reopen the attempt in Case Archive to read it again.
+
+Save data and test profiles
+The default location is %APPDATA%\Odlozene-spisy. For an independent first play, run the following command from the extracted folder.
+Odlozene-spisy.exe -- --profil=first-english
+Continue with the same profile to resume that attempt.
+
+Build status
+This preview includes English menus, a translated investigation path and a new switchboard. Some case records, prompts and earlier cases still contain Czech. An English-only first play is awaiting acceptance.

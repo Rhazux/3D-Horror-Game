@@ -21,6 +21,9 @@ const ITEM_NAMES := {
 	"opis": "Opis klíče od archivu",
 }
 
+func item_name(id: String) -> String:
+	return tr("inventory." + id) if ITEM_NAMES.has(id) else id
+
 # --- nastavení
 var master_volume := 0.8
 var music_volume := 0.7

@@ -1,0 +1,11 @@
+St. Anne’s Case Files · Credits and distribution notices
+
+Project material, procedural artwork and sound: see LICENSE.txt. The new switchboard, pavilion sounds, document printing and signs are generated from source in assets-raw. No third-party model, sampled field recording or paid image was introduced in this checkpoint.
+
+Godot Engine 4.7.2. Copyright Godot Engine contributors, Juan Linietsky and Ariel Manzur. MIT. https://godotengine.org/license/
+Liberation Sans / Mono 2.1.5. Google Corporation and Red Hat, Inc. SIL Open Font License 1.1. https://github.com/liberationfonts/liberation-fonts/tree/2.1.5
+Liberation Sans Narrow 1.07.5. Oracle and/or its affiliates. Liberation Font Software license, GNU GPL v2 with font exception. https://github.com/liberationfonts/liberation-1.7-fonts
+Anton. The Anton Project Authors; original design by Vernon Adams. SIL Open Font License 1.1. https://github.com/googlefonts/AntonFont
+Crimson Text. The Crimson Text Project Authors; designed by Sebastian Kosch. SIL Open Font License 1.1. https://github.com/googlefonts/Crimson
+TeX Gyre Cursor. GUST e-foundry. GUST Font License. https://www.gust.org.pl/projects/e-foundry/tex-gyre
+Full notices accompany this build in Licence/.

@@ -192,9 +192,8 @@ func show_maps() -> void:
 			show_maps()))
 	var M: Dictionary = ND.MAPS[sel_map]
 	_right.add_child(_lbl(Terms.pavilion(M["id"]).to_upper(), 46, INK, _f_title))
-	var shot := UI + "pavilon_%s.jpg" % M["id"]
-	if ResourceLoader.exists(shot):
-		_right.add_child(_polaroid(load(shot), 360, -1.5))
+	var shot := "pavilon_%s.jpg" % M["id"]
+	_right.add_child(_polaroid(_t(shot), 360, -1.5))
 	_right.add_child(_typed(Terms.pavilion(M["id"], "layout"), 20))
 	_right.add_child(_para(Terms.pavilion(M["id"], "landmark"), 19, INK_SOFT))
 	var pl: Array = (M["plans"] as Array).map(func(x: String) -> String: return tr("plan." + x))

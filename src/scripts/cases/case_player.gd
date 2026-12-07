@@ -211,7 +211,7 @@ func _deck_ui(i: int, d: Dictionary) -> Dictionary:
 	row2.add_theme_constant_override("separation", 6)
 	var note := _btn(tr("deck.log"))
 	note.pressed.connect(func() -> void:
-		f.timeline_notes.append({"t": _clock_val(d), "text": "%s: %s (odečteno z přehrávače)" % [d["title"], _clock(d)], "source": "pozorování", "precision": "hodiny záznamu, posun neověřen"})
+		f.timeline_notes.append({"recording_id": d.id, "t": _clock_val(d), "text": "%s: %s (odečteno z přehrávače)" % [d["title"], _clock(d)], "source": "pozorování", "precision": "hodiny záznamu, posun neověřen"})
 		f.changed.emit()
 		(ui["sound"] as Label).text = tr("deck.added") + _clock(d))
 	row2.add_child(note)

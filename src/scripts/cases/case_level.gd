@@ -227,7 +227,7 @@ func _case_doors() -> void:
 		var lk: Array = rec[2]
 		var need: String = lk[2]
 		var locked := need != ""
-		var msg := "Zamčeno. Potřebuješ: %s." % Lib.ITEM_NAMES.get(need, need) if locked else "Zamčeno."
+		var msg := tr("door.key_required").format({"item": GameState.item_name(need)}) if locked else tr("door.locked")
 		var dname := "%s_%s" % [lk[0], lk[1]]
 		var hd: HingedDoor
 		if along_x:

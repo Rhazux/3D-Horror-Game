@@ -54,7 +54,7 @@ func get_prompt() -> String:
 		return ""
 	if prompt_override != "":
 		return prompt_override
-	return "Zavřít dveře" if is_open else "Otevřít dveře"
+	return tr("door.close") if is_open else tr("door.open")
 
 
 func interact(_player: Node) -> void:
@@ -69,7 +69,7 @@ func interact(_player: Node) -> void:
 			if consume_key:
 				GameState.remove_item(key_item)
 			GameState.play_3d("door_unlock", handle_pos(), -2.0)
-			GameState.show_message("Odemčeno.")
+			GameState.show_message(tr("door.unlocked"))
 			unlocked.emit()
 			_busy = true
 			await get_tree().create_timer(0.7, false).timeout

@@ -2057,3 +2057,273 @@ msgid "journal.unread_count.one"
 msgid_plural "journal.unread_count.other"
 msgstr[0] "● {count} new record"
 msgstr[1] "● {count} new records"
+
+msgid "sign.phone"
+msgstr "WITNESS LINE\nStaff enquiries"
+
+msgid "door.close"
+msgstr "Close Door"
+
+msgid "door.open"
+msgstr "Open Door"
+
+msgid "door.unlocked"
+msgstr "Door unlocked."
+
+msgid "door.locked"
+msgstr "Locked."
+
+msgid "hud.secured"
+msgstr "Evidence  %d/%d"
+
+msgid "hud.found"
+msgstr "Evidence  %d"
+
+msgid "hud.closed"
+msgstr "Case closed"
+
+msgid "journal.known_start"
+msgstr "From the opening file: "
+
+msgid "journal.flip_heading"
+msgstr "Reverse"
+
+msgid "journal.hint_question"
+msgstr "Question"
+
+msgid "journal.hint_place"
+msgstr "Location"
+
+msgid "journal.hint_compare"
+msgstr "Comparison"
+
+msgid "journal.shelve"
+msgstr "Save Case and Return"
+
+msgid "journal.reconstruction"
+msgstr "What Happened That Night"
+
+msgid "journal.time_found"
+msgstr " · collected in minute %d of your investigation"
+
+msgid "journal.found_at"
+msgstr "Found at: "
+
+msgid "journal.raw_trace"
+msgstr "Collected · Take the trace to the laboratory terminal for processing."
+
+msgid "journal.processed_trace"
+msgstr "Processed · Readable markers: %s"
+
+msgid "journal.compared_trace"
+msgstr "  ·  Reference cards compared: %d"
+
+msgid "journal.victim_suffix"
+msgstr " (victim)"
+
+msgid "journal.ref_card"
+msgstr "Card"
+
+msgid "journal.result_note"
+msgstr "My note about this result…"
+
+msgid "journal.weight"
+msgstr "A blood profile can be compatible with more than one person. A fingerprint identifies contact with an object. Other evidence is needed to establish when and why."
+
+msgid "journal.alongside"
+msgstr "Alongside: "
+
+msgid "timeline.help"
+msgstr "Each entry gives the time reported by its source, the clock used and when you found the record. Conflicting entries can appear side by side."
+
+msgid "timeline.hypotheses"
+msgstr "My Hypotheses"
+
+msgid "timeline.hypotheses_help"
+msgstr "Write down your interpretation. You can remove your own entries without changing the source records."
+
+msgid "timeline.add"
+msgstr "Add to Timeline"
+
+msgid "timeline.time_hint"
+msgstr "Time, e.g. 22:41"
+
+msgid "timeline.note_hint"
+msgstr "What I think happened…"
+
+msgid "timeline.remove"
+msgstr "Delete Note"
+
+msgid "timeline.collected"
+msgstr "Collected in minute %d of your investigation"
+
+msgid "view.blocked"
+msgstr "From the witness’s eye level, a screen blocks the scene. You cannot make out a face or a figure. The observation is in your file. Press E to stand."
+
+msgid "view.clear"
+msgstr "The scene is visible from here. Press E to stand."
+
+msgid "caption.whisper"
+msgstr "Present day · Whisper"
+
+msgid "caption.whisper_text"
+msgstr "“…it wasn’t me…” The sound is coming from outside the equipment."
+
+msgid "caption.bell"
+msgstr "One short ring. The line has been disconnected for years."
+
+msgid "caption.record"
+msgstr "Recording · "
+
+msgid "sample.already"
+msgstr "You already have a sample from here."
+
+msgid "door.key_required"
+msgstr "Locked. You need the {item}."
+
+msgid "inventory.key"
+msgstr "nurses’ station key"
+
+msgid "inventory.fuse"
+msgstr "spare fuse"
+
+msgid "inventory.cutters"
+msgstr "bolt cutters"
+
+msgid "inventory.tech_key"
+msgstr "plant room key"
+
+msgid "inventory.karta"
+msgstr "laboratory access card"
+
+msgid "inventory.opis"
+msgstr "duplicate archive key"
+
+msgid "inventory.take"
+msgstr "Pick up {item}"
+
+msgid "inventory.collected"
+msgstr "Collected: {item}"
+
+msgid "caption.room_bell"
+msgstr "Present day · Bell in the {room}"
+
+msgid "sample.sealed"
+msgstr "Sample {code} sealed and labelled. Collected in the {room}. Compare it at the laboratory terminal."
+
+msgid "hud.entrance"
+msgstr "The entrance hall sign points to the {room}. Press J to open your journal."
+
+msgid "timeline.discovery"
+msgstr "Discovery of the victim"
+
+msgid "timeline.brief"
+msgstr "Opening file"
+
+msgid "timeline.official"
+msgstr "Official record"
+
+msgid "timeline.interval"
+msgstr "Attack interval: {window}"
+
+msgid "timeline.camera"
+msgstr "{clock} (uncorrected)"
+
+msgid "timeline.entry"
+msgstr "Written entry"
+
+msgid "timeline.incomplete"
+msgstr "Incomplete entry"
+
+msgid "timeline.testimony"
+msgstr "Interview"
+
+msgid "timeline.allegation"
+msgstr "Unverified statement"
+
+msgid "timeline.says"
+msgstr "{person} said, “{statement}”"
+
+msgid "timeline.observation"
+msgstr "Playback observation"
+
+msgid "timeline.clock_note"
+msgstr "Device clock, offset unverified"
+
+msgid "timeline.hypothesis"
+msgstr "Player hypothesis"
+
+msgid "timeline.personal"
+msgstr "Personal note"
+
+msgid "timeline.read_time"
+msgstr "{record} · Clock reading {time}"
+
+msgid "hint.roster"
+msgstr "Who was on duty that evening?"
+
+msgid "hint.exclude"
+msgstr "What record could rule out the people still under consideration?"
+
+msgid "hint.trace"
+msgstr "Is there a trace from the scene that the laboratory can compare?"
+
+msgid "hint.footage"
+msgstr "Is there a recording that shows where anyone was at the time?"
+
+msgid "hint.tray"
+msgstr "Who could have left the trace in your evidence tray?"
+
+msgid "hint.match"
+msgstr "Which reference profiles match the trace? What does that comparison establish?"
+
+msgid "hint.last"
+msgstr "Who is left after you account for everyone covered by a continuous record? Pin the records to their names and compare the last two."
+
+msgid "hint.same_time"
+msgstr "Do all your records refer to the same moment?"
+
+msgid "hint.link"
+msgstr "Which two records refer to the same interval or the same identifying mark?"
+
+msgid "hint.ready"
+msgstr "You have the records you need. Draft your report at the terminal and attach evidence from independent sources."
+
+msgid "hint.find"
+msgstr "Look here: {place}. Look for {kind}."
+
+msgid "hint.compare"
+msgstr "Compare “{first}” with “{second}”."
+
+msgid "hint.specific"
+msgstr "Look for “{record}” in the {room}. Read it alongside the other records."
+
+msgid "hint.kind.print"
+msgstr "a fingerprint on an object"
+
+msgid "hint.kind.doc"
+msgstr "a document"
+
+msgid "hint.kind.photo"
+msgstr "a photograph"
+
+msgid "hint.kind.tape"
+msgstr "a recording"
+
+msgid "hint.kind.sample"
+msgstr "a laboratory sample"
+
+msgid "hint.kind.seat"
+msgstr "the witness’s vantage point"
+
+msgid "hint.kind.overlay"
+msgstr "a note"
+
+msgid "hint.kind.terminal"
+msgstr "the laboratory terminal"
+
+msgid "hint.kind.phone"
+msgstr "the witness telephone"
+
+msgid "hint.kind.intro"
+msgstr "the opening file"

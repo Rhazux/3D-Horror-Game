@@ -385,7 +385,7 @@ func _page_spis() -> void:
 	_left.add_child(_typed(c["report"], 19))
 	if String(c.get("original", "")) != "":
 		_left.add_child(_para(String(c["original"]), 18, INK_SOFT))
-	_left.add_child(_para("Známé od začátku: " + c["known"], 21, INK_SOFT))
+	_left.add_child(_para(tr("journal.known_start") + c["known"], 21, INK_SOFT))
 	if f.solved:
 		_left.add_child(_stamp_img("stamp_uzavreno.png", 260))
 	# pravá stránka – otevřená otázka, úkol, nápověda
@@ -399,7 +399,7 @@ func _page_spis() -> void:
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 10)
 	for i in [1, 2, 3]:
-		var b := _ink_button(["Otázka", "Místo", "Porovnání"][i - 1], 22)
+		var b := _ink_button([tr("journal.hint_question"), tr("journal.hint_place"), tr("journal.hint_compare")][i - 1], 22)
 		b.disabled = i > _hint_level + 1
 		b.pressed.connect(func() -> void:
 			_hint_level = maxi(_hint_level, i)
@@ -411,7 +411,7 @@ func _page_spis() -> void:
 		_right.add_child(_note_card(_hint_text))
 	_right.add_child(_rule())
 	if f.solved:
-		_right.add_child(_heading("CO SE TÉ NOCI STALO", 28))
+		_right.add_child(_heading(tr("journal.reconstruction"), 28))
 		_right.add_child(_para(c["story"], 22, INK))
 		_right.add_child(_hand(c["consequence"], 26, INK_BLUE))
 		var hb2 := HBoxContainer.new()
@@ -423,7 +423,7 @@ func _page_spis() -> void:
 		_right.add_child(hb2)
 	else:
 		_overview()
-		var shelve := _ink_button("Odložit spis a vrátit se na oddělení", 22)
+		var shelve := _ink_button(tr("journal.shelve"), 22)
 		shelve.pressed.connect(func() -> void: shelve_requested.emit())
 		_right.add_child(shelve)
 
@@ -784,7 +784,7 @@ func _page_timeline() -> void:
 	if f.is_new():
 		_page_timeline_new()
 		return
-	_left.add_child(_heading("ČASOVÁ OSA", 52))
+	_left.add_child(_heading(tr("journal.tab.osa"), 52))
 	_left.add_child(_para("Co je kde napsané, seřazené podle času. Co spolu souvisí, rozhoduješ ty.", 19, INK_SOFT))
 	var rows := []
 	for e: Dictionary in f.display_evidence():
@@ -1016,7 +1016,7 @@ func _crt_lab() -> void:
 	var a: Array = f.sample_profile(_sample)
 	var big := _crt_text("VZOREK %s   [ %s | %s | %s ]   %s" % [f.display_ev(_sample).get("code", "A"), a[0], a[1], a[2], Brief.Terms.room(f.c, f.display_ev(_sample)["room"]).to_upper()], 34)
 	_crt_body.add_child(big)
-	var cards := [["victim", f.c["victim"]["name"] + " (oběť)"]]
+	var cards := [["victim", f.c["victim"]["name"] + tr("journal.victim_suffix")]]
 	for p: Dictionary in f.known_persons():
 		cards.append([p["id"], p["name"]])
 	var grid := GridContainer.new()
@@ -1321,20 +1321,20 @@ func _evidence_new_extra(e: Dictionary) -> void:
 	var fi: Dictionary = f.found_info.get(e["id"], {})
 	var when := ""
 	if fi.has("t"):
-		when = " · nalezl/a jsi v %d. minutě vyšetřování" % (int(float(fi["t"]) / 60.0) + 1)
+		when = tr("journal.time_found") % (int(float(fi["t"]) / 60.0) + 1)
 	if e.has("spot_label"):
-		_right.add_child(_para("Místo nálezu: " + String(e["spot_label"]) + when, 17, INK_SOFT))
+		_right.add_child(_para(tr("journal.found_at") + String(e["spot_label"]) + when, 17, INK_SOFT))
 	if e["kind"] in ["sample", "print"]:
-		var st := "1) NALEZENO – nezpracováno. Odnes do laboratoře (terminál)."
+		var st := tr("journal.raw_trace")
 		if f.processed.has(e["id"]):
-			st = "1) nalezeno  ·  2) ZPRACOVÁNO – čitelné znaky %s" % " · ".join(f.EvidenceText.marks_text(e.get("marks", [])))
+			st = tr("journal.processed_trace") % " · ".join(f.EvidenceText.marks_text(e.get("marks", [])))
 		var res: Array = f.lab_results.filter(func(r: Dictionary) -> bool: return r["trace"] == e["id"])
 		if not res.is_empty():
-			st += "  ·  3) POROVNÁNO s %d kartami" % res.size()
+			st += tr("journal.compared_trace") % res.size()
 		_right.add_child(_hand(st, 20, RED))
 		var rows := VBoxContainer.new()
 		for r: Dictionary in res:
-			var who: String = f.c["victim"]["name"] + " (oběť)" if r["pid"] == "victim" else String(f.person(r["pid"]).get("name", r["pid"]))
+			var who: String = f.c["victim"]["name"] + tr("journal.victim_suffix") if r["pid"] == "victim" else String(f.person(r["pid"]).get("name", r["pid"]))
 			var row := HBoxContainer.new()
 			row.add_theme_constant_override("separation", 8)
 			var lab := _para("%s  %s" % [{"shoda": tr("lab.match"), "rozpor": tr("lab.no_match"), "nedostatek": tr("lab.inconclusive")}.get(r["result"], r["result"]), who], 16, RED if r["result"] == "shoda" else INK)
@@ -1342,13 +1342,13 @@ func _evidence_new_extra(e: Dictionary) -> void:
 			row.add_child(lab)
 			var ref_doc := _ref_doc(r["pid"])
 			if ref_doc != "":
-				var kb := _ink_button("Karta", 15)
+				var kb := _ink_button(tr("journal.ref_card"), 15)
 				kb.pressed.connect(func() -> void:
 					_pair = [e["id"], ref_doc]
 					_redraw())
 				row.add_child(kb)
 			var note := LineEdit.new()
-			note.placeholder_text = "moje poznámka k výsledku…"
+			note.placeholder_text = tr("journal.result_note")
 			note.text = String(r.get("note", ""))
 			note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			note.add_theme_font_size_override("font_size", _sz(15))
@@ -1364,10 +1364,10 @@ func _evidence_new_extra(e: Dictionary) -> void:
 		rsc.add_child(rows)
 		if not res.is_empty():
 			_right.add_child(rsc)
-		_right.add_child(_para("Shoda říká jen, čí stopa je (krev) nebo kdo se předmětu dotkl (otisk) – ne kdy a proč. Úsudek je tvůj.", 15, INK_SOFT))
+		_right.add_child(_para(tr("journal.weight"), 15, INK_SOFT))
 	if _pair.size() == 2 and _pair[0] == e["id"]:
 		var other: Dictionary = f.display_ev(_pair[1])
-		_right.add_child(_lbl("VEDLE: " + String(other.get("title", "")), 20, INK, _f_semi))
+		_right.add_child(_lbl(tr("journal.alongside") + String(other.get("title", "")), 20, INK, _f_semi))
 		_right.add_child(_sheet(other.get("front", ""), false, 15))
 
 
@@ -1459,7 +1459,7 @@ func _crt_lab_new() -> void:
 			_status_text = f.display_comparison(f.lab_results.back())
 			_redraw())
 		lrow.add_child(b)
-		var nm := _crt_text((f.c["victim"]["name"] + " (oběť)") if who == "victim" else String(f.person(who).get("name", who)), 19)
+		var nm := _crt_text((f.c["victim"]["name"] + tr("journal.victim_suffix")) if who == "victim" else String(f.person(who).get("name", who)), 19)
 		nm.custom_minimum_size = Vector2(300, 0)
 		lrow.add_child(nm)
 		lrow.add_child(_crt_text("[ %s ]" % " | ".join(f.EvidenceText.marks_text(refs[who])), 19))
@@ -1472,38 +1472,42 @@ func _crt_lab_new() -> void:
 	sc.add_child(grid)
 	_crt_body.add_child(sc)
 func _page_timeline_new() -> void:
-	_left.add_child(_heading("ČASOVÁ OSA", 50))
-	_left.add_child(_para("Tři různé časy: KDY se to stalo (podle zdroje), JAKÝMI HODINAMI to zdroj měřil a KDY jsi podklad našel/a. Rozporné zápisy můžou zůstat vedle sebe.", 17, INK_SOFT))
+	_left.add_child(_heading(tr("journal.tab.osa"), 50))
+	_left.add_child(_para(tr("timeline.help"), 17, INK_SOFT))
 	# řádek: [čas události (sekundy od 21.00), text, zdroj, přesnost / hodiny, kdy nalezeno (s hry nebo -1), id podkladu, index hypotézy]
 	var rows := []
-	rows.append([int(f.c["found_time"]), "Nález oběti", "úvodní spis", "úřední čas", -1.0, "uvod", -1])
+	rows.append([int(f.c["found_time"]), tr("timeline.discovery"), tr("timeline.brief"), tr("timeline.official"), -1.0, "uvod", -1])
 	for k: String in f.c.get("known_facts", {}):
 		if k == "window":
-			rows.append([NG_tparse(String(f.c["known_facts"]["window"]).get_slice(" až ", 0)), "Čas činu " + String(f.c["known_facts"]["window"]), "úvodní spis", "úřední čas", -1.0, "uvod", -1])
+			rows.append([NG_tparse(String(f.c["known_facts"]["window"]).get_slice(" až ", 0)), tr("timeline.interval").format({"window": String(f.c.known_facts.window).replace(" až ", "–").replace(".", ":")}), tr("timeline.brief"), tr("timeline.official"), -1.0, "uvod", -1])
 	var rx := RegEx.new()
 	rx.compile("\\b(1[6-9]|2[0-3])\\.(\\d{2})(?:\\.(\\d{2}))?\\b")
 	for e: Dictionary in f.found_evidence():
 		var found_t := float(f.found_info.get(e["id"], {}).get("t", -1.0))
+		var shown: Dictionary = f.display_ev(e.id)
 		if e.has("recording"):
 			# události ze záznamu: čas podle hodin zařízení, ne čas nemocnice
 			var rec: Dictionary = e["recording"]
-			for ev: Dictionary in rec["events"]:
+			for index in rec.events.size():
+				var ev: Dictionary = rec.events[index]
 				if ev.get("common", false) or String(ev["text"]).begins_with("Postava se rozmáchne") or ev.has("set") and String(ev["text"]).begins_with("K pultu"):
-					rows.append([int(rec["start"]) + int(ev["t"]), String(ev["text"]), String(e["title"]), "podle %s (nesrovnané)" % rec.get("clock", "hodin zařízení"), found_t, e["id"], -1])
+					rows.append([int(rec["start"]) + int(ev["t"]), String(shown.recording.events[index].text), shown.title, tr("timeline.camera").format({"clock": shown.recording.clock}), found_t, e["id"], -1])
 			continue
 		if e["kind"] in ["sample", "print"]:
 			continue
 		var txt: String = String(e["front"])
 		for m in rx.search_all(txt):
 			var t := (int(m.get_string(1)) - 21) * 3600 + int(m.get_string(2)) * 60
-			var prec := "zápis" if not e.get("incomplete", false) else "neúplný záznam"
-			rows.append([t, _snip(txt, m.get_start()), String(e["title"]), prec, found_t, e["id"], -1])
+			var prec := tr("timeline.incomplete" if e.get("incomplete", false) else "timeline.entry")
+			var translated: String = shown.front
+			var at := translated.find(m.get_string(0).replace(".", ":"))
+			rows.append([t, _snip(translated, at) if at >= 0 else translated, shown.title, prec, found_t, e["id"], -1])
 	for pid: String in f.heard:
 		var p: Dictionary = f.person(pid)
-		rows.append([NOTIME, "%s tvrdí: „%s“" % [p["name"], p["statement"][0]], "výpověď", "tvrzení svědka", -1.0, "", -1])
+		rows.append([NOTIME, tr("timeline.says").format({"person": p.name, "statement": f.EvidenceText.statement(f.c, p, p.statement[0])}), tr("timeline.testimony"), tr("timeline.allegation"), -1.0, "", -1])
 	for i in f.timeline_notes.size():
 		var n: Dictionary = f.timeline_notes[i]
-		rows.append([int(n.get("t", NOTIME)), String(n["text"]), String(n.get("source", "hypotéza")), String(n.get("precision", "vlastní hypotéza")), -1.0, "", i])
+		rows.append([int(n.get("t", NOTIME)), tr("timeline.read_time").format({"record": f.display_ev(n.recording_id).title, "time": NG.tstr(n.t, true).replace(".", ":")}) if n.has("recording_id") else String(n.text), tr("timeline.observation" if n.get("source", "") == "pozorování" else "timeline.hypothesis"), tr("timeline.clock_note" if n.get("source", "") == "pozorování" else "timeline.personal"), -1.0, "", i])
 	rows.sort_custom(func(a2: Array, b2: Array) -> bool: return int(a2[0]) < int(b2[0]))
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(0, 600)
@@ -1512,12 +1516,12 @@ func _page_timeline_new() -> void:
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.add_child(v)
 	for r: Array in rows:
-		var t := "—" if int(r[0]) == NOTIME else NG.tstr(int(r[0]), String(r[3]).begins_with("podle"))
+		var t := "—" if int(r[0]) == NOTIME else NG.tstr(int(r[0]), String(r[3]).contains(tr("timeline.camera").format({"clock": ""}).strip_edges())).replace(".", ":")
 		var head := HBoxContainer.new()
-		head.add_child(_lbl("%s   [%s · %s]" % [t, r[3], r[2]], 16, RED if String(r[3]).begins_with("úřední") else INK_SOFT, _f_type))
+		head.add_child(_lbl("%s   [%s · %s]" % [t, r[3], r[2]], 16, RED if r[3] == tr("timeline.official") else INK_SOFT, _f_type))
 		if int(r[6]) >= 0:
 			var idx: int = r[6]
-			var del := _ink_button("Smazat hypotézu", 14)
+			var del := _ink_button(tr("timeline.remove"), 14)
 			del.pressed.connect(func() -> void:
 				f.timeline_notes.remove_at(idx)
 				f.changed.emit()
@@ -1526,17 +1530,17 @@ func _page_timeline_new() -> void:
 		v.add_child(head)
 		v.add_child(_para(String(r[1]), 18, INK))
 		if float(r[4]) >= 0.0:
-			v.add_child(_para("nalezl/a jsi v %d. minutě vyšetřování" % (int(float(r[4]) / 60.0) + 1), 14, INK_SOFT))
+			v.add_child(_para(tr("timeline.collected") % (int(float(r[4]) / 60.0) + 1), 14, INK_SOFT))
 	_left.add_child(sc)
-	_right.add_child(_heading("MOJE HYPOTÉZY", 28))
-	_right.add_child(_para("Zapiš, co si myslíš. Hypotéza je jen tvoje – smazat ji jde kdykoli, osa se tím nemění.", 17, INK_SOFT))
+	_right.add_child(_heading(tr("timeline.hypotheses"), 28))
+	_right.add_child(_para(tr("timeline.hypotheses_help"), 17, INK_SOFT))
 	var tin := LineEdit.new()
-	tin.placeholder_text = "čas, např. 22.41"
+	tin.placeholder_text = tr("timeline.time_hint")
 	_right.add_child(tin)
 	var hin := LineEdit.new()
-	hin.placeholder_text = "co se podle mě stalo…"
+	hin.placeholder_text = tr("timeline.note_hint")
 	_right.add_child(hin)
-	var add := _ink_button("Přidat na osu", 19)
+	var add := _ink_button(tr("timeline.add"), 19)
 	add.pressed.connect(func() -> void:
 		var tt := NOTIME
 		if tin.text.strip_edges() != "":
@@ -1627,7 +1631,7 @@ func _sheet(text: String, back: bool, size := 18) -> Control:
 	var v := VBoxContainer.new()
 	pc.add_child(v)
 	if back:
-		v.add_child(_lbl("RUB", 16, RED, _f_title))
+		v.add_child(_lbl(tr("journal.flip_heading"), 16, RED, _f_title))
 	v.add_child(_typed(text, size))
 	var tape := TextureRect.new()
 	tape.texture = _t("tape.png")

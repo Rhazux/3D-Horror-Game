@@ -45,12 +45,12 @@ func _process(delta: float) -> void:
 
 
 func get_prompt() -> String:
-	return "Sebrat: " + String(GameState.ITEM_NAMES.get(item_id, item_id))
+	return tr("inventory.take").format({"item": GameState.item_name(item_id)})
 
 
 func interact(_player: Node) -> void:
 	GameState.add_item(item_id)
 	GameState.play_2d("pickup_key" if item_id == "key" else "pickup_item", -4.0)
-	GameState.show_message("Sebral jsi: " + String(GameState.ITEM_NAMES.get(item_id, item_id)))
+	GameState.show_message(tr("inventory.collected").format({"item": GameState.item_name(item_id)}))
 	picked.emit()
 	queue_free()

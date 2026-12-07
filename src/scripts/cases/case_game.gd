@@ -174,7 +174,7 @@ func _ready() -> void:
 	elif save.is_empty():
 		hud.show_title(file.c["title"].to_upper(), "%s   /   %s   /   spis %s" % [lv["name"], file.c["room_names"]["R"], file.c["code"]])
 		GameState.set_objective(file.c["first_task"] if int(file.c["level"]) <= 1 else file.c["open"])
-		GameState.show_message("Stojíš ve služebním vestibulu. Cedule ukazuje do místnosti „%s“. Zápisník otevřeš klávesou J." % file.c["room_names"]["R"], 7.0)
+		GameState.show_message(tr("hud.entrance").format({"room": Brief.Terms.room(file.c, "R")}), 7.0)
 		_autosave()
 	else:
 		hud.show_title(String(Brief.view(file.c).title).to_upper(), tr("brief.saved"))
@@ -273,6 +273,8 @@ func _walk_benchmark() -> void:
 				desk.open_desk("journal", "")
 				desk._tab = "podezreli"
 				desk._redraw())
+			desk.close_desk()
+			await moment.call(rec, "otevření nalezeného dokumentu", func() -> void: desk.open_desk("journal", "soupis"))
 			desk.close_desk()
 			var traces: Array = file.found_evidence().filter(func(x: Dictionary) -> bool: return x["kind"] in ["sample", "print"])
 			if not traces.is_empty():
@@ -511,10 +513,10 @@ func _on_used(id: String) -> void:
 				GameState.show_message(tr("trace.already"), 3.0)
 			elif file.collect(id, e["room"], GameState.play_time):
 				node.collected = true
-				GameState.show_message("Vzorek %s je zapečetěný a popsaný: místo nálezu – %s. Porovnáš ho na laboratorním terminálu." % [e.get("code", "A"), file.room_name(e["room"])], 6.0)
+				GameState.show_message(tr("sample.sealed").format({"code": e.get("code", "A"), "room": Brief.Terms.room(file.c, e.room)}), 6.0)
 				_autosave()
 			else:
-				GameState.show_message("Odtud už vzorek máš. Další odběr by nic nepřidal.", 3.5)
+				GameState.show_message(tr("sample.already"), 3.5)
 		_:
 			var first: bool = file.collect(id, e["room"], GameState.play_time)
 			node.collected = true
@@ -527,7 +529,7 @@ func _on_used(id: String) -> void:
 			if e["kind"] == "tape":
 				GameState.play_3d("tape_start", node.global_position, -6.0)
 				var lines: Array = e.get("lines", [String(e["front"])])
-				_caption_show("Záznam – " + String(e["title"]), String(lines[0]).left(220))
+				_caption_show(tr("caption.record") + String(e["title"]), String(lines[0]).left(220))
 			else:
 				GameState.play_2d("paper", -10.0)
 			if first:
@@ -635,9 +637,9 @@ func _sit(id: String) -> void:
 	if blocked:
 		file.collect(id, file.ev(id)["room"], GameState.play_time)
 		level.evidence_nodes[id].collected = true
-		GameState.show_message("Z výšky očí svědka zakrývá místo činu paraván. Tvář ani postavu odtud nepoznáš. Výhled je zapsaný ve spise. (E – vstát)", 7.0)
+		GameState.show_message(tr("view.blocked"), 7.0)
 	else:
-		GameState.show_message("Odtud je na místo vidět. (E – vstát)", 5.0)
+		GameState.show_message(tr("view.clear"), 5.0)
 	_autosave()
 
 
@@ -712,7 +714,7 @@ func _scare(id: String) -> void:
 			# příprava: ztišení, pak zvonek z místnosti činu, který by neměl mít proud
 			await get_tree().create_timer(1.5).timeout
 			GameState.play_3d("nurse_bell", pos, -4.0 + GameState.horror * 2.0, 0.92, 6.0, 40.0)
-			_caption_show("Současnost – zvonek v místnosti „%s“" % file.room_name(place), "Krátké zazvonění. Linka je odpojená už léta.")
+			_caption_show(tr("caption.room_bell").format({"room": Brief.Terms.room(file.c, place)}), tr("caption.bell"))
 			for l: Node in level.lights.values():
 				if (l as CeilingLight).is_on and rect.has_point(Vector2(l.global_position.x, l.global_position.z)):
 					(l as CeilingLight).kill()
@@ -723,7 +725,7 @@ func _scare(id: String) -> void:
 			GameState.play_3d("door_slam", pos + Vector3(2, 0, 2), -6.0)
 			await get_tree().create_timer(0.7).timeout
 			GameState.play_3d("whisper", pos, -14.0 + GameState.horror * 3.0)
-			_caption_show("Současnost – šepot", "„…to jsem nebyl…“ Zvuk nevychází ze žádného přístroje.")
+			_caption_show(tr("caption.whisper"), tr("caption.whisper_text"))
 			if GameState.horror > 0:
 				player.shake(0.4, 0.6)
 	_autosave()

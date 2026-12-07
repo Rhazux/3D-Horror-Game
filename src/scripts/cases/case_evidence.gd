@@ -35,7 +35,7 @@ func _ready() -> void:
 			Geo.box(self, Vector3(0.05, 0.22, 0.06), Vector3(-0.06, 0.0, 0.11), Mats.solid(Color(0.12, 0.12, 0.11), 0.35))
 			Geo.cyl(self, 0.035, 0.012, Vector3(0.04, 0.02, 0.085), Mats.chrome(), Vector3(90, 0, 0), 12)
 			Geo.box(self, Vector3(0.32, 0.2, 0.004), Vector3(0, 0.3, 0.003), Mats.sheet())
-			Geo.label(self, "SLUŽEBNÍ LINKA\npamětníci a svědci", Vector3(0, 0.3, 0.007), Vector3.ZERO, 32, 0.0011, Color(0.15, 0.15, 0.15))
+			Geo.label(self, tr("sign.phone"), Vector3(0, 0.3, 0.007), Vector3.ZERO, 32, 0.0011, Color(0.15, 0.15, 0.15))
 			_hit(Vector3(0.36, 0.6, 0.2), Vector3(0, 0.12, 0.08))
 		"tape":
 			Props.spawn(self, "case_recorder", Vector3.ZERO, 0, false)

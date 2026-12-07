@@ -389,42 +389,42 @@ func hint(level: int) -> String:
 		return String(staged[clampi(level, 1, 3) - 1])
 	match level:
 		1:
-			return need.get("q", "Mluví všechny tvé podklady o stejné chvíli?")
+			return need.get("q", tr("hint.same_time"))
 		2:
 			if e.is_empty():
-				return "Projdi souvislosti: které dva podklady mluví o stejném intervalu nebo stejném znaku?"
+				return tr("hint.link")
 			if e.has("spot_label"):
-				return "Podívej se: %s. Hledej %s." % [e["spot_label"], _kind_name(e["kind"])]
-			return "Podívej se do místnosti „%s“. Hledej %s." % [room_name(e["room"]), _kind_name(e["kind"])]
+				return tr("hint.find").format({"place": display_ev(e.id).spot_label, "kind": tr("hint.kind." + String(e.kind))})
+			return tr("hint.find").format({"place": EvidenceText.Terms.room(c, e.room), "kind": tr("hint.kind." + String(e.kind))})
 		_:
 			if need.has("pair"):
 				var p: Array = need["pair"]
-				return "Porovnej „%s“ s „%s“." % [ev(p[0])["title"], ev(p[1])["title"]]
+				return tr("hint.compare").format({"first": display_ev(p[0]).title, "second": display_ev(p[1]).title})
 			if e.is_empty():
-				return "Máš všechno potřebné. Na terminálu sestav závěr a přilož podklady ze dvou různých pramenů."
-			return "V místnosti „%s“ leží „%s“. Teprve s ním spolu ostatní podklady dávají jediný smysl." % [room_name(e["room"]), e["title"]]
+				return tr("hint.ready")
+			return tr("hint.specific").format({"room": EvidenceText.Terms.room(c, e.room), "record": display_ev(e.id).title})
 
 
 ## Nápověda nového spisu vychází jen z toho, co hráč už má (a co mu do rozhodnutí chybí).
 func _next_need_new() -> Dictionary:
 	if not has("soupis"):
-		return {"q": "Kdo všechno byl ten večer ve službě?", "e": ev("soupis")}
+		return {"q": tr("hint.roster"), "e": ev("soupis")}
 	for id: String in c.get("decisive_ids", []):
 		if not has(id):
 			var e: Dictionary = ev(id)
-			var q := "Co by dokázalo vyloučit lidi, kteří ještě zbývají?"
+			var q := tr("hint.exclude")
 			if e["kind"] in ["sample", "print"]:
-				q = "Zůstala na místě stopa, kterou může laboratoř porovnat?"
+				q = tr("hint.trace")
 			elif e.has("recording"):
-				q = "Existuje záznam, který ukazuje, kde kdo v tu chvíli byl?"
+				q = tr("hint.footage")
 			return {"q": q, "e": e}
 	for e: Dictionary in found_evidence():
 		if e["kind"] in ["sample", "print"] and not processed.has(e["id"]):
-			return {"q": "Komu patří stopa, kterou máš v přihrádce?", "e": ev("terminal")}
+			return {"q": tr("hint.tray"), "e": ev("terminal")}
 	for e: Dictionary in found_evidence():
 		if e["kind"] in ["sample", "print"] and not lab_results.any(func(r: Dictionary) -> bool: return r["trace"] == e["id"]):
-			return {"q": "S kým se stopa shoduje – a co ta shoda opravdu dokazuje?", "e": ev("terminal")}
-	return {"q": "Kdo zbude, když vyloučíš každého, koho drží souvislý záznam? Připni ke jménům podklady a porovnej dva poslední."}
+			return {"q": tr("hint.match"), "e": ev("terminal")}
+	return {"q": tr("hint.last")}
 
 
 func _kind_name(k: String) -> String:

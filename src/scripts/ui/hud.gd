@@ -151,8 +151,8 @@ var case_total := 7
 
 func case_status(count: int, solved: bool) -> void:
 	# U nového případu hráč celkový počet stop nezná – ukazuje se jen to, co už má.
-	var tail := ("zajištěné stopy  %d/%d" % [count, case_total]) if case_total > 0 else ("zajištěné podklady  %d" % count)
-	_case_status.text = "[J]  %s   /   %s" % [case_label, "případ uzavřen" if solved else tail]
+	var tail := (tr("hud.secured") % [count, case_total]) if case_total > 0 else (tr("hud.found") % count)
+	_case_status.text = "[J]  %s   /   %s" % [case_label, tr("hud.closed") if solved else tail]
 
 
 func bind(p: Player) -> void:

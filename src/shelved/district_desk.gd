@@ -174,6 +174,9 @@ func draw_page() -> void:
 	if rendered!="" and is_instance_valid(lscroll):scrolls[rendered]=[lscroll.scroll_vertical,rscroll.scroll_vertical]
 	for n in get_children():remove_child(n);n.queue_free()
 	clear_original()
+	if page=="Witness position":
+		draw_witness_position()
+		return
 	if in_hand and page=="Record":
 		draw_original()
 		return
@@ -213,14 +216,7 @@ func draw_page() -> void:
 					host.file_record(record_id)
 					GameState.play_2d("sample_seal",-16)
 				in_hand=true;reverse=false;zoomed=false;open("Record"))
-		"Witness position":
-			if str(host.c.code).begins_with("SF2"):
-				text(right,"From the witness’s seat",22,"semi")
-				button(right,"Look towards the door fitting",func():host.survey_witness("latch"))
-				button(right,"Look towards the visitor’s position",func():host.survey_witness("face"))
-			else:
-				text(right,"Stay seated and look past the upper edge of the screen. Record the part of the view you can actually confirm.")
-			button(right,"Enter the observation",func():open("Record"))
+
 		"Opening file":
 			text(left,host.c.story.title,30,"title");text(left,"Deceased · "+str(host.c.story.victim))
 			text(left,host.c.story.opening);text(right,"Who was in the building? Start with the signed attendance roll at the entrance.")
@@ -556,6 +552,24 @@ func clear_original() -> void:
 		held_original.hide()
 		held_original.queue_free()
 		held_original=null
+
+func draw_witness_position() -> void:
+	rendered=""
+	var strip:=Paper.panel(Color("#e7e1cd"),Color("#635d4b"),10)
+	add_child(strip)
+	strip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	strip.grow_vertical=Control.GROW_DIRECTION_BEGIN
+	var layout:=VBoxContainer.new()
+	strip.add_child(layout)
+	text(layout,"From the witness’s seat",18,"semi")
+	var actions:=HBoxContainer.new()
+	layout.add_child(actions)
+	if str(host.c.code).begins_with("SF2"):
+		button(actions,"Look towards the door fitting",func():host.survey_witness("latch"))
+		button(actions,"Look towards the visitor’s position",func():host.survey_witness("face"))
+	button(actions,"Enter the observation",func():open("Record"))
+	button(actions,"Back",back)
+	actions.get_child(0).grab_focus()
 
 func mark_side() -> void:
 	var run:Dictionary=host.run

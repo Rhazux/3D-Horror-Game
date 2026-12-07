@@ -211,7 +211,13 @@ func pose_torch(inspecting:bool) -> void:
 	if not is_instance_valid(torch_hand):return
 	torch_hand.position=Vector3(.20,-.16,.11) if inspecting else Vector3(.21,-.205,-.31)
 	torch_hand.rotation=Vector3(.30,.39,0) if inspecting else Vector3.ZERO
-	lamp.light_energy=.065 if inspecting else 3.0
+	lamp.spot_angle=64.0 if inspecting else 31.0
+	lamp.spot_angle_attenuation=.35 if inspecting else 1.0
+	lamp.light_energy=.10 if inspecting else 3.0
+	if inspecting:
+		lamp.look_at(cam.to_global(Vector3(-.025,.012,-.245)),cam.global_transform.basis.y)
+	else:
+		lamp.rotation=Vector3.ZERO
 	if is_instance_valid(held_tool):held_tool.visible=not inspecting
 
 func free_look() -> void:

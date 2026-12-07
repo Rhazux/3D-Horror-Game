@@ -6,6 +6,7 @@ extends HospitalLevel
 ## materiály a modely jsou stejné jako v příběhové nemocnici.
 
 const Lib := preload("res://scripts/cases/case_library.gd")
+const Fittings := preload("res://scripts/cases/pavilion_fittings.gd")
 const Evidence := preload("res://scripts/cases/case_evidence.gd")
 const C := 8.25                 # rozměr buňky (místnosti) v metrech
 const DOOR_W := 1.2
@@ -45,7 +46,7 @@ func build_async(progress: Callable, menu_mode: bool = false) -> void:
 		["Dveře a značení", _case_doors], ["Okna", _case_windows], ["Světla", _case_lights],
 		["Místa stop", _case_spots], ["Vybavení místností", _case_furnish], ["Orientační body pavilonu", _case_landmarks], ["Rozmístění stop", _case_evidence], ["Zařízení místností", _case_dress], ["Kontrola průchodnosti", _case_access],
 		["Drobnosti na stolech", _case_tabletop], ["Nepořádek a stopy času", _case_clutter], ["Kontrola průchodnosti", _case_access], ["Detaily", _case_decals], ["Vybavení stěn a stropů", _case_details],
-		["Sloučení geometrie", _case_batch]]
+		["Zařízení místností", _finish_pavilions], ["Sloučení geometrie", _case_batch]]
 	for i in steps.size():
 		progress.call(float(i) / steps.size(), steps[i][0])
 		(steps[i][1] as Callable).call()
@@ -99,6 +100,8 @@ func _link(a: String, b: String) -> Array:
 
 
 func _room_wall_mat(role: String) -> Material:
+	if case_data.get("pavilion") == "zasobovani" and role in ["V","R","S"]:
+		return Mats.pbr("concrete", 0.60, true, Color(0.65,0.71,0.68))
 	match role:
 		"":
 			return Mats.outside_wall()
@@ -112,6 +115,10 @@ func _room_wall_mat(role: String) -> Material:
 
 
 func _floor_mat(role: String) -> Material:
+	if case_data.get("pavilion") == "zasobovani" and role in ["V","R","S"]:
+		return Mats.pbr("concrete", 0.65, true, Color(0.49,0.46,0.41), 0.91)
+	if case_data.get("pavilion") == "hudba" and role in ["O","X"]:
+		return Mats.pbr("wood", 0.70, true, Color(0.73,0.59,0.43))
 	match role:
 		"L":
 			return Mats.pbr("floor_tiles", 0.5, true, Color(1.05, 1.08, 1.08), 1.0, 0.8)
@@ -663,8 +670,10 @@ func _furnish_scene(r: String, fam: String) -> void:
 		"prazdne_misto":
 			# dva bloky lavic se středovou uličkou (1,3 m) a uličkami u zdí
 			for z in [-1.9, -0.5, 0.9]:
-				_center(r, "chair_row", Vector2(-1.75, z), 0.0)
-				_center(r, "chair_row", Vector2(1.75, z), 0.0)
+				for side in [-1,1]:
+					var row := _center(r, "chair_row", Vector2(1.75*side, z), 0.0)
+					if row:
+						Fittings.music_stand(row,Vector3(0.77*side,0,0.24),8.0*side)
 			_against_wall(r, "crucifix", 0, 0.5)
 			_against_wall(r, "sideboard", 1, 0.2, true)
 		"hlas_po_zaviraci_dobe":
@@ -1045,6 +1054,7 @@ func _glass_partition(r: String) -> void:
 	var z := fp.position.y + fp.size.y - 0.12
 	var w := fp.size.x - 0.2
 	var cx := fp.get_center().x
+	Fittings.reception(self, Vector3(cx,0,z), w)
 	# Two fixed panes flank the shorter central pane above the document slot.
 	for x in [-w / 3.0, w / 3.0]:
 		Geo.box(self, Vector3(w / 3.0 - 0.018, 0.86, 0.012), Vector3(cx + x, 1.56, z), Mats.glass(), Vector3.ZERO, false)
@@ -1072,6 +1082,7 @@ func _switchboard(r: String) -> void:
 	var right := b * Vector3(1, 0, 0)
 	Props.spawn(self, "switchboard", pos, rot, false)
 	var patch := Geo.node(self, pos, rot)
+	Fittings.operator(patch)
 	var cord_materials := [Mats.rubber(), Mats.solid(Color(0.30, 0.095, 0.065), 0.68)]
 	for k in 6:
 		# Use the original three random draws per cord to preserve the room decoration seed.
@@ -1139,6 +1150,8 @@ func _handover_window(r: String) -> void:
 	Geo.box(self, Vector3(1.4, 0.04, 0.42), pos + Vector3(0, 0.97, 0), Mats.wood(), Vector3(0, rot, 0))
 	Geo.box(self, Vector3(1.26, 0.92, 0.04), wall + Vector3(0, 1.45, 0) - fwd * 0.05, Mats.dark_metal(), Vector3(0, rot, 0), false)
 	var hatch := Geo.node(self, wall, rot)
+	Fittings.dispatch(hatch)
+	Fittings.overhead_stock(hatch)
 	var painted_steel := Mats.pbr("metal_green", 1.2, false, Color(0.60, 0.70, 0.64), 0.76)
 	for i in 12:
 		Geo.box(hatch, Vector3(1.23, 0.055, 0.024), Vector3(0, 1.24 + i * 0.058, -0.02), painted_steel, Vector3(-12, 0, 0), false)
@@ -1172,6 +1185,10 @@ func _route_stripes(r: String) -> void:
 			if l < 0.1:
 				continue
 			var rot := Vector3(0, 0 if absf(s1.x - s0.x) > absf(s1.z - s0.z) else 90, 0)
+			if k == 0:
+				var across := Vector3.FORWARD if rot.y == 0 else Vector3.RIGHT
+				for track in [-0.28, 0.28]:
+					Geo.box(self,Vector3(l,0.0015,0.039),(s0+s1)*0.5+across*track,Mats.solid(Color(0.19,0.18,0.15),0.94),rot,false)
 			Geo.box(self, Vector3(l + 0.12, 0.003, 0.12), (s0 + s1) * 0.5 + Vector3(0, k * 0.001, 0), m, rot, false)
 
 
@@ -1207,6 +1224,8 @@ func _choir(r: String) -> void:
 		Geo.box(self, Vector3(w, 0.22, d * 0.5), pos + b * Vector3(0, 0.33, -d * 0.25), wood, Vector3(0, rot, 0))
 		Geo.collider(self, Vector3(w, 0.44, d), pos + Vector3(0, 0.22, 0), Vector3(0, rot, 0))
 		Geo.box(self, Vector3(0.05, 0.9, 0.05), pos + b * Vector3(w * 0.5 - 0.1, 0.89, d * 0.45), Mats.dark_metal(), Vector3(0, rot, 0))
+		for x in [-0.85, 0.65]:
+			Fittings.music_stand(self, pos + b * Vector3(x,0.22,0.26), rot)
 		_blocked[r].append(fp.grow(0.1))
 		landmark_focus = pos + Vector3(0, 0.9, 0)
 		landmark_eye = pos + b * Vector3(-1.9, 0, 3.6) + Vector3(0, 1.75, 0)
@@ -1230,13 +1249,7 @@ func _chapel_notice(role: String) -> void:
 			if not _free_wall(role, footprint) or _window_hit(role, footprint, 0.12):
 				continue
 			var board := Geo.node(self, pos, turn)
-			Geo.box(board, Vector3(0.68, 0.86, 0.046), Vector3(0, 1.83, 0), Mats.wood())
-			Geo.box(board, Vector3(0.61, 0.79, 0.008), Vector3(0, 1.83, 0.025), Mats.dark_metal())
-			_localized_sign(board, "sign.hymns", Vector3(0, 2.11, 0.034), Vector3.ZERO, 36, 0.0014, Color.BEIGE)
-			for i in 3:
-				var h := 1.94 - i * 0.17
-				Geo.box(board, Vector3(0.47, 0.014, 0.015), Vector3(0, h - 0.069, 0.034), Mats.wood())
-				Geo.label(board, ["126", "38", "214"][i], Vector3(0, h, 0.036), Vector3.ZERO, 40, 0.002, Color.BEIGE)
+			Fittings.organ(board)
 			if not landmark_eye.is_finite():
 				landmark_eye = board.to_global(Vector3(0.52, 1.65, 2.35))
 				landmark_focus = board.to_global(Vector3(0, 1.83, 0))
@@ -1411,6 +1424,67 @@ var batch_stats := {}
 
 
 ## Výkon: statická geometrie každé místnosti se sloučí podle materiálu (méně vykreslovacích volání).
+func _finish_pavilions() -> void:
+	var pavilion: String = case_data.get("pavilion", "")
+	if pavilion == "zasobovani":
+		for room in ["R","S"]:
+			if not _active(room): continue
+			var rect: Rect2 = room_rects[room]
+			var slots := 0
+			for side in 4:
+				for fraction in [0.23,0.74,0.51]:
+					var turn: float = [0.0,180.0,90.0,-90.0][side]
+					var pos := Vector3.ZERO
+					if side < 2:
+						pos = Vector3(rect.position.x + rect.size.x*fraction,0,rect.position.y+0.53 if side==0 else rect.end.y-0.53)
+					else:
+						pos = Vector3(rect.position.x+0.53 if side==2 else rect.end.x-0.53,0,rect.position.y + rect.size.y*fraction)
+					var size_2d := Vector2(1.60,0.69) if side < 2 else Vector2(0.69,1.60)
+					var footprint := Rect2(Vector2(pos.x,pos.z)-size_2d*0.5,size_2d)
+					if not _free(room,footprint) or _window_hit(room,footprint,2.4): continue
+					var rack := Geo.node(self,pos,turn)
+					Fittings.rack(rack)
+					Geo.collider(rack,Vector3(1.49,2.34,0.59),Vector3(0,1.17,0))
+					_blocked[room].append(footprint)
+					_placed[room].append([footprint,rack,"shipping_rack"])
+					slots += 1
+					if slots == 3: break
+				if slots == 3: break
+			# Independent storage bays occupy only floor patches outside the marked door approaches.
+		for room in ["V","R"]:
+			if not _active(room): continue
+			var rect: Rect2 = room_rects[room]
+			var installed := 0
+			for dx in [-2.4,2.4,-1.7,1.7]:
+				for dz in [-2.1,1.75,0.0]:
+					var centre := rect.get_center()+Vector2(dx,dz)
+					var fp := Rect2(centre-Vector2(0.38,0.81),Vector2(0.76,1.62))
+					if not _free(room,fp): continue
+					var stand := Geo.node(self,Vector3(centre.x,0,centre.y),90)
+					Fittings.rack(stand)
+					Geo.collider(stand,Vector3(1.49,2.34,0.59),Vector3(0,1.17,0))
+					_blocked[room].append(fp)
+					_placed[room].append([fp,stand,"shipping_rack"])
+					installed += 1
+					if installed == 2: break
+				if installed == 2: break
+	elif pavilion == "prijem":
+		# Two short bench runs face the transaction windows across an open central aisle.
+		for x in [-2.30,2.30]:
+			var bench := _center("R","chair_row",Vector2(x,1.45),180.0)
+			if not bench:
+				for dz in [1.50,0.65,2.30,-0.35]:
+					for dx in [x, x*0.72]:
+						if _center("R","chair",Vector2(dx,dz),160.0 if x < 0 else 200.0): break
+	elif pavilion == "hudba" and _active("X"):
+		for x in [-1.25,1.25]:
+			var seats := _center("X","chair_row",Vector2(x,1.9),180.0)
+			if seats:
+				Fittings.music_stand(seats, Vector3(0.72,0,-0.25), 5.0)
+	if pavilion in ["zasobovani","prijem","hudba"]:
+		_case_access()
+
+
 func _case_batch() -> void:
 	if "--no-batch" in OS.get_cmdline_user_args() or OS.get_environment("NO_BATCH") == "1":
 		return

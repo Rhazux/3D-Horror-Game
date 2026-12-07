@@ -50,10 +50,20 @@ static func view(result: Dictionary, c: Dictionary) -> Dictionary:
 			# Recover only options actually named in the stored statement.
 			var old: String = d.proves
 			var prefix := "Tvé přílohy samy dokazují: " if old.begins_with("Tvé přílohy samy dokazují: ") else "Tvé přílohy připouštějí: "
-			if old.begins_with(prefix) and k == "who":
-				d.proves = Brief.message("result.one" if prefix.begins_with("Tvé přílohy samy") else "result.possible", {"options": old.trim_prefix(prefix).trim_suffix(".").replace("neznámý člověk zvenčí", Brief.message("result.other"))})
+			if old.begins_with(prefix):
+				var recorded_options := PackedStringArray()
+				for raw: String in old.trim_prefix(prefix).trim_suffix(".").split(", "):
+					var option := Brief.Terms.Legacy.text(raw)
+					if k == "place":
+						for room: String in c.get("room_names", {}):
+							if c.room_names[room] == raw: option = Brief.Terms.room(c,room)
+					if k == "item":
+						for item: Dictionary in c.get("items_list", []):
+							if item.text == raw: option = answer(c,k,item.id)
+					recorded_options.append(option)
+				d.proves = Brief.message("result.one" if prefix.begins_with("Tvé přílohy samy") else "result.possible", {"options": ", ".join(recorded_options)})
 			else:
-				d.proves = old
+				d.proves = Brief.Terms.Legacy.text(old)
 		for record: Dictionary in d.get("decisive", []):
 			var ev: Dictionary = evidence.get(record.get("id", ""), {})
 			if not ev.is_empty():

@@ -44,7 +44,7 @@ func _ready() -> void:
 	_main.add_child(UITheme.button(tr("pause.quit"), func() -> void:
 		if before_leave.is_valid():
 			before_leave.call()
-		get_tree().quit()))
+		GameState.quit_game()))
 	var t := UITheme.label("", 18, UITheme.TEXT_DIM)
 	t.name = "Time"
 	_main.add_child(t)

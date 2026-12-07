@@ -8,6 +8,18 @@ extends RefCounted
 ## Výsledek: user://benchmark_<název>.txt (+ .csv se všemi snímky).
 
 
+class BufferProbe extends CompositorEffect:
+	var captured := false
+	var dimensions := ""
+
+	func _render_callback(_kind: int, data: RenderData) -> void:
+		if captured: return
+		var buffers := data.get_render_scene_buffers() as RenderSceneBuffersRD
+		if buffers:
+			captured = true
+			var report := "3D internal %s, 3D target %s, scaling mode %d" % [buffers.get_internal_size(), buffers.get_target_size(), buffers.get_scaling_3d_mode()]
+			set_deferred("dimensions", report)
+
 static func run(tree: SceneTree, player: Node3D, stops: Array, label: String, extra := "") -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	var vp := tree.root.get_viewport_rid()
@@ -53,7 +65,7 @@ static func run(tree: SceneTree, player: Node3D, stops: Array, label: String, ex
 	var render_size := tree.root.get_texture().get_size()
 	var txt := "Benchmark %s – %s %s\n" % [label, Time.get_datetime_string_from_system(), extra]
 	txt += "okno %dx%d, renderer %s, GPU %s\n" % [size.x, size.y, RenderingServer.get_current_rendering_method(), RenderingServer.get_video_adapter_name()]
-	txt += "client %dx%d px, render target %dx%d px, 3D scale %.2f, MSAA %d, FPS cap %d\n" % [pixels.x, pixels.y, render_size.x, render_size.y, tree.root.scaling_3d_scale, tree.root.msaa_3d, Engine.max_fps]
+	txt += "Godot window %dx%d px, root viewport texture %dx%d px, 3D scale %.2f, MSAA %d, FPS cap %d\n" % [pixels.x, pixels.y, render_size.x, render_size.y, tree.root.scaling_3d_scale, tree.root.msaa_3d, Engine.max_fps]
 	txt += "vysoká kvalita %s, GI %s, odrazy %s, prach %s\n" % [GameState.high_quality, GameState.gi, GameState.reflections, GameState.dust]
 	txt += "snímků %d | medián %.2f ms | p95 %.2f ms | p99 %.2f ms | nad 33,3 ms: %d | nejhorší %.2f ms (%s) | průměr FPS %.1f\n" % [
 		n, ms[n / 2], ms[int(n * 0.95)], ms[int(n * 0.99)], ms.filter(func(x: float) -> bool: return x > 33.3).size(),
@@ -80,6 +92,11 @@ static var moments: Array = []   # [název, první snímek ms, nejhorší z 12 s
 static func walk(tree: SceneTree, player: Node3D, route: Array, label: String, extra := "", journal: Callable = Callable(), passes := 1) -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	player.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	var probe := BufferProbe.new()
+	probe.effect_callback_type = CompositorEffect.EFFECT_CALLBACK_TYPE_POST_OPAQUE
+	var comp := Compositor.new()
+	comp.compositor_effects = [probe]
+	player.get_viewport().get_camera_3d().compositor = comp
 	var vp := tree.root.get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(vp, true)
 	var rows := []
@@ -139,7 +156,8 @@ static func walk(tree: SceneTree, player: Node3D, route: Array, label: String, e
 	var render_size := tree.root.get_texture().get_size()
 	var txt := "Procházka %s – %s %s\n" % [label, Time.get_datetime_string_from_system(), extra]
 	txt += "okno %dx%d, renderer %s, GPU %s\n" % [size.x, size.y, RenderingServer.get_current_rendering_method(), RenderingServer.get_video_adapter_name()]
-	txt += "client %dx%d px, render target %dx%d px, 3D scale %.2f, MSAA %d, FPS cap %d\n" % [pixels.x, pixels.y, render_size.x, render_size.y, tree.root.scaling_3d_scale, tree.root.msaa_3d, Engine.max_fps]
+	txt += "Godot window %dx%d px, root viewport texture %dx%d px, 3D scale %.2f, MSAA %d, FPS cap %d\n" % [pixels.x, pixels.y, render_size.x, render_size.y, tree.root.scaling_3d_scale, tree.root.msaa_3d, Engine.max_fps]
+	txt += "%s, logical viewport %s, canvas stretch mode %d\n" % [probe.dimensions, tree.root.get_visible_rect().size, tree.root.content_scale_mode]
 	txt += "vysoká kvalita %s, GI %s, odrazy %s, prach %s\n" % [GameState.high_quality, GameState.gi, GameState.reflections, GameState.dust]
 	txt += "chůze: snímků %d | medián %.2f ms | p95 %.2f | p99 %.2f | p99.9 %.2f | nad 25 ms: %d | nad 50 ms: %d | max %.1f | průměr FPS %.1f\n" % [
 		n, ms[n / 2], ms[int(n * 0.95)], ms[int(n * 0.99)], ms[mini(n - 1, int(n * 0.999))],

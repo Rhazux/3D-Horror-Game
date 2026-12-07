@@ -128,7 +128,7 @@ func _load_deck(i: int, id: String) -> void:
 		_decks.append({})
 	var e: Dictionary = f.display_ev(id)
 	var d := {"id": id, "t": 0.0, "playing": false, "speed": 1.0, "a": -1.0, "b": -1.0, "loop": false, "rec": e["recording"], "title": e["title"],
-		"flash": 0.0, "dark": 0}
+		"flash": 0.0, "cue_epoch": 0, "dark": 0}
 	if not _decks[i].is_empty() and _decks[i].has("ui"):
 		(_decks[i]["ui"]["root"] as Control).queue_free()
 	_decks[i] = d
@@ -143,6 +143,11 @@ func _deck_ui(i: int, d: Dictionary) -> Dictionary:
 	col.add_theme_constant_override("separation", 8)
 	_decks_box.add_child(col)
 	ui["root"] = col
+	var cue := AudioStreamPlayer.new()
+	cue.bus = "SFX"
+	cue.volume_db = -12.0
+	col.add_child(cue)
+	ui["cue"] = cue
 	col.add_child(P.lbl(tr("deck.track") % [i + 1, d["title"]], 18, Color("#e8dfc8"), "type", true))
 	col.add_child(P.lbl(tr("deck.device") % [d["rec"]["device"], d["rec"]["clock"]], 15, Color("#a89f88"), "italic", true))
 	var mon := PanelContainer.new()
@@ -182,6 +187,7 @@ func _deck_ui(i: int, d: Dictionary) -> Dictionary:
 	slider.step = 1
 	slider.value_changed.connect(func(v: float) -> void:
 		if absf(v - float(d["t"])) > 0.5:
+			_cancel_cues(d)
 			d["t"] = v
 			_refresh(d))
 	col.add_child(slider)
@@ -192,6 +198,7 @@ func _deck_ui(i: int, d: Dictionary) -> Dictionary:
 		var b := _btn(a[0])
 		var step: float = a[1]
 		b.pressed.connect(func() -> void:
+			_cancel_cues(d)
 			if step == 0.0:
 				d["playing"] = not d["playing"]
 			else:
@@ -227,10 +234,12 @@ func _deck_ui(i: int, d: Dictionary) -> Dictionary:
 		var bl := _btn(tr("deck.repeat"))
 		bl.toggle_mode = true
 		bl.toggled.connect(func(v: bool) -> void:
+			_cancel_cues(d)
 			d["loop"] = v
 			if v and float(d["a"]) >= 0:
 				d["t"] = float(d["a"])
 				d["playing"] = true
+				_cross(d, d.a, d.a, true)
 			_refresh(d))
 		row2.add_child(ba)
 		row2.add_child(bb)
@@ -289,30 +298,50 @@ func _refresh(d: Dictionary) -> void:
 
 
 ## Události, přes které hlava prošla: výpadek obrazu, zvuk (a jeho text, je-li zapnutý).
-func _cross(d: Dictionary, t0: float, t1: float) -> void:
+func _cancel_cues(d: Dictionary) -> void:
+	d.cue_epoch += 1
+	d.flash = 0.0
+	if d.has("ui") and is_instance_valid(d.ui.sound):
+		d.ui.sound.text = ""
+		d.ui.cue.stop()
+
+func _cue_active(d: Dictionary, epoch: int) -> bool:
+	return visible and int(d.cue_epoch) == epoch and is_instance_valid(d.ui.root) and not d.ui.root.is_queued_for_deletion()
+
+func _second_click(d: Dictionary, epoch: int) -> void:
+	if _cue_active(d, epoch):
+		d.ui.cue.play()
+
+func _cross(d: Dictionary, t0: float, t1: float, include_start := false) -> void:
 	for e: Dictionary in d["rec"]["events"]:
 		var te := float(e["t"])
-		if te > t0 and te <= t1:
+		if (te > t0 or (include_start and te == t0)) and te <= t1:
 			var n := int(e.get("flicker", 0))
 			if n > 0:
 				_blink(d, n)
 			if e.has("sound"):
 				var s: String = e["sound"]
-				GameState.play_2d("keypad_beep", -12.0, 0.5)
-				if s == "rele2":
-					get_tree().create_timer(0.25, true).timeout.connect(func() -> void: GameState.play_2d("keypad_beep", -12.0, 0.5))
+				var cue: AudioStreamPlayer = d.ui.cue
+				var common: bool = e.get("common", false)
+				cue.stream = GameState.sound("switchboard_double_relay" if common else "light_on")
+				cue.play()
+				if s == "rele2" and not common:
+					get_tree().create_timer(0.25, true).timeout.connect(_second_click.bind(d, int(d.cue_epoch)))
 				if _show_sound:
 					var cap := tr("deck.clicks") if s == "rele2" else tr("deck.click")
 					if e.get("common", false):
 						cap = tr("deck.buzz")
-					(d["ui"]["sound"] as Label).text = "[%s · %s]" % [cap, _clock(d)]
+					(d["ui"]["sound"] as Label).text = "[%s · %s]" % [cap, NG.tstr(int(d.rec.start) + int(te), true).replace(".", ":")]
 
 
 func _blink(d: Dictionary, n: int) -> void:
 	for k in n:
-		get_tree().create_timer(0.25 * k * 2, true).timeout.connect(func() -> void:
-			d["flash"] = 0.18
-			_refresh(d))
+		get_tree().create_timer(0.5 * k, true).timeout.connect(_flash_frame.bind(d, int(d.cue_epoch)))
+
+func _flash_frame(d: Dictionary, epoch: int) -> void:
+	if _cue_active(d, epoch):
+		d.flash = 0.18
+		_refresh(d)
 
 
 func _process(delta: float) -> void:
@@ -328,14 +357,17 @@ func _process(delta: float) -> void:
 			continue
 		var t0 := float(d["t"])
 		var t1 := t0 + delta * float(d["speed"])
-		if d["loop"] and float(d["a"]) >= 0 and float(d["b"]) > float(d["a"]) and t1 > float(d["b"]):
-			_cross(d, t0, float(d["b"]))
-			t1 = float(d["a"])
-			t0 = t1
-		t1 = minf(t1, float(d["rec"]["length"]))
-		if t1 >= float(d["rec"]["length"]):
-			d["playing"] = false
-		_cross(d, t0, t1)
+		var looping: bool = d.loop and float(d.a) >= 0.0 and float(d.b) > float(d.a)
+		if looping and t1 > float(d.b):
+			_cross(d, t0, d.b)
+			var span := float(d.b) - float(d.a)
+			t1 = float(d.a) + fposmod(t1 - float(d.b), span)
+			_cross(d, d.a, t1, true)
+		else:
+			t1 = minf(t1, float(d.rec.length))
+			_cross(d, t0, t1)
+			if not looping and t1 >= float(d.rec.length):
+				d.playing = false
 		d["t"] = t1
 		_refresh(d)
 
@@ -344,6 +376,7 @@ func close_player() -> void:
 	hide()
 	for d: Dictionary in _decks:
 		if not d.is_empty():
+			_cancel_cues(d)
 			d["playing"] = false
 	closed.emit()
 

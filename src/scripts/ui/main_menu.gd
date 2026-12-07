@@ -254,7 +254,7 @@ func _build_ui() -> void:
 	_menu.add_child(UITheme.button(tr("menu.settings"), func() -> void: _show_side(SettingsPanel.new())))
 	_menu.add_child(UITheme.button(tr("menu.brightness"), func() -> void: add_child(CalibrationScreen.new())))
 	_menu.add_child(UITheme.button(tr("menu.credits"), func() -> void: _show_side(_credits_panel())))
-	_menu.add_child(UITheme.button(tr("menu.quit"), func() -> void: get_tree().quit()))
+	_menu.add_child(UITheme.button(tr("menu.quit"), func() -> void: GameState.quit_game()))
 	for b in _menu.get_children():
 		if b is Button:
 			b.add_theme_font_size_override("font_size", 30)

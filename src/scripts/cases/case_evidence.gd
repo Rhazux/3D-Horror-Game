@@ -67,7 +67,10 @@ func _ready() -> void:
 			_hit(Vector3(0.3, 0.06, 0.34), Vector3(0, 0.02, 0))
 		_:
 			Props.spawn(self, "case_folio", Vector3.ZERO, 0, false)
-			var t := Geo.label(self, String(data.get("title", "")).to_upper(), Vector3(0, 0.0135, 0.07), Vector3(-90, 0, 0), 28, 0.0006, Color(0.2, 0.2, 0.2))
+			var cover := Mats.solid(Color(0.21,0.24,0.23),0.97)
+			Geo.box(self,Vector3(0.193,0.0012,0.101),Vector3(0,0.0128,0.045),cover,Vector3.ZERO,false)
+			var t := Geo.label(self, String(data.get("title", "")).to_upper(), Vector3(0, 0.0142, 0.045), Vector3(-90, 0, 0), 28, 0.0006, Color(0.94,0.91,0.80))
+			t.shaded = false
 			t.width = 300
 			t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			_hit(Vector3(0.28, 0.07, 0.34), Vector3(0, 0.03, 0))

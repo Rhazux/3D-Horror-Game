@@ -19,6 +19,7 @@ var _caption: Label
 var _caption_t := 0.0
 var _save_t := 0.0
 var _seat_cam: Camera3D
+var _seat_moving := false
 var _seated := false
 var _ready_done := false
 var _exit_dialog: CaseExitDialog
@@ -203,6 +204,8 @@ func _walk_benchmark() -> void:
 			if k == 0:
 				intro_ms[0] = d
 			intro_ms[1] = maxf(intro_ms[1], d)
+		while _intro._locked:
+			await get_tree().process_frame
 		_intro._take()
 		for k in 5:
 			await get_tree().process_frame
@@ -498,6 +501,7 @@ func _on_used(id: String) -> void:
 			_caption_show(tr("phone.name"), tr("phone.connected"))
 			_open("phone")
 		"seat":
+			get_viewport().set_input_as_handled()
 			_sit(id)
 		"print":
 			if file.collect(id, e["room"], GameState.play_time):
@@ -566,7 +570,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("journal") and _can_act():
 		get_viewport().set_input_as_handled()
 		_open("journal")
-	elif _seated and (event.is_action_pressed("interact") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+	elif _seated and not _seat_moving and (event.is_action_pressed("interact") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
 		get_viewport().set_input_as_handled()
 		_stand_up()
 
@@ -616,6 +620,7 @@ func _prewarm() -> void:
 
 # ------------------------------------------------------------ místo svědka
 func _sit(id: String) -> void:
+	_seat_moving = true
 	_seated = true
 	player.set_controls(false)
 	_seat_cam = Camera3D.new()
@@ -629,6 +634,7 @@ func _sit(id: String) -> void:
 	var tw := create_tween().set_trans(Tween.TRANS_SINE)
 	tw.tween_property(_seat_cam, "global_transform", target, 0.9)
 	await tw.finished
+	_seat_moving = false
 	# skutečná kontrola výhledu: paprsek z výšky očí svědka k místu činu
 	var q := PhysicsRayQueryParameters3D.create(target.origin, level.seat_target)
 	q.collision_mask = 1
@@ -645,6 +651,7 @@ func _sit(id: String) -> void:
 
 
 func _stand_up() -> void:
+	_seat_moving = true
 	if _seat_cam:
 		var tw := create_tween()
 		tw.tween_property(_seat_cam, "global_transform", player.cam.global_transform, 0.6)
@@ -653,6 +660,7 @@ func _stand_up() -> void:
 		_seat_cam = null
 	player.cam.current = true
 	_seated = false
+	_seat_moving = false
 	player.set_controls(true)
 
 

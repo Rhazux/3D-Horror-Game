@@ -314,6 +314,29 @@ func play_3d(sname: String, pos: Vector3, volume_db: float = 0.0, pitch: float =
 
 
 ## Jednorázový neprostorový zvuk (UI, vlastní kroky hráče…).
+var _quitting := false
+
+func quit_game() -> void:
+	if _quitting: return
+	_quitting = true
+	_finish_quit.call_deferred()
+
+func _finish_quit() -> void:
+	var tree := get_tree()
+	tree.paused = true
+	for type in ["AudioStreamPlayer","AudioStreamPlayer3D","AudioStreamPlayer2D"]:
+		for player in tree.root.find_children("*",type,true,false):
+			player.stop()
+			player.stream = null
+	tree.unload_current_scene()
+	_sound_cache.clear()
+	# The audio server releases stopped playbacks on its own mix thread.
+	var release_at := Time.get_ticks_msec() + maxi(120, ceili(AudioServer.get_output_latency()*2000.0))
+	while Time.get_ticks_msec() < release_at:
+		await tree.process_frame
+	tree.quit()
+
+
 func play_2d(sname: String, volume_db: float = 0.0, pitch: float = 1.0, bus: String = "SFX") -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()
 	p.stream = sound(sname)

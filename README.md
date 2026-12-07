@@ -1,8 +1,8 @@
 # Shelved Files
 
-Vývojová větev Windows **0.14 Field Preview** začíná ve služebně okresního archivu. Pět adres, čtyři obtížnosti, fyzická výbava a anglický deník Evidence & Suspects. První spis bez spoilerů má kód `SF1-11-00000`.
+**0.15 Fieldwork pro Windows x64** přidává pět terénních porovnání. V kapli prozkoumáš výhled svědka a dobový originál. Na poště sleduješ konkrétní zásilku až k osobě, která ji skutečně převzala. Oba výjezdy lze dokončit se základní výbavou.
 
-[Předání a ověřené průchody](wiki/technika/shelved-files-prejimka.md) · [Anglický návod](docs/distribution/START_HERE.txt) · [Galerie](wiki/grafika-a-zvuk/shelved-files.md) · [Výkon](wiki/technika/shelved-files-vykon.md)
+[Ověření a kódy pro první hraní](wiki/technika/fieldwork-prejimka.md) · [Práce v terénu a deník](wiki/systemy/fieldwork.md) · [Měření obou verzí](wiki/technika/fieldwork-vykon.md) · [Anglický návod](docs/distribution/START_HERE.txt) · [Předchozí přejímka 0.14](wiki/technika/shelved-files-prejimka.md)
 
 ## Původní nemocniční hra
 

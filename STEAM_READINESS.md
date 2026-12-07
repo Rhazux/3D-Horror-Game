@@ -1,8 +1,8 @@
 # Shelved Files · stav ověření
 
-0.14 je vývojový Field Preview pro Windows. První hraní anglicky mluvícího člověka a subjektivní poslech šesti ukázek zůstávají otevřené. Předání proběhlo formou lokálního ZIPu a projektové větve.
+0.15 Fieldwork pro Windows prošlo izolovanými výjezdy na pěti adresách a čtyřech obtížnostech. Pro první samostatné anglické hraní a poslechové hodnocení jsou připravené formuláře.
 
-[Přejímka](wiki/technika/shelved-files-prejimka.md)
+[Přejímka a omezení](wiki/technika/fieldwork-prejimka.md) · [Předchozí verze 0.14](wiki/technika/shelved-files-prejimka.md)
 
 # St. Anne’s Case Files · Steam readiness
 

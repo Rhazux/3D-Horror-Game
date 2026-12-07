@@ -41,6 +41,22 @@ func run():
 		game.hud.show()
 		survey.queue_free()
 		game.world.show()
+		# A physical pickup shares the same production crosshair and reach as ordinary play.
+		var id:String=["context","period","context","period","context"][i]
+		var point:Vector3=game.world.targets[id].global_position
+		var floor_y:float=game.world.centres[game.world.target_rooms[id]].y
+		game.player.global_position=Vector3(point.x,floor_y+.02,point.z+1.35)
+		var aim:Vector3=(point-game.cam.global_position).normalized()
+		game.player.rotation.y=atan2(-aim.x,-aim.z)
+		game.pitch=asin(aim.y)
+		game.cam.rotation.x=game.pitch
+		for j in 6:await physics_frame
+		if game.look.get("id","")!=id:push_error("Original out of reach "+id);quit(1);return
+		var use:=InputEventAction.new();use.action="interact";use.pressed=true
+		root.push_input(use,true);await process_frame
+		use.pressed=false;root.push_input(use,true)
+		if game.ui.page!="Record":push_error("Original did not open "+id);quit(1);return
+		await shot("SPOILER-original-"+str(Files.addresses()[i].id))
 		game.office()
 	game.queue_free()
 	for i in 5:await process_frame

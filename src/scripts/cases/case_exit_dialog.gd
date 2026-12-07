@@ -5,10 +5,11 @@ extends Control
 
 signal chosen(action: String)   # stay / edit / shelve / submit
 
+const Brief := preload("res://scripts/cases/case_brief.gd")
 const P := preload("res://scripts/cases/case_paper_ui.gd")
 
 var _box: VBoxContainer
-var _buttons: HBoxContainer
+var _buttons: HFlowContainer
 var _confirm := false
 var _locked := false
 var _file
@@ -50,39 +51,35 @@ func _build() -> void:
 	_box = VBoxContainer.new()
 	_box.add_theme_constant_override("separation", 14)
 	pan.add_child(_box)
-	var c: Dictionary = _file.c
-	_box.add_child(P.lbl("VENKOVNÍ DVEŘE · ODCHOD Z NEMOCNICE", 20, P.INK_SOFT, "type"))
+	var c: Dictionary = Brief.view(_file.c)
+	_box.add_child(P.lbl(tr("exit.header"), 20, P.INK_SOFT, "type"))
 	_box.add_child(P.lbl(String(c["title"]).to_upper(), 46, P.INK, "title"))
-	_box.add_child(P.lbl("Spis %s · %s" % [c.get("code", ""), c.get("pav_name", "")], 20, P.INK_SOFT, "type"))
+	_box.add_child(P.lbl(tr("exit.file").format({"code": c.get("code", ""), "pavilion": c.get("pav_name", "")}), 20, P.INK_SOFT, "type"))
 	_box.add_child(P.rule())
 	var n: int = _file.draft_filled()
+	var total: int = _file.dims().size()
 	var sup: int = (_file.draft["support"] as Array).size()
 	var stats := GridContainer.new()
 	stats.columns = 2
 	stats.add_theme_constant_override("h_separation", 30)
 	stats.add_theme_constant_override("v_separation", 4)
-	stats.add_child(P.lbl("Závěrečný protokol:", 26, P.INK, "semi"))
-	stats.add_child(P.lbl("Vyplněny %d ze 4 odpovědí" % n, 26, P.GREEN if n == 4 else P.RED, "semi"))
-	stats.add_child(P.lbl("Přílohy:", 26, P.INK, "semi"))
-	stats.add_child(P.lbl("%d %s" % [sup, _podklad(sup)], 26, P.INK, "semi"))
-	stats.add_child(P.lbl("Nalezené stopy:", 26, P.INK, "semi"))
+	stats.add_child(P.lbl(tr("exit.stats"), 26, P.INK, "semi"))
+	stats.add_child(P.lbl(tr("exit.progress").format({"filled": n, "total": total}), 26, P.GREEN if n == total else P.RED, "semi"))
+	stats.add_child(P.lbl(tr("exit.attachments"), 26, P.INK, "semi"))
+	stats.add_child(P.lbl(str(sup), 26, P.INK, "semi"))
+	stats.add_child(P.lbl(tr("exit.collected"), 26, P.INK, "semi"))
 	stats.add_child(P.lbl("%d" % _file.found_evidence().size(), 26, P.INK, "semi"))
 	_box.add_child(stats)
-	if n < 4:
-		_box.add_child(P.lbl("Prázdné odpovědi se při odevzdání hodnotí jako „Bez odpovědi“.", 22, P.INK_SOFT, "italic", true))
-	_box.add_child(P.lbl("Pozor: po odevzdání se dozvíš, co se skutečně stalo. Protokol pak už nepůjde změnit a spis se uzavře.", 22, P.RED, "italic", true))
+	if n < total:
+		_box.add_child(P.lbl(tr("exit.empty"), 22, P.INK_SOFT, "italic", true))
+	_box.add_child(P.lbl(tr("exit.final"), 22, P.RED, "italic", true))
 	_box.add_child(P.rule())
-	_buttons = HBoxContainer.new()
-	_buttons.add_theme_constant_override("separation", 14)
-	_buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	_buttons = HFlowContainer.new()
+	_buttons.add_theme_constant_override("h_separation", 14)
+	_buttons.add_theme_constant_override("v_separation", 8)
+	_buttons.alignment = FlowContainer.ALIGNMENT_CENTER
 	_box.add_child(_buttons)
 	_fill_buttons()
-
-
-static func _podklad(n: int) -> String:
-	if n == 1:
-		return "podklad"
-	return "podklady" if n >= 2 and n <= 4 else "podkladů"
 
 
 func _fill_buttons() -> void:
@@ -91,16 +88,16 @@ func _fill_buttons() -> void:
 		ch.queue_free()
 	var first: Button
 	if _confirm:
-		var q := P.lbl("Opravdu odevzdat a odejít?", 26, P.RED, "semi")
+		var q := P.lbl(tr("exit.confirm"), 26, P.RED, "semi")
 		_buttons.add_child(q)
-		first = P.button("Zpět", 24)
+		first = P.button(tr("exit.back"), 24)
 		first.pressed.connect(func() -> void: _set_confirm(false))
 		_buttons.add_child(first)
-		var yes := P.button("Ano, odevzdat", 24, true)
+		var yes := P.button(tr("exit.yes"), 24, true)
 		yes.pressed.connect(func() -> void: _choose("submit"))
 		_buttons.add_child(yes)
 	else:
-		for a: Array in [["stay", "Zůstat"], ["edit", "Upravit protokol"], ["shelve", "Odložit na později"], ["ask", "Odevzdat a odejít"]]:
+		for a: Array in [["stay", tr("exit.stay")], ["edit", tr("exit.edit")], ["shelve", tr("exit.shelve")], ["ask", tr("exit.ask")]]:
 			var b := P.button(a[1], 24, a[0] == "ask")
 			var act: String = a[0]
 			b.pressed.connect(func() -> void:

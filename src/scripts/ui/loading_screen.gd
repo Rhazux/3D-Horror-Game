@@ -2,6 +2,8 @@ class_name LoadingScreen
 extends CanvasLayer
 ## Načítací obrazovka: jen název spisu, tenký pruh průběhu a procenta.
 
+const Terms := preload("res://scripts/cases/case_terms.gd")
+
 var _bar: Control
 var _pct: Label
 var _root: Control
@@ -40,10 +42,9 @@ func _ready() -> void:
 	var save: Dictionary = CaseSession.pending_save if CaseSession.pending_save is Dictionary else {}
 	if c.is_empty() and save.has("case"):
 		c = save["case"]
-	var name := String(c.get("title", "Odložené spisy")).to_upper()
-	if String(c.get("type", "")) == "nove":
-		# nový spis: případ (oběť, název) se smí ukázat až v úvodních deskách po vstupu
-		name = String(c.get("pav_name", "Odložené spisy")).to_upper()
+	var heading := tr("app.title")
+	if c.get("pavilion", "") in ["prijem", "provoz", "zasobovani", "hudba"]:
+		heading = Terms.pavilion(c["pavilion"])
 
 	var vb := VBoxContainer.new()
 	vb.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -66,15 +67,10 @@ func _ready() -> void:
 			bg2.modulate = Color(0.32, 0.3, 0.28, 1.0)
 			_root.add_child(bg2)
 			_root.move_child(bg2, 1)
-	var title := UITheme.title_label(name, 76, Color(0.9, 0.88, 0.82))
+	var title := UITheme.title_label(heading, 76, Color(0.9, 0.88, 0.82))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(title)
-	if String(c.get("type", "")) == "nove":
-		var dnames := ["Začátečník", "Vyšetřovatel", "Specialista", "Expert"]
-		var sub := UITheme.title_label("%s  ·  %d jmen ve službě" % [dnames[clampi(int(c.get("diff", 0)), 0, 3)], (c.get("persons", []) as Array).size()], 28, Color(0.8, 0.76, 0.68))
-		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		vb.add_child(sub)
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 18)

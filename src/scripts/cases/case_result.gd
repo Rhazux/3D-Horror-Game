@@ -61,7 +61,7 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 18)
-	var acts := [["zpet", "Zpět do archivu"]] if from_archive else [["novy", "Nový případ"], ["menu", "Hlavní menu"]]
+	var acts := [["zpet", tr("result.archive")]] if from_archive else [["novy", tr("result.new")], ["menu", tr("result.menu")]]
 	_first_btn = null
 	for a: Array in acts:
 		var b := P.button(a[1], 26, a[0] == "novy")
@@ -76,7 +76,7 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 
 
 func _header(r: Dictionary, meta: Dictionary) -> void:
-	_box.add_child(P.lbl("VÝSLEDEK SPISU · OBSAHUJE ROZUZLENÍ", 18, P.RED, "type"))
+	_box.add_child(P.lbl(tr("result.heading"), 18, P.RED, "type"))
 	_box.add_child(P.lbl(String(meta.get("title", "")).to_upper(), 50, P.INK, "title"))
 	var sub := "Spis %s" % meta.get("code", "")
 	if int(meta.get("attempt_no", 0)) > 0:
@@ -141,24 +141,24 @@ func _dim(d: Dictionary) -> void:
 
 
 func _reconstruction(r: Dictionary) -> void:
-	_box.add_child(P.lbl("REKONSTRUKCE", 34, P.INK, "title"))
+	_box.add_child(P.lbl(tr("result.reconstruction"), 34, P.INK, "title"))
 	if String(r.get("report", "")) != "":
-		_box.add_child(P.lbl("Co se léta tvrdilo", 22, P.INK_SOFT, "type"))
+		_box.add_child(P.lbl(tr("result.previous"), 22, P.INK_SOFT, "type"))
 		_box.add_child(P.lbl(String(r["report"]), 22, P.INK, "body", true))
 	if r.has("links"):
-		_box.add_child(P.lbl("Souvislosti, které případ rozhodly", 22, P.INK_SOFT, "type"))
+		_box.add_child(P.lbl(tr("result.chain"), 22, P.INK_SOFT, "type"))
 		for ln: String in r["links"]:
 			_box.add_child(P.lbl("• " + ln, 22, P.INK, "body", true))
-	_box.add_child(P.lbl("Co se skutečně stalo", 22, P.INK_SOFT, "type"))
+	_box.add_child(P.lbl(tr("result.truth"), 22, P.INK_SOFT, "type"))
 	_box.add_child(P.lbl(String(r.get("story", "")), 24, P.INK, "body", true))
 	if String(r.get("decisive_text", "")) != "":
-		_box.add_child(P.lbl("Proč stará verze působila věrohodně a co ji vyvrací", 22, P.INK_SOFT, "type"))
+		_box.add_child(P.lbl(tr("result.changed"), 22, P.INK_SOFT, "type"))
 		_box.add_child(P.lbl(String(r["decisive_text"]), 22, P.INK, "body", true))
 	_box.add_child(P.lbl(String(r.get("consequence", "")), 24, P.INK_BLUE, "italic", true))
 	var rw: Dictionary = r.get("reward", {})
 	if not rw.is_empty():
 		_box.add_child(P.rule())
-		_box.add_child(P.lbl("KARIÉRA VYŠETŘOVATELE", 30, P.INK, "title"))
+		_box.add_child(P.lbl(tr("result.career"), 30, P.INK, "title"))
 		for x: Array in rw.get("reasons", []):
 			_box.add_child(P.lbl("+%d  %s" % [int(x[1]), x[0]], 22, P.GREEN, "semi", true))
 		var cr: Dictionary = r.get("career", {})

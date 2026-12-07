@@ -122,10 +122,10 @@ func _ready() -> void:
 	desk._redraw()
 	await _w(0.3)
 	var scroll_before: int = desk._sscroll
-	await _visible(desk, "Připnout podklad k tomuto jménu")
-	await _visible(desk, "Otevřít originál")
+	await _visible(desk, "Pin Evidence to This Person")
+	await _visible(desk, "Open Original")
 	await _shot("05_osoba_pripnute")
-	var ob := _find(desk, "Otevřít originál")
+	var ob := _find(desk, "Open Original")
 	if ob:
 		ob.pressed.emit()
 		await _w(0.3)
@@ -162,8 +162,8 @@ func _ready() -> void:
 		desk._trace = traces[traces.size() - 1]["id"]
 	desk._redraw()
 	await _w(0.3)
-	await _visible(desk, "POROVNAT")
-	await _visible(desk, "OTEVŘÍT OBA PODKLADY")
+	await _visible(desk, "Compare")
+	await _visible(desk, "Open Both Records")
 	await _shot("09_laborator")
 	desk._tab = "zaver"
 	desk._redraw()
@@ -181,7 +181,7 @@ func _ready() -> void:
 			f.set_draft(k, String(c["truth"].get(k, "")))
 	game.request_exit()
 	await _w(0.5)
-	await _visible(game._exit_dialog, "Odevzdat")
+	await _visible(game._exit_dialog, "Submit Report")
 	await _shot("11_odchod_volby")
 	game._exit_dialog._set_confirm(true)
 	game._exit_dialog._choose("submit")

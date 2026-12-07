@@ -32,7 +32,7 @@ func _ready() -> void:
 
 
 func recordings() -> Array:
-	return f.found_evidence().filter(func(e: Dictionary) -> bool: return e.has("recording"))
+	return f.display_evidence().filter(func(e: Dictionary) -> bool: return e.has("recording"))
 
 
 func open_player(focus := "") -> void:
@@ -66,18 +66,18 @@ func _build() -> void:
 	root.add_theme_constant_override("separation", 10)
 	pan.add_child(root)
 	var head := HBoxContainer.new()
-	var title := P.lbl("ARCHIVNÍ PŘEHRÁVAČ AP-2" + ("  ·  se smyčkou a druhým pultem" if upgraded else "  ·  základní"), 30, Color("#e8dfc8"), "title")
+	var title := P.lbl(tr("deck.title") + (tr("deck.upgrade") if upgraded else tr("deck.basic")), 30, Color("#e8dfc8"), "title")
 	head.add_child(title)
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(sp)
 	var cb := CheckBox.new()
-	cb.text = "Ukazovat zvuky textem"
+	cb.text = tr("deck.captions")
 	cb.button_pressed = _show_sound
 	cb.add_theme_color_override("font_color", Color("#e8dfc8"))
 	cb.toggled.connect(func(v: bool) -> void: _show_sound = v)
 	head.add_child(cb)
-	var close := _btn("Zavřít (Esc)")
+	var close := _btn(tr("deck.close"))
 	close.pressed.connect(close_player)
 	head.add_child(close)
 	root.add_child(head)
@@ -88,10 +88,10 @@ func _build() -> void:
 	_list = VBoxContainer.new()
 	_list.custom_minimum_size = Vector2(300, 0)
 	body.add_child(_list)
-	_list.add_child(P.lbl("NALEZENÉ ZÁZNAMY", 20, Color("#c8bfa8"), "type"))
+	_list.add_child(P.lbl(tr("deck.list"), 20, Color("#c8bfa8"), "type"))
 	var recs := recordings()
 	if recs.is_empty():
-		_list.add_child(P.lbl("Zatím žádný pásek. Záznamy bývají v ústředně, archivu nebo na recepci.", 18, Color("#c8bfa8"), "italic", true))
+		_list.add_child(P.lbl(tr("deck.empty"), 18, Color("#c8bfa8"), "italic", true))
 	for e: Dictionary in recs:
 		var row := HBoxContainer.new()
 		var b := _btn(String(e["title"]))
@@ -100,12 +100,12 @@ func _build() -> void:
 		row.add_child(b)
 		if upgraded:
 			var b2 := _btn("▶ 2")
-			b2.tooltip_text = "Vložit do druhého pultu vedle"
+			b2.tooltip_text = tr("deck.second")
 			b2.pressed.connect(func() -> void: _load_deck(1, e["id"]))
 			row.add_child(b2)
 		_list.add_child(row)
 	if not upgraded:
-		_list.add_child(P.lbl("Vylepšení (úsek ve smyčce, dva záznamy vedle sebe) odemkne kariéra vyšetřovatele.", 16, Color("#8c836f"), "italic", true))
+		_list.add_child(P.lbl(tr("deck.upgrade_hint"), 16, Color("#8c836f"), "italic", true))
 	_decks_box = HBoxContainer.new()
 	_decks_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_decks_box.add_theme_constant_override("separation", 14)
@@ -126,7 +126,7 @@ func _load_deck(i: int, id: String) -> void:
 		return
 	while _decks.size() <= i:
 		_decks.append({})
-	var e: Dictionary = f.ev(id)
+	var e: Dictionary = f.display_ev(id)
 	var d := {"id": id, "t": 0.0, "playing": false, "speed": 1.0, "a": -1.0, "b": -1.0, "loop": false, "rec": e["recording"], "title": e["title"],
 		"flash": 0.0, "dark": 0}
 	if not _decks[i].is_empty() and _decks[i].has("ui"):
@@ -143,8 +143,8 @@ func _deck_ui(i: int, d: Dictionary) -> Dictionary:
 	col.add_theme_constant_override("separation", 8)
 	_decks_box.add_child(col)
 	ui["root"] = col
-	col.add_child(P.lbl("PULT %d · %s" % [i + 1, d["title"]], 18, Color("#e8dfc8"), "type", true))
-	col.add_child(P.lbl("Zdroj: %s · čas podle: %s" % [d["rec"]["device"], d["rec"]["clock"]], 15, Color("#a89f88"), "italic", true))
+	col.add_child(P.lbl(tr("deck.track") % [i + 1, d["title"]], 18, Color("#e8dfc8"), "type", true))
+	col.add_child(P.lbl(tr("deck.device") % [d["rec"]["device"], d["rec"]["clock"]], 15, Color("#a89f88"), "italic", true))
 	var mon := PanelContainer.new()
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = MON_BG
@@ -209,22 +209,22 @@ func _deck_ui(i: int, d: Dictionary) -> Dictionary:
 	col.add_child(row)
 	var row2 := HBoxContainer.new()
 	row2.add_theme_constant_override("separation", 6)
-	var note := _btn("Zapsat čas na časovou osu")
+	var note := _btn(tr("deck.log"))
 	note.pressed.connect(func() -> void:
 		f.timeline_notes.append({"t": _clock_val(d), "text": "%s: %s (odečteno z přehrávače)" % [d["title"], _clock(d)], "source": "pozorování", "precision": "hodiny záznamu, posun neověřen"})
 		f.changed.emit()
-		(ui["sound"] as Label).text = "Zapsáno na časovou osu: " + _clock(d))
+		(ui["sound"] as Label).text = tr("deck.added") + _clock(d))
 	row2.add_child(note)
 	if upgraded:
-		var ba := _btn("Začátek A")
+		var ba := _btn(tr("deck.start"))
 		ba.pressed.connect(func() -> void:
 			d["a"] = float(d["t"])
 			_refresh(d))
-		var bb := _btn("Konec B")
+		var bb := _btn(tr("deck.end"))
 		bb.pressed.connect(func() -> void:
 			d["b"] = float(d["t"])
 			_refresh(d))
-		var bl := _btn("Smyčka A–B")
+		var bl := _btn(tr("deck.repeat"))
 		bl.toggle_mode = true
 		bl.toggled.connect(func(v: bool) -> void:
 			d["loop"] = v
@@ -252,7 +252,7 @@ func _clock(d: Dictionary) -> String:
 
 ## Stav obrazu v daném čase: poslední „set“ hodnoty a poslední událost do 20 s zpět.
 func _refresh(d: Dictionary) -> void:
-	if not d.has("ui"):
+	if not d.has("ui") or not is_instance_valid(d["ui"].get("clock")):
 		return
 	var ui: Dictionary = d["ui"]
 	var t := float(d["t"])
@@ -278,14 +278,14 @@ func _refresh(d: Dictionary) -> void:
 	elif last != "":
 		lines.append(last)
 	else:
-		lines.append("— klidný obraz —")
+		lines.append(tr("deck.still"))
 	(ui["state"] as Label).text = "\n".join(lines)
 	(ui["mon_sb"] as StyleBoxFlat).bg_color = Color(0, 0, 0) if (dark > 0 or float(d["flash"]) > 0.0) else MON_BG
 	(ui["slider"] as HSlider).set_value_no_signal(t)
 	if upgraded:
 		(ui["ab"] as Label).text = "A %s · B %s%s" % [
 			NG.tstr(int(d["rec"]["start"]) + int(d["a"]), true) if float(d["a"]) >= 0 else "—",
-			NG.tstr(int(d["rec"]["start"]) + int(d["b"]), true) if float(d["b"]) >= 0 else "—", " · smyčka" if d["loop"] else ""]
+			NG.tstr(int(d["rec"]["start"]) + int(d["b"]), true) if float(d["b"]) >= 0 else "—", tr("deck.repeating") if d["loop"] else ""]
 
 
 ## Události, přes které hlava prošla: výpadek obrazu, zvuk (a jeho text, je-li zapnutý).
@@ -302,10 +302,10 @@ func _cross(d: Dictionary, t0: float, t1: float) -> void:
 				if s == "rele2":
 					get_tree().create_timer(0.25, true).timeout.connect(func() -> void: GameState.play_2d("keypad_beep", -12.0, 0.5))
 				if _show_sound:
-					var cap := "dvojí cvaknutí relé" if s == "rele2" else "cvaknutí relé"
+					var cap := tr("deck.clicks") if s == "rele2" else tr("deck.click")
 					if e.get("common", false):
-						cap = "dvojí zabzučení ústředny, pak cvaknutí relé"
-					(d["ui"]["sound"] as Label).text = "[zvuk: %s · %s]" % [cap, _clock(d)]
+						cap = tr("deck.buzz")
+					(d["ui"]["sound"] as Label).text = "[%s · %s]" % [cap, _clock(d)]
 
 
 func _blink(d: Dictionary, n: int) -> void:

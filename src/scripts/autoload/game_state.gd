@@ -58,6 +58,7 @@ var _fade_rect: ColorRect
 
 
 func _ready() -> void:
+	TranslationServer.set_locale("en")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_setup_audio_buses()
 	_setup_fade()

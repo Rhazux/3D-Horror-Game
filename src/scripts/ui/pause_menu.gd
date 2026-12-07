@@ -30,18 +30,18 @@ func _ready() -> void:
 	_main = VBoxContainer.new()
 	_main.add_theme_constant_override("separation", 6)
 	hb.add_child(_main)
-	_main.add_child(UITheme.title_label("PAUZA", 72))
+	_main.add_child(UITheme.title_label(tr("pause.heading"), 72))
 	var spacer := Control.new()
 	spacer.custom_minimum_size.y = 20
 	_main.add_child(spacer)
-	_main.add_child(UITheme.button("Pokračovat", close))
-	_main.add_child(UITheme.button("Nastavení", func() -> void: _settings.visible = not _settings.visible))
+	_main.add_child(UITheme.button(tr("pause.resume"), close))
+	_main.add_child(UITheme.button(tr("pause.settings"), func() -> void: _settings.visible = not _settings.visible))
 	if case_mode:
-		_main.add_child(UITheme.button("Odložit spis (uloží se)", _leave.bind("res://scenes/main_menu.tscn")))
+		_main.add_child(UITheme.button(tr("pause.shelve"), _leave.bind("res://scenes/main_menu.tscn")))
 	else:
-		_main.add_child(UITheme.button("Začít znovu", func() -> void: GameState.change_scene("res://scenes/game.tscn")))
-	_main.add_child(UITheme.button("Hlavní menu", _leave.bind("res://scenes/main_menu.tscn")))
-	_main.add_child(UITheme.button("Ukončit hru", func() -> void:
+		_main.add_child(UITheme.button(tr("pause.restart"), func() -> void: GameState.change_scene("res://scenes/game.tscn")))
+	_main.add_child(UITheme.button(tr("pause.menu"), _leave.bind("res://scenes/main_menu.tscn")))
+	_main.add_child(UITheme.button(tr("pause.quit"), func() -> void:
 		if before_leave.is_valid():
 			before_leave.call()
 		get_tree().quit()))
@@ -78,7 +78,7 @@ func _leave(scene: String) -> void:
 func open() -> void:
 	is_open = true
 	_root.visible = true
-	(_main.get_node("Time") as Label).text = "Čas hraní: " + GameState.format_time(GameState.play_time)
+	(_main.get_node("Time") as Label).text = tr("pause.time").format({"time": GameState.format_time(GameState.play_time)})
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	(_main.get_child(2) as Button).grab_focus()

@@ -1,0 +1,1592 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "menu.title"
+msgstr "St. Anne’s\nCase Files"
+
+msgid "menu.continue"
+msgstr "Continue"
+
+msgid "menu.new"
+msgstr "New Case"
+
+msgid "menu.archive"
+msgstr "Case Archive"
+
+msgid "menu.settings"
+msgstr "Settings"
+
+msgid "menu.brightness"
+msgstr "Brightness"
+
+msgid "menu.credits"
+msgstr "Credits"
+
+msgid "menu.quit"
+msgstr "Quit"
+
+msgid "menu.credits.heading"
+msgstr "St. Anne’s Case Files"
+
+msgid "menu.credits.design"
+msgstr "Game design and programming"
+
+msgid "menu.credits.models"
+msgstr "3D models"
+
+msgid "menu.credits.model_source"
+msgstr "Blender · hospital_props.py"
+
+msgid "menu.credits.sound"
+msgstr "Textures, sound and music"
+
+msgid "menu.credits.original"
+msgstr "Original procedural assets"
+
+msgid "menu.credits.fonts"
+msgstr "Typefaces"
+
+msgid "menu.credits.faces"
+msgstr "Anton, Crimson Text, TeX Gyre Cursor and Liberation"
+
+msgid "menu.credits.school"
+msgstr "School"
+
+msgid "menu.credits.school_name"
+msgstr "VOŠ, SPŠ a SOŠ Varnsdorf · PHR"
+
+msgid "brightness.heading"
+msgstr "Brightness"
+
+msgid "brightness.instruction"
+msgstr "Adjust the brightness until the left symbol disappears\nand the middle symbol is barely visible."
+
+msgid "pavilion.prijem.name"
+msgstr "Admissions Pavilion"
+
+msgid "pavilion.prijem.layout"
+msgstr "A glazed reception counter faces the waiting area. Examination rooms run along both wings."
+
+msgid "pavilion.prijem.landmark"
+msgstr "Glazed reception counter and a corridor of staff photographs."
+
+msgid "room.prijem.V"
+msgstr "Staff entrance"
+
+msgid "room.prijem.R"
+msgstr "Admissions desk"
+
+msgid "room.prijem.O"
+msgstr "Examination room"
+
+msgid "room.prijem.S"
+msgstr "Admissions nurses’ station"
+
+msgid "room.prijem.L"
+msgstr "Laboratory"
+
+msgid "room.prijem.A"
+msgstr "Medical records"
+
+msgid "room.prijem.T"
+msgstr "Linen store"
+
+msgid "room.prijem.X"
+msgstr "Waiting room"
+
+msgid "pavilion.provoz.name"
+msgstr "Operations Pavilion"
+
+msgid "pavilion.provoz.layout"
+msgstr "Service corridors connect the telephone exchange, workshop and operations office."
+
+msgid "pavilion.provoz.landmark"
+msgstr "The switchboard and the cable trays that lead to it."
+
+msgid "room.provoz.V"
+msgstr "Staff entrance"
+
+msgid "room.provoz.R"
+msgstr "Porter’s lodge"
+
+msgid "room.provoz.O"
+msgstr "Meeting room"
+
+msgid "room.provoz.S"
+msgstr "Switchboard room"
+
+msgid "room.provoz.L"
+msgstr "Laboratory"
+
+msgid "room.provoz.A"
+msgstr "Operations archive"
+
+msgid "room.provoz.T"
+msgstr "Switchgear and tool store"
+
+msgid "room.provoz.X"
+msgstr "Operations office"
+
+msgid "pavilion.zasobovani.name"
+msgstr "Supply Pavilion"
+
+msgid "pavilion.zasobovani.layout"
+msgstr "Deliveries pass from goods reception through storage to the issue window."
+
+msgid "pavilion.zasobovani.landmark"
+msgstr "Yellow and blue floor markings meet at the issue window."
+
+msgid "room.zasobovani.V"
+msgstr "Staff entrance"
+
+msgid "room.zasobovani.R"
+msgstr "Goods reception"
+
+msgid "room.zasobovani.O"
+msgstr "Dispatch store"
+
+msgid "room.zasobovani.S"
+msgstr "Stores office"
+
+msgid "room.zasobovani.L"
+msgstr "Laboratory"
+
+msgid "room.zasobovani.A"
+msgstr "Delivery records"
+
+msgid "room.zasobovani.T"
+msgstr "Tool store"
+
+msgid "room.zasobovani.X"
+msgstr "Handover hall"
+
+msgid "pavilion.hudba.name"
+msgstr "Music Pavilion"
+
+msgid "pavilion.hudba.layout"
+msgstr "The chapel and choir loft sit between the side aisles and rehearsal rooms."
+
+msgid "pavilion.hudba.landmark"
+msgstr "Chapel columns, wooden pews and the choir loft."
+
+msgid "room.hudba.V"
+msgstr "Staff entrance"
+
+msgid "room.hudba.R"
+msgstr "Pavilion reception"
+
+msgid "room.hudba.O"
+msgstr "Rehearsal room"
+
+msgid "room.hudba.S"
+msgstr "Choir changing room"
+
+msgid "room.hudba.L"
+msgstr "Laboratory"
+
+msgid "room.hudba.A"
+msgstr "Sheet music archive"
+
+msgid "room.hudba.T"
+msgstr "Sound booth"
+
+msgid "room.hudba.X"
+msgstr "Chapel"
+
+msgid "difficulty.0.name"
+msgstr "Beginner"
+
+msgid "difficulty.0.rules"
+msgstr "The case file establishes the time of the attack. Check the alibis and make one decisive comparison in the laboratory."
+
+msgid "difficulty.1.name"
+msgstr "Investigator"
+
+msgid "difficulty.1.rules"
+msgstr "The time is known. Trace a link between a record or an object and an independent source."
+
+msgid "difficulty.2.name"
+msgstr "Specialist"
+
+msgid "difficulty.2.rules"
+msgstr "Only the time of discovery is known. Establish when the attack took place and whether the body was moved."
+
+msgid "difficulty.3.name"
+msgstr "Expert"
+
+msgid "difficulty.3.rules"
+msgstr "Check entire shifts against the rota, reconcile several clocks and find what ties one of the last two people to the attack."
+
+msgid "plan.vystavni"
+msgstr "Exhibition corridor"
+
+msgid "plan.cekarna"
+msgstr "Glazed waiting room"
+
+msgid "plan.ustredna"
+msgstr "Switchboard junction"
+
+msgid "plan.spojovaci"
+msgstr "Connecting corridor"
+
+msgid "plan.expedice"
+msgstr "Dispatch loop"
+
+msgid "plan.predavaci"
+msgstr "Handover hall"
+
+msgid "plan.lode"
+msgstr "Side aisles"
+
+msgid "plan.kur"
+msgstr "Choir loft corridor"
+
+msgid "sign.exhibition"
+msgstr "SIXTY YEARS AT ST. ANNE’S"
+
+msgid "sign.admissions"
+msgstr "PATIENT ADMISSIONS"
+
+msgid "sign.exchange"
+msgstr "SWITCHBOARD"
+
+msgid "sign.goods"
+msgstr "GOODS IN · STORES ISSUE"
+
+msgid "app.title"
+msgstr "St. Anne’s Case Files"
+
+msgid "select.unit"
+msgstr "Cold Case Unit"
+
+msgid "select.new"
+msgstr "New Case"
+
+msgid "select.choose"
+msgstr "Choose a pavilion"
+
+msgid "select.next"
+msgstr "Choose Difficulty"
+
+msgid "select.back"
+msgstr "Back"
+
+msgid "select.back_maps"
+msgstr "Back to Pavilions"
+
+msgid "select.enter"
+msgstr "Enter Hospital"
+
+msgid "select.suspects"
+msgstr "People on file"
+
+msgid "select.time"
+msgstr "Time of attack"
+
+msgid "select.known"
+msgstr "Officially documented"
+
+msgid "select.found"
+msgstr "Only time of discovery known"
+
+msgid "select.place"
+msgstr "Scene of the attack"
+
+msgid "select.same"
+msgstr "Where the body was found"
+
+msgid "select.different"
+msgstr "May differ from where the body was found"
+
+msgid "select.duration"
+msgstr "Estimated duration"
+
+msgid "select.note"
+msgstr "Standard equipment is sufficient. Collect your case file inside the hospital."
+
+msgid "select.captions"
+msgstr "Subtitles and sound descriptions"
+
+msgid "select.large"
+msgstr "Large text"
+
+msgid "select.failure"
+msgstr "The case could not be generated."
+
+msgid "select.plans"
+msgstr "Possible layouts include {first} and {second}. The case determines which one you visit."
+
+msgid "select.diff_heading"
+msgstr "{pavilion} · Difficulty"
+
+msgid "select.roster"
+msgstr "{count} people on file · {duration}"
+
+msgid "career.rank.0"
+msgstr "Unit trainee"
+
+msgid "career.rank.1"
+msgstr "Investigator"
+
+msgid "career.rank.2"
+msgstr "Senior investigator"
+
+msgid "career.rank.3"
+msgstr "Head of casework"
+
+msgid "career.player.upgraded"
+msgstr "upgraded"
+
+msgid "career.player.standard"
+msgstr "standard"
+
+msgid "career.summary"
+msgstr "{rank} · {xp} XP · Next rank at {next} XP · Tape player: {player}"
+
+msgid "career.summary.top"
+msgstr "{rank} · {xp} XP · Tape player: {player}"
+
+msgid "brief.title"
+msgstr "The Death of {victim}"
+
+msgid "brief.header"
+msgstr "Cold Case Unit · File {code} · {pavilion}, {date}"
+
+msgid "brief.report"
+msgstr "At {time}, the night shift found {victim}, a {role}, dead in the {room}. {claim} {witness} last saw {victim} alive at {seen}. {reason}"
+
+msgid "brief.claim.desk"
+msgstr "The duty report says the victim was supposed to be at reception."
+
+msgid "brief.claim.left"
+msgstr "The duty report says the victim had already gone off duty before ten."
+
+msgid "brief.claim.exchange"
+msgstr "According to the duty report, the victim spent the whole evening in the switchboard room."
+
+msgid "brief.claim.rounds"
+msgstr "The duty report places the victim on rounds with a torch."
+
+msgid "brief.known.discovery"
+msgstr "The body was found at {time}."
+
+msgid "brief.known.exact"
+msgstr "The interrupted call recorded by the switchboard establishes the time of the attack as {window}."
+
+msgid "brief.known.unknown"
+msgstr "The time of the attack has yet to be established."
+
+msgid "brief.known.same"
+msgstr "The attack took place where the body was found, in the {room}."
+
+msgid "brief.known.unconfirmed"
+msgstr "The body was found in the {room}. Whether the attack took place there is still open."
+
+msgid "brief.known.roster"
+msgstr "The pavilion was closed. The porter’s register lists {count} people on duty."
+
+msgid "brief.question"
+msgstr "Where was {first} during the last round, and who among the {count} people on duty could have been with the victim at the critical time?"
+
+msgid "brief.start"
+msgstr "Start in the {room}, where the body was found. Check the duty register in the {desk}."
+
+msgid "brief.reason.dopis"
+msgstr "An unsigned letter reached the archive. “{victim} wasn’t alone in the pavilion that evening. Ask who had the keys.”"
+
+msgid "brief.reason.pitva"
+msgstr "A forensic pathologist reviewing the old post-mortem report noticed that the injury was inconsistent with the reported fall."
+
+msgid "brief.reason.rodina"
+msgstr "The victim’s sister filed a complaint. The duty reports contradict one another, and the staff who wrote them were never interviewed again."
+
+msgid "brief.reason.inventura"
+msgstr "During a stocktake, staff found a sealed box in a locked cabinet. Its contents had never reached the investigators."
+
+msgid "brief.reason.pojistovna"
+msgstr "The insurer refused the claim. It said the time in the report could not be reconciled with other records from that night."
+
+msgid "brief.reason.svedek"
+msgstr "Years later, a former member of staff came forward. They say they saw something that night that nobody put in the report."
+
+msgid "brief.reason.audit"
+msgstr "An archive audit turned up missing attachments and a signature belonging to someone who was officially off duty that night."
+
+msgid "brief.original.nehoda"
+msgstr "The original investigators closed the case as an accidental death."
+
+msgid "brief.original.vetrelec"
+msgstr "The original investigation ended with an unidentified intruder. The supposed intruder was never found."
+
+msgid "brief.original.suspicion"
+msgstr "The original investigator suspected {person}. {relation} The investigator filed no evidence to support the suspicion and closed the case."
+
+msgid "brief.original.rumour"
+msgstr "Staff were already talking about {person}. {relation} The file records the rumour in a margin, with no evidence to support it."
+
+msgid "brief.unit"
+msgstr "Facts on file"
+
+msgid "brief.ask"
+msgstr "Your first question"
+
+msgid "brief.duty"
+msgstr "On duty ({count}) · {names}"
+
+msgid "brief.take"
+msgstr "Take Case File"
+
+msgid "brief.reopen"
+msgstr "Press J to reopen the file and duty register."
+
+msgid "brief.saved"
+msgstr "Resuming your investigation"
+
+msgid "brief.enter"
+msgstr "{pavilion} · {difficulty} · Case {code}"
+
+msgid "brief.task_hud"
+msgstr "Press J to open your case file. {task}"
+
+msgid "brief.relationship.0"
+msgstr "The two had argued that week over the duty rota."
+
+msgid "brief.relationship.1"
+msgstr "The victim was owed a substantial sum and the repayments were overdue."
+
+msgid "brief.relationship.2"
+msgstr "The victim had made a complaint about this person to pavilion management."
+
+msgid "brief.relationship.3"
+msgstr "The two were competing for the shift supervisor’s post."
+
+msgid "brief.relationship.4"
+msgstr "The victim had caught this person at the medicine cabinet and promised to report it."
+
+msgid "brief.relationship.5"
+msgstr "The victim had recently ended their long relationship."
+
+msgid "brief.relationship.6"
+msgstr "The two had argued about overtime the victim had refused to sign off."
+
+msgid "brief.relationship.7"
+msgstr "The victim had publicly humiliated this person at a meeting."
+
+msgid "brief.role.0"
+msgstr "rehearsal accompanist"
+
+msgid "brief.role.1"
+msgstr "operations manager"
+
+msgid "brief.role.2"
+msgstr "ward sister"
+
+msgid "brief.role.3"
+msgstr "storekeeper"
+
+msgid "brief.role.4"
+msgstr "archivist"
+
+msgid "brief.role.5"
+msgstr "technician"
+
+msgid "brief.role.6"
+msgstr "switchboard operator"
+
+msgid "brief.role.7"
+msgstr "building caretaker"
+
+msgid "brief.role.8"
+msgstr "laboratory technician"
+
+msgid "brief.role.9"
+msgstr "electrician"
+
+msgid "brief.role.10"
+msgstr "accountant"
+
+msgid "brief.role.11"
+msgstr "porter"
+
+msgid "date.0"
+msgstr "14 October 1996"
+
+msgid "date.1"
+msgstr "3 November 1994"
+
+msgid "date.2"
+msgstr "21 February 1998"
+
+msgid "date.3"
+msgstr "9 December 1995"
+
+msgid "date.4"
+msgstr "17 March 1997"
+
+msgid "date.5"
+msgstr "28 September 1993"
+
+msgid "exit.progress"
+msgstr "{filled} of {total} questions answered"
+
+msgid "exit.header"
+msgstr "Hospital exit"
+
+msgid "exit.file"
+msgstr "Case {code} · {pavilion}"
+
+msgid "exit.stats"
+msgstr "Final report"
+
+msgid "exit.attachments"
+msgstr "Attachments"
+
+msgid "exit.collected"
+msgstr "Evidence collected"
+
+msgid "exit.empty"
+msgstr "Blank answers will be recorded as Unanswered."
+
+msgid "exit.final"
+msgstr "Submitting closes the case and reveals what happened. You will no longer be able to edit this report."
+
+msgid "exit.confirm"
+msgstr "Submit your final report and leave?"
+
+msgid "exit.back"
+msgstr "Back"
+
+msgid "exit.yes"
+msgstr "Submit Report"
+
+msgid "exit.stay"
+msgstr "Keep Investigating"
+
+msgid "exit.edit"
+msgstr "Edit Final Report"
+
+msgid "exit.shelve"
+msgstr "Save for Later"
+
+msgid "exit.ask"
+msgstr "Submit Report and Leave"
+
+msgid "interact.terminal"
+msgstr "Use laboratory terminal"
+
+msgid "interact.phone"
+msgstr "Pick up staff phone"
+
+msgid "interact.seat"
+msgstr "Take the witness’s seat"
+
+msgid "interact.seat_again"
+msgstr "Recheck the witness’s view"
+
+msgid "interact.seat_sign"
+msgstr "WITNESS POSITION"
+
+msgid "interact.sample_again"
+msgstr "Inspect sampling site"
+
+msgid "interact.print_again"
+msgstr "Inspect fingerprinted object"
+
+msgid "interact.play"
+msgstr "Play recording"
+
+msgid "interact.replay"
+msgstr "Replay recording"
+
+msgid "interact.photo"
+msgstr "Pick up photograph"
+
+msgid "interact.see_photo"
+msgstr "Inspect photograph"
+
+msgid "interact.overlay"
+msgstr "Place note on light box"
+
+msgid "interact.see_note"
+msgstr "Inspect note"
+
+msgid "interact.file"
+msgstr "Open entry in case file"
+
+msgid "interact.sample"
+msgstr "Collect sample {code}"
+
+msgid "interact.print"
+msgstr "Lift fingerprint ({code})"
+
+msgid "doc.vydejka_klic.title"
+msgstr "Key issue register"
+
+msgid "doc.vydejka_klic.front"
+msgstr "{room} key issued at {time}. Signed for by {person}. The return column is blank."
+
+msgid "doc.vydejka_klic.back"
+msgstr "This register covers routine issues only. There are no further entries for this key."
+
+msgid "doc.vraceni.title"
+msgstr "Key return slip"
+
+msgid "doc.vraceni.front"
+msgstr "{time} · {person} returned the {room} key. The porter accepted it and hung it on the board."
+
+msgid "doc.vraceni.back"
+msgstr "Returns are entered on separate slips. They are not entered in the issue register."
+
+msgid "doc.predani.title"
+msgstr "Out-of-hours key issue · porter’s notebook"
+
+msgid "doc.predani.front"
+msgstr "{time} · {person} took the {room} key from the board. “Just for a minute. I’ll bring it back.” Issued by {issuer}. Return field blank."
+
+msgid "doc.predani.back"
+msgstr "When the tool store is closed, the porter records key issues in this notebook."
+
+msgid "doc.kontrola_tabule.title"
+msgstr "Night patrol · key board check"
+
+msgid "doc.kontrola_tabule.front"
+msgstr "{time} · The {room} key is on its hook. Signed by the night guard."
+
+msgid "doc.kontrola_tabule.back"
+msgstr "The guard checks the board on every round past the porter’s lodge."
+
+msgid "doc.pozorovani.title"
+msgstr "Morning meeting minutes"
+
+msgid "doc.pozorovani.front"
+msgstr "Minutes taken by {issuer}. A cleaner in the next corridor said that at {time} she saw {person} unlock the {room} with the key from the board."
+
+msgid "doc.pozorovani.back"
+msgstr "The cleaner was not on the hospital rota and does not appear in the duty register."
+
+msgid "doc.pouzdro.title"
+msgstr "Staff key case"
+
+msgid "doc.pouzdro.front"
+msgstr "Metal case for the {room} key, found at the scene on the {spot}. One clear fingerprint is visible on the smooth side."
+
+msgid "doc.pouzdro.back"
+msgstr "The rest of the surface looks wiped, as if the last person to handle it wore gloves. The key is issued against a signature."
+
+msgid "doc.uvod.title"
+msgstr "Case file"
+
+msgid "doc.terminal.title"
+msgstr "Laboratory terminal"
+
+msgid "doc.terminal.front"
+msgstr "Compare samples and fingerprints or draft your final report."
+
+msgid "doc.linka.title"
+msgstr "Staff phone"
+
+msgid "doc.linka.front"
+msgstr "Contact the people who were on duty."
+
+msgid "doc.soupis.title"
+msgstr "Duty register"
+
+msgid "doc.soupis.front"
+msgstr "The porter recorded everyone inside when the pavilion was closed ({count} people): {names}."
+
+msgid "doc.soupis.back"
+msgstr "“Nobody came in or went out after {time}. I could see the only entrance the whole time.” Signed by the porter."
+
+msgid "doc.neuplna.title"
+msgstr "Nurses’ station visitors’ book"
+
+msgid "doc.neuplna.front"
+msgstr "Entries up to {time}: {names}. The page for the rest of the evening has been torn out."
+
+msgid "doc.neuplna.back"
+msgstr "An absent entry does not establish that nobody was there. Later movements cannot be traced from this book."
+
+msgid "doc.predmet.title"
+msgstr "Property recovery report"
+
+msgid "doc.predmet.front"
+msgstr "Recovered in the {room}: {item}, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies it as the object used in the attack."
+
+msgid "doc.predmet.back"
+msgstr "The department lists the object in its inventory. The object alone does not establish who held it."
+
+msgid "doc.ohledani.title"
+msgstr "Medical examiner’s report"
+
+msgid "doc.ohledani.front"
+msgstr "Examination in the {room}. {victim} sustained a blunt-force injury. The victim’s blood markers are {marks}."
+
+msgid "doc.ohledani.moved"
+msgstr "There is little blood around the body. Drag marks on the floor indicate that the body was brought here from elsewhere."
+
+msgid "doc.ohledani.key"
+msgstr "Staff reported that the {room} was locked. The lock is undamaged. Whoever entered during the relevant interval had a key."
+
+msgid "doc.ohledani.blood"
+msgstr "There is also another person’s blood on the victim’s sleeve. The attacker was cut during the struggle."
+
+msgid "doc.ohledani.back"
+msgstr "Time of discovery: {time}. This examination does not establish the exact time of the attack."
+
+msgid "doc.cards.print"
+msgstr "Staff fingerprint cards · folder {number}"
+
+msgid "doc.cards.blood"
+msgstr "Staff blood profiles · folder {number}"
+
+msgid "doc.cards.front"
+msgstr "Reference cards: {entries}."
+
+msgid "doc.cards.back"
+msgstr "These cards are for laboratory comparison only."
+
+msgid "doc.alibi.back"
+msgstr "The record is continuous, with no entries crossed out. Source: {source}."
+
+msgid "doc.spot"
+msgstr "{furniture} by the {side} wall"
+
+msgid "doc.location"
+msgstr "{room} · {spot}"
+
+msgid "doc.item.number"
+msgstr "{item}, stamped no. {number}"
+
+msgid "item.svitilna"
+msgstr "heavy service torch"
+
+msgid "item.hasak"
+msgstr "workshop pipe wrench"
+
+msgid "item.klic"
+msgstr "switchgear key in its metal case"
+
+msgid "item.stojan"
+msgstr "metal IV stand"
+
+msgid "item.sluchatko"
+msgstr "telephone handset"
+
+msgid "item.svicen"
+msgstr "brass candlestick"
+
+msgid "doc.furniture.sideboard"
+msgstr "cabinet"
+
+msgid "doc.furniture.table_low"
+msgstr "side table"
+
+msgid "doc.furniture.desk"
+msgstr "desk"
+
+msgid "doc.furniture.nightstand"
+msgstr "handover box"
+
+msgid "doc.furniture.kitchen_counter"
+msgstr "laboratory bench"
+
+msgid "doc.furniture.instrument_trolley"
+msgstr "instrument trolley"
+
+msgid "doc.furniture.table_dining"
+msgstr "table"
+
+msgid "doc.furniture.workbench"
+msgstr "workbench"
+
+msgid "doc.side.0"
+msgstr "top"
+
+msgid "doc.side.1"
+msgstr "bottom"
+
+msgid "doc.side.2"
+msgstr "left"
+
+msgid "doc.side.3"
+msgstr "right"
+
+msgid "lab.mark.0"
+msgstr "loop"
+
+msgid "lab.mark.1"
+msgstr "whorl"
+
+msgid "lab.mark.2"
+msgstr "arch"
+
+msgid "lab.mark.3"
+msgstr "central scar"
+
+msgid "lab.mark.4"
+msgstr "no scar"
+
+msgid "lab.mark.5"
+msgstr "broken ridge"
+
+msgid "lab.ridges"
+msgstr "{count} ridges"
+
+msgid "alibi.hovory.title"
+msgstr "Switchboard call log"
+
+msgid "alibi.hovory.front"
+msgstr "Line 12 was engaged from {from} to {to}. Caller or callers: {names}. The operator confirms the voices against the names."
+
+msgid "alibi.hovory.source"
+msgstr "switchboard"
+
+msgid "alibi.obchuzky.title"
+msgstr "Patrol log"
+
+msgid "alibi.obchuzky.front"
+msgstr "Basement and boiler room patrol, {from}–{to}. Each checkpoint reader logged a visit. Signed by {names}."
+
+msgid "alibi.obchuzky.source"
+msgstr "patrol log"
+
+msgid "alibi.osetrovna.title"
+msgstr "Treatment record"
+
+msgid "alibi.osetrovna.front"
+msgstr "{from}–{to}. Treatment and dressing of cuts in the infirmary. Patients: {names}. Signed by the attending doctor."
+
+msgid "alibi.osetrovna.source"
+msgstr "infirmary"
+
+msgid "alibi.dilna.title"
+msgstr "Workshop log"
+
+msgid "alibi.dilna.front"
+msgstr "Third-floor lift repair, {from}–{to}. Worked without a break: {names}. Checked by the foreman."
+
+msgid "alibi.dilna.source"
+msgstr "workshop"
+
+msgid "alibi.vyjezd.title"
+msgstr "Ambulance trip sheet"
+
+msgid "alibi.vyjezd.front"
+msgstr "Off-site call, {from}–{to}. Crew: {names}."
+
+msgid "alibi.vyjezd.source"
+msgstr "dispatch"
+
+msgid "alibi.porada.title"
+msgstr "Operations meeting attendance sheet"
+
+msgid "alibi.porada.front"
+msgstr "Operations meeting, {from}–{to}. The room was locked from the inside. Present: {names}."
+
+msgid "alibi.porada.source"
+msgstr "minute taker"
+
+msgid "alibi.inventura.title"
+msgstr "Stocktake sign-in sheet"
+
+msgid "alibi.inventura.front"
+msgstr "Stocktake, {from}–{to}. The store was locked from the outside. Count carried out by {names}."
+
+msgid "alibi.inventura.source"
+msgstr "storekeeper"
+
+msgid "claim.register"
+msgstr "I was where the record puts me. Check the {record}."
+
+msgid "claim.returned"
+msgstr "I had the {room} key for my afternoon work, then I took it back. I was alone in the store that evening. Nobody saw me there."
+
+msgid "claim.denied"
+msgstr "I didn’t have a key to the {room} at any point that evening."
+
+msgid "interact.inspect"
+msgstr "Inspect {document}"
+
+msgid "claim.unverified"
+msgstr "“{statement}” (uncorroborated testimony)"
+
+msgid "claim.says"
+msgstr "Statement: “{statement}”"
+
+msgid "settings.heading"
+msgstr "Settings"
+
+msgid "settings.video"
+msgstr "Graphics"
+
+msgid "settings.fullscreen"
+msgstr "Full screen"
+
+msgid "settings.vsync"
+msgstr "VSync"
+
+msgid "settings.scale"
+msgstr "Dynamic 3D resolution (FSR 2)"
+
+msgid "settings.high"
+msgstr "High-quality fog, ambient occlusion and light shadows"
+
+msgid "settings.gi"
+msgstr "Indirect lighting (SDFGI)"
+
+msgid "settings.reflections"
+msgstr "Screen-space reflections"
+
+msgid "settings.dust"
+msgstr "Airborne dust"
+
+msgid "settings.fov"
+msgstr "Field of view"
+
+msgid "settings.brightness"
+msgstr "Brightness"
+
+msgid "settings.audio"
+msgstr "Audio"
+
+msgid "settings.volume"
+msgstr "Master volume"
+
+msgid "settings.effects"
+msgstr "Effects and ambience"
+
+msgid "settings.music"
+msgstr "Music"
+
+msgid "settings.access"
+msgstr "Accessibility"
+
+msgid "settings.font"
+msgstr "Large journal text and subtitles"
+
+msgid "settings.captions"
+msgstr "Caption speech and sounds, including the source"
+
+msgid "settings.motion"
+msgstr "Reduce flashing and camera motion"
+
+msgid "settings.horror"
+msgstr "Horror intensity (0 calm, 2 intense)"
+
+msgid "settings.controls"
+msgstr "Controls"
+
+msgid "settings.sens"
+msgstr "Mouse sensitivity"
+
+msgid "settings.invert"
+msgstr "Invert vertical look"
+
+msgid "settings.move"
+msgstr "Move"
+
+msgid "settings.run"
+msgstr "Run"
+
+msgid "settings.mouse"
+msgstr "Mouse"
+
+msgid "settings.look"
+msgstr "Look around"
+
+msgid "settings.use"
+msgstr "Interact"
+
+msgid "settings.torch"
+msgstr "Torch"
+
+msgid "settings.journal"
+msgstr "Open journal"
+
+msgid "settings.pause"
+msgstr "Pause / back"
+
+msgid "pause.heading"
+msgstr "Paused"
+
+msgid "pause.resume"
+msgstr "Resume"
+
+msgid "pause.settings"
+msgstr "Settings"
+
+msgid "pause.shelve"
+msgstr "Save Case for Later"
+
+msgid "pause.restart"
+msgstr "Restart"
+
+msgid "pause.menu"
+msgstr "Main Menu"
+
+msgid "pause.quit"
+msgstr "Quit Game"
+
+msgid "archive.heading"
+msgstr "Case Archive"
+
+msgid "archive.empty"
+msgstr "Your archive is empty. Saved investigations and submitted reports appear here."
+
+msgid "archive.old"
+msgstr "Closed in an earlier version. No detailed report was recorded."
+
+msgid "archive.resume"
+msgstr "Continue"
+
+msgid "archive.result"
+msgstr "View Report"
+
+msgid "archive.replay"
+msgstr "Start Another Attempt"
+
+msgid "archive.open"
+msgstr "Open by Case Code"
+
+msgid "archive.explain"
+msgstr "Enter a case code to open the same investigation on any computer."
+
+msgid "archive.example"
+msgstr "e.g. N222-AAAAB-A"
+
+msgid "archive.button"
+msgstr "Open Case"
+
+msgid "journal.lab"
+msgstr "Laboratory · Compare traces with reference cards"
+
+msgid "journal.lab.empty"
+msgstr "No samples in the tray.\nPress E at a bloodstain or fingerprint to collect it, then return here."
+
+msgid "journal.process"
+msgstr "Process Trace"
+
+msgid "journal.both"
+msgstr "Open Both Records"
+
+msgid "journal.compare"
+msgstr "Compare"
+
+msgid "journal.no_cards"
+msgstr "No reference cards on file. Look for staff record folders in the pavilion."
+
+msgid "journal.hand"
+msgstr "Turn Over"
+
+msgid "journal.front"
+msgstr "Show Front"
+
+msgid "journal.note"
+msgstr "My note"
+
+msgid "journal.note_hint"
+msgstr "What changed your mind, and when?"
+
+msgid "journal.select"
+msgstr "Select a Record"
+
+msgid "journal.select_left"
+msgstr "Select a card on the left."
+
+msgid "journal.nothing_new"
+msgstr "You have read all new records."
+
+msgid "journal.pins"
+msgstr "Pinned Evidence"
+
+msgid "journal.pin"
+msgstr "Pin Evidence to This Person"
+
+msgid "journal.original"
+msgstr "Open Original"
+
+msgid "journal.unpin"
+msgstr "Unpin"
+
+msgid "journal.testimony"
+msgstr "Witness Statement"
+
+msgid "journal.unheard"
+msgstr "No statement on file. Use the staff phone in the switchboard room."
+
+msgid "journal.pin_help"
+msgstr "These links record your own reasoning. Pinning evidence does not rule anyone out."
+
+msgid "journal.pin_reason"
+msgstr "Why does this record matter?"
+
+msgid "journal.no_reason"
+msgstr "(no reason recorded)"
+
+msgid "journal.clear"
+msgstr "○ Clear Mark"
+
+msgid "journal.investigating"
+msgstr "? Investigating"
+
+msgid "journal.out"
+msgstr "✕ Rule Out"
+
+msgid "journal.out_filter"
+msgstr "✕ Ruled Out"
+
+msgid "journal.all"
+msgstr "All"
+
+msgid "journal.open_filter"
+msgstr "○ Open"
+
+msgid "journal.shifts"
+msgstr "Find the duty rota to group people by shift."
+
+msgid "journal.roles"
+msgstr "The duty register at reception gives roles and departments."
+
+msgid "journal.victim"
+msgstr "Victim"
+
+msgid "journal.question"
+msgstr "Open Question"
+
+msgid "journal.hint"
+msgstr "Hints"
+
+msgid "result.archive"
+msgstr "Back to Archive"
+
+msgid "result.new"
+msgstr "New Case"
+
+msgid "result.menu"
+msgstr "Main Menu"
+
+msgid "result.heading"
+msgstr "Case Outcome · Spoilers"
+
+msgid "result.reconstruction"
+msgstr "Reconstruction"
+
+msgid "result.previous"
+msgstr "The original account"
+
+msgid "result.chain"
+msgstr "How the evidence fits together"
+
+msgid "result.truth"
+msgstr "What happened"
+
+msgid "result.changed"
+msgstr "Why the original theory seemed plausible, and what overturned it"
+
+msgid "result.career"
+msgstr "Career"
+
+msgid "pause.time"
+msgstr "Time played: {time}"
+
+msgid "archive.attempt"
+msgstr " · Attempt {number}"
+
+msgid "archive.closed"
+msgstr "Closed"
+
+msgid "archive.in_progress"
+msgstr "In progress"
+
+msgid "archive.summary"
+msgstr "{code} · {difficulty} · Evidence collected: {count} · {date}"
+
+msgid "archive.supported"
+msgstr "Supported answers: {count} of {total}"
+
+msgid "archive.case"
+msgstr "Case {code}"
+
+msgid "archive.enter"
+msgstr "{pavilion} · {difficulty} · {count} people on file. Collect the case file inside the hospital."
+
+msgid "archive.rules_error"
+msgstr "This code requires a rules version that this build does not support."
+
+msgid "archive.invalid"
+msgstr "That code does not match a valid case. Check the letters, numbers and hyphens."
+
+msgid "journal.tab.spis"
+msgstr "Case File"
+
+msgid "journal.tab.podezreli"
+msgstr "People"
+
+msgid "journal.tab.dukazy"
+msgstr "Evidence"
+
+msgid "journal.tab.osa"
+msgstr "Timeline"
+
+msgid "journal.tab.souvislosti"
+msgstr "Connections"
+
+msgid "journal.tab.vyslech"
+msgstr "Interviews"
+
+msgid "lab.readable"
+msgstr "Readable markers: {marks}"
+
+msgid "lab.print"
+msgstr "fingerprint"
+
+msgid "lab.blood"
+msgstr "blood"
+
+msgid "lab.match"
+msgstr "= Match"
+
+msgid "lab.no_match"
+msgstr "≠ No match"
+
+msgid "lab.inconclusive"
+msgstr "? Inconclusive"
+
+msgid "report.lab"
+msgstr "Laboratory"
+
+msgid "report.report"
+msgstr "Final Report"
+
+msgid "report.draft"
+msgstr "Final report draft · Saved automatically"
+
+msgid "report.submit"
+msgstr "Submit your report at the exit in the entrance hall. You can revise it until you leave."
+
+msgid "report.perp"
+msgstr "Who was responsible?"
+
+msgid "report.place"
+msgstr "Where did the attack take place?"
+
+msgid "report.window"
+msgstr "When did it happen?"
+
+msgid "report.dispute"
+msgstr "What was the dispute?"
+
+msgid "report.item"
+msgstr "Which object was used?"
+
+msgid "report.sync"
+msgstr "How do the two camera clocks compare?"
+
+msgid "report.who"
+msgstr "Whom do you accuse?"
+
+msgid "report.none"
+msgstr "— Unanswered —"
+
+msgid "report.attachments"
+msgstr "Attach evidence"
+
+msgid "report.pins"
+msgstr "Attach all evidence pinned to the accused"
+
+msgid "report.known"
+msgstr "{question} {value} (established in the opening file)"
+
+msgid "lab.result.match_print"
+msgstr "{code} · {who}: The print matches the sample on file ({marks}). This establishes contact with the object. It does not date that contact or explain it."
+
+msgid "lab.result.match_blood"
+msgstr "{code} · {who}: The readable blood markers are compatible with the card ({marks}). This cannot date the stain or establish responsibility for the attack."
+
+msgid "lab.result.mismatch"
+msgstr "{code} · {who}: No match. Trace: {marks}. Reference card: {ref}."
+
+msgid "lab.result.insufficient"
+msgstr "{code} · {who}: Inconclusive. No reference card was available for this comparison."
+
+msgid "lab.result.partial"
+msgstr "Only {count} of the three markers are readable. Other people may also be compatible."
+
+msgid "sign.hymns"
+msgstr "HYMNS"
+
+msgid "sign.records_slot"
+msgstr "PATIENT RECORDS"
+
+msgid "sign.delivery_book"
+msgstr "SIGN FOR DELIVERIES"
+
+msgid "exit.prompt"
+msgstr "Leave Hospital"
+
+msgid "phone.name"
+msgstr "Staff phone"
+
+msgid "phone.connected"
+msgstr "Connected to the witness archive."
+
+msgid "trace.lifted"
+msgstr "Fingerprint {code} lifted from {object}. Location: {place}. Process it in the laboratory, then compare it with the cards you have collected."
+
+msgid "trace.taken"
+msgstr "Sample {code} collected at {place}. Process it in the laboratory."
+
+msgid "trace.already"
+msgstr "You have already collected this sample."
+
+msgid "phone.workstation"
+msgstr "Medical Engineering · Laboratory Workstation LS-3"
+
+msgid "phone.interviews"
+msgstr "Interviews"
+
+msgid "phone.nobody"
+msgstr "No contacts on file. Check the duty register at reception."
+
+msgid "phone.transcripts"
+msgstr "Call transcripts. Use the staff phone to ask further questions."
+
+msgid "phone.pick"
+msgstr "Choose a person on the left."
+
+msgid "phone.transcript"
+msgstr "Call transcript"
+
+msgid "phone.empty"
+msgstr "You have not spoken to this person yet."
+
+msgid "phone.present"
+msgstr "Ask about a record"
+
+msgid "phone.nothing"
+msgstr "I’ve nothing to add. There’s nothing about me on that sheet."
+
+msgid "journal.player"
+msgstr "▶  Recording Player"
+
+msgid "deck.title"
+msgstr "AP-2 Archive Recorder"
+
+msgid "deck.upgrade"
+msgstr "  ·  dual deck with A–B repeat"
+
+msgid "deck.basic"
+msgstr "  ·  single deck"
+
+msgid "deck.captions"
+msgstr "Show sound captions"
+
+msgid "deck.close"
+msgstr "Close (Esc)"
+
+msgid "deck.list"
+msgstr "Collected Recordings"
+
+msgid "deck.empty"
+msgstr "No tapes collected. Check the switchboard room, archives and reception."
+
+msgid "deck.second"
+msgstr "Load in the second deck"
+
+msgid "deck.upgrade_hint"
+msgstr "Progress in your career to unlock a second deck and A–B repeat."
+
+msgid "deck.log"
+msgstr "Add Time to Timeline"
+
+msgid "deck.start"
+msgstr "Set A"
+
+msgid "deck.end"
+msgstr "Set B"
+
+msgid "deck.repeat"
+msgstr "Repeat A–B"
+
+msgid "deck.still"
+msgstr "— no change in the picture —"
+
+msgid "deck.repeating"
+msgstr " · repeating"
+
+msgid "deck.clicks"
+msgstr "two relay clicks"
+
+msgid "deck.click"
+msgstr "a relay click"
+
+msgid "deck.buzz"
+msgstr "two switchboard buzzes, then a relay click"
+
+msgid "journal.empty_evidence"
+msgstr "No evidence collected. Look on desks, counters, shelves and the floor."
+
+msgid "journal.torch"
+msgstr "Search with your torch. Press E to inspect an object."
+
+msgid "journal.department"
+msgstr "department"
+
+msgid "journal.shift"
+msgstr "shift"
+
+msgid "journal.people_intro"
+msgstr "Named in the opening file"
+
+msgid "journal.clear_all"
+msgstr "Restore all ruled-out names"
+
+msgid "journal.role_unknown"
+msgstr "The duty roster lists each person’s role and department."
+
+msgid "journal.group_by"
+msgstr "Group by %s"
+
+msgid "journal.people_count"
+msgstr "People (%d)"
+
+msgid "journal.back_person"
+msgstr "◀ Back to %s"
+
+msgid "journal.new_count"
+msgstr "● New %d"
+
+msgid "journal.unread_hint"
+msgstr "Unread records: %d. Open a card marked NEW to read it."
+
+msgid "deck.track"
+msgstr "Deck %d · %s"
+
+msgid "deck.device"
+msgstr "Source: %s · Clock: %s"
+
+msgid "deck.added"
+msgstr "Added to timeline: "
+
+msgid "staff.role.0"
+msgstr "Switchboard technician"
+
+msgid "staff.duty.0"
+msgstr "maintained the telephone exchange"
+
+msgid "staff.role.1"
+msgstr "Switchboard operator"
+
+msgid "staff.duty.1"
+msgstr "connected night calls"
+
+msgid "staff.role.2"
+msgstr "Porter"
+
+msgid "staff.duty.2"
+msgstr "watched the staff entrance"
+
+msgid "staff.role.3"
+msgstr "Receptionist"
+
+msgid "staff.duty.3"
+msgstr "kept the reception register"
+
+msgid "staff.role.4"
+msgstr "Electrician"
+
+msgid "staff.duty.4"
+msgstr "repaired the lighting"
+
+msgid "staff.role.5"
+msgstr "Maintenance worker"
+
+msgid "staff.duty.5"
+msgstr "looked after the switchgear"
+
+msgid "staff.role.6"
+msgstr "Stores clerk"
+
+msgid "staff.duty.6"
+msgstr "issued tools and torches"
+
+msgid "staff.role.7"
+msgstr "Archivist"
+
+msgid "staff.duty.7"
+msgstr "kept the operations archive"
+
+msgid "staff.role.8"
+msgstr "Hospital orderly"
+
+msgid "staff.duty.8"
+msgstr "transported patients"
+
+msgid "staff.role.9"
+msgstr "Nurse"
+
+msgid "staff.duty.9"
+msgstr "worked at the nurses’ station"
+
+msgid "staff.role.10"
+msgstr "Laboratory technician"
+
+msgid "staff.duty.10"
+msgstr "processed samples"
+
+msgid "staff.role.11"
+msgstr "Cleaner"
+
+msgid "staff.duty.11"
+msgstr "cleaned the corridors"
+
+msgid "staff.role.12"
+msgstr "Ambulance driver"
+
+msgid "staff.duty.12"
+msgstr "covered night call-outs"
+
+msgid "staff.role.13"
+msgstr "Boiler attendant"
+
+msgid "staff.duty.13"
+msgstr "ran the boiler room"
+
+msgid "staff.role.14"
+msgstr "Minutes clerk"
+
+msgid "staff.duty.14"
+msgstr "recorded meeting minutes"
+
+msgid "staff.role.15"
+msgstr "Shift supervisor"
+
+msgid "staff.duty.15"
+msgstr "assigned duties"
+
+msgid "staff.role.16"
+msgstr "Cook"
+
+msgid "staff.duty.16"
+msgstr "prepared the night meals"
+
+msgid "staff.role.17"
+msgstr "Building caretaker"
+
+msgid "staff.duty.17"
+msgstr "held the pavilion keys"
+
+msgid "staff.role.18"
+msgstr "Rehearsal pianist"
+
+msgid "staff.duty.18"
+msgstr "accompanied rehearsals"
+
+msgid "staff.role.19"
+msgstr "Volunteer"
+
+msgid "staff.duty.19"
+msgstr "helped on the ward"

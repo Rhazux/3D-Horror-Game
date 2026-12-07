@@ -47,7 +47,7 @@ func _ready() -> void:
 			Geo.label(self, String(data.get("code", "A")), Vector3(0.22, 0.03, 0.012), Vector3(-25, 0, 0), 48, 0.0012, Color(0.1, 0.1, 0.1))
 			_hit(Vector3(0.6, 0.16, 0.4), Vector3(0.05, 0.06, 0))
 		"seat":
-			Geo.label(self, "MÍSTO SVĚDKA", Vector3(0, 0.95, 0), Vector3(0, 0, 0), 40, 0.0014, Color(0.95, 0.8, 0.3)).billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+			Geo.label(self, tr("interact.seat_sign"), Vector3(0, 0.95, 0), Vector3(0, 0, 0), 40, 0.0014, Color(0.95, 0.8, 0.3)).billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 			_hit(Vector3(0.6, 1.0, 0.6), Vector3(0, 0.5, 0))
 		"photo":
 			var card := Geo.node(self)
@@ -104,22 +104,22 @@ func get_prompt() -> String:
 		return ""
 	match kind:
 		"terminal":
-			return "Použít laboratorní terminál"
+			return tr("interact.terminal")
 		"phone":
-			return "Zvednout služební linku"
+			return tr("interact.phone")
 		"seat":
-			return "Posadit se na místo svědka" if not collected else "Znovu se podívat z místa svědka"
+			return tr("interact.seat") if not collected else tr("interact.seat_again")
 		"sample":
-			return "Odebrat vzorek %s" % data.get("code", "A") if not collected else "Prohlédnout místo odběru"
+			return tr("interact.sample").format({"code": data.get("code", "A")}) if not collected else tr("interact.sample_again")
 		"print":
-			return "Sejmout otisk z předmětu (%s)" % data.get("code", "O") if not collected else "Prohlédnout předmět s otiskem"
+			return tr("interact.print").format({"code": data.get("code", "O")}) if not collected else tr("interact.print_again")
 		"tape":
-			return "Přehrát záznam" if not collected else "Přehrát záznam znovu"
+			return tr("interact.play") if not collected else tr("interact.replay")
 		"photo":
-			return "Vzít fotografii do ruky" if not collected else "Prohlédnout fotografii"
+			return tr("interact.photo") if not collected else tr("interact.see_photo")
 		"overlay":
-			return "Přiložit vzkaz na prosvětlovací desku" if not collected else "Prohlédnout vzkaz"
-	return "Prohlédnout: %s" % String(data.get("title", "dokument")).to_lower() if not collected else "Otevřít záznam ve spise"
+			return tr("interact.overlay") if not collected else tr("interact.see_note")
+	return tr("interact.inspect").format({"document": data.get("title", "")}) if not collected else tr("interact.file")
 
 
 func interact(_player: Node) -> void:

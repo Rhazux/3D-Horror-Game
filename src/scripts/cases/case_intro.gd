@@ -5,6 +5,7 @@ extends Control
 
 signal taken
 
+const Brief := preload("res://scripts/cases/case_brief.gd")
 const P := preload("res://scripts/cases/case_paper_ui.gd")
 const NG := preload("res://scripts/cases/nc_generator.gd")
 
@@ -22,7 +23,7 @@ func open(f) -> void:
 	for ch in get_children():
 		remove_child(ch)
 		ch.queue_free()
-	var c: Dictionary = f.c
+	var c: Dictionary = Brief.view(f.c)
 	var shade := ColorRect.new()
 	shade.color = Color(0, 0, 0, 0.78)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -38,26 +39,26 @@ func open(f) -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	pan.add_child(v)
-	v.add_child(P.lbl("ODDĚLENÍ ZNOVUOTEVŘENÝCH SPISŮ  ·  SPIS %s  ·  %s, %s" % [c["code"], c["pav_name"], c["date"]], 17, P.INK_SOFT, "type"))
+	v.add_child(P.lbl(tr("brief.header").format({"code": c.code, "pavilion": c.pav_name, "date": c.date}), 17, P.INK_SOFT, "type"))
 	v.add_child(P.lbl(String(c["title"]).to_upper(), 46, P.INK, "title"))
 	v.add_child(P.rule())
 	v.add_child(P.lbl(c["report"], 24, P.INK, "body", true))
 	if String(c.get("original", "")) != "":
 		v.add_child(P.lbl(String(c["original"]), 21, P.INK_SOFT, "italic", true))
-	v.add_child(P.lbl("PŘEVZATÁ FAKTA", 18, P.RED, "type"))
+	v.add_child(P.lbl(tr("brief.unit"), 18, P.RED, "type"))
 	v.add_child(P.lbl(c["known"], 21, P.INK_BLUE, "body", true))
-	v.add_child(P.lbl("PRVNÍ OTÁZKA", 18, P.RED, "type"))
+	v.add_child(P.lbl(tr("brief.ask"), 18, P.RED, "type"))
 	v.add_child(P.lbl(c["open"], 26, P.INK, "semi", true))
 	var names: Array = (c["persons"] as Array).map(func(p: Dictionary) -> String: return p["name"])
-	v.add_child(P.lbl("Ve službě (%d): %s" % [names.size(), ", ".join(names)], 17, P.INK_SOFT, "italic", true))
+	v.add_child(P.lbl(tr("brief.duty").format({"count": names.size(), "names": ", ".join(names)}), 17, P.INK_SOFT, "italic", true))
 	v.add_child(P.rule())
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 16)
-	var b := P.button("Převzít spis", 26, true)
+	var b := P.button(tr("brief.take"), 26, true)
 	b.pressed.connect(_take)
 	row.add_child(b)
-	row.add_child(P.lbl("Spis i seznam jmen kdykoli znovu otevřeš klávesou J.", 19, P.INK_SOFT, "italic"))
+	row.add_child(P.lbl(tr("brief.reopen"), 19, P.INK_SOFT, "italic"))
 	v.add_child(row)
 	show()
 	_locked = true

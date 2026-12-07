@@ -5,7 +5,7 @@ var game: Node
 
 
 func get_prompt() -> String:
-	return "Odejít z nemocnice"
+	return tr("exit.prompt")
 
 
 func interact(_player: Node) -> void:

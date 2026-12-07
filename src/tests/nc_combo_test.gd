@@ -51,8 +51,8 @@ func _ready() -> void:
 
 
 func _combo(m: int, d: int) -> void:
-	var mname: String = ND.MAPS[m]["name"]
-	var dname: String = ND.DIFFS[d]["name"]
+	var mname: String = preload("res://scripts/cases/case_terms.gd").pavilion(ND.MAPS[m].id)
+	var dname: String = preload("res://scripts/cases/case_terms.gd").difficulty(d)
 	_say("== %s × %s" % [mname, dname])
 	# hlavní menu jako aktuální scéna (test sám zůstává v kořeni stromu)
 	var old := get_tree().current_scene
@@ -64,11 +64,11 @@ func _combo(m: int, d: int) -> void:
 	get_tree().root.add_child(menu)
 	get_tree().current_scene = menu
 	var tw := 0.0
-	while _find_text(menu, "Nový případ") == null and tw < 30.0:
+	while _find_text(menu, "New Case") == null and tw < 30.0:
 		await _wait(0.5)
 		tw += 0.5
 	await _wait(0.8)
-	if not await _click_text(menu, "Nový případ"):
+	if not await _click_text(menu, "New Case"):
 		_fail("tlačítko Nový případ nenalezeno")
 		return
 	await _wait(0.6)
@@ -79,7 +79,7 @@ func _combo(m: int, d: int) -> void:
 	if not await _click_text(cm, mname.to_upper()):
 		_fail("mapa %s nenalezena" % mname)
 	await _wait(0.3)
-	if not await _click_text(cm, "DÁL – OBTÍŽNOST"):
+	if not await _click_text(cm, "Choose Difficulty"):
 		_fail("Dál nenalezeno")
 	await _wait(0.3)
 	if not await _click_text(cm, dname.to_upper()):
@@ -88,17 +88,17 @@ func _combo(m: int, d: int) -> void:
 	if CaseMenu.sel_map != m or CaseMenu.sel_diff != d:
 		_fail("volba se nezapsala (%d/%d)" % [CaseMenu.sel_map, CaseMenu.sel_diff])
 	# zpět na mapy a znovu dopředu: volba musí zůstat
-	await _click_text(cm, "ZPĚT NA MAPY")
+	await _click_text(cm, "Back to Pavilions")
 	await _wait(0.3)
 	if CaseMenu.sel_map != m:
 		_fail("Zpět neudrželo mapu")
-	await _click_text(cm, "DÁL – OBTÍŽNOST")
+	await _click_text(cm, "Choose Difficulty")
 	await _wait(0.3)
 	if CaseMenu.sel_diff != d:
 		_fail("Zpět/Dál neudrželo obtížnost")
 	await _shot("%d%d_a_obtiznost" % [m, d])
 	var menu_text := _all_text(cm)
-	if not await _click_text(cm, "VSTOUPIT DO NEMOCNICE"):
+	if not await _click_text(cm, "Enter Hospital"):
 		_fail("Vstoupit nenalezeno")
 		return
 	await _wait(0.2)
@@ -121,7 +121,7 @@ func _combo(m: int, d: int) -> void:
 			var vis := _visible_text(cs)
 			var cc: Dictionary = game.file.c if game.file != null else {}
 			if not cc.is_empty():
-				for sp: String in [String(cc["victim"]["name"]).to_lower(), String(cc["title"]).to_lower()]:
+				for sp: String in [String(cc["victim"]["name"]).to_lower(), String(cc["title"]).to_lower(), String(preload("res://scripts/cases/case_brief.gd").view(cc).title).to_lower()]:
 					if vis.to_lower().contains(sp) and leak == "":
 						leak = sp + " [" + _leak_node(cs, sp) + ", snímek %d, ready %s]" % [frames, str(game._ready_done)]
 			frames += 1
@@ -138,7 +138,7 @@ func _combo(m: int, d: int) -> void:
 		return
 	var f = game.file
 	c = f.c
-	for spoiler: String in [String(c["victim"]["name"]), String(c["title"])]:
+	for spoiler: String in [String(c["victim"]["name"]), String(c["title"]), String(preload("res://scripts/cases/case_brief.gd").view(c).title)]:
 		spoiler = spoiler.to_lower()
 		if menu_text.to_lower().contains(spoiler):
 			_fail("menu prozradilo: " + spoiler)

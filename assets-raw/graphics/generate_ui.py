@@ -160,7 +160,9 @@ def stamp(text, color, w=520, h=170, angle=-8):
     f = ImageFont.truetype(os.path.join(FONTS, "Anton-Regular.ttf"), int(h * 0.55))
     dr.rounded_rectangle([8, 8, w - 8, h - 8], radius=14, outline=color + (255,), width=9)
     tw = dr.textlength(text, font=f)
-    dr.text(((w - tw) / 2, h * 0.17), text, font=f, fill=color + (255,))
+    if tw > w - 42:
+        f = f.font_variant(size=int(f.size * (w - 42) / tw))
+    dr.text((w / 2, h / 2), text, font=f, anchor="mm", fill=color + (255,))
     # nedotisk: děravá barva
     a = np.asarray(img).copy()
     holes = noise(w, h, 10, 3) > 0.62
@@ -257,11 +259,11 @@ def main():
     for i in range(8):
         save(portrait(i, False), "portraits/m_%d.png" % i)
         save(portrait(i, True), "portraits/f_%d.png" % i)
-    save(stamp("VYLOUČEN", (170, 28, 24)), "stamp_vyloucen.png")
-    save(stamp("UZAVŘENO", (30, 90, 60)), "stamp_uzavreno.png")
-    save(stamp("PODEZŘELÝ", (190, 110, 20), angle=6), "stamp_podezrely.png")
-    save(stamp("NOVÉ", (170, 28, 24), w=260, h=110, angle=-12), "stamp_nove.png")
-    save(stamp("DŮVĚRNÉ", (170, 28, 24), w=460, h=150, angle=-6), "stamp_duverne.png")
+    save(stamp("RULED OUT", (170, 28, 24)), "stamp_vyloucen.png")
+    save(stamp("CLOSED", (30, 90, 60)), "stamp_uzavreno.png")
+    save(stamp("SUSPECT", (190, 110, 20), angle=6), "stamp_podezrely.png")
+    save(stamp("NEW", (170, 28, 24), w=260, h=110, angle=-12), "stamp_nove.png")
+    save(stamp("CONFIDENTIAL", (170, 28, 24), w=460, h=150, angle=-6), "stamp_duverne.png")
     save(tape(), "tape.png")
     for k in ["doc", "photo", "tape", "sample", "seat", "overlay", "person", "clock", "link", "case", "lab", "phone", "verdict"]:
         save(icon(k), "icon_%s.png" % k)

@@ -72,6 +72,23 @@ func ev(id: String) -> Dictionary:
 	return {}
 
 
+const EvidenceText := preload("res://scripts/cases/evidence_text.gd")
+
+var _display_cache := {}
+var _display_locale := ""
+
+func display_ev(id: String) -> Dictionary:
+	var locale := TranslationServer.get_locale()
+	if locale != _display_locale:
+		_display_cache.clear()
+		_display_locale = locale
+	if not _display_cache.has(id):
+		_display_cache[id] = EvidenceText.view(c, ev(id))
+	return _display_cache[id]
+
+func display_evidence() -> Array:
+	return found_evidence().map(func(e: Dictionary) -> Dictionary: return display_ev(e.id))
+
 func person(pid: String) -> Dictionary:
 	for p: Dictionary in c["persons"]:
 		if p["id"] == pid:
@@ -268,6 +285,27 @@ func lab_compare_ref(trace_id: String, who: String) -> Dictionary:
 	changed.emit()
 	return {"ok": res == "shoda", "result": res, "text": txt}
 
+
+func display_comparison(row: Dictionary) -> String:
+	var trace := ev(row.trace)
+	var values := {"code": trace.get("code", ""), "who": c.victim.name if row.pid == "victim" else person(row.pid).get("name", row.pid)}
+	var marks: Array = trace.get("marks", [])
+	values.marks = " · ".join(EvidenceText.marks_text(marks))
+	match row.result:
+		"nedostatek":
+			return tr("lab.result.insufficient").format(values)
+		"rozpor":
+			var refs := references(trace_kind(row.trace))
+			if not refs.has(row.pid):
+				return row.get("text", "")
+			values.ref = " · ".join(EvidenceText.marks_text(refs[row.pid]))
+			return tr("lab.result.mismatch").format(values)
+		"shoda":
+			var text := tr("lab.result.match_print" if trace.kind == "print" else "lab.result.match_blood").format(values)
+			if marks.size() < 3:
+				text += " " + tr("lab.result.partial").format({"count": marks.size()})
+			return text
+	return row.get("text", "")
 
 func pin(pid: String, evid: String, reason: String) -> void:
 	var lst: Array = pins.get(pid, [])

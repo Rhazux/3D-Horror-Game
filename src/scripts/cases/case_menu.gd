@@ -3,6 +3,8 @@ extends Control
 ## Služebna: volba obtížnosti, převzetí spisu (briefing) a archiv spisů.
 ## Vzhled: otevřená papírová složka na stole – štítky, strojopis, razítka, polaroid oběti.
 
+const Terms := preload("res://scripts/cases/case_terms.gd")
+
 const G := preload("res://scripts/cases/case_generator.gd")
 const NG := preload("res://scripts/cases/nc_generator.gd")
 const ND := preload("res://scripts/cases/nc_data.gd")
@@ -67,7 +69,7 @@ func _ready() -> void:
 	tab.position = Vector2(80, 6)
 	tab.size = Vector2(420, 70)
 	_root.add_child(tab)
-	var tl := _lbl("ODDĚLENÍ ZNOVUOTEVŘENÝCH SPISŮ", 20, INK_SOFT, _f_title)
+	var tl := _lbl(tr("select.unit"), 20, INK_SOFT, _f_title)
 	tl.position = Vector2(100, 20)
 	_root.add_child(tl)
 	var back := TextureRect.new()
@@ -173,30 +175,30 @@ func _choice(title: String, sub: String, sel: bool, col: Color, cb: Callable) ->
 
 func show_maps() -> void:
 	_clear()
-	_left.add_child(_heading("NOVÝ PŘÍPAD", 60))
-	_left.add_child(_lbl("1 / 2  ·  VYBER MAPU", 22, INK_SOFT, _f_title))
+	_left.add_child(_heading(tr("select.new"), 60))
+	_left.add_child(_lbl(tr("select.choose"), 22, INK_SOFT, _f_title))
 	for i in ND.MAPS.size():
 		var m: Dictionary = ND.MAPS[i]
 		var mi := i
-		_left.add_child(_choice(m["name"], m["landmark"], i == sel_map, Color("#5b4a33"), func() -> void:
+		_left.add_child(_choice(Terms.pavilion(m["id"]), Terms.pavilion(m["id"], "landmark"), i == sel_map, Color("#5b4a33"), func() -> void:
 			sel_map = mi
 			show_maps()))
 	var M: Dictionary = ND.MAPS[sel_map]
-	_right.add_child(_lbl(String(M["name"]).to_upper(), 46, INK, _f_title))
+	_right.add_child(_lbl(Terms.pavilion(M["id"]).to_upper(), 46, INK, _f_title))
 	var shot := UI + "pavilon_%s.jpg" % M["id"]
 	if ResourceLoader.exists(shot):
 		_right.add_child(_polaroid(load(shot), 360, -1.5))
-	_right.add_child(_typed("Dispozice: " + String(M["layout"]), 20))
-	_right.add_child(_para("Orientační bod: " + String(M["landmark"]) + ".", 19, INK_SOFT))
-	var pl: Array = (M["plans"] as Array).map(func(x: String) -> String: return CaseLibrary.plan(x)["name"])
-	_right.add_child(_para("Dvě varianty půdorysu: %s a %s. Kterou dostaneš, určí spis." % [pl[0], pl[1]], 18, INK_SOFT))
+	_right.add_child(_typed(Terms.pavilion(M["id"], "layout"), 20))
+	_right.add_child(_para(Terms.pavilion(M["id"], "landmark"), 19, INK_SOFT))
+	var pl: Array = (M["plans"] as Array).map(func(x: String) -> String: return tr("plan." + x))
+	_right.add_child(_para(tr("select.plans").format({"first": pl[0], "second": pl[1]}), 18, INK_SOFT))
 	_right.add_child(_rule())
 	var bh := HBoxContainer.new()
 	bh.add_theme_constant_override("separation", 14)
-	var ok := _big_button("DÁL – OBTÍŽNOST", Color("#5b4a33"))
+	var ok := _big_button(tr("select.next"), Color("#5b4a33"))
 	ok.pressed.connect(show_diffs)
 	bh.add_child(ok)
-	var back := _ink_button("Zpět", 24)
+	var back := _ink_button(tr("select.back"), 24)
 	back.pressed.connect(_close)
 	bh.add_child(back)
 	_right.add_child(bh)
@@ -206,29 +208,29 @@ func show_maps() -> void:
 func show_diffs() -> void:
 	_clear()
 	var M: Dictionary = ND.MAPS[sel_map]
-	_left.add_child(_heading("NOVÝ PŘÍPAD", 60))
-	_left.add_child(_lbl("2 / 2  ·  OBTÍŽNOST  ·  %s" % String(M["name"]).to_upper(), 22, INK_SOFT, _f_title))
+	_left.add_child(_heading(tr("select.new"), 60))
+	_left.add_child(_lbl(tr("select.diff_heading").format({"pavilion": Terms.pavilion(M["id"])}), 22, INK_SOFT, _f_title))
 	for i in ND.DIFFS.size():
 		var d: Dictionary = ND.DIFFS[i]
 		var di := i
-		_left.add_child(_choice(d["name"], "%d skutečných podezřelých  ·  odhad %s" % [int(d["people"]), d["est"]], i == sel_diff, LEVEL_COLORS[i], func() -> void:
+		_left.add_child(_choice(Terms.difficulty(i), tr("select.roster").format({"count": d["people"], "duration": d["est"]}), i == sel_diff, LEVEL_COLORS[i], func() -> void:
 			sel_diff = di
 			show_diffs()))
 	var D: Dictionary = ND.DIFFS[sel_diff]
-	_right.add_child(_lbl(String(D["name"]).to_upper(), 50, LEVEL_COLORS[sel_diff], _f_title))
-	_right.add_child(_typed(D["rules"], 20))
+	_right.add_child(_lbl(Terms.difficulty(sel_diff).to_upper(), 50, LEVEL_COLORS[sel_diff], _f_title))
+	_right.add_child(_typed(Terms.difficulty(sel_diff, "rules"), 20))
 	var facts := GridContainer.new()
 	facts.columns = 2
 	facts.add_theme_constant_override("h_separation", 26)
-	for row: Array in [["Podezřelí ve spisu", str(D["people"])], ["Čas činu", "úředně doložený" if D["time"] == "exact" else "jen čas nálezu"],
-			["Místo činu", "shodné s místem nálezu" if not D["place_split"] else "může se lišit od nálezu"], ["Odhad délky (orientačně)", D["est"]]]:
+	for row: Array in [[tr("select.suspects"), str(D["people"])], [tr("select.time"), tr("select.known") if D["time"] == "exact" else tr("select.found")],
+			[tr("select.place"), tr("select.same") if not D["place_split"] else tr("select.different")], [tr("select.duration"), D["est"]]]:
 		facts.add_child(_lbl(row[0], 20, INK_SOFT, _f_italic))
 		facts.add_child(_lbl(row[1], 22, INK, _f_title))
 	_right.add_child(facts)
-	_right.add_child(_para("Vše jde vyřešit se základním vybavením. Případ, oběť a stopy uvidíš až po vstupu do mapy.", 18, INK_SOFT))
+	_right.add_child(_para(tr("select.note"), 18, INK_SOFT))
 	_right.add_child(_rule())
-	for opt: Array in [["Titulky se zdrojem a text zvuků", GameState.subtitles, func(v: bool) -> void: GameState.subtitles = v],
-			["Větší písmo", GameState.text_large, func(v: bool) -> void: GameState.text_large = v]]:
+	for opt: Array in [[tr("select.captions"), GameState.subtitles, func(v: bool) -> void: GameState.subtitles = v],
+			[tr("select.large"), GameState.text_large, func(v: bool) -> void: GameState.text_large = v]]:
 		var cb := CheckBox.new()
 		cb.text = opt[0]
 		cb.button_pressed = opt[1]
@@ -238,10 +240,10 @@ func show_diffs() -> void:
 		_right.add_child(cb)
 	var bh := HBoxContainer.new()
 	bh.add_theme_constant_override("separation", 14)
-	var back := _ink_button("◀ Zpět na mapy", 22)
+	var back := _ink_button(tr("select.back_maps"), 22)
 	back.pressed.connect(show_maps)
 	bh.add_child(back)
-	var go := _big_button("VSTOUPIT DO NEMOCNICE", RED)
+	var go := _big_button(tr("select.enter"), RED)
 	go.pressed.connect(_enter_new)
 	bh.add_child(go)
 	_right.add_child(bh)
@@ -253,8 +255,10 @@ func _profile_card() -> Control:
 	var p := Career.load_profile()
 	var xp := int(p["xp"])
 	var nx := Career.next_at(xp)
-	var t := "Kariéra: %s · %d zkušeností%s · přehrávač: %s" % [Career.level_name(xp), xp, ("" if nx < 0 else " (další úroveň %d)" % nx),
-		"vylepšený" if int(p["equipment"].get("prehravac", 1)) >= 2 else "základní"]
+	var rank := tr("career.rank.%d" % Career.level_of(xp))
+	var player := tr("career.player.upgraded") if int(p["equipment"].get("prehravac", 1)) >= 2 else tr("career.player.standard")
+	var values := {"rank": rank, "xp": xp, "next": nx, "player": player}
+	var t := tr("career.summary.top" if nx < 0 else "career.summary").format(values)
 	return _para(t, 17, INK_SOFT)
 
 
@@ -273,7 +277,7 @@ func _enter_new() -> void:
 	CaseSession.gen_log = last_gen_log
 	if c.is_empty():
 		_busy = false
-		_right.add_child(_para("Spis se nepodařilo sestavit.", 18, RED))
+		_right.add_child(_para(tr("select.failure"), 18, RED))
 		return
 	NG.push_history(c)
 	_enter(c)
@@ -281,7 +285,7 @@ func _enter_new() -> void:
 
 func show_difficulty_legacy() -> void:
 	_clear()
-	_left.add_child(_heading("NOVÝ PŘÍPAD", 64))
+	_left.add_child(_heading(tr("select.new"), 64))
 	for i in CaseLibrary.LEVELS.size():
 		_left.add_child(_level_card(i))
 	var lv: Dictionary = CaseLibrary.LEVELS[_level]
@@ -311,14 +315,14 @@ func show_difficulty_legacy() -> void:
 	facts.columns = 2
 	facts.add_theme_constant_override("h_separation", 26)
 	facts.add_theme_constant_override("v_separation", 4)
-	for row: Array in [["Podezřelí", str(lv["suspects"])], ["Místnosti s vyšetřováním", str(lv["rooms"])], ["Zavádějící linie", str(lv["decoys"])], ["Odhad délky (orientačně)", lv["time"]]]:
+	for row: Array in [["Podezřelí", str(lv["suspects"])], ["Místnosti s vyšetřováním", str(lv["rooms"])], ["Zavádějící linie", str(lv["decoys"])], [tr("select.duration"), lv["time"]]]:
 		facts.add_child(_lbl(row[0], 22, INK_SOFT, _f_italic))
 		facts.add_child(_lbl(row[1], 26, INK, _f_title))
 	_right.add_child(facts)
 	_right.add_child(_rule())
 	_right.add_child(_lbl("PŘÍSTUPNOST", 22, INK, _f_title))
 	for opt: Array in [["Titulky se zdrojem", GameState.subtitles, func(v: bool) -> void: GameState.subtitles = v],
-			["Větší písmo", GameState.text_large, func(v: bool) -> void: GameState.text_large = v],
+			[tr("select.large"), GameState.text_large, func(v: bool) -> void: GameState.text_large = v],
 			["Klidný režim (méně blikání a lekaček)", GameState.calm_motion, func(v: bool) -> void:
 				GameState.calm_motion = v
 				GameState.horror = 0 if v else 1]]:
@@ -335,7 +339,7 @@ func show_difficulty_legacy() -> void:
 	var ok := _big_button("PŘEVZÍT SPIS", LEVEL_COLORS[_level])
 	ok.pressed.connect(_confirm_level)
 	bh.add_child(ok)
-	var back := _ink_button("Zpět", 24)
+	var back := _ink_button(tr("select.back"), 24)
 	back.pressed.connect(_close)
 	bh.add_child(back)
 	_right.add_child(bh)
@@ -445,11 +449,11 @@ func show_briefing(c: Dictionary) -> void:
 	var play := _ink_button("▶  Přehrát hlášení", 22)
 	play.pressed.connect(func() -> void: _play_report(c))
 	bh.add_child(play)
-	var back := _ink_button("Zpět", 22)
+	var back := _ink_button(tr("select.back"), 22)
 	back.pressed.connect(show_difficulty)
 	bh.add_child(back)
 	_right.add_child(bh)
-	var go := _big_button("VSTOUPIT DO NEMOCNICE", RED)
+	var go := _big_button(tr("select.enter"), RED)
 	go.pressed.connect(func() -> void:
 		if _busy:
 			return
@@ -487,63 +491,63 @@ func _enter(c: Dictionary) -> void:
 # ------------------------------------------------------------ archiv
 func show_archive() -> void:
 	_clear()
-	_left.add_child(_heading("ARCHIV SPISŮ", 60))
+	_left.add_child(_heading(tr("archive.heading"), 60))
 	var a := CaseSession.archive()
 	if a.is_empty():
-		_left.add_child(_hand("Archiv je zatím prázdný.", 28, INK_BLUE))
+		_left.add_child(_hand(tr("archive.empty"), 28, INK_BLUE))
 	for x: Dictionary in a:
 		var box := VBoxContainer.new()
-		var lvn: String = CaseLibrary.LEVELS[int(x.get("level", 0))]["name"]
+		var lvn := Terms.difficulty(int(x.get("level", 0)))
 		var head := HBoxContainer.new()
 		var ttl := String(x["title"]).to_upper()
 		if int(x.get("attempt_no", 0)) > 1:
-			ttl += "  · POKUS %d" % int(x["attempt_no"])
+			ttl += tr("archive.attempt").format({"number": x.attempt_no})
 		var tl := _lbl(ttl, 28, INK, _f_title)
 		tl.clip_text = true
 		tl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tl.custom_minimum_size.x = 120
 		head.add_child(tl)
-		head.add_child(_lbl(String(x["status"]).to_upper(), 20, Color("#1e5a3c") if x["status"] == "uzavřený" else RED, _f_title))
+		head.add_child(_lbl(tr("archive.closed") if x.status == "uzavřený" else tr("archive.in_progress"), 20, Color("#1e5a3c") if x["status"] == "uzavřený" else RED, _f_title))
 		box.add_child(head)
-		box.add_child(_lbl("%s  ·  %s  ·  podkladů %d  ·  %s" % [x["code"], lvn, int(x.get("found", 0)), String(x.get("date", "")).left(16).replace("T", " ")], 18, INK_SOFT, _f_type))
+		box.add_child(_lbl(tr("archive.summary").format({"code": x.code, "difficulty": lvn, "count": x.get("found", 0), "date": String(x.get("date", "")).left(16).replace("T", " ")}), 18, INK_SOFT, _f_type))
 		var res: Dictionary = x.get("result", {})
 		if not res.is_empty():
-			box.add_child(_lbl("Protokol: doloženo %d ze 4 odpovědí" % int(res.get("ok", 0)), 20, Color("#1e5a3c") if int(res.get("ok", 0)) == 4 else RED, _f_type))
+			box.add_child(_lbl(tr("archive.supported").format({"count": res.get("ok", 0), "total": res.get("of", 4)}), 20, Color("#1e5a3c") if int(res.get("ok", 0)) == int(res.get("of", 4)) else RED, _f_type))
 		elif x["status"] == "uzavřený":
-			box.add_child(_lbl("Uzavřeno ve starší verzi hry – podrobný protokol se tehdy neukládal.", 18, INK_SOFT, _f_italic))
+			box.add_child(_lbl(tr("archive.old"), 18, INK_SOFT, _f_italic))
 		for n: String in x.get("notes", []):
 			box.add_child(_hand("„%s“" % n, 22, INK_BLUE))
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 10)
 		if x["status"] == "rozpracovaný" and not (x.get("save", {}) as Dictionary).is_empty():
-			var b := _ink_button("Pokračovat", 20)
+			var b := _ink_button(tr("archive.resume"), 20)
 			b.pressed.connect(func() -> void:
 				CaseSession.shelve_current()
 				CaseSession.pending_save = x["save"]
 				GameState.change_scene("res://scenes/case_game.tscn"))
 			row.add_child(b)
 		if not res.is_empty():
-			var vb := _ink_button("Zobrazit výsledek", 20)
+			var vb := _ink_button(tr("archive.result"), 20)
 			vb.pressed.connect(func() -> void: _show_result(x))
 			row.add_child(vb)
-		var r := _ink_button("Hrát znovu (nový pokus)", 20)
+		var r := _ink_button(tr("archive.replay"), 20)
 		r.pressed.connect(func() -> void: _open_code(x["code"]))
 		row.add_child(r)
 		box.add_child(row)
 		box.add_child(_rule())
 		_left.add_child(box)
-	_right.add_child(_heading("OTEVŘÍT PODLE KÓDU", 44))
-	_right.add_child(_para("Každý spis má kód. Stejný kód vždy otevře stejný případ – i na jiném počítači.", 20, INK_SOFT))
+	_right.add_child(_heading(tr("archive.open"), 44))
+	_right.add_child(_para(tr("archive.explain"), 20, INK_SOFT))
 	var le := LineEdit.new()
-	le.placeholder_text = "např. S23-ABCDE-F"
+	le.placeholder_text = tr("archive.example")
 	le.add_theme_font_override("font", _f_type)
 	le.add_theme_font_size_override("font_size", _sz(28))
 	_right.add_child(le)
-	var ob := _ink_button("Otevřít spis", 24)
+	var ob := _ink_button(tr("archive.button"), 24)
 	ob.pressed.connect(func() -> void: _open_code(le.text))
 	_right.add_child(ob)
-	var back := _ink_button("Zpět", 24)
+	var back := _ink_button(tr("select.back"), 24)
 	back.pressed.connect(_close)
 	_right.add_child(back)
 
@@ -561,21 +565,21 @@ func _open_code(code: String) -> void:
 	if NG.is_code(code):
 		var nc := NG.from_code(code)
 		if nc.is_empty() or nc.has("error"):
-			_right.add_child(_hand(nc.get("error", "Neplatný kód spisu."), 24, RED))
+			_right.add_child(_hand(tr("archive.rules_error") if String(nc.get("error", "")).begins_with("Kód patří verzi") else tr("archive.invalid"), 24, RED))
 			return
 		_clear()
-		_left.add_child(_heading("SPIS %s" % nc["code"], 54))
-		_left.add_child(_typed("%s · %s · %d podezřelých. Obsah spisu uvidíš až po vstupu do mapy." % [nc["pav_name"], ND.DIFFS[int(nc["diff"])]["name"], (nc["persons"] as Array).size()], 22))
-		var go := _big_button("VSTOUPIT DO NEMOCNICE", RED)
+		_left.add_child(_heading(tr("archive.case").format({"code": nc.code}), 54))
+		_left.add_child(_typed(tr("archive.enter").format({"pavilion": Terms.pavilion(nc.pavilion), "difficulty": Terms.difficulty(nc.diff), "count": nc.persons.size()}), 22))
+		var go := _big_button(tr("select.enter"), RED)
 		go.pressed.connect(func() -> void: _enter(nc))
 		_right.add_child(go)
-		var back := _ink_button("Zpět", 22)
+		var back := _ink_button(tr("select.back"), 22)
 		back.pressed.connect(show_archive)
 		_right.add_child(back)
 		return
 	var c := G.from_code(code)
 	if c.is_empty() or c.has("error"):
-		_right.add_child(_hand(c.get("error", "Neplatný kód spisu."), 24, RED))
+		_right.add_child(_hand(tr("archive.rules_error") if String(c.get("error", "")).begins_with("Kód patří verzi") else tr("archive.invalid"), 24, RED))
 		return
 	show_briefing(c)
 

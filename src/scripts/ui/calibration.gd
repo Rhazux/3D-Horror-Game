@@ -26,10 +26,10 @@ func _ready() -> void:
 	vb.offset_bottom = 230
 	vb.add_theme_constant_override("separation", 22)
 	_root.add_child(vb)
-	var t := UITheme.title_label("NASTAVENÍ JASU", 46)
+	var t := UITheme.title_label(tr("brightness.heading"), 46)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(t)
-	var info := UITheme.label("Posuň jas tak, aby byl LEVÝ symbol neviditelný\na PROSTŘEDNÍ jen sotva vidět.", 20, UITheme.TEXT_DIM)
+	var info := UITheme.label(tr("brightness.instruction"), 20, UITheme.TEXT_DIM)
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(info)
 	var hb := HBoxContainer.new()
@@ -54,7 +54,7 @@ func _ready() -> void:
 		_refresh())
 	vb.add_child(s)
 	var c := CenterContainer.new()
-	c.add_child(UITheme.button("Pokračovat", _finish))
+	c.add_child(UITheme.button(tr("menu.continue"), _finish))
 	vb.add_child(c)
 	_refresh()
 

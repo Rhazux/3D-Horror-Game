@@ -224,12 +224,12 @@ func _build_ui() -> void:
 	var title_box := Control.new()
 	title_box.custom_minimum_size = Vector2(700, 236)
 	col.add_child(title_box)
-	_title_shadow = UITheme.title_label("ODLOŽENÉ\nSPISY", 108, Color(0.8, 0.1, 0.08, 0.7))
+	_title_shadow = UITheme.title_label(tr("menu.title"), 108, Color(0.8, 0.1, 0.08, 0.7))
 	_title_shadow.add_theme_constant_override("line_spacing", -44)
 	_title_shadow.add_theme_font_size_override("font_size", 96)
 	_title_shadow.visible = false
 	title_box.add_child(_title_shadow)
-	_title = UITheme.title_label("ODLOŽENÉ\nSPISY", 108, Color(0.86, 0.86, 0.82))
+	_title = UITheme.title_label(tr("menu.title"), 108, Color(0.86, 0.86, 0.82))
 	_title.add_theme_constant_override("line_spacing", -44)
 	_title.add_theme_font_size_override("font_size", 96)
 	title_box.add_child(_title)
@@ -246,15 +246,15 @@ func _build_ui() -> void:
 	col.add_child(_menu)
 	var save := preload("res://scripts/cases/case_file.gd").load_save()
 	if not save.is_empty():
-		_menu.add_child(UITheme.button("Pokračovat", func() -> void:
+		_menu.add_child(UITheme.button(tr("menu.continue"), func() -> void:
 			CaseSession.pending_save = save
 			_start_scene("res://scenes/case_game.tscn")))
-	_menu.add_child(UITheme.button("Nový případ", _open_cases.bind("new")))
-	_menu.add_child(UITheme.button("Archiv spisů", _open_cases.bind("archive")))
-	_menu.add_child(UITheme.button("Nastavení", func() -> void: _show_side(SettingsPanel.new())))
-	_menu.add_child(UITheme.button("Jas", func() -> void: add_child(CalibrationScreen.new())))
-	_menu.add_child(UITheme.button("Autoři", func() -> void: _show_side(_credits_panel())))
-	_menu.add_child(UITheme.button("Ukončit", func() -> void: get_tree().quit()))
+	_menu.add_child(UITheme.button(tr("menu.new"), _open_cases.bind("new")))
+	_menu.add_child(UITheme.button(tr("menu.archive"), _open_cases.bind("archive")))
+	_menu.add_child(UITheme.button(tr("menu.settings"), func() -> void: _show_side(SettingsPanel.new())))
+	_menu.add_child(UITheme.button(tr("menu.brightness"), func() -> void: add_child(CalibrationScreen.new())))
+	_menu.add_child(UITheme.button(tr("menu.credits"), func() -> void: _show_side(_credits_panel())))
+	_menu.add_child(UITheme.button(tr("menu.quit"), func() -> void: get_tree().quit()))
 	for b in _menu.get_children():
 		if b is Button:
 			b.add_theme_font_size_override("font_size", 30)
@@ -283,10 +283,10 @@ func _show_side(content: Control) -> void:
 func _credits_panel() -> Control:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
-	vb.add_child(UITheme.title_label("AUTOŘI", 40))
-	for line: Array in [["Hra, design, programování", "Daniel Verner"], ["3D modely", "Blender (skript hospital_props.py)"],
-			["Textury, zvuky a hudba", "vlastní procedurální tvorba"], ["Engine", "Godot Engine (MIT)"],
-			["Fonty", "Liberation Sans, Mono a Narrow"], ["Škola", "VOŠ, SPŠ a SOŠ Varnsdorf, předmět PHR"]]:
+	vb.add_child(UITheme.title_label(tr("menu.credits.heading"), 40))
+	for line: Array in [[tr("menu.credits.design"), "Daniel Verner"], [tr("menu.credits.models"), tr("menu.credits.model_source")],
+			[tr("menu.credits.sound"), tr("menu.credits.original")], ["Engine", "Godot Engine (MIT)"],
+			[tr("menu.credits.fonts"), tr("menu.credits.faces")], [tr("menu.credits.school"), tr("menu.credits.school_name")]]:
 		var h := UITheme.label(line[0], 15, UITheme.TEXT_DIM)
 		vb.add_child(h)
 		var v := UITheme.label(line[1], 21)

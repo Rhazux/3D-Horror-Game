@@ -30,7 +30,7 @@ def form(name, title, label, rows, stamp, tint):
     d.rectangle((24, 29, 41, 46), fill=ink)
     d.rectangle((30, 32, 34, 43), fill=tint)
     d.rectangle((26, 36, 38, 39), fill=tint)
-    d.text((53, 26), "NEMOCNICE SV. ANNY", font=font(18, bold=True), fill=ink)
+    d.text((53, 26), "ST. ANNE’S HOSPITAL", font=font(18, bold=True), fill=ink)
     d.text((25, 62), label, font=font(14, mono=True), fill=fine)
     d.line((24, 89, 424, 89), fill=ink, width=3)
     d.text((24, 106), title, font=font(33, bold=True), fill=ink)
@@ -45,36 +45,36 @@ def form(name, title, label, rows, stamp, tint):
     s.text((106, 28), stamp, font=font(21, bold=True), anchor="mm", fill=(124, 53, 43, 205))
     seal = seal.rotate(8, resample=Image.Resampling.BICUBIC, expand=True)
     image.paste(seal, (196, 476), seal)
-    d.text((24, 579), "13 / XI      ODD. A – B", font=font(14, mono=True), fill=fine)
+    d.text((24, 579), "13 / XI      WARDS A – B", font=font(14, mono=True), fill=fine)
     image.save(OUT / (name + ".png"), optimize=True)
 
 
-form("transfer", "Převozní lístek", "DOPRAVNÍ SLUŽBA   /   061", [
-    ("Pacient", "Josef Novák"), ("Z oddělení", "Interna  /  lůžko 104"),
-    ("Čas převozu", "03.10"), ("Potvrdil", "E. M.")], "PŘEVZATO", (221, 217, 192))
-form("carbon", "Průpis", "KANCELÁŘ PRIMÁŘE   /   061", [
-    ("Předmět", "Převozní lístek"), ("Lůžko", "104"), ("Čas", "03.10"),
-    ("Poznámka na rubu", "předat na recepci")], "KOPIE", (191, 204, 194))
-form("statement", "Svědecká výpověď", "KARTOTÉKA   /   B 17", [
-    ("Svědek", "Josef Novák"), ("Povolání", "vrátný, ve výslužbě"),
-    ("Příloha", "původní rozpis služby"), ("Adresát", "vyšetřovací komise")], "B / 17", (221, 209, 178))
-form("ledger", "Provozní záznam", "ÚSTŘEDNA   /   AUTOMATICKÝ VÝPIS", [
-    ("Období", "noční směna 12.–13. XI"), ("Zdroj", "místní ústředna"),
-    ("Kanály", "op. sál / strojovna"), ("Čas záznamu", "03.17")], "ARCHIV", (209, 219, 203))
+form("transfer", "Patient transfer slip", "TRANSPORT SERVICE   /   061", [
+    ("Patient", "Josef Novák"), ("From ward", "Internal medicine / bed 104"),
+    ("Time of transfer", "03:10"), ("Confirmed by", "E. M.")], "RECEIVED", (221, 217, 192))
+form("carbon", "Carbon copy", "HEAD OF DEPARTMENT   /   061", [
+    ("Subject", "Patient transfer slip"), ("Bed", "104"), ("Time", "03:10"),
+    ("Note on reverse", "deliver to reception")], "COPY", (191, 204, 194))
+form("statement", "Witness statement", "RECORDS OFFICE   /   B 17", [
+    ("Witness", "Josef Novák"), ("Occupation", "retired porter"),
+    ("Attachment", "original duty rota"), ("Recipient", "investigation panel")], "B / 17", (221, 209, 178))
+form("ledger", "Operations log", "SWITCHBOARD   /   AUTOMATIC LOG", [
+    ("Period", "night shift, 12–13 Nov"), ("Source", "local switchboard"),
+    ("Channels", "theatre / plant room"), ("Time logged", "03:17")], "ARCHIVE", (209, 219, 203))
 
 screen = Image.new("RGB", (384, 232), (17, 38, 34))
 d = ImageDraw.Draw(screen)
 for y in range(0, 232, 4):
     d.line((0, y, 384, y), fill=(19, 46, 39))
 mint = (159, 218, 174)
-d.text((14, 12), "SV. ANNA   /   LAB", fill=mint, font=font(21, mono=True))
+d.text((14, 12), "ST. ANNE’S   /   LAB", fill=mint, font=font(21, mono=True))
 d.line((14, 47, 370, 47), fill=(72, 129, 101))
-d.text((14, 61), "ARCHIV", fill=mint, font=font(51, bold=True))
-d.text((16, 127), "OSOBNÍ PROFILY", fill=mint, font=font(19, mono=True))
+d.text((14, 61), "ARCHIVE", fill=mint, font=font(51, bold=True))
+d.text((16, 127), "STAFF PROFILES", fill=mint, font=font(19, mono=True))
 for i in range(44):
     x = 15 + i * 8
     d.line((x, 185, x, 185 - int(7 + 23 * abs(math.sin(i * .64) * math.cos(i * .33)))) , fill=(100, 173, 132), width=3)
-d.text((15, 201), "REGISTR  /  STANICE A-04", fill=mint, font=font(13, mono=True))
+d.text((15, 201), "REGISTER  /  STATION A-04", fill=mint, font=font(13, mono=True))
 screen.save(OUT / "terminal.png", optimize=True)
 
 # Otisk na laku. Nepravidelný okraj zůstává čitelný i bez systému Decal.

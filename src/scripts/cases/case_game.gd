@@ -35,6 +35,8 @@ var _t_scene := 0   # ms od startu scény (měření načítání)
 var _t_ready := 0
 
 
+const Brief := preload("res://scripts/cases/case_brief.gd")
+
 func _ready() -> void:
 	_t_scene = Time.get_ticks_msec()
 	GameState.reset_run()
@@ -167,16 +169,16 @@ func _ready() -> void:
 				await loading.tree_exited   # desky až po doznění načítací obrazovky
 			_intro.open(file)
 		else:
-			hud.show_title(file.c["title"].to_upper(), "Návrat k rozpracovanému spisu")
-			GameState.set_objective(file.c["open"])
+			hud.show_title(String(Brief.view(file.c).title).to_upper(), tr("brief.saved"))
+			GameState.set_objective(Brief.view(file.c).open)
 	elif save.is_empty():
 		hud.show_title(file.c["title"].to_upper(), "%s   /   %s   /   spis %s" % [lv["name"], file.c["room_names"]["R"], file.c["code"]])
 		GameState.set_objective(file.c["first_task"] if int(file.c["level"]) <= 1 else file.c["open"])
 		GameState.show_message("Stojíš ve služebním vestibulu. Cedule ukazuje do místnosti „%s“. Zápisník otevřeš klávesou J." % file.c["room_names"]["R"], 7.0)
 		_autosave()
 	else:
-		hud.show_title(file.c["title"].to_upper(), "Návrat k rozpracovanému spisu")
-		GameState.set_objective(file.c["open"])
+		hud.show_title(String(Brief.view(file.c).title).to_upper(), tr("brief.saved"))
+		GameState.set_objective(Brief.view(file.c).open)
 	_on_case_changed()
 	if "--benchmark" in OS.get_cmdline_user_args():
 		_benchmark()
@@ -396,10 +398,10 @@ func _exit_point() -> void:
 func _on_intro_taken() -> void:
 	file.intro_seen = true
 	_resume()
-	var D: String = DiffName.get(int(file.c["diff"]), "")
-	hud.show_title(file.c["title"].to_upper(), "%s   /   %s   /   spis %s" % [file.c["pav_name"], D, file.c["code"]])
-	GameState.set_objective(file.c["open"])
-	GameState.show_message("Spis máš v deníku (J). Začni u místa nálezu – „%s“ – a u soupisu na vrátnici." % file.room_name(file.c["find_place"]), 8.0)
+	var brief := Brief.view(file.c)
+	hud.show_title(brief.title.to_upper(), tr("brief.enter").format({"pavilion": brief.pav_name, "difficulty": Brief.Terms.difficulty(brief.diff), "code": brief.code}))
+	GameState.set_objective(brief.open)
+	GameState.show_message(tr("brief.task_hud").format({"task": brief.first_task}), 8.0)
 	_autosave()
 
 
@@ -482,7 +484,7 @@ func _on_used(id: String) -> void:
 		if OS.is_debug_build():
 			print_verbose("Stopa %s nepoužita: ovládání %s, pauza %s, sedí %s" % [id, player.controls_enabled, get_tree().paused, _seated])
 		return
-	var e: Dictionary = file.ev(id)
+	var e: Dictionary = file.display_ev(id)
 	var node = level.evidence_nodes[id]
 	match String(e["kind"]):
 		"terminal":
@@ -490,23 +492,23 @@ func _on_used(id: String) -> void:
 			_open("terminal")
 		"phone":
 			GameState.play_3d("phone_ring", node.global_position, -16.0, 1.3)
-			_caption_show("Služební linka", "Spojení s archivem pamětníků navázáno.")
+			_caption_show(tr("phone.name"), tr("phone.connected"))
 			_open("phone")
 		"seat":
 			_sit(id)
 		"print":
 			if file.collect(id, e["room"], GameState.play_time):
 				node.collected = true
-				GameState.show_message("Otisk %s sejmut z předmětu „%s“ (%s). Stav: nezpracováno – porovnáš ho v laboratoři s nalezenými kartami." % [e.get("code", "O"), e["title"], e.get("spot_label", file.room_name(e["room"]))], 7.0)
+				GameState.show_message(tr("trace.lifted").format({"code": e.get("code", "O"), "object": e.title, "place": e.get("spot_label", Brief.Terms.room(file.c, e.room))}), 7.0)
 				_autosave()
 			_open("journal", id)
 		"sample":
 			if file.is_new() and file.collect(id, e["room"], GameState.play_time):
 				node.collected = true
-				GameState.show_message("Vzorek %s odebrán: %s. Stav: nezpracováno – porovnáš ho v laboratoři." % [e.get("code", "K"), e.get("spot_label", file.room_name(e["room"]))], 7.0)
+				GameState.show_message(tr("trace.taken").format({"code": e.get("code", "K"), "place": e.get("spot_label", Brief.Terms.room(file.c, e.room))}), 7.0)
 				_autosave()
 			elif file.is_new():
-				GameState.show_message("Odtud už vzorek máš.", 3.0)
+				GameState.show_message(tr("trace.already"), 3.0)
 			elif file.collect(id, e["room"], GameState.play_time):
 				node.collected = true
 				GameState.show_message("Vzorek %s je zapečetěný a popsaný: místo nálezu – %s. Porovnáš ho na laboratorním terminálu." % [e.get("code", "A"), file.room_name(e["room"])], 6.0)

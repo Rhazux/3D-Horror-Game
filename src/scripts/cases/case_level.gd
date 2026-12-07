@@ -13,6 +13,8 @@ const BACK := 0.13              # odstup zadní strany nábytku od osy zdi
 const DOOR_SWING := 90.0        # otevřené křídlo stojí kolmo ke zdi; jeho místo se počítá do průchodnosti
 
 var case_data: Dictionary
+const Terms := preload("res://scripts/cases/case_terms.gd")
+
 var room_rects := {}            # role -> Rect2 (x, z)
 var room_doors := {}            # role -> Array[Vector3] (středy dveří u podlahy)
 var evidence_nodes := {}        # id evidence -> CaseEvidence
@@ -57,7 +59,7 @@ func room_name_at(p: Vector3) -> String:
 	for r: String in room_rects:
 		var rect: Rect2 = room_rects[r]
 		if rect.has_point(Vector2(p.x, p.z)):
-			return case_data["room_names"][r]
+			return Terms.room(case_data, r)
 	return ""
 
 
@@ -237,13 +239,12 @@ func _case_doors() -> void:
 		# cedule nad dveřmi z obou stran: název místnosti, do které dveře vedou
 		var neg: String = rec[3]
 		var pos: String = rec[4]
-		var names: Dictionary = case_data["room_names"]
 		if along_x:
-			Geo.sign_plate(self, String(names[pos]).to_upper(), dp + Vector3(0, 2.58, -0.115), 180, 1.5, 0.2)
-			Geo.sign_plate(self, String(names[neg]).to_upper(), dp + Vector3(0, 2.58, 0.115), 0, 1.5, 0.2)
+			Geo.sign_plate(self, Terms.room(case_data, pos).to_upper(), dp + Vector3(0, 2.58, -0.115), 180, 1.5, 0.2)
+			Geo.sign_plate(self, Terms.room(case_data, neg).to_upper(), dp + Vector3(0, 2.58, 0.115), 0, 1.5, 0.2)
 		else:
-			Geo.sign_plate(self, String(names[pos]).to_upper(), dp + Vector3(-0.115, 2.58, 0), -90, 1.5, 0.2)
-			Geo.sign_plate(self, String(names[neg]).to_upper(), dp + Vector3(0.115, 2.58, 0), 90, 1.5, 0.2)
+			Geo.sign_plate(self, Terms.room(case_data, pos).to_upper(), dp + Vector3(-0.115, 2.58, 0), -90, 1.5, 0.2)
+			Geo.sign_plate(self, Terms.room(case_data, neg).to_upper(), dp + Vector3(0.115, 2.58, 0), 90, 1.5, 0.2)
 		if locked:
 			# zámek s kartou nebo klíčem: malá čtečka vedle dveří (z obou stran)
 			for s in [-1.0, 1.0]:
@@ -267,7 +268,7 @@ func _case_doors() -> void:
 	# místo před venkovními dveřmi zůstane volné (nábytek by se prolnul s křídlem)
 	var lp := back - tan * 0.65 + to_r * 0.5
 	_blocked["V"].append(Rect2(lp.x - 1.3, lp.z - 1.3, 2.6, 2.6))
-	Geo.sign_plate(self, "→ " + String(case_data["room_names"]["R"]).to_upper(), door_to_r - to_r * 0.12 + Vector3(0, 1.62, 0) + to_r.cross(Vector3.UP) * 1.75, rad_to_deg(atan2(-to_r.x, -to_r.z)), 1.6, 0.24, Color(0.2, 0.36, 0.42), Color(0.92, 0.92, 0.88), 60)
+	Geo.sign_plate(self, "→ " + Terms.room(case_data, "R").to_upper(), door_to_r - to_r * 0.12 + Vector3(0, 1.62, 0) + to_r.cross(Vector3.UP) * 1.75, rad_to_deg(atan2(-to_r.x, -to_r.z)), 1.6, 0.24, Color(0.2, 0.36, 0.42), Color(0.92, 0.92, 0.88), 60)
 
 
 func _case_windows() -> void:
@@ -960,6 +961,7 @@ func _case_landmarks() -> void:
 					_against_wall(r, "records_shelf", _rng.randi() % 4, _rng.randf_range(0.15, 0.85))
 		"hudba":
 			_choir("O")
+			_chapel_notice("X")
 			for r: String in ["V", "R"]:
 				if _active(r):
 					for t in [0.3, 0.7]:
@@ -995,7 +997,7 @@ func _exhibition(r: String, count: int) -> void:
 			var c := wall_p + right * ((j - 1) * 0.62) + Vector3(0, 1.55, 0)
 			Geo.box(self, Vector3(0.52, 0.42, 0.03), c, Mats.dark_metal(), Vector3(0, rot, 0), false)
 			Geo.box(self, Vector3(0.46, 0.345, 0.006), c + fwd * 0.016, _photo_mat(k * 3 + j), Vector3(0, rot, 0), false)
-		Geo.label(self, "VÝSTAVA · 60 LET PAVILONU", wall_p + Vector3(0, 1.98, 0) + fwd * 0.02, Vector3(0, rot, 0), 44)
+		Geo.label(self, tr("sign.exhibition"), wall_p + Vector3(0, 1.98, 0) + fwd * 0.02, Vector3(0, rot, 0), 44)
 
 
 ## Skleněná přepážka nad recepčním pultem (Prosklená čekárna i Výstavní chodba).
@@ -1007,11 +1009,18 @@ func _glass_partition(r: String) -> void:
 	var fp := _footprint("reception_counter", c, 0.0, 0.0)
 	var z := fp.position.y + fp.size.y - 0.12
 	var w := fp.size.x - 0.2
-	Geo.box(self, Vector3(w, 0.86, 0.012), Vector3(fp.get_center().x, 1.56, z), Mats.glass(), Vector3.ZERO, false)
+	var cx := fp.get_center().x
+	# Two fixed panes flank the shorter central pane above the document slot.
+	for x in [-w / 3.0, w / 3.0]:
+		Geo.box(self, Vector3(w / 3.0 - 0.018, 0.86, 0.012), Vector3(cx + x, 1.56, z), Mats.glass(), Vector3.ZERO, false)
+	Geo.box(self, Vector3(w / 3.0 - 0.018, 0.61, 0.012), Vector3(cx, 1.685, z), Mats.glass(), Vector3.ZERO, false)
+	Geo.box(self, Vector3(w / 3.0, 0.017, 0.023), Vector3(cx, 1.373, z), Mats.chrome(), Vector3.ZERO, false)
+	Geo.box(self, Vector3(0.56, 0.018, 0.31), Vector3(cx, 1.116, z), Mats.dark_metal(), Vector3.ZERO, false)
+	Geo.sign_plate(self, tr("sign.records_slot"), Vector3(cx + w / 3.0, 1.56, z + 0.018), 0.0, 0.60, 0.106)
 	for x in [-w * 0.5, -w / 6.0, w / 6.0, w * 0.5]:
 		Geo.box(self, Vector3(0.04, 0.9, 0.05), Vector3(fp.get_center().x + x, 1.56, z), Mats.chrome())
 	Geo.box(self, Vector3(w + 0.04, 0.05, 0.06), Vector3(fp.get_center().x, 2.0, z), Mats.chrome())
-	Geo.label(self, "PŘÍJEM PACIENTŮ", Vector3(fp.get_center().x, 2.16, z + 0.03), Vector3.ZERO, 52)
+	Geo.label(self, tr("sign.admissions"), Vector3(fp.get_center().x, 2.16, z + 0.03), Vector3.ZERO, 52)
 	landmark_focus = Vector3(fp.get_center().x, 1.3, z)
 	landmark_eye = Vector3(fp.get_center().x + 1.6, 1.65, minf(z + 3.6, rect.end.y - 0.6))
 
@@ -1026,25 +1035,28 @@ func _switchboard(r: String) -> void:
 	var b := Basis(Vector3.UP, deg_to_rad(rot))
 	var fwd := b * Vector3(0, 0, 1)
 	var right := b * Vector3(1, 0, 0)
-	var wood := Mats.wood()
-	Geo.box(self, Vector3(1.6, 0.8, 0.5), pos + Vector3(0, 0.4, 0), wood, Vector3(0, rot, 0))
-	Geo.box(self, Vector3(1.6, 1.2, 0.16), pos - fwd * 0.17 + Vector3(0, 1.4, 0), wood, Vector3(0, rot, 0))
-	var panel := pos - fwd * 0.085 + Vector3(0, 1.4, 0)
-	Geo.box(self, Vector3(1.4, 1.0, 0.01), panel, Mats.dark_metal(), Vector3(0, rot, 0), false)
-	var brass := Mats.solid(Color(0.62, 0.5, 0.25), 0.4, 0.8)
-	for row in 5:
-		for col in 10:
-			var p := panel + right * (-0.6 + col * 0.133) + Vector3(0, -0.36 + row * 0.18, 0) + fwd * 0.01
-			Geo.cyl(self, 0.018, 0.02, p, brass, Vector3(90, rot, 0), 8)
+	Props.spawn(self, "switchboard", pos, rot, false)
+	var patch := Geo.node(self, pos, rot)
+	var cord_materials := [Mats.rubber(), Mats.solid(Color(0.30, 0.095, 0.065), 0.68)]
 	for k in 6:
-		var a := panel + right * _rng.randf_range(-0.6, 0.6) + Vector3(0, _rng.randf_range(-0.36, 0.36), 0) + fwd * 0.03
-		var bpt := pos + fwd * 0.1 + right * _rng.randf_range(-0.7, 0.7) + Vector3(0, 0.81, 0)
-		var mid := (a + bpt) * 0.5
-		var len := a.distance_to(bpt)
-		var m := Geo.cyl(self, 0.006, len, mid, Mats.solid([Color(0.5, 0.1, 0.08), Color(0.1, 0.1, 0.1)][k % 2]), Vector3.ZERO, 5)
-		m.look_at_from_position(mid, bpt, Vector3.UP if absf((bpt - a).normalized().y) < 0.95 else Vector3.RIGHT)
-		m.rotate_object_local(Vector3.RIGHT, PI * 0.5)
-	Geo.label(self, "ÚSTŘEDNA", pos - fwd * 0.09 + Vector3(0, 2.07, 0), Vector3(0, rot, 0), 60)
+		# Use the original three random draws per cord to preserve the room decoration seed.
+		var col := roundi((_rng.randf_range(-0.6, 0.6) + 0.6) / 0.133)
+		var row := roundi((_rng.randf_range(-0.36, 0.36) + 0.36) / 0.18)
+		var socket := Vector3(-0.60 + col * 0.133, 1.04 + row * 0.18, -0.035)
+		var jack := Vector3(_rng.randf_range(-0.7, 0.7), 0.822, 0.10)
+		var cord: Material = cord_materials[k % 2]
+		Geo.cyl(patch, 0.013, 0.065, socket + Vector3(0, 0, 0.015), cord, Vector3(90, 0, 0), 10)
+		var a := socket + Vector3(0, 0, 0.048)
+		var bend := Vector3(a.x, minf(a.y, jack.y) - 0.04, 0.31)
+		var previous := a
+		for step in range(1, 7):
+			var t := step / 6.0
+			var point := a.bezier_interpolate(a + Vector3(0, -0.06, 0.10), bend, jack, t)
+			var direction := point - previous
+			var segment := Geo.cyl(patch, 0.0045, direction.length(), (point + previous) * 0.5, cord, Vector3.ZERO, 7)
+			segment.quaternion = Quaternion(Vector3.UP, direction.normalized())
+			previous = point
+	Geo.label(self, tr("sign.exchange"), pos - fwd * 0.09 + Vector3(0, 2.07, 0), Vector3(0, rot, 0), 60)
 	landmark_focus = pos + Vector3(0, 1.3, 0)
 	landmark_eye = pos + fwd * 3.0 + right * 1.3 + Vector3(0, 1.65, 0)
 	Geo.collider(self, Vector3(1.6, 2.0, 0.5), pos + Vector3(0, 1.0, 0), Vector3(0, rot, 0))
@@ -1091,7 +1103,15 @@ func _handover_window(r: String) -> void:
 	Geo.box(self, Vector3(0.12, 1.0, 0.12), wall + b * Vector3(0.69, 1.45, 0), wm, Vector3(0, rot, 0))
 	Geo.box(self, Vector3(1.4, 0.04, 0.42), pos + Vector3(0, 0.97, 0), Mats.wood(), Vector3(0, rot, 0))
 	Geo.box(self, Vector3(1.26, 0.92, 0.04), wall + Vector3(0, 1.45, 0) - fwd * 0.05, Mats.dark_metal(), Vector3(0, rot, 0), false)
-	Geo.label(self, "VÝDEJ · PŘÍJEM ZÁSILEK", wall + Vector3(0, 2.3, 0) + fwd * 0.07, Vector3(0, rot, 0), 46)
+	var hatch := Geo.node(self, wall, rot)
+	var painted_steel := Mats.pbr("metal_green", 1.2, false, Color(0.60, 0.70, 0.64), 0.76)
+	for i in 12:
+		Geo.box(hatch, Vector3(1.23, 0.055, 0.024), Vector3(0, 1.24 + i * 0.058, -0.02), painted_steel, Vector3(-12, 0, 0), false)
+	for x in [-0.62, 0.62]:
+		Geo.box(hatch, Vector3(0.035, 0.88, 0.047), Vector3(x, 1.48, 0.016), Mats.dark_metal())
+	Geo.box(hatch, Vector3(0.19, 0.029, 0.033), Vector3(0, 1.265, 0.023), Mats.chrome())
+	Geo.sign_plate(hatch, tr("sign.delivery_book"), Vector3(0, 0.69, 0.072), 0.0, 0.87, 0.14)
+	Geo.label(self, tr("sign.goods"), wall + Vector3(0, 2.3, 0) + fwd * 0.07, Vector3(0, rot, 0), 46)
 	landmark_focus = pos + Vector3(0, 1.3, 0)
 	landmark_eye = pos + fwd * 3.2 + b * Vector3(1.4, 0, 0) + Vector3(0, 1.65, 0)
 	Geo.collider(self, Vector3(1.5, 2.5, 0.45), pos + Vector3(0, 1.25, 0), Vector3(0, rot, 0))
@@ -1158,12 +1178,42 @@ func _choir(r: String) -> void:
 		break
 
 
+## A wall-mounted hymn board gives the chapel a landmark even on plans with no space for a dais.
+func _chapel_notice(role: String) -> void:
+	if not _active(role):
+		return
+	var rect: Rect2 = room_rects[role]
+	for side in 4:
+		for fraction in [0.26, 0.74]:
+			var pos := Vector3.ZERO
+			var turn := [0, 180, 90, -90][side] as int
+			if side < 2:
+				pos = Vector3(rect.position.x + rect.size.x * fraction, 0, rect.position.y + 0.16 if side == 0 else rect.end.y - 0.16)
+			else:
+				pos = Vector3(rect.position.x + 0.16 if side == 2 else rect.end.x - 0.16, 0, rect.position.y + rect.size.y * fraction)
+			var footprint := Rect2(Vector2(pos.x, pos.z) - Vector2(0.35, 0.07) if side < 2 else Vector2(pos.x, pos.z) - Vector2(0.07, 0.35), Vector2(0.7, 0.14) if side < 2 else Vector2(0.14, 0.7))
+			if not _free_wall(role, footprint) or _window_hit(role, footprint, 0.12):
+				continue
+			var board := Geo.node(self, pos, turn)
+			Geo.box(board, Vector3(0.68, 0.86, 0.046), Vector3(0, 1.83, 0), Mats.wood())
+			Geo.box(board, Vector3(0.61, 0.79, 0.008), Vector3(0, 1.83, 0.025), Mats.dark_metal())
+			Geo.label(board, tr("sign.hymns"), Vector3(0, 2.11, 0.034), Vector3.ZERO, 36, 0.0014, Color.BEIGE)
+			for i in 3:
+				var h := 1.94 - i * 0.17
+				Geo.box(board, Vector3(0.47, 0.014, 0.015), Vector3(0, h - 0.069, 0.034), Mats.wood())
+				Geo.label(board, ["126", "38", "214"][i], Vector3(0, h, 0.036), Vector3.ZERO, 40, 0.002, Color.BEIGE)
+			if not landmark_eye.is_finite():
+				landmark_eye = board.to_global(Vector3(0.52, 1.65, 2.35))
+				landmark_focus = board.to_global(Vector3(0, 1.83, 0))
+			return
+
+
 # ================================================================ stopy
 func _case_evidence() -> void:
 	for e: Dictionary in case_data["evidence"]:
 		var role: String = e["room"]
 		var node := Evidence.new()
-		node.configure(e)
+		node.configure(preload("res://scripts/cases/evidence_text.gd").view(case_data, e))
 		match String(e["kind"]):
 			"terminal":
 				var t := _wall_spot(role, 0.69, 0.49)

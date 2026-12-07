@@ -262,7 +262,7 @@ func _play_new(c: Dictionary) -> void:
 				_fail("v laboratoři chybí stopa %s (tlačítka: %s, záložka %s)" % [e.get("code", ""), str(desk.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.is_visible_in_tree()).map(func(b: Button) -> String: return b.text)), desk._tab])
 				continue
 			if not f.processed.has(e["id"]):
-				await _click(desk, "ZPRACOVAT STOPU")
+				await _click(desk, "Process Trace")
 			if not f.processed.has(e["id"]):
 				_fail("stopu %s nešlo zpracovat kliknutím" % e.get("code", ""))
 			var n_cmp := 0
@@ -270,7 +270,7 @@ func _play_new(c: Dictionary) -> void:
 			for i in 40:
 				await get_tree().process_frame
 				await get_tree().process_frame
-				var bs: Array = desk.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "POROVNAT" and b.is_visible_in_tree())
+				var bs: Array = desk.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Compare" and b.is_visible_in_tree())
 				if i >= bs.size():
 					break
 				var b: Button = bs[i]
@@ -285,7 +285,7 @@ func _play_new(c: Dictionary) -> void:
 				await _click_button(b)
 				if f.lab_results.size() == nres:
 					n_direct += 1
-					var bs2: Array = desk.find_children("*", "Button", true, false).filter(func(x: Button) -> bool: return x.text == "POROVNAT" and x.is_visible_in_tree())
+					var bs2: Array = desk.find_children("*", "Button", true, false).filter(func(x: Button) -> bool: return x.text == "Compare" and x.is_visible_in_tree())
 					if i < bs2.size():
 						(bs2[i] as Button).pressed.emit()   # mimo viditelnou část posuvníku – [přímo]
 				n_cmp += 1
@@ -295,7 +295,7 @@ func _play_new(c: Dictionary) -> void:
 			var shody: Array = res.filter(func(x: Dictionary) -> bool: return x["result"] == "shoda").map(func(x: Dictionary) -> String: return (_pname(c, x["pid"]) if x["pid"] != "victim" else "oběť"))
 			_say("  laboratoř %s: %d porovnání (kliknutím %d, [přímo] %d), shoda: %s" % [e.get("code", ""), res.size(), n_cmp - n_direct, n_direct, ", ".join(shody) if not shody.is_empty() else "žádná"])
 		_track(f, "laboratoř")
-		if await _click(desk, "OTEVŘÍT OBA"):
+		if await _click(desk, "Open Both Records"):
 			_say("  laboratoř → deník: otevřeny oba podklady vedle sebe (%s)" % str(desk._pair))
 			if desk._pair.size() != 2:
 				_fail("OTEVŘÍT OBA PODKLADY neotevřelo stopu a referenční kartu")
@@ -304,36 +304,37 @@ func _play_new(c: Dictionary) -> void:
 	await _press("journal")
 	await get_tree().create_timer(0.3).timeout
 	var dk = game.desk
-	await _click(dk, "PODEZŘELÍ")
+	await _click(dk, "People")
 	var cul: String = c["truth"]["person"]
 	var persons: Array = c["persons"]
 	var victim_out: String = persons[0]["id"] if persons[0]["id"] != cul else persons[1]["id"]
 	await _click(dk, String(_pname(c, victim_out)))
-	await _click(dk, "✕ Vyřadit")
+	await _click(dk, "✕ Rule Out")
 	if f.marks.get(victim_out, "") != "out":
 		_fail("kliknutí na ✕ Vyřadit nevyškrtlo jméno")
-	await _click(dk, "○ Otevřené")
+	await _click(dk, "○ Clear Mark")
 	if f.marks.get(victim_out, "") != "":
 		_fail("vyškrtnuté jméno nešlo vrátit")
 	else:
 		_say("  deník: %s vyškrtnut a vrácen kliknutím" % _pname(c, victim_out))
-	await _click(dk, "✕ Vyřazení")
-	await _click(dk, "Všichni")
+	await _click(dk, "✕ Ruled Out")
+	await _click(dk, "All")
 	await _click(dk, _pname(c, cul))
-	await _click(dk, "Připnout podklad")
+	await _click(dk, "Pin Evidence")
 	if (f.pins.get(cul, []) as Array).is_empty():
 		_fail("připnutí podkladu kliknutím nezafungovalo")
 	else:
 		_say("  deník: k %s připnut „%s“" % [_pname(c, cul), f.ev(f.pins[cul][0]["ev"])["title"]])
-		await _click(dk, "Odepnout")
+		await _click(dk, "Unpin")
 		if not (f.pins.get(cul, []) as Array).is_empty():
 			_fail("odepnutí nezafungovalo")
 	var rec: Array = f.found_evidence().filter(func(e: Dictionary) -> bool: return e.has("recording"))
 	if not rec.is_empty():
-		await _click(dk, "DŮKAZY")
+		await _click(dk._tabbar, "Evidence")
 		dk._sel = rec[0]["id"]
+		dk._opened = true
 		dk._redraw()
-		var okp := await _click(dk, "Přehrávač")
+		var okp := await _click(dk, "Recording Player")
 		if not okp:
 			_fail("v detailu záznamu chybí tlačítko Přehrávač (záložka %s, vybráno %s, tlačítka %s)" % [dk._tab, dk._sel, str(dk.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.is_visible_in_tree()).map(func(b: Button) -> String: return b.text).slice(0, 30))])
 		if okp:
@@ -421,7 +422,7 @@ func _protocol_new(c: Dictionary, f) -> void:
 		f.set_draft(k, val)   # [přímo] výběr v rozbalovacím seznamu
 	desk._redraw()
 	for id: String in pub_min:
-		if not await _click(desk, "[ ] " + String(f.ev(id)["title"])):
+		if not await _click(desk, "[ ] " + String(f.display_ev(id)["title"])):
 			_fail("příloha „%s“ nejde přiložit kliknutím" % f.ev(id)["title"])
 	_say("  protokol: %d příloh přiloženo kliknutím na terminálu" % (f.draft["support"] as Array).size())
 	await _close_all()
@@ -547,7 +548,7 @@ func _archive_check(run_id: String, res: Dictionary) -> void:
 	await get_tree().process_frame
 	cm.show_archive()
 	await get_tree().process_frame
-	var btns: Array = cm.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Zobrazit výsledek")
+	var btns: Array = cm.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "View Report")
 	if btns.is_empty():
 		_fail("v archivu chybí tlačítko Zobrazit výsledek")
 	else:
@@ -646,20 +647,20 @@ func _variants(code: String) -> void:
 		var dlg = game._exit_dialog
 		if kind == "prazdny":
 			# opakované otevření: Zůstat → znovu → Upravit protokol → znovu → Odložit na později → načíst → znovu → Odevzdat
-			await _click(dlg, "Zůstat")
+			await _click(dlg, "Keep Investigating")
 			await get_tree().create_timer(0.3).timeout
 			if dlg.visible or get_tree().paused:
 				_fail("Zůstat nevrátil ovládání")
 			if not await _open_exit():
 				return
-			await _click(dlg, "Upravit protokol")
+			await _click(dlg, "Edit Final Report")
 			await get_tree().create_timer(0.3).timeout
 			if not game.desk.visible or game.desk._tab != "zaver":
 				_fail("Upravit protokol neotevřel koncept")
 			await _close_all()
 			if not await _open_exit():
 				return
-			await _click(dlg, "Odložit na později")
+			await _click(dlg, "Save for Later")
 			await get_tree().create_timer(0.4).timeout
 			if not game.report.get("shelved", false):
 				_fail("Odložit na později nic neuložilo")
@@ -670,8 +671,8 @@ func _variants(code: String) -> void:
 				return
 			dlg = game._exit_dialog
 			_say("  volby u dveří: Zůstat, Upravit protokol, Odložit na později (a návrat) fungují i po opakovaném otevření")
-		await _click(dlg, "Odevzdat a odejít")
-		await _click(dlg, "Ano, odevzdat")
+		await _click(dlg, "Submit Report and Leave")
+		await _click(dlg, "Submit Report")
 		await get_tree().create_timer(0.4).timeout
 		var res: Dictionary = game.report.get("submitted", {})
 		if res.is_empty():

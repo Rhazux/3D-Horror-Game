@@ -23,6 +23,12 @@ func click(caption:String) -> bool:
 	failures.append(caption)
 	return false
 
+func rig_count() -> int:
+	var count:=0
+	for child in game.cam.get_children():
+		if child.get_script()==load("res://shelved/field_workbench.gd") and child.visible:count+=1
+	return count
+
 func run() -> void:
 	game=load("res://scenes/records_office.tscn").instantiate()
 	root.add_child(game)
@@ -40,7 +46,16 @@ func run() -> void:
 		game.interact(id)
 		await click("Seal and file sample")
 		check(game.run.found.count(id)==1 and game.ui.workbench.left.visible and not game.ui.workbench.right.visible,"Sealed labelled container remains in hand")
-		game.free_look()
+		var same_rig:Node3D=game.ui.workbench
+		for i in 12:
+			var move:=InputEventMouseMotion.new()
+			move.button_mask=MOUSE_BUTTON_MASK_LEFT if i%2==0 else 0
+			move.relative=Vector2(4,2)
+			game.ui._gui_input(move)
+		check(rig_count()==1 and game.ui.workbench==same_rig,"Repeated mouse motion and dragging keep exactly one work surface")
+		game.ui.back()
+		await frames(2)
+		check(rig_count()==0 and game.torch_hand.visible and not game.held,"Closing after repeated mouse movement restores ordinary hands")
 	game.interact("roster")
 	await click("Put down")
 	check(is_instance_valid(game.ui.workbench) and game.held,"An open folder receives the original")

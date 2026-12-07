@@ -61,10 +61,6 @@ func _gui_input(event:InputEvent) -> void:
 	if is_instance_valid(held_original) and event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
 		original_tilt=(original_tilt+event.relative*.005).clamp(Vector2(-.66,-.48),Vector2(.66,.48))
 		held_original.tilt(original_tilt)
-	if record_id in ["blood","trace"] and host.c.version==2:
-		held_original.support.hide()
-		held_original.position.x=.065
-		make_workbench().sample(record_id,true)
 		accept_event()
 		return
 	if event.is_action_pressed("ui_cancel"):accept_event();back()
@@ -533,7 +529,15 @@ func collected() -> void:
 	text(right,"Select an original to examine its source and reverse.")
 	button(right,"Reopen the opening file",func():go("Opening file"))
 
+func discard_workbench() -> void:
+	if not is_instance_valid(workbench):return
+	workbench.stop()
+	workbench.hide()
+	workbench.queue_free()
+	workbench=null
+
 func make_workbench() -> Node3D:
+	discard_workbench()
 	workbench=preload("res://shelved/field_workbench.gd").new()
 	host.cam.add_child(workbench)
 	workbench.setup()
@@ -544,7 +548,7 @@ func make_workbench() -> Node3D:
 func file_original() -> void:
 	if is_instance_valid(workbench):
 		if not (record_id in ["blood","trace"]):return
-		workbench.stop();workbench.hide();workbench.queue_free();workbench=null
+		discard_workbench()
 	make_workbench().file_sheet(held_original,back)
 
 func begin_tape() -> void:
@@ -564,11 +568,7 @@ func draw_transport() -> void:
 	make_workbench().cassette(record_id,ejecting_tape,back if ejecting_tape else show_deck)
 
 func clear_original() -> void:
-	if is_instance_valid(workbench):
-		workbench.stop()
-		workbench.hide()
-		workbench.queue_free()
-		workbench=null
+	discard_workbench()
 	host.torch_hand.show()
 	if is_instance_valid(lifted_prop):
 		lifted_prop.show()

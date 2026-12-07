@@ -26,12 +26,13 @@ func setup() -> void:
 	# A visible folding examination lamp lights the work whenever the torch is stowed.
 	Geo.box(surface,Vector3(.033,.015,.045),Vector3(-.157,-.103,-.026),Mats.dark_metal())
 	Geo.cyl(surface,.004,.213,Vector3(-.157,.006,-.026),Mats.chrome(),Vector3.ZERO,10)
-	Geo.box(surface,Vector3(.057,.014,.027),Vector3(-.137,.113,-.020),Mats.dark_metal())
-	Geo.box(surface,Vector3(.047,.004,.020),Vector3(-.137,.104,-.018),Mats.solid(Color("#fff0c8")))
+	Geo.box(surface,Vector3(.009,.009,.202),Vector3(-.157,.112,.071),Mats.chrome())
+	Geo.box(surface,Vector3(.057,.014,.027),Vector3(-.137,.113,.171),Mats.dark_metal())
+	Geo.box(surface,Vector3(.047,.004,.020),Vector3(-.137,.104,.171),Mats.solid(Color("#fff0c8")))
 	surface.add_child(stand_light)
-	stand_light.position=Vector3(-.130,.092,.057)
+	stand_light.position=Vector3(-.130,.097,.171)
 	stand_light.omni_range=.55
-	stand_light.light_energy=.105
+	stand_light.light_energy=.22
 	stand_light.light_color=Color("#fff0cc")
 	stand_light.shadow_enabled=false
 
@@ -104,6 +105,7 @@ func film_plane(parent:Node3D,texture:Texture2D,size_xy:Vector2,at:Vector3) -> M
 	var image:=MeshInstance3D.new()
 	image.mesh=mesh
 	var emulsion:=StandardMaterial3D.new()
+	emulsion.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 	emulsion.albedo_texture=texture
 	emulsion.roughness=.78
 	image.material_override=emulsion
@@ -159,7 +161,13 @@ func compare(packed:Array,item:String,records:Array,images:Array) -> void:
 		overlay.material_override.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 	elif records.size()==2:
 		for i in 2:
-			var page:=Geo.box(moving,Vector3(.128,.165,.002),Vector3(-.069+i*.139,0,.026),Mats.sheet())
+			var paper:=StandardMaterial3D.new()
+			paper.albedo_color=Color("#e5dbc0")
+			paper.roughness=.92
+			paper.emission_enabled=true
+			paper.emission=Color("#5c5649")
+			paper.emission_energy_multiplier=.30
+			var page:=Geo.box(moving,Vector3(.128,.165,.002),Vector3(-.069+i*.139,0,.033),paper)
 			var print_text:=Label3D.new()
 			print_text.font=preload("res://assets/fonts/LiberationSans-Regular.ttf")
 			print_text.text=records[i].title+"\n\n"+records[i].source+"\n\n"+records[i].front

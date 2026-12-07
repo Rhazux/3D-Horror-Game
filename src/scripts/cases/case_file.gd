@@ -104,6 +104,15 @@ func room_name(role: String) -> String:
 	return c["room_names"].get(role, role)
 
 
+func display_origin(e: Dictionary) -> String:
+	var key := "origin." + String(e.origin)
+	if tr(key) != key:
+		return tr(key)
+	for other: Dictionary in c.evidence:
+		if other.origin == e.origin:
+			return display_ev(other.id).title
+	return origin_name(e)
+
 func origin_name(e: Dictionary) -> String:
 	if is_new() and not ORIGIN_NAMES.has(e["origin"]):
 		# nové spisy: pramen pojmenuje původní podklad s tímtéž původem (kopie a opisy ho sdílejí)
@@ -844,6 +853,7 @@ func grade() -> Dictionary:
 				"excerpt": _excerpt(e), "status": _clue_status(id)})
 		var st := ""
 		var why := ""
+		var counter_record := ""
 		if ans == "":
 			st = ST_EMPTY
 			why = "Otázka zůstala bez odpovědi."
@@ -851,7 +861,9 @@ func grade() -> Dictionary:
 			st = ST_WRONG
 			var h := truth.duplicate()
 			h[i] = ans
-			why = _refute(k, ans, GN.violation(h, all_facts))
+			var violation: Dictionary = GN.violation(h, all_facts)
+			counter_record = violation.get("_src", "")
+			why = _refute(k, ans, violation)
 		else:
 			var unique := _unique_dim(sols, i, truth[i])
 			if k == "who" and person_origins.size() < 2 and not is_new():
@@ -895,7 +907,7 @@ func grade() -> Dictionary:
 			left[sl[i]] = true
 		dims_out.append({"key": k, "name": dim_name(k), "answer": ans, "answer_text": answer_text(k, ans), "truth_text": answer_text(k, truth[i]),
 			"state": st, "why": why, "decisive": dec,
-			"proves": _proves_text(k, sols, left)})
+			"possible_ids": left.keys(), "counter_record": counter_record, "proves": _proves_text(k, sols, left)})
 	var sup_list := []
 	for id: String in draft["support"]:
 		sup_list.append(ev(id).get("title", id))

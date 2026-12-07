@@ -62,7 +62,7 @@ func _process(delta: float) -> void:
 ## Nastavení viewportu – mění se jen při změně (realokace bufferů je drahá).
 func _apply() -> void:
 	var vp := get_viewport()
-	var want_msaa := int(Viewport.MSAA_4X if GameState.high_quality else Viewport.MSAA_DISABLED)
+	var want_msaa := GameState.multisample
 	if scale < 0.999:
 		want_msaa = Viewport.MSAA_DISABLED   # FSR 2 vyhlazuje sám
 	if absf(scale - _applied_scale) > 0.001:

@@ -139,6 +139,14 @@ static func walk(tree: SceneTree, player: Node3D, route: Array, label: String, e
 		n, ms[n / 2], ms[int(n * 0.95)], ms[int(n * 0.99)], ms[mini(n - 1, int(n * 0.999))],
 		ms.filter(func(x: float) -> bool: return x > 25.0).size(), ms.filter(func(x: float) -> bool: return x > 50.0).size(),
 		ms[n - 1], 1000.0 * n / total]
+	for percentile: float in [0.01, 0.001]:
+		var count := maxi(1, ceili(n * percentile))
+		var tail_ms := 0.0
+		for i in range(n - count, n):
+			tail_ms += float(ms[i])
+		txt += "slowest %.1f%% mean: %.1f FPS (%d frames)\n" % [100.0 * percentile, 1000.0 * count / tail_ms, count]
+	txt += "Godot static memory: %.1f MiB, rendering video memory: %.1f MiB (end of route)\n" % [
+		OS.get_static_memory_usage() / 1048576.0, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576.0]
 	if passes > 1:
 		for pi in pass_ranges.size():
 			var pm: Array = rows.slice(pass_ranges[pi][0], pass_ranges[pi][1])

@@ -67,6 +67,10 @@ var _tex := {}
 
 const Brief := preload("res://scripts/cases/case_brief.gd")
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready() and visible and f != null:
+		_redraw.call_deferred()
+
 func setup(case_file) -> void:
 	f = case_file
 	f.changed.connect(func() -> void: _dirty = true)
@@ -581,7 +585,7 @@ func _page_suspects() -> void:
 	for k: String in f.asked:
 		if k.begins_with(_person + "|"):
 			_right.add_child(_para("K podkladu „%s“:" % f.display_ev(k.get_slice("|", 1))["title"], 18, INK_SOFT))
-			_right.add_child(_typed("„%s“" % f.asked[k], 18))
+			_right.add_child(_typed("“%s”" % (tr("phone.nothing") if f.asked[k] == "K tomu nemám co dodat. Na tom papíře nic o mně není." else f.asked[k]), 18))
 	var mentions := []
 	for e: Dictionary in f.display_evidence():
 		if (e["front"] + e["back"]).contains(p["name"]):
@@ -615,7 +619,7 @@ func _page_evidence() -> void:
 	for r: String in ["*nove", ""] + rooms.keys():
 		if r == "*nove" and n_new == 0 and _filter != "*nove":
 			continue
-		var b := _ink_button((tr("journal.new_count") % n_new) if r == "*nove" else (tr("journal.all") if r == "" else Brief.Terms.room(f.c, r)), 18)
+		var b := _ink_button((tr_n("journal.unread_count.one", "journal.unread_count.other", n_new).format({"count": n_new})) if r == "*nove" else (tr("journal.all") if r == "" else Brief.Terms.room(f.c, r)), 18)
 		b.toggle_mode = true
 		b.button_pressed = _filter == r
 		b.pressed.connect(func() -> void:
@@ -684,7 +688,7 @@ func _page_evidence() -> void:
 	head.add_child(ic)
 	var hc := VBoxContainer.new()
 	hc.add_child(_heading(String(e["title"]).to_upper(), 30))
-	hc.add_child(_lbl("%s  ·  pramen: %s" % [Brief.Terms.room(f.c, e["room"]), f.origin_name(e)], 18, INK_SOFT, _f_italic))
+	hc.add_child(_lbl(tr("journal.origin").format({"room": Brief.Terms.room(f.c, e.room), "source": f.display_origin(e)}), 18, INK_SOFT, _f_italic))
 	head.add_child(hc)
 	_right.add_child(head)
 	_right.add_child(_sheet(e["back"] if _flip else e["front"], _flip))
@@ -709,7 +713,7 @@ func _page_evidence() -> void:
 		pl.pressed.connect(func() -> void: player_requested.emit(e["id"]))
 		hb.add_child(pl)
 	elif e["kind"] == "tape":
-		var play := _ink_button("▶  Přehrát úsek", 22)
+		var play := _ink_button(tr("journal.play_excerpt"), 22)
 		play.pressed.connect(func() -> void: GameState.play_2d("tape_start", -8.0))
 		hb.add_child(play)
 	_right.add_child(hb)
@@ -1045,9 +1049,9 @@ func _crt_verdict() -> void:
 		"who": known.map(func(p: Dictionary) -> Array: return [p["id"], p["name"]]),
 		"place": (f.c["places"] as Array).map(func(r: String) -> Array: return [r, Brief.Terms.room(f.c, r)]),
 		"window": (f.c["windows"] as Array).map(func(w: String) -> Array: return [w, w.replace(" až ", "–").replace(".", ":")]),
-		"dispute": (f.c.get("disputes", []) as Array).map(func(d: Dictionary) -> Array: return [d["id"], d["text"]]),
+		"dispute": (f.c.get("disputes", []) as Array).map(func(d: Dictionary) -> Array: return [d.id, d.text]),
 		"item": (f.c.get("items_list", []) as Array).map(func(d: Dictionary) -> Array: return [d.id, tr("item." + String(d.id)) if f.is_new() else d.text]),
-		"sync": (f.c.get("sync_options", []) as Array).map(func(d: Dictionary) -> Array: return [d["id"], d["text"]]),
+		"sync": (f.c.get("sync_options", []) as Array).map(func(d: Dictionary) -> Array: return [d["id"], f.EvidenceText.sync_option(f.c, d.id) if f.c.has("sync_info") else d.text]),
 	}
 	var labels := {"who": tr("report.perp"), "place": tr("report.place"), "window": tr("report.window"), "dispute": tr("report.dispute"), "item": tr("report.item"), "sync": tr("report.sync")}
 	var order: Array = ["who", "place", "window", "dispute"]
@@ -1181,7 +1185,7 @@ func _page_suspects_new() -> void:
 	if _person == "" or f.person(_person).is_empty():
 		_person = persons[0]["id"]
 	for g: String in keys:
-		lst.add_child(_lbl(g.to_upper(), 17, RED, _f_title))
+		lst.add_child(_lbl(Brief.Terms.section(g).to_upper(), 17, RED, _f_title))
 		for p: Dictionary in groups[g]:
 			var m := _mark_of(p["id"])
 			var pins: int = (f.pins.get(p["id"], []) as Array).size()
@@ -1213,7 +1217,7 @@ func _person_page(pid: String) -> void:
 	_right.add_child(_heading(String(p["name"]).to_upper(), 38))
 	_right.add_child(_lbl(("%s · %s" % [Brief.Terms.staff(p, "role"), Brief.Terms.staff(p, "duty")]) if f.has("soupis") else tr("journal.role_unknown"), 21, INK_SOFT, _f_italic))
 	if _shifts_known():
-		_right.add_child(_lbl("Podle rozpisu: " + String(p["group"]), 19, INK_SOFT, _f_italic))
+		_right.add_child(_lbl(tr("journal.rostered").format({"shift": Brief.Terms.section(p.group)}), 19, INK_SOFT, _f_italic))
 	var marks := HBoxContainer.new()
 	marks.add_theme_constant_override("separation", 8)
 	for mk: Array in [["", tr("journal.clear")], ["check", tr("journal.investigating")], ["out", tr("journal.out")]]:
@@ -1274,7 +1278,7 @@ func _person_page(pid: String) -> void:
 			_redraw())
 		_right.add_child(pb)
 	var cmp := OptionButton.new()
-	cmp.add_item("Porovnat vedle sebe s…")
+	cmp.add_item(tr("journal.compare_people"))
 	cmp.set_item_metadata(0, "")
 	for q: Dictionary in f.c["persons"]:
 		if q["id"] != pid:
@@ -1287,7 +1291,7 @@ func _person_page(pid: String) -> void:
 
 
 func _compare_page(a: String, b: String) -> void:
-	_right.add_child(_heading("POROVNÁNÍ DVOU JMEN", 30))
+	_right.add_child(_heading(tr("journal.compare_heading"), 30))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
 	for pid: String in [a, b]:

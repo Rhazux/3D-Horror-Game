@@ -33,7 +33,7 @@ var _f_body: Font
 var _f_italic: Font
 var _f_semi: Font
 var _f_type: Font
-var _tex := {}
+static var _tex := {}
 
 
 func _t(n: String) -> Texture2D:
@@ -173,7 +173,14 @@ func _choice(title: String, sub: String, sel: bool, col: Color, cb: Callable) ->
 	return b
 
 
+var _language_page: Callable
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready() and visible and _language_page.is_valid():
+		_language_page.call_deferred()
+
 func show_maps() -> void:
+	_language_page = show_maps
 	_clear()
 	_left.add_child(_heading(tr("select.new"), 60))
 	_left.add_child(_lbl(tr("select.choose"), 22, INK_SOFT, _f_title))
@@ -206,6 +213,7 @@ func show_maps() -> void:
 
 
 func show_diffs() -> void:
+	_language_page = show_diffs
 	_clear()
 	var M: Dictionary = ND.MAPS[sel_map]
 	_left.add_child(_heading(tr("select.new"), 60))
@@ -490,6 +498,7 @@ func _enter(c: Dictionary) -> void:
 
 # ------------------------------------------------------------ archiv
 func show_archive() -> void:
+	_language_page = show_archive
 	_clear()
 	_left.add_child(_heading(tr("archive.heading"), 60))
 	var a := CaseSession.archive()
@@ -499,7 +508,8 @@ func show_archive() -> void:
 		var box := VBoxContainer.new()
 		var lvn := Terms.difficulty(int(x.get("level", 0)))
 		var head := HBoxContainer.new()
-		var ttl := String(x["title"]).to_upper()
+		var victim: String = x.get("victim_name", x.get("save", {}).get("case", {}).get("victim", {}).get("name", ""))
+		var ttl := (tr("brief.title").format({"victim": victim}) if victim != "" and String(x.code).begins_with("N") else String(x.title)).to_upper()
 		if int(x.get("attempt_no", 0)) > 1:
 			ttl += tr("archive.attempt").format({"number": x.attempt_no})
 		var tl := _lbl(ttl, 28, INK, _f_title)

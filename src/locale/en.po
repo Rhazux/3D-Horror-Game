@@ -1590,3 +1590,470 @@ msgstr "Volunteer"
 
 msgid "staff.duty.19"
 msgstr "helped on the ward"
+
+msgid "sync.unknown"
+msgstr "The two camera clocks cannot be synchronised."
+
+msgid "sync.ahead"
+msgstr "The camera in the {room} is {minutes} min {seconds} s ahead of reception."
+
+msgid "sync.behind"
+msgstr "The camera in the {room} is {minutes} min {seconds} s behind reception."
+
+msgid "doc.zaznam_mista.title"
+msgstr "Camera tape · {room}"
+
+msgid "doc.zaznam_mista.front"
+msgstr "Video from the {room}. The camera has a microphone. Its own clock appears in the lower left of the picture."
+
+msgid "doc.zaznam_mista.back"
+msgstr "Label: “Camera clock last set in the summer.”"
+
+msgid "doc.zaznam_recepce.title"
+msgstr "Reception desk camera tape"
+
+msgid "doc.zaznam_recepce.front"
+msgstr "Video and sound from reception. The clock shown in the corner is the reception clock."
+
+msgid "doc.zaznam_recepce.back"
+msgstr "Case label: “The reception clock is set by our own alarm clock.”"
+
+msgid "doc.vypadky.title"
+msgstr "Switchgear room log"
+
+msgid "doc.vypadky.front"
+msgstr "One double lighting dip tonight. The switchboard relay changed over and the exchange buzzed twice. Several single dips occurred. No times recorded."
+
+msgid "doc.vypadky.back"
+msgstr "Electrician’s note: “No time entered. The switchgear room clock has stopped.”"
+
+msgid "doc.serizeni.title"
+msgstr "Porter’s log · clock adjustment"
+
+msgid "doc.serizeni.front"
+msgstr "At 21:00 the porter set the reception clock to the radio time signal. The pavilion camera clocks are set independently."
+
+msgid "doc.serizeni.back"
+msgstr "“Reception keeps the correct time. Anyone using another clock must work out the difference.”"
+
+msgid "doc.krev_utocnika.title"
+msgstr "Unidentified blood drops · {spot}"
+
+msgid "doc.krev_utocnika.front"
+msgstr "Dried blood in the {room}, {spot}. A sample can be collected."
+
+msgid "doc.krev_utocnika.back"
+msgstr "Sample {code}. The readable markers can be determined in the laboratory."
+
+msgid "doc.alibi_krev.title"
+msgstr "Stocktake signature sheet · separate page"
+
+msgid "doc.alibi_krev.front"
+msgstr "Stores stocktake, {from}–{to}. The room was locked from the outside. Counted by: {names}."
+
+msgid "doc.alibi_krev.back"
+msgstr "Source: stores clerk."
+
+msgid "deck.room_camera"
+msgstr "Camera in the {room}"
+
+msgid "deck.rec_camera"
+msgstr "Reception desk camera"
+
+msgid "deck.camera_clock"
+msgstr "Camera clock"
+
+msgid "deck.rec_clock"
+msgstr "Reception clock"
+
+msgid "deck.frame"
+msgstr "In shot"
+
+msgid "deck.counter"
+msgstr "At the counter"
+
+msgid "deck.nobody"
+msgstr "no one"
+
+msgid "deck.victim"
+msgstr "victim on the floor"
+
+msgid "deck.victim_person"
+msgstr "victim on the floor, face of second person out of shot"
+
+msgid "deck.seated"
+msgstr "{person} sits writing at the table."
+
+msgid "deck.arrival"
+msgstr "{person} ({role}) takes a seat at the counter."
+
+msgid "deck.leaving"
+msgstr "{person} leaves the counter."
+
+msgid "deck.event.common"
+msgstr "The switchboard behind the wall buzzes twice. A relay clicks and the picture dims twice in quick succession."
+
+msgid "deck.event.single"
+msgstr "The picture dims briefly once. No switchboard buzz is audible."
+
+msgid "deck.event.approach"
+msgstr "A figure enters the shot. Only a shoulder and sleeve are visible. The face stays out of shot."
+
+msgid "deck.event.strike"
+msgstr "The figure swings. The victim falls from the chair."
+
+msgid "deck.event.leave"
+msgstr "The figure leaves the shot."
+
+msgid "doc.floor.0"
+msgstr "in the corner by the wall"
+
+msgid "doc.floor.1"
+msgstr "by the window"
+
+msgid "doc.floor.2"
+msgstr "in the middle of the room"
+
+msgid "doc.floor.3"
+msgstr "beside the cabinet"
+
+msgid "doc.floor.4"
+msgstr "under the table by the wall"
+
+msgid "doc.floor.5"
+msgstr "by the radiator"
+
+msgid "result.state.ok"
+msgstr "Correct and Supported"
+
+msgid "result.state.weak"
+msgstr "Correct, Insufficient Evidence"
+
+msgid "result.state.wrong"
+msgstr "Incorrect"
+
+msgid "result.state.empty"
+msgstr "Unanswered"
+
+msgid "result.verdict.ok"
+msgstr "Supported Accusation"
+
+msgid "result.verdict.weak"
+msgstr "Correct Accusation, Insufficient Evidence"
+
+msgid "result.verdict.wrong"
+msgstr "Incorrect Accusation"
+
+msgid "result.verdict.empty"
+msgstr "No Accusation"
+
+msgid "result.case"
+msgstr "Case {code}"
+
+msgid "result.attempt"
+msgstr " · attempt {number}"
+
+msgid "result.filed"
+msgstr " · submitted {date}"
+
+msgid "result.culprit"
+msgstr "Person responsible: {person}"
+
+msgid "result.score"
+msgstr "Supported answers: {count} of {total}"
+
+msgid "result.progress"
+msgstr "Evidence found: {found} of {total} · Attached: {cited} · Questions answered: {answered} of {questions}"
+
+msgid "result.attachments"
+msgstr "Your attachments: {items}"
+
+msgid "result.none"
+msgstr "none"
+
+msgid "result.yours"
+msgstr "Your answer: {answer}"
+
+msgid "result.correct"
+msgstr "Correct answer: {answer}"
+
+msgid "result.decisive"
+msgstr "Decisive records ({count}) {arrow}"
+
+msgid "result.cited"
+msgstr "found and attached"
+
+msgid "result.found"
+msgstr "found, left unattached"
+
+msgid "result.missed"
+msgstr "not found"
+
+msgid "result.explain.ok"
+msgstr "Your attachments establish this answer and rule out the alternatives."
+
+msgid "result.explain.weak"
+msgstr "Your answer fits the case. The attached records leave the conclusion unsupported."
+
+msgid "result.explain.wrong"
+msgstr "The full case record contradicts this answer."
+
+msgid "result.explain.empty"
+msgstr "You left this question unanswered."
+
+msgid "result.other"
+msgstr "an unidentified person from outside the pavilion"
+
+msgid "result.possible"
+msgstr "Your attachments allow these answers: {options}."
+
+msgid "result.conflicting"
+msgstr "The attached records contradict one another."
+
+msgid "result.one"
+msgstr "Your attachments establish one answer: {options}."
+
+msgid "result.contradiction"
+msgstr "The conflicting record is “{record}”. {finding}"
+
+msgid "result.story_line"
+msgstr "At {time}, {person} met {victim} in the {room} and struck the victim with the {item}."
+
+msgid "result.moved"
+msgstr "The body was then moved to the {room}."
+
+msgid "result.letter"
+msgstr "The archive wrote to the family of {victim} with the name missing from the original file."
+
+msgid "result.reason.otisk"
+msgstr "The print establishes contact with the case. The issue slip records an earlier holder. The return and subsequent issue establish who held the key during the attack."
+
+msgid "result.reason.krev"
+msgstr "Two people share the readable blood markers. The independent alibi distinguishes between them."
+
+msgid "result.reason.synchronizace"
+msgstr "Only the double buzz and relay click identify the same moment on both recordings. Correcting for the difference between the clocks changes the apparent alibi."
+
+msgid "result.reason.vydej"
+msgstr "The item bears a number. The issue register and the list of staff codes must be read together to identify its holder."
+
+msgid "result.clock_pair"
+msgstr "The common event reads {cam} on the room camera and {desk} at reception. {offset}"
+
+msgid "result.time_pair"
+msgstr "The attack reads {cam} on the room camera and {desk} on the reception clock. At that time {person} was at the counter."
+
+msgid "result.historical"
+msgstr "The surviving archive lists the decision but does not identify all of the records used for it."
+
+msgid "settings.preset"
+msgstr "Graphics preset"
+
+msgid "settings.low"
+msgstr "Low"
+
+msgid "settings.medium"
+msgstr "Medium"
+
+msgid "settings.high_preset"
+msgstr "High"
+
+msgid "settings.ultra"
+msgstr "Ultra"
+
+msgid "settings.custom"
+msgstr "Custom"
+
+msgid "settings.fps"
+msgstr "Frame rate limit"
+
+msgid "settings.unlimited"
+msgstr "Unlimited"
+
+msgid "settings.resolution"
+msgstr "Window resolution"
+
+msgid "settings.aa"
+msgstr "Multisample anti-aliasing"
+
+msgid "settings.off"
+msgstr "Off"
+
+msgid "claim.desk"
+msgstr "I was at the reception counter then. It’s on the tape."
+
+msgid "claim.watch"
+msgstr "I was watching reception. We took turns at the counter. Check the tape. I was sitting there at the time."
+
+msgid "claim.tools"
+msgstr "I didn’t need a torch or any tools that evening."
+
+msgid "claim.number"
+msgstr "I had my own number. I returned it in the morning."
+
+msgid "claim.unhurt"
+msgstr "I didn’t hurt myself. I don’t know anything about that blood."
+
+msgid "claim.dressing"
+msgstr "I’ve had this dressing on since morning. I cut myself in the workshop."
+
+msgid "claim.ordinary"
+msgstr "I didn’t see anything unusual. I was just doing my job all evening."
+
+msgid "claim.daily"
+msgstr "I work in the {room} every day. Finding my blood there wouldn’t tell you anything."
+
+msgid "staff.section.0"
+msgstr "Telephone exchange"
+
+msgid "staff.section.1"
+msgstr "Porter’s lodge"
+
+msgid "staff.section.2"
+msgstr "Reception"
+
+msgid "staff.section.3"
+msgstr "Maintenance"
+
+msgid "staff.section.4"
+msgstr "Stores"
+
+msgid "staff.section.5"
+msgstr "Archives"
+
+msgid "staff.section.6"
+msgstr "Nursing staff"
+
+msgid "staff.section.7"
+msgstr "Laboratory"
+
+msgid "staff.section.8"
+msgstr "Housekeeping"
+
+msgid "staff.section.9"
+msgstr "Transport"
+
+msgid "staff.section.10"
+msgstr "Administration"
+
+msgid "staff.section.11"
+msgstr "Kitchen"
+
+msgid "staff.section.12"
+msgstr "Music"
+
+msgid "staff.section.13"
+msgstr "Volunteers"
+
+msgid "staff.section.14"
+msgstr "afternoon shift"
+
+msgid "staff.section.15"
+msgstr "night shift"
+
+msgid "staff.section.16"
+msgstr "on call"
+
+msgid "journal.rostered"
+msgstr "Duty roster: {shift}"
+
+msgid "journal.origin"
+msgstr "{room} · Source: {source}"
+
+msgid "origin.vratnice"
+msgstr "porter’s lodge"
+
+msgid "origin.ohledani"
+msgstr "medical examination"
+
+msgid "origin.obet"
+msgstr "victim’s record"
+
+msgid "origin.hodiny"
+msgstr "clock check"
+
+msgid "origin.zaznam_cinu"
+msgstr "recording of the incident"
+
+msgid "origin.prehled"
+msgstr "period photograph"
+
+msgid "origin.svedek"
+msgstr "witness statement"
+
+msgid "origin.vlastni_pohled"
+msgstr "direct observation"
+
+msgid "origin.hlidka"
+msgstr "patrol log"
+
+msgid "origin.rozhlas"
+msgstr "broadcast archive"
+
+msgid "origin.sluzebna"
+msgstr "duty office register"
+
+msgid "origin.schuze"
+msgstr "attendance sheet"
+
+msgid "origin.evidence_spolku"
+msgstr "equipment register"
+
+msgid "origin.predani"
+msgstr "handover entry"
+
+msgid "origin.vzkaz"
+msgstr "note from the scene"
+
+msgid "origin.expedice"
+msgstr "dispatch list"
+
+msgid "origin.laborator"
+msgstr "laboratory"
+
+msgid "origin.zarizeni"
+msgstr "equipment"
+
+msgid "journal.compare_people"
+msgstr "Compare with…"
+
+msgid "journal.compare_heading"
+msgstr "Compare Two People"
+
+msgid "journal.play_excerpt"
+msgstr "▶  Play Excerpt"
+
+msgid "archive.write_failed"
+msgstr "The archive could not save your result. Your progress before submission has been kept. Restart the game to submit your report again."
+
+msgid "result.rank"
+msgstr "{xp} XP · {rank}"
+
+msgid "result.next"
+msgstr " · Next rank at {xp} XP"
+
+msgid "result.unlocked"
+msgstr "Equipment unlocked for your next case: dual-deck recorder with A–B repeat."
+
+msgid "result.reward.0"
+msgstr "Explained an evidence pin or compared laboratory samples"
+
+msgid "result.reward.1"
+msgstr "Filed a supported accusation"
+
+msgid "result.reward.2"
+msgstr "Named the correct person with insufficient evidence"
+
+msgid "result.reward.3"
+msgstr "Filed a report with an incorrect accusation"
+
+msgid "result.reward.4"
+msgstr "Other supported answers: {count}"
+
+msgid "result.reward.5"
+msgstr "First supported solution for case {code}"
+
+msgid "journal.unread_count.one"
+msgid_plural "journal.unread_count.other"
+msgstr[0] "● {count} new record"
+msgstr[1] "● {count} new records"

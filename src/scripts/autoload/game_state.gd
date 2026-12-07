@@ -27,6 +27,10 @@ var music_volume := 0.7
 var mouse_sensitivity := 1.0
 var sfx_volume := 1.0
 var fullscreen := false
+const PRESETS := [[false, false, false, false, 0], [true, false, false, true, 1], [true, true, true, true, 2], [true, true, true, true, 3]]
+var multisample := 2
+var frame_limit := 0
+var window_resolution := Vector2i.ZERO
 var high_quality := true
 var gi := true            # globální osvětlení (SDFGI) – světlo se odráží od stěn
 var reflections := true   # odrazy na podlaze (SSR) a odrazové sondy
@@ -151,6 +155,9 @@ func load_settings() -> void:
 	music_volume = cfg.get_value("audio", "music", music_volume)
 	mouse_sensitivity = cfg.get_value("input", "sensitivity", mouse_sensitivity)
 	fullscreen = cfg.get_value("video", "fullscreen", fullscreen)
+	frame_limit = maxi(0, int(cfg.get_value("video", "frame_limit", 0)))
+	window_resolution = cfg.get_value("video", "window_resolution", Vector2i.ZERO)
+	multisample = clampi(int(cfg.get_value("video", "multisample", 2 if cfg.get_value("video", "high_quality", true) else 0)), 0, 3)
 	high_quality = cfg.get_value("video", "high_quality", high_quality)
 	auto_resolution = cfg.get_value("video", "auto_resolution", auto_resolution)
 	gi = cfg.get_value("video", "gi", gi)
@@ -175,6 +182,9 @@ func save_settings() -> void:
 	cfg.set_value("audio", "music", music_volume)
 	cfg.set_value("input", "sensitivity", mouse_sensitivity)
 	cfg.set_value("video", "fullscreen", fullscreen)
+	cfg.set_value("video", "frame_limit", frame_limit)
+	cfg.set_value("video", "multisample", multisample)
+	cfg.set_value("video", "window_resolution", window_resolution)
 	cfg.set_value("video", "high_quality", high_quality)
 	cfg.set_value("video", "auto_resolution", auto_resolution)
 	cfg.set_value("video", "gi", gi)
@@ -194,7 +204,22 @@ func save_settings() -> void:
 	cfg.save(DataDir.p("settings.cfg"))
 
 
+func preset_index() -> int:
+	var idx := PRESETS.find([high_quality, gi, reflections, dust, multisample])
+	return idx if idx >= 0 else PRESETS.size()
+
+func set_preset(index: int) -> void:
+	if index < 0 or index >= PRESETS.size():
+		return
+	var profile: Array = PRESETS[index]
+	high_quality = profile[0]
+	gi = profile[1]
+	reflections = profile[2]
+	dust = profile[3]
+	multisample = profile[4]
+
 func apply_settings() -> void:
+	Engine.max_fps = frame_limit
 	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(master_volume, 0.0001)))
 	var mi := AudioServer.get_bus_index("Music")
 	if mi >= 0:
@@ -207,6 +232,8 @@ func apply_settings() -> void:
 		var want := DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
 		if DisplayServer.window_get_mode() != want:
 			DisplayServer.window_set_mode(want)
+		if not fullscreen and window_resolution.x > 0 and window_resolution.y > 0 and DisplayServer.window_get_size() != window_resolution:
+			DisplayServer.window_set_size(window_resolution)
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
 	get_tree().call_group("quality_listeners", "apply_quality", high_quality)
 	get_tree().call_group("settings_listeners", "apply_settings")

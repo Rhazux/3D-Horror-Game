@@ -3,6 +3,9 @@ extends VBoxContainer
 ## Nastavení se záložkami: Obraz, Zvuk, Ovládání. Vše se ukládá do user://settings.cfg.
 
 
+var _preset: OptionButton
+var _profile_controls := {}
+
 func _ready() -> void:
 	add_theme_constant_override("separation", 14)
 	add_child(UITheme.title_label(tr("settings.heading"), 40))
@@ -11,13 +14,23 @@ func _ready() -> void:
 	tabs.add_theme_font_size_override("font_size", 20)
 	add_child(tabs)
 	var video := _page(tabs, tr("settings.video"))
+	_preset = _options(video, tr("settings.preset"), [tr("settings.low"), tr("settings.medium"), tr("settings.high_preset"), tr("settings.ultra"), tr("settings.custom")], GameState.preset_index(), _choose_preset)
+	_preset.set_item_disabled(4, true)
+	var sizes := [Vector2i(1280,720), Vector2i(1600,900), Vector2i(1920,1080), Vector2i(2560,1440)]
+	var current := DisplayServer.window_get_size()
+	if current not in sizes:
+		sizes.append(current)
+	_options(video, tr("settings.resolution"), sizes.map(func(size: Vector2i) -> String: return "%d × %d" % [size.x, size.y]), sizes.find(current), func(index: int) -> void: GameState.window_resolution = sizes[index])
+	var caps := [0, 30, 60, 90, 120, 144, 165, 240]
+	_options(video, tr("settings.fps"), caps.map(func(cap: int) -> String: return tr("settings.unlimited") if cap == 0 else str(cap)), maxi(0, caps.find(GameState.frame_limit)), func(index: int) -> void: GameState.frame_limit = caps[index])
+	_profile_controls["multisample"] = _options(video, tr("settings.aa"), [tr("settings.off"), "2×", "4×", "8×"], GameState.multisample, func(index: int) -> void: GameState.multisample = index)
 	_check(video, tr("settings.fullscreen"), GameState.fullscreen, func(v: bool) -> void: GameState.fullscreen = v)
 	_check(video, tr("settings.vsync"), GameState.vsync, func(v: bool) -> void: GameState.vsync = v)
 	_check(video, tr("settings.scale"), GameState.auto_resolution, func(v: bool) -> void: GameState.auto_resolution = v)
-	_check(video, tr("settings.high"), GameState.high_quality, func(v: bool) -> void: GameState.high_quality = v)
-	_check(video, tr("settings.gi"), GameState.gi, func(v: bool) -> void: GameState.gi = v)
-	_check(video, tr("settings.reflections"), GameState.reflections, func(v: bool) -> void: GameState.reflections = v)
-	_check(video, tr("settings.dust"), GameState.dust, func(v: bool) -> void: GameState.dust = v)
+	_profile_controls["high_quality"] = _check(video, tr("settings.high"), GameState.high_quality, func(v: bool) -> void: GameState.high_quality = v)
+	_profile_controls["gi"] = _check(video, tr("settings.gi"), GameState.gi, func(v: bool) -> void: GameState.gi = v)
+	_profile_controls["reflections"] = _check(video, tr("settings.reflections"), GameState.reflections, func(v: bool) -> void: GameState.reflections = v)
+	_profile_controls["dust"] = _check(video, tr("settings.dust"), GameState.dust, func(v: bool) -> void: GameState.dust = v)
 	_slider(video, tr("settings.fov"), GameState.fov, 60.0, 100.0, 1.0, func(v: float) -> void: GameState.fov = v, "%d°")
 	_slider(video, tr("settings.brightness"), GameState.brightness, 0.6, 1.6, 0.01, func(v: float) -> void: GameState.brightness = v, "%.2f")
 	var audio := _page(tabs, tr("settings.audio"))
@@ -46,18 +59,49 @@ func _ready() -> void:
 
 func _page(tabs: TabContainer, title: String) -> VBoxContainer:
 	var m := MarginContainer.new()
-	m.name = title
+	var scroll := ScrollContainer.new()
+	scroll.name = title
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	m.add_theme_constant_override("margin_left", 16)
 	m.add_theme_constant_override("margin_top", 16)
 	m.add_theme_constant_override("margin_right", 16)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 14)
 	m.add_child(vb)
-	tabs.add_child(m)
+	scroll.add_child(m)
+	tabs.add_child(scroll)
 	return vb
 
 
+func _choose_preset(index: int) -> void:
+	GameState.set_preset(index)
+	for property: String in _profile_controls:
+		var control: Control = _profile_controls[property]
+		if control is CheckBox:
+			control.set_pressed_no_signal(GameState.get(property))
+		elif control is OptionButton:
+			control.select(GameState.get(property))
+
+func _options(parent: Control, caption: String, labels: Array, selected: int, change: Callable) -> OptionButton:
+	var row := HBoxContainer.new()
+	var label := UITheme.label(caption, 19)
+	label.custom_minimum_size.x = 260
+	row.add_child(label)
+	var menu := OptionButton.new()
+	for option: String in labels:
+		menu.add_item(option)
+	menu.select(selected)
+	menu.item_selected.connect(func(index: int) -> void:
+		change.call(index)
+		_apply())
+	row.add_child(menu)
+	parent.add_child(row)
+	return menu
+
 func _apply() -> void:
+	if _preset:
+		_preset.select(GameState.preset_index())
 	GameState.apply_settings()
 	GameState.save_settings()
 
@@ -86,7 +130,7 @@ func _slider(parent: Control, text: String, value: float, lo: float, hi: float, 
 	parent.add_child(row)
 
 
-func _check(parent: Control, text: String, value: bool, setter: Callable) -> void:
+func _check(parent: Control, text: String, value: bool, setter: Callable) -> CheckBox:
 	var c := CheckBox.new()
 	c.text = text
 	c.button_pressed = value
@@ -95,3 +139,4 @@ func _check(parent: Control, text: String, value: bool, setter: Callable) -> voi
 		setter.call(v)
 		_apply())
 	parent.add_child(c)
+	return c

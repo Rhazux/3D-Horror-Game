@@ -297,7 +297,7 @@ func _walk_benchmark() -> void:
 		await moment.call(rec, "rozhodnutí u venkovních dveří", func() -> void: _exit_dialog.open(file))
 		_exit_dialog.hide()
 		await moment.call(rec, "otevření výsledku", func() -> void:
-			_result.show_result(file.grade(), {"title": file.c["title"], "code": file.c.get("code", "")}))
+			_result.show_result(file.grade(), {"case": file.c, "title": file.c["title"], "code": file.c.get("code", "")}))
 		_result.hide()
 		var holder := {}
 		await moment.call(rec, "výběr pavilonu (karty)", func() -> void:
@@ -454,7 +454,7 @@ func _submit() -> void:
 		file.solved = false
 		file.save()
 		file.result = keep_r
-		note = "Výsledek se nepodařilo zapsat do archivu. Rozehraná pozice zůstala uložená (před odevzdáním) – po novém spuštění můžeš protokol odevzdat znovu."
+		note = tr("archive.write_failed")
 	report["submitted"] = r
 	report["archive_ok"] = ok
 	var attempt_no := 0
@@ -463,7 +463,7 @@ func _submit() -> void:
 			attempt_no = int(x.get("attempt_no", 0))
 			break
 	GameState.play_2d("nurse_bell" if r["solved"] else "paper", -12.0, 0.85)
-	_result.show_result(r, {"title": file.c["title"], "code": file.c.get("code", ""), "attempt_no": attempt_no, "pav_name": file.c.get("pav_name", "")}, false, note)
+	_result.show_result(r, {"case": file.c, "title": file.c["title"], "code": file.c.get("code", ""), "attempt_no": attempt_no, "pav_name": file.c.get("pav_name", "")}, false, note)
 
 
 func _on_result_action(act: String) -> void:
@@ -604,7 +604,7 @@ func _prewarm() -> void:
 	_exit_dialog.open(file)
 	await get_tree().process_frame
 	_exit_dialog.hide()
-	_result.show_result(file.grade(), {"title": file.c["title"]})
+	_result.show_result(file.grade(), {"case": file.c, "title": file.c["title"]})
 	await get_tree().process_frame
 	_result.hide()
 	cam.queue_free()

@@ -68,6 +68,8 @@ func _combo(m: int, d: int) -> void:
 		await _wait(0.5)
 		tw += 0.5
 	await _wait(0.8)
+	if m == 0 and d == 0:
+		await _shot("main-menu")
 	if not await _click_text(menu, "New Case"):
 		_fail("tlačítko Nový případ nenalezeno")
 		return
@@ -76,6 +78,8 @@ func _combo(m: int, d: int) -> void:
 	if cm == null:
 		_fail("menu spisů se neotevřelo")
 		return
+	if m == 0 and d == 0:
+		await _shot("pavilion-selection")
 	if not await _click_text(cm, mname.to_upper()):
 		_fail("mapa %s nenalezena" % mname)
 	await _wait(0.3)

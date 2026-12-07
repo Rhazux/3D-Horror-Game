@@ -247,7 +247,7 @@ func _clock_val(d: Dictionary) -> int:
 
 
 func _clock(d: Dictionary) -> String:
-	return NG.tstr(_clock_val(d), true)
+	return NG.tstr(_clock_val(d), true).replace(".", ":")
 
 
 ## Stav obrazu v daném čase: poslední „set“ hodnoty a poslední událost do 20 s zpět.

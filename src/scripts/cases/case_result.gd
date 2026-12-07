@@ -6,6 +6,7 @@ extends Control
 signal action(act: String)   # novy / menu / zpet
 
 const P := preload("res://scripts/cases/case_paper_ui.gd")
+const Text := preload("res://scripts/cases/result_text.gd")
 const STATE_COL := {"Správně doloženo": Color("#1e5a3c"), "Správně, chybí opora": Color("#8a5a12"), "Chybný závěr": Color("#a3241c"), "Bez odpovědi": Color("#5b5246")}
 const STATUS_TXT := {"cited": ["✔", "nalezeno a přiloženo"], "found": ["◐", "nalezeno, nepřiloženo"], "missed": ["✗", "nenalezeno"]}
 
@@ -50,6 +51,17 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_box.add_theme_constant_override("separation", 14)
 	inner.add_child(_box)
+	var c: Dictionary = meta.get("case", {})
+	if c.is_empty() and String(meta.get("code", "")).begins_with("N"):
+		var original := Text.Brief.Generator.from_code(meta.code)
+		if original.get("title", "") == meta.get("title", "") and original.has("truth"):
+			c = original
+	if c.get("gen_version", 0) == 2:
+		var brief := Text.Brief.view(c)
+		meta = meta.duplicate()
+		meta.title = brief.title
+		meta.pav_name = brief.pav_name
+		r = Text.view(r, c)
 	_header(r, meta)
 	if note != "":
 		_box.add_child(P.lbl(note, 22, P.RED, "semi", true))
@@ -78,24 +90,23 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 func _header(r: Dictionary, meta: Dictionary) -> void:
 	_box.add_child(P.lbl(tr("result.heading"), 18, P.RED, "type"))
 	_box.add_child(P.lbl(String(meta.get("title", "")).to_upper(), 50, P.INK, "title"))
-	var sub := "Spis %s" % meta.get("code", "")
+	var sub := tr("result.case").format({"code": meta.get("code", "")})
 	if int(meta.get("attempt_no", 0)) > 0:
-		sub += " · pokus %d" % int(meta["attempt_no"])
+		sub += tr("result.attempt").format({"number": int(meta.attempt_no)})
 	if String(meta.get("pav_name", "")) != "":
 		sub += " · " + String(meta["pav_name"])
-	sub += " · odevzdáno " + String(r.get("date", "")).left(16).replace("T", " ")
+	sub += tr("result.filed").format({"date": String(r.get("date", "")).left(16).replace("T", " ")})
 	_box.add_child(P.lbl(sub, 20, P.INK_SOFT, "type"))
 	var ok := int(r.get("ok", 0))
 	var of := int(r.get("of", 4))
 	if r.has("verdict"):
-		_box.add_child(P.lbl(String(r["verdict"]).to_upper(), 40, P.GREEN if r["verdict"] == "Doložené obvinění" else P.RED, "title"))
-		_box.add_child(P.lbl("Hledaná osoba: %s" % r.get("culprit", ""), 28, P.INK, "semi"))
-	var verdict := ("Všechny odpovědi (%d) jsou správné a doložené." % of) if ok == of else "Doloženo %d z %d odpovědí." % [ok, of]
+		_box.add_child(P.lbl(tr("result.verdict." + String(Text.STATES[r.dims[0].state])).to_upper(), 40, P.GREEN if r["verdict"] == "Doložené obvinění" else P.RED, "title"))
+		_box.add_child(P.lbl(tr("result.culprit").format({"person": r.get("culprit", "")}), 28, P.INK, "semi"))
+	var verdict := tr("result.score").format({"count": ok, "total": of})
 	_box.add_child(P.lbl(verdict, 30, P.GREEN if ok == of else P.INK, "semi"))
-	_box.add_child(P.lbl("Nalezeno %d z %d podkladů · přiloženo %d · vyplněno %d z %d odpovědí" % [int(r.get("found", 0)), int(r.get("total", 0)),
-		(r.get("support", []) as Array).size(), int(r.get("answered", 0)), of], 20, P.INK_SOFT, "type"))
+	_box.add_child(P.lbl(tr("result.progress").format({"found": r.get("found", 0), "total": r.get("total", 0), "cited": r.get("support", []).size(), "answered": r.get("answered", 0), "questions": of}), 20, P.INK_SOFT, "type"))
 	var sup: Array = r.get("support", [])
-	_box.add_child(P.lbl("Přiložil/a jsi: " + (", ".join(sup.map(func(x: String) -> String: return "„%s“" % x)) if not sup.is_empty() else "nic"), 20, P.INK_SOFT, "body", true))
+	_box.add_child(P.lbl(tr("result.attachments").format({"items": ", ".join(sup) if not sup.is_empty() else tr("result.none")}), 20, P.INK_SOFT, "body", true))
 	_box.add_child(P.rule())
 
 
@@ -112,11 +123,11 @@ func _dim(d: Dictionary) -> void:
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(sp)
-	head.add_child(P.lbl(st.to_upper(), 24, col, "title"))
+	head.add_child(P.lbl(tr("result.state." + String(Text.STATES.get(st, "empty"))).to_upper(), 24, col, "title"))
 	v.add_child(head)
-	var ans := "Tvoje odpověď: " + String(d["answer_text"])
+	var ans := tr("result.yours").format({"answer": d.answer_text})
 	if st != "Správně doloženo" and st != "Správně, chybí opora":
-		ans += "   ·   Správně: " + String(d["truth_text"])
+		ans += "   ·   " + tr("result.correct").format({"answer": d.truth_text})
 	v.add_child(P.lbl(ans, 24, P.INK, "semi", true))
 	if String(d.get("proves", "")) != "" and st != "Bez odpovědi":
 		v.add_child(P.lbl(String(d["proves"]), 20, P.INK_SOFT, "italic", true))
@@ -124,20 +135,20 @@ func _dim(d: Dictionary) -> void:
 	var dec: Array = d.get("decisive", [])
 	if dec.is_empty():
 		return
-	var tog := P.button("Rozhodující podklady (%d) ▸" % dec.size(), 18)
+	var tog := P.button(tr("result.decisive").format({"count": dec.size(), "arrow": "▸"}), 18)
 	v.add_child(tog)
 	var list := VBoxContainer.new()
 	list.visible = st != "Správně doloženo"   # u mezery ukaž rovnou, co chybělo a kde to leželo
-	tog.text = "Rozhodující podklady (%d) %s" % [dec.size(), "▾" if list.visible else "▸"]
+	tog.text = tr("result.decisive").format({"count": dec.size(), "arrow": "▾" if list.visible else "▸"})
 	list.add_theme_constant_override("separation", 6)
 	v.add_child(list)
 	for e: Dictionary in dec:
 		var s: Array = STATUS_TXT.get(e["status"], ["·", ""])
-		list.add_child(P.lbl("%s  „%s“ – %s · %s" % [s[0], e["title"], s[1], e.get("where", "místnost " + String(e["room"]))], 21, P.INK, "semi", true))
+		list.add_child(P.lbl("%s  „%s“ – %s · %s" % [s[0], e["title"], tr("result." + String(e.status)), e.get("where", String(e["room"]))], 21, P.INK, "semi", true))
 		list.add_child(P.lbl(String(e["excerpt"]), 19, P.INK_SOFT, "italic", true))
 	tog.pressed.connect(func() -> void:
 		list.visible = not list.visible
-		tog.text = "Rozhodující podklady (%d) %s" % [dec.size(), "▾" if list.visible else "▸"])
+		tog.text = tr("result.decisive").format({"count": dec.size(), "arrow": "▾" if list.visible else "▸"}))
 
 
 func _reconstruction(r: Dictionary) -> void:
@@ -160,15 +171,23 @@ func _reconstruction(r: Dictionary) -> void:
 		_box.add_child(P.rule())
 		_box.add_child(P.lbl(tr("result.career"), 30, P.INK, "title"))
 		for x: Array in rw.get("reasons", []):
-			_box.add_child(P.lbl("+%d  %s" % [int(x[1]), x[0]], 22, P.GREEN, "semi", true))
+			_box.add_child(P.lbl("+%d  %s" % [int(x[1]), _reward_reason(x, rw)], 22, P.GREEN, "semi", true))
 		var cr: Dictionary = r.get("career", {})
 		var prof := Career.load_profile()
 		var xp := int(prof["xp"])
 		var nx := Career.next_at(xp)
-		_box.add_child(P.lbl("Celkem %d zkušeností · %s%s" % [xp, Career.level_name(xp), ("" if nx < 0 else " · další úroveň při %d" % nx)], 22, P.INK, "body", true))
+		_box.add_child(P.lbl(tr("result.rank").format({"xp": xp, "rank": tr("career.rank.%d" % Career.level_of(xp))}) + ("" if nx < 0 else tr("result.next").format({"xp": nx})), 22, P.INK, "body", true))
 		for u: String in cr.get("unlocked", []):
-			_box.add_child(P.lbl("Nové vybavení: %s – použiješ ho v dalším spisu (přehrávač záznamů)." % u, 24, P.RED, "semi", true))
+			_box.add_child(P.lbl(tr("result.unlocked") if u.begins_with("Archivní přehrávač") else u, 24, P.RED, "semi", true))
 
+
+func _reward_reason(row: Array, reward: Dictionary) -> String:
+	var recorded: String = row[0]
+	var reasons := {"První smysluplný":"result.reward.0","Zdůvodněné":"result.reward.1","Správný tip":"result.reward.2","Odevzdaný":"result.reward.3","Doložené další":"result.reward.4","První doložené":"result.reward.5"}
+	for start: String in reasons:
+		if recorded.begins_with(start):
+			return tr(reasons[start]).format({"count": int(row[1]) / 10, "code": reward.get("code", "")})
+	return recorded
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:

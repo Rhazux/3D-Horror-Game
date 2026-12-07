@@ -938,20 +938,42 @@ func _unreachable(r: String) -> Array:
 ## Každý pavilon má vlastní poznávací znaky, aby si hráč mapy nepletl:
 ## příjem = skleněná přepážka a výstava fotografií, provoz = ústředna a kabelové lávky,
 ## zásobování = výdejní okno, značené trasy a regály, hudba = lavice, kůr a sloupy.
+## Each loop is environmental room tone. Investigative recordings use a separate player.
+func _pavilion_sound(role: String, sound_name: String, height: float) -> void:
+	if not room_rects.has(role):
+		return
+	var rect: Rect2 = room_rects[role]
+	var source := AudioStreamPlayer3D.new()
+	var stream := GameState.sound(sound_name) as AudioStreamWAV
+	if not stream:
+		source.free()
+		return
+	source.stream = stream
+	source.bus = "Ambient"
+	source.unit_size = 1.5
+	source.max_distance = 13.0
+	source.volume_db = -12.0
+	source.position = Vector3(rect.get_center().x, height, rect.position.y + 0.3)
+	add_child(source)
+	source.play()
+
 func _case_landmarks() -> void:
 	match String(case_data.get("pavilion", "")):
 		"prijem":
 			_glass_partition("R")
+			_pavilion_sound("R", "admissions_clock", 1.9)
 			for r: String in ["V", "R", "S"]:
 				if _active(r):
 					_exhibition(r, 2 if r == "V" else 1)
 		"provoz":
 			_switchboard("S" if _active("S") else "R")
+			_pavilion_sound("S" if _active("S") else "R", "exchange_fan", 1.1)
 			for r: String in ["V", "R", "S", "O"]:
 				if _active(r):
 					_cable_tray(r)
 		"zasobovani":
 			_handover_window("R")
+			_pavilion_sound("R", "stores_vent", 2.3)
 			for r: String in ["V", "R", "S"]:
 				if _active(r):
 					_route_stripes(r)
@@ -962,11 +984,24 @@ func _case_landmarks() -> void:
 		"hudba":
 			_choir("O")
 			_chapel_notice("X")
+			_pavilion_sound("X", "chapel_air", 2.5)
 			for r: String in ["V", "R"]:
 				if _active(r):
 					for t in [0.3, 0.7]:
 						_against_wall(r, "chair_row", 2 + (_rng.randi() % 2), t)
 
+
+var _localized_signs := {}
+
+func _localized_sign(parent: Node, key: String, pos: Vector3, rot: Vector3, size: int, pixel := 0.0022, tint := Color(0.08, 0.08, 0.08)) -> void:
+	var label := Geo.label(parent, tr(key), pos, rot, size, pixel, tint)
+	_localized_signs[label] = key
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		for label: Label3D in _localized_signs:
+			if is_instance_valid(label):
+				label.text = tr(_localized_signs[label])
 
 func _column(p: Vector3, radius: float) -> void:
 	var stone := Mats.pbr("concrete", 0.6, true, Color(0.86, 0.83, 0.76))
@@ -997,7 +1032,7 @@ func _exhibition(r: String, count: int) -> void:
 			var c := wall_p + right * ((j - 1) * 0.62) + Vector3(0, 1.55, 0)
 			Geo.box(self, Vector3(0.52, 0.42, 0.03), c, Mats.dark_metal(), Vector3(0, rot, 0), false)
 			Geo.box(self, Vector3(0.46, 0.345, 0.006), c + fwd * 0.016, _photo_mat(k * 3 + j), Vector3(0, rot, 0), false)
-		Geo.label(self, tr("sign.exhibition"), wall_p + Vector3(0, 1.98, 0) + fwd * 0.02, Vector3(0, rot, 0), 44)
+		_localized_sign(self, "sign.exhibition", wall_p + Vector3(0, 1.98, 0) + fwd * 0.02, Vector3(0, rot, 0), 44)
 
 
 ## Skleněná přepážka nad recepčním pultem (Prosklená čekárna i Výstavní chodba).
@@ -1020,7 +1055,7 @@ func _glass_partition(r: String) -> void:
 	for x in [-w * 0.5, -w / 6.0, w / 6.0, w * 0.5]:
 		Geo.box(self, Vector3(0.04, 0.9, 0.05), Vector3(fp.get_center().x + x, 1.56, z), Mats.chrome())
 	Geo.box(self, Vector3(w + 0.04, 0.05, 0.06), Vector3(fp.get_center().x, 2.0, z), Mats.chrome())
-	Geo.label(self, tr("sign.admissions"), Vector3(fp.get_center().x, 2.16, z + 0.03), Vector3.ZERO, 52)
+	_localized_sign(self, "sign.admissions", Vector3(fp.get_center().x, 2.16, z + 0.03), Vector3.ZERO, 52)
 	landmark_focus = Vector3(fp.get_center().x, 1.3, z)
 	landmark_eye = Vector3(fp.get_center().x + 1.6, 1.65, minf(z + 3.6, rect.end.y - 0.6))
 
@@ -1056,7 +1091,7 @@ func _switchboard(r: String) -> void:
 			var segment := Geo.cyl(patch, 0.0045, direction.length(), (point + previous) * 0.5, cord, Vector3.ZERO, 7)
 			segment.quaternion = Quaternion(Vector3.UP, direction.normalized())
 			previous = point
-	Geo.label(self, tr("sign.exchange"), pos - fwd * 0.09 + Vector3(0, 2.07, 0), Vector3(0, rot, 0), 60)
+	_localized_sign(self, "sign.exchange", pos - fwd * 0.09 + Vector3(0, 2.07, 0), Vector3(0, rot, 0), 60)
 	landmark_focus = pos + Vector3(0, 1.3, 0)
 	landmark_eye = pos + fwd * 3.0 + right * 1.3 + Vector3(0, 1.65, 0)
 	Geo.collider(self, Vector3(1.6, 2.0, 0.5), pos + Vector3(0, 1.0, 0), Vector3(0, rot, 0))
@@ -1111,7 +1146,7 @@ func _handover_window(r: String) -> void:
 		Geo.box(hatch, Vector3(0.035, 0.88, 0.047), Vector3(x, 1.48, 0.016), Mats.dark_metal())
 	Geo.box(hatch, Vector3(0.19, 0.029, 0.033), Vector3(0, 1.265, 0.023), Mats.chrome())
 	Geo.sign_plate(hatch, tr("sign.delivery_book"), Vector3(0, 0.69, 0.072), 0.0, 0.87, 0.14)
-	Geo.label(self, tr("sign.goods"), wall + Vector3(0, 2.3, 0) + fwd * 0.07, Vector3(0, rot, 0), 46)
+	_localized_sign(self, "sign.goods", wall + Vector3(0, 2.3, 0) + fwd * 0.07, Vector3(0, rot, 0), 46)
 	landmark_focus = pos + Vector3(0, 1.3, 0)
 	landmark_eye = pos + fwd * 3.2 + b * Vector3(1.4, 0, 0) + Vector3(0, 1.65, 0)
 	Geo.collider(self, Vector3(1.5, 2.5, 0.45), pos + Vector3(0, 1.25, 0), Vector3(0, rot, 0))
@@ -1197,7 +1232,7 @@ func _chapel_notice(role: String) -> void:
 			var board := Geo.node(self, pos, turn)
 			Geo.box(board, Vector3(0.68, 0.86, 0.046), Vector3(0, 1.83, 0), Mats.wood())
 			Geo.box(board, Vector3(0.61, 0.79, 0.008), Vector3(0, 1.83, 0.025), Mats.dark_metal())
-			Geo.label(board, tr("sign.hymns"), Vector3(0, 2.11, 0.034), Vector3.ZERO, 36, 0.0014, Color.BEIGE)
+			_localized_sign(board, "sign.hymns", Vector3(0, 2.11, 0.034), Vector3.ZERO, 36, 0.0014, Color.BEIGE)
 			for i in 3:
 				var h := 1.94 - i * 0.17
 				Geo.box(board, Vector3(0.47, 0.014, 0.015), Vector3(0, h - 0.069, 0.034), Mats.wood())

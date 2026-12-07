@@ -510,23 +510,23 @@ func _sync_via_ui(f) -> void:
 		var d: Dictionary = pu._decks[0]
 		var lab: Label = d["ui"]["state"]
 		var steps := 0
-		while not lab.text.contains("zabzučí") and steps < 300:
+		while not lab.text.contains("buzzes twice") and steps < 300:
 			await _click(pu, "+10 s")
 			steps += 1
 		var back := 0
-		while lab.text.contains("zabzučí") and back < 25:
+		while lab.text.contains("buzzes twice") and back < 25:
 			await _click(pu, "−1 s")
 			back += 1
 		await _click(pu, "+1 s")
 		var clock: String = (d["ui"]["clock"] as Label).text.get_slice(" ", 0)
-		times[id] = NG._tparse(clock)
+		times[id] = NG._tparse(clock.replace(":", "."))
 		_say("  přehrávač %s: společná událost (dvojí zabzučení ústředny) na hodinách %s · %d kliknutí" % [id, clock, steps + back + 1])
 		pu.close_player()
 		await get_tree().process_frame
 	var off: int = int(times["zaznam_mista"]) - int(times["zaznam_recepce"])
-	var want := "%d min %02d s %s" % [absi(off) / 60, absi(off) % 60, "napřed" if off > 0 else "pozadu"]
+	var want := "%d min %02d s %s" % [absi(off) / 60, absi(off) % 60, "ahead" if off > 0 else "behind"]
 	for o: Dictionary in f.c["sync_options"]:
-		if String(o["text"]).contains(want):
+		if f.EvidenceText.sync_option(f.c, o.id).contains(want):
 			_sync_answer = o["id"]
 			_sync_answer_text = "posun kamery " + want
 	if _sync_answer == "":

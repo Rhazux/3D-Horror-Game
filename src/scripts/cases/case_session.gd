@@ -61,7 +61,7 @@ static func archive_put(save: Dictionary, status: String, result: Dictionary = {
 		if String(save["notes"][k]).strip_edges() != "":
 			notes.append(save["notes"][k])
 	a.push_front({"code": code, "run_id": run_id, "attempt_no": attempt_no, "title": c["title"], "level": int(c["level"]), "status": status,
-		"pav_name": c.get("pav_name", ""), "type": c.get("type", ""),
+		"pav_name": c.get("pav_name", ""), "type": c.get("type", ""), "victim_name": c.get("victim", {}).get("name", ""),
 		"date": Time.get_datetime_string_from_system(false, true), "found": (save.get("found", []) as Array).size(),
 		"notes": notes, "result": result, "save": save if status == "rozpracovaný" else {}})
 	# uzavřené výsledky se nemažou; z rozpracovaných se drží nejvýš 30 nejnovějších

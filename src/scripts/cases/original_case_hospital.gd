@@ -1,0 +1,89 @@
+extends CaseLevel
+## Investigate a CaseFile inside the original fixed HospitalLevel.
+## These roles bind the generator's evidence to actual wards, including the
+## passage through reception into corridor A at (6, 4).
+const WARDS := {"V":"lobby","R":"corrA","O":"exam","S":"nurse","L":"or","A":"records","T":"storage","X":"r104"}
+
+var corridor_record := ""
+
+func build_async(progress: Callable, _preview: bool = false) -> void:
+	await build_original_hospital(progress)
+	for door: HingedDoor in doors.values():
+		if door == doors.get("stairs"):continue
+		door.locked=false
+		door.interact_override=Callable()
+		door.prompt_override=""
+	chain_node.hide()
+	for door: HingedDoor in chained:door.restore_open()
+	for pickup: Node in pickups.values():
+		pickup.get_parent().remove_child(pickup)
+		pickup.queue_free()
+	for note: Node in find_children("*","Node3D",true,false):
+		if note is NoteItem:
+			note.get_parent().remove_child(note)
+			note.queue_free()
+	for body: CollisionObject3D in find_children("*","CollisionObject3D",true,false):
+		var cursor:Node=body
+		while cursor!=self:
+			if cursor.has_method("interact") and cursor.has_method("get_prompt"):
+				if not cursor is HingedDoor:
+					body.set_collision_layer_value(2,false)
+				break
+			cursor=cursor.get_parent()
+	exit_door.slam_shut()
+	var exit_anchor:=Marker3D.new()
+	exit_anchor.name="VchodZvenku"
+	exit_anchor.position=Vector3(5.35,0,13.50)
+	add_child(exit_anchor)
+	for role: String in WARDS:
+		var r:Array=ROOMS[WARDS[role]]
+		room_rects[role]=Rect2(r[0],r[1],r[2]-r[0],r[3]-r[1])
+		room_doors[role]=[]
+		_blocked[role]=[]
+		_access[role]=[]
+		_stands[role]=[]
+		_placed[role]=[]
+		_surfaces[role]=[]
+	for opening:Array in OPENINGS:
+		if float(opening[4])!=0:continue
+		var point:=Vector3(opening[1],0,opening[2])
+		for role:String in room_rects:
+			if room_rects[role].grow(.2).has_point(Vector2(point.x,point.z)):
+				room_doors[role].append(point)
+	# Original furniture contributes its collision footprint to the normal
+	# placement solver; reserve the centre aisle for passage to the north.
+	await get_tree().physics_frame
+	for shape:CollisionShape3D in find_children("*","CollisionShape3D",true,false):
+		if not shape.shape is BoxShape3D or not shape.get_parent() is PhysicsBody3D:continue
+		var bounds:AABB=shape.global_transform*AABB(-shape.shape.size/2,shape.shape.size)
+		if bounds.end.y<.15 or bounds.position.y>1.35:continue
+		var footprint:=Rect2(bounds.position.x,bounds.position.z,bounds.size.x,bounds.size.z)
+		for role:String in room_rects:
+			if room_rects[role].intersects(footprint):_blocked[role].append(footprint)
+	_access["R"].append(Rect2(5.58,-26,.86,30))
+	_access["V"].append(Rect2(5.45,4,1.10,9.5))
+	spawn_look=Vector3(6,1.3,1)
+	if case_data.mechanism=="vyhled":_sight_setup(case_data.truth.place)
+	for e:Dictionary in case_data.evidence:
+		if e.room=="R" and e.kind in ["doc","photo","tape"]:
+			corridor_record=e.id
+			break
+	_case_evidence()
+	for key:String in ["corrA_0","corrA_2","corrA_3","lobby_c","nurse_a","or_a","office_a","r104_a"]:
+		if key in lights:
+			var fixture:CeilingLight=lights[key]
+			if not fixture.broken:fixture.power_on()
+	progress.call(1.0,"Nemocnice sv. Anny")
+
+
+func _spot_surface(e:Dictionary) -> Dictionary:
+	if e.id==corridor_record:
+		e.field_location="hospital.trolley"
+		return {"pos":Vector3(6.68,.874,-7.60),"rot":-72.0}
+	var surface:=take_surface(e.room)
+	var rect:Rect2=room_rects[e.room]
+	var at:Vector3=surface.pos
+	var edges:Array=[absf(at.z-rect.position.y),absf(at.z-rect.end.y),absf(at.x-rect.position.x),absf(at.x-rect.end.x)]
+	e.field_side=edges.find(edges.min())
+	e.field_model=surface.get("model","desk")
+	return surface

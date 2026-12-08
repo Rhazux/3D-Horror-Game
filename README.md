@@ -4,7 +4,9 @@
 
 Český detektivní horor z pohledu první osoby. Převezmeš odložený spis nevyřešené vraždy, vstoupíš do opuštěné nemocnice sv. Anny a z dokumentů, fotografií, záznamů, vzorků a výslechů zjistíš, kdo to byl, kde, kdy a proč. Každý spis je jiný: hra si případ sama sestaví, ověří, že má jediné řešení, a postaví pro něj budovu. Vše, co najdeš, se zapisuje do koženého vyšetřovacího deníku.
 
-![Hlavní menu hry](docs/images/menu_v09.jpg)
+![Výjezd na recepci původní nemocnice](docs/images/puvodni-nemocnice/reception.jpg)
+
+[Editor Godotu, chodba A a prohlídka důkazu ve vývojovém sestavení](wiki/vyvoj/denik-vyvoje.md).
 
 ## Rozcestník
 

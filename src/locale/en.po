@@ -5,7 +5,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "menu.title"
-msgstr "St. Anne’s\nCase Files"
+msgstr "SHELVED FILES"
 
 msgid "menu.continue"
 msgstr "Continue"
@@ -65,28 +65,28 @@ msgid "brightness.instruction"
 msgstr "Adjust the brightness until the left symbol disappears\nand the middle symbol is barely visible."
 
 msgid "pavilion.prijem.name"
-msgstr "Admissions Pavilion"
+msgstr "St. Anne’s Hospital"
 
 msgid "pavilion.prijem.layout"
-msgstr "A glazed reception counter faces the waiting area. Examination rooms run along both wings."
+msgstr "The checkered reception opens onto Corridor A. The operating theatre and records room lie in the eastern ward."
 
 msgid "pavilion.prijem.landmark"
-msgstr "Glazed reception counter and a corridor of staff photographs."
+msgstr "reception counter and the entrance to Corridor A"
 
 msgid "room.prijem.V"
-msgstr "Staff entrance"
+msgstr "Reception"
 
 msgid "room.prijem.R"
-msgstr "Admissions desk"
+msgstr "Corridor A"
 
 msgid "room.prijem.O"
 msgstr "Examination room"
 
 msgid "room.prijem.S"
-msgstr "Admissions nurses’ station"
+msgstr "Nurses’ station"
 
 msgid "room.prijem.L"
-msgstr "Laboratory"
+msgstr "Operating theatre laboratory"
 
 msgid "room.prijem.A"
 msgstr "Medical records"
@@ -95,16 +95,16 @@ msgid "room.prijem.T"
 msgstr "Linen store"
 
 msgid "room.prijem.X"
-msgstr "Waiting room"
+msgstr "Room 104"
 
 msgid "pavilion.provoz.name"
-msgstr "Operations Pavilion"
+msgstr "Greywick Picture House"
 
 msgid "pavilion.provoz.layout"
-msgstr "Service corridors connect the telephone exchange, workshop and operations office."
+msgstr "Box office, auditorium, projection room and a backstage service wing."
 
 msgid "pavilion.provoz.landmark"
-msgstr "The switchboard and the cable trays that lead to it."
+msgstr "upholstered seats, a projection booth and a side-lit screen"
 
 msgid "room.provoz.V"
 msgstr "Staff entrance"
@@ -131,13 +131,13 @@ msgid "room.provoz.X"
 msgstr "Operations office"
 
 msgid "pavilion.zasobovani.name"
-msgstr "Supply Pavilion"
+msgstr "North Quay Sorting Office"
 
 msgid "pavilion.zasobovani.layout"
 msgstr "Deliveries pass from goods reception through storage to the issue window."
 
 msgid "pavilion.zasobovani.landmark"
-msgstr "Yellow and blue floor markings meet at the issue window."
+msgstr "address slips in the sorting frames and the handover window"
 
 msgid "room.zasobovani.V"
 msgstr "Staff entrance"
@@ -164,13 +164,13 @@ msgid "room.zasobovani.X"
 msgstr "Handover hall"
 
 msgid "pavilion.hudba.name"
-msgstr "Music Pavilion"
+msgstr "Blackthorn Chapel"
 
 msgid "pavilion.hudba.layout"
 msgstr "The chapel and choir loft sit between the side aisles and rehearsal rooms."
 
 msgid "pavilion.hudba.landmark"
-msgstr "Chapel columns, wooden pews and the choir loft."
+msgstr "the worn pews, choir and vestry"
 
 msgid "room.hudba.V"
 msgstr "Staff entrance"
@@ -266,7 +266,7 @@ msgid "select.new"
 msgstr "New Case"
 
 msgid "select.choose"
-msgstr "Choose a pavilion"
+msgstr "Choose an address on the investigation board."
 
 msgid "select.next"
 msgstr "Choose Difficulty"
@@ -4382,3 +4382,6 @@ msgstr "? Checking"
 
 msgid "s.ui.mark.out"
 msgstr "✕ Ruled out"
+
+msgid "hospital.trolley"
+msgstr "the transport trolley in Corridor A"

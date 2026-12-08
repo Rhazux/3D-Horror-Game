@@ -9,6 +9,12 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+## 2026-12-08 · Z tabule do původní nemocnice
+
+V Godotu 4.7.2 prošel případ `N112-SQB88-A` z výběru adresy přes recepci do chodby A. Test vedl hráče běžnými pohybovými akcemi kolem dřevěného pultu, zamířil na dokument na vozíku a otevřel jej akcí interakce. Nález `soupis` se zapsal do spisu. Druhý případ `N112-DSCZR-A` stejnou cestou zaregistroval jiný důkaz. První běh vykreslovala RTX 4060 Laptop, druhý běžel bez vykreslování. Ověření Windows exportu zůstává samostatným krokem.
+
+[Editor](../../docs/images/puvodni-nemocnice/Godot-editor.jpg) · [Recepce](../../docs/images/puvodni-nemocnice/reception.jpg) · [Chodba A](../../docs/images/puvodni-nemocnice/corridor-a.jpg) · [Otevřený dokument](../../docs/images/puvodni-nemocnice/record.jpg)
+
 ## 2026-12-08 · Návrat k původním Odloženým spisům
 
 Vývoj pokračuje z české větve 0.13-beta, revize `cfc6bdb`. Shelved Files je anglický název téže hry. Referencí pro St. Anne’s je skutečný HospitalLevel z původní 3D recepce. Předání další verze vyžaduje průchod z tabule přes dlažbu a kolem pultu do chodby A k důkazu. Toto je záznam výchozího bodu.

@@ -140,6 +140,10 @@ var _fog_built := false
 # ================================================================ stavba
 ## Postupná stavba (aby mohla běžet načítací obrazovka). progress(0..1, text)
 func build_async(progress: Callable, menu_mode: bool = false) -> void:
+	await build_original_hospital(progress, menu_mode)
+
+
+func build_original_hospital(progress: Callable, menu_mode: bool = false) -> void:
 	add_to_group("quality_listeners")
 	_menu_background = menu_mode
 	var steps := [

@@ -123,3 +123,38 @@ static func music_stand(parent: Node3D, origin: Vector3, turn: float) -> void:
 		Geo.box(leg,Vector3(0.028,0.025,0.26),Vector3(0,0.018,0.10),Mats.dark_metal())
 	Geo.box(stand,Vector3(0.48,0.32,0.026),Vector3(0,1.01,0),Mats.dark_metal(),Vector3(-17,0,0))
 	Geo.box(stand,Vector3(0.37,0.25,0.009),Vector3(0,1.023,0.021),Mats.sheet(),Vector3(-17,0,0))
+
+
+static func sorting_frames(rack:Node3D) -> void:
+	var brass:=Mats.solid(Color("#857453"),.52,.62)
+	var card:=Mats.solid(Color("#cdbe99"),.93)
+	var towns:=["North Quay","Station Road","Market Street","Harbour Lane","Bridge End","Mill Yard"]
+	for row in 2:
+		for col in 3:
+			var x:float=(col-1)*.46
+			var y:float=.93+row*.78
+			Geo.box(rack,Vector3(.028,.65,.52),Vector3(x-.22,y-.30,0),Mats.wood())
+			Geo.box(rack,Vector3(.25,.095,.013),Vector3(x,y-.01,.302),brass)
+			Geo.box(rack,Vector3(.224,.064,.005),Vector3(x,y-.01,.310),card)
+			Geo.label(rack,towns[row*3+col],Vector3(x,y-.01,.315),Vector3.ZERO,24,.00070)
+
+static func cinema_seat(parent:Node3D, at:Vector3) -> void:
+	var iron:=Mats.dark_metal()
+	var cloth:=Mats.fabric_double(Color("#583838"))
+	var foot:=Geo.node(parent,at)
+	for side in [-1,1]:
+		Geo.box(foot,Vector3(.052,.51,.38),Vector3(side*.248,.255,0),iron)
+		Geo.box(foot,Vector3(.072,.048,.42),Vector3(side*.248,.57,.03),Mats.wood())
+	Geo.box(foot,Vector3(.45,.095,.42),Vector3(0,.43,.01),cloth,Vector3(-4,0,0))
+	Geo.box(foot,Vector3(.46,.51,.095),Vector3(0,.70,-.19),cloth,Vector3(-8,0,0))
+	Geo.collider(foot,Vector3(.56,.86,.54),Vector3(0,.43,0))
+
+static func prayer_bench(parent:Node3D, at:Vector3) -> void:
+	var pew:=Geo.node(parent,at)
+	var oak:=Mats.pbr("wood",1.3,true,Color("#8d7458"))
+	for side in [-1,1]:
+		Geo.box(pew,Vector3(.085,.78,.42),Vector3(side*.76,.39,0),oak)
+	Geo.box(pew,Vector3(1.56,.082,.39),Vector3(0,.46,.015),oak)
+	Geo.box(pew,Vector3(1.54,.34,.06),Vector3(0,.70,-.16),oak,Vector3(-8,0,0))
+	Geo.box(pew,Vector3(1.34,.075,.19),Vector3(0,.12,.27),Mats.leather(Color("#493d32")))
+	Geo.collider(pew,Vector3(1.60,.84,.50),Vector3(0,.42,0))

@@ -1,4 +1,5 @@
 extends Node3D
+const OriginalHospital = preload("res://scripts/cases/original_case_hospital.gd")
 ## Scéna samostatného případu: ověření spisu, stavba mapy, hráč, stopy, zápisník,
 ## laboratoř, výslechy, strašidelné momenty, ukládání a závěr.
 
@@ -71,7 +72,7 @@ func _ready() -> void:
 	if not errs.is_empty():
 		push_warning("Spis neprošel kontrolou: %s" % "; ".join(errs))
 	# --- 2. stavba mapy
-	level = CaseLevel.new()
+	level = OriginalHospital.new() if file.c.get("pavilion","prijem")=="prijem" else CaseLevel.new()
 	level.name = "CaseHospital"
 	level.setup_case(file.c)
 	add_child(level)
@@ -105,7 +106,8 @@ func _ready() -> void:
 	player.name = "Player"
 	add_child(player)
 	var tf: Transform3D = level.spawn
-	var restored := _near_free(file.player_pos) if not save.is_empty() else Vector3.INF
+	var matching_layout:bool = not level is OriginalHospital or file.map_revision=="hospital-original"
+	var restored := _near_free(file.player_pos) if not save.is_empty() and matching_layout else Vector3.INF
 	if restored != Vector3.INF:
 		tf = Transform3D(Basis(Vector3.UP, file.player_yaw), restored)
 	elif not _floor_ok(tf.origin):
@@ -753,6 +755,7 @@ func _caption_show(source: String, text: String) -> void:
 func _autosave() -> void:
 	if file == null or player == null or not file.result.is_empty():
 		return   # odevzdaný spis se už neukládá (pozice se po zápisu do archivu maže)
+	file.map_revision = "hospital-original" if level is OriginalHospital else "pavilion"
 	file.player_pos = player.global_position
 	file.player_yaw = player.rotation.y
 	file.last_room = level.room_name_at(player.global_position)

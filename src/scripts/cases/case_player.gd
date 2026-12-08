@@ -372,28 +372,6 @@ func _process(delta: float) -> void:
 		_refresh(d)
 
 
-func bookmark() -> Array:
-	var saved:Array=[]
-	for track:Dictionary in _decks:
-		if track.is_empty():continue
-		saved.append({"id":track.id,"t":track.t,"a":track.a,"b":track.b,"loop":track.loop})
-	return saved
-
-func restore_bookmark(saved:Array,focus:String) -> void:
-	if saved.is_empty() or saved[0].get("id","")!=focus:return
-	for i in mini(saved.size(),2 if upgraded else 1):
-		var item:Dictionary=saved[i]
-		var id:String=item.get("id","")
-		if f.display_ev(id).is_empty():continue
-		if i>0:_load_deck(i,id)
-		var track:Dictionary=_decks[i]
-		var length:float=track.rec.length
-		track.t=clampf(float(item.get("t",0)),0,length)
-		track.a=clampf(float(item.get("a",-1)),-1,length)
-		track.b=clampf(float(item.get("b",-1)),-1,length)
-		track.loop=upgraded and item.get("loop",false) and track.a>=0 and track.b>track.a
-		_refresh(track)
-
 func close_player() -> void:
 	hide()
 	for d: Dictionary in _decks:

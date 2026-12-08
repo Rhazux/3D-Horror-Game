@@ -83,11 +83,9 @@ static func archive_put(save: Dictionary, status: String, result: Dictionary = {
 
 
 ## Před založením dalšího případu odloží rozehraný do archivu (nic se neztratí).
-static func shelve_current() -> bool:
+static func shelve_current() -> void:
 	var s := CaseFileScript.load_save()
 	if s.is_empty():
-		return true
-	if not archive_put(s, "uzavřený" if s.get("solved", false) else "rozpracovaný",s.get("result",{})):
-		return false
+		return
+	archive_put(s, "uzavřený" if s.get("solved", false) else "rozpracovaný")
 	CaseFileScript.clear_save()
-	return true

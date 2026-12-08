@@ -1,18 +1,6 @@
-# Shelved Files
-
-**0.16 pro Windows x64** · [Stáhnout hru](https://github.com/Rhazux/3D-Horror-Game/releases/download/v0.16.0/Shelved-Files-0.16-Windows.zip) · [Předání a výsledky](wiki/vyvoj/0.16.md) · [Měření](wiki/technika/0.16-vykon.md) · [Galerie a pohyb](wiki/grafika-a-zvuk/0.16/README.md)
-
-Ve služebně otevři mezerníkem tabuli. Zvol jednu ze čtyř adres, obtížnost a režim. Stopu musíš v terénu najít, prohlédnout a přiložit k vlastní odpovědi. V Night Shift přepínáš proud mezi průchodem a pracovním místem. Cold Case má napájené obě větve. Rozbal celý ZIP a spusť `Shelved-Files.exe`.
-
-![Čtyři adresy v aktuální hře](wiki/grafika-a-zvuk/0.16/ctyri-adresy.jpg)
-
-[Obsidian – rozcestník](wiki/README.md) · [Anglické ovládání](docs/distribution/START_HERE.txt) · [Vývojový deník](wiki/vyvoj/denik-vyvoje.md)
-
-## Původní nemocniční hra
-
 # Odložené spisy
 
-Na větvi 0.13 je pracovní anglický titul **St. Anne’s Case Files**. [Windows beta, výsledky a reprodukce měření](wiki/technika/prejimka-v0-13-beta.md).
+**Shelved Files** je anglický název české hry **Odložené spisy**. Výchozí hratelná verze této větve je 0.13-beta. [Windows beta, výsledky a reprodukce měření](wiki/technika/prejimka-v0-13-beta.md).
 
 Český detektivní horor z pohledu první osoby. Převezmeš odložený spis nevyřešené vraždy, vstoupíš do opuštěné nemocnice sv. Anny a z dokumentů, fotografií, záznamů, vzorků a výslechů zjistíš, kdo to byl, kde, kdy a proč. Každý spis je jiný: hra si případ sama sestaví, ověří, že má jediné řešení, a postaví pro něj budovu. Vše, co najdeš, se zapisuje do koženého vyšetřovacího deníku.
 

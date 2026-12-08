@@ -14,12 +14,12 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="Shelved Files"
-config/description="Reopen the district case files. Establish what each record proves."
+config/name="St. Anne’s Case Files"
+config/description="Investigate reopened cases at the abandoned St. Anne’s Hospital."
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Odlozene-spisy"
-config/version="0.16"
-run/main_scene="res://scenes/records_office.tscn"
+config/version="0.13-beta"
+run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
@@ -43,11 +43,6 @@ locale/fallback="en"
 locale/translations=PackedStringArray("res://locale/en.po")
 
 [input]
-
-planning_board={
-"deadzone": 0.5,
-"events": [Object(InputEventKey,"physical_keycode":32), Object(InputEventJoypadButton,"button_index":3)]
-}
 
 move_forward={
 "deadzone": 0.5,

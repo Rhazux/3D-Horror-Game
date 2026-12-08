@@ -7,13 +7,6 @@ aliases: [TODO]
 
 # Otevřené úkoly
 
-## Aktuální pro 0.16
-
-- První otevření terénního kufru při High dosáhlo v jednom běhu 305 ms, první nasazení filmu 145 ms. Při dalším ladění porovnat dobu první prezentace s dopadem na start a paměť. [Časy úkonů](../technika/0.16-vykon.md)
-- Nezměřené sestavy jsou RTX 5070 Ti s Ryzenem 7 9800X3D a fyzicky slabší počítač. Nezávislé první hraní anglicky mluvícího člověka zatím neproběhlo.
-
-## Historie dřívějších verzí
-
 - [x] Ověřit plynulost po úpravách z 6. 12. na autorově notebooku – nejhorší zásek ze 100 ms na 28 ms, viz [Výkon a optimalizace](../technika/vykon.md).
 - [ ] Ověřit v reálném hraní na 144Hz displeji, že pohyb kamery už neposkakuje (měření procházkou to nezachytí, protože hráče posouvá mimo fyziku).
 - [ ] Test se slabší grafikou: jak nízko sjede automatické rozlišení.

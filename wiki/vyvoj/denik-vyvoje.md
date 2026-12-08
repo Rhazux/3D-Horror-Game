@@ -9,13 +9,9 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
-## 2026-12-08 · Shelved Files 0.16
+## 2026-12-08 · Návrat k původním Odloženým spisům
 
-- Navázání na 0.15.1 a předávací revizi `3b5a3c9`. První nemocniční výjezd, potom čtyři adresy se dvěma režimy a osmi pracovními situacemi. Obnova z disku uchová napájení, rozpracovaný úkon a hráčovu poznámku.
-- Oprava fyzikální zkoušky v kapli. Pevný bod před stolem někdy blokuje nábytek. Test dojde ke stolu z boční strany, ověří zásah pohledem a teprve potom s ním pracuje.
-- Ze ZIPu prošlo 32 běžných kombinací a osm dalších nočních výjezdů se dvěma pevnými seedy na každé adrese. N222 dvakrát ukončil oba průchody s kódem 0. Staré S, N, SF1 a SF2 mají samostatné zkoušky.
-- [Windows vydání a konkrétní kódy](0.16.md) · [Měření včetně záseku u kufru](../technika/0.16-vykon.md) · [Nové fotky a videa](../grafika-a-zvuk/0.16/README.md).
-- Součástí každého dalšího předání je odpovídající zápis do vaultu, kontrola odkazů a při obrazové změně také obnova dotčené galerie. [Pravidla projektu](../../AGENTS.md).
+Vývoj pokračuje z české větve 0.13-beta, revize `cfc6bdb`. Shelved Files je anglický název téže hry. Referencí pro St. Anne’s je skutečný HospitalLevel z původní 3D recepce. Předání další verze vyžaduje průchod z tabule přes dlažbu a kolem pultu do chodby A k důkazu. Toto je záznam výchozího bodu.
 
 ## 2026-12-06 (pozdě v noci) – v0.12-beta „důkazy mění průběh“
 

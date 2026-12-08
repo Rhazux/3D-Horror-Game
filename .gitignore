@@ -7,7 +7,6 @@ builds/
 *.exe
 *.pck
 *.zip
-!wiki/technika/*-vzorky.zip
 # Blender zálohy
 *.blend1
 *.blend2

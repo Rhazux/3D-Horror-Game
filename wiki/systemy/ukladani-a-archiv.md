@@ -7,8 +7,6 @@ aliases: [Save, Archiv]
 
 # Ukládání, archiv a kódy spisů
 
-**Shelved Files 0.16** · [Uložení průběhu směny a obnova SF3](../vyvoj/0.16.md)
-
 | Soubor (`user://`) | Obsah | Kdo zapisuje |
 |---|---|---|
 | `case_save.json` | rozehraný spis: nalezené stopy, přečtené, analýzy, výslechy, souvislosti, poznámky, razítka, nápovědy, **koncept protokolu (`draft`)**, **číslo pokusu (`run_id`)**, odemčené a **otevřené dveře s úhlem křídla (`door_open`)**, poloha a natočení hráče, herní čas | `case_file.gd` (schéma 1), automaticky každých 20 s a po zavření deníku |

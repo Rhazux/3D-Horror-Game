@@ -4,17 +4,17 @@
 
 Český detektivní horor z pohledu první osoby. Převezmeš odložený spis nevyřešené vraždy, vstoupíš do opuštěné nemocnice sv. Anny a z dokumentů, fotografií, záznamů, vzorků a výslechů zjistíš, kdo to byl, kde, kdy a proč. Každý spis je jiný: hra si případ sama sestaví, ověří, že má jediné řešení, a postaví pro něj budovu. Vše, co najdeš, se zapisuje do koženého vyšetřovacího deníku.
 
-## Aktuální vývojové sestavení 0.13.3-dev
+## Aktuální vývojové sestavení 0.13.4-dev
 
-[Stáhnout hru pro Windows](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.3-dev/Odlozene-spisy-0.13.3-dev-Windows.zip) · [Stáhnout obrazový atlas pro prohlížení offline](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.3-dev/Odlozene-spisy-0.13.3-dev-Obrazovy-atlas.zip)
+[Stáhnout hru pro Windows](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.4-dev/Odlozene-spisy-0.13.4-dev-Windows.zip) · [Stáhnout obrazový atlas](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.4-dev/Odlozene-spisy-0.13.4-dev-Obrazovy-atlas.zip)
 
-Rozbal herní ZIP a spusť `Odlozene-spisy.exe`. Začneš v okresní služebně. Mezerníkem otevři tabuli a vyber adresu. První výjezd využívá původní nemocnici sv. Anny s kostkovanou recepcí, chodbou A a pokojem 104.
+Rozbal herní ZIP a spusť `Odlozene-spisy.exe`. Ve služebně otevři mezerníkem tabuli. První výjezd vede na kostkovanou recepci původní nemocnice sv. Anny.
 
-| Nemocnice sv. Anny | Blackthorn Chapel | North Quay Sorting Office | Greywick Picture House |
-| --- | --- | --- | --- |
-| ![Recepce](docs/atlas-0.13.3/01-nemocnice/01.jpg) | ![Loď kaple](docs/atlas-0.13.3/02-kaple/02.jpg) | ![Třídírna](docs/atlas-0.13.3/03-tridirna/02.jpg) | ![Hlediště](docs/atlas-0.13.3/04-kino/01.jpg) |
+V kapli, třídírně a kině se při výjezdu i obnovení spisu zobrazí současná podoba mapy z původního úhlu. Oprava také řeší oporu dokumentů, vybavení tří pracovišť, prostorový zvuk dveří a první otevření tabule. Na izolovaných profilech prošlo 32 případů se 101 doloženými odpověďmi.
 
-Čtyři adresy, čtyři obtížnosti a oba režimy daly 32 dokončených spisů. U všech 101 požadovaných odpovědí stačily získané přílohy k doložení závěru. Všech 32 výsledků se znovu otevřelo v archivu. [Protokol a výkon](docs/atlas-0.13.3/KONTROLY.md) · [Galerie a čtyři souvislé záznamy](docs/atlas-0.13.3/README.md) · [Vývojový deník](wiki/vyvoj/denik-vyvoje.md) · [Předchozí atlas 0.13.2](docs/atlas-0.13.2/ATLAS.html)
+![Načítání kaple, třídírny a kina](docs/atlas-0.13.4/nacitani/prehled.jpg)
+
+[Fotografie a zvuk](docs/atlas-0.13.4/README.md) · [Kontroly a výkon](docs/atlas-0.13.4/KONTROLY.md) · [Vývojový deník](wiki/vyvoj/denik-vyvoje.md)
 
 ## Rozcestník
 
@@ -51,7 +51,7 @@ Rozbal herní ZIP a spusť `Odlozene-spisy.exe`. Začneš v okresní služebně.
 | Žánr | Detektivní horor z pohledu první osoby |
 | Počet hráčů | Jeden hráč |
 | Cílová platforma | PC – Windows |
-| Stav projektu | 0.13.2-dev |
+| Stav projektu | 0.13.4-dev |
 | Licence | MIT |
 
 ## Popis hry

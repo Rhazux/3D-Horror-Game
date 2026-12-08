@@ -9,6 +9,12 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+## 2026-12-08 · Windows sestavení 0.13.4-dev
+
+V kapli, třídírně a kině se při výjezdu i obnovení spisu zobrazí současná podoba mapy z původního úhlu. Oprava také řeší oporu dokumentů, vybavení tří pracovišť, prostorový zvuk dveří a první otevření tabule. Na izolovaných profilech prošlo 32 případů se 101 doloženými odpověďmi.
+
+[Windows ZIP](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.4-dev/Odlozene-spisy-0.13.4-dev-Windows.zip) · [Obrazový atlas](../../docs/atlas-0.13.4/README.md) · [Výsledky a rozsah ověření](../../docs/atlas-0.13.4/KONTROLY.md)
+
 ## 2026-12-08 · Ověřené Windows sestavení 0.13.3-dev
 
 Původní nemocnice sv. Anny zůstává první adresou. V kapli, třídírně a kině jsou zásadní opravy otvorů ve stěnách, průchodů dveří a vybavení pracovišť. Ve služebně mají okna hloubku zdi, výdej otevírá nabídku vybavení a metadata archivu se vejdou na levou stránku. Čtyři adresy, čtyři obtížnosti a oba režimy daly 32 dokončených spisů. U všech 101 požadovaných odpovědí stačily získané přílohy k doložení závěru. Všech 32 výsledků se znovu otevřelo v archivu.

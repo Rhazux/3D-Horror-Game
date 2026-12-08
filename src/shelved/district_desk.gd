@@ -32,7 +32,9 @@ var active_set:=""
 var left:VBoxContainer
 var right:VBoxContainer
 var body:HBoxContainer
-var foot:HBoxContainer
+var foot:HFlowContainer
+var one_side_right:=false
+var tape_return:=""
 var lscroll:ScrollContainer
 var rscroll:ScrollContainer
 var scrolls:Dictionary={}
@@ -79,6 +81,12 @@ func go(next:String) -> void:
 	page=next
 	draw_page()
 
+func journal_from_tape() -> void:
+	var id:=record_id
+	playback.close_player()
+	tape_return=id
+	open("Evidence & Suspects")
+
 func open_field_journal() -> void:
 	field_bookmark={"record":record_id,"reverse":reverse,"zoomed":zoomed,"tilt":original_tilt,"stack":stack.duplicate()}
 	in_hand=false
@@ -87,6 +95,13 @@ func open_field_journal() -> void:
 func back() -> void:
 	if page=="Loading":return
 	if stack.size()>0:page=stack.pop_back();draw_page();return
+	if not tape_return.is_empty():
+		record_id=tape_return
+		tape_return=""
+		page="Tape transport"
+		ejecting_tape=false
+		show_deck()
+		return
 	if not field_bookmark.is_empty():
 		record_id=field_bookmark.record
 		reverse=field_bookmark.reverse
@@ -204,7 +219,7 @@ func draw_page() -> void:
 	lscroll=column();left=lscroll.get_child(0)
 	body.add_child(VSeparator.new())
 	rscroll=column();right=rscroll.get_child(0)
-	wrap.add_child(HSeparator.new());foot=HBoxContainer.new();wrap.add_child(foot)
+	wrap.add_child(HSeparator.new());foot=HFlowContainer.new();wrap.add_child(foot)
 	if notice!="":text(right,notice,19,"italic");notice=""
 	match page:
 		"Planning Board":board()
@@ -250,6 +265,26 @@ func draw_page() -> void:
 		"Compare sources":compare()
 		"Person":person()
 		"Collected":collected()
+		"Notebook":
+			text(left,"Field notes",26,"title")
+			var memo:=TextEdit.new()
+			memo.custom_minimum_size.y=160
+			memo.wrap_mode=TextEdit.LINE_WRAPPING_BOUNDARY
+			memo.text=host.run.notes.get("_notebook","")
+			left.add_child(memo)
+			memo.text_changed.connect(func():host.run.notes["_notebook"]=memo.text;host.save())
+			text(right,"Notes on originals and people",21,"semi")
+			for key:String in host.run.notes:
+				if key!="_notebook" and str(host.run.notes[key])!="":
+					var label:String=host.c.records[key].title if host.c.records.has(key) else key
+					text(right,label,18,"semi")
+					text(right,host.run.notes[key],18)
+		"Statements":
+			text(left,"Filed testimony and recordings",25,"title")
+			for id:String in host.run.found:
+				if id in ["first","second","transfer","original","alternate"]:
+					button(left,host.c.records[id].title,show_record.bind(id))
+			text(right,"Select a filed source to read the witness's own account or inspect its recording.")
 		"Record","Transcript":document()
 		"Timeline":timeline()
 		"Final report":report()
@@ -279,9 +314,17 @@ func draw_page() -> void:
 		if page in ["Equipment Counter","Field kit"]:
 			button(foot,"Back",func():workbench.close_case(back))
 		else:button(foot,"Back",back)
-		if page in ["Evidence & Suspects","Collected","Final report","Timeline"]:
-			for dest in ["Evidence & Suspects","Collected","Timeline","Final report"]:button(foot,dest,switch_page.bind(dest),dest==page)
+		if page in ["Evidence & Suspects","Collected","Final report","Timeline","Statements","Notebook"]:
+			for dest in ["Evidence & Suspects","Collected","Timeline","Statements","Notebook","Final report"]:button(foot,dest,switch_page.bind(dest),dest==page)
 			button(foot,"Manual",func():go("Field Manual"))
+	if get_viewport_rect().size.x<1100 and lscroll.visible and rscroll.visible and page!="Planning Board":
+		var swap:=button(header,"Facing page",func():
+			one_side_right=not one_side_right
+			lscroll.visible=not one_side_right
+			rscroll.visible=one_side_right)
+		swap.tooltip_text="Turn between the left and right leaf"
+		lscroll.visible=not one_side_right
+		rscroll.visible=one_side_right
 	rendered=page+("/"+record_id if page=="Record" else "/"+subject if page=="Person" else "")
 	var pos:Array=scrolls.get(rendered,[0,0]);lscroll.set_deferred("scroll_vertical",pos[0]);rscroll.set_deferred("scroll_vertical",pos[1])
 	var first=left.find_next_valid_focus()
@@ -315,6 +358,7 @@ func board() -> void:
 	picker(right,levels,levels[host.level],func(s):host.level=levels.find(s);draw_page())
 	text(right,["A suggested pair of collected sources is available.","Choose your sources and inspect each finding.","Check origin, custody and time without automatic hints.","Search a full roll of twenty; resolve competing theories independently."][host.level],18)
 	text(right,"Issued field kit · "+(", ".join(host.state.packed) if host.state.packed else "No optional tools")+" · "+str(host.state.credits)+" credits",18)
+	text(right,"Departure · "+Files.MODES[host.mode]+" · "+str(place.title)+" · "+Terms.difficulty(host.level),17,"semi")
 	button(right,"Equipment Counter",func():go("Equipment Counter"))
 	if not host.state.attempt.is_empty():button(right,"Resume Investigation",func():host.enter_field(false))
 	button(right,"Depart",func():
@@ -322,6 +366,10 @@ func board() -> void:
 		if host.state.last.get(str(host.site),-1)==seed_value%2:seed_value+=1
 		host.prepare_code(Files.code_for(host.site,host.level,seed_value,3)))
 	button(right,"Case Archive",func():go("Case Archive"))
+
+func align_pins() -> void:
+	for pin:Node in get_children():
+		if pin.has_meta("map_address"):position_pin(pin,pin.get_meta("map_address"))
 
 func position_pin(marker:Button,index:int) -> void:
 	if not is_instance_valid(marker) or not marker.is_inside_tree() or page!="Planning Board":return

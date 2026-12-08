@@ -15,3 +15,5 @@ County map, locations, scenarios, field equipment, portraits and film plates wer
 
 Fieldwork 0.15: the five workstations, parish survey image, held originals, field case observations and grip changes were authored for Shelved Files. The Blender workstation generator is tools/shelved/build_workstations.py. Original project licence applies.
 The issued torch and articulated leather grip were built from metre-scale swept meshes in tools/shelved/build_torch_grip.py. The project owns this original model.
+
+0.16 production audio: the Greywick rehearsal phrase is an original English line rendered with a Windows speech synthesizer, edited with a repeated fragment for the prop reel. No voice engine is distributed.

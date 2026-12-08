@@ -9,6 +9,8 @@ var player: CharacterBody3D
 var cam: Camera3D
 var lamp: SpotLight3D
 var ui: Control
+var caption: Label
+var caption_timer: Timer
 var prompt: Label
 var dot: Label
 var state: Dictionary
@@ -32,6 +34,7 @@ var remapping:=""
 var held_tool:Node3D
 var torch_hand:Node3D
 var thumb_motion:Tween
+var board_glide:Tween
 var gait_phase:=0.0
 var tool_name:=""
 var transferring:=false
@@ -92,10 +95,29 @@ func _ready() -> void:
 	prompt.anchor_right=1
 	prompt.anchor_top=.82
 	prompt.anchor_bottom=.82
+	caption=Label.new()
+	hud.add_child(caption)
+	caption.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	caption.anchor_left=.1
+	caption.anchor_right=.9
+	caption.offset_top=19
+	caption.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	caption.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	caption.add_theme_constant_override("outline_size",6)
+	caption.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	caption_timer=Timer.new()
+	caption_timer.one_shot=true
+	add_child(caption_timer)
+	caption_timer.timeout.connect(caption.hide)
+	GameState.notify.connect(func(message:String,seconds:float):
+		caption.text=message
+		caption.show()
+		caption_timer.start(seconds))
 	ui=Desk.new()
 	ui.host=self
 	hud.add_child(ui)
 	ui.hide()
+	hud.move_child(caption,-1)
 	office()
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--case-code=") and not Files.decode(arg.trim_prefix("--case-code=")).is_empty(): prepare_code(arg.trim_prefix("--case-code="))
@@ -112,9 +134,9 @@ func office() -> void:
 	add_child(world)
 	acoustic_room=-2
 	world.office(state.archive)
-	apply_settings()
 	run={}
 	c={}
+	apply_settings()
 	player.position=Vector3(0,.04,2.7)
 	player.rotation.y=0
 	pitch=-.04
@@ -194,7 +216,13 @@ func save() -> void:
 func focus_board() -> void:
 	held=true
 	office_cam.global_transform=world.board_camera
-	if not GameState.calm_motion:GameState.set_fade(.55);GameState.fade_to(0,.2)
+	if not GameState.calm_motion:
+		office_cam.global_transform=cam.global_transform
+		if is_instance_valid(board_glide):board_glide.kill()
+		board_glide=create_tween()
+		board_glide.tween_property(office_cam,"global_transform",world.board_camera,.20).set_trans(Tween.TRANS_SINE)
+		board_glide.finished.connect(func():
+			if is_instance_valid(ui) and held and ui.page=="Planning Board":ui.align_pins())
 	office_cam.current=true
 	ui.open("Planning Board")
 
@@ -237,6 +265,7 @@ func pose_torch(inspecting:bool) -> void:
 	if is_instance_valid(held_tool):held_tool.visible=not inspecting
 
 func free_look() -> void:
+	if is_instance_valid(board_glide):board_glide.kill()
 	ui.clear_original()
 	ui.field_bookmark.clear()
 	ui.in_hand=false
@@ -401,6 +430,10 @@ func key_name(action: String) -> String:
 
 
 func _input(event:InputEvent) -> void:
+	if is_instance_valid(ui) and is_instance_valid(ui.playback) and event.is_action_pressed("journal") and not event.is_echo():
+		get_viewport().set_input_as_handled()
+		ui.journal_from_tape()
+		return
 	if held and ui.page=="Planning Board" and event.is_action_pressed("planning_board") and not event.is_echo():
 		var focus:=get_viewport().gui_get_focus_owner()
 		if not (focus is LineEdit or focus is TextEdit):

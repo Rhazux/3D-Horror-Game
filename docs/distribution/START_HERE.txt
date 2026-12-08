@@ -1,29 +1,15 @@
-Shelved Files
-Windows x64 · 0.15.1 Fieldwork
+Shelved Files 0.16
+Windows x64
 
-Extract the entire ZIP into one folder and run Shelved-Files.exe. Keep the PCK beside the EXE. The game runs offline.
+Extract the ZIP into one folder and open Shelved-Files.exe.
+In the records office, use Space for the Planning Board, E to examine a station,
+and J for the Field Manual. Use the board to choose Game Mode, Location,
+Difficulty and Equipment, then Depart. A case opens after arrival.
 
-At the county records office
-Walk with W A S D and look with the mouse. Space focuses the district planning board from anywhere in the office. E operates the station under the crosshair. J opens the Field Manual. Esc steps back through the active view. The office menu includes Settings and Quit. Keyboard focus is visible. The field controls can be rebound in Settings.
-
-Choose an address and difficulty separately. Check the issued kit, then Depart. The file opens after arrival. You can reopen it in the journal. All cases can be completed using the issued kit. To practice before departure, read the example counterfoils at the Reference Desk.
-
-In the field
-Examine the originals with E. Turn a record over, inspect its source, or add your own note. The signed roll establishes the known people. The laboratory travels in your field case near the entrance. F switches the torch. In J, open Evidence & Suspects, choose collected sources and make a specific comparison. Correct for a local clock before using a continuous record as an alibi. On harder cases also identify the independent reference.
-
-Tick a verified finding to apply it to the person list. Select a faded name and read Why? Follow its original records. You can turn a finding off, mark your own crosses or circle My Theory. A lift from a moveable object establishes contact. The clock, location and role of a person in a record each require evidence.
-
-Draft all four answers yourself in Final report. Attach the supporting records for each question. At the field exit you can keep investigating, amend the draft, file it for later or submit. Confirmation closes that attempt. Open its folder in the office to read your own answers again.
-
-Equipment
-A supported answer earns 20 credits. The Light frame costs 65 credits and the Comparison folio costs 50. Purchase and packing are separate. Name a loadout at the counter to recall it later. The issue kit is always free. In the field, open the case with E, take out a packed tool and use it with your collected originals. The light frame has opacity and horizontal and vertical registration. The comparison folio retains the selected pair. Use the field case or its manual entry for controls.
-
-Case codes
-Use Case Archive at the office. SF2-22-00000 opens the chapel inquiry. Start with the deposition and check where the witness was seated. SF2-32-00000 opens the postal inquiry. Follow one consignment number and check who signed which column. Normal Depart starts an SF2 file.
-
-Earlier files remain available. SF1-11-00000 starts a six-person hospital investigation. SF1-52-00000 opens an eight-person film case at Greywick Picture House. Historical N and S codes open their original hospital layouts.
-
-Profiles
-The default save location remains %APPDATA%\Odlozene-spisy. For an independent first play, run Shelved-Files.exe -- --profil=first-visit-01 from the extracted folder. Pick a fresh name for each new observer. Reuse the same name to continue the same career.
-
-In the field hold a record, turn it over, bring it closer, or tilt it into the torch beam. J opens your journal. Back returns you to the face and reading distance you were using. In the chapel use both sight lines from the kneeler. Enter only details you can substantiate in Compare collected sources. A correct answer without its supporting records earns no credit.
+Cold Case supplies both lighting circuits. On Night Shift the selector at the
+entrance sends current to the passage lights or the site's work station.
+F toggles the torch. In the field, J opens the case journal. Inspect original
+records, make your own comparisons and file your report at the exit.
+The Case Archive is to the left of the office. Its folders retain your answers.
+Esc opens the menu. Settings includes subtitles, reduced motion and field controls.
+Saved careers and earlier case codes can be opened from the office.

@@ -116,6 +116,13 @@ static func make(code: String) -> Dictionary:
 			reopened_cases=JSON.parse_string(FileAccess.get_file_as_string("res://shelved/reopened_cases.json"))
 		var dossier: Array=reopened_cases[address.id][variant]
 		case_file.episode=dossier
+		if site==1:records[dossier[2]].room=2
+		case_file.story.opening=case_file.story.opening.replace("21:14 and 21:16",interval.replace("–"," and "))
+		# Movable boxed material is shelved at alternate reachable tables on newer visits.
+		if seed_value%4>=2:
+			var first_room:int=records.letter.room
+			records.letter.room=records.trace.room
+			records.trace.room=first_room
 		if site==2 and variant==1:
 			records.period.back+=" The V-shaped gap repeats once per turn of the repaired green rim on the cage copy. The fitter signed the carbon before the ramp transfer."
 		if site==4 and variant==1:

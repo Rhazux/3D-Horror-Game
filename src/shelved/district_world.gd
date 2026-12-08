@@ -82,8 +82,9 @@ func sound(path: String, at: Vector3, level: float) -> void:
 func lamp(p: Vector3, warm: bool, radius: float=7.0) -> void:
 	var colour:=Color("#ffe6bb") if warm else Color("#c4deec")
 	Geo.box(self,Vector3(1.05,.08,.19),p,Mats.dark_metal())
-	Geo.box(self,Vector3(.92,.03,.13),p-Vector3.UP*.052,Mats.emissive(colour,1.8))
-	Geo.omni(self,p-Vector3.UP*.19,colour,1.25,radius,GameState.high_quality)
+	var diffuser:=Geo.box(self,Vector3(.92,.03,.13),p-Vector3.UP*.052,Mats.emissive(colour,1.8))
+	var light:=Geo.omni(self,p-Vector3.UP*.19,colour,1.25,radius,GameState.high_quality)
+	light.set_meta("diffuser",diffuser)
 
 func desk(p: Vector3, width:=1.3) -> void:
 	Geo.solid_box(self,Vector3(width,.085,.72),p+Vector3.UP*.85,Mats.wood())

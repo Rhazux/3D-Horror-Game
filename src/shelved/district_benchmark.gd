@@ -4,7 +4,8 @@ var game
 var site:=-1
 var target:=""
 var detail:Dictionary={"ui":[],"frames":[]}
-var version:=2
+var version:=3
+var night:=false
 var native:=false
 var large:=false
 var probe
@@ -24,6 +25,7 @@ func run():
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--site="):site=int(arg.substr(7))
 		if arg.begins_with("--json="):target=arg.substr(7)
+		if arg=="--night":night=true
 		if arg=="--reference-sf1":version=1
 		if arg=="--native":native=true
 		if arg=="--large":large=true
@@ -38,6 +40,7 @@ func run():
 	if site>=0:
 		start=Time.get_ticks_usec()
 		var files=load("res://shelved/district_case.gd")
+		game.mode="night" if night else "cold"
 		game.depart(files.code_for(site,3,0,version))
 		while game.ui.page!="Opening file":await get_tree().process_frame
 		await RenderingServer.frame_post_draw
@@ -70,6 +73,8 @@ func run():
 				var act:Callable=game.focus_board if page=="Planning Board" else game.ui.open.bind(page)
 				await ui_sample(page,act,repeat);game.free_look()
 	else:
+		if night:
+			for i in 2:await ui_sample("Switch supply branch",game.supply.switch_branch,i)
 		game.run.found=game.c.records.keys()
 		for repeat in 3:
 			for page in ["Evidence & Suspects","Collected","Field kit"]:
@@ -78,6 +83,7 @@ func run():
 		await ui_sample("Submit and archive",game.ui.submit,0)
 		await ui_sample("Return to office",game.office,0)
 		await ui_sample("Open updated archive",game.ui.open.bind("Case Archive"),0)
+	detail.mode="Night Shift" if night else "Cold Case"
 	detail.case_version=version
 	detail.renderer=RenderingServer.get_current_rendering_method()
 	detail.gpu=RenderingServer.get_video_adapter_name()

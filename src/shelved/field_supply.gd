@@ -11,6 +11,7 @@ var details: Array
 var lever: Node3D
 var dial: Label3D
 var fixture: OmniLight3D
+var route_room: int
 var passage: Array[OmniLight3D] = []
 var mechanism: Node3D
 var drive: Tween
@@ -21,9 +22,12 @@ func setup(game) -> void:
 	details = BRANCHES[int(game.c.site)].duplicate()
 	details[2]=game.c.episode[2]
 	var world = game.world
+	route_room={0:4,1:4,2:1,4:1}[int(game.c.site)]
+	if game.c.variant==1 and game.c.site==0:details[1]="Porter’s key tray"
+	if game.c.variant==1 and game.c.site==2:details[1]="Cage rim gauge"
 	var point: Vector3 = world.targets[details[2]].position
 	for light: Node in world.get_children():
-		if light is OmniLight3D and (light.position.distance_to(world.centres[0]) < 4.5 or light.position.distance_to(world.centres[5]) < 4.5):
+		if light is OmniLight3D and (light.position.distance_to(world.centres[0]) < 4.5 or light.position.distance_to(world.centres[route_room]) < 4.5):
 			passage.append(light)
 	var plate: Vector3 = world.centres[0] + Vector3(1.48,1.22,-world.span.y*.5+.29)
 	Geo.box(self,Vector3(.88,.85,.13),plate,Mats.metal_green())
@@ -60,7 +64,10 @@ func apply() -> void:
 	var work := powered()
 	var night: bool = host.run.get("mode","cold") == "night"
 	fixture.visible=work
-	for light in passage:light.visible=not night or not work
+	for light in passage:
+		light.visible=not night or not work
+		var diffuser:MeshInstance3D=light.get_meta("diffuser")
+		diffuser.visible=light.visible
 	lever.rotation.z=deg_to_rad(-38 if work else 38)
 	dial.modulate=Color("#f9e3aa")
 	dial.text=str(details[1] if work else details[0]).to_upper()
@@ -113,5 +120,5 @@ func operate() -> void:
 	if host.c.site==4 and host.c.variant==1 and host.run.reconstructed:
 		GameState.play_3d("greywick_rehearsal",mechanism.global_position,-12)
 	else:GameState.play_3d(details[3],mechanism.global_position,-12)
-	GameState.show_message(details[4],4.0)
+	if GameState.subtitles:GameState.show_message(host.c.episode[6] if host.run.reconstructed else str(details[4]),4.0)
 	host.save()

@@ -20,8 +20,8 @@ func run():
 	game.ui.open("Field Manual");await shot("manual")
 	game.ui.open("Equipment Counter");await shot("counter")
 	game.free_look()
-	for i in 5:
-		game.depart(Files.code_for(i,1,0,2))
+	for i in [0,1,2,4]:
+		game.depart(Files.code_for(i,1,0,3))
 		while game.ui.page!="Opening file":await process_frame
 		game.free_look()
 		await shot(Files.addresses()[i].id+"-entry")
@@ -55,9 +55,11 @@ func run():
 		var use:=InputEventAction.new();use.action="interact";use.pressed=true
 		root.push_input(use,true);await process_frame
 		use.pressed=false;root.push_input(use,true)
+		if game.ui.page=="Workstation":
+			await shot(Files.addresses()[i].id+"-station")
+			for j in 3:game.supply.advance()
 		if game.ui.page!="Record":push_error("Original did not open "+id);quit(1);return
 		await shot("SPOILER-original-"+str(Files.addresses()[i].id))
 		game.office()
-	game.queue_free()
-	for i in 5:await process_frame
-	quit()
+	current_scene=game
+	root.get_node("GameState").quit_game()

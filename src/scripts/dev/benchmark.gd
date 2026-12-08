@@ -79,8 +79,10 @@ static func run(tree: SceneTree, player: Node3D, stops: Array, label: String, ex
 	f.store_string(txt)
 	var f2 := FileAccess.open(DataDir.p("benchmark_%s.csv" % label), FileAccess.WRITE)
 	f2.store_string("\n".join(csv))
+	f2.close()
+	f.close()
 	print(txt)
-	tree.quit()
+	GameState.quit_game()
 
 
 ## Realistická procházka: hráč jde rychlostí chůze místnost po místnosti přes dveře, v každé se
@@ -185,5 +187,9 @@ static func walk(tree: SceneTree, player: Node3D, route: Array, label: String, e
 	txt += "záseky (> 25 ms):\n" + "\n".join(spikes) + "\n"
 	var f := FileAccess.open(DataDir.p("benchmark_%s.txt" % label), FileAccess.WRITE)
 	f.store_string(txt)
+	f.close()
 	print(txt)
-	tree.quit()
+	var camera := player.get_viewport().get_camera_3d()
+	if camera: camera.compositor = null
+	if DisplayServer.get_name() != "headless": await RenderingServer.frame_post_draw
+	GameState.quit_game()

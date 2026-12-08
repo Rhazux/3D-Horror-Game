@@ -117,8 +117,11 @@ static func view(c: Dictionary, e: Dictionary) -> Dictionary:
 	var id: String = e.id
 	var values := {"room": Terms.room(c, e.room).to_lower(), "victim": c.victim.name}
 	if e.has("spot_model") and e.has("spot_side"):
-		values.spot = Brief.message("doc.spot", {"furniture": Brief.message("doc.furniture." + String(e.spot_model)), "side": Brief.message("doc.side.%d" % e.spot_side)})
+		values.spot = Brief.message("doc.spot", {"furniture": Brief.message("doc.furniture." + String(e.get("field_model",e.spot_model))), "side": Brief.message("doc.side.%d" % e.get("field_side",e.spot_side))})
 		out.spot_label = Brief.message("doc.location", {"room": Terms.room(c, e.room), "spot": values.spot})
+	if e.has("field_location"):
+		values.spot=Brief.message(e.field_location)
+		out.spot_label=values.spot
 	var facts: Array = e.get("facts", [])
 	var fact: Dictionary = facts[0] if not facts.is_empty() else {}
 	if int(c.gen_version) == 1 and id in ["pouzdro", "vydejka_klic", "vraceni", "alibi_otisk"]:

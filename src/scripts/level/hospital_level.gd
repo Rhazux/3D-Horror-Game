@@ -140,6 +140,10 @@ var _fog_built := false
 # ================================================================ stavba
 ## Postupná stavba (aby mohla běžet načítací obrazovka). progress(0..1, text)
 func build_async(progress: Callable, menu_mode: bool = false) -> void:
+	await build_original_hospital(progress, menu_mode)
+
+
+func build_original_hospital(progress: Callable, menu_mode: bool = false) -> void:
 	add_to_group("quality_listeners")
 	_menu_background = menu_mode
 	var steps := [
@@ -699,11 +703,23 @@ func _pickup(id: String, model: String, pos: Vector3, rot_y: float = 0.0, scale_
 	return p
 
 
-func _sign(text: String, pos: Vector3, rot_y: float, w: float = 0.9, dark := false) -> void:
-	if dark:
-		Geo.sign_plate(self, text, pos, rot_y, w, 0.22, Color(0.2, 0.36, 0.42), Color(0.92, 0.92, 0.88), 60)
-	else:
-		Geo.sign_plate(self, text, pos, rot_y, w, 0.2)
+## Nemocniční dveřní tabulka; čelo směřuje do chodby.
+func _room_plate(caption: String, wall_xz: Vector2, facing: float) -> void:
+	const WIDTH := 0.32
+	const HEIGHT := 0.115
+	const TYPE_SIZE := 72
+	var holder := Geo.node(self, Vector3(wall_xz.x, 1.55, wall_xz.y), facing)
+	holder.name = "RoomPlate_" + caption
+	# Černě lakovaný ocelový držák přesahuje bílý smaltovaný plech po obvodu o 5 mm.
+	var rim := Mats.solid(Color("#161616"), 0.53, 0.12)
+	var enamel := Mats.solid(Color("#f1f1f1"), 0.64, 0.02)
+	var steel := Mats.solid(Color("#717270"), 0.52, 0.72)
+	Geo.box(holder, Vector3(WIDTH, HEIGHT, 0.009), Vector3.ZERO, rim)
+	Geo.box(holder, Vector3(WIDTH - 0.010, HEIGHT - 0.010, 0.002), Vector3(0, 0, 0.0048), enamel)
+	for side in [-1, 1]:
+		Geo.cyl(holder, 0.0025, 0.0015, Vector3(side * 0.148, 0, 0.0062), steel, Vector3(90, 0, 0), 8)
+	var pitch := Geo.fit_pixel(caption, TYPE_SIZE, WIDTH - 0.044, HEIGHT - 0.038, 0.00076)
+	Geo.label(holder, caption, Vector3(0, 0, 0.0069), Vector3.ZERO, TYPE_SIZE, pitch, Color("#101010"))
 
 
 # ================================================================ recepce
@@ -714,7 +730,7 @@ func _lobby() -> void:
 	Props.spawn(self, "office_chair", Vector3(12.2, 0, 5.55), 200)
 	Props.spawn(self, "shelf_binders", Vector3(14.0 - WB - 0.19, 0, 6.6), -90)
 	Props.spawn(self, "wall_clock", Vector3(11.0, 2.35, 4.11), 0, false)
-	_sign("RECEPCE", Vector3(11.2, 2.5, 8.2), 0, 1.3)
+	Geo.sign_plate(self, "RECEPCE", Vector3(11.2, 2.5, 8.2), 0, 1.3, 0.2)
 	_papers(Vector3(11.8, 0, 9.5), 5, 0.9, 11)
 	_papers(Vector3(12.6, 0.772, 4.5), 3, 0.15, 3)
 	Props.spawn(self, "chair_row", Vector3(-3.0 + WB + 0.31, 0, 9.0), 90)
@@ -738,13 +754,9 @@ func _lobby() -> void:
 	add_child(el)
 	el.position = Vector3(13.85, 1.2, 12.6)
 	Geo.label(self, "MIMO\nPROVOZ", Vector3(13.82, 1.35, 12.6), Vector3(0, -90, -6), 34, 0.0016, Color(0.6, 0.05, 0.04))
-	_sign("ODDĚLENÍ B – CHIRURGIE", Vector3(13.88, 2.62, 10.0), -90, 1.8, true)
 	exit_sign_mat = Mats.emissive_unique(Color(0.15, 1.0, 0.4), 1.6)
-	Props.spawn(self, "exit_sign", Vector3(6.0, 2.885, 13.9), 180, false, {"lamp_green": exit_sign_mat})
-	Geo.label(self, "VÝCHOD", Vector3(6.0, 2.885, 13.83), Vector3(0, 180, 0), 56, 0.0022, Color(0.9, 1.0, 0.92))
-	exit_sign_light = Geo.omni(self, Vector3(6.0, 2.6, 13.5), Color(0.2, 1.0, 0.45), 0.35, 3.5)
-	_sign("POKOJE 103–104  ·  SESTERNA  ·  VYŠETŘOVNA", Vector3(6.0, 2.42, 4.25), 0, 2.8, true)
-	_sign("ODDĚLENÍ A – INTERNA", Vector3(6.0, 2.42, 3.75), 180, 2.0, true)
+	Geo.box(self, Vector3(0.13, 0.065, 0.045), Vector3(7.5, 2.55, 13.88), exit_sign_mat)
+	exit_sign_light = Geo.omni(self, Vector3(7.5, 2.55, 13.5), Color(0.2, 1.0, 0.45), 0.35, 3.5)
 	_poster(Vector3(1.4, 1.55, 4.11), 0, "poster_hands.png")
 	_poster(Vector3(2.25, 1.5, 4.11), 0, "poster_quiet.png")
 	_poster(Vector3(8.6, 1.55, 4.11), 0, "poster_hands.png", 0.4, 0.56)
@@ -762,13 +774,12 @@ func _corridor_a() -> void:
 	Props.spawn(self, "ceiling_tile_fallen", Vector3(6.2, 0.022, -16.2), 0, false)
 	Props.spawn(self, "wall_clock", Vector3(7.39, 2.35, -9.0), -90, false)
 	Props.spawn(self, "trash_bin", Vector3(7.5 - WB - 0.19, 0, -19.6), 0)
-	_sign("POKOJ 104", Vector3(4.62, 1.75, -0.95), 90, 0.6)
-	_sign("SESTERNA", Vector3(7.38, 1.75, -0.05), -90, 0.6)
-	_sign("POKOJ 103", Vector3(4.62, 1.75, -10.95), 90, 0.6)
-	_sign("ÚDRŽBA", Vector3(7.38, 1.75, -13.45), -90, 0.6)
-	_sign("DENNÍ MÍSTNOST", Vector3(4.62, 1.75, -20.4), 90, 0.75)
-	_sign("PRIMÁŘ", Vector3(7.38, 1.75, -20.45), -90, 0.6)
-	_sign("SCHODIŠTĚ", Vector3(6.0, 2.45, -25.88), 0, 0.9)
+	_room_plate("POKOJ 104", Vector2(4.606, -0.95), 90)
+	_room_plate("SESTERNA", Vector2(7.394, -0.05), -90)
+	_room_plate("POKOJ 103", Vector2(4.606, -10.95), 90)
+	_room_plate("ÚDRŽBA", Vector2(7.394, -13.45), -90)
+	_room_plate("DENNÍ MÍSTNOST", Vector2(4.606, -20.4), 90)
+	_room_plate("PRIMÁŘ", Vector2(7.394, -20.45), -90)
 	_poster(Vector3(4.61, 1.5, -8.6), 90, "poster_quiet.png", 0.42, 0.6)
 	_papers(Vector3(6.0, 0, -5.5), 6, 1.0, 31)
 	_papers(Vector3(5.8, 0, -18.5), 5, 0.9, 32)
@@ -879,6 +890,7 @@ func _staff_room() -> void:
 
 # ================================================================ sesterna
 func _nurse_station() -> void:
+	_room_plate("VYŠETŘOVNA", Vector2(11.96, -4.894), 0)
 	Props.spawn(self, "desk", Vector3(10.2, 0, 4.0 - WB - 0.37), 180)
 	Props.spawn(self, "crt_monitor", Vector3(10.0, 0.75, 3.48), 180, false)
 	Props.spawn(self, "office_chair", Vector3(10.2, 0, 2.55), 15)
@@ -893,7 +905,6 @@ func _nurse_station() -> void:
 	Props.spawn(self, "radiator", Vector3(13.88, 0, 2.5), -90)
 	Geo.label(self, "ROZPIS SLUŽEB – LISTOPAD\nPo  E. Malá\nÚt  J. Kříž\nSt  E. Malá\nČt  ???\n\nPOKOJ 104 – ZVONEK ZASE ZVONÍ!\nlůžko 1 je přece prázdné...",
 		Vector3(7.65, 1.58, 1.9), Vector3(0, 90, 0), 30, 0.0016, Color(0.1, 0.18, 0.55))
-	_sign("VYŠETŘOVNA", Vector3(11.0, 2.45, -4.88), 0, 0.9)
 	fuse_box = FuseBox.new()
 	fuse_box.position = Vector3(13.9, 1.45, -2.4)
 	fuse_box.rotation_degrees.y = -90
@@ -969,18 +980,17 @@ func _janitor_office() -> void:
 
 # ================================================================ oddělení B
 func _wing_b() -> void:
+	_room_plate("KARTOTÉKA", Vector2(17.95, 8.606), 0)
+	_room_plate("OPERAČNÍ SÁL", Vector2(25.28, 8.606), 0)
+	_room_plate("TECHNICKÁ MÍSTNOST", Vector2(31.96, 8.606), 0)
+	_room_plate("SKLAD", Vector2(18.47, 11.394), 180)
+	_room_plate("PATOLOGIE", Vector2(27.54, 11.394), 180)
 	Props.spawn(self, "linen_cart", Vector3(20.5, 0, 11.5 - WB - 0.34), 0)
 	Props.spawn(self, "iv_stand", Vector3(27.4, 0, 9.0), 0)
 	Props.spawn(self, "wheelchair", Vector3(28.8, 0.3, 10.5), 20, true, {}, Vector3(0, 0, 78))
 	Props.spawn(self, "ceiling_tile_fallen", Vector3(22.5, 0.022, 9.6), 30, false)
 	Props.spawn(self, "rubble", Vector3(33.0, 0, 10.0), 90)
 	Props.spawn(self, "gurney", Vector3(19.4, 0, 8.5 + WB + 0.34), 90)
-	_sign("KARTOTÉKA", Vector3(17.0, 2.45, 8.62), 0, 0.9)
-	_sign("OPERAČNÍ SÁL", Vector3(24.0, 2.55, 8.62), 0, 1.2, true)
-	_sign("TECHNICKÁ MÍSTNOST", Vector3(31.0, 2.45, 8.62), 0, 1.3)
-	_sign("SKLAD", Vector3(17.5, 2.45, 11.38), 180, 0.6)
-	_sign("PATOLOGIE", Vector3(26.5, 2.55, 11.38), 180, 1.0, true)
-	_sign("NOUZOVÝ VÝCHOD", Vector3(33.88, 2.55, 10.0), -90, 1.2)
 	var blocked := MessageSpot.new().setup(Vector3(0.6, 2.3, 1.8), "Prohlédnout", "Nouzový východ je zavalený sutí. Tudy ven nevede cesta.", "")
 	add_child(blocked)
 	blocked.position = Vector3(33.6, 1.15, 10.0)

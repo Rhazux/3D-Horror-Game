@@ -1,4 +1,5 @@
 extends Node3D
+const OriginalHospital = preload("res://scripts/cases/original_case_hospital.gd")
 ## Scéna samostatného případu: ověření spisu, stavba mapy, hráč, stopy, zápisník,
 ## laboratoř, výslechy, strašidelné momenty, ukládání a závěr.
 
@@ -7,6 +8,8 @@ const CaseFileScript := preload("res://scripts/cases/case_file.gd")
 const Desk := preload("res://scripts/cases/case_journal.gd")
 const NG := preload("res://scripts/cases/nc_generator.gd")
 
+const NightCircuit = preload("res://scripts/cases/night_circuit.gd")
+var circuit: NightCircuit
 var level: CaseLevel
 var player: Player
 var hud: HUD
@@ -61,7 +64,7 @@ func _ready() -> void:
 	CaseSession.pending_save = {}
 	CaseSession.pending_case = {}
 	if file.c.is_empty():
-		GameState.change_scene("res://scenes/main_menu.tscn")
+		GameState.change_scene("res://scenes/records_office.tscn")
 		return
 	if file.run_id == "":
 		# nový pokus; starší uložená hra bez čísla pokusu navazuje na svůj archivní záznam
@@ -71,7 +74,7 @@ func _ready() -> void:
 	if not errs.is_empty():
 		push_warning("Spis neprošel kontrolou: %s" % "; ".join(errs))
 	# --- 2. stavba mapy
-	level = CaseLevel.new()
+	level = OriginalHospital.new() if file.c.get("pavilion","prijem")=="prijem" else CaseLevel.new()
 	level.name = "CaseHospital"
 	level.setup_case(file.c)
 	add_child(level)
@@ -97,6 +100,12 @@ func _ready() -> void:
 			if level.doors.has(dn) and not level.doors[dn].locked:
 				var ang: Variant = file.door_open[dn]
 				level.doors[dn].restore_open(float(ang) if (ang is float or ang is int) else 0.0)
+	if file.c.get("field_mode","cold") == "night":
+		circuit = NightCircuit.new()
+		circuit.install(level,file.instrument_power)
+		circuit.switched.connect(func(value: bool):
+			file.instrument_power = value
+			_autosave())
 	_exit_point()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
@@ -105,7 +114,8 @@ func _ready() -> void:
 	player.name = "Player"
 	add_child(player)
 	var tf: Transform3D = level.spawn
-	var restored := _near_free(file.player_pos) if not save.is_empty() else Vector3.INF
+	var matching_layout:bool = not level is OriginalHospital or file.map_revision=="hospital-original"
+	var restored := _near_free(file.player_pos) if not save.is_empty() and matching_layout else Vector3.INF
 	if restored != Vector3.INF:
 		tf = Transform3D(Basis(Vector3.UP, file.player_yaw), restored)
 	elif not _floor_ok(tf.origin):
@@ -477,7 +487,7 @@ func _on_result_action(act: String) -> void:
 	GameState.reading_case = false
 	if act == "novy":
 		CaseMenu.open_new_on_menu = true
-	GameState.change_scene("res://scenes/main_menu.tscn")
+	GameState.change_scene("res://scenes/records_office.tscn")
 
 
 # ------------------------------------------------------------ interakce se stopami
@@ -494,6 +504,9 @@ func _on_used(id: String) -> void:
 	var node = level.evidence_nodes[id]
 	match String(e["kind"]):
 		"terminal":
+			if circuit and not circuit.instrument_power:
+				GameState.show_message(tr("mode.no_power").format({"branch":circuit.labels[1]}),6.0)
+				return
 			GameState.play_2d("keypad_beep", -15.0)
 			_open("terminal")
 		"phone":
@@ -753,6 +766,7 @@ func _caption_show(source: String, text: String) -> void:
 func _autosave() -> void:
 	if file == null or player == null or not file.result.is_empty():
 		return   # odevzdaný spis se už neukládá (pozice se po zápisu do archivu maže)
+	file.map_revision = "hospital-original" if level is OriginalHospital else "pavilion"
 	file.player_pos = player.global_position
 	file.player_yaw = player.rotation.y
 	file.last_room = level.room_name_at(player.global_position)
@@ -767,7 +781,7 @@ func _shelve() -> void:
 	_autosave()
 	report["shelved"] = CaseSession.archive_put(file.to_dict(), "rozpracovaný")
 	if leave_scene:
-		GameState.change_scene("res://scenes/main_menu.tscn")
+		GameState.change_scene("res://scenes/records_office.tscn")
 
 
 func _finished(action: String) -> void:
@@ -777,6 +791,6 @@ func _finished(action: String) -> void:
 	match action:
 		"novy":
 			CaseMenu.open_new_on_menu = true
-			GameState.change_scene("res://scenes/main_menu.tscn")
+			GameState.change_scene("res://scenes/records_office.tscn")
 		_:
-			GameState.change_scene("res://scenes/main_menu.tscn")
+			GameState.change_scene("res://scenes/records_office.tscn")

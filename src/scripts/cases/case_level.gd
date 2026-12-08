@@ -100,6 +100,10 @@ func _link(a: String, b: String) -> Array:
 
 
 func _room_wall_mat(role: String) -> Material:
+	if case_data.get("pavilion")=="provoz" and role in ["O","X","V"]:
+		return Mats.pbr("wood",.8,true,Color("#66524a"))
+	if case_data.get("pavilion")=="hudba" and role in ["O","X","R"]:
+		return Mats.pbr("concrete",.65,true,Color("#9c9990"))
 	if case_data.get("pavilion") == "zasobovani" and role in ["V","R","S"]:
 		return Mats.pbr("concrete", 0.60, true, Color(0.65,0.71,0.68))
 	match role:
@@ -214,7 +218,7 @@ func _edge(r: String, cell: Vector2i, d: Vector2i, other: String) -> void:
 			for lf: Rect2 in [leaf_a, leaf_b]:
 				if (room_rects[rr] as Rect2).intersects(lf):
 					_blocked[rr].append(lf)
-		_door_record.append([dp, along_x, lk, neg, pos])
+		_door_record.append([dp, along_x, lk])
 	elif exterior and r != "V":
 		window_positions.append(Vector3(mid.x, 1.6, mid.y))
 		_window_record.append([Vector3(mid.x, 0, mid.y), along_x, r, d])
@@ -243,15 +247,6 @@ func _case_doors() -> void:
 			hd = _door(dname, dp + Vector3(0, 0, -0.535), -90, -DOOR_SWING if i % 2 == 0 else DOOR_SWING, locked, need, msg)
 		hd.consume_key = false
 		hd.swing_away = true
-		# cedule nad dveřmi z obou stran: název místnosti, do které dveře vedou
-		var neg: String = rec[3]
-		var pos: String = rec[4]
-		if along_x:
-			Geo.sign_plate(self, Terms.room(case_data, pos).to_upper(), dp + Vector3(0, 2.58, -0.115), 180, 1.5, 0.2)
-			Geo.sign_plate(self, Terms.room(case_data, neg).to_upper(), dp + Vector3(0, 2.58, 0.115), 0, 1.5, 0.2)
-		else:
-			Geo.sign_plate(self, Terms.room(case_data, pos).to_upper(), dp + Vector3(-0.115, 2.58, 0), -90, 1.5, 0.2)
-			Geo.sign_plate(self, Terms.room(case_data, neg).to_upper(), dp + Vector3(0.115, 2.58, 0), 90, 1.5, 0.2)
 		if locked:
 			# zámek s kartou nebo klíčem: malá čtečka vedle dveří (z obou stran)
 			for s in [-1.0, 1.0]:
@@ -1444,6 +1439,7 @@ func _finish_pavilions() -> void:
 					if not _free(room,footprint) or _window_hit(room,footprint,2.4): continue
 					var rack := Geo.node(self,pos,turn)
 					Fittings.rack(rack)
+					Fittings.sorting_frames(rack)
 					Geo.collider(rack,Vector3(1.49,2.34,0.59),Vector3(0,1.17,0))
 					_blocked[room].append(footprint)
 					_placed[room].append([footprint,rack,"shipping_rack"])
@@ -1476,13 +1472,36 @@ func _finish_pavilions() -> void:
 				for dz in [1.50,0.65,2.30,-0.35]:
 					for dx in [x, x*0.72]:
 						if _center("R","chair",Vector2(dx,dz),160.0 if x < 0 else 200.0): break
-	elif pavilion == "hudba" and _active("X"):
-		for x in [-1.25,1.25]:
-			var seats := _center("X","chair_row",Vector2(x,1.9),180.0)
-			if seats:
-				Fittings.music_stand(seats, Vector3(0.72,0,-0.25), 5.0)
-	if pavilion in ["zasobovani","prijem","hudba"]:
+	elif pavilion in ["hudba","provoz"]:
+		for room in ["O","X","V"]:
+			if not _active(room):continue
+			var rect:Rect2=room_rects[room]
+			var centre:=rect.get_center()
+			var is_chapel:bool=pavilion=="hudba"
+			for dz in [-2.4,-1.25,1.3,2.4]:
+				for dx in [-1.6,1.6]:
+					var floor_point:=centre+Vector2(dx,dz)
+					var size:=Vector2(1.72,.70) if is_chapel else Vector2(1.22,.74)
+					var area:=Rect2(floor_point-size/2,size)
+					if not _free(room,area):continue
+					var at:=Vector3(floor_point.x,0,floor_point.y)
+					if is_chapel:Fittings.prayer_bench(self,at)
+					else:
+						Fittings.cinema_seat(self,at+Vector3.LEFT*.30)
+						Fittings.cinema_seat(self,at+Vector3.RIGHT*.30)
+					_blocked[room].append(area)
+			if not is_chapel:
+				# Above door height, the screen and side battens preserve all approaches.
+				var at:=Vector3(centre.x,2.38,rect.position.y+.16)
+				Geo.box(self,Vector3(3.2,.92,.07),at,Mats.dark_metal())
+				Geo.box(self,Vector3(3.08,.82,.018),at+Vector3.BACK*.045,Mats.fabric_double(Color("#c4bfab")))
+				for side in [-1,1]:
+					for k in 4:
+						Geo.box(self,Vector3(.035,.93,.055),at+Vector3(side*(1.68+k*.09),0,.05),Mats.wood())
+				Geo.omni(self,at+Vector3(-1.6,.18,.52),Color("#efd6ab"),.48,3.8)
+	if pavilion in ["zasobovani","prijem","hudba","provoz"]:
 		_case_access()
+
 
 
 func _case_batch() -> void:

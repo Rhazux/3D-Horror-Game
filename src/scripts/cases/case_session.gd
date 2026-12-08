@@ -60,7 +60,7 @@ static func archive_put(save: Dictionary, status: String, result: Dictionary = {
 	for k: String in save.get("notes", {}):
 		if String(save["notes"][k]).strip_edges() != "":
 			notes.append(save["notes"][k])
-	a.push_front({"code": code, "run_id": run_id, "attempt_no": attempt_no, "title": c["title"], "level": int(c["level"]), "status": status,
+	a.push_front({"code": code, "field_mode": c.get("field_mode","cold"), "run_id": run_id, "attempt_no": attempt_no, "title": c["title"], "level": int(c["level"]), "status": status,
 		"pav_name": c.get("pav_name", ""), "type": c.get("type", ""), "victim_name": c.get("victim", {}).get("name", ""),
 		"date": Time.get_datetime_string_from_system(false, true), "found": (save.get("found", []) as Array).size(),
 		"notes": notes, "result": result, "save": save if status == "rozpracovaný" else {}})

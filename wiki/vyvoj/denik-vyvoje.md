@@ -9,6 +9,30 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+## 2026-12-08 · Smaltované tabulky vedle nemocničních dveří
+
+Dvanáct hlavních místností původní nemocnice má český název na bílém smaltovaném plechu v černě lakovaném rámečku. Tabulka měří 32 × 11,5 cm a její střed je ve výšce 1,55 m. Černá obruba je široká 5 mm. U dveří do chodby A se orientace změnila z nápisů v nadpraží na malé boční tabulky. Pult recepce a vývěsky na stěnách si zachovaly vlastní označení.
+
+[Tabulka zblízka](../../docs/images/puvodni-nemocnice/pokoj-104-detail.jpg) · [Příchod chodbou](../../docs/images/puvodni-nemocnice/pokoj-104-chodba.jpg) · [Video z Windows exportu](../../docs/images/puvodni-nemocnice/Sluzebna-recepce-chodba-A.mp4)
+
+V nahraném výjezdu N112-557YH-A hráč přešel ze služebny přes recepci k pokoji 104 a otevřel důkaz na vozíku. Samostatné EXE spuštěné z čerstvě rozbaleného ZIPu prošlo stejnou trasu v dalším případu N112-HVSNU-A. ZIP má SHA-256 `c4f548c89bf91ee1eb7b249c736b32b4451a135ec40b204410cdb42701bed4c6`.
+
+Na distribučních datech prošlo všech 32 kombinací adresy, obtížnosti a režimu přes výběr na tabuli, převzetí spisu, záměrně prázdné odevzdání a nové otevření výsledku v archivu. Noční varianty navíc ověřily přepnutí napájení a přečtení uloženého stavu. Samostatnou úlohou zůstává prověřit dosažitelnost všech stop. Při některých rozvrženích generátor ohlásil málo místa nebo nedosažitelné stanoviště. Záznam s vykreslováním při ukončení ohlásil sedm neuvolněných textur a uložil celé video.
+
+## 2026-12-08 · Ověřený start Windows a průchod ze služebny
+
+Vývojové sestavení 0.13.1-dev startuje v okresní spisovně. Mezerník otevírá tabuli se čtyřmi adresami, J příručku a Esc kancelářskou nabídku. V nočním režimu napájí volič u vstupu buď orientační osvětlení, nebo terminál. Stav voliče má vlastní pole v uloženém spisu. Pro výjezd do nemocnice obě volby používají původní 3D nemocnici.
+
+První testovací export při otevření okna zobrazil černou plochu. Skript kanceláře při načítání závisel na ověřovacím skriptu s neplatným typovým výrazem. Běžné spuštění nyní načítá pouze služebnu. Ověřovací ovladač se načte výslovným argumentem na odděleném profilu. Opravené Windows EXE spuštěné bez argumentů vykreslilo služebnu na RTX 4060 Laptop přes Vulkan. Automatizovaný průchod v exportu otevřel na vozíku v chodbě A dokument případu N112-FRG3P-A. Záznam obsahuje 756 po sobě jdoucích snímků při 30 snímcích za sekundu a zvuk hry.
+
+[Spuštěné Windows EXE](../../docs/images/puvodni-nemocnice/Opravena-sluzebna.jpg) · [Nepřerušené video tohoto dřívějšího sestavení](https://github.com/Rhazux/3D-Horror-Game/blob/0aa21bf9634a90c52fed0fd9bbcdfab72f0dc7aa/docs/images/puvodni-nemocnice/Sluzebna-recepce-chodba-A.mp4)
+
+## 2026-12-08 · Z tabule do původní nemocnice
+
+V Godotu 4.7.2 prošel případ `N112-SQB88-A` z výběru adresy přes recepci do chodby A. Test vedl hráče běžnými pohybovými akcemi kolem dřevěného pultu, zamířil na dokument na vozíku a otevřel jej akcí interakce. Nález `soupis` se zapsal do spisu. Druhý případ `N112-DSCZR-A` stejnou cestou zaregistroval jiný důkaz. První běh vykreslovala RTX 4060 Laptop, druhý běžel bez vykreslování. Ověření Windows exportu zůstává samostatným krokem.
+
+[Editor](../../docs/images/puvodni-nemocnice/Godot-editor.jpg) · [Recepce](../../docs/images/puvodni-nemocnice/reception.jpg) · [Chodba A](../../docs/images/puvodni-nemocnice/corridor-a.jpg) · [Otevřený dokument](../../docs/images/puvodni-nemocnice/record.jpg)
+
 ## 2026-12-08 · Návrat k původním Odloženým spisům
 
 Vývoj pokračuje z české větve 0.13-beta, revize `cfc6bdb`. Shelved Files je anglický název téže hry. Referencí pro St. Anne’s je skutečný HospitalLevel z původní 3D recepce. Předání další verze vyžaduje průchod z tabule přes dlažbu a kolem pultu do chodby A k důkazu. Toto je záznam výchozího bodu.

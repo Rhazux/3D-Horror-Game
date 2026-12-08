@@ -7,6 +7,8 @@ aliases: [Návod, Jak hrát]
 
 # Návod pro hráče
 
+**Shelved Files 0.16** · [Současné ovládání, volba směny a první výjezd](../vyvoj/0.16.md)
+
 Odložené spisy jsou detektivka v opuštěné nemocnici. Každý spis je starý případ, který se otevírá znovu. Nikdo tě nehoní – pracuješ s papíry, záznamy, krví a otisky a na konci odevzdáš protokol u venkovních dveří.
 
 ## Ovládání

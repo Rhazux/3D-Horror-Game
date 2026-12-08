@@ -7,6 +7,8 @@ aliases: [Struktura kódu]
 
 # Architektura kódu
 
+**Shelved Files 0.16** · [Architektura SF3, data zdrojů a pracovní stanice](../vyvoj/0.16.md)
+
 Projekt Godotu je v `src/` (Godot 4.7.2, GDScript, renderer Forward+).
 
 ```mermaid

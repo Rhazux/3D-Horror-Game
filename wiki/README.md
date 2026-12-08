@@ -1,18 +1,20 @@
-# Shelved Files · okresní služebna
-
-**0.15 Fieldwork** · [Přejímka](technika/fieldwork-prejimka.md) · [Vyšetřování](systemy/fieldwork.md) · [Výkon](technika/fieldwork-vykon.md) · [Vývoj a export](vyvoj/fieldwork.md)
-
-
-[Přejímka nové hry a matice 5 × 4](technika/shelved-files-prejimka.md) · [Měření obou verzí](technika/shelved-files-vykon.md) · [Architektura, výbava a export](systemy/shelved-spisy.md) · [Herní snímky](grafika-a-zvuk/shelved-files.md)
-
 ---
 title: Odložené spisy – wiki projektu
-date: 2026-12-07
+date: 2026-12-08
 tags: [moc, index]
 aliases: [Wiki, Rozcestník wiki]
 ---
 
-# Odložené spisy – wiki projektu
+# Shelved Files 0.16
+
+[Windows ZIP](https://github.com/Rhazux/3D-Horror-Game/releases/download/v0.16.0/Shelved-Files-0.16-Windows.zip) · [Aktuální předání](vyvoj/0.16.md) · [Měření](technika/0.16-vykon.md) · [Galerie a klipy](grafika-a-zvuk/0.16/README.md) · [Vývojový deník](vyvoj/denik-vyvoje.md)
+
+![Čtyři adresy](grafika-a-zvuk/0.16/ctyri-adresy.jpg)
+
+[0.15 Fieldwork](technika/fieldwork-prejimka.md) · [0.14 Field Preview](technika/shelved-files-prejimka.md)
+
+
+## Historické poznámky k Odloženým spisům
 
 Pracovní znalostní báze ke hře **Odložené spisy**: jak hra funguje, z čeho je postavená a proč je udělaná tak, jak je. Školní dokumentace podle zadání je v [docs/](../docs/01-koncepce.md) a v [README repozitáře](../README.md). Tahle wiki jde víc do hloubky a je psaná pro autora, který se ke kódu vrací.
 

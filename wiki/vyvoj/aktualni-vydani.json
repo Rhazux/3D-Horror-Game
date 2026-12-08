@@ -1,0 +1,20 @@
+{
+  "version": "0.16",
+  "tag": "v0.16.0",
+  "source_revision": "e1e8c20e7f17e4a12b878d24da5cd2589fb67332",
+  "download_url": "https://github.com/Rhazux/3D-Horror-Game/releases/download/v0.16.0/Shelved-Files-0.16-Windows.zip",
+  "asset": "Shelved-Files-0.16-Windows.zip",
+  "sha256": "2bacba068c5b291340e82205c4bf5944bae4247a5265ee60531e07b5e6bb697a",
+  "bytes": 91635790,
+  "report": "wiki/vyvoj/0.16.md",
+  "performance": "wiki/technika/0.16-vykon.md",
+  "gallery": "wiki/grafika-a-zvuk/0.16",
+  "sites": [
+    "st_annes",
+    "blackthorn",
+    "north_quay",
+    "greywick"
+  ],
+  "matrix_runs": 32,
+  "test_data": "wiki/technika/0.16-vzorky.zip"
+}

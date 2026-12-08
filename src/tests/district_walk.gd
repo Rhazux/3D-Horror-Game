@@ -77,7 +77,7 @@ func straight(dest:Vector3) -> bool:
 	Input.action_release("move_forward")
 	return false
 
-func step_to(dest:Vector3) -> bool:
+func step_to(dest:Vector3,try_another:=false) -> bool:
 	if await straight(dest):return true
 	var origin:Vector3=game.player.position
 	var goal:=Vector2i(roundi((dest.x-origin.x)/.32),roundi((dest.z-origin.z)/.32))
@@ -96,12 +96,15 @@ func step_to(dest:Vector3) -> bool:
 			q.transform=Transform3D(Basis.IDENTITY,Vector3(origin.x+nxt.x*.32,.855,origin.z+nxt.y*.32))
 			if not space.intersect_shape(q,1).is_empty():continue
 			prior[nxt]=cur;queue.append(nxt)
+	if not prior.has(goal) and try_another:return false
 	if not prior.has(goal):return fail("No walkable approach from "+str(origin)+" to "+str(dest))
 	var path:Array=[goal]
 	while path[0]!=Vector2i.ZERO:path.push_front(prior[path[0]])
 	for i in range(1,path.size()):
 		if i<path.size()-1 and path[i]-path[i-1]==path[i+1]-path[i]:continue
-		if not await straight(origin+Vector3(path[i].x*.32,0,path[i].y*.32)):return fail("Obstructed approach "+str(dest))
+		if not await straight(origin+Vector3(path[i].x*.32,0,path[i].y*.32)):
+			if try_another:return false
+			return fail("Obstructed approach "+str(dest))
 	return true
 
 func nearest_room() -> int:
@@ -136,15 +139,19 @@ func use_world(id:String) -> bool:
 	var stand:=aim+Vector3(0,0,1.35)
 	if id=="latch":stand=aim+(game.world.centres[to]-Vector3(aim.x,0,aim.z)).normalized()*1.35
 	if id=="exit":stand=aim-Vector3(0,0,1.4)
-	if not await step_to(stand):return false
-	var dir:Vector3=(aim-game.cam.global_position).normalized()
-	game.player.rotation.y=atan2(-dir.x,-dir.z)
-	game.cam.rotation.x=asin(dir.y)
-	game.pitch=game.cam.rotation.x
-	for i in 4:await physics_frame
-	if game.look.get("id","")!=id:return fail("Ray missed "+id+" hit "+str(game.look))
-	await press("interact")
-	return true
+	for angle in [0,45,-45,90,-90,135,-135,180]:
+		var stance:=aim+(stand-aim).rotated(Vector3.UP,deg_to_rad(angle))
+		if not await step_to(stance,true):continue
+		var dir:Vector3=(aim-game.cam.global_position).normalized()
+		game.player.rotation.y=atan2(-dir.x,-dir.z)
+		game.cam.rotation.x=asin(dir.y)
+		game.pitch=game.cam.rotation.x
+		for i in 4:await physics_frame
+		if game.look.get("id","")==id:
+			await press("interact")
+			return true
+	return fail("Could not reach and aim at "+id+" in room "+str(to))
+
 
 func evidence(id:String,readings:Dictionary) -> bool:
 	if not await use_world(id):return false

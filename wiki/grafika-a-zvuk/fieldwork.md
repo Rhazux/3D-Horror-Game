@@ -1,5 +1,7 @@
 # Obrazové předání 0.15 Fieldwork
 
+**Shelved Files 0.16** · [Aktuální fotografie a obrazové porovnání 0.16](../grafika-a-zvuk/0.16/README.md)
+
 Snímky pocházejí z vykresleného distribučního PCK. Vstup, hlavní místnost a hráčovy pomůcky jsou dostupné také v místní galerii dodané s Windows ZIPem.
 
 ## Služebna z místa spawnu

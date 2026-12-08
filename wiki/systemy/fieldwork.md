@@ -1,5 +1,7 @@
 # Terénní vyšetřování SF2
 
+**Shelved Files 0.16** · [Práce se stopami ve čtyřech současných adresách](../vyvoj/0.16.md)
+
 Služebna je výchozí hratelná scéna. Hráč chodí mezi okresní tabulí, referenčním stolem, prodejem výbavy a kartotékou. Mezerník přesune kameru před stejnou fyzickou tabuli a zachová místo i směr, odkud hráč přišel. Špendlíky propojují adresy se souřadnicemi na tabuli. Místo a obtížnost jsou samostatné volby. J otevře příručku ve služebně nebo deník v terénu, Esc vrátí předchozí pohled.
 
 ## Co musí hráč zjistit

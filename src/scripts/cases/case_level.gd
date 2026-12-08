@@ -218,7 +218,7 @@ func _edge(r: String, cell: Vector2i, d: Vector2i, other: String) -> void:
 			for lf: Rect2 in [leaf_a, leaf_b]:
 				if (room_rects[rr] as Rect2).intersects(lf):
 					_blocked[rr].append(lf)
-		_door_record.append([dp, along_x, lk, neg, pos])
+		_door_record.append([dp, along_x, lk])
 	elif exterior and r != "V":
 		window_positions.append(Vector3(mid.x, 1.6, mid.y))
 		_window_record.append([Vector3(mid.x, 0, mid.y), along_x, r, d])
@@ -247,15 +247,6 @@ func _case_doors() -> void:
 			hd = _door(dname, dp + Vector3(0, 0, -0.535), -90, -DOOR_SWING if i % 2 == 0 else DOOR_SWING, locked, need, msg)
 		hd.consume_key = false
 		hd.swing_away = true
-		# cedule nad dveřmi z obou stran: název místnosti, do které dveře vedou
-		var neg: String = rec[3]
-		var pos: String = rec[4]
-		if along_x:
-			Geo.sign_plate(self, Terms.room(case_data, pos).to_upper(), dp + Vector3(0, 2.58, -0.115), 180, 1.5, 0.2)
-			Geo.sign_plate(self, Terms.room(case_data, neg).to_upper(), dp + Vector3(0, 2.58, 0.115), 0, 1.5, 0.2)
-		else:
-			Geo.sign_plate(self, Terms.room(case_data, pos).to_upper(), dp + Vector3(-0.115, 2.58, 0), -90, 1.5, 0.2)
-			Geo.sign_plate(self, Terms.room(case_data, neg).to_upper(), dp + Vector3(0.115, 2.58, 0), 90, 1.5, 0.2)
 		if locked:
 			# zámek s kartou nebo klíčem: malá čtečka vedle dveří (z obou stran)
 			for s in [-1.0, 1.0]:

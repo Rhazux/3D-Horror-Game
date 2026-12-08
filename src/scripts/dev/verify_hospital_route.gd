@@ -54,6 +54,16 @@ func walk(to:Vector3) -> bool:
 	Input.action_release("move_forward")
 	return false
 
+func show_room_plate() -> void:
+	var plate: Node3D = game.level.get_node("RoomPlate_POKOJ 104")
+	for i in 28:
+		var aim := (plate.global_position - Vector3(actor.head.global_position)).normalized()
+		actor.rotation.y = lerp_angle(actor.rotation.y, atan2(-aim.x, -aim.z), .22)
+		actor.head.rotation.x = lerpf(actor.head.rotation.x, asin(aim.y), .22)
+		await get_tree().physics_frame
+	await frames(12)
+
+
 func run():
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--frames="):film_dir=a.trim_prefix("--frames=")
@@ -98,8 +108,14 @@ func run():
 	print("QA SPAWN ",actor.position," ",game.file.c.code)
 	# Walk along the near side of the reception counter, then past its west end
 	# (on the player's right as the player returns towards Ward A).
-	for to in [Vector3(9.60,0,11.50),Vector3(9.00,0,8.4),Vector3(8.35,0,6.45),Vector3(6.10,0,5.25),Vector3(6.08,0,2.1),Vector3(6.02,0,-6.47)]:
+	for to in [Vector3(9.60,0,11.50),Vector3(9.00,0,8.4),Vector3(8.35,0,6.45),Vector3(6.10,0,5.25),Vector3(6.08,0,2.1)]:
 		if not await walk(to):fail("Route blocked at "+str(actor.position)+" towards "+str(to));return
+	await show_room_plate()
+	await shot("pokoj-104-chodba")
+	if not await walk(Vector3(5.58,0,-.44)):fail("Room 104 approach blocked");return
+	await show_room_plate()
+	await shot("pokoj-104-detail")
+	if not await walk(Vector3(6.02,0,-6.47)):fail("Trolley approach blocked");return
 	if not game.level.room_rects.R.has_point(Vector2(actor.position.x,actor.position.z)):fail("Did not enter A");return
 	await shot("corridor-a")
 	var id:String=game.level.corridor_record

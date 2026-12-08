@@ -9,13 +9,21 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+## 2026-12-08 · Smaltované tabulky vedle nemocničních dveří
+
+Dvanáct hlavních místností původní nemocnice má český název na bílém smaltovaném plechu v černě lakovaném rámečku. Tabulka měří 32 × 11,5 cm a její střed je ve výšce 1,55 m. Černá obruba je široká 5 mm. U dveří do chodby A se orientace změnila z nápisů v nadpraží na malé boční tabulky. Pult recepce a vývěsky na stěnách si zachovaly vlastní označení.
+
+[Tabulka zblízka](../../docs/images/puvodni-nemocnice/pokoj-104-detail.jpg) · [Příchod chodbou](../../docs/images/puvodni-nemocnice/pokoj-104-chodba.jpg) · [Video z Windows exportu](../../docs/images/puvodni-nemocnice/Sluzebna-recepce-chodba-A.mp4)
+
+V nahraném výjezdu N112-557YH-A hráč přešel ze služebny přes recepci k pokoji 104 a otevřel důkaz na vozíku. Samostatné EXE spuštěné z čerstvě rozbaleného ZIPu prošlo stejnou trasu v dalším případu N112-HVSNU-A. ZIP má SHA-256 `c4f548c89bf91ee1eb7b249c736b32b4451a135ec40b204410cdb42701bed4c6`.
+
 ## 2026-12-08 · Ověřený start Windows a průchod ze služebny
 
 Vývojové sestavení 0.13.1-dev startuje v okresní spisovně. Mezerník otevírá tabuli se čtyřmi adresami, J příručku a Esc kancelářskou nabídku. V nočním režimu napájí volič u vstupu buď orientační osvětlení, nebo terminál. Stav voliče má vlastní pole v uloženém spisu. Pro výjezd do nemocnice obě volby používají původní 3D nemocnici.
 
 První testovací export při otevření okna zobrazil černou plochu. Skript kanceláře při načítání závisel na ověřovacím skriptu s neplatným typovým výrazem. Běžné spuštění nyní načítá pouze služebnu. Ověřovací ovladač se načte výslovným argumentem na odděleném profilu. Opravené Windows EXE spuštěné bez argumentů vykreslilo služebnu na RTX 4060 Laptop přes Vulkan. Automatizovaný průchod v exportu otevřel na vozíku v chodbě A dokument případu N112-FRG3P-A. Záznam obsahuje 756 po sobě jdoucích snímků při 30 snímcích za sekundu a zvuk hry.
 
-[Spuštěné Windows EXE](../../docs/images/puvodni-nemocnice/Opravena-sluzebna.jpg) · [Nepřerušené video ze sestavení](../../docs/images/puvodni-nemocnice/Sluzebna-recepce-chodba-A.mp4)
+[Spuštěné Windows EXE](../../docs/images/puvodni-nemocnice/Opravena-sluzebna.jpg) · [Nepřerušené video tohoto dřívějšího sestavení](https://github.com/Rhazux/3D-Horror-Game/blob/0aa21bf9634a90c52fed0fd9bbcdfab72f0dc7aa/docs/images/puvodni-nemocnice/Sluzebna-recepce-chodba-A.mp4)
 
 ## 2026-12-08 · Z tabule do původní nemocnice
 

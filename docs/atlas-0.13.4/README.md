@@ -12,6 +12,8 @@ Tři přestavěné adresy jsou vyfotografované z původního místa a směru po
 
 [Greywick Picture House · nový výjezd](nacitani/provoz-new.jpg) | [Greywick Picture House · pokračování](nacitani/provoz-resume.jpg)
 
+[Porovnat původní a současné fotografie ze stejného úhlu](nacitani/stejny-uhel.jpg)
+
 ## Pracoviště a osvětlení
 
 [Farní registratura · podklad 0.13.3](srovnani/kaple-registratura.jpg) | [Farní registratura · okolní světlo](02-kaple/01-off.jpg) | [Farní registratura · s baterkou](02-kaple/01-on.jpg)
@@ -54,3 +56,38 @@ Blackthorn Chapel, spis N412-3XBEG-A, předmět soupis. U staršího uložení b
 Na izolovaných profilech proběhlo 32 automatizovaných vyšetřování přes čtyři adresy, čtyři obtížnosti a oba režimy. Hra uznala všech 101 dokládaných odpovědí a znovu otevřela všech 32 výsledků v archivu.
 
 [Protokol a výkon](KONTROLY.md) · [Rozpis případů se spoilery](pripady.json)
+
+## Baterka a okolní světlo
+
+
+
+[Papír u sakristie zblízka · bez baterky](detail/kaple-01-off.jpg) · [Papír u sakristie zblízka · s baterkou](detail/kaple-01-on.jpg)
+
+[Dosah podél lavic · bez baterky](detail/kaple-02-off.jpg) · [Dosah podél lavic · s baterkou](detail/kaple-02-on.jpg)
+
+[Recepce původní nemocnice · bez baterky](detail/prijem-01-off.jpg) · [Recepce původní nemocnice · s baterkou](detail/prijem-01-on.jpg)
+
+[Chodba A · bez baterky](detail/prijem-02-off.jpg) · [Chodba A · s baterkou](detail/prijem-02-on.jpg)
+
+[Plán zblízka · bez baterky](detail/sluzebna-01-off.jpg) · [Plán zblízka · s baterkou](detail/sluzebna-01-on.jpg)
+
+[Pořadače zblízka · bez baterky](detail/sluzebna-02-off.jpg) · [Pořadače zblízka · s baterkou](detail/sluzebna-02-on.jpg)
+
+## Nízký stůl ve služebním vestibulu
+
+North Quay Sorting Office, N332-ABWWZ-A, sbíratelná složka alibi1.
+[0.13.3 · pohled 1](opora/tridirna-kontakt-pred-1.jpg) · [0.13.4 · pohled 1](opora/tridirna-kontakt-po-1.jpg)
+[0.13.3 · pohled 2](opora/tridirna-kontakt-pred-2.jpg) · [0.13.4 · pohled 2](opora/tridirna-kontakt-po-2.jpg)
+0.13.3 · nosná plocha v úrovni obalu podpírá 24 % viditelného půdorysu. Největší svislá mezera je 33.26 mm.
+0.13.4 · nosná plocha v úrovni obalu podpírá 100 % viditelného půdorysu. Největší svislá mezera je 0.5 mm.
+
+## Od služebny k prvnímu důkazu · obsahuje spoilery
+
+- [Blackthorn Chapel · 26.0 s](video/hudba.mp4)
+- [Nemocnice sv. Anny · 26.2 s](video/prijem.mp4)
+- [Greywick Picture House · 29.5 s](video/provoz.mp4)
+- [North Quay Sorting Office · 28.8 s](video/zasobovani.mp4)
+
+Souvislé záznamy k prvnímu fyzicky prozkoumanému dokumentu používají připravenou pěší trasu ve Windows EXE.
+
+[Úplné znění anglických dokumentů ze tří historických kódů · spoilery](spoilery-anglicke-dokumenty.json)

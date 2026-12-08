@@ -1,0 +1,8 @@
+První a opakované volání zvukového přehrávače v milisekundách. Měřil se procesorový čas od požadavku po návrat z funkce na čistém profilu v sestavené scéně kaple. Latence zvukové karty a první vykreslený snímek nejsou součástí tohoto měření. Útlum byl změřen ve fyzikálním kroku ve třech směrech, sto dotazů na dávku. Hodnoty v mikrosekundách odpovídají mediánu a p95 průměrných dob dávky.
+
+OCCLUSION_US_PER_QUERY samples 7500 blocked 7500 median 47.37 p95 67.0
+AUDIO_CALL_MS tape_start [7.585, 0.353]
+AUDIO_CALL_MS hinge_wood [45.433, 0.279]
+AUDIO_CALL_MS hinge_metal [3.149, 0.311]
+AUDIO_CALL_MS latch_press [2.721, 0.234]
+AUDIO_CALL_MS latch_close [3.623, 0.296]

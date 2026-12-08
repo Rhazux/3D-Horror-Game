@@ -15,6 +15,8 @@ V kapli, třídírně a kině se při výjezdu i obnovení spisu zobrazí souča
 
 [Windows ZIP](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.4-dev/Odlozene-spisy-0.13.4-dev-Windows.zip) · [Obrazový atlas](../../docs/atlas-0.13.4/README.md) · [Výsledky a rozsah ověření](../../docs/atlas-0.13.4/KONTROLY.md)
 
+U složky ve služebním vestibulu třídírny podpírala stará podložka 24 % obalu. Nové umístění využívá 100 % půdorysu. Ve všech pěti návratech do služebny se paměť textur na GPU vrátila na stejnou hodnotu. [Fotografie, záznamy z Windows a naměřené hodnoty](../technika/prejimka-v0-13-4.md).
+
 ## 2026-12-08 · Ověřené Windows sestavení 0.13.3-dev
 
 Původní nemocnice sv. Anny zůstává první adresou. V kapli, třídírně a kině jsou zásadní opravy otvorů ve stěnách, průchodů dveří a vybavení pracovišť. Ve služebně mají okna hloubku zdi, výdej otevírá nabídku vybavení a metadata archivu se vejdou na levou stránku. Čtyři adresy, čtyři obtížnosti a oba režimy daly 32 dokončených spisů. U všech 101 požadovaných odpovědí stačily získané přílohy k doložení závěru. Všech 32 výsledků se znovu otevřelo v archivu.

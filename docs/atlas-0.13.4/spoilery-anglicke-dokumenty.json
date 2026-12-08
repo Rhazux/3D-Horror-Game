@@ -1,0 +1,394 @@
+[
+  {
+    "back": "",
+    "code": "N412-3XBEG-A",
+    "front": "",
+    "id": "uvod",
+    "origin": "Case file",
+    "title": "Case file"
+  },
+  {
+    "back": "Time of discovery: 22:59. This examination does not establish the exact time of the attack.",
+    "code": "N412-3XBEG-A",
+    "front": "Examination in the chapel. Ctibor Novotný sustained a blunt-force injury. The victim’s blood markers are E · 14 · P. Staff reported that the chapel was locked. The lock is undamaged. Whoever entered during the relevant interval had a key.",
+    "id": "ohledani",
+    "origin": "medical examination",
+    "title": "Medical examiner’s report"
+  },
+  {
+    "back": "The department lists the object in its inventory. The object alone does not establish who held it.",
+    "code": "N412-3XBEG-A",
+    "front": "Recovered in the chapel: heavy service torch, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies it as the object used in the attack.",
+    "id": "predmet",
+    "origin": "Property recovery report",
+    "title": "Property recovery report"
+  },
+  {
+    "back": "The record is continuous, with no entries crossed out. Source: storekeeper.",
+    "code": "N412-3XBEG-A",
+    "front": "Stocktake, 22:15–22:58. The store was locked from the outside. Count carried out by Viktor Mach.",
+    "id": "alibi0",
+    "origin": "Stocktake sign-in sheet",
+    "title": "Stocktake sign-in sheet"
+  },
+  {
+    "back": "The record is continuous, with no entries crossed out. Source: patrol log.",
+    "code": "N412-3XBEG-A",
+    "front": "Basement and boiler room patrol, 22:12–22:59. Each checkpoint reader logged a visit. Signed by Ludmila Málková.",
+    "id": "alibi1",
+    "origin": "Patrol log",
+    "title": "Patrol log"
+  },
+  {
+    "back": "The record is continuous, with no entries crossed out. Source: workshop.",
+    "code": "N412-3XBEG-A",
+    "front": "Third-floor lift repair, 22:04–22:53. Worked without a break: Drahomíra Jelínková, Vít Říha. Checked by the foreman.",
+    "id": "alibi2",
+    "origin": "Workshop log",
+    "title": "Workshop log"
+  },
+  {
+    "back": "The rest of the surface looks wiped, as if the last person to handle it wore gloves. The key is issued against a signature.",
+    "code": "N412-3XBEG-A",
+    "front": "Metal case for the chapel key, found at the scene on the table by the bottom wall. One clear fingerprint is visible on the smooth side.",
+    "id": "pouzdro",
+    "origin": "Staff key case",
+    "title": "Staff key case"
+  },
+  {
+    "back": "This register covers routine issues only. There are no further entries for this key.",
+    "code": "N412-3XBEG-A",
+    "front": "chapel key issued at 20:16. Signed for by Otakar Trnka. The return column is blank.",
+    "id": "vydejka_klic",
+    "origin": "Key issue register",
+    "title": "Key issue register"
+  },
+  {
+    "back": "Returns are entered on separate slips. They are not entered in the issue register.",
+    "code": "N412-3XBEG-A",
+    "front": "21:27 · Otakar Trnka returned the chapel key. The porter accepted it and hung it on the board.",
+    "id": "vraceni",
+    "origin": "Key return slip",
+    "title": "Key return slip"
+  },
+  {
+    "back": "When the tool store is closed, the porter records key issues in this notebook.",
+    "code": "N412-3XBEG-A",
+    "front": "22:16 · Karel Navrátil took the chapel key from the board. “Just for a minute. I’ll bring it back.” Issued by Viktor Mach. Return field blank.",
+    "id": "predani",
+    "origin": "Out-of-hours key issue · porter’s notebook",
+    "title": "Out-of-hours key issue · porter’s notebook"
+  },
+  {
+    "back": "The cleaner was not on the hospital rota and does not appear in the duty register.",
+    "code": "N412-3XBEG-A",
+    "front": "Minutes taken by Viktor Mach. A cleaner in the next corridor said that at 22:18 she saw Karel Navrátil unlock the chapel with the key from the board.",
+    "id": "pozorovani",
+    "origin": "Morning meeting minutes",
+    "title": "Morning meeting minutes"
+  },
+  {
+    "back": "These cards are for laboratory comparison only.",
+    "code": "N412-3XBEG-A",
+    "front": "Reference cards: Otakar Trnka: arch · 9 ridges · central scar; Drahomíra Jelínková: loop · 16 ridges · broken ridge; Viktor Mach: arch · 11 ridges · broken ridge.",
+    "id": "karty_otisk1",
+    "origin": "Staff fingerprint cards · folder 1",
+    "title": "Staff fingerprint cards · folder 1"
+  },
+  {
+    "back": "These cards are for laboratory comparison only.",
+    "code": "N412-3XBEG-A",
+    "front": "Reference cards: Vít Říha: whorl · 9 ridges · central scar; Ludmila Málková: whorl · 15 ridges · no scar; Karel Navrátil: loop · 8 ridges · broken ridge.",
+    "id": "karty_otisk2",
+    "origin": "Staff fingerprint cards · folder 2",
+    "title": "Staff fingerprint cards · folder 2"
+  },
+  {
+    "back": "An absent entry does not establish that nobody was there. Later movements cannot be traced from this book.",
+    "code": "N412-3XBEG-A",
+    "front": "Entries up to 22:17: Viktor Mach, Karel Navrátil. The page for the rest of the evening has been torn out.",
+    "id": "neuplna",
+    "origin": "Nurses’ station visitors’ book",
+    "title": "Nurses’ station visitors’ book"
+  },
+  {
+    "back": "“Nobody came in or went out after 22:02. I could see the only entrance the whole time.” Signed by the porter.",
+    "code": "N412-3XBEG-A",
+    "front": "The porter recorded everyone inside when the pavilion was closed (6 people): Drahomíra Jelínková, Viktor Mach, Ludmila Málková, Karel Navrátil, Otakar Trnka, Vít Říha.",
+    "id": "soupis",
+    "origin": "porter’s lodge",
+    "title": "Duty register"
+  },
+  {
+    "back": "",
+    "code": "N412-3XBEG-A",
+    "front": "Compare samples and fingerprints or draft your final report.",
+    "id": "terminal",
+    "origin": "equipment",
+    "title": "Laboratory terminal"
+  },
+  {
+    "back": "",
+    "code": "N412-3XBEG-A",
+    "front": "Contact the people who were on duty.",
+    "id": "linka",
+    "origin": "equipment",
+    "title": "Staff phone"
+  },
+  {
+    "back": "",
+    "code": "N212-UX23S-A",
+    "front": "",
+    "id": "uvod",
+    "origin": "Case file",
+    "title": "Case file"
+  },
+  {
+    "back": "Time of discovery: 22:20. This examination does not establish the exact time of the attack.",
+    "code": "N212-UX23S-A",
+    "front": "Examination in the operations office. Věroslava Hájková sustained a blunt-force injury. The victim’s blood markers are D · 15 · P. Staff reported that the operations office was locked. The lock is undamaged. Whoever entered during the relevant interval had a key.",
+    "id": "ohledani",
+    "origin": "medical examination",
+    "title": "Medical examiner’s report"
+  },
+  {
+    "back": "The department lists the object in its inventory. The object alone does not establish who held it.",
+    "code": "N212-UX23S-A",
+    "front": "Recovered in the operations office: brass candlestick, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies it as the object used in the attack.",
+    "id": "predmet",
+    "origin": "Property recovery report",
+    "title": "Property recovery report"
+  },
+  {
+    "back": "The record is continuous, with no entries crossed out. Source: patrol log.",
+    "code": "N212-UX23S-A",
+    "front": "Basement and boiler room patrol, 21:54–22:32. Each checkpoint reader logged a visit. Signed by Zdeněk Wagner, Zdeňka Šindelářová.",
+    "id": "alibi0",
+    "origin": "Patrol log",
+    "title": "Patrol log"
+  },
+  {
+    "back": "The record is continuous, with no entries crossed out. Source: switchboard.",
+    "code": "N212-UX23S-A",
+    "front": "Line 12 was engaged from 21:50 to 22:19. Caller or callers: Šárka Brabcová, Stanislav Urban. The operator confirms the voices against the names.",
+    "id": "alibi1",
+    "origin": "Switchboard call log",
+    "title": "Switchboard call log"
+  },
+  {
+    "back": "The rest of the surface looks wiped, as if the last person to handle it wore gloves. The key is issued against a signature.",
+    "code": "N212-UX23S-A",
+    "front": "Metal case for the operations office key, found at the scene on the table by the bottom wall. One clear fingerprint is visible on the smooth side.",
+    "id": "pouzdro",
+    "origin": "Staff key case",
+    "title": "Staff key case"
+  },
+  {
+    "back": "This register covers routine issues only. There are no further entries for this key.",
+    "code": "N212-UX23S-A",
+    "front": "operations office key issued at 19:46. Signed for by Michal Peška. The return column is blank.",
+    "id": "vydejka_klic",
+    "origin": "Key issue register",
+    "title": "Key issue register"
+  },
+  {
+    "back": "Returns are entered on separate slips. They are not entered in the issue register.",
+    "code": "N212-UX23S-A",
+    "front": "21:08 · Michal Peška returned the operations office key. The porter accepted it and hung it on the board.",
+    "id": "vraceni",
+    "origin": "Key return slip",
+    "title": "Key return slip"
+  },
+  {
+    "back": "When the tool store is closed, the porter records key issues in this notebook.",
+    "code": "N212-UX23S-A",
+    "front": "21:47 · Karel Fiala took the operations office key from the board. “Just for a minute. I’ll bring it back.” Issued by Zdeněk Wagner. Return field blank.",
+    "id": "predani",
+    "origin": "Out-of-hours key issue · porter’s notebook",
+    "title": "Out-of-hours key issue · porter’s notebook"
+  },
+  {
+    "back": "The cleaner was not on the hospital rota and does not appear in the duty register.",
+    "code": "N212-UX23S-A",
+    "front": "Minutes taken by Zdeněk Wagner. A cleaner in the next corridor said that at 21:49 she saw Karel Fiala unlock the operations office with the key from the board.",
+    "id": "pozorovani",
+    "origin": "Morning meeting minutes",
+    "title": "Morning meeting minutes"
+  },
+  {
+    "back": "These cards are for laboratory comparison only.",
+    "code": "N212-UX23S-A",
+    "front": "Reference cards: Zdeňka Šindelářová: arch · 9 ridges · broken ridge; Michal Peška: loop · 11 ridges · no scar; Karel Fiala: loop · 16 ridges · no scar.",
+    "id": "karty_otisk1",
+    "origin": "Staff fingerprint cards · folder 1",
+    "title": "Staff fingerprint cards · folder 1"
+  },
+  {
+    "back": "These cards are for laboratory comparison only.",
+    "code": "N212-UX23S-A",
+    "front": "Reference cards: Zdeněk Wagner: loop · 16 ridges · broken ridge; Stanislav Urban: loop · 13 ridges · no scar; Šárka Brabcová: loop · 8 ridges · no scar.",
+    "id": "karty_otisk2",
+    "origin": "Staff fingerprint cards · folder 2",
+    "title": "Staff fingerprint cards · folder 2"
+  },
+  {
+    "back": "An absent entry does not establish that nobody was there. Later movements cannot be traced from this book.",
+    "code": "N212-UX23S-A",
+    "front": "Entries up to 21:47: Zdeněk Wagner, Šárka Brabcová. The page for the rest of the evening has been torn out.",
+    "id": "neuplna",
+    "origin": "Nurses’ station visitors’ book",
+    "title": "Nurses’ station visitors’ book"
+  },
+  {
+    "back": "“Nobody came in or went out after 21:32. I could see the only entrance the whole time.” Signed by the porter.",
+    "code": "N212-UX23S-A",
+    "front": "The porter recorded everyone inside when the pavilion was closed (6 people): Šárka Brabcová, Karel Fiala, Michal Peška, Stanislav Urban, Zdeněk Wagner, Zdeňka Šindelářová.",
+    "id": "soupis",
+    "origin": "porter’s lodge",
+    "title": "Duty register"
+  },
+  {
+    "back": "",
+    "code": "N212-UX23S-A",
+    "front": "Compare samples and fingerprints or draft your final report.",
+    "id": "terminal",
+    "origin": "equipment",
+    "title": "Laboratory terminal"
+  },
+  {
+    "back": "",
+    "code": "N212-UX23S-A",
+    "front": "Contact the people who were on duty.",
+    "id": "linka",
+    "origin": "equipment",
+    "title": "Staff phone"
+  },
+  {
+    "back": "",
+    "code": "N422-CDJVX-E",
+    "front": "",
+    "id": "uvod",
+    "origin": "Case file",
+    "title": "Case file"
+  },
+  {
+    "back": "Time of discovery: 22:39. This examination does not establish the exact time of the attack.",
+    "code": "N422-CDJVX-E",
+    "front": "Examination in the rehearsal room. Jarmila Svobodová sustained a blunt-force injury. The victim’s blood markers are A · 13 · T.",
+    "id": "ohledani",
+    "origin": "medical examination",
+    "title": "Medical examiner’s report"
+  },
+  {
+    "back": "The department lists the object in its inventory. The object alone does not establish who held it.",
+    "code": "N422-CDJVX-E",
+    "front": "Recovered in the rehearsal room: metal IV stand, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies it as the object used in the attack.",
+    "id": "predmet",
+    "origin": "Property recovery report",
+    "title": "Property recovery report"
+  },
+  {
+    "back": "The record is continuous, with no entries crossed out. Source: workshop.",
+    "code": "N422-CDJVX-E",
+    "front": "Third-floor lift repair, 21:44–22:26. Worked without a break: Vít Hrubý. Checked by the foreman.",
+    "id": "alibi0",
+    "origin": "Workshop log",
+    "title": "Workshop log"
+  },
+  {
+    "back": "The record is continuous, with no entries crossed out. Source: storekeeper.",
+    "code": "N422-CDJVX-E",
+    "front": "Stocktake, 21:42–22:23. The store was locked from the outside. Count carried out by Lenka Machová.",
+    "id": "alibi1",
+    "origin": "Stocktake sign-in sheet",
+    "title": "Stocktake sign-in sheet"
+  },
+  {
+    "back": "The record is continuous, with no entries crossed out. Source: infirmary.",
+    "code": "N422-CDJVX-E",
+    "front": "21:52–22:33. Treatment and dressing of cuts in the infirmary. Patients: Petr Urban, Alena Zemanová. Signed by the attending doctor.",
+    "id": "alibi2",
+    "origin": "Treatment record",
+    "title": "Treatment record"
+  },
+  {
+    "back": "The record is continuous, with no entries crossed out. Source: dispatch.",
+    "code": "N422-CDJVX-E",
+    "front": "Off-site call, 21:39–22:33. Crew: Blanka Linhartová.",
+    "id": "alibi3",
+    "origin": "Ambulance trip sheet",
+    "title": "Ambulance trip sheet"
+  },
+  {
+    "back": "The record is continuous, with no entries crossed out. Source: switchboard.",
+    "code": "N422-CDJVX-E",
+    "front": "Line 12 was engaged from 21:40 to 22:39. Caller or callers: Vojtěch Šindelář. The operator confirms the voices against the names.",
+    "id": "alibi4",
+    "origin": "Switchboard call log",
+    "title": "Switchboard call log"
+  },
+  {
+    "back": "Label: “Camera clock last set in the summer.”",
+    "code": "N422-CDJVX-E",
+    "front": "Video from the rehearsal room. The camera has a microphone. Its own clock appears in the lower left of the picture.",
+    "id": "zaznam_mista",
+    "origin": "Camera tape · rehearsal room",
+    "title": "Camera tape · rehearsal room"
+  },
+  {
+    "back": "Case label: “The reception clock is set by our own alarm clock.”",
+    "code": "N422-CDJVX-E",
+    "front": "Video and sound from reception. The clock shown in the corner is the reception clock.",
+    "id": "zaznam_recepce",
+    "origin": "Reception desk camera tape",
+    "title": "Reception desk camera tape"
+  },
+  {
+    "back": "Electrician’s note: “No time entered. The switchgear room clock has stopped.”",
+    "code": "N422-CDJVX-E",
+    "front": "One double lighting dip tonight. The switchboard relay changed over and the exchange buzzed twice. Several single dips occurred. No times recorded.",
+    "id": "vypadky",
+    "origin": "Switchgear room log",
+    "title": "Switchgear room log"
+  },
+  {
+    "back": "“Reception keeps the correct time. Anyone using another clock must work out the difference.”",
+    "code": "N422-CDJVX-E",
+    "front": "At 21:00 the porter set the reception clock to the radio time signal. The pavilion camera clocks are set independently.",
+    "id": "serizeni",
+    "origin": "Porter’s log · clock adjustment",
+    "title": "Porter’s log · clock adjustment"
+  },
+  {
+    "back": "An absent entry does not establish that nobody was there. Later movements cannot be traced from this book.",
+    "code": "N422-CDJVX-E",
+    "front": "Entries up to 21:49: Alena Zemanová, Blanka Linhartová. The page for the rest of the evening has been torn out.",
+    "id": "neuplna",
+    "origin": "Nurses’ station visitors’ book",
+    "title": "Nurses’ station visitors’ book"
+  },
+  {
+    "back": "“Nobody came in or went out after 21:34. I could see the only entrance the whole time.” Signed by the porter.",
+    "code": "N422-CDJVX-E",
+    "front": "The porter recorded everyone inside when the pavilion was closed (8 people): Vít Hrubý, Blanka Linhartová, Lenka Machová, Jiří Nedvěd, Radka Pospíšilová, Petr Urban, Alena Zemanová, Vojtěch Šindelář.",
+    "id": "soupis",
+    "origin": "porter’s lodge",
+    "title": "Duty register"
+  },
+  {
+    "back": "",
+    "code": "N422-CDJVX-E",
+    "front": "Compare samples and fingerprints or draft your final report.",
+    "id": "terminal",
+    "origin": "equipment",
+    "title": "Laboratory terminal"
+  },
+  {
+    "back": "",
+    "code": "N422-CDJVX-E",
+    "front": "Contact the people who were on duty.",
+    "id": "linka",
+    "origin": "equipment",
+    "title": "Staff phone"
+  }
+]

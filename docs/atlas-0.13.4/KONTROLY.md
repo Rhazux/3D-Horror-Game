@@ -27,8 +27,39 @@ Jednotkou je milisekunda. Hodnota tabule zahrnuje stisk až po první vykreslen�
 
 [Úplný výpis měření včetně časů obsluhy, nejhoršího snímku a prvních otevření](mereni.txt).
 
+[Cena prostorového útlumu, prvního spuštění pásky, pantu a západky](zvuk/mereni.txt).
+
 ## Rozsah ověření
 
-Čtyři samostatné průchody řešené jen z hráčských informací zůstávají otevřené. Zveřejněné trasy používají automatické ovládání. Nezávislé hraní anglicky mluvícího člověka zatím neproběhlo. Krátké řízené zvukové ukázky a souvislý poslech v kapli dokládají zvuk z mixéru hry. Četnost šepotu při skutečném dvacetiminutovém pátrání ani srozumitelnost lidským posluchačem zatím nemají výsledek. Renderer při ukončení stále hlásí sedm textur. Růst jejich počtu v průběhu relace dosud není potvrzen ani vyloučen.
+Čtyři samostatné průchody řešené jen z hráčských informací zůstávají otevřené. Zveřejněné trasy používají automatické ovládání. Nezávislé hraní anglicky mluvícího člověka zatím neproběhlo. Krátké řízené zvukové ukázky a souvislý poslech v kapli dokládají zvuk z mixéru hry. Četnost šepotu při skutečném dvacetiminutovém pátrání ani srozumitelnost lidským posluchačem zatím nemají výsledek. Renderer při ukončení stále hlásí sedm textur. V pěti samostatně měřených návratech do služebny se paměť textur pokaždé vrátila na 263 079 424 bajtů a počet zdrojů na 280. Delší relaci tento vzorek nepokrývá.
 
 U spisu N412-3XBEG-A byla při skutečném natočení podpora v úrovni obalu 69,5 % viditelného půdorysu. V 0.13.4 je na souvislé ploše 100 %. Čtyři řízené zvukové ukázky mají měřitelný rozdíl pravého a levého kanálu. V souvislém klidném úseku kaple trvajícím 78,59 s byly oba kanály při zaokrouhlení rozdílového RMS na čtyři desetinná místa shodné.
+
+
+## Další měření
+
+V pěti samostatných simulacích dvaceti minut herního času na výchozí intenzitě se šepot ozval jednou, vůbec, jednou, jednou a dvakrát. Časy od začátku v sekundách byly 513, žádný, 604, 574 a dvojice 549 a 946. Simulace urychlila časování ve scéně kaple a každých šest sekund uvolnila případný hlas v popředí. Souvislý zvukový záznam v galerii pochází ze skutečného mixéru.
+
+### Vulkan a návraty do služebny
+
+Pětkrát se načetla stejná kaple a pak stejná služebna. V následujících řádcích je počet načtených zdrojů a paměť textur v bajtech.
+
+```text
+MAP 0 resources 257.0 textures bytes 625747968
+OFFICE 0 resources 280.0 textures bytes 263079424
+MAP 1 resources 266.0 textures bytes 637383680
+OFFICE 1 resources 280.0 textures bytes 263079424
+MAP 2 resources 266.0 textures bytes 637383680
+OFFICE 2 resources 280.0 textures bytes 263079424
+MAP 3 resources 266.0 textures bytes 637383680
+OFFICE 3 resources 280.0 textures bytes 263079424
+MAP 4 resources 266.0 textures bytes 637383680
+OFFICE 4 resources 280.0 textures bytes 263079424
+WARNING: 5 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+```
+
+### Původ dokumentů · spoilery
+
+Ve spisu N422-CDJVX-E má jízdní výkaz anglický název „Ambulance trip sheet“. Dokládá výjezd mimo budovu v době 21:39–22:33 se členkou posádky Blankou Linhartovou. Na rubu je uveden dispečink. V N412-3XBEG-A lékař dokládá stav zámku kaple. K určení osoby přijímá výsledek vedle lékařské zprávy také zápis z ranní porady. V N212-UX23S-A dokládá držitele klíče mimo běžnou dobu záznam vrátného. [Úplný hráčský text tří spisů](spoilery-anglicke-dokumenty.json).
+
+[Rozpis 320 seedů s počty fyzických dokumentů a dekorativních listů](kontrola-320-seedu.json).

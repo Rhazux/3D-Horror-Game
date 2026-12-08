@@ -138,15 +138,44 @@ static func sorting_frames(rack:Node3D) -> void:
 			Geo.box(rack,Vector3(.224,.064,.005),Vector3(x,y-.01,.310),card)
 			Geo.label(rack,towns[row*3+col],Vector3(x,y-.01,.315),Vector3.ZERO,24,.00070)
 
+static var cushion_mesh: ArrayMesh
+
+# A rounded upholstery shell is shared by the seats in every row.
+static func cushion() -> ArrayMesh:
+	if cushion_mesh:return cushion_mesh
+	var surface:=SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var stops:=[-.5,-.478,-.434,-.40,.40,.434,.478,.5]
+	for axis in 3:
+		for side in [-1,1]:
+			for i in range(stops.size()-1):
+				for j in range(stops.size()-1):
+					var corners:=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]]
+					for k in ([0,2,1,0,3,2] if side==1 else [0,1,2,0,2,3]):
+						var v:=Vector3.ZERO
+						v[axis]=side*.5
+						v[(axis+1)%3]=stops[corners[k][0]]
+						v[(axis+2)%3]=stops[corners[k][1]]
+						var inner:=v.clamp(Vector3.ONE*-.40,Vector3.ONE*.40)
+						var normal:=(v-inner).normalized()
+						surface.set_normal(normal)
+						surface.set_uv(Vector2(v[(axis+1)%3]+.5,v[(axis+2)%3]+.5))
+						surface.add_vertex(inner+.10*normal)
+	surface.index()
+	cushion_mesh=surface.commit()
+	return cushion_mesh
+
 static func cinema_seat(parent:Node3D, at:Vector3, cover:Material=null, wood:Material=null) -> void:
 	var iron:=Mats.dark_metal()
 	var cloth:=cover if cover else Mats.fabric_double(Color("#583838"))
 	var foot:=Geo.node(parent,at)
 	for side in [-1,1]:
-		Geo.box(foot,Vector3(.052,.51,.38),Vector3(side*.248,.255,0),iron)
+		Geo.box(foot,Vector3(.094,.026,.29),Vector3(side*.248,.014,0),iron)
+		Geo.box(foot,Vector3(.041,.51,.083),Vector3(side*.248,.255,0),iron,Vector3(-10,0,0))
+		Geo.cyl(foot,.046,.060,Vector3(side*.242,.43,-.11),iron,Vector3(0,0,90),12)
 		Geo.box(foot,Vector3(.072,.048,.42),Vector3(side*.248,.57,.03),wood if wood else Mats.wood())
-	Geo.box(foot,Vector3(.45,.095,.42),Vector3(0,.43,.01),cloth,Vector3(-4,0,0))
-	Geo.box(foot,Vector3(.46,.51,.095),Vector3(0,.70,-.19),cloth,Vector3(-8,0,0))
+	Geo.mesh(foot,cushion(),cloth,Vector3(0,.43,.01),Vector3(-4,0,0)).scale=Vector3(.45,.105,.42)
+	Geo.mesh(foot,cushion(),cloth,Vector3(0,.70,-.19),Vector3(-8,0,0)).scale=Vector3(.46,.51,.115)
 	Geo.collider(foot,Vector3(.56,.86,.54),Vector3(0,.43,0))
 
 static func prayer_bench(parent:Node3D, at:Vector3, timber:Material=null) -> void:
@@ -158,3 +187,19 @@ static func prayer_bench(parent:Node3D, at:Vector3, timber:Material=null) -> voi
 	Geo.box(pew,Vector3(1.54,.34,.06),Vector3(0,.70,-.16),oak,Vector3(-8,0,0))
 	Geo.box(pew,Vector3(1.34,.075,.19),Vector3(0,.12,.27),Mats.leather(Color("#493d32")))
 	Geo.collider(pew,Vector3(1.60,.84,.50),Vector3(0,.42,0))
+
+
+static func reel_guides(bench:Node3D) -> void:
+	var iron:=Mats.dark_metal()
+	var film:=Mats.solid(Color("#39332c"),.39)
+	for side in [-1,1]:
+		var reel:=Geo.node(bench,Vector3(side*.42,1.18,-.066))
+		Geo.torus(reel,.092,.099,Vector3.ZERO,iron,Vector3(90,0,0))
+		for spoke in 5:
+			var t:=TAU*spoke/5
+			Geo.box(reel,Vector3(.012,.065,.008),Vector3(sin(t),cos(t),0)*.061,iron,Vector3(0,0,-rad_to_deg(t)))
+		Geo.cyl(bench,.024,.080,Vector3(side*.19,1.084,-.12),Mats.chrome(),Vector3(90,0,0))
+		Geo.box(bench,Vector3(.25,.003,.026),Vector3(side*.306,1.119,-.128),film,Vector3(0,0,side*16))
+	Geo.box(bench,Vector3(.38,.003,.026),Vector3(0,1.107,-.128),film)
+	Geo.box(bench,Vector3(.075,.013,.012),Vector3(.453,1.183,-.05),iron)
+	Geo.cyl(bench,.011,.043,Vector3(.488,1.183,-.025),Mats.wood(),Vector3(90,0,0))

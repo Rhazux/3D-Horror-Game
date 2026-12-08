@@ -92,7 +92,7 @@ func _ready() -> void:
 		var sc := ScrollContainer.new()
 		sc.position = Vector2(116 + side * 744, 110)
 		sc.size = Vector2(640, 780)
-		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 		_root.add_child(sc)
 		var box: VBoxContainer = _left if side == 0 else _right
 		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -203,7 +203,7 @@ func show_maps() -> void:
 	var M: Dictionary = ND.MAPS[sel_map]
 	_right.add_child(_lbl(Terms.pavilion(M["id"]).to_upper(), 46, INK, _f_title))
 	var shot := "pavilon_%s.jpg" % M["id"]
-	_right.add_child(_polaroid(_t(shot), 360, -1.5))
+	_right.add_child(_polaroid(_t(shot), 542, -.45, true))
 	_right.add_child(_typed(Terms.pavilion(M["id"], "layout"), 20))
 	_right.add_child(_para(Terms.pavilion(M["id"], "landmark"), 19, INK_SOFT))
 	var pl: Array = (M["plans"] as Array).map(func(x: String) -> String: return tr("plan." + x))
@@ -512,6 +512,16 @@ func _enter(c: Dictionary) -> void:
 
 
 # ------------------------------------------------------------ archiv
+func show_kit() -> void:
+	_language_page=show_kit
+	_clear()
+	_left.add_child(_heading(tr("office.kit"),52))
+	_left.add_child(_para(tr("office.kit.body"),24,INK))
+	_right.add_child(_profile_card())
+	var back := _ink_button(tr("select.back"),24)
+	back.pressed.connect(_close)
+	_right.add_child(back)
+
 func show_archive() -> void:
 	_language_page = show_archive
 	_clear()
@@ -526,7 +536,7 @@ func show_archive() -> void:
 		var victim: String = x.get("victim_name", x.get("save", {}).get("case", {}).get("victim", {}).get("name", ""))
 		var ttl := (tr("brief.title").format({"victim": victim}) if victim != "" and String(x.code).begins_with("N") else Terms.Legacy.text(String(x.title))).to_upper()
 		if int(x.get("attempt_no", 0)) > 1:
-			ttl += tr("archive.attempt").format({"number": x.attempt_no})
+			ttl += tr("archive.attempt").format({"number": int(x.attempt_no)})
 		var tl := _lbl(ttl, 28, INK, _f_title)
 		tl.clip_text = true
 		tl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -535,17 +545,17 @@ func show_archive() -> void:
 		head.add_child(tl)
 		head.add_child(_lbl(tr("archive.closed") if x.status == "uzavřený" else tr("archive.in_progress"), 20, Color("#1e5a3c") if x["status"] == "uzavřený" else RED, _f_title))
 		box.add_child(head)
-		box.add_child(_lbl(tr("archive.summary").format({"code": x.code, "difficulty": lvn, "count": x.get("found", 0), "date": String(x.get("date", "")).left(16).replace("T", " ")}), 18, INK_SOFT, _f_type))
+		box.add_child(_para(tr("archive.summary").format({"code": x.code, "difficulty": lvn, "count": int(x.get("found", 0)), "date": String(x.get("date", "")).left(16).replace("T", " ")}), 18, INK_SOFT))
 		box.add_child(_lbl(tr("mode."+str(x.get("field_mode","cold"))),18,INK_SOFT))
 		var res: Dictionary = x.get("result", {})
 		if not res.is_empty():
-			box.add_child(_lbl(tr("archive.supported").format({"count": res.get("ok", 0), "total": res.get("of", 4)}), 20, Color("#1e5a3c") if int(res.get("ok", 0)) == int(res.get("of", 4)) else RED, _f_type))
+			box.add_child(_lbl(tr("archive.supported").format({"count": int(res.get("ok", 0)), "total": int(res.get("of", 4))}), 20, Color("#1e5a3c") if int(res.get("ok", 0)) == int(res.get("of", 4)) else RED, _f_type))
 		elif x["status"] == "uzavřený":
 			box.add_child(_lbl(tr("archive.old"), 18, INK_SOFT, _f_italic))
 		for n: String in x.get("notes", []):
 			box.add_child(_hand("„%s“" % n, 22, INK_BLUE))
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
+		var row := HFlowContainer.new()
+		row.add_theme_constant_override("h_separation", 10)
 		if x["status"] == "rozpracovaný" and not (x.get("save", {}) as Dictionary).is_empty():
 			var b := _ink_button(tr("archive.resume"), 20)
 			b.pressed.connect(func() -> void:
@@ -567,6 +577,7 @@ func show_archive() -> void:
 	_right.add_child(_para(tr("archive.explain"), 20, INK_SOFT))
 	var le := LineEdit.new()
 	le.placeholder_text = tr("archive.example")
+	le.add_theme_color_override("font_placeholder_color",Color("#817966"))
 	le.add_theme_font_override("font", _f_type)
 	le.add_theme_font_size_override("font_size", _sz(28))
 	_right.add_child(le)
@@ -678,9 +689,10 @@ func _portrait_for(name: String, gender: String) -> Texture2D:
 	return _t("portraits/%s_%d.png" % ["f" if gender == "f" else "m", absi(name.hash()) % 8])
 
 
-func _polaroid(img: Texture2D, w: float, tilt: float) -> Control:
+func _polaroid(img: Texture2D, w: float, tilt: float, landscape:=false) -> Control:
 	var holder := Control.new()
-	holder.custom_minimum_size = Vector2(w + 40, w * 1.22 + 20)
+	var height:=w*.60 if landscape else w*1.2
+	holder.custom_minimum_size = Vector2(w + 40,height+20)
 	var card := PanelContainer.new()
 	var sb := StyleBoxTexture.new()
 	sb.texture = _t("polaroid.png")
@@ -691,12 +703,12 @@ func _polaroid(img: Texture2D, w: float, tilt: float) -> Control:
 	card.add_theme_stylebox_override("panel", sb)
 	var frame := Control.new()
 	frame.position = Vector2(6, 8)
-	frame.size = Vector2(w, w * 1.2)
+	frame.size = Vector2(w,height)
 	frame.pivot_offset = frame.size * 0.5
 	frame.rotation = deg_to_rad(tilt)
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.add_child(frame)
-	card.size = Vector2(w, w * 1.2)
+	card.size = Vector2(w,height)
 	frame.add_child(card)
 	var pic := TextureRect.new()
 	pic.texture = img

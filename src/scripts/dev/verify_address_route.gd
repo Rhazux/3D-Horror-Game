@@ -16,6 +16,12 @@ func walk(to:Vector3) -> bool:
 			await get_tree().physics_frame
 			return true
 		actor.rotation.y=lerp_angle(actor.rotation.y,atan2(-delta.x,-delta.z),.26)
+		if actor._focus is HingedDoor:
+			var leaf: HingedDoor = actor._focus
+			if not leaf.is_open and not leaf.locked:
+				Input.action_release("move_forward")
+				await push_action("interact")
+				await get_tree().create_timer(1.25).timeout
 		Input.action_press("move_forward")
 		await get_tree().physics_frame
 	Input.action_release("move_forward")
@@ -155,6 +161,10 @@ func run():
 	await frames(16)
 	if not game.file.has(id):fail("Document did not enter file");return
 	await shot(address+"-record")
+	if "--first-evidence" in OS.get_cmdline_user_args():
+		print("QA FIRST EVIDENCE PASS ",address," ",game.file.c.code," ",id)
+		gs.quit_game()
+		return
 	game.desk.close_desk()
 	await frames(12)
 	await look(hall.to_global(Vector3(2.64,1.56,0)))

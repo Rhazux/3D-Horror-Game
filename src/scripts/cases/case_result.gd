@@ -114,7 +114,7 @@ func _header(r: Dictionary, meta: Dictionary) -> void:
 		_box.add_child(P.lbl(tr("result.culprit").format({"person": r.get("culprit", "")}), 28, P.INK, "semi"))
 	var verdict := tr("result.score").format({"count": ok, "total": of})
 	_box.add_child(P.lbl(verdict, 30, P.GREEN if ok == of else P.INK, "semi"))
-	_box.add_child(P.lbl(tr("result.progress").format({"found": r.get("found", 0), "total": r.get("total", 0), "cited": r.get("support", []).size(), "answered": r.get("answered", 0), "questions": of}), 20, P.INK_SOFT, "type"))
+	_box.add_child(P.lbl(tr("result.progress").format({"found": int(r.get("found", 0)), "total": int(r.get("total", 0)), "cited": r.get("support", []).size(), "answered": int(r.get("answered", 0)), "questions": of}), 20, P.INK_SOFT, "type"))
 	var sup: Array = r.get("support", [])
 	_box.add_child(P.lbl(tr("result.attachments").format({"items": ", ".join(sup) if not sup.is_empty() else tr("result.none")}), 20, P.INK_SOFT, "body", true))
 	_box.add_child(P.rule())

@@ -228,7 +228,7 @@ func _build_crt() -> void:
 	var sc := ScrollContainer.new()
 	sc.position = Vector2(230, 170)
 	sc.size = Vector2(1260, 690)
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	_crt.add_child(sc)
 	_crt_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_crt_body.add_theme_constant_override("separation", 10)
@@ -772,7 +772,7 @@ func _evidence_card(e: Dictionary) -> Control:
 	v.add_theme_constant_override("separation", 2)
 	card.add_child(v)
 	var ic := TextureRect.new()
-	ic.texture = _t("icon_%s.png" % _icon_kind(e["kind"]))
+	ic.texture = _t("sheet_back.png") if _opened and _flip and e.id==_sel else _t("icon_%s.png" % _icon_kind(e["kind"]))
 	ic.custom_minimum_size = Vector2(0, 60)
 	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -863,7 +863,13 @@ func _page_links() -> void:
 	_left.add_child(_heading(tr("s.ui.connections"), 52))
 	_left.add_child(_para(tr("s.ui.connect_help"), 19, INK_SOFT))
 	if list.size() < 2:
-		_left.add_child(_hand(tr("s.ui.two"), 26, INK_BLUE))
+		_left.add_child(_hand(tr("s.ui.two"),26,INK_BLUE))
+		_left.add_child(_para(tr("links.available").format({"count":list.size()}),20,INK))
+		var records:=_ink_button(tr("journal.tab.dukazy"),22)
+		records.pressed.connect(func():
+			_tab="dukazy"
+			_redraw())
+		_left.add_child(records)
 		return
 	_left.add_child(_picker(list, _link_a, func(id: String) -> void: _link_a = id))
 	if _link_a != "":
@@ -1085,14 +1091,14 @@ func _crt_verdict() -> void:
 		for k: String in f.c.get("known_facts", {}):
 			var kv := String(f.c["known_facts"][k])
 			_crt_body.add_child(_crt_text(tr("report.known").format({"question": labels.get(k, k), "value": Brief.Terms.room(f.c, kv) if k == "place" else kv.replace(" až ", "–").replace(".", ":")}), 19, CRT_DIM))
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 24)
+	var grid := VBoxContainer.new()
 	grid.add_theme_constant_override("v_separation", 10)
 	for k: String in order:
 		grid.add_child(_crt_text(labels[k] + ("" if String(labels[k]).ends_with("?") else ":"), 30 if (f.is_new() and k == "who") else 22))
 		var ob := OptionButton.new()
-		ob.custom_minimum_size = Vector2(620, 0)
+		ob.fit_to_longest_item = false
+		ob.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		ob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		ob.add_theme_font_override("font", _f_mono)
 		ob.add_theme_font_size_override("font_size", _sz(20))
 		ob.add_theme_color_override("font_color", CRT)
@@ -1250,7 +1256,19 @@ func _page_suspects_new() -> void:
 			b.text = "%s  %s%s%s" % [MARK_TXT[m].left(1), p.name, (" — %s, %s" % [Brief.Terms.staff(p,"role"), Brief.Terms.staff(p,"duty")]) if dept_known else "", ("   📌%d" % pins) if pins > 0 else ""]
 			if b.get_theme_font_size("font_size") != _sz(19):
 				b.add_theme_font_size_override("font_size", _sz(19))
-			var colour := INK_SOFT if m == "out" else INK
+			var colour := Color("#fff9e8") if pid==_person else (INK_SOFT if m=="out" else INK)
+			var selected := pid==_person
+			b.flat=not selected
+			if selected:
+				var fill:=StyleBoxFlat.new()
+				fill.bg_color=Color("#453b32")
+				fill.set_content_margin_all(4)
+				for state in ["normal","hover","pressed"]:
+					b.add_theme_stylebox_override(state,fill)
+			else:
+				for state in ["normal","hover","pressed"]:
+					b.remove_theme_stylebox_override(state)
+			b.add_theme_color_override("font_hover_color",Color.WHITE if selected else RED)
 			if b.get_theme_color("font_color") != colour:
 				b.add_theme_color_override("font_color", colour)
 			b.show()

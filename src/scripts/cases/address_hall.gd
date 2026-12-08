@@ -45,11 +45,21 @@ func build(address: String) -> void:
 	var mouth := float(Wing.LINKS[address][0][2])
 	for ends in [[-width/2,mouth-.87],[mouth+.87,width/2]]:
 		var span:float=ends[1]-ends[0]
-		Geo.solid_box(self,Vector3(span,height,.12),Vector3((ends[1]+ends[0])/2,height/2,depth-.08),wall)
+		if cinema and ends[0]<-1.40:
+			var cursor:float=ends[0]
+			for px in [-.91,.79]:
+				Geo.solid_box(self,Vector3(px-.35-cursor,height,.12),Vector3((px-.35+cursor)*.5,height*.5,depth-.08),wall)
+				Geo.solid_box(self,Vector3(.70,3.67,.12),Vector3(px,1.835,depth-.08),wall)
+				Geo.solid_box(self,Vector3(.70,height-4.13,.12),Vector3(px,(4.13+height)*.5,depth-.08),wall)
+				cursor=px+.35
+			Geo.solid_box(self,Vector3(ends[1]-cursor,height,.12),Vector3((ends[1]+cursor)*.5,height*.5,depth-.08),wall)
+		else:
+			Geo.solid_box(self,Vector3(span,height,.12),Vector3((ends[1]+ends[0])/2,height/2,depth-.08),wall)
 	Geo.solid_box(self,Vector3(1.74,height-2.41,.12),Vector3(mouth,(height+2.41)/2,depth-.08),wall)
 	add_child(wing)
 	wing.position.z = depth
 	wing.build(address,wall)
+	wing.fit_door(Geo.node(self,Vector3(PASSAGE_X,0,0)),1.45,2.35,"service_hall")
 	var street:Vector2=Wing.STREET[address]
 	exit_point = Vector3(street.x,0,depth+street.y-.17)
 	if not chapel:
@@ -68,6 +78,18 @@ func build(address: String) -> void:
 	bench.position = WORK_POINT
 	bench.rotation.y = PI / 2
 	add_child(bench)
+	if address=="zasobovani":
+		var dial:=Geo.node(bench,Vector3(.325,1.225,-.079))
+		for i in 25:
+			var theta:=deg_to_rad(-125.0+i*250.0/24)
+			var radial:=Vector3(sin(theta),cos(theta),0)
+			Geo.box(dial,Vector3(.002,.013 if i%4==0 else .006,.002),radial*.074,Mats.dark_metal(),Vector3(0,0,-rad_to_deg(theta)))
+			if i%4==0:
+				Geo.label(dial,str(i/2),radial*.052+Vector3.BACK*.003,Vector3.ZERO,20,.00042)
+		Geo.box(dial,Vector3(.003,.060,.003),Vector3(-.022,-.019,.005),Mats.dark_metal(),Vector3(0,0,-50))
+		Geo.cyl(dial,.008,.007,Vector3.BACK*.006,Mats.chrome(),Vector3(90,0,0),12)
+	if address=="provoz":
+		Fittings.reel_guides(bench)
 	Geo.collider(bench,Vector3(1.25,.87,.69),Vector3(0,.435,0))
 	# A clear extension for the case folder, separate from the machine's moving parts.
 	Geo.box(bench,Vector3(.56,.045,.58),Vector3(.88,.85,0),Finish.surface("oak_wood_planks",1.8))
@@ -99,7 +121,10 @@ func side_wall(side: int, height: float, wall: Material, chapel: bool, cinema: b
 		Geo.solid_box(self,Vector3(.20,sill,opening_width),Vector3(x,sill/2.0,z),wall)
 		Geo.solid_box(self,Vector3(.20,height-head,opening_width),Vector3(x,(height+head)/2.0,z),wall)
 		Geo.collider(self,Vector3(.06,head-sill,opening_width),Vector3(x,(head+sill)/2.0,z))
-		if not chapel:
+		if chapel:
+			var bay := Geo.node(self,Vector3(x,sill,z),-90.0*side)
+			lancet(bay,wall)
+		else:
 			var sash := Geo.node(self,Vector3(side*(width/2-.08),sill,z),-90.0*side)
 			var steel := Mats.metal_green()
 			for col in [-1,0,1]:
@@ -127,18 +152,20 @@ func side_wall(side: int, height: float, wall: Material, chapel: bool, cinema: b
 	Geo.box(self,Vector3(.24,16,depth+35),Vector3(side*20,7.9,depth/2),Mats.emissive(Color("#53677c"),.42))
 
 func gable(z: float, mat: Material) -> void:
-	var mesh := ImmediateMesh.new()
-	mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES,mat)
-	for reverse in [false,true]:
-		var points := [Vector3(-width/2,4.63,z),Vector3(width/2,4.63,z),Vector3(0,7.63,z)]
-		if reverse:points.reverse()
-		for v: Vector3 in points:
-			mesh.surface_set_normal(Vector3.BACK if reverse else Vector3.FORWARD)
-			mesh.surface_add_vertex(v)
-	mesh.surface_end()
-	var end := MeshInstance3D.new()
-	end.mesh = mesh
-	add_child(end)
+	# A solid gable closes both faces of the roof; the triangular masonry has real depth.
+	var body:=CSGPolygon3D.new()
+	body.polygon=PackedVector2Array([Vector2(-width*.5-.07,4.59),Vector2(width*.5+.07,4.59),Vector2(0,7.70)])
+	body.depth=.23
+	body.position.z=z+.115
+	body.material=mat
+	add_child(body)
+	for face in [-1,1]:
+		var surface_z:float=z+float(face)*.125
+		Geo.box(self,Vector3(width,.13,.06),Vector3(0,4.70,surface_z),Mats.wood())
+		for x in [-3.1,-1.55,0,1.55,3.1]:
+			var h:=2.88*(1.0-absf(x)/(width*.5))
+			Geo.box(self,Vector3(.095,h,.06),Vector3(x,4.72+h*.5,surface_z),Mats.wood())
+
 
 func service_light(at: Vector3, yaw: float) -> void:
 	var tube := CeilingLight.new()
@@ -151,12 +178,20 @@ func service_light(at: Vector3, yaw: float) -> void:
 	add_child(tube)
 	tube.power_on(.45)
 
+func wall_light(at: Vector3) -> void:
+	var iron := Mats.dark_metal()
+	for dx in [-.42,.42]:
+		Geo.box(self,Vector3(.095,.20,.045),Vector3(at.x+dx,at.y+.12,.166),iron)
+		Geo.box(self,Vector3(.044,.045,at.z-.14),Vector3(at.x+dx,at.y+.14,(at.z+.14)*.5),iron)
+		Geo.box(self,Vector3(.044,.14,.044),at+Vector3(dx,.085,0),iron)
+	service_light(at,90)
+
 func chapel_interior() -> void:
 	var oak := Finish.surface("oak_wood_planks",2.2,Color("#9c8060"))
 	var stone := Finish.surface("plastered_wall_02",1.3,Color("#c1bbaf"))
 	var iron := Mats.dark_metal()
 	for z in [0.0,depth]:gable(z,stone)
-	service_light(Vector3(2.52,3.18,.40),90)
+	wall_light(Vector3(2.52,2.91,.37))
 	# Two pitched roof planes, continuous ties, king posts and pegged braces.
 	for side in [-1,1]:
 		var slope := Geo.box(self,Vector3(6.96,.15,depth+.20),Vector3(side*3.10,6.14,depth/2),oak)
@@ -172,10 +207,6 @@ func chapel_interior() -> void:
 		Geo.box(self,Vector3(.15,2.96,.16),Vector3(0,5.98,z),oak)
 		for side in [-1,1]:
 			beam(self,Vector3(0,4.51,z),Vector3(side*2.84,6.02,z),.11,.13,oak)
-	for z in [3.0,6.45,9.85,13.2,16.75]:
-		for side in [-1,1]:
-			var bay := Geo.node(self,Vector3(side*(width/2-.11),.86,z),-90.0*side)
-			lancet(bay,stone)
 	for z in [5.0,6.65,8.3,9.95,11.60,13.25,14.90]:
 		for side in [-1,1]:
 			for distance in [1.73,3.34]:
@@ -215,11 +246,11 @@ func stone_arch(bay: Node3D, centre: float, stone: Material) -> void:
 		for i in 8:
 			var a := PI/3.0*float(i)/8.0
 			var b := PI/3.0*float(i+1)/8.0
-			var p := Vector3(centre+side*(.546*cos(a)-.273),2.17+.546*sin(a),.103)
-			var q := Vector3(centre+side*(.546*cos(b)-.273),2.17+.546*sin(b),.103)
-			beam(bay,p,q,.060,.16,stone)
-			var top_p := Vector3(p.x,2.685,.065)
-			var top_q := Vector3(q.x,2.685,.065)
+			var p := Vector3(centre+side*(.546*cos(a)-.273),2.17+.546*sin(a),0)
+			var q := Vector3(centre+side*(.546*cos(b)-.273),2.17+.546*sin(b),0)
+			beam(bay,p,q,.066,.22,stone)
+			var top_p := Vector3(p.x,2.655,-.005)
+			var top_q := Vector3(q.x,2.655,-.005)
 			for vertex:Vector3 in [p,q,top_q,p,top_q,top_p,top_q,q,p,top_p,top_q,p]:
 				strip.set_normal(Vector3.BACK)
 				strip.add_vertex(vertex)
@@ -228,24 +259,26 @@ func stone_arch(bay: Node3D, centre: float, stone: Material) -> void:
 func lancet(bay: Node3D, stone: Material) -> void:
 	# Two narrow pointed lights within one dressed stone reveal.
 	Geo.box(bay,Vector3(1.44,.14,.28),Vector3(0,0,.06),stone)
+	for side in [-1,1]:
+		Geo.box(bay,Vector3(.085,2.65,.23),Vector3(side*.61,1.325,0),stone)
 	var lead := Mats.dark_metal()
 	var pane := Mats.glass()
 	var amber := Mats.clear_glass().duplicate() as StandardMaterial3D
 	amber.albedo_color=Color(.57,.46,.28,.61)
 	for offset in [-.31,.31]:
-		Geo.box(bay,Vector3(.038,2.13,.08),Vector3(offset,1.13,.02),lead)
-		Geo.box(bay,Vector3(.49,2.04,.025),Vector3(offset,1.13,.08),pane,Vector3.ZERO,false)
+		Geo.box(bay,Vector3(.038,2.13,.08),Vector3(offset,1.13,-.012),lead)
+		Geo.box(bay,Vector3(.49,2.04,.025),Vector3(offset,1.13,-.028),pane,Vector3.ZERO,false)
 		for side in [-1,1]:
 			var x: float = offset+side*.272
-			Geo.box(bay,Vector3(.064,2.17,.13),Vector3(x,1.12,.10),stone)
+			Geo.box(bay,Vector3(.077,2.20,.22),Vector3(x,1.10,0),stone)
 			if side==1:stone_arch(bay,offset,stone)
 		for j in 6:
 			var width: float = .46*(1.0-j/6.0)
-			Geo.box(bay,Vector3(width,.085,.025),Vector3(offset,2.21+j*.072,.08),amber)
+			Geo.box(bay,Vector3(width,.085,.025),Vector3(offset,2.21+j*.072,-.028),amber)
 		for row in 5:
 			var y := .14+row*.39
-			beam(bay,Vector3(offset-.24,y,.109),Vector3(offset+.24,y+.38,.109),.015,.009,lead)
-			beam(bay,Vector3(offset+.24,y,.109),Vector3(offset-.24,y+.38,.109),.015,.009,lead)
+			beam(bay,Vector3(offset-.24,y,-.012),Vector3(offset+.24,y+.38,-.012),.015,.009,lead)
+			beam(bay,Vector3(offset+.24,y,-.012),Vector3(offset-.24,y+.38,-.012),.015,.009,lead)
 
 func sorting_floor() -> void:
 	var steel := Finish.surface("rusty_painted_metal",2.65,Color("#a9aea0"),.30)
@@ -314,6 +347,8 @@ func sorting_floor() -> void:
 		for sx in [-.48,.48]:
 			for sz in [-.24,.24]:
 				Geo.cyl(cart,.106,.065,Vector3(sx,.11,sz),Mats.rubber(),Vector3(90,0,0))
+		for sx in [-.48,.48]:
+			Geo.cyl(cart,.024,.51,Vector3(sx,.11,0),iron,Vector3(90,0,0))
 		for y in [.41,.82]:
 			Geo.box(cart,Vector3(.93,.048,.045),Vector3(0,y,-.31),steel)
 		for x in [-.47,.47]:
@@ -325,7 +360,7 @@ func auditorium() -> void:
 	var walnut := Finish.surface("oak_wood_planks",1.7,Color("#967556"))
 	var velvet := Finish.surface("quatrefoil_jacquard_fabric",.62,Color("#804343"))
 	var iron := Mats.dark_metal()
-	service_light(Vector3(2.67,3.11,.48),90)
+	wall_light(Vector3(4.85,2.91,.41))
 	var carpet := Finish.surface("dirty_carpet",2.65,Color("#a77865"))
 	Geo.box(self,Vector3(1.17,.012,depth-1),Vector3(0,.009,depth/2),carpet)
 	for side in [-1,1]:
@@ -336,8 +371,10 @@ func auditorium() -> void:
 				Geo.box(panel,Vector3(.68,.76,.032),Vector3((k-1)*.81,.53,.065),Finish.surface("oak_wood_planks",1.72,Color("#876447")))
 			Geo.box(panel,Vector3(2.54,.085,.15),Vector3(0,1.09,.04),walnut)
 			for k in 7:
+				if k==3:continue
 				Geo.box(panel,Vector3(.11,1.65,.080),Vector3((k-3)*.255,2.18,.03),Finish.surface("quatrefoil_jacquard_fabric",.72,Color("#806d5d")))
-			Geo.box(panel,Vector3(.32,.54,.1),Vector3(0,2.30,.13),iron)
+			Geo.box(panel,Vector3(.31,1.65,.16),Vector3(0,2.18,.05),walnut)
+			Geo.box(panel,Vector3(.32,.54,.1),Vector3(0,2.30,.17),iron)
 			Geo.cyl(panel,.158,.36,Vector3(0,2.32,.23),Mats.emissive(Color("#bba279"),.64) if z in [5.1,12.9] else Mats.solid(Color("#857866")),Vector3.ZERO,20,.112)
 			for y in [2.14,2.47]:
 				Geo.cyl(panel,.163,.024,Vector3(0,y,.23),iron)
@@ -378,12 +415,22 @@ func auditorium() -> void:
 			beam(self,Vector3(side*(width/2-.21),4.24,z),Vector3(side*(width/2-.91),4.85,z),.14,.20,walnut)
 	# Framed projection port in the rear wall, with a working low-output inspection light.
 	for x in [-.91,.79]:
-		Geo.box(self,Vector3(.75,.56,.14),Vector3(x,3.38,depth-.16),iron)
-		Geo.box(self,Vector3(.61,.43,.02),Vector3(x,3.38,depth-.24),Mats.solid(Color("#364047"),.25,.25))
-	Geo.cyl(self,.112,.055,Vector3(-.91,3.39,depth-.29),Mats.emissive(Color("#b9bca6"),.9),Vector3(90,0,0))
+		var port:=Geo.node(self,Vector3(x,3.90,depth-.08))
+		for dx in [-.332,.332]:
+			Geo.box(port,Vector3(.036,.46,.39),Vector3(dx,0,.112),iron)
+		for dy in [-.213,.213]:
+			Geo.box(port,Vector3(.67,.034,.39),Vector3(0,dy,.112),iron)
+		Geo.box(port,Vector3(.63,.39,.009),Vector3(0,0,.175),Mats.clear_glass())
+	Geo.box(self,Vector3(3.12,.88,.13),Vector3(0,3.99,depth+1.15),iron)
+	for x in [-1.52,1.52]:
+		Geo.box(self,Vector3(.08,.88,1.25),Vector3(x,3.99,depth+.57),iron)
+	Geo.box(self,Vector3(3.12,.11,1.28),Vector3(0,4.42,depth+.56),iron)
+	Geo.box(self,Vector3(.42,.41,.53),Vector3(-.91,3.90,depth+.65),iron)
+	Geo.cyl(self,.112,.23,Vector3(-.91,3.90,depth+.29),iron,Vector3(90,0,0))
+	Geo.cyl(self,.084,.013,Vector3(-.91,3.90,depth+.168),Mats.emissive(Color("#b9bca6"),.63),Vector3(90,0,0))
 	var projector := SpotLight3D.new()
 	add_child(projector)
-	projector.position = Vector3(-.91,3.39,depth-.34)
+	projector.position = Vector3(-.91,3.90,depth-.17)
 	projector.look_at(to_global(Vector3(-.72,2.55,.44)),Vector3.UP)
 	projector.spot_range = depth+1
 	projector.spot_angle = 14

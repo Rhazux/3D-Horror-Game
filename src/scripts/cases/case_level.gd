@@ -212,11 +212,20 @@ func _edge(r: String, cell: Vector2i, d: Vector2i, other: String) -> void:
 			openings.append({"at":offset,"w":1.45,"top":2.35})
 			case_openings.append([axis,passage.x,passage.z,1.45,0.0,2.35])
 			room_doors.V.append(passage)
+			# Keep the inside landing and its turn towards the central aisle free
+			# across furnishing seeds, including both directions of the door swing.
+			var landing := passage-normal*2.35
+			var aisle := Vector3(mid0.x,0,mid0.y)-normal*2.35
+			for ends in [[passage,landing],[landing,aisle]]:
+				var from := Vector2(ends[0].x,ends[0].z)
+				var to := Vector2(ends[1].x,ends[1].z)
+				_access.V.append(Rect2(from.min(to),(to-from).abs()).grow(.63))
 			public_hall = AddressHall.new()
 			public_hall.name = "PublicHall"
 			public_hall.transform = Transform3D(basis,Vector3(mid0.x,0,mid0.y))
 			add_child(public_hall)
 			public_hall.build(case_data.pavilion)
+			doors.merge(public_hall.wing.passage_doors)
 	if exterior:
 		# Okno ve vnější zdi (ne ve vestibulu – tam je vstup).
 		var win_at := C * 0.5

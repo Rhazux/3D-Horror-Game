@@ -176,7 +176,7 @@ msgid "room.hudba.V"
 msgstr "Staff entrance"
 
 msgid "room.hudba.R"
-msgstr "Pavilion reception"
+msgstr "Vestry reception"
 
 msgid "room.hudba.O"
 msgstr "Rehearsal room"
@@ -275,10 +275,10 @@ msgid "select.back"
 msgstr "Back"
 
 msgid "select.back_maps"
-msgstr "Back to Pavilions"
+msgstr "Back to Locations"
 
 msgid "select.enter"
-msgstr "Enter Hospital"
+msgstr "Enter Location"
 
 msgid "select.suspects"
 msgstr "People on file"
@@ -305,7 +305,7 @@ msgid "select.duration"
 msgstr "Estimated duration"
 
 msgid "select.note"
-msgstr "Standard equipment is sufficient. Collect your case file inside the hospital."
+msgstr "Standard equipment is sufficient. Collect your case file on arrival."
 
 msgid "select.captions"
 msgstr "Subtitles and sound descriptions"
@@ -1211,7 +1211,7 @@ msgid "archive.case"
 msgstr "Case {code}"
 
 msgid "archive.enter"
-msgstr "{pavilion} · {difficulty} · {count} people on file. Collect the case file inside the hospital."
+msgstr "{pavilion} · {difficulty} · {count} people on file. Collect the case file on arrival."
 
 msgid "archive.rules_error"
 msgstr "This code requires a rules version that this build does not support."
@@ -4431,3 +4431,24 @@ msgstr "On the docket shelf beside the dispatch scale, near the loading shutter"
 
 msgid "hall.record.provoz"
 msgstr "On the log shelf beside the film inspection bench, at the front left of the auditorium"
+
+msgid "office.kit"
+msgstr "Equipment counter"
+
+msgid "office.kit.body"
+msgstr "Field issue: flashlight, case journal and recorder. Standard issue is enough to complete every assignment."
+
+msgid "brief.located_start.prijem"
+msgstr "Walk around the reception desk and follow Corridor A. Look for the transport trolley."
+
+msgid "brief.located_start.hudba"
+msgstr "Follow the central aisle towards the altar. Look for the register shelf beside the vestry press."
+
+msgid "brief.located_start.zasobovani"
+msgstr "Follow the sorting floor towards the loading shutter. Look for the docket shelf beside the dispatch scale."
+
+msgid "brief.located_start.provoz"
+msgstr "Follow the auditorium aisle towards the screen. The film inspection bench is on your left as you approach the stage."
+
+msgid "links.available"
+msgstr "Records available in your file: {count}"

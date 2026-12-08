@@ -116,6 +116,8 @@ func open_station(id: String) -> void:
 			camera.global_transform = world.board_camera
 			camera.make_current()
 			menu.show_maps()
+		elif id=="kit":
+			menu.show_kit()
 		else:
 			menu.show_archive()
 		return
@@ -123,6 +125,12 @@ func open_station(id: String) -> void:
 	page = panel
 	hud.add_child(panel)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	var backing:=StyleBoxFlat.new()
+	backing.bg_color=Color("#282a28")
+	backing.border_color=Color("#837867")
+	backing.set_border_width_all(2)
+	backing.set_content_margin_all(18)
+	panel.add_theme_stylebox_override("panel",backing)
 	var column := VBoxContainer.new()
 	column.custom_minimum_size.x = 530
 	column.add_theme_constant_override("separation",10)

@@ -76,6 +76,11 @@ static func view(c: Dictionary) -> Dictionary:
 	result.known = " ".join(lines)
 	result.open = message("brief.question", parameters)
 	result.first_task = message("brief.start", parameters)
+	for evidence:Dictionary in c.evidence:
+		if evidence.has("field_location"):
+			var loc:=str(evidence.field_location)
+			result.first_task=message("brief.located_start."+str(c.pavilion)) if loc.begins_with("hall.record.") or loc=="hospital.trolley" else result.first_task
+			break
 	result.layout_name = message("plan." + String(c.layout))
 	result.family_title = message("select.new")
 	return result

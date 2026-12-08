@@ -11,6 +11,7 @@ var photo_dir:=""
 var one:=false
 var explicit_seed:=0
 var version:=1
+var route_mode:="cold"
 var inspect_site:=false
 var production_pack:=""
 var last_pos:=Vector3.ZERO
@@ -147,9 +148,13 @@ func use_world(id:String) -> bool:
 
 func evidence(id:String,readings:Dictionary) -> bool:
 	if not await use_world(id):return false
+	if game.ui.page=="Workstation":
+		for i in [4,5]:
+			if not await choose(game.c.episode[i]):return false
+		if not await choose("Finish inspection"):return false
 	if game.ui.page=="Collect sample":await choose("Seal and file sample")
 	if game.ui.page=="Witness position":
-		if game.c.version==2:
+		if game.c.version>=2:
 			await choose("Look towards the door fitting")
 			await choose("Look towards the visitor’s position")
 		await choose("Enter the observation")
@@ -171,7 +176,7 @@ func finding(k:String,ids:Array,minutes:int,name_value:String) -> bool:
 		var spin=game.ui.find_children("*","SpinBox",true,false)[0]
 		spin.value=minutes
 	else:await select_value(name_value)
-	if int(game.c.level)>=2 and k!="contact" and not (game.c.version==2 and k=="identity" and game.c.site in [0,1,2]):
+	if int(game.c.level)>=2 and k!="contact" and not (game.c.version>=2 and k=="identity" and game.c.site in [0,1,2]):
 		var reference:String="cue" if k in ["first","second"] else "cards" if "cards" in ids else "transfer"
 		await select_value(game.c.records[reference].title)
 	await choose("Verify against the selected records")
@@ -191,10 +196,11 @@ func investigate(site:int,level:int,explicit_code:="") -> bool:
 	game.player.rotation.y=PI
 	await press("planning_board")
 	if game.ui.page!="Planning Board":return fail("Space from rear did not focus board")
-	await choose(Files.addresses()[site].title)
+	if site!=3:await choose(Files.addresses()[site].title)
+	if version==3:await choose(Files.MODES[route_mode])
 	var diff=game.ui.right.find_children("*","OptionButton",true,false)[0]
 	diff.select(level);diff.item_selected.emit(level);await frames()
-	if explicit_code.is_empty():await choose("Depart")
+	if explicit_code.is_empty() or version==3 and explicit_seed==0:await choose("Depart")
 	else:
 		await choose("Case Archive")
 		var entry=game.ui.right.find_children("*","LineEdit",true,false)[0]
@@ -208,7 +214,13 @@ func investigate(site:int,level:int,explicit_code:="") -> bool:
 	var title:String=game.c.story.title
 	print("WALK start ",code," ",game.c.story.title)
 	await choose("Take the file")
-	if game.c.version==2:return await fieldwork_route(readings,code,title)
+	if version==3:
+		if game.c.site!=site or game.c.level!=level or game.c.version!=3 or game.run.mode!=route_mode:return fail("Board selection changed on arrival")
+		if route_mode=="night":
+			if game.supply.powered():return fail("Both circuits on at arrival")
+			if not await use_world("supply"):return false
+			if not game.supply.powered():return fail("Work circuit did not receive current")
+	if game.c.version>=2:return await fieldwork_route(readings,code,title)
 	var cinema:bool=site==4 and level==1 and int(game.c.variant)==0
 	var reverse_order:bool=cinema and second_trip
 	if inspect_site:
@@ -322,7 +334,7 @@ func investigate(site:int,level:int,explicit_code:="") -> bool:
 	row.pressed.emit();await frames()
 	if game.ui.archive_item.code!=code:return fail("Wrong archived attempt")
 	if cinema:await snap("SPOILER-archive")
-	report_lines.append({"code":code,"title":title,"answer":answers,"records":evidence_sets,"distance":distance,"archive":game.ui.archive_item.score})
+	report_lines.append({"code":code,"mode":game.ui.archive_item.get("mode","cold"),"title":title,"answer":answers,"records":evidence_sets,"distance":distance,"archive":game.ui.archive_item.score})
 	game.free_look()
 	return true
 
@@ -339,6 +351,8 @@ func run():
 		if arg.begins_with("--capture="):photo_dir=arg.substr(10)
 		if arg=="--one":one=true
 		if arg=="--fieldwork":version=2
+		if arg=="--current":version=3
+		if arg=="--night":route_mode="night"
 		if arg=="--inspect-site":inspect_site=true
 		if arg.begins_with("--seed="):explicit_seed=int(arg.trim_prefix("--seed="))
 		if arg=="--second-trip":second_trip=true
@@ -469,6 +483,6 @@ func fieldwork_route(readings:Dictionary,code:String,title:String) -> bool:
 	var row=game.ui.left.find_children("*","Button",true,false)[0]
 	await choose(row.text,game.ui.left)
 	if game.ui.archive_item.code!=code or game.ui.archive_item.score!=4:return fail("Missing filed attempt")
-	report_lines.append({"code":code,"title":title,"answer":answers,"records":attachments,"distance":distance,"archive":4,"credits":game.state.credits,"packed":game.ui.archive_item.packed})
+	report_lines.append({"code":code,"mode":game.ui.archive_item.get("mode","cold"),"title":title,"answer":answers,"records":attachments,"distance":distance,"archive":4,"credits":game.state.credits,"packed":game.ui.archive_item.packed})
 	game.free_look()
 	return true

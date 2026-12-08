@@ -45,6 +45,8 @@ var ejecting_tape:=false
 var held_original:Node3D
 var field_bookmark:Dictionary={}
 var lifted_prop:Node3D
+var practice_back:=false
+var practice_close:=false
 var original_tilt:=Vector2.ZERO
 
 func _ready() -> void:
@@ -184,12 +186,12 @@ func draw_page() -> void:
 	if in_hand and page=="Record":
 		draw_original()
 		return
-	var shade:=ColorRect.new();shade.color=Color(0.045,.065,.060,.05 if page in ["Planning Board","Witness position","Collect sample","Equipment Counter","Field kit","Tool"] else .76);shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);add_child(shade)
+	var shade:=ColorRect.new();shade.color=Color(0.045,.065,.060,.05 if page in ["Planning Board","Reference Desk","Witness position","Collect sample","Equipment Counter","Field kit","Tool"] else .76);shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);add_child(shade)
 	var margin:=MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for edge in ["left","right"]:margin.add_theme_constant_override("margin_"+edge,64)
 	for edge in ["top","bottom"]:margin.add_theme_constant_override("margin_"+edge,30)
-	if page in ["Planning Board","Collect sample","Equipment Counter","Field kit","Tool"]:margin.anchor_left=.55 if page=="Planning Board" else .44;margin.add_theme_constant_override("margin_left",12);margin.add_theme_constant_override("margin_right",24)
+	if page in ["Planning Board","Reference Desk","Collect sample","Equipment Counter","Field kit","Tool"]:margin.anchor_left=.55 if page=="Planning Board" else .5;margin.add_theme_constant_override("margin_left",12);margin.add_theme_constant_override("margin_right",24)
 	add_child(margin)
 	var sheet:=Paper.panel(Color("#e7e1cd"),Color("#635d4b"),22)
 	margin.add_child(sheet)
@@ -221,7 +223,20 @@ func draw_page() -> void:
 					GameState.play_2d("sample_seal",-16)
 				in_hand=true;reverse=false;zoomed=false;open("Record"))
 
+		"Workstation":
+			var entry:Array=host.c.episode
+			var step:int=host.run.get("work_step",0)
+			text(left,entry[3],27,"title")
+			text(left,entry[7],20)
+			if step==2:
+				text(right,entry[6],21,"type")
+				button(right,"Finish inspection",host.supply.advance)
+				button(right,"Repeat operation",host.supply.operate)
+			else:button(right,entry[4+step],host.supply.advance)
 		"Opening file":
+			if host.c.version==3:
+				text(left,"Incident  "+host.c.episode[0]+"   /   Filed  "+host.c.episode[1],17,"type")
+				text(right,host.c.episode[7],19,"italic")
 			text(left,host.c.story.title,30,"title");text(left,"Deceased · "+str(host.c.story.victim))
 			text(left,host.c.story.opening);text(right,"Who was in the building? Start with the signed attendance roll at the entrance.")
 			button(right,"Take the file",back)
@@ -255,7 +270,11 @@ func draw_page() -> void:
 			text(right,"Field controls",22,"semi")
 			for action in ["journal","interact","flashlight","planning_board"]:
 				button(right,str(action).replace("_"," ").capitalize()+" · "+host.key_name(action),func():host.remapping=action;notice="Press the new key, or Esc to cancel.";draw_page())
-		"Loading":text(left,Files.addresses()[host.c.site].title,36,"title")
+		"Loading":
+			var place: Dictionary=Files.addresses()[host.c.site]
+			text(left,place.title,34,"title")
+			picture(right,"res://shelved/art/"+str(place.id)+".jpg",180)
+			text(left,"Opening the address…",18)
 	if page!="Loading":
 		if page in ["Equipment Counter","Field kit"]:
 			button(foot,"Back",func():workbench.close_case(back))
@@ -273,6 +292,7 @@ func board() -> void:
 	lscroll.hide()
 	body.get_child(1).hide()
 	for i in places.size():
+		if places[i].id not in Files.CURRENT_ADDRESSES:continue
 		var marker:=Paper.button(places[i].title,16,host.site==i)
 		add_child(marker)
 		marker.text=places[i].title
@@ -283,6 +303,10 @@ func board() -> void:
 		position_pin.call_deferred(marker,i)
 	# Keep keyboard and controller focus on the same address controls as pointer input.
 	var place:Dictionary=places[host.site]
+	text(right,"Game Mode",19,"semi")
+	for key: String in Files.MODES:
+		button(right,Files.MODES[key],func():host.mode=key;draw_page(),host.mode==key)
+	text(right,"Steady mains supply." if host.mode=="cold" else "One live branch. Choose between passage lights and the work station at the entrance selector.",17,"italic")
 	text(right,place.title,27,"title")
 	picture(right,"res://shelved/art/"+str(place.id)+".jpg",165)
 	text(right,place.history);text(right,"Five working areas · "+", ".join(place.rooms),17,"italic")
@@ -296,7 +320,7 @@ func board() -> void:
 	button(right,"Depart",func():
 		var seed_value:=randi_range(0,99998)
 		if host.state.last.get(str(host.site),-1)==seed_value%2:seed_value+=1
-		host.prepare_code(Files.code_for(host.site,host.level,seed_value,2)))
+		host.prepare_code(Files.code_for(host.site,host.level,seed_value,3)))
 	button(right,"Case Archive",func():go("Case Archive"))
 
 func position_pin(marker:Button,index:int) -> void:
@@ -318,7 +342,9 @@ func manual() -> void:
 	populate.call();box.text_changed.connect(func(_s):populate.call())
 	text(right,selected,28,"title")
 	if selected=="Places":
-		for a in Files.addresses():text(right,a.title,23,"semi");text(right,a.history);text(right,", ".join(a.rooms),17,"italic")
+		for a in Files.addresses():
+			if a.id in Files.CURRENT_ADDRESSES:
+				text(right,a.title,23,"semi");text(right,a.history);text(right,", ".join(a.rooms),17,"italic")
 	else:text(right,manual_data.get(selected,""))
 	if selected in ["Issued field kit","Light frame","Comparison folio"]:
 		var art:String={"Issued field kit":"issued_case","Light frame":"light_frame","Comparison folio":"comparison_folio"}[selected]
@@ -327,6 +353,14 @@ func manual() -> void:
 	if not host.c.is_empty():button(right,"Reopen the opening file",func():go("Opening file"))
 
 func practice() -> void:
+	var sample={"title":"Loan counterfoil K-19","source":"Training drawer · practice carbon","front":"19:10   Issued by Mabel King to Hugh Wynn. Brass key K-19. Both signed.","back":"19:35   Received from Hugh Wynn by Lila Moss. K-19 returned on the same evening."}
+	held_original=preload("res://shelved/held_original.gd").new()
+	host.cam.add_child(held_original)
+	held_original.build(sample,practice_back,practice_close)
+	host.pose_torch(true)
+	button(right,"Turn the sample over",func():practice_back=not practice_back;held_original.turn(practice_back))
+	button(right,"Change viewing distance",func():practice_close=not practice_close;held_original.adjust_distance(practice_close))
+	line(right,"My practice note",host.state.get("practice_note",""),func(value):host.state.practice_note=value;host.save())
 	text(left,"Practice issue slip   /   K-19",25,"title");text(left,"19:10 · Issued by Mabel King to Hugh Wynn. Brass key K-19. Both signed.")
 	text(right,"Practice return slip   /   K-19",25,"title");text(right,"19:35 · Received from Hugh Wynn by Lila Moss. Check the object number on both slips.")
 	button(right,"Read Transfer of custody",func():host.state.manual="Transfer of custody";go("Field Manual"))
@@ -474,7 +508,7 @@ func compare() -> void:
 			elif not on:citations.erase(id))
 	var kinds:Array=["first","second","contact","identity"]
 	var labels:Array=["Establish continuous alibi · device F","Establish continuous alibi · device S","Identify the source of a lift","Identify the person acting"]
-	if host.c.version==2:
+	if host.c.version>=2:
 		kinds.append("local");labels.append(Files.Fieldwork.method(host.c))
 	elif kind=="local":kind="first"
 	picker(right,labels,labels[kinds.find(kind)],func(v):kind=kinds[labels.find(v)];draw_page())
@@ -502,7 +536,7 @@ func compare() -> void:
 	else:
 		var opts:Array=["Choose a known person"]+Files.known(host.c,f)
 		picker(right,opts,identity,func(s):identity=s)
-	if int(host.c.level)>=2 and kind!="contact" and not (host.c.version==2 and kind=="identity" and host.c.site in [0,1,2]):
+	if int(host.c.level)>=2 and kind!="contact" and not (host.c.version>=2 and kind=="identity" and host.c.site in [0,1,2]):
 		text(right,"Which independent record checks the clock or identity?",18,"semi")
 		var refs:Array=["Select an independent reference"]+f.found.map(func(id):return host.c.records[id].title)
 		var remembered:String=f.get("source_readings",{}).get(kind,"")
@@ -590,7 +624,7 @@ func draw_witness_position() -> void:
 	text(layout,"From the witness’s seat",18,"semi")
 	var actions:=HBoxContainer.new()
 	layout.add_child(actions)
-	if str(host.c.code).begins_with("SF2"):
+	if host.c.version>=2:
 		button(actions,"Look towards the door fitting",func():host.survey_witness("latch"))
 		button(actions,"Look towards the visitor’s position",func():host.survey_witness("face"))
 	button(actions,"Enter the observation",func():open("Record"))
@@ -629,7 +663,7 @@ func draw_original() -> void:
 			image=crop
 	held_original.build(r,reverse,zoomed,image)
 	held_original.tilt(original_tilt)
-	if record_id in ["blood","trace"] and host.c.version==2:
+	if record_id in ["blood","trace"] and host.c.version>=2:
 		held_original.support.hide()
 		held_original.position.x=.065
 		make_workbench().sample(record_id,true)
@@ -722,6 +756,10 @@ func submit() -> void:
 	host.last_result=assessed;archive_item=assessed;showing_archive=false;host.run={};open("Filed report")
 
 func result() -> void:
+	if str(archive_item.code).begins_with("SF3-"):
+		text(left,Files.MODES.get(archive_item.get("mode","cold"),"Cold Case"),20,"semi")
+		if showing_archive:
+			button(left,"Reopen as a new investigation",func():host.mode=archive_item.get("mode","cold");host.prepare_code(archive_item.code))
 	text(left,archive_item.code,24,"title");text(left,str(archive_item.score)+" / 4 supported · earned "+str(archive_item.reward)+" credits")
 	for row in archive_item.rows:
 		text(left,row.question,20,"semi");text(left,(row.answer if row.answer!="" else "—")+" · "+row.state,18)

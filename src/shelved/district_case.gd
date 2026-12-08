@@ -5,6 +5,10 @@ const NAMES = ["Ada Shaw","Ben Ford","May Cole","Leo Price","Ruth Dale","Tom Ree
 const COUNTS = [6,8,12,20]
 const CLOCKS = ["20:32–20:34","21:14–21:16","22:06–22:08"]
 const QUESTIONS = ["Who carried out the assault?","Where did it take place?","What was the incident interval?","What was the dispute about?"]
+const CURRENT_ADDRESSES = ["st_annes","blackthorn","north_quay","greywick"]
+const MODES = {"cold":"Cold Case", "night":"Night Shift"}
+
+static var reopened_cases: Dictionary={}
 static var places: Array = []
 
 static func addresses() -> Array:
@@ -17,11 +21,12 @@ static func code_for(site: int, level: int, seed_value: int, version:=1) -> Stri
 
 static func decode(code: String) -> Array:
 	var parts := code.strip_edges().to_upper().split("-")
-	if parts.size()!=3 or parts[0] not in ["SF1","SF2"] or parts[1].length()!=2 or parts[2].length()!=5 or not parts[2].is_valid_int(): return []
+	if parts.size()!=3 or parts[0] not in ["SF1","SF2","SF3"] or parts[1].length()!=2 or parts[2].length()!=5 or not parts[2].is_valid_int(): return []
 	var site := int(parts[1][0])-1
 	var level := int(parts[1][1])-1
 	var seed_value := int(parts[2])
 	if site<0 or site>=5 or level<0 or level>=4 or seed_value<0 or code_for(site,level,seed_value,int(parts[0].right(1)))!=code.strip_edges().to_upper(): return []
+	if parts[0]=="SF3" and addresses()[site].id not in CURRENT_ADDRESSES:return []
 	return [site,level,seed_value]
 
 static func clock_label(minutes: int) -> String:
@@ -103,7 +108,18 @@ static func make(code: String) -> Dictionary:
 	records.transfer.holdings=[{"token":seal,"wearer":holder,"from":start-18,"until":start-8},{"token":seal,"wearer":face,"from":start-5,"until":start+7}]
 	var case_file:={"code":code,"version":1,"site":site,"level":level,"variant":variant,"story":story,"rooms":rooms,"names":names,"records":records,"groups":[group_one,group_two],"offset":fast,"interval":interval,"left":left,"right":right,"holding":holder,"portrait_a":face,"token":seal}
 
-	if code.to_upper().begins_with("SF2-"):Fieldwork.develop(case_file,seed_value)
+	if not code.to_upper().begins_with("SF1-"):
+		Fieldwork.develop(case_file,seed_value)
+		case_file.version=int(code.substr(2,1))
+	if case_file.version==3:
+		if reopened_cases.is_empty():
+			reopened_cases=JSON.parse_string(FileAccess.get_file_as_string("res://shelved/reopened_cases.json"))
+		var dossier: Array=reopened_cases[address.id][variant]
+		case_file.episode=dossier
+		if site==2 and variant==1:
+			records.period.back+=" The V-shaped gap repeats once per turn of the repaired green rim on the cage copy. The fitter signed the carbon before the ramp transfer."
+		if site==4 and variant==1:
+			records.cue.back+=" Booth log: rehearsal reel 17 carried the clipped announcement before the doors opened. A voice alone cannot place a living speaker in the auditorium."
 	return case_file
 
 static func record(title: String, source: String, front: String, back: String, room: int, origin: String) -> Dictionary:
@@ -127,7 +143,7 @@ static func needs(kind: String, variant: int) -> Array:
 # A finding is created only from the displayed sources cited by the player.
 # The list view below reads exclusively the established findings in the attempt.
 static func establish(c: Dictionary, run: Dictionary, kind: String, chosen: Array, offset: int, named: String) -> String:
-	if c.version==2 and kind=="identity":
+	if c.version>=2 and kind=="identity":
 		if c.site in [0,1,2]:return Fieldwork.identify(c,run,chosen,named)
 		if c.site==4 and not run.verified.has("local"):return "Register the two images at fixed points before identifying the person."
 	var req:=needs(kind,c.variant)
@@ -191,7 +207,7 @@ static func verdict(c: Dictionary, run: Dictionary) -> Dictionary:
 	var answers=[c.portrait_a,c.rooms[2],c.interval,c.story.motive]
 	var required=[needs("identity",c.variant),["copy"],["copy","cue"],["letter"]]
 	var observation_slot:=-1
-	if c.version==2:
+	if c.version>=2:
 		if c.site in [0,1,2]:
 			var fallback:Array=[["context","period","transfer","copy"],["original","cards"],["context","period","transfer","original"]][c.site]
 			required[0]=run.verified.get("identity",{}).get("sources",fallback)
@@ -223,4 +239,4 @@ static func verdict(c: Dictionary, run: Dictionary) -> Dictionary:
 		for id in citations:
 			if c.records.has(id):attached.append({"title":c.records[id].title,"required":id in required[i]})
 		rows.append({"assessment":assessment,"submitted":attached,"question":QUESTIONS[i],"answer":supplied,"correct":answers[i],"state":state,"citations":citations.duplicate(),"explanation":required[i].map(func(id):return {"title":c.records[id].title,"text":c.records[id].front+" "+c.records[id].back,"discovered":id in run.found,"attached":id in citations})})
-	return {"run":run.run,"code":c.code,"score":score,"rows":rows,"packed":run.packed.duplicate(),"history":run.history.duplicate(),"notes":run.notes.duplicate(),"citations":run.links.duplicate(),"date":Time.get_datetime_string_from_system()}
+	return {"run":run.run,"code":c.code,"mode":run.get("mode","cold"),"score":score,"rows":rows,"packed":run.packed.duplicate(),"history":run.history.duplicate(),"notes":run.notes.duplicate(),"citations":run.links.duplicate(),"date":Time.get_datetime_string_from_system()}

@@ -116,6 +116,7 @@ func office(attempts: Array) -> void:
 	for i in 5:
 		var pin:=Vector3(-1.42+i*.69,[-.10,.33,-.43,.10,-.18][i],.13)
 		pin_positions.append(board.position+pin+Vector3(0,0,.026))
+		if Files.addresses()[i].id not in Files.CURRENT_ADDRESSES:continue
 		Geo.box(board,Vector3(.51,.21,.019),pin,Mats.sheet(),Vector3(0,0,2-i))
 		Geo.label(board,["ST ANNE’S","BLACKTHORN","NORTH QUAY","CINDER BECK","GREYWICK"][i],pin+Vector3(0,0,.018),Vector3.ZERO,25,.00082)
 		Geo.cyl(board,.022,.025,pin+Vector3(0,.096,.018),Mats.solid(Color("#a33b2c")),Vector3(90,0,0))
@@ -144,19 +145,20 @@ func office(attempts: Array) -> void:
 	Geo.box(self,Vector3(.26,.007,.13),Vector3(3.03,.9,-2.61),Mats.sheet(),Vector3(0,-9,0))
 	target("practice","Reference Desk",Vector3(-3.9,1,-1.65),Vector3(1.85,.56,.9),0)
 	for i in 3:
-		prop("filing_cabinet",Vector3(4.05+i*.61,0,1.0),0)
-	Geo.box(self,Vector3(.50,.21,.54),Vector3(4.05,.89,1.35),Mats.metal_green())
+		prop("filing_cabinet",Vector3(-4.05-i*.61,0,1.0),0)
+	Geo.box(self,Vector3(.50,.21,.54),Vector3(-4.05,.89,1.35),Mats.metal_green())
 	for i in mini(9,attempts.size()):
-		Geo.box(self,Vector3(.40,.16,.03),Vector3(4.05,1.00,1.2+i*.045),Mats.sheet())
-	target("archive","Case Archive",Vector3(4.9,.95,1.25),Vector3(1.05,1.5,.85),0)
+		Geo.box(self,Vector3(.40,.16,.03),Vector3(-4.05,1.00,1.2+i*.045),Mats.sheet())
+	target("archive","Case Archive",Vector3(-4.9,.95,1.25),Vector3(1.05,1.5,.85),0)
 	if not attempts.is_empty():
-		var tab:=Vector3(4.05,1.17,1.79)
+		var tab:=Vector3(-4.05,1.17,1.79)
 		Geo.sign_plate(self,attempts[0].code,tab,0,.42,.095)
 		target("folder","Filed attempt · "+str(attempts[0].code),tab,Vector3(.51,.32,.38),0)
-	Geo.sign_plate(self,"CASE ARCHIVE",Vector3(4.65,1.9,1.05),0,1.15,.22)
+	Geo.sign_plate(self,"CASE ARCHIVE",Vector3(-4.65,1.9,1.05),0,1.15,.22)
 	lamp(Vector3(-1.3,3.05,-2.7),true)
 	lamp(Vector3(2.3,2.85,-2.8),true)
 	sound("light_buzz_loop.ogg",Vector3(0,3,-2),-25)
+	sound("rain_loop.ogg",Vector3(-3.3,2.45,-4.41),-26)
 
 func shell(centre: Vector3, cell: Vector2i, cells: Array, style: int, height: float) -> void:
 	var floor_mat=[Mats.floor_lino(),Mats.wood(),Mats.concrete(),Mats.concrete(),Mats.pbr("wood",.8,true,Color("#6b5144"))][style]
@@ -317,7 +319,7 @@ func field(c: Dictionary,packed:Array=[]) -> void:
 		if i<5:
 			dress(origin,i)
 			architecture(origin,i)
-			if c.version==2:staff_details(origin,i)
+			if c.version>=2:staff_details(origin,i)
 		else:
 			var adjacent:Vector2i=cells[0] if (cells[0]-spare).length_squared()==1 else cells[2]
 			var axis:Vector2i=adjacent-spare
@@ -345,7 +347,7 @@ func field(c: Dictionary,packed:Array=[]) -> void:
 			Geo.solid_box(self,Vector3(1,.14,.42),seat+Vector3.UP*.46,Mats.wood())
 			Geo.box(self,Vector3(1,.39,.09),seat+Vector3(0,.66,.23),Mats.wood())
 			var screen:=Geo.solid_box(self,Vector3(1.7,1.78,.09),seat+Vector3(.0,.89,-1.9),Mats.wood())
-			if str(c.code).begins_with("SF2"):
+			if c.version>=2:
 				screen.get_child(0).set_meta("witness_screen",true)
 				Geo.box(self,Vector3(1.04,2.62,.08),seat+Vector3(0,1.31,-3.44),Mats.wood())
 				Geo.box(self,Vector3(1.17,.085,.15),seat+Vector3(0,2.65,-3.46),Mats.dark_metal())
@@ -362,10 +364,10 @@ func field(c: Dictionary,packed:Array=[]) -> void:
 		var index:int=counts.get(room,0)
 		counts[room]=index+1
 		var p:Vector3=centres[room]+Vector3([-2.15,2.25,-2.35,2.5,-1.7][index],0,[-span.y*.28,-span.y*.28,.95,1.30,span.y*.34][index])
-		if c.version==2 and id in ["blood","trace","letter","alternate"]:
+		if c.version>=2 and id in ["blood","trace","letter","alternate"]:
 			place_low_or_shelved(id,record.title,p,room)
 			continue
-		var work_surface:bool=c.version==2 and id in ["context","period","transfer","original"]
+		var work_surface:bool=c.version>=2 and id in ["context","period","transfer","original"]
 		if work_surface:
 			prop(WORKSTATIONS[address_index],p)
 			Geo.collider(self,Vector3(1.24,.85,.67),p+Vector3.UP*.43,Vector3.ZERO,1)
@@ -382,6 +384,7 @@ func field(c: Dictionary,packed:Array=[]) -> void:
 			var station_label:String=["EXCHANGE","PARISH RECORDS","REGISTERED POST","GAUGE OFFICE","FILM SERVICE"][address_index]
 			Geo.sign_plate(self,station_label,p+Vector3(-.25,.84,.354),0,.41,.071)
 		target(id,record.title,p+Vector3(0,1.03,0),Vector3(1.02,.37,.65),room)
+	if c.version>=3:preload("res://shelved/building_traces.gd").furnish(self,c)
 	var base:=centres[0]+Vector3(span.x*.29,0,span.y*.23)
 	desk(base,1.65)
 	prop("field_case",base+Vector3.UP*.9,0,1.25)

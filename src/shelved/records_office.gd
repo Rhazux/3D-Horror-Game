@@ -14,6 +14,8 @@ var dot: Label
 var state: Dictionary
 var run: Dictionary={}
 var c: Dictionary={}
+var mode := "cold"
+var supply: Node3D
 var site:=0
 var level:=0
 var pitch:float=0
@@ -134,6 +136,9 @@ func depart(code: String) -> void:
 	var next:=state.duplicate(true)
 	if not next.attempt.is_empty():next.shelved.push_front(next.attempt)
 	next.attempt=Files.new_attempt(code,next.packed)
+	if fresh.version>=3:
+		next.attempt.mode=mode
+		next.attempt.circuit="route"
 	next.last[str(fresh.site)]=fresh.variant
 	if not Store.write(next): ui.notice="The case could not be saved.";ui.open("Planning Board");return
 	state=next
@@ -153,6 +158,10 @@ func enter_field(intro: bool) -> void:
 	world=World.new()
 	add_child(world)
 	world.field(c,run.packed)
+	if c.version>=3:
+		supply=preload("res://shelved/field_supply.gd").new()
+		world.add_child(supply)
+		supply.setup(self)
 	if run.get("latch",false):world.toggle_latch()
 	apply_settings()
 	var pos: Array=run.position
@@ -248,6 +257,8 @@ func freeze() -> void:
 
 func interact(id: String) -> void:
 	match id:
+		"supply":supply.switch_branch()
+		"reconstruct":supply.inspect()
 		"latch":
 			if "transfer" in run.found or player.position.distance_to(world.centres[5])<player.position.distance_to(world.targets.latch.position)+world.span.x*.40:
 				world.toggle_latch();run.latch=true;save()
@@ -267,7 +278,11 @@ func interact(id: String) -> void:
 		"exit":ui.open("Leave the address")
 		_:
 			if not c.is_empty() and c.records.has(id):
-				if c.version==2 and id in ["blood","trace"] and id not in run.found:
+				if c.version>=3 and id==supply.details[2] and id not in run.found:
+					if not run.get("reconstructed",false):
+						supply.inspect(id)
+						return
+				if c.version>=2 and id in ["blood","trace"] and id not in run.found:
 					ui.record_id=id
 					ui.in_hand=false
 					ui.open("Collect sample")
@@ -386,6 +401,13 @@ func key_name(action: String) -> String:
 
 
 func _input(event:InputEvent) -> void:
+	if held and ui.page=="Planning Board" and event.is_action_pressed("planning_board") and not event.is_echo():
+		var focus:=get_viewport().gui_get_focus_owner()
+		if not (focus is LineEdit or focus is TextEdit):
+			get_viewport().set_input_as_handled()
+			swallow_board_release=true
+			free_look()
+			return
 	if not remapping.is_empty() and event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode!=KEY_ESCAPE:
 			var code:int=event.physical_keycode
@@ -454,9 +476,15 @@ func apply_settings() -> void:
 	if not world:return
 	cam.fov=GameState.fov
 	get_viewport().msaa_3d=int(GameState.multisample) as Viewport.MSAA
-	for light in world.find_children("*","OmniLight3D",true,false):light.shadow_enabled=GameState.high_quality
+	for light:OmniLight3D in world.find_children("*","OmniLight3D",true,false):
+		light.shadow_enabled=GameState.high_quality
+		if c.get("version",0)>=3:
+			light.distance_fade_enabled=true
+			light.distance_fade_begin=18.0
+			light.distance_fade_shadow=10.0
+			light.distance_fade_length=6.0
 	var node:WorldEnvironment=world.find_children("*","WorldEnvironment",true,false)[0]
-	node.environment.ambient_light_energy=.59*GameState.brightness
+	node.environment.ambient_light_energy=(.34 if run.get("mode","cold")=="night" else .59)*GameState.brightness
 	node.environment.sdfgi_enabled=GameState.gi and GameState.high_quality and DisplayServer.get_name()!="headless"
 	node.environment.ssr_enabled=GameState.reflections
 	world.density.emitting=GameState.dust

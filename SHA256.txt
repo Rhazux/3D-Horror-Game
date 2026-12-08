@@ -1,0 +1,2 @@
+80ea35a3e28db1e17ba6d9b683ce52a9a2356f23d2af1da5549ac7316f4d97c1  Odlozene-spisy-0.13.3-dev-Windows.zip
+124247201ee64979018f5d2bdbb5205270554d71e62432059ae4ae139bf1e510  Odlozene-spisy-0.13.3-dev-Obrazovy-atlas.zip

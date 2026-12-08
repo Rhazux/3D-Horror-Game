@@ -1,0 +1,15 @@
+name: Withdraw the obsolete 0.16 release
+on:
+  push:
+    branches: [maintenance/withdraw-016]
+permissions:
+  contents: write
+jobs:
+  withdraw:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/Rhazux/3D-Horror-Game/git/ref/tags/v0.16.0 --jq '.object.sha')" = e1e8c20e7f17e4a12b878d24da5cd2589fb67332
+          gh release delete v0.16.0 --repo Rhazux/3D-Horror-Game --yes

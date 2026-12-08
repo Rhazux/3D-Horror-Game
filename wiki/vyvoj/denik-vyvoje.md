@@ -17,6 +17,8 @@ Dvanáct hlavních místností původní nemocnice má český název na bílém
 
 V nahraném výjezdu N112-557YH-A hráč přešel ze služebny přes recepci k pokoji 104 a otevřel důkaz na vozíku. Samostatné EXE spuštěné z čerstvě rozbaleného ZIPu prošlo stejnou trasu v dalším případu N112-HVSNU-A. ZIP má SHA-256 `c4f548c89bf91ee1eb7b249c736b32b4451a135ec40b204410cdb42701bed4c6`.
 
+Na distribučních datech prošlo všech 32 kombinací adresy, obtížnosti a režimu přes výběr na tabuli, převzetí spisu, záměrně prázdné odevzdání a nové otevření výsledku v archivu. Noční varianty navíc ověřily přepnutí napájení a přečtení uloženého stavu. Samostatnou úlohou zůstává prověřit dosažitelnost všech stop. Při některých rozvrženích generátor ohlásil málo místa nebo nedosažitelné stanoviště. Záznam s vykreslováním při ukončení ohlásil sedm neuvolněných textur a uložil celé video.
+
 ## 2026-12-08 · Ověřený start Windows a průchod ze služebny
 
 Vývojové sestavení 0.13.1-dev startuje v okresní spisovně. Mezerník otevírá tabuli se čtyřmi adresami, J příručku a Esc kancelářskou nabídku. V nočním režimu napájí volič u vstupu buď orientační osvětlení, nebo terminál. Stav voliče má vlastní pole v uloženém spisu. Pro výjezd do nemocnice obě volby používají původní 3D nemocnici.

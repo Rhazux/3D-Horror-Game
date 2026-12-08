@@ -238,47 +238,51 @@ func chapel_interior() -> void:
 	Geo.omni(self,WORK_POINT+Vector3(.15,1.35,.35),Color("#e9be87"),.57,2.4)
 	Geo.decal(self,"decal_scuff.png",Vector3(.03,.012,12.6),Vector3(1.18,.18,3.1),Vector3.ZERO,Color(.51,.43,.32,.72))
 
-func stone_arch(bay: Node3D, centre: float, stone: Material) -> void:
-	var strip := SurfaceTool.new()
-	strip.begin(Mesh.PRIMITIVE_TRIANGLES)
-	strip.set_material(stone)
-	for side in [-1,1]:
-		for i in 8:
-			var a := PI/3.0*float(i)/8.0
-			var b := PI/3.0*float(i+1)/8.0
-			var p := Vector3(centre+side*(.546*cos(a)-.273),2.17+.546*sin(a),0)
-			var q := Vector3(centre+side*(.546*cos(b)-.273),2.17+.546*sin(b),0)
-			beam(bay,p,q,.066,.22,stone)
-			var top_p := Vector3(p.x,2.655,-.005)
-			var top_q := Vector3(q.x,2.655,-.005)
-			for vertex:Vector3 in [p,q,top_q,p,top_q,top_p,top_q,q,p,top_p,top_q,p]:
-				strip.set_normal(Vector3.BACK)
-				strip.add_vertex(vertex)
-	Geo.mesh(bay,strip.commit(),stone,Vector3.ZERO)
+func window_section(bay: Node3D, outline: PackedVector2Array, front: float, thickness: float, material: Material) -> void:
+	var section := CSGPolygon3D.new()
+	section.polygon = outline
+	section.depth = thickness
+	section.position.z = front
+	section.material = material
+	bay.add_child(section)
 
 func lancet(bay: Node3D, stone: Material) -> void:
-	# Two narrow pointed lights within one dressed stone reveal.
-	Geo.box(bay,Vector3(1.44,.14,.28),Vector3(0,0,.06),stone)
-	for side in [-1,1]:
-		Geo.box(bay,Vector3(.085,2.65,.23),Vector3(side*.61,1.325,0),stone)
+	# Positive local Z faces the nave on both walls. The reveal ends at the
+	# same two faces as the wall. Only the sill projects into the room.
 	var lead := Mats.dark_metal()
-	var pane := Mats.glass()
-	var amber := Mats.clear_glass().duplicate() as StandardMaterial3D
-	amber.albedo_color=Color(.57,.46,.28,.61)
-	for offset in [-.31,.31]:
-		Geo.box(bay,Vector3(.038,2.13,.08),Vector3(offset,1.13,-.012),lead)
-		Geo.box(bay,Vector3(.49,2.04,.025),Vector3(offset,1.13,-.028),pane,Vector3.ZERO,false)
-		for side in [-1,1]:
-			var x: float = offset+side*.272
-			Geo.box(bay,Vector3(.077,2.20,.22),Vector3(x,1.10,0),stone)
-			if side==1:stone_arch(bay,offset,stone)
-		for j in 6:
-			var width: float = .46*(1.0-j/6.0)
-			Geo.box(bay,Vector3(width,.085,.025),Vector3(offset,2.21+j*.072,-.028),amber)
-		for row in 5:
-			var y := .14+row*.39
-			beam(bay,Vector3(offset-.24,y,-.012),Vector3(offset+.24,y+.38,-.012),.015,.009,lead)
-			beam(bay,Vector3(offset+.24,y,-.012),Vector3(offset-.24,y+.38,-.012),.015,.009,lead)
+	var glass := Mats.glass()
+	var half_opening := .645
+	var crown := 2.64
+	var spring := 2.15
+	var radius := .52
+	var sill := .055
+	Geo.box(bay,Vector3(1.34,.075,.25),Vector3(0,sill-.0375,.017),stone)
+	for side: int in [-1,1]:
+		var centre := side * .305
+		var left := centre - radius * .5
+		var right := centre + radius * .5
+		var frame_left := -half_opening if side<0 else 0.0
+		var frame_right := 0.0 if side<0 else half_opening
+		# The two uprights meet the sides of each lancet, including the centre mullion.
+		for interval: Vector2 in [Vector2(frame_left,left),Vector2(right,frame_right)]:
+			Geo.box(bay,Vector3(interval.y-interval.x,crown,.20),Vector3((interval.x+interval.y)*.5,crown*.5,0),stone)
+		var arc := PackedVector2Array()
+		for j in 17:
+			var x := lerpf(left,right,j/16.0)
+			var dx := maxf(x-left,right-x)
+			arc.append(Vector2(x,spring+sqrt(maxf(0.0,radius*radius-dx*dx))))
+		var spandrel := arc.duplicate()
+		spandrel.append(Vector2(right,crown))
+		spandrel.append(Vector2(left,crown))
+		window_section(bay,spandrel,.10,.20,stone)
+		var pane := PackedVector2Array([Vector2(left,sill),Vector2(right,sill)])
+		for j in range(arc.size()-1,-1,-1):pane.append(arc[j])
+		window_section(bay,pane,-.034,.008,glass)
+		# The lead is attached to the glazing, below the springing line.
+		for j in 5:
+			var y := .12+j*.405
+			beam(bay,Vector3(left,y,-.031),Vector3(right,y+.39,-.031),.012,.008,lead)
+			beam(bay,Vector3(right,y,-.031),Vector3(left,y+.39,-.031),.012,.008,lead)
 
 func sorting_floor() -> void:
 	var steel := Finish.surface("rusty_painted_metal",2.65,Color("#a9aea0"),.30)

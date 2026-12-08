@@ -1,0 +1,4795 @@
+{
+ "cases": {
+  "N112-4TAXX-H": {
+   "code": "N112-4TAXX-H",
+   "dimensions": [
+    {
+     "answer": "p1",
+     "answer_text": "Zdeněk Kalina",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Čekárna“: Věroslava Hájková byla napadena úderem tupým předmětem. Krevní znaky oběti: A · 11 · P. Na rukávu oběti je i cizí krev – útočník se při…",
+       "id": "ohledani",
+       "room": "Čekárna",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Čekárna – stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Čekárna“, v rohu u stěny. Lze odebrat vzorek.",
+       "id": "krev_utocnika",
+       "room": "Čekárna",
+       "status": "cited",
+       "title": "Cizí kapky krve – v rohu u stěny",
+       "where": "Čekárna – v rohu u stěny"
+      },
+      {
+       "excerpt": "Referenční karty: Tomáš Hrubý: A · 18 · T; Vít Vrba: B · 12 · S; Naděžda Štěpánková: E · 16 · S.",
+       "id": "karty_krev1",
+       "room": "Sesterna příjmu",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (1. složka)",
+       "where": "Sesterna příjmu – pracovní stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Referenční karty: Zdeněk Kalina: E · 16 · T; Vlasta Urbanová: B · 14 · Q; Bohdana Málková: D · 10 · T.",
+       "id": "karty_krev2",
+       "room": "Laboratoř",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (2. složka)",
+       "where": "Laboratoř – instrumentační vozík u pravé stěny"
+      },
+      {
+       "excerpt": "Oprava výtahu ve 3. patře od 22.08 do 23.00. Pracovala bez přestávky: Naděžda Štěpánková. Kontrola mistra.",
+       "id": "alibi_krev",
+       "room": "Laboratoř",
+       "status": "cited",
+       "title": "Dílenský deník – samostatný list",
+       "where": "Laboratoř – psací stůl u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p1"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Zdeněk Kalina.",
+     "state": "Správně doloženo",
+     "truth_text": "Zdeněk Kalina",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "sluchatko",
+     "answer_text": "telefonní sluchátko",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Čekárna“ zajištěn telefonní sluchátko se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Čekárna",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Čekárna – jednací stůl u pravé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "sluchatko"
+     ],
+     "proves": "Tvé přílohy samy dokazují: telefonní sluchátko.",
+     "state": "Správně doloženo",
+     "truth_text": "telefonní sluchátko",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Medical examiner’s report",
+    "Property recovery report",
+    "Staff blood profiles · folder 1",
+    "Operations meeting attendance sheet",
+    "Unidentified blood drops · in the corner by the wall",
+    "Nurses’ station visitors’ book",
+    "Staff blood profiles · folder 2",
+    "Workshop log · separate sheet",
+    "Duty register"
+   ],
+   "metres": 277.964348272035,
+   "mode": "night",
+   "run_id": "1796756638-48738",
+   "score": [
+    2,
+    2
+   ]
+  },
+  "N112-YEZDR-A": {
+   "code": "N112-YEZDR-A",
+   "dimensions": [
+    {
+     "answer": "p3",
+     "answer_text": "Věra Linhartová",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Výjezd mimo areál od 21.51 do 22.34. Posádka: Dana Kolářová, Vít Beneš, Taťána Bartošová.",
+       "id": "alibi0",
+       "room": "Recepce příjmu",
+       "status": "cited",
+       "title": "Jízdní výkaz sanitky",
+       "where": "Recepce příjmu – předávací schránka u pravé stěny"
+      },
+      {
+       "excerpt": "Od 21.37 do 22.27 ošetřena na ošetřovně (řezná rána, převaz): Ivana Řezáčová. Podpis lékařky.",
+       "id": "alibi1",
+       "room": "Sesterna příjmu",
+       "status": "cited",
+       "title": "Záznam ošetřovny",
+       "where": "Sesterna příjmu – pracovní stůl u horní stěny"
+      },
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Vyšetřovna“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Sesterna příjmu",
+       "status": "cited",
+       "title": "Záznam kamery – Vyšetřovna",
+       "where": "Sesterna příjmu – skříňka se zásuvkami u spodní stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Recepce příjmu",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Recepce příjmu – psací stůl u levé stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Archiv chorobopisů",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Archiv chorobopisů – archivní stůl u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p3"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Věra Linhartová.",
+     "state": "Správně doloženo",
+     "truth_text": "Věra Linhartová",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "hasak",
+     "answer_text": "hasák z dílny",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Vyšetřovna“ zajištěn hasák z dílny se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Vyšetřovna",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Vyšetřovna – skříňka u pravé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "hasak"
+     ],
+     "proves": "Tvé přílohy samy dokazují: hasák z dílny.",
+     "state": "Správně doloženo",
+     "truth_text": "hasák z dílny",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "spravne",
+     "answer_text": "Kamera v místnosti „Vyšetřovna“ jde o 4 min 50 s napřed oproti recepci",
+     "decisive": [
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Vyšetřovna“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Sesterna příjmu",
+       "status": "cited",
+       "title": "Záznam kamery – Vyšetřovna",
+       "where": "Sesterna příjmu – skříňka se zásuvkami u spodní stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Recepce příjmu",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Recepce příjmu – psací stůl u levé stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Archiv chorobopisů",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Archiv chorobopisů – archivní stůl u levé stěny"
+      }
+     ],
+     "key": "sync",
+     "name": "Jak jdou hodiny kamery proti recepci",
+     "state": "Správně doloženo",
+     "truth_text": "Kamera v místnosti „Vyšetřovna“ jde o 4 min 50 s napřed oproti recepci",
+     "why": "Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 22.00.58 a na recepci v 21.56.08, takže kamera jde o 4 min 50 s napřed."
+    }
+   ],
+   "evidence": [
+    "Porter’s log · clock adjustment",
+    "Switchgear room log",
+    "Treatment record",
+    "Camera tape · examination room",
+    "Nurses’ station visitors’ book",
+    "Duty register",
+    "Reception desk camera tape",
+    "Ambulance trip sheet",
+    "Medical examiner’s report",
+    "Property recovery report"
+   ],
+   "metres": 205.409615582688,
+   "mode": "cold",
+   "run_id": "1796756480-41646",
+   "score": [
+    3,
+    3
+   ]
+  },
+  "N122-6SJNZ-B": {
+   "code": "N122-6SJNZ-B",
+   "dimensions": [
+    {
+     "answer": "p7",
+     "answer_text": "Simona Šťastná",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Čekárna“ zajištěn hasák z dílny s vyraženým číslem 15 se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Čekárna",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Čekárna – stůl u horní stěny"
+      },
+      {
+       "excerpt": "Oprava výtahu ve 3. patře od 21.20 do 22.12. Pracovali bez přestávky: Igor Mareš, Aleš Hruška, Šárka Pešková. Kontrola mistra.",
+       "id": "alibi0",
+       "room": "Sklad prádla",
+       "status": "cited",
+       "title": "Dílenský deník",
+       "where": "Sklad prádla – ponk u pravé stěny"
+      },
+      {
+       "excerpt": "Výdeje té noci (hasák z dílny): č. 15 – vydáno v 19.42 kódu K-23 – nevráceno; č. 15 – vydáno v 21.13 kódu K-47 – nevráceno; č. 19 – vydáno v 20.46 kódu K-15 – nevráceno.",
+       "id": "vydejka",
+       "room": "Sklad prádla",
+       "status": "cited",
+       "title": "Výdejní kniha nářadí a svítilen",
+       "where": "Sklad prádla – stolek u pravé stěny"
+      },
+      {
+       "excerpt": "Služební kódy pro výdej: K-62 Helena Brabcová, K-15 Marie Hrubá, K-23 Aleš Hruška, K-29 Igor Mareš, K-80 Eva Musilová, K-28 Šárka Pešková, K-66 Miroslava Štěpánková, K…",
+       "id": "kody",
+       "room": "Sesterna příjmu",
+       "status": "cited",
+       "title": "Seznam služebních kódů",
+       "where": "Sesterna příjmu – odkládací stolek u horní stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p7"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Simona Šťastná.",
+     "state": "Správně doloženo",
+     "truth_text": "Simona Šťastná",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "hasak",
+     "answer_text": "hasák z dílny",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Čekárna“ zajištěn hasák z dílny s vyraženým číslem 15 se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Čekárna",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Čekárna – stůl u horní stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "hasak"
+     ],
+     "proves": "Tvé přílohy samy dokazují: hasák z dílny.",
+     "state": "Správně doloženo",
+     "truth_text": "hasák z dílny",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Staff code register",
+    "Treatment record",
+    "Workshop log",
+    "Tools and torches issue register",
+    "Property recovery report",
+    "Medical examiner’s report",
+    "Corridor card-reader log",
+    "Nurses’ station visitors’ book",
+    "Duty register"
+   ],
+   "metres": 196.363464536378,
+   "mode": "night",
+   "run_id": "1796756639-19818",
+   "score": [
+    2,
+    2
+   ]
+  },
+  "N122-YY4ZF-A": {
+   "code": "N122-YY4ZF-A",
+   "dimensions": [
+    {
+     "answer": "p1",
+     "answer_text": "Viktor Brabec",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Vyšetřovna“: Věroslava Hájková byla napadena úderem tupým předmětem. Krevní znaky oběti: E · 17 · P. Na rukávu oběti je i cizí krev – útočník se…",
+       "id": "ohledani",
+       "room": "Vyšetřovna",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Vyšetřovna – stůl u levé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Vyšetřovna“, v rohu u stěny. Lze odebrat vzorek.",
+       "id": "krev_utocnika",
+       "room": "Vyšetřovna",
+       "status": "cited",
+       "title": "Cizí kapky krve – v rohu u stěny",
+       "where": "Vyšetřovna – v rohu u stěny"
+      },
+      {
+       "excerpt": "Referenční karty: Alena Fialová: C · 14 · T; Marie Charvátová: C · 15 · P; Božena Bartošová: B · 12 · T; Leoš Havlík: C · 16 · P.",
+       "id": "karty_krev1",
+       "room": "Archiv chorobopisů",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (1. složka)",
+       "where": "Archiv chorobopisů – archivní stůl u levé stěny"
+      },
+      {
+       "excerpt": "Referenční karty: Olga Matoušková: A · 13 · Q; Ondřej Holub: D · 10 · Q; Vojtěch Vrba: C · 12 · T; Viktor Brabec: A · 13 · S.",
+       "id": "karty_krev2",
+       "room": "Laboratoř",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (2. složka)",
+       "where": "Laboratoř – laboratorní linka u spodní stěny"
+      },
+      {
+       "excerpt": "Výjezd mimo areál od 21.33 do 22.26. Posádka: Olga Matoušková.",
+       "id": "alibi_krev",
+       "room": "Laboratoř",
+       "status": "cited",
+       "title": "Jízdní výkaz sanitky – samostatný list",
+       "where": "Laboratoř – instrumentační vozík u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p1"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Viktor Brabec.",
+     "state": "Správně doloženo",
+     "truth_text": "Viktor Brabec",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "svitilna",
+     "answer_text": "těžká služební svítilna",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Vyšetřovna“ zajištěn těžká služební svítilna se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Vyšetřovna",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Vyšetřovna – skříňka u horní stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "svitilna"
+     ],
+     "proves": "Tvé přílohy samy dokazují: těžká služební svítilna.",
+     "state": "Správně doloženo",
+     "truth_text": "těžká služební svítilna",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Staff blood profiles · folder 1",
+    "Workshop log",
+    "Nurses’ station visitors’ book",
+    "Duty register",
+    "Staff blood profiles · folder 2",
+    "Patrol log",
+    "Ambulance trip sheet · separate sheet",
+    "Medical examiner’s report",
+    "Unidentified blood drops · in the corner by the wall",
+    "Property recovery report"
+   ],
+   "metres": 385.454681979238,
+   "mode": "cold",
+   "run_id": "1796756480-28314",
+   "score": [
+    2,
+    2
+   ]
+  },
+  "N132-4PG4M-B": {
+   "code": "N132-4PG4M-B",
+   "dimensions": [
+    {
+     "answer": "p5",
+     "answer_text": "Josef Kubát",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Oprava výtahu ve 3. patře od 21.27 do 22.04. Pracovali bez přestávky: Radka Trnková, Vlasta Fialová, Matěj Brabec. Kontrola mistra.",
+       "id": "alibi0",
+       "room": "Sklad prádla",
+       "status": "cited",
+       "title": "Dílenský deník",
+       "where": "Sklad prádla – ponk u pravé stěny"
+      },
+      {
+       "excerpt": "Porada provozu od 21.20 do 21.49, místnost zamčena zevnitř. Přítomni: Lukáš Jelínek, Hynek Soukup, Olga Šindelářová.",
+       "id": "alibi1",
+       "room": "Sesterna příjmu",
+       "status": "cited",
+       "title": "Prezenční listina porady",
+       "where": "Sesterna příjmu – pracovní stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Výjezd mimo areál od 21.14 do 21.54. Posádka: Šimon Tichý, Jitka Bartošová.",
+       "id": "alibi2",
+       "room": "Služební vestibul",
+       "status": "cited",
+       "title": "Jízdní výkaz sanitky",
+       "where": "Služební vestibul – nízká skříňka u horní stěny"
+      },
+      {
+       "excerpt": "Linka 12 byla obsazena od 21.09 do 22.04. Hovor vedl: Bohumil Vacek. Telefonistka potvrzuje hlas podle jména.",
+       "id": "alibi3",
+       "room": "Recepce příjmu",
+       "status": "cited",
+       "title": "Výpis hovorů ústředny",
+       "where": "Recepce příjmu – šuplíková skříňka u levé stěny"
+      },
+      {
+       "excerpt": "Od 21.10 do 21.52 ošetřen na ošetřovně (řezná rána, převaz): Otakar Komárek. Podpis lékařky.",
+       "id": "alibi4",
+       "room": "Sesterna příjmu",
+       "status": "cited",
+       "title": "Záznam ošetřovny",
+       "where": "Sesterna příjmu – skříňka se zásuvkami u pravé stěny"
+      },
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Čekárna“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Sesterna příjmu",
+       "status": "cited",
+       "title": "Záznam kamery – Čekárna",
+       "where": "Sesterna příjmu – skříňka se zásuvkami u levé stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Recepce příjmu",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Recepce příjmu – předávací schránka u spodní stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Archiv chorobopisů",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Archiv chorobopisů – zásuvková skříň u pravé stěny"
+      },
+      {
+       "excerpt": "Ve 21.00 seřídila vrátná hodiny recepce podle časového signálu rozhlasu. Hodiny kamer v pavilonu se neseřizují.",
+       "id": "serizeni",
+       "room": "Archiv chorobopisů",
+       "status": "cited",
+       "title": "Kniha vrátnice – seřízení hodin",
+       "where": "Archiv chorobopisů – psací stůl u pravé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p5"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Josef Kubát.",
+     "state": "Správně doloženo",
+     "truth_text": "Josef Kubát",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "stojan",
+     "answer_text": "kovový stojan na infuze",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Čekárna“ zajištěn kovový stojan na infuze se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Čekárna",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Čekárna – stůl u levé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "stojan"
+     ],
+     "proves": "Tvé přílohy samy dokazují: kovový stojan na infuze.",
+     "state": "Správně doloženo",
+     "truth_text": "kovový stojan na infuze",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "X",
+     "answer_text": "Čekárna",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Archiv chorobopisů“: Hedvika Sládková byla napadena úderem tupým předmětem. Krevní znaky oběti: D · 10 · T. Kolem těla je krve málo a na podlaze…",
+       "id": "ohledani",
+       "room": "Archiv chorobopisů",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Archiv chorobopisů – zásuvková skříň u spodní stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Čekárna“, u radiátoru. Lze odebrat vzorek.",
+       "id": "krev_obeti",
+       "room": "Čekárna",
+       "status": "cited",
+       "title": "Krevní stopa na podlaze – u radiátoru",
+       "where": "Čekárna – u radiátoru"
+      }
+     ],
+     "key": "place",
+     "name": "Kde k činu došlo",
+     "possible_ids": [
+      "X"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Čekárna.",
+     "state": "Správně doloženo",
+     "truth_text": "Čekárna",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "21.32 až 21.42",
+     "answer_text": "21.32 až 21.42",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Čekárna“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Sesterna příjmu",
+       "status": "cited",
+       "title": "Záznam kamery – Čekárna",
+       "where": "Sesterna příjmu – skříňka se zásuvkami u levé stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Recepce příjmu",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Recepce příjmu – předávací schránka u spodní stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Archiv chorobopisů",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Archiv chorobopisů – zásuvková skříň u pravé stěny"
+      },
+      {
+       "excerpt": "Ve 21.00 seřídila vrátná hodiny recepce podle časového signálu rozhlasu. Hodiny kamer v pavilonu se neseřizují.",
+       "id": "serizeni",
+       "room": "Archiv chorobopisů",
+       "status": "cited",
+       "title": "Kniha vrátnice – seřízení hodin",
+       "where": "Archiv chorobopisů – psací stůl u pravé stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "21.32 až 21.42"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 21.32 až 21.42.",
+     "state": "Správně doloženo",
+     "truth_text": "21.32 až 21.42",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "spravne",
+     "answer_text": "Kamera v místnosti „Čekárna“ jde o 5 min 19 s napřed oproti recepci",
+     "decisive": [
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Čekárna“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Sesterna příjmu",
+       "status": "cited",
+       "title": "Záznam kamery – Čekárna",
+       "where": "Sesterna příjmu – skříňka se zásuvkami u levé stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Recepce příjmu",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Recepce příjmu – předávací schránka u spodní stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Archiv chorobopisů",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Archiv chorobopisů – zásuvková skříň u pravé stěny"
+      }
+     ],
+     "key": "sync",
+     "name": "Jak jdou hodiny kamery proti recepci",
+     "state": "Správně doloženo",
+     "truth_text": "Kamera v místnosti „Čekárna“ jde o 5 min 19 s napřed oproti recepci",
+     "why": "Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 21.29.59 a na recepci v 21.24.40, takže kamera jde o 5 min 19 s napřed."
+    }
+   ],
+   "evidence": [
+    "Ambulance trip sheet",
+    "Property recovery report",
+    "Workshop log",
+    "Treatment record",
+    "Operations meeting attendance sheet",
+    "Porter’s log · clock adjustment",
+    "Switchgear room log",
+    "Medical examiner’s report",
+    "Camera tape · room 104",
+    "Blood on the floor · by the radiator",
+    "Switchboard call log",
+    "Reception desk camera tape",
+    "Nurses’ station visitors’ book",
+    "Duty register"
+   ],
+   "metres": 339.66044056807,
+   "mode": "night",
+   "run_id": "1796756654-65769",
+   "score": [
+    5,
+    5
+   ]
+  },
+  "N132-XPDSV-A": {
+   "code": "N132-XPDSV-A",
+   "dimensions": [
+    {
+     "answer": "p6",
+     "answer_text": "Eva Soukupová",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Čekárna“ zajištěn klíč od rozvodny v kovovém pouzdře s vyraženým číslem 8 se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Čekárna",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Čekárna – stůl u levé stěny"
+      },
+      {
+       "excerpt": "Linka v místnosti „Čekárna“: hovor oběti začal v 22.00 a v 22.02 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Recepce příjmu",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Recepce příjmu – psací stůl u pravé stěny"
+      },
+      {
+       "excerpt": "Výdeje té noci (klíč od rozvodny v kovovém pouzdře): č. 8 – vydáno v 20.16 kódu K-10 – vráceno v 21.16; č. 8 – vydáno v 21.46 kódu K-51 – nevráceno; č. 11 – vydáno v 2…",
+       "id": "vydejka",
+       "room": "Sklad prádla",
+       "status": "cited",
+       "title": "Výdejní kniha nářadí a svítilen",
+       "where": "Sklad prádla – skříňka na nářadí u pravé stěny"
+      },
+      {
+       "excerpt": "Služební kódy pro výdej: K-22 Milan Beneš, K-10 Hynek Charvát, K-24 Tomáš Holub, K-82 Radek Hrubý, K-26 Igor Jelínek, K-01 Svatopluk Matoušek, K-51 Eva Soukupová, K-55…",
+       "id": "kody",
+       "room": "Recepce příjmu",
+       "status": "cited",
+       "title": "Seznam služebních kódů",
+       "where": "Recepce příjmu – psací stůl u horní stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p6"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Eva Soukupová.",
+     "state": "Správně doloženo",
+     "truth_text": "Eva Soukupová",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "klic",
+     "answer_text": "klíč od rozvodny v kovovém pouzdře",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Čekárna“ zajištěn klíč od rozvodny v kovovém pouzdře s vyraženým číslem 8 se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Čekárna",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Čekárna – stůl u levé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "klic"
+     ],
+     "proves": "Tvé přílohy samy dokazují: klíč od rozvodny v kovovém pouzdře.",
+     "state": "Správně doloženo",
+     "truth_text": "klíč od rozvodny v kovovém pouzdře",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "22.02 až 22.12",
+     "answer_text": "22.02 až 22.12",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Linka v místnosti „Čekárna“: hovor oběti začal v 22.00 a v 22.02 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Recepce příjmu",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Recepce příjmu – psací stůl u pravé stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "22.02 až 22.12"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 22.02 až 22.12.",
+     "state": "Správně doloženo",
+     "truth_text": "22.02 až 22.12",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Ambulance trip sheet",
+    "Patrol log",
+    "Operations meeting attendance sheet",
+    "Treatment record",
+    "Tools and torches issue register",
+    "Corridor card-reader log",
+    "Property recovery report",
+    "Medical examiner’s report",
+    "Itemised record of the victim’s last call",
+    "Staff code register",
+    "Duty register",
+    "Nurses’ station visitors’ book"
+   ],
+   "metres": 331.344028516207,
+   "mode": "cold",
+   "run_id": "1796756480-95542",
+   "score": [
+    3,
+    3
+   ]
+  },
+  "N142-7MK3V-D": {
+   "code": "N142-7MK3V-D",
+   "dimensions": [
+    {
+     "answer": "p2",
+     "answer_text": "Gabriela Charvátová",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Sklad prádla“: Ctibor Novotný byl napaden úderem tupým předmětem. Krevní znaky oběti: C · 16 · Q. Kolem těla je krve málo a na podlaze jsou vlečn…",
+       "id": "ohledani",
+       "room": "Sklad prádla",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Sklad prádla – stolek u pravé stěny"
+      },
+      {
+       "excerpt": "Sešit vrátnice, mimo výdejku: v 21.14 si klíč od místnosti „Čekárna“ z tabule převzala Gabriela Charvátová – „jen na chvilku, vrátím“. Vydal Vojtěch Mareš. Kolonka vrá…",
+       "id": "predani",
+       "room": "Laboratoř",
+       "status": "cited",
+       "title": "Náhradní výdej klíče (sešit vrátnice)",
+       "where": "Laboratoř – laboratorní linka u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p2"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Gabriela Charvátová.",
+     "state": "Správně doloženo",
+     "truth_text": "Gabriela Charvátová",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "svitilna",
+     "answer_text": "těžká služební svítilna",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Čekárna“ zajištěn těžká služební svítilna se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Čekárna",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Čekárna – stůl u horní stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "svitilna"
+     ],
+     "proves": "Tvé přílohy samy dokazují: těžká služební svítilna.",
+     "state": "Správně doloženo",
+     "truth_text": "těžká služební svítilna",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "X",
+     "answer_text": "Čekárna",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Sklad prádla“: Ctibor Novotný byl napaden úderem tupým předmětem. Krevní znaky oběti: C · 16 · Q. Kolem těla je krve málo a na podlaze jsou vlečn…",
+       "id": "ohledani",
+       "room": "Sklad prádla",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Sklad prádla – stolek u pravé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Čekárna“, u radiátoru. Lze odebrat vzorek.",
+       "id": "krev_obeti",
+       "room": "Čekárna",
+       "status": "cited",
+       "title": "Krevní stopa na podlaze – u radiátoru",
+       "where": "Čekárna – u radiátoru"
+      }
+     ],
+     "key": "place",
+     "name": "Kde k činu došlo",
+     "possible_ids": [
+      "X"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Čekárna.",
+     "state": "Správně doloženo",
+     "truth_text": "Čekárna",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "21.33 až 21.43",
+     "answer_text": "21.33 až 21.43",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Linka v místnosti „Čekárna“: hovor oběti začal v 21.31 a v 21.33 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Sesterna příjmu",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Sesterna příjmu – pracovní stůl u spodní stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "21.33 až 21.43"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 21.33 až 21.43.",
+     "state": "Správně doloženo",
+     "truth_text": "21.33 až 21.43",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Switchboard call log",
+    "Staff key case",
+    "Operations meeting attendance sheet",
+    "Key return slip",
+    "Staff fingerprint cards · folder 2",
+    "Treatment record · sheet 2",
+    "Treatment record",
+    "Workshop log",
+    "Itemised record of the victim’s last call",
+    "Patrol log",
+    "Medical examiner’s report",
+    "Stocktake sign-in sheet",
+    "Key issue register",
+    "Blood on the floor · by the radiator",
+    "Ambulance trip sheet",
+    "Switchboard call log · sheet 2",
+    "Staff fingerprint cards · folder 1",
+    "Operations meeting attendance sheet · whole shift",
+    "Property recovery report",
+    "Departmental shift roster",
+    "Out-of-hours key issue · porter’s notebook",
+    "Nurses’ station visitors’ book",
+    "Duty register"
+   ],
+   "metres": 453.118538892697,
+   "mode": "cold",
+   "run_id": "1796756504-23401",
+   "score": [
+    4,
+    4
+   ]
+  },
+  "N142-KLWGK-B": {
+   "code": "N142-KLWGK-B",
+   "dimensions": [
+    {
+     "answer": "p5",
+     "answer_text": "Gabriela Hrubá",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Archiv chorobopisů“: Věroslava Hájková byla napadena úderem tupým předmětem. Krevní znaky oběti: D · 18 · Q. Kolem těla je krve málo a na podlaze…",
+       "id": "ohledani",
+       "room": "Archiv chorobopisů",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Archiv chorobopisů – psací stůl u levé stěny"
+      },
+      {
+       "excerpt": "Linka v místnosti „Vyšetřovna“: hovor oběti začal v 22.03 a v 22.05 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Recepce příjmu",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Recepce příjmu – předávací schránka u pravé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p5"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Gabriela Hrubá.",
+     "state": "Správně doloženo",
+     "truth_text": "Gabriela Hrubá",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "sluchatko",
+     "answer_text": "telefonní sluchátko",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Vyšetřovna“ zajištěn telefonní sluchátko se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Vyšetřovna",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Vyšetřovna – skříňka u horní stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "sluchatko"
+     ],
+     "proves": "Tvé přílohy samy dokazují: telefonní sluchátko.",
+     "state": "Správně doloženo",
+     "truth_text": "telefonní sluchátko",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "O",
+     "answer_text": "Vyšetřovna",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Archiv chorobopisů“: Věroslava Hájková byla napadena úderem tupým předmětem. Krevní znaky oběti: D · 18 · Q. Kolem těla je krve málo a na podlaze…",
+       "id": "ohledani",
+       "room": "Archiv chorobopisů",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Archiv chorobopisů – psací stůl u levé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Vyšetřovna“, u okna. Lze odebrat vzorek.",
+       "id": "krev_obeti",
+       "room": "Vyšetřovna",
+       "status": "cited",
+       "title": "Krevní stopa na podlaze – u okna",
+       "where": "Vyšetřovna – u okna"
+      }
+     ],
+     "key": "place",
+     "name": "Kde k činu došlo",
+     "possible_ids": [
+      "O"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Vyšetřovna.",
+     "state": "Správně doloženo",
+     "truth_text": "Vyšetřovna",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "22.05 až 22.15",
+     "answer_text": "22.05 až 22.15",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Linka v místnosti „Vyšetřovna“: hovor oběti začal v 22.03 a v 22.05 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Recepce příjmu",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Recepce příjmu – předávací schránka u pravé stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "22.05 až 22.15"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 22.05 až 22.15.",
+     "state": "Správně doloženo",
+     "truth_text": "22.05 až 22.15",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Operations meeting attendance sheet",
+    "Treatment record",
+    "Switchboard call log",
+    "Patrol log",
+    "Stocktake sign-in sheet",
+    "Workshop log",
+    "Key issue register",
+    "Morning meeting minutes",
+    "Medical examiner’s report",
+    "Departmental shift roster",
+    "Operations meeting attendance sheet · whole shift",
+    "Itemised record of the victim’s last call",
+    "Ambulance trip sheet",
+    "Staff fingerprint cards · folder 1",
+    "Staff key case",
+    "Staff fingerprint cards · folder 2",
+    "Nurses’ station visitors’ book",
+    "Duty register",
+    "Blood on the floor · by the window",
+    "Key return slip",
+    "Out-of-hours key issue · porter’s notebook",
+    "Property recovery report"
+   ],
+   "metres": 513.916394478036,
+   "mode": "night",
+   "run_id": "1796756654-37027",
+   "score": [
+    4,
+    4
+   ]
+  },
+  "N212-UX23S-A": {
+   "code": "N212-UX23S-A",
+   "dimensions": [
+    {
+     "answer": "p1",
+     "answer_text": "Karel Fiala",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Kancelář provozu“: Věroslava Hájková byla napadena úderem tupým předmětem. Krevní znaky oběti: D · 15 · P. Dveře místnosti „Kancelář provozu“ byl…",
+       "id": "ohledani",
+       "room": "Kancelář provozu",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Kancelář provozu – stůl u spodní stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p1"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Karel Fiala.",
+     "state": "Správně doloženo",
+     "truth_text": "Karel Fiala",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "svicen",
+     "answer_text": "mosazný svícen",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Kancelář provozu“ zajištěn mosazný svícen se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Kancelář provozu",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Kancelář provozu – jednací stůl u levé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "svicen"
+     ],
+     "proves": "Tvé přílohy samy dokazují: mosazný svícen.",
+     "state": "Správně doloženo",
+     "truth_text": "mosazný svícen",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Staff fingerprint cards · folder 2",
+    "Duty register",
+    "Morning meeting minutes",
+    "Medical examiner’s report",
+    "Key issue register",
+    "Patrol log",
+    "Staff key case",
+    "Switchboard call log",
+    "Nurses’ station visitors’ book",
+    "Property recovery report",
+    "Out-of-hours key issue · porter’s notebook",
+    "Key return slip",
+    "Staff fingerprint cards · folder 1"
+   ],
+   "metres": 430.812749920135,
+   "mode": "cold",
+   "run_id": "1796756595-75930",
+   "score": [
+    2,
+    2
+   ]
+  },
+  "N212-YXYJZ-C": {
+   "code": "N212-YXYJZ-C",
+   "dimensions": [
+    {
+     "answer": "p4",
+     "answer_text": "Matěj Wagner",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Zasedací sál“: Jarmila Svobodová byla napadena úderem tupým předmětem. Krevní znaky oběti: B · 15 · S. Na rukávu oběti je i cizí krev – útočník s…",
+       "id": "ohledani",
+       "room": "Zasedací sál",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Zasedací sál – stolek u levé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Zasedací sál“, pod stolem u zdi. Lze odebrat vzorek.",
+       "id": "krev_utocnika",
+       "room": "Zasedací sál",
+       "status": "cited",
+       "title": "Cizí kapky krve – pod stolem u zdi",
+       "where": "Zasedací sál – pod stolem u zdi"
+      },
+      {
+       "excerpt": "Referenční karty: Matěj Wagner: E · 16 · S; Josef Musil: D · 13 · P; Věra Kopecká: E · 10 · Q.",
+       "id": "karty_krev1",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (1. složka)",
+       "where": "Provozní archiv – archivní stůl u horní stěny"
+      },
+      {
+       "excerpt": "Referenční karty: Irena Říhová: E · 16 · R; Roman Nedvěd: A · 11 · Q; Radka Vacková: D · 15 · Q.",
+       "id": "karty_krev2",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (2. složka)",
+       "where": "Provozní archiv – zásuvková skříň u levé stěny"
+      },
+      {
+       "excerpt": "Linka 12 byla obsazena od 21.53 do 22.30. Hovor vedla: Irena Říhová. Telefonistka potvrzuje hlas podle jména.",
+       "id": "alibi_krev",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Výpis hovorů ústředny – samostatný list",
+       "where": "Provozní archiv – zásuvková skříň u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p4"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Matěj Wagner.",
+     "state": "Správně doloženo",
+     "truth_text": "Matěj Wagner",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "sluchatko",
+     "answer_text": "telefonní sluchátko",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Zasedací sál“ zajištěn telefonní sluchátko se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Zasedací sál",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Zasedací sál – stolek u pravé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "sluchatko"
+     ],
+     "proves": "Tvé přílohy samy dokazují: telefonní sluchátko.",
+     "state": "Správně doloženo",
+     "truth_text": "telefonní sluchátko",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Duty register",
+    "Stocktake sign-in sheet",
+    "Medical examiner’s report",
+    "Unidentified blood drops · under the table by the wall",
+    "Property recovery report",
+    "Nurses’ station visitors’ book",
+    "Staff blood profiles · folder 1",
+    "Staff blood profiles · folder 2",
+    "Switchboard call log · separate sheet"
+   ],
+   "metres": 219.354853546909,
+   "mode": "night",
+   "run_id": "1796756712-81120",
+   "score": [
+    2,
+    2
+   ]
+  },
+  "N222-7SLEL-D": {
+   "code": "N222-7SLEL-D",
+   "dimensions": [
+    {
+     "answer": "p7",
+     "answer_text": "Taťána Štěpánková",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Kancelář provozu“: Hedvika Sládková byla napadena úderem tupým předmětem. Krevní znaky oběti: E · 15 · Q. Na rukávu oběti je i cizí krev – útoční…",
+       "id": "ohledani",
+       "room": "Kancelář provozu",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Kancelář provozu – skříňka u horní stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Kancelář provozu“, u radiátoru. Lze odebrat vzorek.",
+       "id": "krev_utocnika",
+       "room": "Kancelář provozu",
+       "status": "cited",
+       "title": "Cizí kapky krve – u radiátoru",
+       "where": "Kancelář provozu – u radiátoru"
+      },
+      {
+       "excerpt": "Referenční karty: Olga Křížová: E · 18 · Q; Šárka Doležalová: C · 13 · S; Karel Vrba: B · 15 · P; Dana Charvátová: E · 16 · S.",
+       "id": "karty_krev1",
+       "room": "Telefonní ústředna",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (1. složka)",
+       "where": "Telefonní ústředna – odkládací stolek u levé stěny"
+      },
+      {
+       "excerpt": "Referenční karty: Tomáš Kolář: E · 12 · R; Taťána Štěpánková: C · 15 · T; Eva Nedvědová: C · 15 · P; Lenka Zemanová: C · 14 · S.",
+       "id": "karty_krev2",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (2. složka)",
+       "where": "Provozní archiv – archivní stůl u horní stěny"
+      },
+      {
+       "excerpt": "Oprava výtahu ve 3. patře od 21.19 do 22.09. Pracovala bez přestávky: Eva Nedvědová. Kontrola mistra.",
+       "id": "alibi_krev",
+       "room": "Laboratoř",
+       "status": "cited",
+       "title": "Dílenský deník – samostatný list",
+       "where": "Laboratoř – psací stůl u spodní stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p7"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Taťána Štěpánková.",
+     "state": "Správně doloženo",
+     "truth_text": "Taťána Štěpánková",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "sluchatko",
+     "answer_text": "telefonní sluchátko",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Kancelář provozu“ zajištěn telefonní sluchátko se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Kancelář provozu",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Kancelář provozu – stůl u horní stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "sluchatko"
+     ],
+     "proves": "Tvé přílohy samy dokazují: telefonní sluchátko.",
+     "state": "Správně doloženo",
+     "truth_text": "telefonní sluchátko",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Duty register",
+    "Property recovery report",
+    "Nurses’ station visitors’ book",
+    "Medical examiner’s report",
+    "Unidentified blood drops · by the radiator",
+    "Staff blood profiles · folder 1",
+    "Treatment record",
+    "Workshop log · separate sheet",
+    "Staff blood profiles · folder 2"
+   ],
+   "metres": 348.488058649025,
+   "mode": "cold",
+   "run_id": "1796756608-32183",
+   "score": [
+    2,
+    2
+   ]
+  },
+  "N222-VFG57-D": {
+   "code": "N222-VFG57-D",
+   "dimensions": [
+    {
+     "answer": "p0",
+     "answer_text": "Lukáš Bartoš",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Zasedací sál“ zajištěn těžká služební svítilna s vyraženým číslem 7 se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Zasedací sál",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Zasedací sál – skříňka u spodní stěny"
+      },
+      {
+       "excerpt": "Linka 12 byla obsazena od 21.03 do 22.06. Hovor vedla: Alena Navrátilová. Telefonistka potvrzuje hlas podle jména.",
+       "id": "alibi0",
+       "room": "Vrátnice",
+       "status": "cited",
+       "title": "Výpis hovorů ústředny",
+       "where": "Vrátnice – předávací schránka u pravé stěny"
+      },
+      {
+       "excerpt": "Výdeje té noci (těžká služební svítilna): č. 7 – vydáno v 19.46 kódu K-29 – nevráceno; č. 7 – vydáno v 21.15 kódu K-32 – nevráceno; č. 12 – vydáno v 20.30 kódu K-59 –…",
+       "id": "vydejka",
+       "room": "Rozvodna a výdejna nářadí",
+       "status": "cited",
+       "title": "Výdejní kniha nářadí a svítilen",
+       "where": "Rozvodna a výdejna nářadí – stolek u spodní stěny"
+      },
+      {
+       "excerpt": "Služební kódy pro výdej: K-32 Lukáš Bartoš, K-38 Irena Dvořáková, K-59 Svatopluk Fiala, K-26 Ludmila Jelínková, K-06 Jiří Kopecký, K-39 Ondřej Málek, K-29 Alena Navrát…",
+       "id": "kody",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Seznam služebních kódů",
+       "where": "Provozní archiv – zásuvková skříň u pravé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p0"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Lukáš Bartoš.",
+     "state": "Správně doloženo",
+     "truth_text": "Lukáš Bartoš",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "svitilna",
+     "answer_text": "těžká služební svítilna",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Zasedací sál“ zajištěn těžká služební svítilna s vyraženým číslem 7 se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Zasedací sál",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Zasedací sál – skříňka u spodní stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "svitilna"
+     ],
+     "proves": "Tvé přílohy samy dokazují: těžká služební svítilna.",
+     "state": "Správně doloženo",
+     "truth_text": "těžká služební svítilna",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Switchboard call log",
+    "Duty register",
+    "Corridor card-reader log",
+    "Medical examiner’s report",
+    "Patrol log",
+    "Ambulance trip sheet",
+    "Workshop log",
+    "Nurses’ station visitors’ book",
+    "Property recovery report",
+    "Stocktake sign-in sheet",
+    "Tools and torches issue register",
+    "Staff code register"
+   ],
+   "metres": 301.789314052841,
+   "mode": "night",
+   "run_id": "1796756717-51588",
+   "score": [
+    2,
+    2
+   ]
+  },
+  "N232-4MKLV-C": {
+   "code": "N232-4MKLV-C",
+   "dimensions": [
+    {
+     "answer": "p3",
+     "answer_text": "Irena Kubátová",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Obchůzka sklepem a kotelnou od 21.19 do 21.54, se zastávkami u každé čtečky. Podepsáni: Milan Šindelář, Petr Roubal.",
+       "id": "alibi0",
+       "room": "Rozvodna a výdejna nářadí",
+       "status": "cited",
+       "title": "Kniha obchůzek",
+       "where": "Rozvodna a výdejna nářadí – skříňka na nářadí u horní stěny"
+      },
+      {
+       "excerpt": "Linka 12 byla obsazena od 21.23 do 22.06. Hovor vedl: Karel Soukup. Telefonistka potvrzuje hlas podle jména.",
+       "id": "alibi1",
+       "room": "Telefonní ústředna",
+       "status": "cited",
+       "title": "Výpis hovorů ústředny",
+       "where": "Telefonní ústředna – odkládací stolek u pravé stěny"
+      },
+      {
+       "excerpt": "Inventura ve skladu od 21.24 do 21.59, sklad uzamčen zvenku. Počítali: Gabriela Valentová.",
+       "id": "alibi2",
+       "room": "Rozvodna a výdejna nářadí",
+       "status": "cited",
+       "title": "Podpisový arch inventury",
+       "where": "Rozvodna a výdejna nářadí – ponk u spodní stěny"
+      },
+      {
+       "excerpt": "Od 21.27 do 22.04 ošetřeni na ošetřovně (řezná rána, převaz): Bohumil Wagner, Ludmila Benešová. Podpis lékařky.",
+       "id": "alibi3",
+       "room": "Telefonní ústředna",
+       "status": "cited",
+       "title": "Záznam ošetřovny",
+       "where": "Telefonní ústředna – skříňka se zásuvkami u spodní stěny"
+      },
+      {
+       "excerpt": "Výjezd mimo areál od 21.11 do 21.54. Posádka: Rudolf Komárek, Jan Doležal, Ivana Matoušková.",
+       "id": "alibi4",
+       "room": "Služební vestibul",
+       "status": "cited",
+       "title": "Jízdní výkaz sanitky",
+       "where": "Služební vestibul – stolek u spodní stěny"
+      },
+      {
+       "excerpt": "Porada provozu od 21.09 do 21.54, místnost zamčena zevnitř. Přítomni: Helena Říhová.",
+       "id": "alibi5",
+       "room": "Telefonní ústředna",
+       "status": "cited",
+       "title": "Prezenční listina porady",
+       "where": "Telefonní ústředna – skříňka se zásuvkami u horní stěny"
+      },
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Zasedací sál“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Telefonní ústředna",
+       "status": "cited",
+       "title": "Záznam kamery – Zasedací sál",
+       "where": "Telefonní ústředna – pracovní stůl u horní stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Vrátnice",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Vrátnice – šuplíková skříňka u spodní stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Provozní archiv – psací stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Ve 21.00 seřídila vrátná hodiny recepce podle časového signálu rozhlasu. Hodiny kamer v pavilonu se neseřizují.",
+       "id": "serizeni",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Kniha vrátnice – seřízení hodin",
+       "where": "Provozní archiv – psací stůl u pravé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p3"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Irena Kubátová.",
+     "state": "Správně doloženo",
+     "truth_text": "Irena Kubátová",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "svitilna",
+     "answer_text": "těžká služební svítilna",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Zasedací sál“ zajištěn těžká služební svítilna se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Zasedací sál",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Zasedací sál – stolek u pravé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "svitilna"
+     ],
+     "proves": "Tvé přílohy samy dokazují: těžká služební svítilna.",
+     "state": "Správně doloženo",
+     "truth_text": "těžká služební svítilna",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "O",
+     "answer_text": "Zasedací sál",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Provozní archiv“: Ladislav Koubek byl napaden úderem tupým předmětem. Krevní znaky oběti: D · 17 · S. Kolem těla je krve málo a na podlaze jsou v…",
+       "id": "ohledani",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Provozní archiv – psací stůl u levé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Zasedací sál“, u skříně. Lze odebrat vzorek.",
+       "id": "krev_obeti",
+       "room": "Zasedací sál",
+       "status": "cited",
+       "title": "Krevní stopa na podlaze – u skříně",
+       "where": "Zasedací sál – u skříně"
+      }
+     ],
+     "key": "place",
+     "name": "Kde k činu došlo",
+     "possible_ids": [
+      "O"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Zasedací sál.",
+     "state": "Správně doloženo",
+     "truth_text": "Zasedací sál",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "21.33 až 21.43",
+     "answer_text": "21.33 až 21.43",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Zasedací sál“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Telefonní ústředna",
+       "status": "cited",
+       "title": "Záznam kamery – Zasedací sál",
+       "where": "Telefonní ústředna – pracovní stůl u horní stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Vrátnice",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Vrátnice – šuplíková skříňka u spodní stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Provozní archiv – psací stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Ve 21.00 seřídila vrátná hodiny recepce podle časového signálu rozhlasu. Hodiny kamer v pavilonu se neseřizují.",
+       "id": "serizeni",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Kniha vrátnice – seřízení hodin",
+       "where": "Provozní archiv – psací stůl u pravé stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "21.33 až 21.43"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 21.33 až 21.43.",
+     "state": "Správně doloženo",
+     "truth_text": "21.33 až 21.43",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "spravne",
+     "answer_text": "Kamera v místnosti „Zasedací sál“ jde o 5 min 16 s napřed oproti recepci",
+     "decisive": [
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Zasedací sál“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Telefonní ústředna",
+       "status": "cited",
+       "title": "Záznam kamery – Zasedací sál",
+       "where": "Telefonní ústředna – pracovní stůl u horní stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Vrátnice",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Vrátnice – šuplíková skříňka u spodní stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Provozní archiv – psací stůl u spodní stěny"
+      }
+     ],
+     "key": "sync",
+     "name": "Jak jdou hodiny kamery proti recepci",
+     "state": "Správně doloženo",
+     "truth_text": "Kamera v místnosti „Zasedací sál“ jde o 5 min 16 s napřed oproti recepci",
+     "why": "Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 21.22.38 a na recepci v 21.17.22, takže kamera jde o 5 min 16 s napřed."
+    }
+   ],
+   "evidence": [
+    "Ambulance trip sheet",
+    "Nurses’ station visitors’ book",
+    "Reception desk camera tape",
+    "Duty register",
+    "Patrol log",
+    "Stocktake sign-in sheet",
+    "Camera tape · meeting room",
+    "Blood on the floor · beside the cabinet",
+    "Treatment record",
+    "Operations meeting attendance sheet",
+    "Switchboard call log",
+    "Property recovery report",
+    "Medical examiner’s report",
+    "Porter’s log · clock adjustment",
+    "Switchgear room log"
+   ],
+   "metres": 244.290622112016,
+   "mode": "cold",
+   "run_id": "1796756609-61374",
+   "score": [
+    5,
+    5
+   ]
+  },
+  "N232-VXM2Q-B": {
+   "code": "N232-VXM2Q-B",
+   "dimensions": [
+    {
+     "answer": "p8",
+     "answer_text": "Bohumil Sýkora",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Inventura ve skladu od 21.55 do 22.41, sklad uzamčen zvenku. Počítali: Michal Málek, Hynek Komárek.",
+       "id": "alibi0",
+       "room": "Rozvodna a výdejna nářadí",
+       "status": "cited",
+       "title": "Podpisový arch inventury",
+       "where": "Rozvodna a výdejna nářadí – ponk u spodní stěny"
+      },
+      {
+       "excerpt": "Linka 12 byla obsazena od 21.54 do 22.24. Hovor vedli: Šimon Zíka, Radka Jelínková. Telefonistka potvrzuje hlas podle jména.",
+       "id": "alibi1",
+       "room": "Vrátnice",
+       "status": "cited",
+       "title": "Výpis hovorů ústředny",
+       "where": "Vrátnice – šuplíková skříňka u horní stěny"
+      },
+      {
+       "excerpt": "Od 21.38 do 22.21 ošetřeni na ošetřovně (řezná rána, převaz): Stanislav Mach, Jiří Hruška. Podpis lékařky.",
+       "id": "alibi2",
+       "room": "Telefonní ústředna",
+       "status": "cited",
+       "title": "Záznam ošetřovny",
+       "where": "Telefonní ústředna – skříňka se zásuvkami u horní stěny"
+      },
+      {
+       "excerpt": "Obchůzka sklepem a kotelnou od 21.48 do 22.25, se zastávkami u každé čtečky. Podepsáni: Přemysl Kratochvíl, Jitka Roubalová.",
+       "id": "alibi3",
+       "room": "Rozvodna a výdejna nářadí",
+       "status": "cited",
+       "title": "Kniha obchůzek",
+       "where": "Rozvodna a výdejna nářadí – skříňka na nářadí u levé stěny"
+      },
+      {
+       "excerpt": "Oprava výtahu ve 3. patře od 21.56 do 22.24. Pracovali bez přestávky: Božena Říhová, Petr Hejduk. Kontrola mistra.",
+       "id": "alibi4",
+       "room": "Rozvodna a výdejna nářadí",
+       "status": "cited",
+       "title": "Dílenský deník",
+       "where": "Rozvodna a výdejna nářadí – skříňka na nářadí u pravé stěny"
+      },
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Kancelář provozu“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Telefonní ústředna",
+       "status": "cited",
+       "title": "Záznam kamery – Kancelář provozu",
+       "where": "Telefonní ústředna – pracovní stůl u levé stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Vrátnice",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Vrátnice – předávací schránka u horní stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Provozní archiv – psací stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Ve 21.00 seřídila vrátná hodiny recepce podle časového signálu rozhlasu. Hodiny kamer v pavilonu se neseřizují.",
+       "id": "serizeni",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Kniha vrátnice – seřízení hodin",
+       "where": "Provozní archiv – archivní stůl u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p8"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Bohumil Sýkora.",
+     "state": "Správně doloženo",
+     "truth_text": "Bohumil Sýkora",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "hasak",
+     "answer_text": "hasák z dílny",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Kancelář provozu“ zajištěn hasák z dílny se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Kancelář provozu",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Kancelář provozu – skříňka u levé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "hasak"
+     ],
+     "proves": "Tvé přílohy samy dokazují: hasák z dílny.",
+     "state": "Správně doloženo",
+     "truth_text": "hasák z dílny",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "X",
+     "answer_text": "Kancelář provozu",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Provozní archiv“: Ladislav Koubek byl napaden úderem tupým předmětem. Krevní znaky oběti: B · 18 · R. Kolem těla je krve málo a na podlaze jsou v…",
+       "id": "ohledani",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Provozní archiv – zásuvková skříň u pravé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Kancelář provozu“, u radiátoru. Lze odebrat vzorek.",
+       "id": "krev_obeti",
+       "room": "Kancelář provozu",
+       "status": "cited",
+       "title": "Krevní stopa na podlaze – u radiátoru",
+       "where": "Kancelář provozu – u radiátoru"
+      }
+     ],
+     "key": "place",
+     "name": "Kde k činu došlo",
+     "possible_ids": [
+      "X"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Kancelář provozu.",
+     "state": "Správně doloženo",
+     "truth_text": "Kancelář provozu",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "22.05 až 22.15",
+     "answer_text": "22.05 až 22.15",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Kancelář provozu“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Telefonní ústředna",
+       "status": "cited",
+       "title": "Záznam kamery – Kancelář provozu",
+       "where": "Telefonní ústředna – pracovní stůl u levé stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Vrátnice",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Vrátnice – předávací schránka u horní stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Provozní archiv – psací stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Ve 21.00 seřídila vrátná hodiny recepce podle časového signálu rozhlasu. Hodiny kamer v pavilonu se neseřizují.",
+       "id": "serizeni",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Kniha vrátnice – seřízení hodin",
+       "where": "Provozní archiv – archivní stůl u levé stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "22.05 až 22.15"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 22.05 až 22.15.",
+     "state": "Správně doloženo",
+     "truth_text": "22.05 až 22.15",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "spravne",
+     "answer_text": "Kamera v místnosti „Kancelář provozu“ jde o 4 min 39 s napřed oproti recepci",
+     "decisive": [
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Kancelář provozu“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Telefonní ústředna",
+       "status": "cited",
+       "title": "Záznam kamery – Kancelář provozu",
+       "where": "Telefonní ústředna – pracovní stůl u levé stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Vrátnice",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Vrátnice – předávací schránka u horní stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Provozní archiv – psací stůl u spodní stěny"
+      }
+     ],
+     "key": "sync",
+     "name": "Jak jdou hodiny kamery proti recepci",
+     "state": "Správně doloženo",
+     "truth_text": "Kamera v místnosti „Kancelář provozu“ jde o 4 min 39 s napřed oproti recepci",
+     "why": "Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 22.03.03 a na recepci v 21.58.24, takže kamera jde o 4 min 39 s napřed."
+    }
+   ],
+   "evidence": [
+    "Switchboard call log",
+    "Duty register",
+    "Patrol log",
+    "Reception desk camera tape",
+    "Stocktake sign-in sheet",
+    "Camera tape · operations office",
+    "Workshop log",
+    "Treatment record",
+    "Nurses’ station visitors’ book",
+    "Switchgear room log",
+    "Medical examiner’s report",
+    "Property recovery report",
+    "Blood on the floor · by the radiator",
+    "Porter’s log · clock adjustment"
+   ],
+   "metres": 322.464452878685,
+   "mode": "night",
+   "run_id": "1796756727-81899",
+   "score": [
+    5,
+    5
+   ]
+  },
+  "N242-4QQFQ-D": {
+   "code": "N242-4QQFQ-D",
+   "dimensions": [
+    {
+     "answer": "p18",
+     "answer_text": "Igor Vrba",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Rozvodna a výdejna nářadí“: Ctibor Novotný byl napaden úderem tupým předmětem. Krevní znaky oběti: A · 16 · Q. Kolem těla je krve málo a na podla…",
+       "id": "ohledani",
+       "room": "Rozvodna a výdejna nářadí",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Rozvodna a výdejna nářadí – skříňka na nářadí u levé stěny"
+      },
+      {
+       "excerpt": "Linka v místnosti „Zasedací sál“: hovor oběti začal v 22.03 a v 22.05 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Telefonní ústředna",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Telefonní ústředna – pracovní stůl u horní stěny"
+      },
+      {
+       "excerpt": "Sešit vrátnice, mimo výdejku: v 21.51 si klíč od místnosti „Zasedací sál“ z tabule převzal Igor Vrba – „jen na chvilku, vrátím“. Vydal Leoš Valenta. Kolonka vrácení pr…",
+       "id": "predani",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Náhradní výdej klíče (sešit vrátnice)",
+       "where": "Provozní archiv – psací stůl u spodní stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p18"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Igor Vrba.",
+     "state": "Správně doloženo",
+     "truth_text": "Igor Vrba",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "sluchatko",
+     "answer_text": "telefonní sluchátko",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Zasedací sál“ zajištěn telefonní sluchátko se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Zasedací sál",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Zasedací sál – stůl u levé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "sluchatko"
+     ],
+     "proves": "Tvé přílohy samy dokazují: telefonní sluchátko.",
+     "state": "Správně doloženo",
+     "truth_text": "telefonní sluchátko",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "O",
+     "answer_text": "Zasedací sál",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Rozvodna a výdejna nářadí“: Ctibor Novotný byl napaden úderem tupým předmětem. Krevní znaky oběti: A · 16 · Q. Kolem těla je krve málo a na podla…",
+       "id": "ohledani",
+       "room": "Rozvodna a výdejna nářadí",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Rozvodna a výdejna nářadí – skříňka na nářadí u levé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Zasedací sál“, u skříně. Lze odebrat vzorek.",
+       "id": "krev_obeti",
+       "room": "Zasedací sál",
+       "status": "cited",
+       "title": "Krevní stopa na podlaze – u skříně",
+       "where": "Zasedací sál – u skříně"
+      }
+     ],
+     "key": "place",
+     "name": "Kde k činu došlo",
+     "possible_ids": [
+      "O"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Zasedací sál.",
+     "state": "Správně doloženo",
+     "truth_text": "Zasedací sál",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "22.05 až 22.15",
+     "answer_text": "22.05 až 22.15",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Linka v místnosti „Zasedací sál“: hovor oběti začal v 22.03 a v 22.05 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Telefonní ústředna",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Telefonní ústředna – pracovní stůl u horní stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "22.05 až 22.15"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 22.05 až 22.15.",
+     "state": "Správně doloženo",
+     "truth_text": "22.05 až 22.15",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Ambulance trip sheet",
+    "Duty register",
+    "Nurses’ station visitors’ book",
+    "Staff fingerprint cards · folder 1",
+    "Itemised record of the victim’s last call",
+    "Switchboard call log",
+    "Treatment record",
+    "Blood on the floor · beside the cabinet",
+    "Property recovery report",
+    "Key issue register",
+    "Stocktake sign-in sheet",
+    "Staff key case",
+    "Medical examiner’s report",
+    "Patrol log",
+    "Key return slip",
+    "Staff fingerprint cards · folder 2",
+    "Operations meeting attendance sheet",
+    "Departmental shift roster",
+    "Workshop log",
+    "Stocktake sign-in sheet · whole shift",
+    "Out-of-hours key issue · porter’s notebook",
+    "Night patrol · key board check",
+    "Operations meeting attendance sheet · whole shift"
+   ],
+   "metres": 438.557690905312,
+   "mode": "night",
+   "run_id": "1796756729-11423",
+   "score": [
+    4,
+    4
+   ]
+  },
+  "N242-TXEXG-B": {
+   "code": "N242-TXEXG-B",
+   "dimensions": [
+    {
+     "answer": "p7",
+     "answer_text": "Kateřina Machová",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Provozní archiv“: Bohuslav Tomek byl napaden úderem tupým předmětem. Krevní znaky oběti: E · 10 · T. Kolem těla je krve málo a na podlaze jsou vl…",
+       "id": "ohledani",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Provozní archiv – archivní stůl u levé stěny"
+      },
+      {
+       "excerpt": "Sešit vrátnice, mimo výdejku: v 21.12 si klíč od místnosti „Kancelář provozu“ z tabule převzala Kateřina Machová – „jen na chvilku, vrátím“. Vydala Ludmila Hrubá. Kolo…",
+       "id": "predani",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Náhradní výdej klíče (sešit vrátnice)",
+       "where": "Provozní archiv – archivní stůl u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p7"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Kateřina Machová.",
+     "state": "Správně doloženo",
+     "truth_text": "Kateřina Machová",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "svicen",
+     "answer_text": "mosazný svícen",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Kancelář provozu“ zajištěn mosazný svícen se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Kancelář provozu",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Kancelář provozu – stůl u horní stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "svicen"
+     ],
+     "proves": "Tvé přílohy samy dokazují: mosazný svícen.",
+     "state": "Správně doloženo",
+     "truth_text": "mosazný svícen",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "X",
+     "answer_text": "Kancelář provozu",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Provozní archiv“: Bohuslav Tomek byl napaden úderem tupým předmětem. Krevní znaky oběti: E · 10 · T. Kolem těla je krve málo a na podlaze jsou vl…",
+       "id": "ohledani",
+       "room": "Provozní archiv",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Provozní archiv – archivní stůl u levé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Kancelář provozu“, u skříně. Lze odebrat vzorek.",
+       "id": "krev_obeti",
+       "room": "Kancelář provozu",
+       "status": "cited",
+       "title": "Krevní stopa na podlaze – u skříně",
+       "where": "Kancelář provozu – u skříně"
+      }
+     ],
+     "key": "place",
+     "name": "Kde k činu došlo",
+     "possible_ids": [
+      "X"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Kancelář provozu.",
+     "state": "Správně doloženo",
+     "truth_text": "Kancelář provozu",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "21.30 až 21.40",
+     "answer_text": "21.30 až 21.40",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Linka v místnosti „Kancelář provozu“: hovor oběti začal v 21.28 a v 21.30 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Vrátnice",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Vrátnice – šuplíková skříňka u pravé stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "21.30 až 21.40"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 21.30 až 21.40.",
+     "state": "Správně doloženo",
+     "truth_text": "21.30 až 21.40",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Itemised record of the victim’s last call",
+    "Ambulance trip sheet",
+    "Switchboard call log",
+    "Duty register",
+    "Property recovery report",
+    "Staff fingerprint cards · folder 2",
+    "Operations meeting attendance sheet · whole shift",
+    "Treatment record",
+    "Patrol log",
+    "Blood on the floor · beside the cabinet",
+    "Departmental shift roster",
+    "Staff key case",
+    "Stocktake sign-in sheet",
+    "Key return slip",
+    "Operations meeting attendance sheet",
+    "Workshop log · sheet 2",
+    "Key issue register",
+    "Workshop log",
+    "Staff fingerprint cards · folder 1",
+    "Nurses’ station visitors’ book",
+    "Medical examiner’s report",
+    "Out-of-hours key issue · porter’s notebook"
+   ],
+   "metres": 595.931497444235,
+   "mode": "cold",
+   "run_id": "1796756636-90912",
+   "score": [
+    4,
+    4
+   ]
+  },
+  "N312-6UKHW-N": {
+   "code": "N312-6UKHW-N",
+   "dimensions": [
+    {
+     "answer": "p2",
+     "answer_text": "Karel Holub",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Předávací síň“: Bohuslav Tomek byl napaden úderem tupým předmětem. Krevní znaky oběti: E · 13 · P. Dveře místnosti „Předávací síň“ byly podle slu…",
+       "id": "ohledani",
+       "room": "Předávací síň",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Předávací síň – jednací stůl u spodní stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p2"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Karel Holub.",
+     "state": "Správně doloženo",
+     "truth_text": "Karel Holub",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "stojan",
+     "answer_text": "kovový stojan na infuze",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Předávací síň“ zajištěn kovový stojan na infuze se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Předávací síň",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Předávací síň – jednací stůl u horní stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "stojan"
+     ],
+     "proves": "Tvé přílohy samy dokazují: kovový stojan na infuze.",
+     "state": "Správně doloženo",
+     "truth_text": "kovový stojan na infuze",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Staff fingerprint cards · folder 2",
+    "Nurses’ station visitors’ book",
+    "Duty register",
+    "Out-of-hours key issue · porter’s notebook",
+    "Key issue register",
+    "Key return slip",
+    "Staff fingerprint cards · folder 1",
+    "Switchboard call log",
+    "Morning meeting minutes",
+    "Property recovery report",
+    "Operations meeting attendance sheet",
+    "Staff key case",
+    "Medical examiner’s report"
+   ],
+   "metres": 280.903949842017,
+   "mode": "night",
+   "run_id": "1796756689-24792",
+   "score": [
+    2,
+    2
+   ]
+  },
+  "N312-9PGUE-A": {
+   "code": "N312-9PGUE-A",
+   "dimensions": [
+    {
+     "answer": "p2",
+     "answer_text": "Eva Kolářová",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Expediční sklad“: Ctibor Novotný byl napaden úderem tupým předmětem. Krevní znaky oběti: B · 12 · S. Na rukávu oběti je i cizí krev – útočník se…",
+       "id": "ohledani",
+       "room": "Expediční sklad",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Expediční sklad – stolek u levé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Expediční sklad“, u okna. Lze odebrat vzorek.",
+       "id": "krev_utocnika",
+       "room": "Expediční sklad",
+       "status": "cited",
+       "title": "Cizí kapky krve – u okna",
+       "where": "Expediční sklad – u okna"
+      },
+      {
+       "excerpt": "Referenční karty: Jana Pospíšilová: D · 14 · P; Eva Kolářová: D · 11 · Q; Karel Kříž: E · 12 · T.",
+       "id": "karty_krev1",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (1. složka)",
+       "where": "Kartotéka dodávek – zásuvková skříň u spodní stěny"
+      },
+      {
+       "excerpt": "Referenční karty: Šimon Bureš: E · 11 · Q; Simona Urbanová: D · 11 · T; Igor Hejduk: B · 11 · S.",
+       "id": "karty_krev2",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (2. složka)",
+       "where": "Kartotéka dodávek – psací stůl u levé stěny"
+      },
+      {
+       "excerpt": "Porada provozu od 22.12 do 23.02, místnost zamčena zevnitř. Přítomni: Simona Urbanová.",
+       "id": "alibi_krev",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Prezenční listina porady – samostatný list",
+       "where": "Kartotéka dodávek – archivní stůl u horní stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p2"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Eva Kolářová.",
+     "state": "Správně doloženo",
+     "truth_text": "Eva Kolářová",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "sluchatko",
+     "answer_text": "telefonní sluchátko",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Expediční sklad“ zajištěn telefonní sluchátko se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Expediční sklad",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Expediční sklad – stolek u spodní stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "sluchatko"
+     ],
+     "proves": "Tvé přílohy samy dokazují: telefonní sluchátko.",
+     "state": "Správně doloženo",
+     "truth_text": "telefonní sluchátko",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Ambulance trip sheet",
+    "Property recovery report",
+    "Duty register",
+    "Nurses’ station visitors’ book",
+    "Medical examiner’s report",
+    "Switchboard call log",
+    "Unidentified blood drops · by the window",
+    "Staff blood profiles · folder 1",
+    "Staff blood profiles · folder 2",
+    "Operations meeting attendance sheet · separate sheet"
+   ],
+   "metres": 216.839180754017,
+   "mode": "cold",
+   "run_id": "1796756543-69065",
+   "score": [
+    2,
+    2
+   ]
+  },
+  "N322-NXED8-G": {
+   "code": "N322-NXED8-G",
+   "dimensions": [
+    {
+     "answer": "p1",
+     "answer_text": "Šimon Bureš",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Předávací síň“ zajištěn těžká služební svítilna s vyraženým číslem 8 se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Předávací síň",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Předávací síň – stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Výdeje té noci (těžká služební svítilna): č. 8 – vydáno v 20.51 kódu K-07 – vráceno v 21.42; č. 8 – vydáno v 22.19 kódu K-60 – nevráceno; č. 11 – vydáno v 21.44 kódu K…",
+       "id": "vydejka",
+       "room": "Výdejna nářadí",
+       "status": "cited",
+       "title": "Výdejní kniha nářadí a svítilen",
+       "where": "Výdejna nářadí – skříňka na nářadí u spodní stěny"
+      },
+      {
+       "excerpt": "Služební kódy pro výdej: K-57 Pavel Beneš, K-60 Šimon Bureš, K-15 Leoš Charvát, K-46 Viktor Doležal, K-07 Stanislav Kopecký, K-30 Josef Láska, K-88 Michal Trnka, K-86…",
+       "id": "kody",
+       "room": "Příjem zásilek",
+       "status": "cited",
+       "title": "Seznam služebních kódů",
+       "where": "Příjem zásilek – šuplíková skříňka u pravé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p1"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Šimon Bureš.",
+     "state": "Správně doloženo",
+     "truth_text": "Šimon Bureš",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "svitilna",
+     "answer_text": "těžká služební svítilna",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Předávací síň“ zajištěn těžká služební svítilna s vyraženým číslem 8 se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Předávací síň",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Předávací síň – stůl u spodní stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "svitilna"
+     ],
+     "proves": "Tvé přílohy samy dokazují: těžká služební svítilna.",
+     "state": "Správně doloženo",
+     "truth_text": "těžká služební svítilna",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Ambulance trip sheet",
+    "Property recovery report",
+    "Operations meeting attendance sheet",
+    "Medical examiner’s report",
+    "Duty register",
+    "Corridor card-reader log",
+    "Staff code register",
+    "Tools and torches issue register",
+    "Stocktake sign-in sheet",
+    "Nurses’ station visitors’ book"
+   ],
+   "metres": 267.279193404385,
+   "mode": "cold",
+   "run_id": "1796756566-19578",
+   "score": [
+    2,
+    2
+   ]
+  },
+  "N322-XMSQ7-C": {
+   "code": "N322-XMSQ7-C",
+   "dimensions": [
+    {
+     "answer": "p0",
+     "answer_text": "Leoš Beneš",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Expediční sklad“: Marcela Vondrová byla napadena úderem tupým předmětem. Krevní znaky oběti: D · 17 · R. Na rukávu oběti je i cizí krev – útočník…",
+       "id": "ohledani",
+       "room": "Expediční sklad",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Expediční sklad – skříňka u pravé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Expediční sklad“, uprostřed místnosti. Lze odebrat vzorek.",
+       "id": "krev_utocnika",
+       "room": "Expediční sklad",
+       "status": "cited",
+       "title": "Cizí kapky krve – uprostřed místnosti",
+       "where": "Expediční sklad – uprostřed místnosti"
+      },
+      {
+       "excerpt": "Referenční karty: Marie Štěpánková: C · 15 · P; Božena Valentová: C · 16 · S; Helena Sýkorová: E · 12 · S; Martin Málek: B · 11 · T.",
+       "id": "karty_krev1",
+       "room": "Kancelář skladu",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (1. složka)",
+       "where": "Kancelář skladu – pracovní stůl u horní stěny"
+      },
+      {
+       "excerpt": "Referenční karty: Vojtěch Roubal: A · 13 · P; Jitka Jelínková: C · 13 · S; Renata Wagnerová: C · 12 · Q; Leoš Beneš: E · 12 · Q.",
+       "id": "karty_krev2",
+       "room": "Kancelář skladu",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (2. složka)",
+       "where": "Kancelář skladu – odkládací stolek u levé stěny"
+      },
+      {
+       "excerpt": "Porada provozu od 22.15 do 23.03, místnost zamčena zevnitř. Přítomni: Helena Sýkorová.",
+       "id": "alibi_krev",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Prezenční listina porady – samostatný list",
+       "where": "Kartotéka dodávek – psací stůl u horní stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p0"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Leoš Beneš.",
+     "state": "Správně doloženo",
+     "truth_text": "Leoš Beneš",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "sluchatko",
+     "answer_text": "telefonní sluchátko",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Expediční sklad“ zajištěn telefonní sluchátko se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Expediční sklad",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Expediční sklad – skříňka u pravé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "sluchatko"
+     ],
+     "proves": "Tvé přílohy samy dokazují: telefonní sluchátko.",
+     "state": "Správně doloženo",
+     "truth_text": "telefonní sluchátko",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Ambulance trip sheet",
+    "Duty register",
+    "Stocktake sign-in sheet",
+    "Nurses’ station visitors’ book",
+    "Property recovery report",
+    "Unidentified blood drops · in the middle of the room",
+    "Staff blood profiles · folder 2",
+    "Medical examiner’s report",
+    "Staff blood profiles · folder 1",
+    "Operations meeting attendance sheet",
+    "Operations meeting attendance sheet · separate sheet"
+   ],
+   "metres": 221.13194694425,
+   "mode": "night",
+   "run_id": "1796756696-5104",
+   "score": [
+    2,
+    2
+   ]
+  },
+  "N332-JUZLS-B": {
+   "code": "N332-JUZLS-B",
+   "dimensions": [
+    {
+     "answer": "p10",
+     "answer_text": "Vít Valenta",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Předávací síň“ zajištěn hasák z dílny s vyraženým číslem 14 se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Předávací síň",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Předávací síň – stůl u levé stěny"
+      },
+      {
+       "excerpt": "Linka v místnosti „Předávací síň“: hovor oběti začal v 22.30 a v 22.32 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Kancelář skladu",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Kancelář skladu – pracovní stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Výdeje té noci (hasák z dílny): č. 14 – vydáno v 20.57 kódu K-24 – vráceno v 21.48; č. 14 – vydáno v 22.16 kódu K-28 – nevráceno; č. 17 – vydáno v 21.45 kódu K-38 – ne…",
+       "id": "vydejka",
+       "room": "Výdejna nářadí",
+       "status": "cited",
+       "title": "Výdejní kniha nářadí a svítilen",
+       "where": "Výdejna nářadí – skříňka na nářadí u horní stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p10"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Vít Valenta.",
+     "state": "Správně doloženo",
+     "truth_text": "Vít Valenta",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "hasak",
+     "answer_text": "hasák z dílny",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Předávací síň“ zajištěn hasák z dílny s vyraženým číslem 14 se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Předávací síň",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Předávací síň – stůl u levé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "hasak"
+     ],
+     "proves": "Tvé přílohy samy dokazují: hasák z dílny.",
+     "state": "Správně doloženo",
+     "truth_text": "hasák z dílny",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "X",
+     "answer_text": "Předávací síň",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Kartotéka dodávek“: Věroslava Hájková byla napadena úderem tupým předmětem. Krevní znaky oběti: A · 15 · T. Kolem těla je krve málo a na podlaze…",
+       "id": "ohledani",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Kartotéka dodávek – psací stůl u pravé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Předávací síň“, u radiátoru. Lze odebrat vzorek.",
+       "id": "krev_obeti",
+       "room": "Předávací síň",
+       "status": "cited",
+       "title": "Krevní stopa na podlaze – u radiátoru",
+       "where": "Předávací síň – u radiátoru"
+      }
+     ],
+     "key": "place",
+     "name": "Kde k činu došlo",
+     "possible_ids": [
+      "X"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Předávací síň.",
+     "state": "Správně doloženo",
+     "truth_text": "Předávací síň",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "22.32 až 22.42",
+     "answer_text": "22.32 až 22.42",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Linka v místnosti „Předávací síň“: hovor oběti začal v 22.30 a v 22.32 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Kancelář skladu",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Kancelář skladu – pracovní stůl u spodní stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "22.32 až 22.42"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 22.32 až 22.42.",
+     "state": "Správně doloženo",
+     "truth_text": "22.32 až 22.42",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Ambulance trip sheet",
+    "Property recovery report",
+    "Blood on the floor · by the radiator",
+    "Corridor card-reader log",
+    "Workshop log",
+    "Stocktake sign-in sheet",
+    "Switchboard call log",
+    "Duty register",
+    "Itemised record of the victim’s last call",
+    "Tools and torches issue register",
+    "Nurses’ station visitors’ book",
+    "Night duty roster with staff codes",
+    "Staff code register",
+    "Medical examiner’s report"
+   ],
+   "metres": 343.695382248363,
+   "mode": "night",
+   "run_id": "1796756698-12597",
+   "score": [
+    4,
+    4
+   ]
+  },
+  "N332-Z3SGW-A": {
+   "code": "N332-Z3SGW-A",
+   "dimensions": [
+    {
+     "answer": "p4",
+     "answer_text": "Igor Hruška",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Kartotéka dodávek“: Bohuslav Tomek byl napaden úderem tupým předmětem. Krevní znaky oběti: B · 15 · R. Kolem těla je krve málo a na podlaze jsou…",
+       "id": "ohledani",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Kartotéka dodávek – psací stůl u pravé stěny"
+      },
+      {
+       "excerpt": "Linka v místnosti „Předávací síň“: hovor oběti začal v 21.58 a v 22.00 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Příjem zásilek",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Příjem zásilek – šuplíková skříňka u levé stěny"
+      },
+      {
+       "excerpt": "Sešit vrátnice, mimo výdejku: v 21.47 si klíč od místnosti „Předávací síň“ z tabule převzal Igor Hruška – „jen na chvilku, vrátím“. Vydala Hana Charvátová. Kolonka vrá…",
+       "id": "predani",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Náhradní výdej klíče (sešit vrátnice)",
+       "where": "Kartotéka dodávek – psací stůl u pravé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p4"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Igor Hruška.",
+     "state": "Správně doloženo",
+     "truth_text": "Igor Hruška",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "svicen",
+     "answer_text": "mosazný svícen",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Předávací síň“ zajištěn mosazný svícen se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Předávací síň",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Předávací síň – stůl u levé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "svicen"
+     ],
+     "proves": "Tvé přílohy samy dokazují: mosazný svícen.",
+     "state": "Správně doloženo",
+     "truth_text": "mosazný svícen",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "X",
+     "answer_text": "Předávací síň",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Kartotéka dodávek“: Bohuslav Tomek byl napaden úderem tupým předmětem. Krevní znaky oběti: B · 15 · R. Kolem těla je krve málo a na podlaze jsou…",
+       "id": "ohledani",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Kartotéka dodávek – psací stůl u pravé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Předávací síň“, u radiátoru. Lze odebrat vzorek.",
+       "id": "krev_obeti",
+       "room": "Předávací síň",
+       "status": "cited",
+       "title": "Krevní stopa na podlaze – u radiátoru",
+       "where": "Předávací síň – u radiátoru"
+      }
+     ],
+     "key": "place",
+     "name": "Kde k činu došlo",
+     "possible_ids": [
+      "X"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Předávací síň.",
+     "state": "Správně doloženo",
+     "truth_text": "Předávací síň",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "22.00 až 22.10",
+     "answer_text": "22.00 až 22.10",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Linka v místnosti „Předávací síň“: hovor oběti začal v 21.58 a v 22.00 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Příjem zásilek",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Příjem zásilek – šuplíková skříňka u levé stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "22.00 až 22.10"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 22.00 až 22.10.",
+     "state": "Správně doloženo",
+     "truth_text": "22.00 až 22.10",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Itemised record of the victim’s last call",
+    "Ambulance trip sheet",
+    "Operations meeting attendance sheet",
+    "Duty register",
+    "Staff key case",
+    "Patrol log",
+    "Property recovery report",
+    "Blood on the floor · by the radiator",
+    "Nurses’ station visitors’ book",
+    "Key return slip",
+    "Switchboard call log",
+    "Staff fingerprint cards · folder 1",
+    "Key issue register",
+    "Workshop log",
+    "Staff fingerprint cards · folder 2",
+    "Treatment record",
+    "Night patrol · key board check",
+    "Medical examiner’s report",
+    "Out-of-hours key issue · porter’s notebook"
+   ],
+   "metres": 365.90866288414,
+   "mode": "cold",
+   "run_id": "1796756569-15603",
+   "score": [
+    4,
+    4
+   ]
+  },
+  "N342-NUDA6-C": {
+   "code": "N342-NUDA6-C",
+   "dimensions": [
+    {
+     "answer": "p12",
+     "answer_text": "Renata Roubalová",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Kartotéka dodávek“: Ctibor Novotný byl napaden úderem tupým předmětem. Krevní znaky oběti: E · 10 · P. Kolem těla je krve málo a na podlaze jsou…",
+       "id": "ohledani",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Kartotéka dodávek – psací stůl u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p12"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Renata Roubalová.",
+     "state": "Správně doloženo",
+     "truth_text": "Renata Roubalová",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "svicen",
+     "answer_text": "mosazný svícen",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Expediční sklad“ zajištěn mosazný svícen se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Expediční sklad",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Expediční sklad – stolek u spodní stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "svicen"
+     ],
+     "proves": "Tvé přílohy samy dokazují: mosazný svícen.",
+     "state": "Správně doloženo",
+     "truth_text": "mosazný svícen",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "O",
+     "answer_text": "Expediční sklad",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Kartotéka dodávek“: Ctibor Novotný byl napaden úderem tupým předmětem. Krevní znaky oběti: E · 10 · P. Kolem těla je krve málo a na podlaze jsou…",
+       "id": "ohledani",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Kartotéka dodávek – psací stůl u levé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Expediční sklad“, v rohu u stěny. Lze odebrat vzorek.",
+       "id": "krev_obeti",
+       "room": "Expediční sklad",
+       "status": "cited",
+       "title": "Krevní stopa na podlaze – v rohu u stěny",
+       "where": "Expediční sklad – v rohu u stěny"
+      }
+     ],
+     "key": "place",
+     "name": "Kde k činu došlo",
+     "possible_ids": [
+      "O"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Expediční sklad.",
+     "state": "Správně doloženo",
+     "truth_text": "Expediční sklad",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "21.33 až 21.43",
+     "answer_text": "21.33 až 21.43",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Linka v místnosti „Expediční sklad“: hovor oběti začal v 21.31 a v 21.33 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Kancelář skladu",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Kancelář skladu – pracovní stůl u pravé stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "21.33 až 21.43"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 21.33 až 21.43.",
+     "state": "Správně doloženo",
+     "truth_text": "21.33 až 21.43",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Switchboard call log · whole shift",
+    "Operations meeting attendance sheet",
+    "Departmental shift roster",
+    "Property recovery report",
+    "Patrol log",
+    "Key issue register",
+    "Workshop log",
+    "Staff key case",
+    "Blood on the floor · in the corner by the wall",
+    "Duty register",
+    "Switchboard call log",
+    "Ambulance trip sheet",
+    "Operations meeting attendance sheet · whole shift",
+    "Stocktake sign-in sheet",
+    "Treatment record · sheet 2",
+    "Staff fingerprint cards · folder 2",
+    "Nurses’ station visitors’ book",
+    "Staff fingerprint cards · folder 1",
+    "Treatment record",
+    "Morning meeting minutes",
+    "Medical examiner’s report",
+    "Key return slip",
+    "Itemised record of the victim’s last call",
+    "Stocktake sign-in sheet · whole shift",
+    "Out-of-hours key issue · porter’s notebook"
+   ],
+   "metres": 415.935220165287,
+   "mode": "night",
+   "run_id": "1796756707-21845",
+   "score": [
+    4,
+    4
+   ]
+  },
+  "N342-YGTDR-B": {
+   "code": "N342-YGTDR-B",
+   "dimensions": [
+    {
+     "answer": "p3",
+     "answer_text": "Šimon Dvořák",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Prezenční listina porady: od 21.16 do 21.54 se účastnila celá skupina „Údržba · odpolední směna“ (bez jmen, podle rozpisu služby).",
+       "id": "skupina0",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Prezenční listina porady – celá skupina",
+       "where": "Kartotéka dodávek – archivní stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Podpisový arch inventury: od 21.15 do 21.55 se účastnila celá skupina „Ošetřovatelé · pohotovost“ (bez jmen, podle rozpisu služby).",
+       "id": "skupina1",
+       "room": "Výdejna nářadí",
+       "status": "cited",
+       "title": "Podpisový arch inventury – celá skupina",
+       "where": "Výdejna nářadí – ponk u pravé stěny"
+      },
+      {
+       "excerpt": "Rozpis služby toho večera: Simona Benešová – Ošetřovatelé · pohotovost; Josef Bureš – Sklad · odpolední směna; Hynek Charvát – Laboratoř · pohotovost; Šimon Dvořák – Ú…",
+       "id": "rozpis",
+       "room": "Příjem zásilek",
+       "status": "cited",
+       "title": "Rozpis směn a oddělení",
+       "where": "Příjem zásilek – psací stůl u pravé stěny"
+      },
+      {
+       "excerpt": "Od 21.20 do 22.01 ošetřeni na ošetřovně (řezná rána, převaz): Matěj Fiala, Naděžda Řezáčová. Podpis lékařky.",
+       "id": "alibi0",
+       "room": "Kancelář skladu",
+       "status": "cited",
+       "title": "Záznam ošetřovny",
+       "where": "Kancelář skladu – skříňka se zásuvkami u pravé stěny"
+      },
+      {
+       "excerpt": "Oprava výtahu ve 3. patře od 21.11 do 21.57. Pracovali bez přestávky: Jitka Šindelářová, Alena Wagnerová. Kontrola mistra.",
+       "id": "alibi1",
+       "room": "Výdejna nářadí",
+       "status": "cited",
+       "title": "Dílenský deník",
+       "where": "Výdejna nářadí – skříňka na nářadí u levé stěny"
+      },
+      {
+       "excerpt": "Linka 12 byla obsazena od 21.09 do 22.00. Hovor vedli: Miroslava Matoušková, Blanka Tichá, Přemysl Hejduk. Telefonistka potvrzuje hlas podle jména.",
+       "id": "alibi2",
+       "room": "Kancelář skladu",
+       "status": "cited",
+       "title": "Výpis hovorů ústředny",
+       "where": "Kancelář skladu – skříňka se zásuvkami u pravé stěny"
+      },
+      {
+       "excerpt": "Porada provozu od 21.01 do 22.10, místnost zamčena zevnitř. Přítomni: Stanislav Holub, Helena Soukupová.",
+       "id": "alibi3",
+       "room": "Předávací síň",
+       "status": "cited",
+       "title": "Prezenční listina porady",
+       "where": "Předávací síň – skříňka u horní stěny"
+      },
+      {
+       "excerpt": "Obchůzka sklepem a kotelnou od 21.03 do 22.10, se zastávkami u každé čtečky. Podepsán: Josef Bureš.",
+       "id": "alibi4",
+       "room": "Příjem zásilek",
+       "status": "cited",
+       "title": "Kniha obchůzek",
+       "where": "Příjem zásilek – psací stůl u levé stěny"
+      },
+      {
+       "excerpt": "Inventura ve skladu od 21.09 do 21.47, sklad uzamčen zvenku. Počítali: Hynek Charvát.",
+       "id": "alibi5",
+       "room": "Výdejna nářadí",
+       "status": "cited",
+       "title": "Podpisový arch inventury",
+       "where": "Výdejna nářadí – skříňka na nářadí u horní stěny"
+      },
+      {
+       "excerpt": "Výjezd mimo areál od 21.15 do 22.04. Posádka: Viktor Říha.",
+       "id": "alibi6",
+       "room": "Služební vestibul",
+       "status": "cited",
+       "title": "Jízdní výkaz sanitky",
+       "where": "Služební vestibul – stolek u levé stěny"
+      },
+      {
+       "excerpt": "Od 21.22 do 21.53 ošetřeni na ošetřovně (řezná rána, převaz): Svatopluk Urban, Karel Láska. Podpis lékařky.",
+       "id": "alibi7",
+       "room": "Kancelář skladu",
+       "status": "cited",
+       "title": "Záznam ošetřovny (2. list)",
+       "where": "Kancelář skladu – skříňka se zásuvkami u levé stěny"
+      },
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Předávací síň“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Kancelář skladu",
+       "status": "cited",
+       "title": "Záznam kamery – Předávací síň",
+       "where": "Kancelář skladu – odkládací stolek u levé stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Kancelář skladu",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Kancelář skladu – pracovní stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Kartotéka dodávek – zásuvková skříň u levé stěny"
+      },
+      {
+       "excerpt": "Ve 21.00 seřídila vrátná hodiny recepce podle časového signálu rozhlasu. Hodiny kamer v pavilonu se neseřizují.",
+       "id": "serizeni",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Kniha vrátnice – seřízení hodin",
+       "where": "Kartotéka dodávek – zásuvková skříň u horní stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p3"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Šimon Dvořák.",
+     "state": "Správně doloženo",
+     "truth_text": "Šimon Dvořák",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "svitilna",
+     "answer_text": "těžká služební svítilna",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Předávací síň“ zajištěn těžká služební svítilna se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Předávací síň",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Předávací síň – skříňka u pravé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "svitilna"
+     ],
+     "proves": "Tvé přílohy samy dokazují: těžká služební svítilna.",
+     "state": "Správně doloženo",
+     "truth_text": "těžká služební svítilna",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "21.31 až 21.41",
+     "answer_text": "21.31 až 21.41",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Předávací síň“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Kancelář skladu",
+       "status": "cited",
+       "title": "Záznam kamery – Předávací síň",
+       "where": "Kancelář skladu – odkládací stolek u levé stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Kancelář skladu",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Kancelář skladu – pracovní stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Kartotéka dodávek – zásuvková skříň u levé stěny"
+      },
+      {
+       "excerpt": "Ve 21.00 seřídila vrátná hodiny recepce podle časového signálu rozhlasu. Hodiny kamer v pavilonu se neseřizují.",
+       "id": "serizeni",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Kniha vrátnice – seřízení hodin",
+       "where": "Kartotéka dodávek – zásuvková skříň u horní stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "21.31 až 21.41"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 21.31 až 21.41.",
+     "state": "Správně doloženo",
+     "truth_text": "21.31 až 21.41",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "spravne",
+     "answer_text": "Kamera v místnosti „Předávací síň“ jde o 4 min 20 s pozadu oproti recepci",
+     "decisive": [
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Předávací síň“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Kancelář skladu",
+       "status": "cited",
+       "title": "Záznam kamery – Předávací síň",
+       "where": "Kancelář skladu – odkládací stolek u levé stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Kancelář skladu",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Kancelář skladu – pracovní stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Kartotéka dodávek",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Kartotéka dodávek – zásuvková skříň u levé stěny"
+      }
+     ],
+     "key": "sync",
+     "name": "Jak jdou hodiny kamery proti recepci",
+     "state": "Správně doloženo",
+     "truth_text": "Kamera v místnosti „Předávací síň“ jde o 4 min 20 s pozadu oproti recepci",
+     "why": "Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 21.18.26 a na recepci v 21.22.46, takže kamera jde o 4 min 20 s pozadu."
+    }
+   ],
+   "evidence": [
+    "Departmental shift roster",
+    "Medical examiner’s report",
+    "Property recovery report",
+    "Ambulance trip sheet",
+    "Nurses’ station visitors’ book",
+    "Operations meeting attendance sheet",
+    "Duty register",
+    "Patrol log",
+    "Workshop log",
+    "Stocktake sign-in sheet · whole shift",
+    "Reception desk camera tape",
+    "Operations meeting attendance sheet · whole shift",
+    "Stocktake sign-in sheet",
+    "Switchgear room log",
+    "Treatment record",
+    "Treatment record · sheet 2",
+    "Switchboard call log",
+    "Camera tape · handover hall",
+    "Porter’s log · clock adjustment"
+   ],
+   "metres": 391.108534882258,
+   "mode": "cold",
+   "run_id": "1796756570-13231",
+   "score": [
+    4,
+    4
+   ]
+  },
+  "N412-3CR95-C": {
+   "code": "N412-3CR95-C",
+   "dimensions": [
+    {
+     "answer": "p1",
+     "answer_text": "Libuše Fialová",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Oprava výtahu ve 3. patře od 21.33 do 22.22. Pracovali bez přestávky: Petr Dvořák, Svatopluk Navrátil. Kontrola mistra.",
+       "id": "alibi0",
+       "room": "Laboratoř",
+       "status": "cited",
+       "title": "Dílenský deník",
+       "where": "Laboratoř – laboratorní linka u pravé stěny"
+      },
+      {
+       "excerpt": "Porada provozu od 21.33 do 22.16, místnost zamčena zevnitř. Přítomni: Otakar Sýkora, Blanka Linhartová.",
+       "id": "alibi1",
+       "room": "Šatna sboru",
+       "status": "cited",
+       "title": "Prezenční listina porady",
+       "where": "Šatna sboru – odkládací stolek u horní stěny"
+      },
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Kaple“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Šatna sboru",
+       "status": "cited",
+       "title": "Záznam kamery – Kaple",
+       "where": "Šatna sboru – odkládací stolek u pravé stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Recepce pavilonu",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Recepce pavilonu – šuplíková skříňka u pravé stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Zvuková režie",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Zvuková režie – skříňka na nářadí u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p1"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Libuše Fialová.",
+     "state": "Správně doloženo",
+     "truth_text": "Libuše Fialová",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "svicen",
+     "answer_text": "mosazný svícen",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Kaple“ zajištěn mosazný svícen se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Kaple – jednací stůl u levé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "svicen"
+     ],
+     "proves": "Tvé přílohy samy dokazují: mosazný svícen.",
+     "state": "Správně doloženo",
+     "truth_text": "mosazný svícen",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "spravne",
+     "answer_text": "Kamera v místnosti „Kaple“ jde o 2 min 43 s napřed oproti recepci",
+     "decisive": [
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Kaple“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Šatna sboru",
+       "status": "cited",
+       "title": "Záznam kamery – Kaple",
+       "where": "Šatna sboru – odkládací stolek u pravé stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Recepce pavilonu",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Recepce pavilonu – šuplíková skříňka u pravé stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Zvuková režie",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Zvuková režie – skříňka na nářadí u levé stěny"
+      }
+     ],
+     "key": "sync",
+     "name": "Jak jdou hodiny kamery proti recepci",
+     "state": "Správně doloženo",
+     "truth_text": "Kamera v místnosti „Kaple“ jde o 2 min 43 s napřed oproti recepci",
+     "why": "Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 21.52.12 a na recepci v 21.49.29, takže kamera jde o 2 min 43 s napřed."
+    }
+   ],
+   "evidence": [
+    "Duty register",
+    "Nurses’ station visitors’ book",
+    "Medical examiner’s report",
+    "Reception desk camera tape",
+    "Property recovery report",
+    "Camera tape · chapel",
+    "Operations meeting attendance sheet",
+    "Workshop log",
+    "Porter’s log · clock adjustment",
+    "Switchgear room log"
+   ],
+   "metres": 279.9829885002,
+   "mode": "night",
+   "run_id": "1796756671-52476",
+   "score": [
+    3,
+    3
+   ]
+  },
+  "N412-3XBEG-A": {
+   "code": "N412-3XBEG-A",
+   "dimensions": [
+    {
+     "answer": "p3",
+     "answer_text": "Karel Navrátil",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Kaple“: Ctibor Novotný byl napaden úderem tupým předmětem. Krevní znaky oběti: E · 14 · P. Dveře místnosti „Kaple“ byly podle služby zamčené a zá…",
+       "id": "ohledani",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Kaple – skříňka u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p3"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Karel Navrátil.",
+     "state": "Správně doloženo",
+     "truth_text": "Karel Navrátil",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "svitilna",
+     "answer_text": "těžká služební svítilna",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Kaple“ zajištěn těžká služební svítilna se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Kaple – stůl u pravé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "svitilna"
+     ],
+     "proves": "Tvé přílohy samy dokazují: těžká služební svítilna.",
+     "state": "Správně doloženo",
+     "truth_text": "těžká služební svítilna",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Patrol log",
+    "Duty register",
+    "Staff key case",
+    "Medical examiner’s report",
+    "Staff fingerprint cards · folder 1",
+    "Property recovery report",
+    "Workshop log",
+    "Staff fingerprint cards · folder 2",
+    "Stocktake sign-in sheet",
+    "Nurses’ station visitors’ book",
+    "Key issue register",
+    "Out-of-hours key issue · porter’s notebook",
+    "Key return slip",
+    "Morning meeting minutes"
+   ],
+   "metres": 314.362261946608,
+   "mode": "cold",
+   "run_id": "1796756506-38770",
+   "score": [
+    2,
+    2
+   ]
+  },
+  "N422-5QCP2-B": {
+   "code": "N422-5QCP2-B",
+   "dimensions": [
+    {
+     "answer": "p5",
+     "answer_text": "Blanka Pospíšilová",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Kaple“: Ctibor Novotný byl napaden úderem tupým předmětem. Krevní znaky oběti: A · 10 · S. Na rukávu oběti je i cizí krev – útočník se při zápase…",
+       "id": "ohledani",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Kaple – jednací stůl u levé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Kaple“, u okna. Lze odebrat vzorek.",
+       "id": "krev_utocnika",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Cizí kapky krve – u okna",
+       "where": "Kaple – u okna"
+      },
+      {
+       "excerpt": "Referenční karty: Lenka Doležalová: B · 12 · R; Vlasta Vrbová: E · 18 · Q; Drahomíra Sýkorová: E · 12 · T; Tomáš Hejduk: E · 10 · R.",
+       "id": "karty_krev1",
+       "room": "Notový archiv",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (1. složka)",
+       "where": "Notový archiv – zásuvková skříň u horní stěny"
+      },
+      {
+       "excerpt": "Referenční karty: Simona Jelínková: D · 12 · S; Kateřina Komárková: C · 16 · P; Blanka Pospíšilová: E · 18 · R; Bohdana Marešová: A · 16 · Q.",
+       "id": "karty_krev2",
+       "room": "Šatna sboru",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (2. složka)",
+       "where": "Šatna sboru – pracovní stůl u pravé stěny"
+      },
+      {
+       "excerpt": "Porada provozu od 21.17 do 22.05, místnost zamčena zevnitř. Přítomni: Vlasta Vrbová.",
+       "id": "alibi_krev",
+       "room": "Notový archiv",
+       "status": "cited",
+       "title": "Prezenční listina porady – samostatný list",
+       "where": "Notový archiv – zásuvková skříň u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p5"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Blanka Pospíšilová.",
+     "state": "Správně doloženo",
+     "truth_text": "Blanka Pospíšilová",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "hasak",
+     "answer_text": "hasák z dílny",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Kaple“ zajištěn hasák z dílny se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Kaple – skříňka u horní stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "hasak"
+     ],
+     "proves": "Tvé přílohy samy dokazují: hasák z dílny.",
+     "state": "Správně doloženo",
+     "truth_text": "hasák z dílny",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Ambulance trip sheet",
+    "Medical examiner’s report",
+    "Unidentified blood drops · by the window",
+    "Property recovery report",
+    "Switchboard call log",
+    "Nurses’ station visitors’ book",
+    "Duty register",
+    "Staff blood profiles · folder 2",
+    "Stocktake sign-in sheet",
+    "Staff blood profiles · folder 1",
+    "Operations meeting attendance sheet · separate sheet"
+   ],
+   "metres": 319.660125801282,
+   "mode": "night",
+   "run_id": "1796756674-44023",
+   "score": [
+    2,
+    2
+   ]
+  },
+  "N422-CDJVX-E": {
+   "code": "N422-CDJVX-E",
+   "dimensions": [
+    {
+     "answer": "p3",
+     "answer_text": "Jiří Nedvěd",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Oprava výtahu ve 3. patře od 21.44 do 22.26. Pracoval bez přestávky: Vít Hrubý. Kontrola mistra.",
+       "id": "alibi0",
+       "room": "Zvuková režie",
+       "status": "cited",
+       "title": "Dílenský deník",
+       "where": "Zvuková režie – ponk u horní stěny"
+      },
+      {
+       "excerpt": "Inventura ve skladu od 21.42 do 22.23, sklad uzamčen zvenku. Počítali: Lenka Machová.",
+       "id": "alibi1",
+       "room": "Zvuková režie",
+       "status": "cited",
+       "title": "Podpisový arch inventury",
+       "where": "Zvuková režie – ponk u pravé stěny"
+      },
+      {
+       "excerpt": "Od 21.52 do 22.33 ošetřeni na ošetřovně (řezná rána, převaz): Petr Urban, Alena Zemanová. Podpis lékařky.",
+       "id": "alibi2",
+       "room": "Šatna sboru",
+       "status": "cited",
+       "title": "Záznam ošetřovny",
+       "where": "Šatna sboru – odkládací stolek u spodní stěny"
+      },
+      {
+       "excerpt": "Výjezd mimo areál od 21.39 do 22.33. Posádka: Blanka Linhartová.",
+       "id": "alibi3",
+       "room": "Recepce pavilonu",
+       "status": "cited",
+       "title": "Jízdní výkaz sanitky",
+       "where": "Recepce pavilonu – předávací schránka u horní stěny"
+      },
+      {
+       "excerpt": "Linka 12 byla obsazena od 21.40 do 22.39. Hovor vedl: Vojtěch Šindelář. Telefonistka potvrzuje hlas podle jména.",
+       "id": "alibi4",
+       "room": "Recepce pavilonu",
+       "status": "cited",
+       "title": "Výpis hovorů ústředny",
+       "where": "Recepce pavilonu – psací stůl u pravé stěny"
+      },
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Zkušebna“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Šatna sboru",
+       "status": "cited",
+       "title": "Záznam kamery – Zkušebna",
+       "where": "Šatna sboru – skříňka se zásuvkami u horní stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Recepce pavilonu",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Recepce pavilonu – psací stůl u horní stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Notový archiv",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Notový archiv – psací stůl u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p3"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Jiří Nedvěd.",
+     "state": "Správně doloženo",
+     "truth_text": "Jiří Nedvěd",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "stojan",
+     "answer_text": "kovový stojan na infuze",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Zkušebna“ zajištěn kovový stojan na infuze se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Zkušebna",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Zkušebna – stůl u spodní stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "stojan"
+     ],
+     "proves": "Tvé přílohy samy dokazují: kovový stojan na infuze.",
+     "state": "Správně doloženo",
+     "truth_text": "kovový stojan na infuze",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "spravne",
+     "answer_text": "Kamera v místnosti „Zkušebna“ jde o 5 min 18 s napřed oproti recepci",
+     "decisive": [
+      {
+       "excerpt": "Videopásek z kamery v místnosti „Zkušebna“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+       "id": "zaznam_mista",
+       "room": "Šatna sboru",
+       "status": "cited",
+       "title": "Záznam kamery – Zkušebna",
+       "where": "Šatna sboru – skříňka se zásuvkami u horní stěny"
+      },
+      {
+       "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+       "id": "zaznam_recepce",
+       "room": "Recepce pavilonu",
+       "status": "cited",
+       "title": "Záznam kamery u pultu recepce",
+       "where": "Recepce pavilonu – psací stůl u horní stěny"
+      },
+      {
+       "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+       "id": "vypadky",
+       "room": "Notový archiv",
+       "status": "cited",
+       "title": "Provozní kniha rozvodny",
+       "where": "Notový archiv – psací stůl u levé stěny"
+      }
+     ],
+     "key": "sync",
+     "name": "Jak jdou hodiny kamery proti recepci",
+     "state": "Správně doloženo",
+     "truth_text": "Kamera v místnosti „Zkušebna“ jde o 5 min 18 s napřed oproti recepci",
+     "why": "Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 21.53.47 a na recepci v 21.48.29, takže kamera jde o 5 min 18 s napřed."
+    }
+   ],
+   "evidence": [
+    "Ambulance trip sheet",
+    "Medical examiner’s report",
+    "Switchgear room log",
+    "Reception desk camera tape",
+    "Duty register",
+    "Porter’s log · clock adjustment",
+    "Nurses’ station visitors’ book",
+    "Switchboard call log",
+    "Property recovery report",
+    "Workshop log",
+    "Camera tape · rehearsal room",
+    "Treatment record",
+    "Stocktake sign-in sheet"
+   ],
+   "metres": 343.581629665776,
+   "mode": "cold",
+   "run_id": "1796756507-17245",
+   "score": [
+    3,
+    3
+   ]
+  },
+  "N432-LXRBP-B": {
+   "code": "N432-LXRBP-B",
+   "dimensions": [
+    {
+     "answer": "p2",
+     "answer_text": "Martin Doležal",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Zvuková režie“: Věroslava Hájková byla napadena úderem tupým předmětem. Krevní znaky oběti: B · 17 · Q. Kolem těla je krve málo a na podlaze jsou…",
+       "id": "ohledani",
+       "room": "Zvuková režie",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Zvuková režie – stolek u levé stěny"
+      },
+      {
+       "excerpt": "Linka v místnosti „Kaple“: hovor oběti začal v 22.01 a v 22.03 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Recepce pavilonu",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Recepce pavilonu – šuplíková skříňka u levé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Kaple“, u skříně. Lze odebrat vzorek.",
+       "id": "krev_utocnika",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Cizí kapky krve – u skříně",
+       "where": "Kaple – u skříně"
+      },
+      {
+       "excerpt": "Referenční karty: Helena Charvátová: C · 18 · T; Renata Štěpánková: D · 15 · Q; Josef Matoušek: C · 15 · T; Lukáš Pokorný: D · 13 · P; Věra Kubátová: E · 13 · P; Vikto…",
+       "id": "karty_krev1",
+       "room": "Notový archiv",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (1. složka)",
+       "where": "Notový archiv – archivní stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Referenční karty: Blanka Kolářová: A · 14 · T; Martin Doležal: A · 14 · P; Drahomíra Šindelářová: C · 14 · Q; Dana Řezáčová: C · 10 · R; Igor Jelínek: D · 14 · T; Leoš…",
+       "id": "karty_krev2",
+       "room": "Šatna sboru",
+       "status": "cited",
+       "title": "Laboratorní karty – krevní znaky (2. složka)",
+       "where": "Šatna sboru – skříňka se zásuvkami u pravé stěny"
+      },
+      {
+       "excerpt": "Linka 12 byla obsazena od 21.46 do 22.33. Hovor vedla: Blanka Kolářová. Telefonistka potvrzuje hlas podle jména.",
+       "id": "alibi_krev",
+       "room": "Laboratoř",
+       "status": "cited",
+       "title": "Výpis hovorů ústředny – samostatný list",
+       "where": "Laboratoř – laboratorní linka u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p2"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Martin Doležal.",
+     "state": "Správně doloženo",
+     "truth_text": "Martin Doležal",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "stojan",
+     "answer_text": "kovový stojan na infuze",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Kaple“ zajištěn kovový stojan na infuze se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Kaple – jednací stůl u horní stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "stojan"
+     ],
+     "proves": "Tvé přílohy samy dokazují: kovový stojan na infuze.",
+     "state": "Správně doloženo",
+     "truth_text": "kovový stojan na infuze",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "X",
+     "answer_text": "Kaple",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Zvuková režie“: Věroslava Hájková byla napadena úderem tupým předmětem. Krevní znaky oběti: B · 17 · Q. Kolem těla je krve málo a na podlaze jsou…",
+       "id": "ohledani",
+       "room": "Zvuková režie",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Zvuková režie – stolek u levé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Kaple“, pod stolem u zdi. Lze odebrat vzorek.",
+       "id": "krev_obeti",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Krevní stopa na podlaze – pod stolem u zdi",
+       "where": "Kaple – pod stolem u zdi"
+      }
+     ],
+     "key": "place",
+     "name": "Kde k činu došlo",
+     "possible_ids": [
+      "X"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Kaple.",
+     "state": "Správně doloženo",
+     "truth_text": "Kaple",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "22.03 až 22.13",
+     "answer_text": "22.03 až 22.13",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Linka v místnosti „Kaple“: hovor oběti začal v 22.01 a v 22.03 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Recepce pavilonu",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Recepce pavilonu – šuplíková skříňka u levé stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "22.03 až 22.13"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 22.03 až 22.13.",
+     "state": "Správně doloženo",
+     "truth_text": "22.03 až 22.13",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Itemised record of the victim’s last call",
+    "Unidentified blood drops · beside the cabinet",
+    "Property recovery report",
+    "Ambulance trip sheet",
+    "Blood on the floor · under the table by the wall",
+    "Nurses’ station visitors’ book",
+    "Patrol log",
+    "Staff blood profiles · folder 1",
+    "Duty register",
+    "Medical examiner’s report",
+    "Switchboard call log · separate sheet",
+    "Workshop log",
+    "Staff blood profiles · folder 2"
+   ],
+   "metres": 469.833044891326,
+   "mode": "cold",
+   "run_id": "1796756540-37061",
+   "score": [
+    4,
+    4
+   ]
+  },
+  "N432-MQ8QV-C": {
+   "code": "N432-MQ8QV-C",
+   "dimensions": [
+    {
+     "answer": "p11",
+     "answer_text": "Dušan Štěpánek",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Zvuková režie“: Marcela Vondrová byla napadena úderem tupým předmětem. Krevní znaky oběti: B · 16 · R. Kolem těla je krve málo a na podlaze jsou…",
+       "id": "ohledani",
+       "room": "Zvuková režie",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Zvuková režie – skříňka na nářadí u horní stěny"
+      },
+      {
+       "excerpt": "Linka v místnosti „Kaple“: hovor oběti začal v 22.31 a v 22.33 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Šatna sboru",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Šatna sboru – pracovní stůl u spodní stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p11"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Dušan Štěpánek.",
+     "state": "Správně doloženo",
+     "truth_text": "Dušan Štěpánek",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "stojan",
+     "answer_text": "kovový stojan na infuze",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Kaple“ zajištěn kovový stojan na infuze se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Kaple – jednací stůl u pravé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "stojan"
+     ],
+     "proves": "Tvé přílohy samy dokazují: kovový stojan na infuze.",
+     "state": "Správně doloženo",
+     "truth_text": "kovový stojan na infuze",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "X",
+     "answer_text": "Kaple",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Zvuková režie“: Marcela Vondrová byla napadena úderem tupým předmětem. Krevní znaky oběti: B · 16 · R. Kolem těla je krve málo a na podlaze jsou…",
+       "id": "ohledani",
+       "room": "Zvuková režie",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Zvuková režie – skříňka na nářadí u horní stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Kaple“, u skříně. Lze odebrat vzorek.",
+       "id": "krev_obeti",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Krevní stopa na podlaze – u skříně",
+       "where": "Kaple – u skříně"
+      }
+     ],
+     "key": "place",
+     "name": "Kde k činu došlo",
+     "possible_ids": [
+      "X"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Kaple.",
+     "state": "Správně doloženo",
+     "truth_text": "Kaple",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "22.33 až 22.43",
+     "answer_text": "22.33 až 22.43",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Linka v místnosti „Kaple“: hovor oběti začal v 22.31 a v 22.33 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Šatna sboru",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Šatna sboru – pracovní stůl u spodní stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "22.33 až 22.43"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 22.33 až 22.43.",
+     "state": "Správně doloženo",
+     "truth_text": "22.33 až 22.43",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Ambulance trip sheet",
+    "Patrol log",
+    "Itemised record of the victim’s last call",
+    "Staff fingerprint cards · folder 1",
+    "Switchboard call log",
+    "Blood on the floor · beside the cabinet",
+    "Property recovery report",
+    "Staff key case",
+    "Duty register",
+    "Treatment record",
+    "Operations meeting attendance sheet",
+    "Stocktake sign-in sheet",
+    "Staff fingerprint cards · folder 2",
+    "Key issue register",
+    "Workshop log",
+    "Nurses’ station visitors’ book",
+    "Key return slip",
+    "Out-of-hours key issue · porter’s notebook",
+    "Morning meeting minutes",
+    "Medical examiner’s report"
+   ],
+   "metres": 342.040630087165,
+   "mode": "night",
+   "run_id": "1796756678-83353",
+   "score": [
+    4,
+    4
+   ]
+  },
+  "N442-VPARY-G": {
+   "code": "N442-VPARY-G",
+   "dimensions": [
+    {
+     "answer": "p9",
+     "answer_text": "Vlasta Musilová",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Kaple“ zajištěn hasák z dílny s vyraženým číslem 9 se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Kaple – stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Linka v místnosti „Kaple“: hovor oběti začal v 22.34 a v 22.36 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Šatna sboru",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Šatna sboru – pracovní stůl u horní stěny"
+      },
+      {
+       "excerpt": "Výdeje té noci (hasák z dílny): č. 9 – vydáno v 20.48 kódu K-69 – vráceno v 21.48; č. 9 – vydáno v 22.15 kódu K-53 – nevráceno; č. 11 – vydáno v 21.49 kódu K-32 – nevr…",
+       "id": "vydejka",
+       "room": "Notový archiv",
+       "status": "cited",
+       "title": "Výdejní kniha nářadí a svítilen",
+       "where": "Notový archiv – psací stůl u pravé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p9"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Vlasta Musilová.",
+     "state": "Správně doloženo",
+     "truth_text": "Vlasta Musilová",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "hasak",
+     "answer_text": "hasák z dílny",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Kaple“ zajištěn hasák z dílny s vyraženým číslem 9 se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Kaple – stůl u spodní stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "hasak"
+     ],
+     "proves": "Tvé přílohy samy dokazují: hasák z dílny.",
+     "state": "Správně doloženo",
+     "truth_text": "hasák z dílny",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "X",
+     "answer_text": "Kaple",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Notový archiv“: Ladislav Koubek byl napaden úderem tupým předmětem. Krevní znaky oběti: C · 14 · R. Kolem těla je krve málo a na podlaze jsou vle…",
+       "id": "ohledani",
+       "room": "Notový archiv",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Notový archiv – zásuvková skříň u spodní stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Kaple“, uprostřed místnosti. Lze odebrat vzorek.",
+       "id": "krev_obeti",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Krevní stopa na podlaze – uprostřed místnosti",
+       "where": "Kaple – uprostřed místnosti"
+      }
+     ],
+     "key": "place",
+     "name": "Kde k činu došlo",
+     "possible_ids": [
+      "X"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Kaple.",
+     "state": "Správně doloženo",
+     "truth_text": "Kaple",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "22.36 až 22.46",
+     "answer_text": "22.36 až 22.46",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Linka v místnosti „Kaple“: hovor oběti začal v 22.34 a v 22.36 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Šatna sboru",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Šatna sboru – pracovní stůl u horní stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "22.36 až 22.46"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 22.36 až 22.46.",
+     "state": "Správně doloženo",
+     "truth_text": "22.36 až 22.46",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Ambulance trip sheet",
+    "Patrol log",
+    "Duty register",
+    "Treatment record",
+    "Property recovery report",
+    "Departmental shift roster",
+    "Switchboard call log",
+    "Blood on the floor · in the middle of the room",
+    "Operations meeting attendance sheet",
+    "Night duty roster with staff codes",
+    "Nurses’ station visitors’ book",
+    "Corridor card-reader log",
+    "Operations meeting attendance sheet · whole shift",
+    "Medical examiner’s report",
+    "Itemised record of the victim’s last call",
+    "Tools and torches issue register",
+    "Staff code register",
+    "Stocktake sign-in sheet",
+    "Workshop log"
+   ],
+   "metres": 304.915882177844,
+   "mode": "cold",
+   "run_id": "1796756542-39853",
+   "score": [
+    4,
+    4
+   ]
+  },
+  "N442-V3C2T-D": {
+   "code": "N442-V3C2T-D",
+   "dimensions": [
+    {
+     "answer": "p15",
+     "answer_text": "Lenka Pešková",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Zkušebna“ zajištěn hasák z dílny s vyraženým číslem 7 se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Zkušebna",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Zkušebna – stůl u levé stěny"
+      },
+      {
+       "excerpt": "Linka v místnosti „Zkušebna“: hovor oběti začal v 22.28 a v 22.30 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Recepce pavilonu",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Recepce pavilonu – psací stůl u spodní stěny"
+      },
+      {
+       "excerpt": "Výdeje té noci (hasák z dílny): č. 7 – vydáno v 20.59 kódu K-52 – vráceno v 21.52; č. 7 – vydáno v 22.14 kódu K-33 – nevráceno; č. 10 – vydáno v 21.24 kódu K-15 – nevr…",
+       "id": "vydejka",
+       "room": "Notový archiv",
+       "status": "cited",
+       "title": "Výdejní kniha nářadí a svítilen",
+       "where": "Notový archiv – zásuvková skříň u levé stěny"
+      },
+      {
+       "excerpt": "Služební kódy pro výdej: K-42 Roman Bartoš, K-59 Bohdana Burešová, K-04 Monika Charvátová, K-35 Jiří Doležal, K-03 Gabriela Dvořáková, K-32 Naděžda Hejduková, K-15 Tom…",
+       "id": "kody",
+       "room": "Recepce pavilonu",
+       "status": "cited",
+       "title": "Seznam služebních kódů",
+       "where": "Recepce pavilonu – šuplíková skříňka u spodní stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p15"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Lenka Pešková.",
+     "state": "Správně doloženo",
+     "truth_text": "Lenka Pešková",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "hasak",
+     "answer_text": "hasák z dílny",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Zkušebna“ zajištěn hasák z dílny s vyraženým číslem 7 se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Zkušebna",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Zkušebna – stůl u levé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "hasak"
+     ],
+     "proves": "Tvé přílohy samy dokazují: hasák z dílny.",
+     "state": "Správně doloženo",
+     "truth_text": "hasák z dílny",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "O",
+     "answer_text": "Zkušebna",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Šatna sboru“: Bohuslav Tomek byl napaden úderem tupým předmětem. Krevní znaky oběti: E · 14 · T. Kolem těla je krve málo a na podlaze jsou vlečné…",
+       "id": "ohledani",
+       "room": "Šatna sboru",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Šatna sboru – skříňka se zásuvkami u levé stěny"
+      },
+      {
+       "excerpt": "Zaschlá krevní stopa v místnosti „Zkušebna“, pod stolem u zdi. Lze odebrat vzorek.",
+       "id": "krev_obeti",
+       "room": "Zkušebna",
+       "status": "cited",
+       "title": "Krevní stopa na podlaze – pod stolem u zdi",
+       "where": "Zkušebna – pod stolem u zdi"
+      }
+     ],
+     "key": "place",
+     "name": "Kde k činu došlo",
+     "possible_ids": [
+      "O"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Zkušebna.",
+     "state": "Správně doloženo",
+     "truth_text": "Zkušebna",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    },
+    {
+     "answer": "22.30 až 22.40",
+     "answer_text": "22.30 až 22.40",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Linka v místnosti „Zkušebna“: hovor oběti začal v 22.28 a v 22.30 byl přerušen uprostřed věty. Další spojení už nenásledovalo.",
+       "id": "hovor_obeti",
+       "room": "Recepce pavilonu",
+       "status": "cited",
+       "title": "Výpis posledního hovoru oběti",
+       "where": "Recepce pavilonu – psací stůl u spodní stěny"
+      }
+     ],
+     "key": "window",
+     "name": "Kdy se to stalo",
+     "possible_ids": [
+      "22.30 až 22.40"
+     ],
+     "proves": "Tvé přílohy samy dokazují: 22.30 až 22.40.",
+     "state": "Správně doloženo",
+     "truth_text": "22.30 až 22.40",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Itemised record of the victim’s last call",
+    "Operations meeting attendance sheet · whole shift",
+    "Departmental shift roster",
+    "Switchboard call log",
+    "Duty register",
+    "Property recovery report",
+    "Tools and torches issue register",
+    "Staff code register",
+    "Blood on the floor · under the table by the wall",
+    "Ambulance trip sheet",
+    "Medical examiner’s report",
+    "Stocktake sign-in sheet",
+    "Corridor card-reader log",
+    "Operations meeting attendance sheet",
+    "Nurses’ station visitors’ book",
+    "Patrol log",
+    "Stocktake sign-in sheet · whole shift",
+    "Treatment record",
+    "Workshop log"
+   ],
+   "metres": 502.696568628806,
+   "mode": "night",
+   "run_id": "1796756773-10276",
+   "score": [
+    4,
+    4
+   ]
+  }
+ },
+ "negative": {
+  "empty": {
+   "code": "N412-3XBEG-A",
+   "dimensions": [
+    {
+     "answer": "",
+     "answer_text": "—",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Kaple“: Ctibor Novotný byl napaden úderem tupým předmětem. Krevní znaky oběti: E · 14 · P. Dveře místnosti „Kaple“ byly podle služby zamčené a zá…",
+       "id": "ohledani",
+       "room": "Kaple",
+       "status": "found",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Kaple – skříňka u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5"
+     ],
+     "proves": "Tvé přílohy připouštějí: Drahomíra Jelínková, Viktor Mach, Ludmila Málková, Karel Navrátil, Otakar Trnka, Vít Říha.",
+     "state": "Bez odpovědi",
+     "truth_text": "Karel Navrátil",
+     "why": "Otázka zůstala bez odpovědi."
+    },
+    {
+     "answer": "",
+     "answer_text": "—",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Kaple“ zajištěn těžká služební svítilna se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Kaple",
+       "status": "found",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Kaple – stůl u pravé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "stojan",
+      "svitilna",
+      "svicen",
+      "hasak"
+     ],
+     "proves": "Tvé přílohy připouštějí: kovový stojan na infuze, těžká služební svítilna, mosazný svícen, hasák z dílny.",
+     "state": "Bez odpovědi",
+     "truth_text": "těžká služební svítilna",
+     "why": "Otázka zůstala bez odpovědi."
+    }
+   ],
+   "evidence": [
+    "Patrol log",
+    "Duty register",
+    "Staff key case",
+    "Medical examiner’s report",
+    "Staff fingerprint cards · folder 1",
+    "Property recovery report",
+    "Workshop log",
+    "Staff fingerprint cards · folder 2",
+    "Stocktake sign-in sheet",
+    "Nurses’ station visitors’ book",
+    "Key issue register",
+    "Out-of-hours key issue · porter’s notebook",
+    "Key return slip",
+    "Morning meeting minutes"
+   ],
+   "metres": 314.362261946608,
+   "mode": "cold",
+   "run_id": "1796756562-50223",
+   "score": [
+    0,
+    2
+   ]
+  },
+  "wrong": {
+   "code": "N412-3XBEG-A",
+   "dimensions": [
+    {
+     "answer": "p4",
+     "answer_text": "Otakar Trnka",
+     "counter_record": "predani",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Kaple“: Ctibor Novotný byl napaden úderem tupým předmětem. Krevní znaky oběti: E · 14 · P. Dveře místnosti „Kaple“ byly podle služby zamčené a zá…",
+       "id": "ohledani",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Kaple – skříňka u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p3"
+     ],
+     "proves": "Tvé přílohy samy dokazují: Karel Navrátil.",
+     "state": "Chybný závěr",
+     "truth_text": "Karel Navrátil",
+     "why": "Otisk na pouzdře patří Otakar Trnka (shodu ukáže porovnání s daktyloskopickou kartou). Dokládá kontakt s pouzdrem, ne čas. Z výdejky vyplývá, že Otakar Trnka měl stejný klíč už dřív (ten jsi k závěru přiložil/a). Pro držení v rozhodnou dobu je důležitý podklad „List o vrácení klíče“ – klíč se vrátil na tabuli dřív, než čin začal; ten jsi k závěru přiložil/a. V rozhodné době klíč držel Karel Navrátil – „Náhradní výdej klíče (sešit vrátnice)“; ten jsi k závěru přiložil/a."
+    },
+    {
+     "answer": "svitilna",
+     "answer_text": "těžká služební svítilna",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Kaple“ zajištěn těžká služební svítilna se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Kaple",
+       "status": "cited",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Kaple – stůl u pravé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "svitilna"
+     ],
+     "proves": "Tvé přílohy samy dokazují: těžká služební svítilna.",
+     "state": "Správně doloženo",
+     "truth_text": "těžká služební svítilna",
+     "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+    }
+   ],
+   "evidence": [
+    "Patrol log",
+    "Duty register",
+    "Staff key case",
+    "Medical examiner’s report",
+    "Staff fingerprint cards · folder 1",
+    "Property recovery report",
+    "Workshop log",
+    "Staff fingerprint cards · folder 2",
+    "Stocktake sign-in sheet",
+    "Nurses’ station visitors’ book",
+    "Key issue register",
+    "Out-of-hours key issue · porter’s notebook",
+    "Key return slip",
+    "Morning meeting minutes"
+   ],
+   "metres": 314.362261946608,
+   "mode": "cold",
+   "run_id": "1796756562-41911",
+   "score": [
+    1,
+    2
+   ]
+  },
+  "weak": {
+   "code": "N412-3XBEG-A",
+   "dimensions": [
+    {
+     "answer": "p3",
+     "answer_text": "Karel Navrátil",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "Ohledání v místnosti „Kaple“: Ctibor Novotný byl napaden úderem tupým předmětem. Krevní znaky oběti: E · 14 · P. Dveře místnosti „Kaple“ byly podle služby zamčené a zá…",
+       "id": "ohledani",
+       "room": "Kaple",
+       "status": "found",
+       "title": "Lékařská zpráva a ohledání",
+       "where": "Kaple – skříňka u levé stěny"
+      }
+     ],
+     "key": "who",
+     "name": "Koho obviňuješ",
+     "possible_ids": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5"
+     ],
+     "proves": "Tvé přílohy připouštějí: Drahomíra Jelínková, Viktor Mach, Ludmila Málková, Karel Navrátil, Otakar Trnka, Vít Říha.",
+     "state": "Správně, chybí opora",
+     "truth_text": "Karel Navrátil",
+     "why": "Správný tip, ale přiložené podklady nevylučují 5 dalších jmen. Chybělo: „Lékařská zpráva a ohledání“ (nalezeno, nepřiloženo)."
+    },
+    {
+     "answer": "svitilna",
+     "answer_text": "těžká služební svítilna",
+     "counter_record": "",
+     "decisive": [
+      {
+       "excerpt": "V místnosti „Kaple“ zajištěn těžká služební svítilna se stopami krve oběti. Podle tvaru rány jde o předmět činu.",
+       "id": "predmet",
+       "room": "Kaple",
+       "status": "found",
+       "title": "Protokol o zajištění předmětu",
+       "where": "Kaple – stůl u pravé stěny"
+      }
+     ],
+     "key": "item",
+     "name": "Čím",
+     "possible_ids": [
+      "stojan",
+      "svitilna",
+      "svicen",
+      "hasak"
+     ],
+     "proves": "Tvé přílohy připouštějí: kovový stojan na infuze, těžká služební svítilna, mosazný svícen, hasák z dílny.",
+     "state": "Správně, chybí opora",
+     "truth_text": "těžká služební svítilna",
+     "why": "Odpověď sedí, ale přiložené podklady ji samy neprokazují. Chybělo: „Protokol o zajištění předmětu“ (nalezeno, nepřiloženo)."
+    }
+   ],
+   "evidence": [
+    "Patrol log",
+    "Duty register",
+    "Staff key case",
+    "Medical examiner’s report",
+    "Staff fingerprint cards · folder 1",
+    "Property recovery report",
+    "Workshop log",
+    "Staff fingerprint cards · folder 2",
+    "Stocktake sign-in sheet",
+    "Nurses’ station visitors’ book",
+    "Key issue register",
+    "Out-of-hours key issue · porter’s notebook",
+    "Key return slip",
+    "Morning meeting minutes"
+   ],
+   "metres": 314.362261946608,
+   "mode": "cold",
+   "run_id": "1796756593-18857",
+   "score": [
+    0,
+    2
+   ]
+  }
+ },
+ "frame_medians": {
+  "before": [
+   6.961,
+   7.255,
+   7.384,
+   94.3,
+   14.135,
+   27.075
+  ],
+  "after": [
+   6.963,
+   7.261,
+   7.415,
+   91.689,
+   11.156,
+   24.897
+  ]
+ }
+}

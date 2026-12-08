@@ -9,6 +9,12 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+## 2026-12-08 · Ověřené Windows sestavení 0.13.3-dev
+
+Původní nemocnice sv. Anny zůstává první adresou. V kapli, třídírně a kině jsou zásadní opravy otvorů ve stěnách, průchodů dveří a vybavení pracovišť. Ve služebně mají okna hloubku zdi, výdej otevírá nabídku vybavení a metadata archivu se vejdou na levou stránku. Čtyři adresy, čtyři obtížnosti a oba režimy daly 32 dokončených spisů. U všech 101 požadovaných odpovědí stačily získané přílohy k doložení závěru. Všech 32 výsledků se znovu otevřelo v archivu.
+
+[Stáhnout hru](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.3-dev/Odlozene-spisy-0.13.3-dev-Windows.zip) · [Přejímka a známé nedostatky](../technika/prejimka-v0-13-3.md) · [65 srovnání a čtyři videa](../../docs/atlas-0.13.3/README.md)
+
 ## 2026-12-08 · Kaple, třídírna, kino a obrazový atlas 0.13.2-dev
 
 Plocha původní nemocnice měří 1 009,5 m². Kaple má 1 048,1 m², třídírna 1 055,4 m² a kino 1 084,0 m². Každá adresa má vlastní vstup a jiné návaznosti vedlejších místností. Hráč projde od plánovací tabule až ke konkrétní listině v hlavním prostoru a může odtud pokračovat do zbytku případu. Světlo používá nemocniční zářivky a baterku. Povrchy zahrnují skenované kamenné zdivo, cihly, dub, beton, kov a textil.

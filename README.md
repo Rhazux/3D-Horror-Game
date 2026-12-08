@@ -4,18 +4,17 @@
 
 Český detektivní horor z pohledu první osoby. Převezmeš odložený spis nevyřešené vraždy, vstoupíš do opuštěné nemocnice sv. Anny a z dokumentů, fotografií, záznamů, vzorků a výslechů zjistíš, kdo to byl, kde, kdy a proč. Každý spis je jiný: hra si případ sama sestaví, ověří, že má jediné řešení, a postaví pro něj budovu. Vše, co najdeš, se zapisuje do koženého vyšetřovacího deníku.
 
-## Aktuální vývojové sestavení 0.13.2-dev
+## Aktuální vývojové sestavení 0.13.3-dev
 
-[Stáhnout hru pro Windows](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.2-dev/Odlozene-spisy-0.13.2-dev-Windows.zip) · [Stáhnout obrazový atlas a přehled změn](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.2-dev/Odlozene-spisy-0.13.2-dev-Obrazovy-atlas.zip)
+[Stáhnout hru pro Windows](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.3-dev/Odlozene-spisy-0.13.3-dev-Windows.zip) · [Stáhnout obrazový atlas pro prohlížení offline](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.3-dev/Odlozene-spisy-0.13.3-dev-Obrazovy-atlas.zip)
 
-Rozbal herní ZIP a spusť `Odlozene-spisy.exe`. Začneš v okresní služebně. Mezerníkem otevři tabuli a vyber nemocnici, kapli, třídírnu nebo kino.
+Rozbal herní ZIP a spusť `Odlozene-spisy.exe`. Začneš v okresní služebně. Mezerníkem otevři tabuli a vyber adresu. První výjezd využívá původní nemocnici sv. Anny s kostkovanou recepcí, chodbou A a pokojem 104.
 
-| St. Anne’s Hospital | Blackthorn Chapel | North Quay Sorting Office | Greywick Picture House |
+| Nemocnice sv. Anny | Blackthorn Chapel | North Quay Sorting Office | Greywick Picture House |
 | --- | --- | --- | --- |
-| ![Recepce](docs/atlas-0.13.2/01-nemocnice/01.jpg) | ![Loď kaple](docs/atlas-0.13.2/02-kaple/02.jpg) | ![Přihrádky](docs/atlas-0.13.2/03-tridirna/02.jpg) | ![Hlediště](docs/atlas-0.13.2/04-kino/01.jpg) |
-| 1 009,5 m² · 15 prostorů | 1 048,1 m² · 15 prostorů | 1 055,4 m² · 15 prostorů | 1 084,0 m² · 16 prostorů |
+| ![Recepce](docs/atlas-0.13.3/01-nemocnice/01.jpg) | ![Loď kaple](docs/atlas-0.13.3/02-kaple/02.jpg) | ![Třídírna](docs/atlas-0.13.3/03-tridirna/02.jpg) | ![Hlediště](docs/atlas-0.13.3/04-kino/01.jpg) |
 
-Obrazový ZIP obsahuje offline galerii `ATLAS.html`, deset pohledů z každé adresy, deset ze služebny, patnáct obrazovek rozhraní a čtyři souvislá videa s původním zvukem. [Souhrn změn](docs/atlas-0.13.2/SOUHRN.md) · [Kódy případů a výsledky 32 kontrol výjezdu a archivu](docs/atlas-0.13.2/PROTOKOL.txt) · [Deník vývoje](wiki/vyvoj/denik-vyvoje.md)
+Čtyři adresy, čtyři obtížnosti a oba režimy daly 32 dokončených spisů. U všech 101 požadovaných odpovědí stačily získané přílohy k doložení závěru. Všech 32 výsledků se znovu otevřelo v archivu. [Protokol a výkon](docs/atlas-0.13.3/KONTROLY.md) · [Galerie a čtyři souvislé záznamy](docs/atlas-0.13.3/README.md) · [Vývojový deník](wiki/vyvoj/denik-vyvoje.md) · [Předchozí atlas 0.13.2](docs/atlas-0.13.2/ATLAS.html)
 
 ## Rozcestník
 

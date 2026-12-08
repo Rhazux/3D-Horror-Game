@@ -4,6 +4,8 @@
 
 Český detektivní horor z pohledu první osoby. Převezmeš odložený spis nevyřešené vraždy, vstoupíš do opuštěné nemocnice sv. Anny a z dokumentů, fotografií, záznamů, vzorků a výslechů zjistíš, kdo to byl, kde, kdy a proč. Každý spis je jiný: hra si případ sama sestaví, ověří, že má jediné řešení, a postaví pro něj budovu. Vše, co najdeš, se zapisuje do koženého vyšetřovacího deníku.
 
+Ve vývojovém sestavení 0.13.1-dev začínáš ve služebně. Mezerník otevře plánovací tabuli. [Záznam ze samostatného Windows sestavení od služebny k důkazu v chodbě A](docs/images/puvodni-nemocnice/Sluzebna-recepce-chodba-A.mp4).
+
 ![Výjezd na recepci původní nemocnice](docs/images/puvodni-nemocnice/reception.jpg)
 
 [Editor Godotu, chodba A a prohlídka důkazu ve vývojovém sestavení](wiki/vyvoj/denik-vyvoje.md).

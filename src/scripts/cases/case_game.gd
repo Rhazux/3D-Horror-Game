@@ -8,6 +8,8 @@ const CaseFileScript := preload("res://scripts/cases/case_file.gd")
 const Desk := preload("res://scripts/cases/case_journal.gd")
 const NG := preload("res://scripts/cases/nc_generator.gd")
 
+const NightCircuit = preload("res://scripts/cases/night_circuit.gd")
+var circuit: NightCircuit
 var level: CaseLevel
 var player: Player
 var hud: HUD
@@ -62,7 +64,7 @@ func _ready() -> void:
 	CaseSession.pending_save = {}
 	CaseSession.pending_case = {}
 	if file.c.is_empty():
-		GameState.change_scene("res://scenes/main_menu.tscn")
+		GameState.change_scene("res://scenes/records_office.tscn")
 		return
 	if file.run_id == "":
 		# nový pokus; starší uložená hra bez čísla pokusu navazuje na svůj archivní záznam
@@ -98,6 +100,12 @@ func _ready() -> void:
 			if level.doors.has(dn) and not level.doors[dn].locked:
 				var ang: Variant = file.door_open[dn]
 				level.doors[dn].restore_open(float(ang) if (ang is float or ang is int) else 0.0)
+	if file.c.get("field_mode","cold") == "night":
+		circuit = NightCircuit.new()
+		circuit.install(level,file.instrument_power)
+		circuit.switched.connect(func(value: bool):
+			file.instrument_power = value
+			_autosave())
 	_exit_point()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
@@ -479,7 +487,7 @@ func _on_result_action(act: String) -> void:
 	GameState.reading_case = false
 	if act == "novy":
 		CaseMenu.open_new_on_menu = true
-	GameState.change_scene("res://scenes/main_menu.tscn")
+	GameState.change_scene("res://scenes/records_office.tscn")
 
 
 # ------------------------------------------------------------ interakce se stopami
@@ -496,6 +504,9 @@ func _on_used(id: String) -> void:
 	var node = level.evidence_nodes[id]
 	match String(e["kind"]):
 		"terminal":
+			if circuit and not circuit.instrument_power:
+				GameState.show_message(tr("mode.no_power").format({"branch":circuit.labels[1]}),6.0)
+				return
 			GameState.play_2d("keypad_beep", -15.0)
 			_open("terminal")
 		"phone":
@@ -770,7 +781,7 @@ func _shelve() -> void:
 	_autosave()
 	report["shelved"] = CaseSession.archive_put(file.to_dict(), "rozpracovaný")
 	if leave_scene:
-		GameState.change_scene("res://scenes/main_menu.tscn")
+		GameState.change_scene("res://scenes/records_office.tscn")
 
 
 func _finished(action: String) -> void:
@@ -780,6 +791,6 @@ func _finished(action: String) -> void:
 	match action:
 		"novy":
 			CaseMenu.open_new_on_menu = true
-			GameState.change_scene("res://scenes/main_menu.tscn")
+			GameState.change_scene("res://scenes/records_office.tscn")
 		_:
-			GameState.change_scene("res://scenes/main_menu.tscn")
+			GameState.change_scene("res://scenes/records_office.tscn")

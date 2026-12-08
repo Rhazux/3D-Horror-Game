@@ -9,6 +9,14 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+## 2026-12-08 · Ověřený start Windows a průchod ze služebny
+
+Vývojové sestavení 0.13.1-dev startuje v okresní spisovně. Mezerník otevírá tabuli se čtyřmi adresami, J příručku a Esc kancelářskou nabídku. V nočním režimu napájí volič u vstupu buď orientační osvětlení, nebo terminál. Stav voliče má vlastní pole v uloženém spisu. Pro výjezd do nemocnice obě volby používají původní 3D nemocnici.
+
+První testovací export při otevření okna zobrazil černou plochu. Skript kanceláře při načítání závisel na ověřovacím skriptu s neplatným typovým výrazem. Běžné spuštění nyní načítá pouze služebnu. Ověřovací ovladač se načte výslovným argumentem na odděleném profilu. Opravené Windows EXE spuštěné bez argumentů vykreslilo služebnu na RTX 4060 Laptop přes Vulkan. Automatizovaný průchod v exportu otevřel na vozíku v chodbě A dokument případu N112-FRG3P-A. Záznam obsahuje 756 po sobě jdoucích snímků při 30 snímcích za sekundu a zvuk hry.
+
+[Spuštěné Windows EXE](../../docs/images/puvodni-nemocnice/Opravena-sluzebna.jpg) · [Nepřerušené video ze sestavení](../../docs/images/puvodni-nemocnice/Sluzebna-recepce-chodba-A.mp4)
+
 ## 2026-12-08 · Z tabule do původní nemocnice
 
 V Godotu 4.7.2 prošel případ `N112-SQB88-A` z výběru adresy přes recepci do chodby A. Test vedl hráče běžnými pohybovými akcemi kolem dřevěného pultu, zamířil na dokument na vozíku a otevřel jej akcí interakce. Nález `soupis` se zapsal do spisu. Druhý případ `N112-DSCZR-A` stejnou cestou zaregistroval jiný důkaz. První běh vykreslovala RTX 4060 Laptop, druhý běžel bez vykreslování. Ověření Windows exportu zůstává samostatným krokem.

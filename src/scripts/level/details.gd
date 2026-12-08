@@ -55,7 +55,9 @@ func run(room_ids: Array) -> void:
 		if not rooms_override.is_empty() and DECOR.has(id):
 			_room_decor(id, r)
 		_ceiling(id, r, corridor)
-	_floor_clutter()
+	# These coordinates belong to the historical hospital. Other addresses place their own clutter.
+	if rooms_override.is_empty():
+		_floor_clutter()
 
 
 # ------------------------------------------------------------------ obsazený prostor

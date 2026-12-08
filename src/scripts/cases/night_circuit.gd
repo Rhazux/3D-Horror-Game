@@ -43,6 +43,8 @@ func install(level: CaseLevel, saved: bool) -> void:
 	for fraction in [-.24, .24]:
 		var point: Vector2 = centre + longest * fraction
 		var place := Vector3(point.x,2.7,point.y)
+		if level.public_hall:
+			place = level.public_hall.to_global(Vector3(.85,3.05,7.8+fraction*18.0))
 		Geo.box(level,Vector3(.42,.09,.19),place+Vector3.UP*.10,Mats.metal_green())
 		lamps.append(Geo.omni(level,place,Color("#d7ca9b"),1.8,6,false))
 	apply_power(saved)

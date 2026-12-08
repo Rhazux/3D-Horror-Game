@@ -9,6 +9,14 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+## 2026-12-08 · Kaple, třídírna, kino a obrazový atlas 0.13.2-dev
+
+Plocha původní nemocnice měří 1 009,5 m². Kaple má 1 048,1 m², třídírna 1 055,4 m² a kino 1 084,0 m². Každá adresa má vlastní vstup a jiné návaznosti vedlejších místností. Hráč projde od plánovací tabule až ke konkrétní listině v hlavním prostoru a může odtud pokračovat do zbytku případu. Světlo používá nemocniční zářivky a baterku. Povrchy zahrnují skenované kamenné zdivo, cihly, dub, beton, kov a textil.
+
+Při testu se upravilo umístění přepážky a zaměstnaneckých skříněk třídírny. Dekorace určené souřadnicemi původní nemocnice se už nevkládají do jiných budov. Měření šířky textu při prvním otevření příručky opravilo nečitelný panel. Na testované obrazovce má nyní 530 × 259 px.
+
+[Obrazový atlas a souhrn](../../docs/atlas-0.13.2/SOUHRN.md) · [65 fotografií a čtyři videa v ZIPu](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.2-dev/Odlozene-spisy-0.13.2-dev-Obrazovy-atlas.zip) · [Přesné výsledky a kontrolní součet Windows ZIPu](../../docs/atlas-0.13.2/PROTOKOL.txt)
+
 ## 2026-12-08 · Smaltované tabulky vedle nemocničních dveří
 
 Dvanáct hlavních místností původní nemocnice má český název na bílém smaltovaném plechu v černě lakovaném rámečku. Tabulka měří 32 × 11,5 cm a její střed je ve výšce 1,55 m. Černá obruba je široká 5 mm. U dveří do chodby A se orientace změnila z nápisů v nadpraží na malé boční tabulky. Pult recepce a vývěsky na stěnách si zachovaly vlastní označení.

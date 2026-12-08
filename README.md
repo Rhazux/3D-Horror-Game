@@ -4,15 +4,18 @@
 
 Český detektivní horor z pohledu první osoby. Převezmeš odložený spis nevyřešené vraždy, vstoupíš do opuštěné nemocnice sv. Anny a z dokumentů, fotografií, záznamů, vzorků a výslechů zjistíš, kdo to byl, kde, kdy a proč. Každý spis je jiný: hra si případ sama sestaví, ověří, že má jediné řešení, a postaví pro něj budovu. Vše, co najdeš, se zapisuje do koženého vyšetřovacího deníku.
 
-[Stáhnout vývojové sestavení 0.13.1-dev pro Windows](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.1-dev/Odlozene-spisy-0.13.1-dev-Windows.zip). Po rozbalení spusť `Odlozene-spisy.exe`.
+## Aktuální vývojové sestavení 0.13.2-dev
 
-Ve vývojovém sestavení 0.13.1-dev začínáš ve služebně. Mezerník otevře plánovací tabuli. [Záznam ze samostatného Windows sestavení od služebny k důkazu v chodbě A](docs/images/puvodni-nemocnice/Sluzebna-recepce-chodba-A.mp4).
+[Stáhnout hru pro Windows](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.2-dev/Odlozene-spisy-0.13.2-dev-Windows.zip) · [Stáhnout obrazový atlas a přehled změn](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.2-dev/Odlozene-spisy-0.13.2-dev-Obrazovy-atlas.zip)
 
-![Výjezd na recepci původní nemocnice](docs/images/puvodni-nemocnice/reception.jpg)
+Rozbal herní ZIP a spusť `Odlozene-spisy.exe`. Začneš v okresní služebně. Mezerníkem otevři tabuli a vyber nemocnici, kapli, třídírnu nebo kino.
 
-[Boční smaltovaná tabulka pokoje 104 z pohledu hráče](docs/images/puvodni-nemocnice/pokoj-104-detail.jpg).
+| St. Anne’s Hospital | Blackthorn Chapel | North Quay Sorting Office | Greywick Picture House |
+| --- | --- | --- | --- |
+| ![Recepce](docs/atlas-0.13.2/01-nemocnice/01.jpg) | ![Loď kaple](docs/atlas-0.13.2/02-kaple/02.jpg) | ![Přihrádky](docs/atlas-0.13.2/03-tridirna/02.jpg) | ![Hlediště](docs/atlas-0.13.2/04-kino/01.jpg) |
+| 1 009,5 m² · 15 prostorů | 1 048,1 m² · 15 prostorů | 1 055,4 m² · 15 prostorů | 1 084,0 m² · 16 prostorů |
 
-[Editor Godotu, chodba A a prohlídka důkazu ve vývojovém sestavení](wiki/vyvoj/denik-vyvoje.md).
+Obrazový ZIP obsahuje offline galerii `ATLAS.html`, deset pohledů z každé adresy, deset ze služebny, patnáct obrazovek rozhraní a čtyři souvislá videa s původním zvukem. [Souhrn změn](docs/atlas-0.13.2/SOUHRN.md) · [Kódy případů a výsledky 32 kontrol výjezdu a archivu](docs/atlas-0.13.2/PROTOKOL.txt) · [Deník vývoje](wiki/vyvoj/denik-vyvoje.md)
 
 ## Rozcestník
 
@@ -49,7 +52,7 @@ Ve vývojovém sestavení 0.13.1-dev začínáš ve služebně. Mezerník otevř
 | Žánr | Detektivní horor z pohledu první osoby |
 | Počet hráčů | Jeden hráč |
 | Cílová platforma | PC – Windows |
-| Stav projektu | 0.13-beta |
+| Stav projektu | 0.13.2-dev |
 | Licence | MIT |
 
 ## Popis hry
@@ -162,7 +165,7 @@ Podrobná znalostní báze o tom, jak je hra postavená (generátor, mapa, dení
 ## Autoři a zdroje
 
 - **Autor:** Daniel Verner
-- **3D modely, textury, zvuky, hudba a grafika rozhraní:** vlastní tvorba (generováno skripty v `assets-raw/`), bez cizích assetů.
+- Modely, původní procedurální materiály, zvuk, hudba a rozhraní patří projektu. Nové interiéry používají také devět sad povrchů Poly Haven s licencí CC0. [Zdroje a licence](docs/distribution/THIRD_PARTY.txt).
 - Liberation Sans (Regular, Bold) a Liberation Mono (Regular), verze 2.1.5. © 2010 Google Corporation, © 2012 Red Hat, Inc. [SIL Open Font License 1.1](https://github.com/liberationfonts/liberation-fonts/blob/main/LICENSE)
 - Liberation Sans Narrow Bold, verze 1.07.5. © 2010 Oracle and/or its affiliates. [Liberation Fonts License pro větev 1.x](https://github.com/liberationfonts/liberation-1.7-fonts/blob/master/License.txt)
 - Anton (Vernon Adams), Crimson Text (Sebastian Kosch) – [SIL Open Font License 1.1](src/assets/fonts/licence/)

@@ -98,7 +98,7 @@ func _ready() -> void:
 	flashlight.light_size = 0.04       # malá žárovka = jemně změkčené okraje stínů
 	flashlight.light_projector = load("res://assets/textures/flashlight_cookie.png")
 	flashlight.light_volumetric_fog_energy = 1.4
-	flashlight.light_specular = 0.6
+	flashlight.light_specular = 0.30
 	_flash_pivot.add_child(flashlight)
 
 	bounce = OmniLight3D.new()
@@ -344,8 +344,8 @@ func _process(delta: float) -> void:
 			var n: Vector3 = hit["normal"]
 			bounce.global_position = bounce.global_position.lerp(p + n * 0.4, clampf(delta * 10.0, 0, 1))
 			var dist := from.distance_to(p)
-			bounce.light_energy = lerpf(0.3, 0.06, clampf(dist / 12.0, 0, 1)) * (0.45 if GameState.gi else 1.0)  # se SDFGI se odraz baterky počítá sám
-			var k := lerpf(0.16, 1.0, smoothstep(0.35, 3.2, dist))
+			bounce.light_energy = lerpf(0.12, 0.06, clampf(dist / 12.0, 0, 1)) * (0.45 if GameState.gi else 1.0)  # se SDFGI se odraz baterky počítá sám
+			var k := lerpf(0.040, 1.0, smoothstep(0.45, 4.0, dist))
 			_flash_k = lerpf(_flash_k, k, clampf(delta * 8.0, 0, 1))
 		else:
 			bounce.light_energy = 0.0

@@ -95,7 +95,7 @@ func build(address: String) -> void:
 	Geo.box(bench,Vector3(.56,.045,.58),Vector3(.88,.85,0),Finish.surface("oak_wood_planks",1.8))
 	Geo.box(bench,Vector3(.045,.83,.045),Vector3(1.08,.416,.20),Mats.dark_metal())
 	Geo.collider(bench,Vector3(.56,.86,.54),Vector3(.88,.43,0))
-	file_point = to_local(bench.to_global(Vector3(.85,.879,.035)))
+	file_point = to_local(bench.to_global(Vector3(.88,.873,0)))
 
 func public_room(point: Vector3) -> String:
 	return wing.room_at(wing.to_local(point))

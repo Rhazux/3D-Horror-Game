@@ -35,6 +35,7 @@ var opened_doors := {}
 var door_open := {}               # dn -> true: dveře otevřené v okamžiku uložení
 var map_revision := ""
 var instrument_power := false
+var held_tool := ""
 var player_pos := Vector3.ZERO
 var player_yaw := 0.0
 var play_time := 0.0
@@ -567,6 +568,30 @@ var _decisive_cache := {}
 
 
 ## Podklady, bez kterých by šla odpověď na otázku i zpochybnit (z celé sady stop).
+## Reduce one particular set of exhibits until removing any further record
+## would make this answer ambiguous. Several different sets can prove it.
+func sufficient_exhibits(records: Array, dim: int, answer: String) -> Array:
+	var keep:=records.duplicate()
+	for e: Dictionary in records:
+		if e.kind=="intro":continue
+		var rest:=keep.filter(func(item):return item.id!=e.id)
+		if _unique_dim(gen().solve(c,rest),dim,answer):keep=rest
+	return keep.map(func(item):return item.id)
+
+func read_record_reason(pid: String) -> Array:
+	var known:=known_for_solver().filter(func(e):return not unread.has(e.id))
+	if not is_new() or not has("soupis") or unread.has("soupis"):return []
+	var eligible:=func(records: Array) -> bool:
+		for option: Array in gen().solve(c,records):
+			if option[0] in [pid,NG.UNKNOWN]:return true
+		return false
+	if eligible.call(known):return []
+	var keep:=known.duplicate()
+	for e: Dictionary in known:
+		var rest:=keep.filter(func(item):return item.id!=e.id)
+		if not eligible.call(rest):keep=rest
+	return keep.map(func(item):return item.id)
+
 func decisive(i: int) -> Array:
 	if _decisive_cache.has(i):
 		return _decisive_cache[i]
@@ -848,8 +873,9 @@ func grade() -> Dictionary:
 				"state": gs["state"], "why": gs["why"], "decisive": gs["decisive"]})
 			continue
 		var dec := []
-		for id: String in decisive(i):
-			var e := ev(id)
+		var exhibits:Array=sufficient_exhibits(attached,i,ans) if ans==truth[i] and _unique_dim(sols,i,ans) else sufficient_exhibits(_all_clues(),i,truth[i])
+		for id: String in exhibits:
+			var e := display_ev(id)
 			if e["kind"] == "intro":
 				continue   # úvodní spis je přiložený vždy
 			dec.append({"id": id, "title": e["title"], "room": room_name(e["room"]), "where": e.get("spot_label", room_name(e["room"])),
@@ -949,7 +975,7 @@ func to_dict() -> Dictionary:
 	return {"schema": SCHEMA, "case": c, "found": found, "found_info": found_info, "unread": unread, "analysed": analysed,
 		"lab_log": lab_log, "heard": heard, "asked": asked, "links": links, "notes": notes, "hints_used": hints_used,
 		"attempts": attempts, "solved": solved, "played_events": played_events, "opened_doors": opened_doors, "door_open": door_open,
-		"map_revision": map_revision, "instrument_power": instrument_power, "player": [player_pos.x, player_pos.y, player_pos.z, player_yaw], "play_time": play_time, "last_room": last_room, "marks": marks,
+		"map_revision": map_revision, "held_tool":held_tool, "instrument_power": instrument_power, "player": [player_pos.x, player_pos.y, player_pos.z, player_yaw], "play_time": play_time, "last_room": last_room, "marks": marks,
 		"draft": draft, "result": result, "run_id": run_id, "pins": pins, "lab_results": lab_results, "processed": processed,
 		"timeline_notes": timeline_notes, "seen": seen, "intro_seen": intro_seen,
 		"inventory": GameState.inventory, "saved_at": Time.get_datetime_string_from_system(false, true)}
@@ -974,6 +1000,7 @@ static func from_dict(d: Dictionary):
 	f.door_open = d.get("door_open", {})
 	var p: Array = d.get("player", [0, 0, 0, 0])
 	f.map_revision = str(d.get("map_revision",""))
+	f.held_tool = str(d.get("held_tool",""))
 	f.instrument_power = d.get("instrument_power",false)
 	f.player_pos = Vector3(p[0], p[1], p[2])
 	f.player_yaw = float(p[3])

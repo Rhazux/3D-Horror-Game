@@ -4,6 +4,10 @@ extends CaseLevel
 ## passage through reception into corridor A at (6, 4).
 const WARDS := {"V":"lobby","R":"corrA","O":"exam","S":"nurse","L":"or","A":"records","T":"storage","X":"r104"}
 
+class PlateTranslation extends StaticBody3D:
+	func get_prompt() -> String:return tr("Room 104")
+	func interact(_actor: Node) -> void:GameState.show_message(tr("Room 104"),2.0)
+
 var corridor_record := ""
 
 func build_async(progress: Callable, _preview: bool = false) -> void:
@@ -30,6 +34,18 @@ func build_async(progress: Callable, _preview: bool = false) -> void:
 					body.set_collision_layer_value(2,false)
 				break
 			cursor=cursor.get_parent()
+	var enamel:=find_child("RoomPlate_POKOJ 104",true,false) as Node3D
+	if enamel:
+		var reading:=PlateTranslation.new()
+		reading.collision_layer=2
+		reading.collision_mask=0
+		enamel.add_child(reading)
+		var hit:=CollisionShape3D.new()
+		var shape:=BoxShape3D.new()
+		shape.size=Vector3(.32,.115,.025)
+		hit.shape=shape
+		hit.position.z=.013
+		reading.add_child(hit)
 	exit_door.slam_shut()
 	var exit_anchor:=Marker3D.new()
 	exit_anchor.name="VchodZvenku"
@@ -79,7 +95,9 @@ func build_async(progress: Callable, _preview: bool = false) -> void:
 func _spot_surface(e:Dictionary) -> Dictionary:
 	if e.id==corridor_record:
 		e.field_location="hospital.trolley"
-		return {"pos":Vector3(6.68,.874,-7.60),"rot":-72.0}
+		# The corridor gurney is at 7.5 - WB - .34. Its central mattress
+		# panel has a measured flat top at local y=.801.
+		return {"pos":Vector3(7.5-WB-.34-.11,.8015,-7.61),"rot":0.0,"model":"gurney"}
 	var surface:=take_surface(e.room)
 	var rect:Rect2=room_rects[e.room]
 	var at:Vector3=surface.pos

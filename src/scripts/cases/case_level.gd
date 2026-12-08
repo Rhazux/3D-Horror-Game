@@ -226,6 +226,7 @@ func _edge(r: String, cell: Vector2i, d: Vector2i, other: String) -> void:
 			add_child(public_hall)
 			public_hall.build(case_data.pavilion)
 			doors.merge(public_hall.wing.passage_doors)
+			if public_hall.wing.locker_leaf:doors["staff_returns_locker"]=public_hall.wing.locker_leaf
 	if exterior:
 		# Okno ve vnější zdi (ne ve vestibulu – tam je vstup).
 		var win_at := C * 0.5
@@ -460,14 +461,6 @@ func _surface_y(model: String, n: Node3D, local: Vector2, max_h: float) -> float
 	return best
 
 
-## Kolem místa pro stopu (±12 cm) nesmí z desky nic trčet (pořadač, hrnek na modelu).
-func _clear_top(model: String, n: Node3D, c: Vector2, y: float) -> bool:
-	for o: Vector2 in [Vector2(0.12, 0.12), Vector2(-0.12, 0.12), Vector2(0.12, -0.12), Vector2(-0.12, -0.12), Vector2(0.12, 0), Vector2(-0.12, 0)]:
-		if _surface_y(model, n, c + o, y + 0.2) > y + 0.008:
-			return false
-	return true
-
-
 func _window_hit(role: String, fp: Rect2, h: float) -> bool:
 	if h < 0.7:
 		return false
@@ -502,38 +495,32 @@ const SURFACE_H := {"desk": 0.75, "table_dining": 0.76, "workbench": 0.92, "side
 	"nightstand": 0.75, "table_low": 0.465, "kitchen_counter": 0.9, "instrument_trolley": 0.91}
 
 
-func _add_surface(role: String, model: String, pos: Vector3, rot: float, n: Node3D = null) -> void:
-	var info: Array = Props.INFO[model]
-	var sz: Vector3 = info[0]
-	var count := maxi(1, int((sz.x - 0.15) / 0.42))
+# Positions are in furniture coordinates. Each patch encloses the final folio
+## and overlay with clearance; the bake subtracts raised objects and holes.
+const DOCUMENT_PATCHES := {
+	"desk": [Vector4(-0.61, 0.75, 0.0, 0), Vector4(-0.31, 0.75, 0.0, 0), Vector4(-0.01, 0.75, 0.0, 0), Vector4(0.29, 0.75, 0.0, 0), Vector4(0.59, 0.75, 0.0, 0)],
+	"table_dining": [Vector4(-0.42, 0.76, 0.25, 90), Vector4(-0.03, 0.76, 0.22, 90), Vector4(0.02, 0.76, -0.13, 0), Vector4(0.38, 0.76, -0.01, 0)],
+	"workbench": [Vector4(0.42, 0.905, 0.0, 0)],
+	"sideboard": [Vector4(-0.02, 0.91, 0.01, 0)],
+	"reception_counter": [Vector4(-1.53, 1.09, 0.15, 0), Vector4(-1.23, 1.09, 0.15, 0), Vector4(-0.93, 1.09, 0.15, 0), Vector4(-0.63, 1.09, 0.15, 0), Vector4(-0.33, 1.09, 0.15, 0), Vector4(-0.03, 1.09, 0.15, 0), Vector4(0.27, 1.09, 0.15, 0), Vector4(0.57, 1.09, 0.15, 0), Vector4(0.87, 1.09, 0.15, 0), Vector4(1.17, 1.09, 0.15, 0), Vector4(1.47, 1.09, 0.15, 0)],
+	"nightstand": [Vector4(-0.11, 0.7475, 0.0, 0)],
+	"table_low": [Vector4(-0.36, 0.44, 0.0, 0)],
+	"kitchen_counter": [Vector4(-0.3, 0.9, -0.11, 0), Vector4(0.0, 0.9, -0.11, 0), Vector4(0.38, 0.905, 0.06, 90)],
+	"instrument_trolley": [Vector4(0, 0.966, 0, 0)],
+	"gurney": [Vector4(-0.15, 0.79, -0.74, 0), Vector4(-0.11, 0.801, -0.01, 0), Vector4(-0.11, 0.801, 0.35, 0), Vector4(-0.11, 0.801, -0.37, 0), Vector4(-0.07, 0.801, 0.67, 90), Vector4(0.15, 0.79, -0.74, 0)],
+}
+
+func _add_surface(role: String, model: String, pos: Vector3, rot: float, n: Node3D) -> void:
+	var sz: Vector3 = Props.INFO[model][0]
 	var basis := Basis(Vector3.UP, deg_to_rad(rot))
-	for i in count:
-		var lx := (i - (count - 1) * 0.5) * 0.42
-		var lz := 0.0 if model != "reception_counter" else -0.12
-		var h := float(SURFACE_H[model])
-		if n != null:
-			# nejvyšší ploška pod bodem; hledá se v pruhu napříč deskou ta, která je
-			# nejblíž očekávané výšce (u pultu horní římsa, ne pracovní deska za čelem)
-			var best := 0.04 if model != "reception_counter" else 0.12
-			var want := h
-			var z0 := lz
-			var x0 := lx
-			# u pultu se hledá římsa přes celou hloubku, jinde jen tak, aby desky nepřečnívaly ke zdi
-			var reach := 0.25 if model == "reception_counter" else maxf(0.0, sz.z * 0.5 - 0.2)
-			# hledá se holá deska (ne vestavěné desky, hrnek nebo pořadač na modelu)
-			for j in 3:
-				var x := x0 + (j - 1) * 0.05
-				for k in 11:
-					var z := z0 + (k - 5) * 0.05
-					if absf(z - z0) > reach + 0.001:
-						continue
-					var y := _surface_y(model, n, Vector2(x, z), want + 0.12)
-					if y > 0.2 and absf(y - want) < best - 0.002 and _clear_top(model, n, Vector2(x, z), y):
-						best = absf(y - want)
-						h = y
-						lz = z
-						lx = x
-		var p := pos + basis * Vector3(lx, h + 0.002, lz)
+	if model == "instrument_trolley":
+		# A removable metal chart board clips onto the two existing rails.
+		for dx in [-.24,.24]:
+			Geo.box(n,Vector3(.028,.052,.26),Vector3(dx,.930,0),Mats.chrome())
+		Geo.box(n,Vector3(.56,.012,.39),Vector3(0,.960,0),Mats.metal_cream())
+	for patch: Vector4 in DOCUMENT_PATCHES[model]:
+		var lx := patch.x
+		var p := pos + basis * Vector3(lx,patch.y+.0005,patch.z)
 		# před deskou musí zůstat místo, odkud na ni hráč dosáhne
 		var front := pos + basis * Vector3(lx, 0, sz.z * 0.5 + 0.45)
 		if model != "reception_counter":
@@ -546,7 +533,7 @@ func _add_surface(role: String, model: String, pos: Vector3, rot: float, n: Node
 					break
 			if taken:
 				continue   # k desce se nedá přistoupit – zůstane jen jako vybavení
-		_surfaces[role].append({"pos": p, "rot": rot + _rng.randf_range(-8.0, 8.0), "free": true, "model": model, "node": n})
+		_surfaces[role].append({"pos": p, "rot": rot + patch.w, "free": true, "model": model, "node": n})
 		_access[role].append(Rect2(front.x - 0.4, front.z - 0.4, 0.8, 0.8))
 		if model == "reception_counter":
 			# pult (do L) je přístupný z několika stran – stačí kterákoli
@@ -672,24 +659,31 @@ func _case_dress() -> void:
 ## Drobnosti na stolech, které zůstaly po stopách volné: lampa, monitor, krabička, papíry.
 ## Plochy se berou ze stejného seznamu jako stopy, takže leží přesně na desce.
 func _case_tabletop() -> void:
-	var small := ["desk_lamp", "tin_box", "papers", "papers", "papers", "photo"]
 	for r: String in case_data["roles"]:
 		for sfc: Dictionary in _surfaces[r]:
-			if not sfc["free"]:
+			if not sfc.free:
 				continue
-			var kind: String = small[_rng.randi() % small.size()]
-			var p: Vector3 = sfc["pos"]
-			var rot: float = sfc["rot"] + _rng.randf_range(-20.0, 20.0)
-			match kind:
-				"desk_lamp", "tin_box":
-					Props.spawn(self, kind, p, rot, false)
-				"papers":
-					for k in _rng.randi_range(2, 5):
-						Geo.paper(self, p + Vector3(_rng.randf_range(-0.12, 0.12), 0.002 + k * 0.0015, _rng.randf_range(-0.08, 0.08)), rot + _rng.randf_range(-25, 25), ["paper_a.png", "paper_b.png"][k % 2], 0.22)
-				"photo":
-					Props.spawn(self, "photo_frame", p + Vector3(0, 0.12, 0), rot + 180.0, false, {}, Vector3(-12, 0, 0))
-			sfc["free"] = false
-			sfc["keep"] = true
+			var p: Vector3 = sfc.pos
+			var angle: float = sfc.rot
+			match _rng.randi_range(0,4):
+				0:
+					Props.spawn(self,"tin_box",p,angle,false)
+				1:
+					var lamp := Props.spawn(self,"desk_lamp",p,angle+90,false)
+					lamp.scale = Vector3.ONE*.66
+				_:
+					# Each sheet stays inside this verified patch, even after its
+					# individual rotation and offset. The stack rests on its base sheet.
+					var stack := Geo.node(self,p,angle)
+					for k in _rng.randi_range(2,4):
+						var width := .218 if k==0 else .19
+						var offset := Vector3.ZERO if k==0 else Vector3(_rng.randf_range(-.004,.004),0,_rng.randf_range(-.004,.004))
+						var turn := 0.0 if k==0 else _rng.randf_range(-2.0,2.0)
+						Geo.paper(stack,offset+Vector3.UP*(.00035+k*.00035),turn,["paper_a.png","paper_b.png"][k%2],width)
+						stack.set_meta("paper_count",k+1)
+					stack.add_to_group("decorative_paper_stacks")
+			sfc.free=false
+			sfc.keep=true
 
 
 ## Místo ohledání podle rodiny případu (fotopokoj, dílna, kaple, salon, trakt, redakce).

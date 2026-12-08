@@ -29,7 +29,9 @@ var _exit_dialog: CaseExitDialog
 var _result: CaseResult
 var _player_ui: CasePlayer
 var _intro: CaseIntro
+var held_model: Node3D
 var _pending_scare := ""
+var _ambience: Ambience
 var _last_role := ""
 var report: Dictionary = {}     # diagnostika pro testy
 var leave_scene := true         # testy: po odložení spisu nepřepínat scénu
@@ -113,6 +115,8 @@ func _ready() -> void:
 	player = Player.new()
 	player.name = "Player"
 	add_child(player)
+	if save.is_empty():file.held_tool=CaseMenu.issued_tool
+	_equip(file.held_tool)
 	var tf: Transform3D = level.spawn
 	var matching_layout:bool = not level is OriginalHospital or file.map_revision=="hospital-original"
 	var restored := _near_free(file.player_pos) if not save.is_empty() and matching_layout else Vector3.INF
@@ -160,9 +164,9 @@ func _ready() -> void:
 	cl.layer = 27
 	add_child(cl)
 	cl.add_child(_caption)
-	var amb := Ambience.new()
-	add_child(amb)
-	amb.setup(level, player)
+	_ambience = Ambience.new()
+	add_child(_ambience)
+	_ambience.setup(level, player)
 	loading.set_progress(0.97, "Hotovo")
 	await _prewarm()
 	loading.set_progress(1.0, "Hotovo")
@@ -579,7 +583,21 @@ func _resume() -> void:
 		_scare(s)
 
 
+func _equip(kind: String) -> void:
+	if is_instance_valid(held_model):
+		held_model.hide()
+		held_model.queue_free()
+		held_model=null
+	file.held_tool=kind if kind in ["sample","print"] else ""
+	if file.held_tool!="":
+		held_model=preload("res://scripts/cases/pavilion_fittings.gd").handheld(player.cam,file.held_tool)
+
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and _can_act() and event.physical_keycode in [KEY_1,KEY_2,KEY_3]:
+		_equip({KEY_1:"sample",KEY_2:"print",KEY_3:""}[event.physical_keycode])
+		_autosave()
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("journal") and _can_act():
 		get_viewport().set_input_as_handled()
 		_open("journal")
@@ -707,7 +725,7 @@ func _entered(role: String) -> void:
 		if not d.locked and not file.opened_doors.has(dn) and d.key_item != "":
 			file.opened_doors[dn] = true
 	# druhá strašidelná situace: při prvním návratu na místo činu po poslechu oběti
-	if role == file.c["truth"]["place"] and file.has("diktafon") and not file.played_events.has("navrat"):
+	if file.has("diktafon") and not file.played_events.has("navrat"):
 		_queue_scare("navrat")
 
 
@@ -731,28 +749,8 @@ func _queue_scare(id: String) -> void:
 
 
 func _scare(id: String) -> void:
-	var place: String = file.c["truth"]["place"]
-	var rect: Rect2 = level.room_rects[place]
-	var pos := Vector3(rect.get_center().x, 1.6, rect.get_center().y)
-	match id:
-		"zvonek":
-			# příprava: ztišení, pak zvonek z místnosti činu, který by neměl mít proud
-			await get_tree().create_timer(1.5).timeout
-			GameState.play_3d("nurse_bell", pos, -4.0 + GameState.horror * 2.0, 0.92, 6.0, 40.0)
-			_caption_show(tr("caption.room_bell").format({"room": Brief.Terms.room(file.c, place)}), tr("caption.bell"))
-			for l: Node in level.lights.values():
-				if (l as CeilingLight).is_on and rect.has_point(Vector2(l.global_position.x, l.global_position.z)):
-					(l as CeilingLight).kill()
-			if GameState.horror > 0:
-				hud.fx_scare(0.6)
-		"navrat":
-			await get_tree().create_timer(0.8).timeout
-			GameState.play_3d("door_slam", pos + Vector3(2, 0, 2), -6.0)
-			await get_tree().create_timer(0.7).timeout
-			GameState.play_3d("whisper", pos, -14.0 + GameState.horror * 3.0)
-			_caption_show(tr("caption.whisper"), tr("caption.whisper_text"))
-			if GameState.horror > 0:
-				player.shake(0.4, 0.6)
+	if is_instance_valid(_ambience):
+		_ambience.spatial_event(id=="navrat")
 	_autosave()
 
 

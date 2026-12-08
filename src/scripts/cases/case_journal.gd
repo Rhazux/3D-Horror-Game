@@ -47,6 +47,7 @@ var _sscroll := 0         # poloha v seznamu jmen (zachová se při návratu z d
 var _pair: Array = []     # dva podklady otevřené vedle sebe (stopa a reference)
 var _trace := ""          # vybraná stopa v laboratoři
 var _opened := false      # karta důkazu otevřená hráčem (teprve to ji označí jako přečtenou)
+var _pin_drafts := {}
 var _back_person := ""    # návrat z originálu podkladu ke stejné osobě (filtr i poloha seznamu zůstanou)
 var _escroll := 0         # poloha v mřížce důkazů
 
@@ -1292,6 +1293,22 @@ func _person_page(pid: String) -> void:
 	_right.add_child(_lbl(("%s · %s" % [Brief.Terms.staff(p, "role"), Brief.Terms.staff(p, "duty")]) if f.has("soupis") else tr("journal.role_unknown"), 21, INK_SOFT, _f_italic))
 	if _shifts_known():
 		_right.add_child(_lbl(tr("journal.rostered").format({"shift": Brief.Terms.section(p.group)}), 19, INK_SOFT, _f_italic))
+	if f.is_new():
+		var reasons:Array=f.read_record_reason(pid)
+		if reasons.is_empty():
+			_right.add_child(_para(tr("The records you have read still allow this person."),17,INK_SOFT))
+		else:
+			_right.add_child(_heading(tr("Ruled out by these records"),20))
+			for id: String in reasons:
+				var entry:=_ink_button(f.display_ev(id).title,17)
+				entry.pressed.connect(func():
+					_back_person=pid
+					_tab="dukazy"
+					_sel=id
+					_opened=true
+					_filter=""
+					_redraw())
+				_right.add_child(entry)
 	var marks := HBoxContainer.new()
 	marks.add_theme_constant_override("separation", 8)
 	for mk: Array in [["", tr("journal.clear")], ["check", tr("journal.investigating")], ["out", tr("journal.out")]]:
@@ -1344,11 +1361,14 @@ func _person_page(pid: String) -> void:
 		_right.add_child(pick)
 		var reason := LineEdit.new()
 		reason.placeholder_text = tr("journal.pin_reason")
+		reason.text=_pin_drafts.get(pid,"")
+		reason.text_changed.connect(func(value:String):_pin_drafts[pid]=value)
 		reason.add_theme_font_size_override("font_size", _sz(18))
 		_right.add_child(reason)
 		var pb := _ink_button(tr("journal.pin"), 18)
 		pb.pressed.connect(func() -> void:
 			f.pin(pid, String(pick.get_item_metadata(pick.selected)), reason.text.strip_edges())
+			_pin_drafts.erase(pid)
 			_redraw())
 		_right.add_child(pb)
 	var cmp := OptionButton.new()

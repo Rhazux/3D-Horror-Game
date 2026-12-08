@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Odložené spisy"
 config/description="Investigate reopened cases at the abandoned St. Anne’s Hospital."
-config/version="0.13.3-dev"
+config/version="0.13.4-dev"
 run/main_scene="res://scenes/records_office.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Odlozene-spisy"

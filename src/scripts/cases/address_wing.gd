@@ -16,6 +16,7 @@ const STREET := {"hudba":Vector2(.6,11),"zasobovani":Vector2(5.5,12),"provoz":Ve
 # Passage types follow the same room pairs as LINKS; the postal handling lanes stay cart-width.
 const OPEN_LINKS := {"hudba":[[-1,0],[0,1],[0,4]], "zasobovani":[[-1,0],[0,4]], "provoz":[[0,2],[0,3]]}
 var passage_doors: Dictionary = {}
+var locker_leaf: HingedDoor
 var address := ""
 var wall: Material
 var flooring: Material
@@ -87,6 +88,7 @@ func fit_door(frame: Node3D, opening: float, top: float, key: String) -> void:
 	leaf.name=key
 	leaf.position.x=-.55
 	leaf.swing_away=true
+	leaf.hinge_material="metal" if address=="zasobovani" else "wood"
 	frame.add_child(leaf)
 	var paint: Material
 	match address:
@@ -112,6 +114,45 @@ func segment(axis: int, line: float, a: float, b: float, bottom: float, top: flo
 	at.y=.084
 	at += Vector3(0,0,inset) if axis==0 else Vector3(inset,0,0)
 	Geo.box(self,Vector3(size.x,.165,size.z),at,Finish.surface("oak_wood_planks",1.25,Color("#735944")))
+
+func work_shelf(at: Vector3, width: float, wood: Material, brackets: Material) -> void:
+	Geo.box(self,Vector3(width,.042,.32),at,wood)
+	for dx in [-width*.37,width*.37]:
+		Geo.box(self,Vector3(.028,.22,.035),at+Vector3(dx,-.12,-.125),brackets)
+		Geo.box(self,Vector3(.028,.035,.28),at+Vector3(dx,-.044,0),brackets)
+
+func registry_supplies(at: Vector3, wood: Material, iron: Material) -> void:
+	work_shelf(at,1.42,wood,iron)
+	for i in 8:
+		var t:float=.064+.016*(i%3)
+		var height:float=.25+.024*(i%4)
+		var cover:=Mats.solid([Color("#574337"),Color("#3a4640"),Color("#6a5046")][i%3],.94)
+		var position:=at+Vector3(-.57+i*.127,.021+height/2,0)
+		Geo.box(self,Vector3(t,height,.214),position,cover)
+		Geo.box(self,Vector3(t*.74,.047,.003),position+Vector3(0,.043,.108),Mats.sheet())
+		Geo.box(self,Vector3(t*.60,.004,.003),position+Vector3(0,.043,.110),iron)
+
+func claims_rack(at: Vector3, wood: Material, iron: Material) -> void:
+	work_shelf(at,1.48,wood,iron)
+	var parcel:=Geo.node(self,at+Vector3(-.29,.022,0))
+	Geo.box(parcel,Vector3(.43,.19,.25),Vector3.UP*.095,Mats.solid(Color("#987950"),.96))
+	Geo.box(parcel,Vector3(.063,.003,.24),Vector3(0,.191,0),Mats.sheet())
+	Geo.box(self,Vector3(.41,.026,.26),at+Vector3(.35,.035,0),iron)
+	for k in 4:
+		Geo.paper(self,at+Vector3(.34,.051+k*.0006,-.015),0,"paper_a.png",.153)
+	Geo.label(self,"RETURNS",at+Vector3(-.32,0,.165),Vector3.ZERO,36,.001,Color.WHITE)
+	Geo.label(self,"PENDING",at+Vector3(.35,0,.165),Vector3.ZERO,36,.001,Color.WHITE)
+
+func reel_library(at: Vector3, wood: Material, iron: Material) -> void:
+	for row in 2:
+		var shelf:=at+Vector3.UP*row*.33
+		work_shelf(shelf,1.48,wood,iron)
+		for col in 3:
+			for n in (1+(col+row)%3):
+				var point:=shelf+Vector3(-.45+.45*col,.046+.051*n,0)
+				Geo.cyl(self,.143,.05,point,iron,Vector3.ZERO,24)
+				Geo.box(self,Vector3(.105,.022,.005),point+Vector3(0,0,.14),Mats.sheet())
+	Geo.label(self,"RETURNS     /     INSPECTED",at+Vector3(0,.33,.166),Vector3.ZERO,30,.00085,Color.WHITE)
 
 func dress(index: int, rect: Rect2, use: String) -> void:
 	var centre := rect.get_center()
@@ -179,21 +220,24 @@ func dress(index: int, rect: Rect2, use: String) -> void:
 				Props.spawn(self,"sideboard",Vector3(rect.end.x-1.42,0,rect.end.y-.55),180)
 		"register","claims","ushers":
 			Props.spawn(self,"desk",p,0)
-			Props.spawn(self,"desk_lamp",p+Vector3(-.26,.81,0),25,false)
+			Props.spawn(self,"desk_lamp",p+Vector3(-.26,.7505,0),25,false)
 			Props.spawn(self,"chair",p+Vector3(.16,0,1.09),172)
-			Geo.paper(self,p+Vector3(.31,.819,.13),-13)
+			Geo.paper(self,p+Vector3(.46,.751,.09),-13)
 			var store := Vector3(rect.end.x-1.0,0,rect.end.y-.55)
 			if use=="register":
+				registry_supplies(Vector3(p.x,1.28,rect.position.y+.235),timber,iron)
 				Props.spawn(self,"records_shelf",store,180)
 				for i in 2:
-					Geo.box(self,Vector3(.18,.033,.25),p+Vector3(.025+i*.18,.825,.055),Mats.sheet(),Vector3(0,0,3-i*6))
+					Geo.box(self,Vector3(.18,.033,.25),p+Vector3(-.01+i*.18,.767,.055),Mats.sheet(),Vector3(0,0,3-i*6))
 			elif use=="claims":
+				claims_rack(Vector3(p.x+.15,1.16,rect.position.y+.235),timber,iron)
 				Props.spawn(self,"janitor_shelf",store,180)
-				Props.spawn(self,"cardboard_box",p+Vector3(.39,.81,-.13),9,false)
+				Props.spawn(self,"cardboard_box",p+Vector3(.29,.751,-.06),9,false)
 			else:
 				Props.spawn(self,"filing_cabinet",store,180)
-				Props.spawn(self,"case_recorder",p+Vector3(.35,.82,-.10),0,false)
+				Props.spawn(self,"case_recorder",p+Vector3(.35,.751,-.10),0,false)
 		"rewind":
+			reel_library(Vector3(p.x+.15,1.31,rect.position.y+.235),timber,iron)
 			var rewind:=Props.spawn(self,"splicing_bench",p+Vector3(.3,0,.05),0)
 			preload("res://scripts/cases/pavilion_fittings.gd").reel_guides(rewind)
 			Props.spawn(self,"chair",p+Vector3(.36,0,1.05),170)
@@ -226,6 +270,23 @@ func dress(index: int, rect: Rect2, use: String) -> void:
 			Props.spawn(self,"table_low",couch+Vector3(0,0,-.94),174)
 		"lockers":
 			Props.spawn(self,"locker_bank",Vector3(rect.end.x-.52,0,rect.get_center().y),-90)
+			var cabinet:=Geo.node(self,Vector3(rect.end.x-.50,0,centre.y-1.11),-90)
+			for dx in [-.24,.24]:
+				Geo.solid_box(cabinet,Vector3(.028,1.66,.44),Vector3(dx,.86,0),iron)
+			Geo.solid_box(cabinet,Vector3(.49,1.66,.025),Vector3(0,.86,-.212),iron)
+			for y in [.08,.87,1.68]:
+				Geo.solid_box(cabinet,Vector3(.48,.028,.44),Vector3(0,y,0),iron)
+			Geo.paper(cabinet,Vector3(0,.886,0),0,"paper_a.png",.17)
+			Geo.label(cabinet,"STAFF RETURNS",Vector3(0,1.47,-.194),Vector3.ZERO,20,.0012,Color.WHITE)
+			locker_leaf=HingedDoor.new()
+			locker_leaf.model="locker_sheet"
+			locker_leaf.width=.46
+			locker_leaf.height=1.56
+			locker_leaf.open_angle=-95
+			locker_leaf.hinge_material="metal"
+			locker_leaf.position=Vector3(-.23,.09,.234)
+			cabinet.add_child(locker_leaf)
+			Geo.box(locker_leaf._body,Vector3(.025,.11,.033),Vector3(.407,.80,.045),Mats.chrome())
 			var bench := Geo.node(self,Vector3(rect.end.x-1.95,0,centre.y))
 			Geo.solid_box(bench,Vector3(.37,.055,1.65),Vector3.UP*.46,timber)
 			for dz in [-.63,.63]:

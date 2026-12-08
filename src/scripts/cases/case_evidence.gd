@@ -128,6 +128,13 @@ func get_prompt() -> String:
 func interact(_player: Node) -> void:
 	if _busy:
 		return
+	if kind in ["print","sample"] and not collected:
+		var scene:=get_tree().current_scene
+		if scene and scene.has_method("_equip") and scene.file.held_tool!=kind:
+			scene._equip(kind)
+			GameState.show_message(tr("Swab ready. Interact with the stain to collect a sample.") if kind=="sample" else tr("Brush ready. Interact with the trace to lift the print."),3)
+			scene._autosave()
+			return
 	if kind == "print" and not collected:
 		_busy = true
 		GameState.play_3d("paper", global_position, -10.0, 1.4)
@@ -155,4 +162,7 @@ func interact(_player: Node) -> void:
 		await motion.finished
 		swab.queue_free()
 		_busy = false
+	if kind in ["print","sample"] and not collected:
+		var scene:=get_tree().current_scene
+		if scene and scene.has_method("_equip") and (scene.file.held_tool!=kind or not scene._can_act()):return
 	used.emit(evidence_id)

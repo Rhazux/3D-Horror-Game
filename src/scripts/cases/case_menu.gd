@@ -33,12 +33,18 @@ var _f_body: Font
 var _f_italic: Font
 var _f_semi: Font
 var _f_type: Font
+static var issued_tool := ""
 static var _tex := {}
+const BOARD_ART := ["folder_manila.png","page_plain.png","sheet_typed.png","polaroid.png","tape.png"]
+static func warm_board_art() -> void:
+	for art in BOARD_ART:
+		if not _tex.has(art):ResourceLoader.load_threaded_request(UI+art)
+
 
 
 func _t(n: String) -> Texture2D:
 	if not _tex.has(n):
-		_tex[n] = load(UI + n)
+		_tex[n] = ResourceLoader.load_threaded_get(UI+n) if ResourceLoader.load_threaded_get_status(UI+n)!=ResourceLoader.THREAD_LOAD_INVALID_RESOURCE else load(UI+n)
 	return _tex[n]
 
 
@@ -517,6 +523,12 @@ func show_kit() -> void:
 	_clear()
 	_left.add_child(_heading(tr("office.kit"),52))
 	_left.add_child(_para(tr("office.kit.body"),24,INK))
+	for id: String in ["sample","print",""]:
+		var title:String={"sample":"Sterile swab","print":"Fingerprint brush","":"Stow tools"}[id]
+		var choice:=_ink_button(("✓  " if issued_tool==id else "")+tr(title),24)
+		choice.pressed.connect(func(): issued_tool=id; show_kit())
+		_left.add_child(choice)
+	_left.add_child(_para(tr("In the field use 1 for the swab, 2 for the brush and 3 to stow."),19,INK_SOFT))
 	_right.add_child(_profile_card())
 	var back := _ink_button(tr("select.back"),24)
 	back.pressed.connect(_close)

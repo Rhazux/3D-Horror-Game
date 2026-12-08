@@ -25,6 +25,7 @@ func _ready() -> void:
 			push_error("Route verification driver could not start")
 			get_tree().quit(1)
 			return
+	CaseMenu.warm_board_art()
 	Career.reconcile()
 	add_child(world)
 	world.office(CaseSession.archive())

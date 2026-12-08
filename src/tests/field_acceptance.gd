@@ -208,6 +208,8 @@ func search_floor():
 				todo.erase(pair)
 				continue
 			if not await operate(n,pair[1]):continue
+			if is_instance_valid(n) and n.get("kind") in ["sample","print"] and not game.file.has(pair[2]):
+				if not await operate(n,pair[1]):continue
 			await close_panels()
 			if game._seated:
 				await key("interact")
@@ -332,7 +334,7 @@ func run():
 		var who:Dictionary=result.dims.filter(func(row):return row.key=="who")[0]
 		var expected_state={"empty":f.ST_EMPTY,"wrong":f.ST_WRONG,"weak":f.ST_WEAK}
 		if who.state!=expected_state[negative]:problem("negative state "+who.state);return
-	elif result.ok!=result.of:problem("unsupported submission");return
+	elif result.ok!=result.of:problem("unsupported submission "+str(result.dims.map(func(row):return [row.key,row.state]))+" acquired "+str(f.found));return
 	var report={"code":code,"mode":mode,"metres":walked,"evidence":f.display_evidence().map(func(e):return e.title),"dimensions":result.dims,"score":[result.ok,result.of],"run_id":f.run_id}
 	if not await button(game._result,tr("result.menu")):problem("office return");return
 	for i in 1200:

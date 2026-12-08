@@ -15,6 +15,8 @@ func setup(l: HospitalLevel, p: Player) -> void:
 	add_to_group("ambience")
 	level = l
 	player = p
+	_whisper_wait=next_whisper()
+	_distant_t=randf_range(28,85)
 	_drips = l.drip_positions
 	_drone = AudioStreamPlayer.new()
 	_drone.stream = GameState.loop_stream("drone_loop")
@@ -45,6 +47,10 @@ func setup(l: HospitalLevel, p: Player) -> void:
 
 
 func _process(delta: float) -> void:
+	if not quiet_play():
+		if is_instance_valid(_foreground): _foreground.stop(); _foreground.queue_free()
+		return
+	_whisper_wait-=delta*maxi(1,GameState.horror)
 	_drip_t -= delta
 	if _drip_t <= 0.0 and _drips.size() > 0:
 		_drip_t = randf_range(1.8, 4.5)
@@ -56,24 +62,69 @@ func _process(delta: float) -> void:
 		level.lightning_flash(randf_range(0.45, 1.0))
 	_distant_t -= delta
 	if _distant_t <= 0.0:
-		_distant_t = randf_range(28.0, 50.0)
+		_distant_t = randf_range(42.0, 118.0)
 		_distant_sound()
 
 
-func _distant_sound() -> void:
-	var spots: Array[Vector3] = [Vector3(0.5, 1.5, -5.0), Vector3(11, 1.5, -9), Vector3(11, 1.5, 0), Vector3(6, 1.5, -11),
-		Vector3(13, 1.5, 12), Vector3(-2, 1.5, 12), Vector3(0.5, 1.5, -21), Vector3(10.5, 1.5, -21), Vector3(6, 1.5, -24),
-		Vector3(17, 1.5, 5), Vector3(24, 1.5, 3), Vector3(31, 1.5, 5), Vector3(27, 1.5, 15), Vector3(17, 1.5, 15)]
-	var far: Array[Vector3] = []
-	for s in spots:
-		if s.distance_to(player.global_position) > 9.0:
-			far.append(s)
-	if far.is_empty():
-		return
-	var pos: Vector3 = far[randi() % far.size()]
-	var snd: String = ["distant_metal", "knock", "door_close", "breath", "whisper", "ghost_steps"][randi() % 6]
-	GameState.play_3d(snd, pos, -10.0, randf_range(0.8, 1.0), 3.0, 30.0)
+var _whisper_wait := 0.0
+var _foreground: AudioStreamPlayer3D
 
+func quiet_play() -> bool:
+	var scene := get_tree().current_scene
+	return not get_tree().paused and not GameState.reading_case and is_instance_valid(player) and player.controls_enabled and (not scene or not scene.has_method("_can_act") or scene._can_act())
+
+func next_whisper() -> float:
+	# A refractory period plus an exponential wait avoids a recognisable pulse.
+	return 210.0-420.0*log(maxf(.0001,randf()))
+
+func spatial_event(request_whisper := false) -> bool:
+	if not quiet_play() or GameState.horror==0 or (is_instance_valid(_foreground) and _foreground.playing):
+		return false
+	var candidates:Array[Node3D]=[]
+	for leaf in level.doors.values():
+		if not is_instance_valid(leaf) or not leaf is HingedDoor:continue
+		var distance:float=player.global_position.distance_to(leaf.global_position)
+		if distance>=3.0 and distance<=16.0:candidates.append(leaf)
+	if candidates.is_empty():return false
+	var door:Node3D=candidates.pick_random()
+	var listener:=door.to_local(player.global_position)
+	var pos:=door.to_global(Vector3(.45,1.56,-signf(listener.z)*.85))
+	var whisper:bool=_whisper_wait<=0.0 and (request_whisper or randf()<.33)
+	var clip:="distant_metal"
+	var caption:="A pipe ticks in the distance."
+	if whisper:
+		clip="whisper"
+		caption="Faint whisper beyond the doorway."
+		_whisper_wait=next_whisper()
+	elif request_whisper:
+		return false
+	elif level is CaseLevel:
+		var hall:Node3D=level.public_hall
+		match str(level.case_data.get("pavilion","prijem")):
+			"hudba":
+				pos=hall.to_global(Vector3(-2.2,4.35,6.45))
+				clip="lamp_creak";caption="Timber creaks overhead."
+			"zasobovani":
+				pos=hall.to_global(Vector3(0,1.25,1.2))
+				clip="distant_metal";caption="Metal shifts at the loading bay."
+			"provoz":
+				pos=hall.to_global(Vector3(-1.3,1.9,.55))
+				clip="breath";caption="Air stirs the screen curtain."
+			_:
+				if not level.drip_positions.is_empty():
+					pos=level.drip_positions.pick_random()+Vector3.UP*1.9
+	var distance:=player.global_position.distance_to(pos)
+	if distance>23.0:return false
+	_foreground=GameState.play_3d(clip,pos,-22.0 if whisper else -19.0,randf_range(.89,1.07),2.6,24)
+	if not is_instance_valid(_foreground):return false
+	_foreground.bus="Ambient"
+	var scene:=get_tree().current_scene
+	if scene and scene.has_method("_caption_show") and distance<14 and AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Ambient"))>-45:
+		scene._caption_show(tr("Sound"),tr(caption))
+	return true
+
+func _distant_sound() -> void:
+	spatial_event()
 
 func power_restored() -> void:
 	var hum := AudioStreamPlayer3D.new()

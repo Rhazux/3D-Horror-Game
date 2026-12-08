@@ -203,3 +203,20 @@ static func reel_guides(bench:Node3D) -> void:
 	Geo.box(bench,Vector3(.38,.003,.026),Vector3(0,1.107,-.128),film)
 	Geo.box(bench,Vector3(.075,.013,.012),Vector3(.453,1.183,-.05),iron)
 	Geo.cyl(bench,.011,.043,Vector3(.488,1.183,-.025),Mats.wood(),Vector3(90,0,0))
+
+static func handheld(parent: Node3D, kind: String) -> Node3D:
+	var grip:=Geo.node(parent,Vector3(.126,-.116,-.246))
+	grip.rotation_degrees=Vector3(-39,-17,-12)
+	var glove:=Mats.solid(Color("#586d6a"),.85)
+	Geo.box(grip,Vector3(.065,.073,.043),Vector3(.018,-.054,.015),glove)
+	for i in 4:
+		Geo.cyl(grip,.008,.040,Vector3(-.003,-.03-i*.014,-.01),glove,Vector3(0,0,81),10)
+	Geo.cyl(grip,.01,.049,Vector3(-.022,-.032,.006),glove,Vector3(-12,0,-34),12)
+	if kind=="sample":
+		Geo.cyl(grip,.0033,.15,Vector3(0,.026,0),Mats.wood(),Vector3.ZERO,10)
+		Geo.cyl(grip,.0065,.024,Vector3(0,.109,0),Mats.sheet(),Vector3.ZERO,12,.0035)
+	else:
+		Geo.cyl(grip,.008,.105,Vector3.ZERO,Mats.wood(),Vector3.ZERO,12)
+		Geo.cyl(grip,.011,.029,Vector3.UP*.062,Mats.chrome(),Vector3.ZERO,12)
+		Geo.cyl(grip,.021,.039,Vector3.UP*.095,Mats.solid(Color("#393432"),.99),Vector3.ZERO,16,.009)
+	return grip

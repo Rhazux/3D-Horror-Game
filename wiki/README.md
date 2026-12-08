@@ -14,6 +14,9 @@ Pracovní znalostní báze ke hře **Odložené spisy**: jak hra funguje, z čeh
 
 ## Vývojová verze 0.13
 
+- [Aktuální předání 0.13.2-dev, pět prostředí a rozhraní](../docs/atlas-0.13.2/SOUHRN.md)
+- [Obrazový atlas ke stažení](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.2-dev/Odlozene-spisy-0.13.2-dev-Obrazovy-atlas.zip)
+
 - [Předání, testy a otevřené vady](vyvoj/predani-v0-13-dev.md)
 - [Testy, výkon a diagnostika záseků](technika/testovaci-protokol-v0-13-dev.md)
 - [Srovnávací snímky čtyř pavilonů](grafika-a-zvuk/snimky-v0-13.md)

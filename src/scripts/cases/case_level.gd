@@ -7,6 +7,10 @@ extends HospitalLevel
 
 const Lib := preload("res://scripts/cases/case_library.gd")
 const Fittings := preload("res://scripts/cases/pavilion_fittings.gd")
+const AddressHall = preload("res://scripts/cases/address_hall.gd")
+var public_hall: AddressHall
+var hall_record := ""
+
 const Evidence := preload("res://scripts/cases/case_evidence.gd")
 const C := 8.25                 # rozměr buňky (místnosti) v metrech
 const DOOR_W := 1.2
@@ -57,6 +61,9 @@ func build_async(progress: Callable, menu_mode: bool = false) -> void:
 
 
 func room_name_at(p: Vector3) -> String:
+	if public_hall and public_hall.contains(p):
+		var room := public_hall.public_room(p)
+		return room if room!="" else tr("hall."+case_data.pavilion)
 	for r: String in room_rects:
 		var rect: Rect2 = room_rects[r]
 		if rect.has_point(Vector2(p.x, p.z)):
@@ -65,6 +72,7 @@ func room_name_at(p: Vector3) -> String:
 
 
 func role_at(p: Vector3) -> String:
+	if public_hall and public_hall.contains(p):return "V"
 	for r: String in room_rects:
 		if (room_rects[r] as Rect2).has_point(Vector2(p.x, p.z)):
 			return r
@@ -100,12 +108,9 @@ func _link(a: String, b: String) -> Array:
 
 
 func _room_wall_mat(role: String) -> Material:
-	if case_data.get("pavilion")=="provoz" and role in ["O","X","V"]:
-		return Mats.pbr("wood",.8,true,Color("#66524a"))
-	if case_data.get("pavilion")=="hudba" and role in ["O","X","R"]:
-		return Mats.pbr("concrete",.65,true,Color("#9c9990"))
-	if case_data.get("pavilion") == "zasobovani" and role in ["V","R","S"]:
-		return Mats.pbr("concrete", 0.60, true, Color(0.65,0.71,0.68))
+	if role != "" and case_data.pavilion in AddressHall.WORKBENCHES:
+		if case_data.pavilion=="zasobovani" and role in ["T","R","S"]:return AddressHall.Finish.surface("brick_wall_005",2.7)
+		return AddressHall.Finish.surface("plastered_wall_02",2.25,Color("#c1c2b2") if role in ["S","L"] else Color("#cec4ac"))
 	match role:
 		"":
 			return Mats.outside_wall()
@@ -119,10 +124,11 @@ func _room_wall_mat(role: String) -> Material:
 
 
 func _floor_mat(role: String) -> Material:
-	if case_data.get("pavilion") == "zasobovani" and role in ["V","R","S"]:
-		return Mats.pbr("concrete", 0.65, true, Color(0.49,0.46,0.41), 0.91)
-	if case_data.get("pavilion") == "hudba" and role in ["O","X"]:
-		return Mats.pbr("wood", 0.70, true, Color(0.73,0.59,0.43))
+	if case_data.pavilion in AddressHall.WORKBENCHES:
+		if role in ["T","L"] or case_data.pavilion=="zasobovani":return AddressHall.Finish.surface("worn_concrete_floor",3.2)
+		if case_data.pavilion=="hudba" and role in ["V","R"]:return AddressHall.Finish.surface("monastery_stone_floor",2.8)
+		if case_data.pavilion=="provoz" and role in ["O","X"]:return AddressHall.Finish.surface("dirty_carpet",2.65)
+		return AddressHall.Finish.surface("oak_wood_planks",2.65)
 	match role:
 		"L":
 			return Mats.pbr("floor_tiles", 0.5, true, Color(1.05, 1.08, 1.08), 1.0, 0.8)
@@ -196,8 +202,21 @@ func _edge(r: String, cell: Vector2i, d: Vector2i, other: String) -> void:
 		openings.append({"at": C * 0.5, "w": DOOR_W, "top": 2.25})
 		case_openings.append([axis, mid0.x, mid0.y, DOOR_W, 0.0, 2.25])
 	var exterior := other == ""
-	if exterior and not along_x:
-		pass
+	if r == "V" and exterior and case_data.pavilion in AddressHall.WORKBENCHES:
+		var outward := _cell("V") - _cell("R")
+		if d == outward:
+			var normal := Vector3(d.x,0,d.y)
+			var basis := Basis.looking_at(-normal,Vector3.UP)
+			var passage := Vector3(mid0.x,0,mid0.y) + basis.x * AddressHall.PASSAGE_X
+			var offset := passage.x-a.x if along_x else passage.z-a.y
+			openings.append({"at":offset,"w":1.45,"top":2.35})
+			case_openings.append([axis,passage.x,passage.z,1.45,0.0,2.35])
+			room_doors.V.append(passage)
+			public_hall = AddressHall.new()
+			public_hall.name = "PublicHall"
+			public_hall.transform = Transform3D(basis,Vector3(mid0.x,0,mid0.y))
+			add_child(public_hall)
+			public_hall.build(case_data.pavilion)
 	if exterior:
 		# Okno ve vnější zdi (ne ve vestibulu – tam je vstup).
 		var win_at := C * 0.5
@@ -267,6 +286,11 @@ func _case_doors() -> void:
 	var tan := Vector3(-to_r.z, 0, to_r.x)
 	var leaf := Props.spawn(self, "door_leaf_wide", back - tan * 0.65, rad_to_deg(atan2(-tan.z, tan.x)), false)
 	leaf.name = "VchodZvenku"
+	if public_hall:
+		var entrance := public_hall.to_global(public_hall.exit_point)
+		leaf.position = entrance - tan*.65
+		spawn = Transform3D(public_hall.global_basis,public_hall.to_global(public_hall.exit_point+Vector3(.03,.02,-1.30)))
+		spawn_look = spawn.origin + public_hall.global_basis*Vector3(0,1.49,-4)
 	# místo před venkovními dveřmi zůstane volné (nábytek by se prolnul s křídlem)
 	var lp := back - tan * 0.65 + to_r * 0.5
 	_blocked["V"].append(Rect2(lp.x - 1.3, lp.z - 1.3, 2.6, 2.6))
@@ -1253,6 +1277,13 @@ func _chapel_notice(role: String) -> void:
 
 # ================================================================ stopy
 func _case_evidence() -> void:
+	if public_hall:
+		# A physical register or original already belonging to this file.
+		for candidate: Dictionary in case_data.evidence:
+			if candidate.room in ["V","R"] and candidate.kind == "doc":
+				hall_record = candidate.id
+				candidate.field_location = "hall.record."+case_data.pavilion
+				break
 	for e: Dictionary in case_data["evidence"]:
 		var role: String = e["room"]
 		var node := Evidence.new()
@@ -1302,6 +1333,9 @@ func _case_evidence() -> void:
 					s = take_surface(role)
 				node.position = s["pos"]
 				node.rotation_degrees.y = s["rot"]
+		if public_hall and e.id == hall_record:
+			node.position = public_hall.to_global(public_hall.file_point)
+			node.rotation.y = public_hall.rotation.y + PI * .5
 		add_child(node)
 		evidence_nodes[e["id"]] = node
 	# klíčové předměty dispozice
@@ -1472,33 +1506,6 @@ func _finish_pavilions() -> void:
 				for dz in [1.50,0.65,2.30,-0.35]:
 					for dx in [x, x*0.72]:
 						if _center("R","chair",Vector2(dx,dz),160.0 if x < 0 else 200.0): break
-	elif pavilion in ["hudba","provoz"]:
-		for room in ["O","X","V"]:
-			if not _active(room):continue
-			var rect:Rect2=room_rects[room]
-			var centre:=rect.get_center()
-			var is_chapel:bool=pavilion=="hudba"
-			for dz in [-2.4,-1.25,1.3,2.4]:
-				for dx in [-1.6,1.6]:
-					var floor_point:=centre+Vector2(dx,dz)
-					var size:=Vector2(1.72,.70) if is_chapel else Vector2(1.22,.74)
-					var area:=Rect2(floor_point-size/2,size)
-					if not _free(room,area):continue
-					var at:=Vector3(floor_point.x,0,floor_point.y)
-					if is_chapel:Fittings.prayer_bench(self,at)
-					else:
-						Fittings.cinema_seat(self,at+Vector3.LEFT*.30)
-						Fittings.cinema_seat(self,at+Vector3.RIGHT*.30)
-					_blocked[room].append(area)
-			if not is_chapel:
-				# Above door height, the screen and side battens preserve all approaches.
-				var at:=Vector3(centre.x,2.38,rect.position.y+.16)
-				Geo.box(self,Vector3(3.2,.92,.07),at,Mats.dark_metal())
-				Geo.box(self,Vector3(3.08,.82,.018),at+Vector3.BACK*.045,Mats.fabric_double(Color("#c4bfab")))
-				for side in [-1,1]:
-					for k in 4:
-						Geo.box(self,Vector3(.035,.93,.055),at+Vector3(side*(1.68+k*.09),0,.05),Mats.wood())
-				Geo.omni(self,at+Vector3(-1.6,.18,.52),Color("#efd6ab"),.48,3.8)
 	if pavilion in ["zasobovani","prijem","hudba","provoz"]:
 		_case_access()
 

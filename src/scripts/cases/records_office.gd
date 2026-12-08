@@ -16,12 +16,13 @@ func _ready() -> void:
 			var scene := "game" if option == "--story-benchmark" else "case_game"
 			GameState.change_scene.call_deferred("res://scenes/%s.tscn" % scene)
 			return
-	if "--verify-hospital" in OS.get_cmdline_user_args() and not DataDir.is_default():
-		var replay := load("res://scripts/dev/verify_hospital_route.gd") as GDScript
+	var args := OS.get_cmdline_user_args()
+	if ("--verify-hospital" in args or "--verify-address" in args) and not DataDir.is_default():
+		var replay := load("res://scripts/dev/verify_address_route.gd" if "--verify-address" in args else "res://scripts/dev/verify_hospital_route.gd") as GDScript
 		if replay and replay.can_instantiate():
 			get_tree().root.add_child.call_deferred(replay.new())
 		else:
-			push_error("Hospital verification driver could not start")
+			push_error("Route verification driver could not start")
 			get_tree().quit(1)
 			return
 	Career.reconcile()
@@ -131,6 +132,9 @@ func open_station(id: String) -> void:
 	elif id == "practice":
 		column.add_child(UITheme.title_label(tr("office.manual"),36))
 		var instructions := Label.new()
+		# Wrap at the reading column width before measuring and centring the panel.
+		instructions.custom_minimum_size.x = column.custom_minimum_size.x
+		instructions.size.x = column.custom_minimum_size.x
 		instructions.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		instructions.text = tr("office.manual.body")
 		column.add_child(instructions)

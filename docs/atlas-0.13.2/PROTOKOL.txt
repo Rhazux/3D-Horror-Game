@@ -1,0 +1,69 @@
+Odložené spisy 0.13.2-dev
+Windows · Godot 4.7.2 · NVIDIA GeForce RTX 4060 Laptop GPU
+ZIP SHA-256 9860bd5bca2793d198e0042658313282c0295a3d78b2d57a323f72765ae69a78
+
+Plocha a pohyb postavy v rozbaleném sestavení
+QA SPAWN (6.0, 0.0, 12.4) N112-TFTEG-A
+QA BOARD TO EVIDENCE PASS N112-TFTEG-A alibi0 (6.008957, 0.000827, -6.647251)
+QA FLOOR hudba 1048.1 m2, 15 rooms; entered every public room
+QA ADDRESS PASS hudba N412-S2R68-A alibi1 torch off/on, live tube, inspection, service door both directions
+QA FLOOR zasobovani 1055.42 m2, 15 rooms; entered every public room
+QA ADDRESS PASS zasobovani N312-5URRV-A soupis torch off/on, live tube, inspection, service door both directions
+QA FLOOR provoz 1084.02 m2, 16 rooms; entered every public room
+QA ADDRESS PASS provoz N212-2KJAP-A neuplna torch off/on, live tube, inspection, service door both directions
+
+Matice odevzdání a archivu
+Prázdné testovací obvinění v každé kombinaci. Počítají se čtyři vyšetřovací adresy, čtyři obtížnosti a dva režimy.
+MATRIX prijem 0 Cold Case N112-YEZDR-A PASS
+MATRIX prijem 1 Cold Case N122-YY4ZF-A PASS
+MATRIX prijem 2 Cold Case N132-XPDSV-A PASS
+MATRIX prijem 3 Cold Case N142-7MK3V-D PASS
+MATRIX hudba 0 Cold Case N412-3XBEG-A PASS
+MATRIX hudba 1 Cold Case N422-CDJVX-E PASS
+MATRIX hudba 2 Cold Case N432-LXRBP-B PASS
+MATRIX hudba 3 Cold Case N442-VPARY-G PASS
+MATRIX zasobovani 0 Cold Case N312-9PGUE-A PASS
+MATRIX zasobovani 1 Cold Case N322-NXED8-G PASS
+MATRIX zasobovani 2 Cold Case N332-Z3SGW-A PASS
+MATRIX zasobovani 3 Cold Case N342-YGTDR-B PASS
+MATRIX provoz 0 Cold Case N212-UX23S-A PASS
+MATRIX provoz 1 Cold Case N222-7SLEL-D PASS
+MATRIX provoz 2 Cold Case N232-4MKLV-C PASS
+MATRIX provoz 3 Cold Case N242-TXEXG-B PASS
+MATRIX prijem 0 Night Shift N112-4TAXX-H PASS
+MATRIX prijem 1 Night Shift N122-6SJNZ-B PASS
+MATRIX prijem 2 Night Shift N132-4PG4M-B PASS
+MATRIX prijem 3 Night Shift N142-KLWGK-B PASS
+MATRIX hudba 0 Night Shift N412-3CR95-C PASS
+MATRIX hudba 1 Night Shift N422-5QCP2-B PASS
+MATRIX hudba 2 Night Shift N432-MQ8QV-C PASS
+MATRIX hudba 3 Night Shift N442-V3C2T-D PASS
+MATRIX zasobovani 0 Night Shift N312-6UKHW-N PASS
+MATRIX zasobovani 1 Night Shift N322-XMSQ7-C PASS
+MATRIX zasobovani 2 Night Shift N332-JUZLS-B PASS
+MATRIX zasobovani 3 Night Shift N342-NUDA6-C PASS
+MATRIX provoz 0 Night Shift N212-YXYJZ-C PASS
+MATRIX provoz 1 Night Shift N222-VFG57-D PASS
+MATRIX provoz 2 Night Shift N232-VXM2Q-B PASS
+MATRIX provoz 3 Night Shift N242-4QQFQ-D PASS
+MATRIX PASS 32
+
+Diagnostika
+Počet varování generátoru o přístupu ke stanovišti v této matici: 0.
+Úplné řešení všech variant nezávislým hráčem nebylo součástí tohoto běhu.
+
+Záznamy plynulé chůze
+Čtyři videa stejné vývojové verze vznikla před poslední opravou rozvržení kancelářské příručky. Záběry mají původní časování a zvuk. Fotografie a matice byly zopakovány po opravě.
+prijem
+QA BOARD TO EVIDENCE PASS N112-MQ49Z-A soupis (6.010838, 0.00091, -6.663678)
+794 frames at 30 FPS (movie length: 00:00:26:14), recorded in 00:00:36 (72% of real-time speed).
+Při uvolnění rendereru bylo ohlášeno sedm texturových RID.
+hudba
+QA ADDRESS PASS hudba N412-UE23Q-A soupis torch off/on, live tube, inspection, service door both directions
+2609 frames at 30 FPS (movie length: 00:01:26:29), recorded in 00:01:25 (101% of real-time speed).
+zasobovani
+QA ADDRESS PASS zasobovani N312-YYHPC-A alibi0 torch off/on, live tube, inspection, service door both directions
+1956 frames at 30 FPS (movie length: 00:01:05:06), recorded in 00:01:08 (95% of real-time speed).
+provoz
+QA ADDRESS PASS provoz N212-GRLUP-A soupis torch off/on, live tube, inspection, service door both directions
+2483 frames at 30 FPS (movie length: 00:01:22:23), recorded in 00:01:36 (85% of real-time speed).

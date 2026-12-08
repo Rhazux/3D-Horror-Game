@@ -138,20 +138,20 @@ static func sorting_frames(rack:Node3D) -> void:
 			Geo.box(rack,Vector3(.224,.064,.005),Vector3(x,y-.01,.310),card)
 			Geo.label(rack,towns[row*3+col],Vector3(x,y-.01,.315),Vector3.ZERO,24,.00070)
 
-static func cinema_seat(parent:Node3D, at:Vector3) -> void:
+static func cinema_seat(parent:Node3D, at:Vector3, cover:Material=null, wood:Material=null) -> void:
 	var iron:=Mats.dark_metal()
-	var cloth:=Mats.fabric_double(Color("#583838"))
+	var cloth:=cover if cover else Mats.fabric_double(Color("#583838"))
 	var foot:=Geo.node(parent,at)
 	for side in [-1,1]:
 		Geo.box(foot,Vector3(.052,.51,.38),Vector3(side*.248,.255,0),iron)
-		Geo.box(foot,Vector3(.072,.048,.42),Vector3(side*.248,.57,.03),Mats.wood())
+		Geo.box(foot,Vector3(.072,.048,.42),Vector3(side*.248,.57,.03),wood if wood else Mats.wood())
 	Geo.box(foot,Vector3(.45,.095,.42),Vector3(0,.43,.01),cloth,Vector3(-4,0,0))
 	Geo.box(foot,Vector3(.46,.51,.095),Vector3(0,.70,-.19),cloth,Vector3(-8,0,0))
 	Geo.collider(foot,Vector3(.56,.86,.54),Vector3(0,.43,0))
 
-static func prayer_bench(parent:Node3D, at:Vector3) -> void:
+static func prayer_bench(parent:Node3D, at:Vector3, timber:Material=null) -> void:
 	var pew:=Geo.node(parent,at)
-	var oak:=Mats.pbr("wood",1.3,true,Color("#8d7458"))
+	var oak:=timber if timber else Mats.pbr("wood",1.3,true,Color("#8d7458"))
 	for side in [-1,1]:
 		Geo.box(pew,Vector3(.085,.78,.42),Vector3(side*.76,.39,0),oak)
 	Geo.box(pew,Vector3(1.56,.082,.39),Vector3(0,.46,.015),oak)

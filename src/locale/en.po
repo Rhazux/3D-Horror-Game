@@ -4413,3 +4413,21 @@ msgstr "A portable selector at the entrance shares one supply between route ligh
 
 msgid "mode.no_power"
 msgstr "No supply. At the entrance, switch the selector to {branch}."
+
+msgid "hall.hudba"
+msgstr "Chapel nave"
+
+msgid "hall.zasobovani"
+msgstr "Sorting floor"
+
+msgid "hall.provoz"
+msgstr "Auditorium"
+
+msgid "hall.record.hudba"
+msgstr "On the register shelf beside the vestry press, at the front of the nave"
+
+msgid "hall.record.zasobovani"
+msgstr "On the docket shelf beside the dispatch scale, near the loading shutter"
+
+msgid "hall.record.provoz"
+msgstr "On the log shelf beside the film inspection bench, at the front left of the auditorium"

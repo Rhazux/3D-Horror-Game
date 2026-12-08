@@ -9,6 +9,10 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+## 2026-12-08 · Návrat k původním Odloženým spisům
+
+Vývoj pokračuje z české větve 0.13-beta, revize `cfc6bdb`. Shelved Files je anglický název téže hry. Referencí pro St. Anne’s je skutečný HospitalLevel z původní 3D recepce. Předání další verze vyžaduje průchod z tabule přes dlažbu a kolem pultu do chodby A k důkazu. Toto je záznam výchozího bodu.
+
 ## 2026-12-06 (pozdě v noci) – v0.12-beta „důkazy mění průběh“
 
 - **Pravidla v2** (`N…2-…`): každý spis má teorii, obrat a ověření. Otisk na klíči ukáže držitele z výdejky, vrácení klíče teorii zboří, předávací sešit nebo kontrola tabule ji nahradí. Staré kódy `N…1-…` zmrazené a bajtově stejné (262 ověřeno).

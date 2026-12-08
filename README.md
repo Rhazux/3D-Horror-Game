@@ -1,6 +1,6 @@
 # Odložené spisy
 
-Na větvi 0.13 je pracovní anglický titul **St. Anne’s Case Files**. [Windows beta, výsledky a reprodukce měření](wiki/technika/prejimka-v0-13-beta.md).
+**Shelved Files** je anglický název české hry **Odložené spisy**. Výchozí hratelná verze této větve je 0.13-beta. [Windows beta, výsledky a reprodukce měření](wiki/technika/prejimka-v0-13-beta.md).
 
 Český detektivní horor z pohledu první osoby. Převezmeš odložený spis nevyřešené vraždy, vstoupíš do opuštěné nemocnice sv. Anny a z dokumentů, fotografií, záznamů, vzorků a výslechů zjistíš, kdo to byl, kde, kdy a proč. Každý spis je jiný: hra si případ sama sestaví, ověří, že má jediné řešení, a postaví pro něj budovu. Vše, co najdeš, se zapisuje do koženého vyšetřovacího deníku.
 

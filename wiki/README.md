@@ -52,6 +52,7 @@ Pracovní znalostní báze ke hře **Odložené spisy**: jak hra funguje, z čeh
 - [Spisová složka, menu a načítání](systemy/menu-a-spisova-slozka.md): obrazovky mimo nemocnici.
 - [Ukládání, archiv a kódy spisů](systemy/ukladani-a-archiv.md): průběžné ukládání, Pokračovat, opakování.
 - [Napětí a strašidelné situace](systemy/napeti.md): zvonek, návrat, klidný režim.
+- [Jednotná hororová atmosféra](systemy/atmosfera.md): tlumené a vadné světlo, prostorové zvuky, ozvěny příběhu; žádné herní režimy.
 
 ## Grafika a zvuk
 

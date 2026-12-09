@@ -183,6 +183,7 @@ func _clear() -> void:
 
 # ------------------------------------------------------------ volba obtížnosti
 static var _typical := {}   # typický půdorys pro kartu (počítá se jednou)
+## Kept for old callers; there is one shared atmosphere and no mode to choose.
 static var field_mode := "cold"
 static var sel_map := 0     # poslední volba mapy (návrat o krok zpět ji zachová)
 static var sel_diff := 0
@@ -239,15 +240,6 @@ func show_maps() -> void:
 	board_large = GameState.text_large
 	_clear()
 	_left.add_child(_heading(tr("select.new"), 60))
-	var modes := HBoxContainer.new()
-	for id: String in ["cold","night"]:
-		var option := _ink_button(tr("mode."+id),23)
-		option.toggle_mode = true
-		option.button_pressed = field_mode == id
-		option.pressed.connect(func(): field_mode = id; show_maps())
-		modes.add_child(option)
-	_left.add_child(modes)
-	_left.add_child(_para(tr("mode."+field_mode+".description"),19,INK_SOFT))
 	_left.add_child(_lbl(tr("select.choose"), 22, INK_SOFT, _f_title))
 	for i in ND.MAPS.size():
 		var m: Dictionary = ND.MAPS[i]
@@ -357,7 +349,6 @@ func _enter_new() -> void:
 		_busy = false
 		_generation_failed()
 		return
-	c.field_mode = field_mode
 	V3.push_history(c)
 	_enter(c)
 
@@ -694,7 +685,6 @@ func show_archive() -> void:
 		head.add_child(_lbl(tr("archive.closed") if x.status == "uzavřený" else tr("archive.in_progress"), 20, Color("#1e5a3c") if x["status"] == "uzavřený" else RED, _f_title))
 		box.add_child(head)
 		box.add_child(_para(tr("archive.summary").format({"code": x.code, "difficulty": lvn, "count": int(x.get("found", 0)), "date": String(x.get("date", "")).left(16).replace("T", " ")}), 18, INK_SOFT))
-		box.add_child(_lbl(tr("mode."+str(x.get("field_mode","cold"))),18,INK_SOFT))
 		var res: Dictionary = x.get("result", {})
 		if not res.is_empty():
 			box.add_child(_lbl(tr("archive.supported").format({"count": int(res.get("ok", 0)), "total": int(res.get("of", 4))}), 20, Color("#1e5a3c") if int(res.get("ok", 0)) == int(res.get("of", 4)) else RED, _f_type))
@@ -718,7 +708,7 @@ func show_archive() -> void:
 			vb.pressed.connect(func() -> void: _show_result(x))
 			row.add_child(vb)
 		var r := _ink_button(tr("archive.replay"), 20)
-		r.pressed.connect(func() -> void: _open_code(x["code"],x.get("field_mode","cold")))
+		r.pressed.connect(func() -> void: _open_code(x["code"]))
 		row.add_child(r)
 		box.add_child(row)
 		box.add_child(_rule())
@@ -748,13 +738,12 @@ func _show_result(x: Dictionary) -> void:
 	rs.action.connect(func(_a: String) -> void: rs.queue_free())
 
 
-func _open_code(code: String, replay_mode := "cold") -> void:
+func _open_code(code: String) -> void:
 	if NG.is_code(code):
 		var nc := NG.from_code(code)
 		if nc.is_empty() or nc.has("error"):
 			_right.add_child(_hand(tr("archive.rules_error") if String(nc.get("error", "")).begins_with("Kód patří verzi") else tr("archive.invalid"), 24, RED))
 			return
-		nc.field_mode = replay_mode
 		_clear()
 		_left.add_child(_heading(tr("archive.case").format({"code": nc.code}), 54))
 		_left.add_child(_typed(tr("archive.enter").format({"pavilion": Terms.pavilion(nc.pavilion), "difficulty": Terms.difficulty(nc.diff), "count": nc.persons.size()}), 22))

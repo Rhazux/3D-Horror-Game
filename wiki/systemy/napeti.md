@@ -19,4 +19,6 @@ Hra nestaví na lekačkách co pár kroků. Atmosféru nese tma, kužel baterky,
 - S titulky se zobrazí i zdroj zvuku.
 - **Klidný režim** (`calm_motion`) tlumí záblesky a třes obrazu, nastavení `horror` vypne lekačky úplně.
 
-Related: [Zvuky a hudba](../grafika-a-zvuk/zvuky-a-hudba.md), [Průběh jednoho spisu](../hra/prubeh-spisu.md)
+Od 0.14 sdílejí všechny mapy jednu temnou atmosféru s průběžnými prostorovými zvuky: [Jednotná hororová atmosféra](atmosfera.md).
+
+Related: [Jednotná hororová atmosféra](atmosfera.md), [Zvuky a hudba](../grafika-a-zvuk/zvuky-a-hudba.md), [Průběh jednoho spisu](../hra/prubeh-spisu.md)

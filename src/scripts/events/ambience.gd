@@ -63,10 +63,12 @@ func _process(delta: float) -> void:
 	_distant_t -= delta
 	if _distant_t <= 0.0:
 		_distant_t = randf_range(42.0, 118.0)
-		_distant_sound()
+		if not paced_elsewhere: _distant_sound()
 
 
 var _whisper_wait := 0.0
+## DreadAtmosphere paces the distant sounds; Ambience keeps drone, rain, drips and story beats.
+var paced_elsewhere := false
 var _foreground: AudioStreamPlayer3D
 
 func quiet_play() -> bool:

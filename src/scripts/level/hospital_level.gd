@@ -125,6 +125,8 @@ var bang_position := Vector3(11.0, 1.4, -9.0)
 var steps_from := Vector3(12.5, 0.3, 2.5)
 var steps_to := Vector3(8.6, 0.3, -3.2)
 var env: Environment
+## Shared horror atmosphere for case addresses lowers the ambient fill (DreadAtmosphere).
+var ambient_scale := 1.0
 var moon: DirectionalLight3D
 var exit_sign_light: OmniLight3D
 var exit_sign_mat: StandardMaterial3D
@@ -268,7 +270,7 @@ func apply_quality(hq: bool) -> void:
 	# vyhlazování a rozlišení 3D řídí PerfGovernor (při FSR 2 je MSAA vypnuté)
 	PerfGovernor._applied_msaa = -1
 	# s globálním osvětlením je umělé „okolní“ světlo nižší – tmu dělá skutečný odraz světla
-	env.ambient_light_energy = 0.22 if gi_active else 0.38
+	env.ambient_light_energy = (0.22 if gi_active else 0.38) * ambient_scale
 	env.adjustment_brightness = GameState.brightness
 	for p in _probes:
 		p.visible = GameState.reflections

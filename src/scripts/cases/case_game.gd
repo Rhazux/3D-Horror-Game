@@ -8,8 +8,7 @@ const CaseFileScript := preload("res://scripts/cases/case_file.gd")
 const Desk := preload("res://scripts/cases/case_journal.gd")
 const NG := preload("res://scripts/cases/nc_generator.gd")
 
-const NightCircuit = preload("res://scripts/cases/night_circuit.gd")
-var circuit: NightCircuit
+var dread: DreadAtmosphere
 var level: CaseLevel
 var player: Player
 var hud: HUD
@@ -105,12 +104,8 @@ func _ready() -> void:
 			if level.doors.has(dn) and not level.doors[dn].locked:
 				var ang: Variant = file.door_open[dn]
 				level.doors[dn].restore_open(float(ang) if (ang is float or ang is int) else 0.0)
-	if file.c.get("field_mode","cold") == "night":
-		circuit = NightCircuit.new()
-		circuit.install(level,file.instrument_power)
-		circuit.switched.connect(func(value: bool):
-			file.instrument_power = value
-			_autosave())
+	# Every address and difficulty shares one dark atmosphere. Saves from 0.14
+	# development builds may still carry field_mode = "night": it is ignored.
 	_exit_point()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
@@ -185,6 +180,10 @@ func _ready() -> void:
 	_ambience = Ambience.new()
 	add_child(_ambience)
 	_ambience.setup(level, player)
+	_ambience.paced_elsewhere = true
+	dread = DreadAtmosphere.new()
+	add_child(dread)
+	dread.setup(level, player, file.c)
 	loading.set_progress(0.97, "Hotovo")
 	await _prewarm()
 	GameState.finish_door_sounds()

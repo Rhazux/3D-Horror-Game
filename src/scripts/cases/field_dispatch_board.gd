@@ -10,7 +10,6 @@ const BODY := preload("res://assets/fonts/CrimsonText-SemiBold.ttf")
 const WIDTH := 1600
 var map_buttons: Array[Button] = []
 var diff_buttons: Array[Button] = []
-var modes: Array[Button] = []
 var stamps: Array[Label] = []
 var summary: Label
 var tool_note: Label
@@ -46,8 +45,6 @@ const DIFF_TEXT := [
 		"rows": ["All 20 profiles", "Reconstruct it; only the discovery is on record", "May differ from where the body was found", "Groups may share one alibi; reconcile every record", "First lead in the file, hints, Field Guide", "The issued field kit"],
 		"note": "Nobody is excluded in advance: every profile was inside the building."},
 ]
-const MODE_TEXT := {"cold": "Lights on their usual circuits. Work at your own pace.",
-	"night": "One supply at the entrance: route lamps or work lights. J works on either."}
 
 func rect(parent:Control, at:Rect2, color:Color) -> ColorRect:
 	var paper := ColorRect.new()
@@ -196,17 +193,11 @@ func _ready() -> void:
 	rule.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	lcol.add_child(rule)
 	summary = _row_label(lcol,"",30,FACE,Color("#4a4238"))
-	var mrow := HBoxContainer.new()
-	mrow.add_theme_constant_override("separation",14)
-	lcol.add_child(mrow)
-	for i in 2:
-		var id: String = ["cold","night"][i]
-		var m := button(mrow,tr("mode."+id),Rect2(0,0,0,0),1,pick_mode.bind(id))
-		m.custom_minimum_size = Vector2(280,54)
-		m.add_theme_font_size_override("font_size",26 + (3 if GameState.text_large else 0))
-		modes.append(m)
-	mode_note = _row_label(lcol,"",21,BODY,Color("#2f2a23"))
+	mode_note = _row_label(lcol,"Every address is dark, old and half-powered. Your torch and the field computer (J) are always with you.",21,BODY,Color("#2f2a23"))
 	mode_note.custom_minimum_size = Vector2(574,0)
+	var gap := Control.new()
+	gap.custom_minimum_size.y = 6
+	lcol.add_child(gap)
 	for i in ND.DIFFS.size():
 		diff_buttons.append(_difficulty_card(lcol,i))
 	# right sheet: detail of the chosen difficulty, read from the same state as the cards
@@ -341,17 +332,13 @@ func _card_edge(i:int) -> ColorRect:
 	e.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return e
 
-## Keyboard: arrows move inside the difficulty and mode groups, Tab goes on to Depart.
+## Keyboard: arrows move inside the difficulty group, Tab goes on to Depart.
 func _wire_focus() -> void:
 	for i in diff_buttons.size():
 		var b := diff_buttons[i]
-		b.focus_neighbor_top = b.get_path_to(diff_buttons[i-1] if i > 0 else modes[0])
+		b.focus_neighbor_top = b.get_path_to(diff_buttons[i-1] if i > 0 else diff_buttons[0])
 		b.focus_neighbor_bottom = b.get_path_to(diff_buttons[i+1] if i < 3 else depart)
 		b.focus_neighbor_right = b.get_path_to(depart)
-	modes[0].focus_neighbor_right = modes[0].get_path_to(modes[1])
-	modes[1].focus_neighbor_left = modes[1].get_path_to(modes[0])
-	for m in modes:
-		m.focus_neighbor_bottom = m.get_path_to(diff_buttons[sel_diff])
 	depart.focus_neighbor_top = depart.get_path_to(diff_buttons[3])
 	depart.focus_neighbor_left = depart.get_path_to(diff_buttons[sel_diff])
 
@@ -381,11 +368,6 @@ func _toggle(key:String) -> void:
 	if key == "text_large": relayout_requested.emit()
 	else: show_maps()
 
-func pick_mode(value:String) -> void:
-	field_mode = value
-	GameState.play_2d("paper", -20.0, 1.1)
-	show_maps()
-
 func pick_diff(i:int) -> void:
 	sel_diff = i
 	GameState.play_2d("paper", -18.0, 0.9)
@@ -401,21 +383,6 @@ func show_maps() -> void:
 		card_labels[i][0].add_theme_color_override("font_color", LEVEL_COLORS[i] if sel else TYPE)
 		card_labels[i][3].text = "✓ SELECTED" if sel else ""
 		card_labels[i][2].visible = not sel
-	for i in modes.size():
-		var id: String = ["cold","night"][i]
-		modes[i].text = ("✓ " if field_mode == id else "") + tr("mode."+id)
-		var on := field_mode == id
-		var ms := StyleBoxFlat.new()
-		ms.bg_color = Color("#594234") if on else Color("#dcceb0")
-		ms.border_color = TYPE
-		ms.border_width_bottom = 3
-		for state in ["normal","hover","pressed"]:
-			var x := ms.duplicate() as StyleBoxFlat
-			if state == "hover": x.bg_color = x.bg_color.lightened(.1)
-			modes[i].add_theme_stylebox_override(state, x)
-		for state in ["font_color","font_hover_color","font_focus_color","font_pressed_color"]:
-			modes[i].add_theme_color_override(state, STOCK if on else TYPE)
-	mode_note.text = MODE_TEXT.get(field_mode, "")
 	var d: Dictionary = DIFF_TEXT[sel_diff]
 	detail_title.text = Terms.difficulty(sel_diff).to_upper()
 	detail_title.add_theme_color_override("font_color", LEVEL_COLORS[sel_diff])
@@ -423,7 +390,7 @@ func show_maps() -> void:
 	for r in detail_rows.size(): detail_rows[r].text = d.rows[r]
 	summary.text = "%s  ·  Difficulty" % Terms.pavilion(ND.MAPS[sel_map].id)
 	depart_line.text = d.note
-	summary_line.text = "%s · %s · %s · %d involved" % [Terms.pavilion(ND.MAPS[sel_map].id), tr("mode."+field_mode), Terms.difficulty(sel_diff), ND.DIFFS[sel_diff].people]
+	summary_line.text = "%s · %s · %d involved" % [Terms.pavilion(ND.MAPS[sel_map].id), Terms.difficulty(sel_diff), ND.DIFFS[sel_diff].people]
 	for t: Button in toggles:
 		t.text = "%s: %s" % [String(t.get_meta("label")), "On" if bool(GameState.get(String(t.get_meta("key")))) else "Off"]
 	detail_rows[5].text = "Issued kit: field computer (J), torch, swab, print brush, camera, " + ("archive tape deck" if upgraded else "tape recorder")

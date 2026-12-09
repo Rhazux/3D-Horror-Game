@@ -9,6 +9,15 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+## 2026-12-09 · 0.14.0-dev: výjezdový rozkaz, Continue Case, jedna temná atmosféra
+
+- **Výjezdový rozkaz** na pravé tabuli služebny: okrová složka se dvěma listy, čtyři velké barevné karty obtížnosti (zelená, modrá, okrová, tmavě červená), vybraná karta má barevný okraj, tónované pozadí a text „✓ SELECTED“, fokus klávesnice je samostatný tmavý rámeček. Detail vpravo popisuje pravidla generátoru v3 (lidé, čas, místo, postup, vedení, výbava) bez spoilerů a bez slibů délky. Souhrn před odjezdem, přepínače *Subtitles* a *Large text*, jediný *Depart* (dvojklik nezaloží dva spisy).
+- **Continue Case** je přímo na tabuli adres s kódem spisu i v Esc menu služebny. Ověřeno na Windows reálnou myší a klávesnicí: spis → Save & Return → služebna → Continue Case → stejný spis, i po ukončení a novém spuštění hry. Nový odjezd rozehraný spis odloží do archivu; když archiv nejde zapsat, nic se nenahradí.
+- **Esc o úroveň zpět**: rozkaz → adresy → místnost; Nastavení z menu → menu. Mezerník na tabuli stiskne zaostřený ovládací prvek, tabuli nezavře.
+- **Esc menu** ve spisu i ve služebně v papírovém vzhledu složky.
+- **J**: bez interního ID osoby, Case Overview ukazuje *To establish* a *Current lead*, Final Report vypisuje, co ještě chybí. Hlášené „kliknutí funguje až po kliknutí na titulek“: diagnostická sonda na Windows ukázala, že kliknutí v pravé horní části obrazovky vůbec nedorazila do okna hry (systém hlásil odchod myši z okna, přestože kurzor byl uvnitř). Po posunutí okna fungovalo první kliknutí na záložku hned. Příčinou bylo neviditelné okno jiné aplikace během dálkového ovládání, ne hra. Navíc hra po uvolnění kurzoru posune ukazatel o pixel zpět, aby Windows spolehlivě ohlásil vstup myši do okna.
+- **Herní režimy zrušeny.** Všechny čtyři mapy a obtížnosti mají jednu temnou atmosféru: tlumená a vadná svítidla s nepravidelným problikáváním, mrtvá svítidla mimo záznamy, nižší okolní světlo, baterka má význam. Prostorové zvuky (potrubí, konstrukce, vadné zářivky, dveře, jednotlivé kroky, šepot) se střídají ve fázích klidu a napětí, mají více variant a přicházejí z věrohodných míst za zdmi a dveřmi. Ozvěny příběhu vycházejí jen z oběti a místa nálezu. Viz [Jednotná hororová atmosféra](../systemy/atmosfera.md).
+
 ## 2026-12-09 · 0.14.0-dev: stálí lidé, charakteristiky a vyšetřování přes J
 
 Nové spisy používají pravidla v3: dvacet stálých lidí z registru, šest charakteristik A–F a šestnáct premis pro čtyři budovy. Ve spisu je aktivních 6, 8, 12 nebo 20 lidí; ostatní jsou na stránce People šedě v části *Not involved in this case*. Stopu charakteristiky hráč vyfotí, odebere nebo otočí a porovná s referencí v příručce. Do filtru profilu ji zařadí sám; nesoulad je hypotéza, ne vyloučení. Vina se dokládá záznamem, který stopu spojuje s útokem, a strukturou spisu (klíč, hodiny, kopie, svědek, krev).

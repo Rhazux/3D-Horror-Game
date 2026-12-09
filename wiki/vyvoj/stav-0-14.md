@@ -21,13 +21,17 @@ Stav: **hotovo** = implementováno a ověřeno uvedenou metodou · **rozpracová
 | People: involved / not involved, filtr profilu, Why? | hotovo | snímky všech obtížností (`tests/v3_ui_shots`) |
 | 16 premis, 7 struktur, historie New Case | hotovo | test (16 premis, 7 struktur, 20 pachatelů) |
 | Staré kódy v1 a v2 | hotovo | `nc_v1_codes_test` 262/262, `english_case_test`, `regression_test` PASS |
-| Esc: Resume / Settings / Save & Return to Office / Credits / Quit | hotovo | kód; ruční průchod na Windows neověřen |
+| Esc: Resume / Settings / Save & Return to Office / Credits / Quit | hotovo | Windows, reálná myš: Save & Return, Quit |
+| Výjezdový rozkaz: 4 barevné karty, detail, souhrn, jediný Depart | hotovo | Windows snímky všech obtížností; `tests/office_board_shots` PASS (1600×900, 1280×720 velké písmo) |
+| Continue Case na tabuli i po restartu | hotovo | Windows, reálný vstup: N413-YHNNV-A pokračuje po ukončení hry; `tests/continue_test.gd` PASS |
+| Kliknutí v J | hotovo | Windows sonda: příčina mimo hru (cizí okno), první kliknutí funguje |
+| Jedna temná atmosféra bez režimů | hotovo | `tests/dread_test` PASS na 4 mapách; snímky |
 | Služebna jediný rozcestník, žádná cesta do `main_menu.tscn` | hotovo | `grep` + průchod do archivu |
 | Výpovědi z J (Statements) s doplňujícími otázkami | hotovo | snímek, kód |
 | Legacy Case označení | hotovo | úvodní desky, Case Overview |
 | Průchod hrou ze spisu po archiv | rozpracováno | nemocnice N113-AAA8T-A 3/3, kaple N413-AED43-A doloženo, třídírna, kino viz [protokol](../technika/testovaci-protokol-v0-14.md) |
 | Prostorový audit dveří, oken, svítidel | neověřeno | |
-| Zvukový audit | neověřeno | |
+| Zvukový audit | rozpracováno | prostorové události s okluzí; poslech člověkem neproveden |
 | Windows export a měření | rozpracováno | |
 | Lidské hraní a poslech | neověřeno | není k dispozici; neblokuje ostatní práci |
 

@@ -392,7 +392,39 @@ static func build_case(map: int, diff: int, seed_v: int, attempt: int) -> Dictio
 	_place_all(ctx)
 	if c.has("error"):
 		return {}
+	_polish(c)
 	return c
+
+
+## Room and building names that take no article (“Room 104”, “Corridor A”).
+const NO_ARTICLE := ["Corridor A", "Room 104", "St. Anne’s Hospital"]
+
+static func _fix(t: String) -> String:
+	for n: String in NO_ARTICLE:
+		t = t.replace("the " + n, n).replace("The " + n, n)
+	return t
+
+static func _polish(c: Dictionary) -> void:
+	for k: String in ["report", "original", "known", "reason", "motive", "open", "first_task", "story", "consequence", "title"]:
+		if c.has(k):
+			c[k] = _fix(String(c[k]))
+	c["links"] = (c.get("links", []) as Array).map(func(x: String) -> String: return _fix(x))
+	for e: Dictionary in c["evidence"]:
+		for k: String in ["title", "front", "back", "spot_label"]:
+			if e.has(k):
+				e[k] = _fix(String(e[k]))
+		if e.has("recording"):
+			e["recording"]["device"] = _fix(String(e["recording"]["device"]))
+			for x: Dictionary in e["recording"]["events"]:
+				x["text"] = _fix(String(x["text"]))
+	for p: Dictionary in c["persons"]:
+		p["statement"] = (p.get("statement", []) as Array).map(func(x: String) -> String: return _fix(x))
+		for fu: Dictionary in p.get("followups", []):
+			fu["line"] = _fix(String(fu["line"]))
+		if p.has("relation"):
+			p["relation"] = _fix(String(p["relation"]))
+	for o: Dictionary in c.get("sync_options", []):
+		o["text"] = _fix(String(o["text"]))
 
 
 # ------------------------------------------------------------ evidence helpers
@@ -796,7 +828,7 @@ static func _traits(ctx: Dictionary, culprit: String) -> void:
 			"D": "the original object, never opened since", "E": "the original book with its copy", "F": "the original sheet"}[code]
 		_ev(ctx, "trait_" + code, "trait", "", "trait", cap(String(tr[0])),
 			"%s. Found as %s. %s" % [cap(String(tr[0])), found_as, info["action"]],
-			"A characteristic alone does not say whose it is or when it was made. Check what connects it to the night of the attack.", "trait",
+			"A characteristic alone does not say whose it is or when it was made. Check what connects it to the night of the attack.", "trait_" + code,
 			[{"t": "sig_trace", "code": code, "trace": "trait_" + code}], {"trait": code, "method": info["method"], "found_as": found_as})
 	# two connecting records: a period scene photograph and the evidence log
 	var first: Array = order.slice(0, 2)
@@ -819,7 +851,7 @@ static func _traits(ctx: Dictionary, culprit: String) -> void:
 	var amb: String = not_mine[_h(key + ["ambient"]) % not_mine.size()]
 	_ev(ctx, "ambient_" + amb, "trait", "", "ambient", cap(String(D.AMBIENT[amb][map])),
 		"%s. It looks like the %s described in the Field Guide." % [cap(String(D.AMBIENT[amb][map])), D.TRAITS[amb]["name"]],
-		"Nothing records when this was made or connects it to the night of the attack. It may be years older or newer.", "ambient",
+		"Nothing records when this was made or connects it to the night of the attack. It may be years older or newer.", "ambient_" + amb,
 		[{"t": "sig_trace", "code": amb, "trace": "ambient_" + amb, "ambient": true}], {"trait": amb, "method": D.TRAITS[amb]["method"], "ambient": true, "found_as": "an ordinary object in the building"})
 
 

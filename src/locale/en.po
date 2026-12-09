@@ -1220,7 +1220,7 @@ msgid "archive.invalid"
 msgstr "That code does not match a valid case. Check the letters, numbers and hyphens."
 
 msgid "journal.tab.spis"
-msgstr "Case File"
+msgstr "Case Overview"
 
 msgid "journal.tab.podezreli"
 msgstr "People"
@@ -1235,7 +1235,7 @@ msgid "journal.tab.souvislosti"
 msgstr "Connections"
 
 msgid "journal.tab.vyslech"
-msgstr "Interviews"
+msgstr "Statements"
 
 msgid "lab.readable"
 msgstr "Readable markers: {marks}"

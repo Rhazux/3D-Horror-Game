@@ -466,7 +466,7 @@ func _guide_traits() -> void:
 
 
 const ROUTE_NOTES := {
-	"prijem":"Face Corridor A from the chequered reception. The first door on the right is the nurses’ station (Sesterna), opposite Room 104. Go through the nurses’ station to reach the examination room (Vyšetřovna). Corridor B branches off reception beside the desk and serves Medical Records, the operating theatre and the store. To leave, return to the chequered floor and use the glass entrance doors.",
+	"prijem":"Face Corridor A from the chequered reception. The first door on the right is the nurses’ station, opposite Room 104. Go through the nurses’ station to reach the examination room. Corridor B branches off reception beside the desk and serves Medical Records, the operating theatre and the store. To leave, return to the chequered floor and use the glass entrance doors.",
 	"hudba":"From the service rooms return through the nave, past the pews, into the narthex. Continue into the west porch for the street door. The choir room opens off the narthex and connects to the robing room.",
 	"zasobovani":"From the service rooms cross the sorting floor to parcel acceptance. The weighing bay opens off parcel acceptance. For the street door, go from parcel acceptance into the staff entrance. Check the scale beside the loading shutter when the opening file mentions a weighed parcel.",
 	"provoz":"From the service rooms cross the auditorium into the foyer. The film inspection bench stands near the stage. From the foyer, go through the ticket lobby to reach the street door. The interval lounge connects the foyer to the film store."
@@ -529,7 +529,7 @@ func _page_spis() -> void:
 		_right.add_child(_hand(c["consequence"], 26, INK_BLUE))
 		var hb2 := HBoxContainer.new()
 		hb2.add_theme_constant_override("separation", 14)
-		for a: Array in [["novy", "Nový případ"], ["menu", "Návrat na oddělení"]]:
+		for a: Array in [["novy", "New Case"], ["menu", "Return to Office"]]:
 			var b := _ink_button(a[1], 24)
 			b.pressed.connect(func() -> void: finished_requested.emit(a[0]))
 			hb2.add_child(b)
@@ -1689,7 +1689,7 @@ func _page_timeline_new() -> void:
 			var rec: Dictionary = e["recording"]
 			for index in rec.events.size():
 				var ev: Dictionary = rec.events[index]
-				if ev.get("common", false) or String(ev["text"]).begins_with("Postava se rozmáchne") or ev.has("set") and String(ev["text"]).begins_with("K pultu"):
+				if ev.get("common", false) or String(ev["text"]).begins_with("Postava se rozmáchne") or String(ev["text"]).begins_with("The figure swings") or ev.has("set") and (String(ev["text"]).begins_with("K pultu") or String(ev["text"]).ends_with("sits down at the desk.")):
 					rows.append([int(rec["start"]) + int(ev["t"]), String(shown.recording.events[index].text), shown.title, tr("timeline.camera").format({"clock": shown.recording.clock}), found_t, e["id"], -1])
 			continue
 		if e["kind"] in ["sample", "print"]:

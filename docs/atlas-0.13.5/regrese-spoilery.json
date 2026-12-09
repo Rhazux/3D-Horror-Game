@@ -1,0 +1,4593 @@
+[
+  {
+    "code": "N112-4TAXX-H",
+    "dimensions": [
+      {
+        "answer": "p1",
+        "answer_text": "Zdeněk Kalina",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the room 104. Věroslava Hájková sustained a blunt-force injury. The victim’s blood markers are A · 11 · P. There is also another person’s blood on the v…",
+            "id": "ohledani",
+            "room": "Čekárna",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Room 104 · table by the bottom wall"
+          },
+          {
+            "excerpt": "Reference cards: Tomáš Hrubý: A · 18 · T; Vít Vrba: B · 12 · S; Naděžda Štěpánková: E · 16 · S.",
+            "id": "karty_krev1",
+            "room": "Sesterna příjmu",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 1",
+            "where": "Nurses’ station · table by the bottom wall"
+          },
+          {
+            "excerpt": "Third-floor lift repair, 22:08–23:00. Worked without a break: Naděžda Štěpánková. Checked by the foreman.",
+            "id": "alibi_krev",
+            "room": "Laboratoř",
+            "status": "cited",
+            "title": "Workshop log · separate sheet",
+            "where": "Operating theatre laboratory · table by the bottom wall"
+          },
+          {
+            "excerpt": "Dried blood in the room 104, in the corner by the wall. A sample can be collected.",
+            "id": "krev_utocnika",
+            "room": "Čekárna",
+            "status": "cited",
+            "title": "Unidentified blood drops · in the corner by the wall",
+            "where": "Room 104 · in the corner by the wall"
+          },
+          {
+            "excerpt": "Reference cards: Zdeněk Kalina: E · 16 · T; Vlasta Urbanová: B · 14 · Q; Bohdana Málková: D · 10 · T.",
+            "id": "karty_krev2",
+            "room": "Laboratoř",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 2",
+            "where": "Operating theatre laboratory · cabinet by the top wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p1"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Zdeněk Kalina.",
+        "state": "Správně doloženo",
+        "truth_text": "Zdeněk Kalina",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "sluchatko",
+        "answer_text": "telefonní sluchátko",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the room 104: telephone handset, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies it a…",
+            "id": "predmet",
+            "room": "Čekárna",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Room 104 · table by the bottom wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "sluchatko"
+        ],
+        "proves": "Tvé přílohy samy dokazují: telefonní sluchátko.",
+        "state": "Správně doloženo",
+        "truth_text": "telefonní sluchátko",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Medical examiner’s report",
+      "Property recovery report",
+      "Staff blood profiles · folder 1",
+      "Operations meeting attendance sheet",
+      "Workshop log · separate sheet",
+      "Unidentified blood drops · in the corner by the wall",
+      "Nurses’ station visitors’ book",
+      "Staff blood profiles · folder 2",
+      "Duty register"
+    ],
+    "metres": 340.851551409236,
+    "mode": "night",
+    "run_id": "1796809873-67741",
+    "score": [
+      2,
+      2
+    ]
+  },
+  {
+    "code": "N112-YEZDR-A",
+    "dimensions": [
+      {
+        "answer": "p3",
+        "answer_text": "Věra Linhartová",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Video from the examination room. The camera has a microphone. Its own clock appears in the lower left of the picture.",
+            "id": "zaznam_mista",
+            "room": "Sesterna příjmu",
+            "status": "cited",
+            "title": "Camera tape · examination room",
+            "where": "Nurses’ station · table by the bottom wall"
+          },
+          {
+            "excerpt": "21:37–22:27. Treatment and dressing of cuts in the infirmary. Patients: Ivana Řezáčová. Signed by the attending doctor.",
+            "id": "alibi1",
+            "room": "Sesterna příjmu",
+            "status": "cited",
+            "title": "Treatment record",
+            "where": "Nurses’ station · table by the bottom wall"
+          },
+          {
+            "excerpt": "One double lighting dip tonight. The switchboard relay changed over and the exchange buzzed twice. Several single dips occurred. No times recorded.",
+            "id": "vypadky",
+            "room": "Archiv chorobopisů",
+            "status": "cited",
+            "title": "Switchgear room log",
+            "where": "Medical records · side table by the right wall"
+          },
+          {
+            "excerpt": "Video and sound from reception. The clock shown in the corner is the reception clock.",
+            "id": "zaznam_recepce",
+            "room": "Recepce příjmu",
+            "status": "cited",
+            "title": "Reception desk camera tape",
+            "where": "Corridor A · desk by the left wall"
+          },
+          {
+            "excerpt": "Off-site call, 21:51–22:34. Crew: Dana Kolářová, Vít Beneš, Taťána Bartošová.",
+            "id": "alibi0",
+            "room": "Recepce příjmu",
+            "status": "cited",
+            "title": "Ambulance trip sheet",
+            "where": "the transport trolley in Corridor A"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p3"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Věra Linhartová.",
+        "state": "Správně doloženo",
+        "truth_text": "Věra Linhartová",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "hasak",
+        "answer_text": "hasák z dílny",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the examination room: workshop pipe wrench, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner iden…",
+            "id": "predmet",
+            "room": "Vyšetřovna",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Examination room · cabinet by the top wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "hasak"
+        ],
+        "proves": "Tvé přílohy samy dokazují: hasák z dílny.",
+        "state": "Správně doloženo",
+        "truth_text": "hasák z dílny",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "spravne",
+        "answer_text": "Kamera v místnosti „Vyšetřovna“ jde o 4 min 50 s napřed oproti recepci",
+        "decisive": [
+          {
+            "excerpt": "Videopásek z kamery v místnosti „Vyšetřovna“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+            "id": "zaznam_mista",
+            "room": "Sesterna příjmu",
+            "status": "cited",
+            "title": "Záznam kamery – Vyšetřovna",
+            "where": "Sesterna příjmu – skříňka se zásuvkami u spodní stěny"
+          },
+          {
+            "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+            "id": "zaznam_recepce",
+            "room": "Recepce příjmu",
+            "status": "cited",
+            "title": "Záznam kamery u pultu recepce",
+            "where": "Recepce příjmu – psací stůl u levé stěny"
+          },
+          {
+            "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+            "id": "vypadky",
+            "room": "Archiv chorobopisů",
+            "status": "cited",
+            "title": "Provozní kniha rozvodny",
+            "where": "Archiv chorobopisů – archivní stůl u levé stěny"
+          }
+        ],
+        "key": "sync",
+        "name": "Jak jdou hodiny kamery proti recepci",
+        "state": "Správně doloženo",
+        "truth_text": "Kamera v místnosti „Vyšetřovna“ jde o 4 min 50 s napřed oproti recepci",
+        "why": "Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 22.00.58 a na recepci v 21.56.08, takže kamera jde o 4 min 50 s napřed."
+      }
+    ],
+    "evidence": [
+      "Nurses’ station visitors’ book",
+      "Camera tape · examination room",
+      "Treatment record",
+      "Porter’s log · clock adjustment",
+      "Switchgear room log",
+      "Reception desk camera tape",
+      "Duty register",
+      "Ambulance trip sheet",
+      "Medical examiner’s report",
+      "Property recovery report"
+    ],
+    "metres": 184.791665850429,
+    "mode": "cold",
+    "run_id": "1796809873-80423",
+    "score": [
+      3,
+      3
+    ]
+  },
+  {
+    "code": "N122-6SJNZ-B",
+    "dimensions": [
+      {
+        "answer": "p7",
+        "answer_text": "Simona Šťastná",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the room 104: workshop pipe wrench, stamped no. 15, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The exami…",
+            "id": "predmet",
+            "room": "Čekárna",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Room 104 · table by the bottom wall"
+          },
+          {
+            "excerpt": "Staff codes used by stores: K-62 Helena Brabcová, K-15 Marie Hrubá, K-23 Aleš Hruška, K-29 Igor Mareš, K-80 Eva Musilová, K-28 Šárka Pešková, K-66 Miroslava Štěpánková…",
+            "id": "kody",
+            "room": "Sesterna příjmu",
+            "status": "cited",
+            "title": "Staff code register",
+            "where": "Nurses’ station · table by the bottom wall"
+          },
+          {
+            "excerpt": "Night issues · workshop pipe wrench. No. 15, issued to K-23 at 19:42, no return recorded; No. 15, issued to K-47 at 21:13, no return recorded; No. 19, issued to K-15 a…",
+            "id": "vydejka",
+            "room": "Sklad prádla",
+            "status": "cited",
+            "title": "Tools and torches issue register",
+            "where": "Linen store · cabinet by the top wall"
+          },
+          {
+            "excerpt": "Third-floor lift repair, 21:20–22:12. Worked without a break: Igor Mareš, Aleš Hruška, Šárka Pešková. Checked by the foreman.",
+            "id": "alibi0",
+            "room": "Sklad prádla",
+            "status": "cited",
+            "title": "Workshop log",
+            "where": "Linen store · side table by the right wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p7"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Simona Šťastná.",
+        "state": "Správně doloženo",
+        "truth_text": "Simona Šťastná",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "hasak",
+        "answer_text": "hasák z dílny",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the room 104: workshop pipe wrench, stamped no. 15, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The exami…",
+            "id": "predmet",
+            "room": "Čekárna",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Room 104 · table by the bottom wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "hasak"
+        ],
+        "proves": "Tvé přílohy samy dokazují: hasák z dílny.",
+        "state": "Správně doloženo",
+        "truth_text": "hasák z dílny",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Property recovery report",
+      "Staff code register",
+      "Treatment record",
+      "Tools and torches issue register",
+      "Workshop log",
+      "Medical examiner’s report",
+      "Corridor card-reader log",
+      "Nurses’ station visitors’ book",
+      "Duty register"
+    ],
+    "metres": 236.908059760197,
+    "mode": "night",
+    "run_id": "1796809873-98579",
+    "score": [
+      2,
+      2
+    ]
+  },
+  {
+    "code": "N122-YY4ZF-A",
+    "dimensions": [
+      {
+        "answer": "p1",
+        "answer_text": "Viktor Brabec",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Reference cards: Alena Fialová: C · 14 · T; Marie Charvátová: C · 15 · P; Božena Bartošová: B · 12 · T; Leoš Havlík: C · 16 · P.",
+            "id": "karty_krev1",
+            "room": "Archiv chorobopisů",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 1",
+            "where": "Medical records · side table by the right wall"
+          },
+          {
+            "excerpt": "Off-site call, 21:33–22:26. Crew: Olga Matoušková.",
+            "id": "alibi_krev",
+            "room": "Laboratoř",
+            "status": "cited",
+            "title": "Ambulance trip sheet · separate sheet",
+            "where": "Operating theatre laboratory · table by the bottom wall"
+          },
+          {
+            "excerpt": "Reference cards: Olga Matoušková: A · 13 · Q; Ondřej Holub: D · 10 · Q; Vojtěch Vrba: C · 12 · T; Viktor Brabec: A · 13 · S.",
+            "id": "karty_krev2",
+            "room": "Laboratoř",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 2",
+            "where": "Operating theatre laboratory · table by the bottom wall"
+          },
+          {
+            "excerpt": "Examination in the examination room. Věroslava Hájková sustained a blunt-force injury. The victim’s blood markers are E · 17 · P. There is also another person’s blood…",
+            "id": "ohledani",
+            "room": "Vyšetřovna",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Examination room · desk by the left wall"
+          },
+          {
+            "excerpt": "Dried blood in the examination room, in the corner by the wall. A sample can be collected.",
+            "id": "krev_utocnika",
+            "room": "Vyšetřovna",
+            "status": "cited",
+            "title": "Unidentified blood drops · in the corner by the wall",
+            "where": "Examination room · in the corner by the wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p1"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Viktor Brabec.",
+        "state": "Správně doloženo",
+        "truth_text": "Viktor Brabec",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "svitilna",
+        "answer_text": "těžká služební svítilna",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the examination room: heavy service torch, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner ident…",
+            "id": "predmet",
+            "room": "Vyšetřovna",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Examination room · desk by the left wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "svitilna"
+        ],
+        "proves": "Tvé přílohy samy dokazují: těžká služební svítilna.",
+        "state": "Správně doloženo",
+        "truth_text": "těžká služební svítilna",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Workshop log",
+      "Staff blood profiles · folder 1",
+      "Nurses’ station visitors’ book",
+      "Ambulance trip sheet · separate sheet",
+      "Staff blood profiles · folder 2",
+      "Patrol log",
+      "Duty register",
+      "Medical examiner’s report",
+      "Property recovery report",
+      "Unidentified blood drops · in the corner by the wall"
+    ],
+    "metres": 210.684367071586,
+    "mode": "cold",
+    "run_id": "1796809888-44927",
+    "score": [
+      2,
+      2
+    ]
+  },
+  {
+    "code": "N132-4PG4M-B",
+    "dimensions": [
+      {
+        "answer": "p5",
+        "answer_text": "Josef Kubát",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Off-site call, 21:14–21:54. Crew: Šimon Tichý, Jitka Bartošová.",
+            "id": "alibi2",
+            "room": "Služební vestibul",
+            "status": "cited",
+            "title": "Ambulance trip sheet",
+            "where": "Reception · table by the bottom wall"
+          },
+          {
+            "excerpt": "Video from the room 104. The camera has a microphone. Its own clock appears in the lower left of the picture.",
+            "id": "zaznam_mista",
+            "room": "Sesterna příjmu",
+            "status": "cited",
+            "title": "Camera tape · room 104",
+            "where": "Nurses’ station · table by the bottom wall"
+          },
+          {
+            "excerpt": "21:10–21:52. Treatment and dressing of cuts in the infirmary. Patients: Otakar Komárek. Signed by the attending doctor.",
+            "id": "alibi4",
+            "room": "Sesterna příjmu",
+            "status": "cited",
+            "title": "Treatment record",
+            "where": "Nurses’ station · table by the bottom wall"
+          },
+          {
+            "excerpt": "Operations meeting, 21:20–21:49. The room was locked from the inside. Present: Lukáš Jelínek, Hynek Soukup, Olga Šindelářová.",
+            "id": "alibi1",
+            "room": "Sesterna příjmu",
+            "status": "cited",
+            "title": "Operations meeting attendance sheet",
+            "where": "Nurses’ station · table by the right wall"
+          },
+          {
+            "excerpt": "One double lighting dip tonight. The switchboard relay changed over and the exchange buzzed twice. Several single dips occurred. No times recorded.",
+            "id": "vypadky",
+            "room": "Archiv chorobopisů",
+            "status": "cited",
+            "title": "Switchgear room log",
+            "where": "Medical records · desk by the left wall"
+          },
+          {
+            "excerpt": "At 21:00 the porter set the reception clock to the radio time signal. The pavilion camera clocks are set independently.",
+            "id": "serizeni",
+            "room": "Archiv chorobopisů",
+            "status": "cited",
+            "title": "Porter’s log · clock adjustment",
+            "where": "Medical records · desk by the left wall"
+          },
+          {
+            "excerpt": "Third-floor lift repair, 21:27–22:04. Worked without a break: Radka Trnková, Vlasta Fialová, Matěj Brabec. Checked by the foreman.",
+            "id": "alibi0",
+            "room": "Sklad prádla",
+            "status": "cited",
+            "title": "Workshop log",
+            "where": "Linen store · cabinet by the top wall"
+          },
+          {
+            "excerpt": "Line 12 was engaged from 21:09 to 22:04. Caller or callers: Bohumil Vacek. The operator confirms the voices against the names.",
+            "id": "alibi3",
+            "room": "Recepce příjmu",
+            "status": "cited",
+            "title": "Switchboard call log",
+            "where": "the transport trolley in Corridor A"
+          },
+          {
+            "excerpt": "Video and sound from reception. The clock shown in the corner is the reception clock.",
+            "id": "zaznam_recepce",
+            "room": "Recepce příjmu",
+            "status": "cited",
+            "title": "Reception desk camera tape",
+            "where": "Corridor A · desk by the left wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p5"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Josef Kubát.",
+        "state": "Správně doloženo",
+        "truth_text": "Josef Kubát",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "stojan",
+        "answer_text": "kovový stojan na infuze",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the room 104: metal IV stand, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies it as t…",
+            "id": "predmet",
+            "room": "Čekárna",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Room 104 · side table by the right wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "stojan"
+        ],
+        "proves": "Tvé přílohy samy dokazují: kovový stojan na infuze.",
+        "state": "Správně doloženo",
+        "truth_text": "kovový stojan na infuze",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "X",
+        "answer_text": "Čekárna",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the medical records. Hedvika Sládková sustained a blunt-force injury. The victim’s blood markers are D · 10 · T. There is little blood around the body.…",
+            "id": "ohledani",
+            "room": "Archiv chorobopisů",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Medical records · side table by the right wall"
+          },
+          {
+            "excerpt": "Dried blood in the room 104, by the radiator. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Čekárna",
+            "status": "cited",
+            "title": "Blood on the floor · by the radiator",
+            "where": "Room 104 · by the radiator"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "X"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Čekárna.",
+        "state": "Správně doloženo",
+        "truth_text": "Čekárna",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "21.32 až 21.42",
+        "answer_text": "21.32 až 21.42",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Video from the room 104. The camera has a microphone. Its own clock appears in the lower left of the picture.",
+            "id": "zaznam_mista",
+            "room": "Sesterna příjmu",
+            "status": "cited",
+            "title": "Camera tape · room 104",
+            "where": "Nurses’ station · table by the bottom wall"
+          },
+          {
+            "excerpt": "One double lighting dip tonight. The switchboard relay changed over and the exchange buzzed twice. Several single dips occurred. No times recorded.",
+            "id": "vypadky",
+            "room": "Archiv chorobopisů",
+            "status": "cited",
+            "title": "Switchgear room log",
+            "where": "Medical records · desk by the left wall"
+          },
+          {
+            "excerpt": "At 21:00 the porter set the reception clock to the radio time signal. The pavilion camera clocks are set independently.",
+            "id": "serizeni",
+            "room": "Archiv chorobopisů",
+            "status": "cited",
+            "title": "Porter’s log · clock adjustment",
+            "where": "Medical records · desk by the left wall"
+          },
+          {
+            "excerpt": "Video and sound from reception. The clock shown in the corner is the reception clock.",
+            "id": "zaznam_recepce",
+            "room": "Recepce příjmu",
+            "status": "cited",
+            "title": "Reception desk camera tape",
+            "where": "Corridor A · desk by the left wall"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "21.32 až 21.42"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 21.32 až 21.42.",
+        "state": "Správně doloženo",
+        "truth_text": "21.32 až 21.42",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "spravne",
+        "answer_text": "Kamera v místnosti „Čekárna“ jde o 5 min 19 s napřed oproti recepci",
+        "decisive": [
+          {
+            "excerpt": "Videopásek z kamery v místnosti „Čekárna“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+            "id": "zaznam_mista",
+            "room": "Sesterna příjmu",
+            "status": "cited",
+            "title": "Záznam kamery – Čekárna",
+            "where": "Sesterna příjmu – skříňka se zásuvkami u levé stěny"
+          },
+          {
+            "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+            "id": "zaznam_recepce",
+            "room": "Recepce příjmu",
+            "status": "cited",
+            "title": "Záznam kamery u pultu recepce",
+            "where": "Recepce příjmu – předávací schránka u spodní stěny"
+          },
+          {
+            "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+            "id": "vypadky",
+            "room": "Archiv chorobopisů",
+            "status": "cited",
+            "title": "Provozní kniha rozvodny",
+            "where": "Archiv chorobopisů – zásuvková skříň u pravé stěny"
+          }
+        ],
+        "key": "sync",
+        "name": "Jak jdou hodiny kamery proti recepci",
+        "state": "Správně doloženo",
+        "truth_text": "Kamera v místnosti „Čekárna“ jde o 5 min 19 s napřed oproti recepci",
+        "why": "Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 21.29.59 a na recepci v 21.24.40, takže kamera jde o 5 min 19 s napřed."
+      }
+    ],
+    "evidence": [
+      "Ambulance trip sheet",
+      "Camera tape · room 104",
+      "Treatment record",
+      "Operations meeting attendance sheet",
+      "Switchgear room log",
+      "Porter’s log · clock adjustment",
+      "Workshop log",
+      "Medical examiner’s report",
+      "Blood on the floor · by the radiator",
+      "Property recovery report",
+      "Switchboard call log",
+      "Reception desk camera tape",
+      "Nurses’ station visitors’ book",
+      "Duty register"
+    ],
+    "metres": 219.583953862857,
+    "mode": "night",
+    "run_id": "1796809889-94522",
+    "score": [
+      5,
+      5
+    ]
+  },
+  {
+    "code": "N132-XPDSV-A",
+    "dimensions": [
+      {
+        "answer": "p6",
+        "answer_text": "Eva Soukupová",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Night issues · switchgear key in its metal case. No. 8, issued to K-10 at 20:16, returned at 21:16; No. 8, issued to K-51 at 21:46, no return recorded; No. 11, issued…",
+            "id": "vydejka",
+            "room": "Sklad prádla",
+            "status": "cited",
+            "title": "Tools and torches issue register",
+            "where": "Linen store · table by the bottom wall"
+          },
+          {
+            "excerpt": "Recovered in the room 104: switchgear key in its metal case, stamped no. 8, bearing traces of the victim’s blood. The wound is consistent with the shape of this object…",
+            "id": "predmet",
+            "room": "Čekárna",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Room 104 · side table by the right wall"
+          },
+          {
+            "excerpt": "Staff codes used by stores: K-22 Milan Beneš, K-10 Hynek Charvát, K-24 Tomáš Holub, K-82 Radek Hrubý, K-26 Igor Jelínek, K-01 Svatopluk Matoušek, K-51 Eva Soukupová, K…",
+            "id": "kody",
+            "room": "Recepce příjmu",
+            "status": "cited",
+            "title": "Staff code register",
+            "where": "Corridor A · desk by the left wall"
+          },
+          {
+            "excerpt": "Line in the room 104. The victim’s call began at 22:00 and broke off mid-sentence at 22:02. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Recepce příjmu",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "the transport trolley in Corridor A"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p6"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Eva Soukupová.",
+        "state": "Správně doloženo",
+        "truth_text": "Eva Soukupová",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "klic",
+        "answer_text": "klíč od rozvodny v kovovém pouzdře",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the room 104: switchgear key in its metal case, stamped no. 8, bearing traces of the victim’s blood. The wound is consistent with the shape of this object…",
+            "id": "predmet",
+            "room": "Čekárna",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Room 104 · side table by the right wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "klic"
+        ],
+        "proves": "Tvé přílohy samy dokazují: klíč od rozvodny v kovovém pouzdře.",
+        "state": "Správně doloženo",
+        "truth_text": "klíč od rozvodny v kovovém pouzdře",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "22.02 až 22.12",
+        "answer_text": "22.02 až 22.12",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the room 104. The victim’s call began at 22:00 and broke off mid-sentence at 22:02. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Recepce příjmu",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "the transport trolley in Corridor A"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "22.02 až 22.12"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 22.02 až 22.12.",
+        "state": "Správně doloženo",
+        "truth_text": "22.02 až 22.12",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Operations meeting attendance sheet",
+      "Treatment record",
+      "Ambulance trip sheet",
+      "Corridor card-reader log",
+      "Tools and torches issue register",
+      "Property recovery report",
+      "Patrol log",
+      "Staff code register",
+      "Duty register",
+      "Medical examiner’s report",
+      "Itemised record of the victim’s last call",
+      "Nurses’ station visitors’ book"
+    ],
+    "metres": 369.562182836438,
+    "mode": "cold",
+    "run_id": "1796809890-31689",
+    "score": [
+      3,
+      3
+    ]
+  },
+  {
+    "code": "N142-7MK3V-D",
+    "dimensions": [
+      {
+        "answer": "p2",
+        "answer_text": "Gabriela Charvátová",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the linen store. Ctibor Novotný sustained a blunt-force injury. The victim’s blood markers are C · 16 · Q. There is little blood around the body. Drag m…",
+            "id": "ohledani",
+            "room": "Sklad prádla",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Linen store · cabinet by the top wall"
+          },
+          {
+            "excerpt": "21:14 · Gabriela Charvátová took the room 104 key from the board. “Just for a minute. I’ll bring it back.” Issued by Vojtěch Mareš. Return field blank.",
+            "id": "predani",
+            "room": "Laboratoř",
+            "status": "cited",
+            "title": "Out-of-hours key issue · porter’s notebook",
+            "where": "Operating theatre laboratory · side table by the right wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p2"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Gabriela Charvátová.",
+        "state": "Správně doloženo",
+        "truth_text": "Gabriela Charvátová",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "svitilna",
+        "answer_text": "těžká služební svítilna",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the room 104: heavy service torch, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies it…",
+            "id": "predmet",
+            "room": "Čekárna",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Room 104 · table by the bottom wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "svitilna"
+        ],
+        "proves": "Tvé přílohy samy dokazují: těžká služební svítilna.",
+        "state": "Správně doloženo",
+        "truth_text": "těžká služební svítilna",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "X",
+        "answer_text": "Čekárna",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the linen store. Ctibor Novotný sustained a blunt-force injury. The victim’s blood markers are C · 16 · Q. There is little blood around the body. Drag m…",
+            "id": "ohledani",
+            "room": "Sklad prádla",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Linen store · cabinet by the top wall"
+          },
+          {
+            "excerpt": "Dried blood in the room 104, by the radiator. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Čekárna",
+            "status": "cited",
+            "title": "Blood on the floor · by the radiator",
+            "where": "Room 104 · by the radiator"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "X"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Čekárna.",
+        "state": "Správně doloženo",
+        "truth_text": "Čekárna",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "21.33 až 21.43",
+        "answer_text": "21.33 až 21.43",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the room 104. The victim’s call began at 21:31 and broke off mid-sentence at 21:33. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Sesterna příjmu",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "Nurses’ station · table by the bottom wall"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "21.33 až 21.43"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 21.33 až 21.43.",
+        "state": "Správně doloženo",
+        "truth_text": "21.33 až 21.43",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Treatment record · sheet 2",
+      "Operations meeting attendance sheet",
+      "Key issue register",
+      "Switchboard call log",
+      "Workshop log",
+      "Treatment record",
+      "Property recovery report",
+      "Itemised record of the victim’s last call",
+      "Staff fingerprint cards · folder 2",
+      "Medical examiner’s report",
+      "Patrol log",
+      "Stocktake sign-in sheet",
+      "Key return slip",
+      "Blood on the floor · by the radiator",
+      "Ambulance trip sheet",
+      "Switchboard call log · sheet 2",
+      "Staff fingerprint cards · folder 1",
+      "Duty register",
+      "Staff key case",
+      "Operations meeting attendance sheet · whole shift",
+      "Departmental shift roster",
+      "Nurses’ station visitors’ book",
+      "Out-of-hours key issue · porter’s notebook"
+    ],
+    "metres": 497.270019782212,
+    "mode": "cold",
+    "run_id": "1796809901-64567",
+    "score": [
+      4,
+      4
+    ]
+  },
+  {
+    "code": "N142-KLWGK-B",
+    "dimensions": [
+      {
+        "answer": "p5",
+        "answer_text": "Gabriela Hrubá",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the medical records. Věroslava Hájková sustained a blunt-force injury. The victim’s blood markers are D · 18 · Q. There is little blood around the body.…",
+            "id": "ohledani",
+            "room": "Archiv chorobopisů",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Medical records · side table by the right wall"
+          },
+          {
+            "excerpt": "Line in the examination room. The victim’s call began at 22:03 and broke off mid-sentence at 22:05. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Recepce příjmu",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "the transport trolley in Corridor A"
+          },
+          {
+            "excerpt": "21:58 · Gabriela Hrubá took the examination room key from the board. “Just for a minute. I’ll bring it back.” Issued by Monika Šťastná. Return field blank.",
+            "id": "predani",
+            "room": "Laboratoř",
+            "status": "cited",
+            "title": "Out-of-hours key issue · porter’s notebook",
+            "where": "Operating theatre laboratory · side table by the right wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p5"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Gabriela Hrubá.",
+        "state": "Správně doloženo",
+        "truth_text": "Gabriela Hrubá",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "sluchatko",
+        "answer_text": "telefonní sluchátko",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the examination room: telephone handset, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identif…",
+            "id": "predmet",
+            "room": "Vyšetřovna",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Examination room · desk by the left wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "sluchatko"
+        ],
+        "proves": "Tvé přílohy samy dokazují: telefonní sluchátko.",
+        "state": "Správně doloženo",
+        "truth_text": "telefonní sluchátko",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "O",
+        "answer_text": "Vyšetřovna",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the medical records. Věroslava Hájková sustained a blunt-force injury. The victim’s blood markers are D · 18 · Q. There is little blood around the body.…",
+            "id": "ohledani",
+            "room": "Archiv chorobopisů",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Medical records · side table by the right wall"
+          },
+          {
+            "excerpt": "Dried blood in the examination room, by the window. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Vyšetřovna",
+            "status": "cited",
+            "title": "Blood on the floor · by the window",
+            "where": "Examination room · by the window"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "O"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Vyšetřovna.",
+        "state": "Správně doloženo",
+        "truth_text": "Vyšetřovna",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "22.05 až 22.15",
+        "answer_text": "22.05 až 22.15",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the examination room. The victim’s call began at 22:03 and broke off mid-sentence at 22:05. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Recepce příjmu",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "the transport trolley in Corridor A"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "22.05 až 22.15"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 22.05 až 22.15.",
+        "state": "Správně doloženo",
+        "truth_text": "22.05 až 22.15",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Operations meeting attendance sheet",
+      "Treatment record",
+      "Operations meeting attendance sheet · whole shift",
+      "Stocktake sign-in sheet",
+      "Workshop log",
+      "Key issue register",
+      "Medical examiner’s report",
+      "Morning meeting minutes",
+      "Staff fingerprint cards · folder 1",
+      "Departmental shift roster",
+      "Property recovery report",
+      "Itemised record of the victim’s last call",
+      "Key return slip",
+      "Switchboard call log",
+      "Ambulance trip sheet",
+      "Staff fingerprint cards · folder 2",
+      "Nurses’ station visitors’ book",
+      "Duty register",
+      "Blood on the floor · by the window",
+      "Patrol log",
+      "Out-of-hours key issue · porter’s notebook",
+      "Staff key case"
+    ],
+    "metres": 584.979710974931,
+    "mode": "night",
+    "run_id": "1796809903-50995",
+    "score": [
+      4,
+      4
+    ]
+  },
+  {
+    "code": "N212-UX23S-A",
+    "dimensions": [
+      {
+        "answer": "p1",
+        "answer_text": "Karel Fiala",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the operations office. Věroslava Hájková sustained a blunt-force injury. The victim’s blood markers are D · 15 · P. Staff reported that the operations o…",
+            "id": "ohledani",
+            "room": "Kancelář provozu",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Operations office · desk by the bottom wall"
+          },
+          {
+            "excerpt": "21:47 · Karel Fiala took the operations office key from the board. “Just for a minute. I’ll bring it back.” Issued by Zdeněk Wagner. Return field blank.",
+            "id": "predani",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Out-of-hours key issue · porter’s notebook",
+            "where": "Operations archive · cabinet by the right wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p1"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Karel Fiala.",
+        "state": "Správně doloženo",
+        "truth_text": "Karel Fiala",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "svicen",
+        "answer_text": "mosazný svícen",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the operations office: brass candlestick, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identi…",
+            "id": "predmet",
+            "room": "Kancelář provozu",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Operations office · table by the left wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "svicen"
+        ],
+        "proves": "Tvé přílohy samy dokazují: mosazný svícen.",
+        "state": "Správně doloženo",
+        "truth_text": "mosazný svícen",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Staff fingerprint cards · folder 2",
+      "Duty register",
+      "Medical examiner’s report",
+      "Key issue register",
+      "Staff key case",
+      "Patrol log",
+      "Switchboard call log",
+      "Nurses’ station visitors’ book",
+      "Morning meeting minutes",
+      "Property recovery report",
+      "Out-of-hours key issue · porter’s notebook",
+      "Key return slip",
+      "Staff fingerprint cards · folder 1"
+    ],
+    "metres": 411.622706749888,
+    "mode": "cold",
+    "run_id": "1796809906-56560",
+    "score": [
+      2,
+      2
+    ]
+  },
+  {
+    "code": "N212-YXYJZ-C",
+    "dimensions": [
+      {
+        "answer": "p4",
+        "answer_text": "Matěj Wagner",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the meeting room. Jarmila Svobodová sustained a blunt-force injury. The victim’s blood markers are B · 15 · S. There is also another person’s blood on t…",
+            "id": "ohledani",
+            "room": "Zasedací sál",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Meeting room · side table by the left wall"
+          },
+          {
+            "excerpt": "Dried blood in the meeting room, under the table by the wall. A sample can be collected.",
+            "id": "krev_utocnika",
+            "room": "Zasedací sál",
+            "status": "cited",
+            "title": "Unidentified blood drops · under the table by the wall",
+            "where": "Meeting room · under the table by the wall"
+          },
+          {
+            "excerpt": "Reference cards: Matěj Wagner: E · 16 · S; Josef Musil: D · 13 · P; Věra Kopecká: E · 10 · Q.",
+            "id": "karty_krev1",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 1",
+            "where": "Operations archive · table by the top wall"
+          },
+          {
+            "excerpt": "Reference cards: Irena Říhová: E · 16 · R; Roman Nedvěd: A · 11 · Q; Radka Vacková: D · 15 · Q.",
+            "id": "karty_krev2",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 2",
+            "where": "Operations archive · cabinet by the left wall"
+          },
+          {
+            "excerpt": "Line 12 was engaged from 21:53 to 22:30. Caller or callers: Irena Říhová. The operator confirms the voices against the names.",
+            "id": "alibi_krev",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Switchboard call log · separate sheet",
+            "where": "Operations archive · cabinet by the left wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p4"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Matěj Wagner.",
+        "state": "Správně doloženo",
+        "truth_text": "Matěj Wagner",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "sluchatko",
+        "answer_text": "telefonní sluchátko",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the meeting room: telephone handset, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies…",
+            "id": "predmet",
+            "room": "Zasedací sál",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Meeting room · side table by the right wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "sluchatko"
+        ],
+        "proves": "Tvé přílohy samy dokazují: telefonní sluchátko.",
+        "state": "Správně doloženo",
+        "truth_text": "telefonní sluchátko",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Duty register",
+      "Stocktake sign-in sheet",
+      "Medical examiner’s report",
+      "Unidentified blood drops · under the table by the wall",
+      "Property recovery report",
+      "Nurses’ station visitors’ book",
+      "Staff blood profiles · folder 1",
+      "Staff blood profiles · folder 2",
+      "Switchboard call log · separate sheet"
+    ],
+    "metres": 227.823195101915,
+    "mode": "night",
+    "run_id": "1796809924-15913",
+    "score": [
+      2,
+      2
+    ]
+  },
+  {
+    "code": "N222-7SLEL-D",
+    "dimensions": [
+      {
+        "answer": "p7",
+        "answer_text": "Taťána Štěpánková",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Dried blood in the operations office, by the radiator. A sample can be collected.",
+            "id": "krev_utocnika",
+            "room": "Kancelář provozu",
+            "status": "cited",
+            "title": "Unidentified blood drops · by the radiator",
+            "where": "Operations office · by the radiator"
+          },
+          {
+            "excerpt": "Examination in the operations office. Hedvika Sládková sustained a blunt-force injury. The victim’s blood markers are E · 15 · Q. There is also another person’s blood…",
+            "id": "ohledani",
+            "room": "Kancelář provozu",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Operations office · cabinet by the top wall"
+          },
+          {
+            "excerpt": "Reference cards: Olga Křížová: E · 18 · Q; Šárka Doležalová: C · 13 · S; Karel Vrba: B · 15 · P; Dana Charvátová: E · 16 · S.",
+            "id": "karty_krev1",
+            "room": "Telefonní ústředna",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 1",
+            "where": "Switchboard room · side table by the left wall"
+          },
+          {
+            "excerpt": "Third-floor lift repair, 21:19–22:09. Worked without a break: Eva Nedvědová. Checked by the foreman.",
+            "id": "alibi_krev",
+            "room": "Laboratoř",
+            "status": "cited",
+            "title": "Workshop log · separate sheet",
+            "where": "Laboratory · desk by the bottom wall"
+          },
+          {
+            "excerpt": "Reference cards: Tomáš Kolář: E · 12 · R; Taťána Štěpánková: C · 15 · T; Eva Nedvědová: C · 15 · P; Lenka Zemanová: C · 14 · S.",
+            "id": "karty_krev2",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 2",
+            "where": "Operations archive · table by the top wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p7"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Taťána Štěpánková.",
+        "state": "Správně doloženo",
+        "truth_text": "Taťána Štěpánková",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "sluchatko",
+        "answer_text": "telefonní sluchátko",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the operations office: telephone handset, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identi…",
+            "id": "predmet",
+            "room": "Kancelář provozu",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Operations office · desk by the top wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "sluchatko"
+        ],
+        "proves": "Tvé přílohy samy dokazují: telefonní sluchátko.",
+        "state": "Správně doloženo",
+        "truth_text": "telefonní sluchátko",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Duty register",
+      "Property recovery report",
+      "Nurses’ station visitors’ book",
+      "Unidentified blood drops · by the radiator",
+      "Medical examiner’s report",
+      "Staff blood profiles · folder 1",
+      "Treatment record",
+      "Workshop log · separate sheet",
+      "Staff blood profiles · folder 2"
+    ],
+    "metres": 357.343567683432,
+    "mode": "cold",
+    "run_id": "1796809928-10840",
+    "score": [
+      2,
+      2
+    ]
+  },
+  {
+    "code": "N222-VFG57-D",
+    "dimensions": [
+      {
+        "answer": "p0",
+        "answer_text": "Lukáš Bartoš",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line 12 was engaged from 21:03 to 22:06. Caller or callers: Alena Navrátilová. The operator confirms the voices against the names.",
+            "id": "alibi0",
+            "room": "Vrátnice",
+            "status": "cited",
+            "title": "Switchboard call log",
+            "where": "On the log shelf beside the film inspection bench, at the front left of the auditorium"
+          },
+          {
+            "excerpt": "Recovered in the meeting room: heavy service torch, stamped no. 7, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The exa…",
+            "id": "predmet",
+            "room": "Zasedací sál",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Meeting room · cabinet by the bottom wall"
+          },
+          {
+            "excerpt": "Night issues · heavy service torch. No. 7, issued to K-29 at 19:46, no return recorded; No. 7, issued to K-32 at 21:15, no return recorded; No. 12, issued to K-59 at 2…",
+            "id": "vydejka",
+            "room": "Rozvodna a výdejna nářadí",
+            "status": "cited",
+            "title": "Tools and torches issue register",
+            "where": "Switchgear and tool store · side table by the bottom wall"
+          },
+          {
+            "excerpt": "Staff codes used by stores: K-32 Lukáš Bartoš, K-38 Irena Dvořáková, K-59 Svatopluk Fiala, K-26 Ludmila Jelínková, K-06 Jiří Kopecký, K-39 Ondřej Málek, K-29 Alena Nav…",
+            "id": "kody",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Staff code register",
+            "where": "Operations archive · cabinet by the right wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p0"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Lukáš Bartoš.",
+        "state": "Správně doloženo",
+        "truth_text": "Lukáš Bartoš",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "svitilna",
+        "answer_text": "těžká služební svítilna",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the meeting room: heavy service torch, stamped no. 7, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The exa…",
+            "id": "predmet",
+            "room": "Zasedací sál",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Meeting room · cabinet by the bottom wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "svitilna"
+        ],
+        "proves": "Tvé přílohy samy dokazují: těžká služební svítilna.",
+        "state": "Správně doloženo",
+        "truth_text": "těžká služební svítilna",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Switchboard call log",
+      "Duty register",
+      "Corridor card-reader log",
+      "Medical examiner’s report",
+      "Patrol log",
+      "Ambulance trip sheet",
+      "Nurses’ station visitors’ book",
+      "Workshop log",
+      "Property recovery report",
+      "Stocktake sign-in sheet",
+      "Tools and torches issue register",
+      "Staff code register"
+    ],
+    "metres": 324.242771362517,
+    "mode": "night",
+    "run_id": "1796809940-72467",
+    "score": [
+      2,
+      2
+    ]
+  },
+  {
+    "code": "N232-4MKLV-C",
+    "dimensions": [
+      {
+        "answer": "p3",
+        "answer_text": "Irena Kubátová",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Off-site call, 21:11–21:54. Crew: Rudolf Komárek, Jan Doležal, Ivana Matoušková.",
+            "id": "alibi4",
+            "room": "Služební vestibul",
+            "status": "cited",
+            "title": "Ambulance trip sheet",
+            "where": "On the log shelf beside the film inspection bench, at the front left of the auditorium"
+          },
+          {
+            "excerpt": "Video and sound from reception. The clock shown in the corner is the reception clock.",
+            "id": "zaznam_recepce",
+            "room": "Vrátnice",
+            "status": "cited",
+            "title": "Reception desk camera tape",
+            "where": "Porter’s lodge · cabinet by the bottom wall"
+          },
+          {
+            "excerpt": "Basement and boiler room patrol, 21:19–21:54. Each checkpoint reader logged a visit. Signed by Milan Šindelář, Petr Roubal.",
+            "id": "alibi0",
+            "room": "Rozvodna a výdejna nářadí",
+            "status": "cited",
+            "title": "Patrol log",
+            "where": "Switchgear and tool store · cabinet by the top wall"
+          },
+          {
+            "excerpt": "Stocktake, 21:24–21:59. The store was locked from the outside. Count carried out by Gabriela Valentová.",
+            "id": "alibi2",
+            "room": "Rozvodna a výdejna nářadí",
+            "status": "cited",
+            "title": "Stocktake sign-in sheet",
+            "where": "Switchgear and tool store · workbench by the bottom wall"
+          },
+          {
+            "excerpt": "Video from the meeting room. The camera has a microphone. Its own clock appears in the lower left of the picture.",
+            "id": "zaznam_mista",
+            "room": "Telefonní ústředna",
+            "status": "cited",
+            "title": "Camera tape · meeting room",
+            "where": "Switchboard room · desk by the top wall"
+          },
+          {
+            "excerpt": "21:27–22:04. Treatment and dressing of cuts in the infirmary. Patients: Bohumil Wagner, Ludmila Benešová. Signed by the attending doctor.",
+            "id": "alibi3",
+            "room": "Telefonní ústředna",
+            "status": "cited",
+            "title": "Treatment record",
+            "where": "Switchboard room · cabinet by the bottom wall"
+          },
+          {
+            "excerpt": "Operations meeting, 21:09–21:54. The room was locked from the inside. Present: Helena Říhová.",
+            "id": "alibi5",
+            "room": "Telefonní ústředna",
+            "status": "cited",
+            "title": "Operations meeting attendance sheet",
+            "where": "Switchboard room · cabinet by the top wall"
+          },
+          {
+            "excerpt": "One double lighting dip tonight. The switchboard relay changed over and the exchange buzzed twice. Several single dips occurred. No times recorded.",
+            "id": "vypadky",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Switchgear room log",
+            "where": "Operations archive · desk by the bottom wall"
+          },
+          {
+            "excerpt": "At 21:00 the porter set the reception clock to the radio time signal. The pavilion camera clocks are set independently.",
+            "id": "serizeni",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Porter’s log · clock adjustment",
+            "where": "Operations archive · desk by the right wall"
+          },
+          {
+            "excerpt": "Line 12 was engaged from 21:23 to 22:06. Caller or callers: Karel Soukup. The operator confirms the voices against the names.",
+            "id": "alibi1",
+            "room": "Telefonní ústředna",
+            "status": "cited",
+            "title": "Switchboard call log",
+            "where": "Switchboard room · side table by the right wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p3"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Irena Kubátová.",
+        "state": "Správně doloženo",
+        "truth_text": "Irena Kubátová",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "svitilna",
+        "answer_text": "těžká služební svítilna",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the meeting room: heavy service torch, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifie…",
+            "id": "predmet",
+            "room": "Zasedací sál",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Meeting room · side table by the right wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "svitilna"
+        ],
+        "proves": "Tvé přílohy samy dokazují: těžká služební svítilna.",
+        "state": "Správně doloženo",
+        "truth_text": "těžká služební svítilna",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "O",
+        "answer_text": "Zasedací sál",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Dried blood in the meeting room, beside the cabinet. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Zasedací sál",
+            "status": "cited",
+            "title": "Blood on the floor · beside the cabinet",
+            "where": "Meeting room · beside the cabinet"
+          },
+          {
+            "excerpt": "Examination in the operations archive. Ladislav Koubek sustained a blunt-force injury. The victim’s blood markers are D · 17 · S. There is little blood around the body…",
+            "id": "ohledani",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Operations archive · desk by the left wall"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "O"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Zasedací sál.",
+        "state": "Správně doloženo",
+        "truth_text": "Zasedací sál",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "21.33 až 21.43",
+        "answer_text": "21.33 až 21.43",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Video and sound from reception. The clock shown in the corner is the reception clock.",
+            "id": "zaznam_recepce",
+            "room": "Vrátnice",
+            "status": "cited",
+            "title": "Reception desk camera tape",
+            "where": "Porter’s lodge · cabinet by the bottom wall"
+          },
+          {
+            "excerpt": "Video from the meeting room. The camera has a microphone. Its own clock appears in the lower left of the picture.",
+            "id": "zaznam_mista",
+            "room": "Telefonní ústředna",
+            "status": "cited",
+            "title": "Camera tape · meeting room",
+            "where": "Switchboard room · desk by the top wall"
+          },
+          {
+            "excerpt": "One double lighting dip tonight. The switchboard relay changed over and the exchange buzzed twice. Several single dips occurred. No times recorded.",
+            "id": "vypadky",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Switchgear room log",
+            "where": "Operations archive · desk by the bottom wall"
+          },
+          {
+            "excerpt": "At 21:00 the porter set the reception clock to the radio time signal. The pavilion camera clocks are set independently.",
+            "id": "serizeni",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Porter’s log · clock adjustment",
+            "where": "Operations archive · desk by the right wall"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "21.33 až 21.43"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 21.33 až 21.43.",
+        "state": "Správně doloženo",
+        "truth_text": "21.33 až 21.43",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "spravne",
+        "answer_text": "Kamera v místnosti „Zasedací sál“ jde o 5 min 16 s napřed oproti recepci",
+        "decisive": [
+          {
+            "excerpt": "Videopásek z kamery v místnosti „Zasedací sál“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+            "id": "zaznam_mista",
+            "room": "Telefonní ústředna",
+            "status": "cited",
+            "title": "Záznam kamery – Zasedací sál",
+            "where": "Telefonní ústředna – pracovní stůl u horní stěny"
+          },
+          {
+            "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+            "id": "zaznam_recepce",
+            "room": "Vrátnice",
+            "status": "cited",
+            "title": "Záznam kamery u pultu recepce",
+            "where": "Vrátnice – šuplíková skříňka u spodní stěny"
+          },
+          {
+            "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+            "id": "vypadky",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Provozní kniha rozvodny",
+            "where": "Provozní archiv – psací stůl u spodní stěny"
+          }
+        ],
+        "key": "sync",
+        "name": "Jak jdou hodiny kamery proti recepci",
+        "state": "Správně doloženo",
+        "truth_text": "Kamera v místnosti „Zasedací sál“ jde o 5 min 16 s napřed oproti recepci",
+        "why": "Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 21.22.38 a na recepci v 21.17.22, takže kamera jde o 5 min 16 s napřed."
+      }
+    ],
+    "evidence": [
+      "Ambulance trip sheet",
+      "Nurses’ station visitors’ book",
+      "Reception desk camera tape",
+      "Duty register",
+      "Patrol log",
+      "Stocktake sign-in sheet",
+      "Camera tape · meeting room",
+      "Blood on the floor · beside the cabinet",
+      "Treatment record",
+      "Operations meeting attendance sheet",
+      "Switchgear room log",
+      "Porter’s log · clock adjustment",
+      "Switchboard call log",
+      "Property recovery report",
+      "Medical examiner’s report"
+    ],
+    "metres": 280.775372998509,
+    "mode": "cold",
+    "run_id": "1796809948-55733",
+    "score": [
+      5,
+      5
+    ]
+  },
+  {
+    "code": "N232-VXM2Q-B",
+    "dimensions": [
+      {
+        "answer": "p8",
+        "answer_text": "Bohumil Sýkora",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line 12 was engaged from 21:54 to 22:24. Caller or callers: Šimon Zíka, Radka Jelínková. The operator confirms the voices against the names.",
+            "id": "alibi1",
+            "room": "Vrátnice",
+            "status": "cited",
+            "title": "Switchboard call log",
+            "where": "On the log shelf beside the film inspection bench, at the front left of the auditorium"
+          },
+          {
+            "excerpt": "Basement and boiler room patrol, 21:48–22:25. Each checkpoint reader logged a visit. Signed by Přemysl Kratochvíl, Jitka Roubalová.",
+            "id": "alibi3",
+            "room": "Rozvodna a výdejna nářadí",
+            "status": "cited",
+            "title": "Patrol log",
+            "where": "Switchgear and tool store · cabinet by the left wall"
+          },
+          {
+            "excerpt": "Stocktake, 21:55–22:41. The store was locked from the outside. Count carried out by Michal Málek, Hynek Komárek.",
+            "id": "alibi0",
+            "room": "Rozvodna a výdejna nářadí",
+            "status": "cited",
+            "title": "Stocktake sign-in sheet",
+            "where": "Switchgear and tool store · workbench by the bottom wall"
+          },
+          {
+            "excerpt": "Video and sound from reception. The clock shown in the corner is the reception clock.",
+            "id": "zaznam_recepce",
+            "room": "Vrátnice",
+            "status": "cited",
+            "title": "Reception desk camera tape",
+            "where": "Porter’s lodge · handover box by the top wall"
+          },
+          {
+            "excerpt": "Video from the operations office. The camera has a microphone. Its own clock appears in the lower left of the picture.",
+            "id": "zaznam_mista",
+            "room": "Telefonní ústředna",
+            "status": "cited",
+            "title": "Camera tape · operations office",
+            "where": "Switchboard room · desk by the left wall"
+          },
+          {
+            "excerpt": "Third-floor lift repair, 21:56–22:24. Worked without a break: Božena Říhová, Petr Hejduk. Checked by the foreman.",
+            "id": "alibi4",
+            "room": "Rozvodna a výdejna nářadí",
+            "status": "cited",
+            "title": "Workshop log",
+            "where": "Switchgear and tool store · cabinet by the right wall"
+          },
+          {
+            "excerpt": "21:38–22:21. Treatment and dressing of cuts in the infirmary. Patients: Stanislav Mach, Jiří Hruška. Signed by the attending doctor.",
+            "id": "alibi2",
+            "room": "Telefonní ústředna",
+            "status": "cited",
+            "title": "Treatment record",
+            "where": "Switchboard room · cabinet by the top wall"
+          },
+          {
+            "excerpt": "One double lighting dip tonight. The switchboard relay changed over and the exchange buzzed twice. Several single dips occurred. No times recorded.",
+            "id": "vypadky",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Switchgear room log",
+            "where": "Operations archive · desk by the bottom wall"
+          },
+          {
+            "excerpt": "At 21:00 the porter set the reception clock to the radio time signal. The pavilion camera clocks are set independently.",
+            "id": "serizeni",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Porter’s log · clock adjustment",
+            "where": "Operations archive · table by the left wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p8"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Bohumil Sýkora.",
+        "state": "Správně doloženo",
+        "truth_text": "Bohumil Sýkora",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "hasak",
+        "answer_text": "hasák z dílny",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the operations office: workshop pipe wrench, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner ide…",
+            "id": "predmet",
+            "room": "Kancelář provozu",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Operations office · cabinet by the left wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "hasak"
+        ],
+        "proves": "Tvé přílohy samy dokazují: hasák z dílny.",
+        "state": "Správně doloženo",
+        "truth_text": "hasák z dílny",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "X",
+        "answer_text": "Kancelář provozu",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the operations archive. Ladislav Koubek sustained a blunt-force injury. The victim’s blood markers are B · 18 · R. There is little blood around the body…",
+            "id": "ohledani",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Operations archive · cabinet by the right wall"
+          },
+          {
+            "excerpt": "Dried blood in the operations office, by the radiator. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Kancelář provozu",
+            "status": "cited",
+            "title": "Blood on the floor · by the radiator",
+            "where": "Operations office · by the radiator"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "X"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Kancelář provozu.",
+        "state": "Správně doloženo",
+        "truth_text": "Kancelář provozu",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "22.05 až 22.15",
+        "answer_text": "22.05 až 22.15",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Video and sound from reception. The clock shown in the corner is the reception clock.",
+            "id": "zaznam_recepce",
+            "room": "Vrátnice",
+            "status": "cited",
+            "title": "Reception desk camera tape",
+            "where": "Porter’s lodge · handover box by the top wall"
+          },
+          {
+            "excerpt": "Video from the operations office. The camera has a microphone. Its own clock appears in the lower left of the picture.",
+            "id": "zaznam_mista",
+            "room": "Telefonní ústředna",
+            "status": "cited",
+            "title": "Camera tape · operations office",
+            "where": "Switchboard room · desk by the left wall"
+          },
+          {
+            "excerpt": "One double lighting dip tonight. The switchboard relay changed over and the exchange buzzed twice. Several single dips occurred. No times recorded.",
+            "id": "vypadky",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Switchgear room log",
+            "where": "Operations archive · desk by the bottom wall"
+          },
+          {
+            "excerpt": "At 21:00 the porter set the reception clock to the radio time signal. The pavilion camera clocks are set independently.",
+            "id": "serizeni",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Porter’s log · clock adjustment",
+            "where": "Operations archive · table by the left wall"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "22.05 až 22.15"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 22.05 až 22.15.",
+        "state": "Správně doloženo",
+        "truth_text": "22.05 až 22.15",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "spravne",
+        "answer_text": "Kamera v místnosti „Kancelář provozu“ jde o 4 min 39 s napřed oproti recepci",
+        "decisive": [
+          {
+            "excerpt": "Videopásek z kamery v místnosti „Kancelář provozu“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+            "id": "zaznam_mista",
+            "room": "Telefonní ústředna",
+            "status": "cited",
+            "title": "Záznam kamery – Kancelář provozu",
+            "where": "Telefonní ústředna – pracovní stůl u levé stěny"
+          },
+          {
+            "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+            "id": "zaznam_recepce",
+            "room": "Vrátnice",
+            "status": "cited",
+            "title": "Záznam kamery u pultu recepce",
+            "where": "Vrátnice – předávací schránka u horní stěny"
+          },
+          {
+            "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+            "id": "vypadky",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Provozní kniha rozvodny",
+            "where": "Provozní archiv – psací stůl u spodní stěny"
+          }
+        ],
+        "key": "sync",
+        "name": "Jak jdou hodiny kamery proti recepci",
+        "state": "Správně doloženo",
+        "truth_text": "Kamera v místnosti „Kancelář provozu“ jde o 4 min 39 s napřed oproti recepci",
+        "why": "Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 22.03.03 a na recepci v 21.58.24, takže kamera jde o 4 min 39 s napřed."
+      }
+    ],
+    "evidence": [
+      "Switchboard call log",
+      "Duty register",
+      "Patrol log",
+      "Stocktake sign-in sheet",
+      "Reception desk camera tape",
+      "Camera tape · operations office",
+      "Workshop log",
+      "Treatment record",
+      "Nurses’ station visitors’ book",
+      "Switchgear room log",
+      "Medical examiner’s report",
+      "Property recovery report",
+      "Blood on the floor · by the radiator",
+      "Porter’s log · clock adjustment"
+    ],
+    "metres": 303.851850082152,
+    "mode": "night",
+    "run_id": "1796809950-66677",
+    "score": [
+      5,
+      5
+    ]
+  },
+  {
+    "code": "N242-4QQFQ-D",
+    "dimensions": [
+      {
+        "answer": "p18",
+        "answer_text": "Igor Vrba",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the meeting room. The victim’s call began at 22:03 and broke off mid-sentence at 22:05. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Telefonní ústředna",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "Switchboard room · desk by the top wall"
+          },
+          {
+            "excerpt": "Examination in the switchgear and tool store. Ctibor Novotný sustained a blunt-force injury. The victim’s blood markers are A · 16 · Q. There is little blood around th…",
+            "id": "ohledani",
+            "room": "Rozvodna a výdejna nářadí",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Switchgear and tool store · cabinet by the left wall"
+          },
+          {
+            "excerpt": "21:51 · Igor Vrba took the meeting room key from the board. “Just for a minute. I’ll bring it back.” Issued by Leoš Valenta. Return field blank.",
+            "id": "predani",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Out-of-hours key issue · porter’s notebook",
+            "where": "Operations archive · desk by the bottom wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p18"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Igor Vrba.",
+        "state": "Správně doloženo",
+        "truth_text": "Igor Vrba",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "sluchatko",
+        "answer_text": "telefonní sluchátko",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the meeting room: telephone handset, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies…",
+            "id": "predmet",
+            "room": "Zasedací sál",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Meeting room · desk by the left wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "sluchatko"
+        ],
+        "proves": "Tvé přílohy samy dokazují: telefonní sluchátko.",
+        "state": "Správně doloženo",
+        "truth_text": "telefonní sluchátko",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "O",
+        "answer_text": "Zasedací sál",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Dried blood in the meeting room, beside the cabinet. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Zasedací sál",
+            "status": "cited",
+            "title": "Blood on the floor · beside the cabinet",
+            "where": "Meeting room · beside the cabinet"
+          },
+          {
+            "excerpt": "Examination in the switchgear and tool store. Ctibor Novotný sustained a blunt-force injury. The victim’s blood markers are A · 16 · Q. There is little blood around th…",
+            "id": "ohledani",
+            "room": "Rozvodna a výdejna nářadí",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Switchgear and tool store · cabinet by the left wall"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "O"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Zasedací sál.",
+        "state": "Správně doloženo",
+        "truth_text": "Zasedací sál",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "22.05 až 22.15",
+        "answer_text": "22.05 až 22.15",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the meeting room. The victim’s call began at 22:03 and broke off mid-sentence at 22:05. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Telefonní ústředna",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "Switchboard room · desk by the top wall"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "22.05 až 22.15"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 22.05 až 22.15.",
+        "state": "Správně doloženo",
+        "truth_text": "22.05 až 22.15",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Ambulance trip sheet",
+      "Duty register",
+      "Nurses’ station visitors’ book",
+      "Staff fingerprint cards · folder 1",
+      "Operations meeting attendance sheet · whole shift",
+      "Itemised record of the victim’s last call",
+      "Switchboard call log",
+      "Treatment record",
+      "Blood on the floor · beside the cabinet",
+      "Property recovery report",
+      "Key issue register",
+      "Stocktake sign-in sheet",
+      "Staff key case",
+      "Medical examiner’s report",
+      "Patrol log",
+      "Key return slip",
+      "Staff fingerprint cards · folder 2",
+      "Operations meeting attendance sheet",
+      "Departmental shift roster",
+      "Workshop log",
+      "Stocktake sign-in sheet · whole shift",
+      "Out-of-hours key issue · porter’s notebook",
+      "Night patrol · key board check"
+    ],
+    "metres": 444.366017580665,
+    "mode": "night",
+    "run_id": "1796809963-20490",
+    "score": [
+      4,
+      4
+    ]
+  },
+  {
+    "code": "N242-TXEXG-B",
+    "dimensions": [
+      {
+        "answer": "p7",
+        "answer_text": "Kateřina Machová",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the operations archive. Bohuslav Tomek sustained a blunt-force injury. The victim’s blood markers are E · 10 · T. There is little blood around the body.…",
+            "id": "ohledani",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Operations archive · table by the left wall"
+          },
+          {
+            "excerpt": "21:12 · Kateřina Machová took the operations office key from the board. “Just for a minute. I’ll bring it back.” Issued by Ludmila Hrubá. Return field blank.",
+            "id": "predani",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Out-of-hours key issue · porter’s notebook",
+            "where": "Operations archive · table by the left wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p7"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Kateřina Machová.",
+        "state": "Správně doloženo",
+        "truth_text": "Kateřina Machová",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "svicen",
+        "answer_text": "mosazný svícen",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the operations office: brass candlestick, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identi…",
+            "id": "predmet",
+            "room": "Kancelář provozu",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Operations office · desk by the top wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "svicen"
+        ],
+        "proves": "Tvé přílohy samy dokazují: mosazný svícen.",
+        "state": "Správně doloženo",
+        "truth_text": "mosazný svícen",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "X",
+        "answer_text": "Kancelář provozu",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Dried blood in the operations office, beside the cabinet. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Kancelář provozu",
+            "status": "cited",
+            "title": "Blood on the floor · beside the cabinet",
+            "where": "Operations office · beside the cabinet"
+          },
+          {
+            "excerpt": "Examination in the operations archive. Bohuslav Tomek sustained a blunt-force injury. The victim’s blood markers are E · 10 · T. There is little blood around the body.…",
+            "id": "ohledani",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Operations archive · table by the left wall"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "X"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Kancelář provozu.",
+        "state": "Správně doloženo",
+        "truth_text": "Kancelář provozu",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "21.30 až 21.40",
+        "answer_text": "21.30 až 21.40",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the operations office. The victim’s call began at 21:28 and broke off mid-sentence at 21:30. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Vrátnice",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "On the log shelf beside the film inspection bench, at the front left of the auditorium"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "21.30 až 21.40"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 21.30 až 21.40.",
+        "state": "Správně doloženo",
+        "truth_text": "21.30 až 21.40",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Itemised record of the victim’s last call",
+      "Ambulance trip sheet",
+      "Switchboard call log",
+      "Duty register",
+      "Staff fingerprint cards · folder 2",
+      "Operations meeting attendance sheet · whole shift",
+      "Patrol log",
+      "Treatment record",
+      "Departmental shift roster",
+      "Staff key case",
+      "Key return slip",
+      "Stocktake sign-in sheet",
+      "Operations meeting attendance sheet",
+      "Workshop log · sheet 2",
+      "Key issue register",
+      "Workshop log",
+      "Staff fingerprint cards · folder 1",
+      "Nurses’ station visitors’ book",
+      "Blood on the floor · beside the cabinet",
+      "Property recovery report",
+      "Medical examiner’s report",
+      "Out-of-hours key issue · porter’s notebook"
+    ],
+    "metres": 502.038101985698,
+    "mode": "cold",
+    "run_id": "1796809972-89370",
+    "score": [
+      4,
+      4
+    ]
+  },
+  {
+    "code": "N312-6UKHW-N",
+    "dimensions": [
+      {
+        "answer": "p2",
+        "answer_text": "Karel Holub",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the handover hall. Bohuslav Tomek sustained a blunt-force injury. The victim’s blood markers are E · 13 · P. Staff reported that the handover hall was l…",
+            "id": "ohledani",
+            "room": "Předávací síň",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Handover hall · table by the bottom wall"
+          },
+          {
+            "excerpt": "Minutes taken by Renata Urbanová. A cleaner in the next corridor said that at 21:46 she saw Karel Holub unlock the handover hall with the key from the board.",
+            "id": "pozorovani",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Morning meeting minutes",
+            "where": "Delivery records · desk by the right wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p2"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Karel Holub.",
+        "state": "Správně doloženo",
+        "truth_text": "Karel Holub",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "stojan",
+        "answer_text": "kovový stojan na infuze",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the handover hall: metal IV stand, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies it…",
+            "id": "predmet",
+            "room": "Předávací síň",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Handover hall · table by the top wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "stojan"
+        ],
+        "proves": "Tvé přílohy samy dokazují: kovový stojan na infuze.",
+        "state": "Správně doloženo",
+        "truth_text": "kovový stojan na infuze",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Staff fingerprint cards · folder 2",
+      "Medical examiner’s report",
+      "Staff key case",
+      "Property recovery report",
+      "Operations meeting attendance sheet",
+      "Nurses’ station visitors’ book",
+      "Duty register",
+      "Key issue register",
+      "Out-of-hours key issue · porter’s notebook",
+      "Key return slip",
+      "Staff fingerprint cards · folder 1",
+      "Switchboard call log",
+      "Morning meeting minutes"
+    ],
+    "metres": 330.088343242376,
+    "mode": "night",
+    "run_id": "1796809973-58578",
+    "score": [
+      2,
+      2
+    ]
+  },
+  {
+    "code": "N312-9PGUE-A",
+    "dimensions": [
+      {
+        "answer": "p2",
+        "answer_text": "Eva Kolářová",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the dispatch store. Ctibor Novotný sustained a blunt-force injury. The victim’s blood markers are B · 12 · S. There is also another person’s blood on th…",
+            "id": "ohledani",
+            "room": "Expediční sklad",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Dispatch store · side table by the left wall"
+          },
+          {
+            "excerpt": "Dried blood in the dispatch store, by the window. A sample can be collected.",
+            "id": "krev_utocnika",
+            "room": "Expediční sklad",
+            "status": "cited",
+            "title": "Unidentified blood drops · by the window",
+            "where": "Dispatch store · by the window"
+          },
+          {
+            "excerpt": "Reference cards: Jana Pospíšilová: D · 14 · P; Eva Kolářová: D · 11 · Q; Karel Kříž: E · 12 · T.",
+            "id": "karty_krev1",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 1",
+            "where": "Delivery records · cabinet by the bottom wall"
+          },
+          {
+            "excerpt": "Reference cards: Šimon Bureš: E · 11 · Q; Simona Urbanová: D · 11 · T; Igor Hejduk: B · 11 · S.",
+            "id": "karty_krev2",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 2",
+            "where": "Delivery records · desk by the left wall"
+          },
+          {
+            "excerpt": "Operations meeting, 22:12–23:02. The room was locked from the inside. Present: Simona Urbanová.",
+            "id": "alibi_krev",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Operations meeting attendance sheet · separate sheet",
+            "where": "Delivery records · table by the top wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p2"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Eva Kolářová.",
+        "state": "Správně doloženo",
+        "truth_text": "Eva Kolářová",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "sluchatko",
+        "answer_text": "telefonní sluchátko",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the dispatch store: telephone handset, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifie…",
+            "id": "predmet",
+            "room": "Expediční sklad",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Dispatch store · side table by the bottom wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "sluchatko"
+        ],
+        "proves": "Tvé přílohy samy dokazují: telefonní sluchátko.",
+        "state": "Správně doloženo",
+        "truth_text": "telefonní sluchátko",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Ambulance trip sheet",
+      "Property recovery report",
+      "Duty register",
+      "Nurses’ station visitors’ book",
+      "Medical examiner’s report",
+      "Switchboard call log",
+      "Unidentified blood drops · by the window",
+      "Staff blood profiles · folder 1",
+      "Staff blood profiles · folder 2",
+      "Operations meeting attendance sheet · separate sheet"
+    ],
+    "metres": 209.944504951654,
+    "mode": "cold",
+    "run_id": "1796809993-94245",
+    "score": [
+      2,
+      2
+    ]
+  },
+  {
+    "code": "N322-NXED8-G",
+    "dimensions": [
+      {
+        "answer": "p1",
+        "answer_text": "Šimon Bureš",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the handover hall: heavy service torch, stamped no. 8, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The ex…",
+            "id": "predmet",
+            "room": "Předávací síň",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Handover hall · desk by the bottom wall"
+          },
+          {
+            "excerpt": "Staff codes used by stores: K-57 Pavel Beneš, K-60 Šimon Bureš, K-15 Leoš Charvát, K-46 Viktor Doležal, K-07 Stanislav Kopecký, K-30 Josef Láska, K-88 Michal Trnka, K-…",
+            "id": "kody",
+            "room": "Příjem zásilek",
+            "status": "cited",
+            "title": "Staff code register",
+            "where": "Goods reception · cabinet by the right wall"
+          },
+          {
+            "excerpt": "Night issues · heavy service torch. No. 8, issued to K-07 at 20:51, returned at 21:42; No. 8, issued to K-60 at 22:19, no return recorded; No. 11, issued to K-30 at 21…",
+            "id": "vydejka",
+            "room": "Výdejna nářadí",
+            "status": "cited",
+            "title": "Tools and torches issue register",
+            "where": "Tool store · cabinet by the bottom wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p1"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Šimon Bureš.",
+        "state": "Správně doloženo",
+        "truth_text": "Šimon Bureš",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "svitilna",
+        "answer_text": "těžká služební svítilna",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the handover hall: heavy service torch, stamped no. 8, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The ex…",
+            "id": "predmet",
+            "room": "Předávací síň",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Handover hall · desk by the bottom wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "svitilna"
+        ],
+        "proves": "Tvé přílohy samy dokazují: těžká služební svítilna.",
+        "state": "Správně doloženo",
+        "truth_text": "těžká služební svítilna",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Ambulance trip sheet",
+      "Property recovery report",
+      "Operations meeting attendance sheet",
+      "Medical examiner’s report",
+      "Duty register",
+      "Corridor card-reader log",
+      "Staff code register",
+      "Tools and torches issue register",
+      "Stocktake sign-in sheet",
+      "Nurses’ station visitors’ book"
+    ],
+    "metres": 263.31416726498,
+    "mode": "cold",
+    "run_id": "1796809993-1275",
+    "score": [
+      2,
+      2
+    ]
+  },
+  {
+    "code": "N322-XMSQ7-C",
+    "dimensions": [
+      {
+        "answer": "p0",
+        "answer_text": "Leoš Beneš",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Dried blood in the dispatch store, in the middle of the room. A sample can be collected.",
+            "id": "krev_utocnika",
+            "room": "Expediční sklad",
+            "status": "cited",
+            "title": "Unidentified blood drops · in the middle of the room",
+            "where": "Dispatch store · in the middle of the room"
+          },
+          {
+            "excerpt": "Reference cards: Vojtěch Roubal: A · 13 · P; Jitka Jelínková: C · 13 · S; Renata Wagnerová: C · 12 · Q; Leoš Beneš: E · 12 · Q.",
+            "id": "karty_krev2",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 2",
+            "where": "Stores office · side table by the left wall"
+          },
+          {
+            "excerpt": "Examination in the dispatch store. Marcela Vondrová sustained a blunt-force injury. The victim’s blood markers are D · 17 · R. There is also another person’s blood on…",
+            "id": "ohledani",
+            "room": "Expediční sklad",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Dispatch store · cabinet by the right wall"
+          },
+          {
+            "excerpt": "Reference cards: Marie Štěpánková: C · 15 · P; Božena Valentová: C · 16 · S; Helena Sýkorová: E · 12 · S; Martin Málek: B · 11 · T.",
+            "id": "karty_krev1",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 1",
+            "where": "Stores office · desk by the top wall"
+          },
+          {
+            "excerpt": "Operations meeting, 22:15–23:03. The room was locked from the inside. Present: Helena Sýkorová.",
+            "id": "alibi_krev",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Operations meeting attendance sheet · separate sheet",
+            "where": "Delivery records · desk by the top wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p0"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Leoš Beneš.",
+        "state": "Správně doloženo",
+        "truth_text": "Leoš Beneš",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "sluchatko",
+        "answer_text": "telefonní sluchátko",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the dispatch store: telephone handset, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifie…",
+            "id": "predmet",
+            "room": "Expediční sklad",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Dispatch store · cabinet by the right wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "sluchatko"
+        ],
+        "proves": "Tvé přílohy samy dokazují: telefonní sluchátko.",
+        "state": "Správně doloženo",
+        "truth_text": "telefonní sluchátko",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Ambulance trip sheet",
+      "Duty register",
+      "Stocktake sign-in sheet",
+      "Nurses’ station visitors’ book",
+      "Property recovery report",
+      "Unidentified blood drops · in the middle of the room",
+      "Staff blood profiles · folder 2",
+      "Medical examiner’s report",
+      "Staff blood profiles · folder 1",
+      "Operations meeting attendance sheet",
+      "Operations meeting attendance sheet · separate sheet"
+    ],
+    "metres": 218.309990247057,
+    "mode": "night",
+    "run_id": "1796810013-73825",
+    "score": [
+      2,
+      2
+    ]
+  },
+  {
+    "code": "N332-JUZLS-B",
+    "dimensions": [
+      {
+        "answer": "p10",
+        "answer_text": "Vít Valenta",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the handover hall: workshop pipe wrench, stamped no. 14, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The…",
+            "id": "predmet",
+            "room": "Předávací síň",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Handover hall · desk by the left wall"
+          },
+          {
+            "excerpt": "Night issues · workshop pipe wrench. No. 14, issued to K-24 at 20:57, returned at 21:48; No. 14, issued to K-28 at 22:16, no return recorded; No. 17, issued to K-38 at…",
+            "id": "vydejka",
+            "room": "Výdejna nářadí",
+            "status": "cited",
+            "title": "Tools and torches issue register",
+            "where": "Tool store · cabinet by the top wall"
+          },
+          {
+            "excerpt": "Line in the handover hall. The victim’s call began at 22:30 and broke off mid-sentence at 22:32. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "Stores office · desk by the bottom wall"
+          },
+          {
+            "excerpt": "Staff codes used by stores: K-50 Otakar Beneš, K-22 Petr Brabec, K-24 Ondřej Havlík, K-75 Božena Kratochvílová, K-51 Michal Kubát, K-61 Radek Navrátil, K-73 Pavel Nedv…",
+            "id": "kody",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Staff code register",
+            "where": "Delivery records · desk by the top wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p10"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Vít Valenta.",
+        "state": "Správně doloženo",
+        "truth_text": "Vít Valenta",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "hasak",
+        "answer_text": "hasák z dílny",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the handover hall: workshop pipe wrench, stamped no. 14, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The…",
+            "id": "predmet",
+            "room": "Předávací síň",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Handover hall · desk by the left wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "hasak"
+        ],
+        "proves": "Tvé přílohy samy dokazují: hasák z dílny.",
+        "state": "Správně doloženo",
+        "truth_text": "hasák z dílny",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "X",
+        "answer_text": "Předávací síň",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Dried blood in the handover hall, by the radiator. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Předávací síň",
+            "status": "cited",
+            "title": "Blood on the floor · by the radiator",
+            "where": "Handover hall · by the radiator"
+          },
+          {
+            "excerpt": "Examination in the delivery records. Věroslava Hájková sustained a blunt-force injury. The victim’s blood markers are A · 15 · T. There is little blood around the body…",
+            "id": "ohledani",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Delivery records · desk by the right wall"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "X"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Předávací síň.",
+        "state": "Správně doloženo",
+        "truth_text": "Předávací síň",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "22.32 až 22.42",
+        "answer_text": "22.32 až 22.42",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the handover hall. The victim’s call began at 22:30 and broke off mid-sentence at 22:32. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "Stores office · desk by the bottom wall"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "22.32 až 22.42"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 22.32 až 22.42.",
+        "state": "Správně doloženo",
+        "truth_text": "22.32 až 22.42",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Ambulance trip sheet",
+      "Property recovery report",
+      "Blood on the floor · by the radiator",
+      "Corridor card-reader log",
+      "Workshop log",
+      "Stocktake sign-in sheet",
+      "Switchboard call log",
+      "Duty register",
+      "Tools and torches issue register",
+      "Itemised record of the victim’s last call",
+      "Nurses’ station visitors’ book",
+      "Night duty roster with staff codes",
+      "Staff code register",
+      "Medical examiner’s report"
+    ],
+    "metres": 342.714909429724,
+    "mode": "night",
+    "run_id": "1796810013-99041",
+    "score": [
+      4,
+      4
+    ]
+  },
+  {
+    "code": "N332-Z3SGW-A",
+    "dimensions": [
+      {
+        "answer": "p4",
+        "answer_text": "Igor Hruška",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the handover hall. The victim’s call began at 21:58 and broke off mid-sentence at 22:00. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Příjem zásilek",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "On the docket shelf beside the dispatch scale, near the loading shutter"
+          },
+          {
+            "excerpt": "Examination in the delivery records. Bohuslav Tomek sustained a blunt-force injury. The victim’s blood markers are B · 15 · R. There is little blood around the body. D…",
+            "id": "ohledani",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Delivery records · desk by the right wall"
+          },
+          {
+            "excerpt": "21:47 · Igor Hruška took the handover hall key from the board. “Just for a minute. I’ll bring it back.” Issued by Hana Charvátová. Return field blank.",
+            "id": "predani",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Out-of-hours key issue · porter’s notebook",
+            "where": "Delivery records · desk by the right wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p4"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Igor Hruška.",
+        "state": "Správně doloženo",
+        "truth_text": "Igor Hruška",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "svicen",
+        "answer_text": "mosazný svícen",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the handover hall: brass candlestick, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies…",
+            "id": "predmet",
+            "room": "Předávací síň",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Handover hall · desk by the left wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "svicen"
+        ],
+        "proves": "Tvé přílohy samy dokazují: mosazný svícen.",
+        "state": "Správně doloženo",
+        "truth_text": "mosazný svícen",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "X",
+        "answer_text": "Předávací síň",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Dried blood in the handover hall, by the radiator. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Předávací síň",
+            "status": "cited",
+            "title": "Blood on the floor · by the radiator",
+            "where": "Handover hall · by the radiator"
+          },
+          {
+            "excerpt": "Examination in the delivery records. Bohuslav Tomek sustained a blunt-force injury. The victim’s blood markers are B · 15 · R. There is little blood around the body. D…",
+            "id": "ohledani",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Delivery records · desk by the right wall"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "X"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Předávací síň.",
+        "state": "Správně doloženo",
+        "truth_text": "Předávací síň",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "22.00 až 22.10",
+        "answer_text": "22.00 až 22.10",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the handover hall. The victim’s call began at 21:58 and broke off mid-sentence at 22:00. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Příjem zásilek",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "On the docket shelf beside the dispatch scale, near the loading shutter"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "22.00 až 22.10"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 22.00 až 22.10.",
+        "state": "Správně doloženo",
+        "truth_text": "22.00 až 22.10",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Itemised record of the victim’s last call",
+      "Ambulance trip sheet",
+      "Duty register",
+      "Operations meeting attendance sheet",
+      "Staff key case",
+      "Patrol log",
+      "Property recovery report",
+      "Blood on the floor · by the radiator",
+      "Nurses’ station visitors’ book",
+      "Key return slip",
+      "Switchboard call log",
+      "Staff fingerprint cards · folder 1",
+      "Key issue register",
+      "Workshop log",
+      "Staff fingerprint cards · folder 2",
+      "Treatment record",
+      "Night patrol · key board check",
+      "Medical examiner’s report",
+      "Out-of-hours key issue · porter’s notebook"
+    ],
+    "metres": 339.338838762473,
+    "mode": "cold",
+    "run_id": "1796810016-91595",
+    "score": [
+      4,
+      4
+    ]
+  },
+  {
+    "code": "N342-NUDA6-C",
+    "dimensions": [
+      {
+        "answer": "p12",
+        "answer_text": "Renata Roubalová",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the delivery records. Ctibor Novotný sustained a blunt-force injury. The victim’s blood markers are E · 10 · P. There is little blood around the body. D…",
+            "id": "ohledani",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Delivery records · desk by the left wall"
+          },
+          {
+            "excerpt": "21:27 · Renata Roubalová took the dispatch store key from the board. “Just for a minute. I’ll bring it back.” Issued by Věra Kratochvílová. Return field blank.",
+            "id": "predani",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Out-of-hours key issue · porter’s notebook",
+            "where": "Delivery records · desk by the top wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p12"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Renata Roubalová.",
+        "state": "Správně doloženo",
+        "truth_text": "Renata Roubalová",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "svicen",
+        "answer_text": "mosazný svícen",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the dispatch store: brass candlestick, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifie…",
+            "id": "predmet",
+            "room": "Expediční sklad",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Dispatch store · side table by the bottom wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "svicen"
+        ],
+        "proves": "Tvé přílohy samy dokazují: mosazný svícen.",
+        "state": "Správně doloženo",
+        "truth_text": "mosazný svícen",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "O",
+        "answer_text": "Expediční sklad",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Dried blood in the dispatch store, in the corner by the wall. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Expediční sklad",
+            "status": "cited",
+            "title": "Blood on the floor · in the corner by the wall",
+            "where": "Dispatch store · in the corner by the wall"
+          },
+          {
+            "excerpt": "Examination in the delivery records. Ctibor Novotný sustained a blunt-force injury. The victim’s blood markers are E · 10 · P. There is little blood around the body. D…",
+            "id": "ohledani",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Delivery records · desk by the left wall"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "O"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Expediční sklad.",
+        "state": "Správně doloženo",
+        "truth_text": "Expediční sklad",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "21.33 až 21.43",
+        "answer_text": "21.33 až 21.43",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the dispatch store. The victim’s call began at 21:31 and broke off mid-sentence at 21:33. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "Stores office · desk by the right wall"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "21.33 až 21.43"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 21.33 až 21.43.",
+        "state": "Správně doloženo",
+        "truth_text": "21.33 až 21.43",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Switchboard call log · whole shift",
+      "Operations meeting attendance sheet",
+      "Departmental shift roster",
+      "Property recovery report",
+      "Patrol log",
+      "Key issue register",
+      "Workshop log",
+      "Staff key case",
+      "Blood on the floor · in the corner by the wall",
+      "Duty register",
+      "Switchboard call log",
+      "Ambulance trip sheet",
+      "Operations meeting attendance sheet · whole shift",
+      "Stocktake sign-in sheet",
+      "Treatment record · sheet 2",
+      "Staff fingerprint cards · folder 2",
+      "Nurses’ station visitors’ book",
+      "Staff fingerprint cards · folder 1",
+      "Treatment record",
+      "Morning meeting minutes",
+      "Medical examiner’s report",
+      "Key return slip",
+      "Itemised record of the victim’s last call",
+      "Stocktake sign-in sheet · whole shift",
+      "Out-of-hours key issue · porter’s notebook"
+    ],
+    "metres": 418.818226311871,
+    "mode": "night",
+    "run_id": "1796810031-33525",
+    "score": [
+      4,
+      4
+    ]
+  },
+  {
+    "code": "N342-YGTDR-B",
+    "dimensions": [
+      {
+        "answer": "p3",
+        "answer_text": "Šimon Dvořák",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Staff on duty that evening: Simona Benešová — Nursing staff · on call; Josef Bureš — Stores · afternoon shift; Hynek Charvát — Laboratory · on call; Šimon Dvořák — Tel…",
+            "id": "rozpis",
+            "room": "Příjem zásilek",
+            "status": "cited",
+            "title": "Departmental shift roster",
+            "where": "On the docket shelf beside the dispatch scale, near the loading shutter"
+          },
+          {
+            "excerpt": "Off-site call, 21:15–22:04. Crew: Viktor Říha.",
+            "id": "alibi6",
+            "room": "Služební vestibul",
+            "status": "cited",
+            "title": "Ambulance trip sheet",
+            "where": "Staff entrance · side table by the left wall"
+          },
+          {
+            "excerpt": "Operations meeting, 21:01–22:10. The room was locked from the inside. Present: Stanislav Holub, Helena Soukupová.",
+            "id": "alibi3",
+            "room": "Předávací síň",
+            "status": "cited",
+            "title": "Operations meeting attendance sheet",
+            "where": "Handover hall · cabinet by the top wall"
+          },
+          {
+            "excerpt": "Basement and boiler room patrol, 21:03–22:10. Each checkpoint reader logged a visit. Signed by Josef Bureš.",
+            "id": "alibi4",
+            "room": "Příjem zásilek",
+            "status": "cited",
+            "title": "Patrol log",
+            "where": "Goods reception · desk by the left wall"
+          },
+          {
+            "excerpt": "Third-floor lift repair, 21:11–21:57. Worked without a break: Jitka Šindelářová, Alena Wagnerová. Checked by the foreman.",
+            "id": "alibi1",
+            "room": "Výdejna nářadí",
+            "status": "cited",
+            "title": "Workshop log",
+            "where": "Tool store · cabinet by the left wall"
+          },
+          {
+            "excerpt": "Stocktake sign-in sheet, 21:15–21:55. The entire Nursing staff · on call attended. Individuals were not named. Consult the shift roster for membership.",
+            "id": "skupina1",
+            "room": "Výdejna nářadí",
+            "status": "cited",
+            "title": "Stocktake sign-in sheet · whole shift",
+            "where": "Tool store · workbench by the right wall"
+          },
+          {
+            "excerpt": "Video and sound from reception. The clock shown in the corner is the reception clock.",
+            "id": "zaznam_recepce",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Reception desk camera tape",
+            "where": "Stores office · desk by the bottom wall"
+          },
+          {
+            "excerpt": "Stocktake, 21:09–21:47. The store was locked from the outside. Count carried out by Hynek Charvát.",
+            "id": "alibi5",
+            "room": "Výdejna nářadí",
+            "status": "cited",
+            "title": "Stocktake sign-in sheet",
+            "where": "Tool store · cabinet by the top wall"
+          },
+          {
+            "excerpt": "Operations meeting attendance sheet, 21:16–21:54. The entire Maintenance · afternoon shift attended. Individuals were not named. Consult the shift roster for membership.",
+            "id": "skupina0",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Operations meeting attendance sheet · whole shift",
+            "where": "Delivery records · table by the bottom wall"
+          },
+          {
+            "excerpt": "21:20–22:01. Treatment and dressing of cuts in the infirmary. Patients: Matěj Fiala, Naděžda Řezáčová. Signed by the attending doctor.",
+            "id": "alibi0",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Treatment record",
+            "where": "Stores office · cabinet by the right wall"
+          },
+          {
+            "excerpt": "One double lighting dip tonight. The switchboard relay changed over and the exchange buzzed twice. Several single dips occurred. No times recorded.",
+            "id": "vypadky",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Switchgear room log",
+            "where": "Delivery records · cabinet by the left wall"
+          },
+          {
+            "excerpt": "21:22–21:53. Treatment and dressing of cuts in the infirmary. Patients: Svatopluk Urban, Karel Láska. Signed by the attending doctor.",
+            "id": "alibi7",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Treatment record · sheet 2",
+            "where": "Stores office · cabinet by the left wall"
+          },
+          {
+            "excerpt": "Line 12 was engaged from 21:09 to 22:00. Caller or callers: Miroslava Matoušková, Blanka Tichá, Přemysl Hejduk. The operator confirms the voices against the names.",
+            "id": "alibi2",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Switchboard call log",
+            "where": "Stores office · cabinet by the right wall"
+          },
+          {
+            "excerpt": "Video from the handover hall. The camera has a microphone. Its own clock appears in the lower left of the picture.",
+            "id": "zaznam_mista",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Camera tape · handover hall",
+            "where": "Stores office · side table by the left wall"
+          },
+          {
+            "excerpt": "At 21:00 the porter set the reception clock to the radio time signal. The pavilion camera clocks are set independently.",
+            "id": "serizeni",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Porter’s log · clock adjustment",
+            "where": "Delivery records · cabinet by the top wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p3"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Šimon Dvořák.",
+        "state": "Správně doloženo",
+        "truth_text": "Šimon Dvořák",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "svitilna",
+        "answer_text": "těžká služební svítilna",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the handover hall: heavy service torch, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifi…",
+            "id": "predmet",
+            "room": "Předávací síň",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Handover hall · cabinet by the right wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "svitilna"
+        ],
+        "proves": "Tvé přílohy samy dokazují: těžká služební svítilna.",
+        "state": "Správně doloženo",
+        "truth_text": "těžká služební svítilna",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "21.31 až 21.41",
+        "answer_text": "21.31 až 21.41",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Video and sound from reception. The clock shown in the corner is the reception clock.",
+            "id": "zaznam_recepce",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Reception desk camera tape",
+            "where": "Stores office · desk by the bottom wall"
+          },
+          {
+            "excerpt": "One double lighting dip tonight. The switchboard relay changed over and the exchange buzzed twice. Several single dips occurred. No times recorded.",
+            "id": "vypadky",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Switchgear room log",
+            "where": "Delivery records · cabinet by the left wall"
+          },
+          {
+            "excerpt": "Video from the handover hall. The camera has a microphone. Its own clock appears in the lower left of the picture.",
+            "id": "zaznam_mista",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Camera tape · handover hall",
+            "where": "Stores office · side table by the left wall"
+          },
+          {
+            "excerpt": "At 21:00 the porter set the reception clock to the radio time signal. The pavilion camera clocks are set independently.",
+            "id": "serizeni",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Porter’s log · clock adjustment",
+            "where": "Delivery records · cabinet by the top wall"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "21.31 až 21.41"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 21.31 až 21.41.",
+        "state": "Správně doloženo",
+        "truth_text": "21.31 až 21.41",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "spravne",
+        "answer_text": "Kamera v místnosti „Předávací síň“ jde o 4 min 20 s pozadu oproti recepci",
+        "decisive": [
+          {
+            "excerpt": "Videopásek z kamery v místnosti „Předávací síň“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+            "id": "zaznam_mista",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Záznam kamery – Předávací síň",
+            "where": "Kancelář skladu – odkládací stolek u levé stěny"
+          },
+          {
+            "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+            "id": "zaznam_recepce",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Záznam kamery u pultu recepce",
+            "where": "Kancelář skladu – pracovní stůl u spodní stěny"
+          },
+          {
+            "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+            "id": "vypadky",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Provozní kniha rozvodny",
+            "where": "Kartotéka dodávek – zásuvková skříň u levé stěny"
+          }
+        ],
+        "key": "sync",
+        "name": "Jak jdou hodiny kamery proti recepci",
+        "state": "Správně doloženo",
+        "truth_text": "Kamera v místnosti „Předávací síň“ jde o 4 min 20 s pozadu oproti recepci",
+        "why": "Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 21.18.26 a na recepci v 21.22.46, takže kamera jde o 4 min 20 s pozadu."
+      }
+    ],
+    "evidence": [
+      "Departmental shift roster",
+      "Medical examiner’s report",
+      "Property recovery report",
+      "Ambulance trip sheet",
+      "Nurses’ station visitors’ book",
+      "Operations meeting attendance sheet",
+      "Duty register",
+      "Patrol log",
+      "Workshop log",
+      "Stocktake sign-in sheet · whole shift",
+      "Reception desk camera tape",
+      "Stocktake sign-in sheet",
+      "Operations meeting attendance sheet · whole shift",
+      "Treatment record",
+      "Switchgear room log",
+      "Treatment record · sheet 2",
+      "Switchboard call log",
+      "Camera tape · handover hall",
+      "Porter’s log · clock adjustment"
+    ],
+    "metres": 435.163659994245,
+    "mode": "cold",
+    "run_id": "1796810037-86205",
+    "score": [
+      4,
+      4
+    ]
+  },
+  {
+    "code": "N412-3CR95-C",
+    "dimensions": [
+      {
+        "answer": "p1",
+        "answer_text": "Libuše Fialová",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Video and sound from reception. The clock shown in the corner is the reception clock.",
+            "id": "zaznam_recepce",
+            "room": "Recepce pavilonu",
+            "status": "cited",
+            "title": "Reception desk camera tape",
+            "where": "Vestry reception · cabinet by the right wall"
+          },
+          {
+            "excerpt": "Video from the chapel. The camera has a microphone. Its own clock appears in the lower left of the picture.",
+            "id": "zaznam_mista",
+            "room": "Šatna sboru",
+            "status": "cited",
+            "title": "Camera tape · chapel",
+            "where": "Choir changing room · side table by the right wall"
+          },
+          {
+            "excerpt": "Operations meeting, 21:33–22:16. The room was locked from the inside. Present: Otakar Sýkora, Blanka Linhartová.",
+            "id": "alibi1",
+            "room": "Šatna sboru",
+            "status": "cited",
+            "title": "Operations meeting attendance sheet",
+            "where": "Choir changing room · side table by the top wall"
+          },
+          {
+            "excerpt": "Third-floor lift repair, 21:33–22:22. Worked without a break: Petr Dvořák, Svatopluk Navrátil. Checked by the foreman.",
+            "id": "alibi0",
+            "room": "Laboratoř",
+            "status": "cited",
+            "title": "Workshop log",
+            "where": "Laboratory · laboratory bench by the right wall"
+          },
+          {
+            "excerpt": "One double lighting dip tonight. The switchboard relay changed over and the exchange buzzed twice. Several single dips occurred. No times recorded.",
+            "id": "vypadky",
+            "room": "Zvuková režie",
+            "status": "cited",
+            "title": "Switchgear room log",
+            "where": "Sound booth · cabinet by the left wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p1"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Libuše Fialová.",
+        "state": "Správně doloženo",
+        "truth_text": "Libuše Fialová",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "svicen",
+        "answer_text": "mosazný svícen",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the chapel: brass candlestick, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies it as…",
+            "id": "predmet",
+            "room": "Kaple",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Chapel · table by the left wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "svicen"
+        ],
+        "proves": "Tvé přílohy samy dokazují: mosazný svícen.",
+        "state": "Správně doloženo",
+        "truth_text": "mosazný svícen",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "spravne",
+        "answer_text": "Kamera v místnosti „Kaple“ jde o 2 min 43 s napřed oproti recepci",
+        "decisive": [
+          {
+            "excerpt": "Videopásek z kamery v místnosti „Kaple“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+            "id": "zaznam_mista",
+            "room": "Šatna sboru",
+            "status": "cited",
+            "title": "Záznam kamery – Kaple",
+            "where": "Šatna sboru – odkládací stolek u pravé stěny"
+          },
+          {
+            "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+            "id": "zaznam_recepce",
+            "room": "Recepce pavilonu",
+            "status": "cited",
+            "title": "Záznam kamery u pultu recepce",
+            "where": "Recepce pavilonu – šuplíková skříňka u pravé stěny"
+          },
+          {
+            "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+            "id": "vypadky",
+            "room": "Zvuková režie",
+            "status": "cited",
+            "title": "Provozní kniha rozvodny",
+            "where": "Zvuková režie – skříňka na nářadí u levé stěny"
+          }
+        ],
+        "key": "sync",
+        "name": "Jak jdou hodiny kamery proti recepci",
+        "state": "Správně doloženo",
+        "truth_text": "Kamera v místnosti „Kaple“ jde o 2 min 43 s napřed oproti recepci",
+        "why": "Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 21.52.12 a na recepci v 21.49.29, takže kamera jde o 2 min 43 s napřed."
+      }
+    ],
+    "evidence": [
+      "Duty register",
+      "Nurses’ station visitors’ book",
+      "Medical examiner’s report",
+      "Reception desk camera tape",
+      "Property recovery report",
+      "Camera tape · chapel",
+      "Operations meeting attendance sheet",
+      "Workshop log",
+      "Porter’s log · clock adjustment",
+      "Switchgear room log"
+    ],
+    "metres": 272.074208173271,
+    "mode": "night",
+    "run_id": "1796810043-38996",
+    "score": [
+      3,
+      3
+    ]
+  },
+  {
+    "code": "N412-3XBEG-A",
+    "dimensions": [
+      {
+        "answer": "p3",
+        "answer_text": "Karel Navrátil",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the chapel. Ctibor Novotný sustained a blunt-force injury. The victim’s blood markers are E · 14 · P. Staff reported that the chapel was locked. The loc…",
+            "id": "ohledani",
+            "room": "Kaple",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Chapel · cabinet by the left wall"
+          },
+          {
+            "excerpt": "Minutes taken by Viktor Mach. A cleaner in the next corridor said that at 22:18 she saw Karel Navrátil unlock the chapel with the key from the board.",
+            "id": "pozorovani",
+            "room": "Zvuková režie",
+            "status": "cited",
+            "title": "Morning meeting minutes",
+            "where": "Sound booth · workbench by the top wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p3"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Karel Navrátil.",
+        "state": "Správně doloženo",
+        "truth_text": "Karel Navrátil",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "svitilna",
+        "answer_text": "těžká služební svítilna",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the chapel: heavy service torch, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies it a…",
+            "id": "predmet",
+            "room": "Kaple",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Chapel · desk by the right wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "svitilna"
+        ],
+        "proves": "Tvé přílohy samy dokazují: těžká služební svítilna.",
+        "state": "Správně doloženo",
+        "truth_text": "těžká služební svítilna",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Patrol log",
+      "Duty register",
+      "Staff key case",
+      "Medical examiner’s report",
+      "Staff fingerprint cards · folder 1",
+      "Property recovery report",
+      "Staff fingerprint cards · folder 2",
+      "Workshop log",
+      "Stocktake sign-in sheet",
+      "Nurses’ station visitors’ book",
+      "Key issue register",
+      "Out-of-hours key issue · porter’s notebook",
+      "Key return slip",
+      "Morning meeting minutes"
+    ],
+    "metres": 330.860607790695,
+    "mode": "cold",
+    "run_id": "1796810066-35089",
+    "score": [
+      2,
+      2
+    ]
+  },
+  {
+    "code": "N422-5QCP2-B",
+    "dimensions": [
+      {
+        "answer": "p5",
+        "answer_text": "Blanka Pospíšilová",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the chapel. Ctibor Novotný sustained a blunt-force injury. The victim’s blood markers are A · 10 · S. There is also another person’s blood on the victim…",
+            "id": "ohledani",
+            "room": "Kaple",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Chapel · table by the left wall"
+          },
+          {
+            "excerpt": "Dried blood in the chapel, by the window. A sample can be collected.",
+            "id": "krev_utocnika",
+            "room": "Kaple",
+            "status": "cited",
+            "title": "Unidentified blood drops · by the window",
+            "where": "Chapel · by the window"
+          },
+          {
+            "excerpt": "Reference cards: Lenka Doležalová: B · 12 · R; Vlasta Vrbová: E · 18 · Q; Drahomíra Sýkorová: E · 12 · T; Tomáš Hejduk: E · 10 · R.",
+            "id": "karty_krev1",
+            "room": "Notový archiv",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 1",
+            "where": "Sheet music archive · cabinet by the top wall"
+          },
+          {
+            "excerpt": "Reference cards: Simona Jelínková: D · 12 · S; Kateřina Komárková: C · 16 · P; Blanka Pospíšilová: E · 18 · R; Bohdana Marešová: A · 16 · Q.",
+            "id": "karty_krev2",
+            "room": "Šatna sboru",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 2",
+            "where": "Choir changing room · desk by the right wall"
+          },
+          {
+            "excerpt": "Operations meeting, 21:17–22:05. The room was locked from the inside. Present: Vlasta Vrbová.",
+            "id": "alibi_krev",
+            "room": "Notový archiv",
+            "status": "cited",
+            "title": "Operations meeting attendance sheet · separate sheet",
+            "where": "Sheet music archive · cabinet by the left wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p5"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Blanka Pospíšilová.",
+        "state": "Správně doloženo",
+        "truth_text": "Blanka Pospíšilová",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "hasak",
+        "answer_text": "hasák z dílny",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the chapel: workshop pipe wrench, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies it…",
+            "id": "predmet",
+            "room": "Kaple",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Chapel · cabinet by the top wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "hasak"
+        ],
+        "proves": "Tvé přílohy samy dokazují: hasák z dílny.",
+        "state": "Správně doloženo",
+        "truth_text": "hasák z dílny",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Ambulance trip sheet",
+      "Medical examiner’s report",
+      "Unidentified blood drops · by the window",
+      "Property recovery report",
+      "Switchboard call log",
+      "Nurses’ station visitors’ book",
+      "Duty register",
+      "Staff blood profiles · folder 1",
+      "Staff blood profiles · folder 2",
+      "Stocktake sign-in sheet",
+      "Operations meeting attendance sheet · separate sheet"
+    ],
+    "metres": 382.417445088897,
+    "mode": "night",
+    "run_id": "1796810067-42446",
+    "score": [
+      2,
+      2
+    ]
+  },
+  {
+    "code": "N422-CDJVX-E",
+    "dimensions": [
+      {
+        "answer": "p3",
+        "answer_text": "Jiří Nedvěd",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Off-site call, 21:39–22:33. Crew: Blanka Linhartová.",
+            "id": "alibi3",
+            "room": "Recepce pavilonu",
+            "status": "cited",
+            "title": "Ambulance trip sheet",
+            "where": "On the register shelf beside the vestry press, at the front of the nave"
+          },
+          {
+            "excerpt": "Video and sound from reception. The clock shown in the corner is the reception clock.",
+            "id": "zaznam_recepce",
+            "room": "Recepce pavilonu",
+            "status": "cited",
+            "title": "Reception desk camera tape",
+            "where": "Vestry reception · desk by the top wall"
+          },
+          {
+            "excerpt": "Line 12 was engaged from 21:40 to 22:39. Caller or callers: Vojtěch Šindelář. The operator confirms the voices against the names.",
+            "id": "alibi4",
+            "room": "Recepce pavilonu",
+            "status": "cited",
+            "title": "Switchboard call log",
+            "where": "Vestry reception · desk by the right wall"
+          },
+          {
+            "excerpt": "Third-floor lift repair, 21:44–22:26. Worked without a break: Vít Hrubý. Checked by the foreman.",
+            "id": "alibi0",
+            "room": "Zvuková režie",
+            "status": "cited",
+            "title": "Workshop log",
+            "where": "Sound booth · workbench by the top wall"
+          },
+          {
+            "excerpt": "Video from the rehearsal room. The camera has a microphone. Its own clock appears in the lower left of the picture.",
+            "id": "zaznam_mista",
+            "room": "Šatna sboru",
+            "status": "cited",
+            "title": "Camera tape · rehearsal room",
+            "where": "Choir changing room · cabinet by the top wall"
+          },
+          {
+            "excerpt": "21:52–22:33. Treatment and dressing of cuts in the infirmary. Patients: Petr Urban, Alena Zemanová. Signed by the attending doctor.",
+            "id": "alibi2",
+            "room": "Šatna sboru",
+            "status": "cited",
+            "title": "Treatment record",
+            "where": "Choir changing room · side table by the bottom wall"
+          },
+          {
+            "excerpt": "Stocktake, 21:42–22:23. The store was locked from the outside. Count carried out by Lenka Machová.",
+            "id": "alibi1",
+            "room": "Zvuková režie",
+            "status": "cited",
+            "title": "Stocktake sign-in sheet",
+            "where": "Sound booth · workbench by the right wall"
+          },
+          {
+            "excerpt": "One double lighting dip tonight. The switchboard relay changed over and the exchange buzzed twice. Several single dips occurred. No times recorded.",
+            "id": "vypadky",
+            "room": "Notový archiv",
+            "status": "cited",
+            "title": "Switchgear room log",
+            "where": "Sheet music archive · desk by the left wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p3"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Jiří Nedvěd.",
+        "state": "Správně doloženo",
+        "truth_text": "Jiří Nedvěd",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "stojan",
+        "answer_text": "kovový stojan na infuze",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the rehearsal room: metal IV stand, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies i…",
+            "id": "predmet",
+            "room": "Zkušebna",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Rehearsal room · desk by the bottom wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "stojan"
+        ],
+        "proves": "Tvé přílohy samy dokazují: kovový stojan na infuze.",
+        "state": "Správně doloženo",
+        "truth_text": "kovový stojan na infuze",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "spravne",
+        "answer_text": "Kamera v místnosti „Zkušebna“ jde o 5 min 18 s napřed oproti recepci",
+        "decisive": [
+          {
+            "excerpt": "Videopásek z kamery v místnosti „Zkušebna“. Kamera má vlastní hodiny, vlevo dole v obraze, a mikrofon.",
+            "id": "zaznam_mista",
+            "room": "Šatna sboru",
+            "status": "cited",
+            "title": "Záznam kamery – Zkušebna",
+            "where": "Šatna sboru – skříňka se zásuvkami u horní stěny"
+          },
+          {
+            "excerpt": "Videopásek s mikrofonem z recepce. V rohu obrazu běží hodiny recepce.",
+            "id": "zaznam_recepce",
+            "room": "Recepce pavilonu",
+            "status": "cited",
+            "title": "Záznam kamery u pultu recepce",
+            "where": "Recepce pavilonu – psací stůl u horní stěny"
+          },
+          {
+            "excerpt": "Té noci: jediný dvojitý výpadek osvětlení, při kterém se přepínalo relé ústředny (dvojí zabzučení). Jednotlivých krátkých výpadků bylo během noci několik, bez zápisu č…",
+            "id": "vypadky",
+            "room": "Notový archiv",
+            "status": "cited",
+            "title": "Provozní kniha rozvodny",
+            "where": "Notový archiv – psací stůl u levé stěny"
+          }
+        ],
+        "key": "sync",
+        "name": "Jak jdou hodiny kamery proti recepci",
+        "state": "Správně doloženo",
+        "truth_text": "Kamera v místnosti „Zkušebna“ jde o 5 min 18 s napřed oproti recepci",
+        "why": "Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 21.53.47 a na recepci v 21.48.29, takže kamera jde o 5 min 18 s napřed."
+      }
+    ],
+    "evidence": [
+      "Ambulance trip sheet",
+      "Medical examiner’s report",
+      "Reception desk camera tape",
+      "Duty register",
+      "Nurses’ station visitors’ book",
+      "Switchboard call log",
+      "Property recovery report",
+      "Workshop log",
+      "Camera tape · rehearsal room",
+      "Treatment record",
+      "Stocktake sign-in sheet",
+      "Porter’s log · clock adjustment",
+      "Switchgear room log"
+    ],
+    "metres": 345.214491372884,
+    "mode": "cold",
+    "run_id": "1796810068-73868",
+    "score": [
+      3,
+      3
+    ]
+  },
+  {
+    "code": "N432-LXRBP-B",
+    "dimensions": [
+      {
+        "answer": "p2",
+        "answer_text": "Martin Doležal",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the chapel. The victim’s call began at 22:01 and broke off mid-sentence at 22:03. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Recepce pavilonu",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "On the register shelf beside the vestry press, at the front of the nave"
+          },
+          {
+            "excerpt": "Dried blood in the chapel, beside the cabinet. A sample can be collected.",
+            "id": "krev_utocnika",
+            "room": "Kaple",
+            "status": "cited",
+            "title": "Unidentified blood drops · beside the cabinet",
+            "where": "Chapel · beside the cabinet"
+          },
+          {
+            "excerpt": "Reference cards: Helena Charvátová: C · 18 · T; Renata Štěpánková: D · 15 · Q; Josef Matoušek: C · 15 · T; Lukáš Pokorný: D · 13 · P; Věra Kubátová: E · 13 · P; Viktor…",
+            "id": "karty_krev1",
+            "room": "Notový archiv",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 1",
+            "where": "Sheet music archive · table by the bottom wall"
+          },
+          {
+            "excerpt": "Examination in the sound booth. Věroslava Hájková sustained a blunt-force injury. The victim’s blood markers are B · 17 · Q. There is little blood around the body. Dra…",
+            "id": "ohledani",
+            "room": "Zvuková režie",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Sound booth · side table by the left wall"
+          },
+          {
+            "excerpt": "Line 12 was engaged from 21:46 to 22:33. Caller or callers: Blanka Kolářová. The operator confirms the voices against the names.",
+            "id": "alibi_krev",
+            "room": "Laboratoř",
+            "status": "cited",
+            "title": "Switchboard call log · separate sheet",
+            "where": "Laboratory · laboratory bench by the left wall"
+          },
+          {
+            "excerpt": "Reference cards: Blanka Kolářová: A · 14 · T; Martin Doležal: A · 14 · P; Drahomíra Šindelářová: C · 14 · Q; Dana Řezáčová: C · 10 · R; Igor Jelínek: D · 14 · T; Leoš…",
+            "id": "karty_krev2",
+            "room": "Šatna sboru",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 2",
+            "where": "Choir changing room · cabinet by the right wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p2"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Martin Doležal.",
+        "state": "Správně doloženo",
+        "truth_text": "Martin Doležal",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "stojan",
+        "answer_text": "kovový stojan na infuze",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the chapel: metal IV stand, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies it as the…",
+            "id": "predmet",
+            "room": "Kaple",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Chapel · table by the top wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "stojan"
+        ],
+        "proves": "Tvé přílohy samy dokazují: kovový stojan na infuze.",
+        "state": "Správně doloženo",
+        "truth_text": "kovový stojan na infuze",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "X",
+        "answer_text": "Kaple",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Dried blood in the chapel, under the table by the wall. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Kaple",
+            "status": "cited",
+            "title": "Blood on the floor · under the table by the wall",
+            "where": "Chapel · under the table by the wall"
+          },
+          {
+            "excerpt": "Examination in the sound booth. Věroslava Hájková sustained a blunt-force injury. The victim’s blood markers are B · 17 · Q. There is little blood around the body. Dra…",
+            "id": "ohledani",
+            "room": "Zvuková režie",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Sound booth · side table by the left wall"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "X"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Kaple.",
+        "state": "Správně doloženo",
+        "truth_text": "Kaple",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "22.03 až 22.13",
+        "answer_text": "22.03 až 22.13",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the chapel. The victim’s call began at 22:01 and broke off mid-sentence at 22:03. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Recepce pavilonu",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "On the register shelf beside the vestry press, at the front of the nave"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "22.03 až 22.13"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 22.03 až 22.13.",
+        "state": "Správně doloženo",
+        "truth_text": "22.03 až 22.13",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Itemised record of the victim’s last call",
+      "Unidentified blood drops · beside the cabinet",
+      "Property recovery report",
+      "Ambulance trip sheet",
+      "Blood on the floor · under the table by the wall",
+      "Nurses’ station visitors’ book",
+      "Patrol log",
+      "Staff blood profiles · folder 1",
+      "Duty register",
+      "Medical examiner’s report",
+      "Switchboard call log · separate sheet",
+      "Workshop log",
+      "Staff blood profiles · folder 2"
+    ],
+    "metres": 424.885117896847,
+    "mode": "cold",
+    "run_id": "1796810090-96494",
+    "score": [
+      4,
+      4
+    ]
+  },
+  {
+    "code": "N432-MQ8QV-C",
+    "dimensions": [
+      {
+        "answer": "p11",
+        "answer_text": "Dušan Štěpánek",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the chapel. The victim’s call began at 22:31 and broke off mid-sentence at 22:33. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Šatna sboru",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "Choir changing room · desk by the bottom wall"
+          },
+          {
+            "excerpt": "Examination in the sound booth. Marcela Vondrová sustained a blunt-force injury. The victim’s blood markers are B · 16 · R. There is little blood around the body. Drag…",
+            "id": "ohledani",
+            "room": "Zvuková režie",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Sound booth · cabinet by the top wall"
+          },
+          {
+            "excerpt": "Minutes taken by Matěj Holub. A cleaner in the next corridor said that at 22:20 she saw Dušan Štěpánek unlock the chapel with the key from the board.",
+            "id": "pozorovani",
+            "room": "Zvuková režie",
+            "status": "cited",
+            "title": "Morning meeting minutes",
+            "where": "Sound booth · side table by the top wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p11"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Dušan Štěpánek.",
+        "state": "Správně doloženo",
+        "truth_text": "Dušan Štěpánek",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "stojan",
+        "answer_text": "kovový stojan na infuze",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the chapel: metal IV stand, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identifies it as the…",
+            "id": "predmet",
+            "room": "Kaple",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Chapel · table by the right wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "stojan"
+        ],
+        "proves": "Tvé přílohy samy dokazují: kovový stojan na infuze.",
+        "state": "Správně doloženo",
+        "truth_text": "kovový stojan na infuze",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "X",
+        "answer_text": "Kaple",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Dried blood in the chapel, beside the cabinet. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Kaple",
+            "status": "cited",
+            "title": "Blood on the floor · beside the cabinet",
+            "where": "Chapel · beside the cabinet"
+          },
+          {
+            "excerpt": "Examination in the sound booth. Marcela Vondrová sustained a blunt-force injury. The victim’s blood markers are B · 16 · R. There is little blood around the body. Drag…",
+            "id": "ohledani",
+            "room": "Zvuková režie",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Sound booth · cabinet by the top wall"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "X"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Kaple.",
+        "state": "Správně doloženo",
+        "truth_text": "Kaple",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "22.33 až 22.43",
+        "answer_text": "22.33 až 22.43",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the chapel. The victim’s call began at 22:31 and broke off mid-sentence at 22:33. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Šatna sboru",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "Choir changing room · desk by the bottom wall"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "22.33 až 22.43"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 22.33 až 22.43.",
+        "state": "Správně doloženo",
+        "truth_text": "22.33 až 22.43",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Ambulance trip sheet",
+      "Patrol log",
+      "Itemised record of the victim’s last call",
+      "Staff fingerprint cards · folder 1",
+      "Switchboard call log",
+      "Blood on the floor · beside the cabinet",
+      "Property recovery report",
+      "Staff key case",
+      "Duty register",
+      "Treatment record",
+      "Operations meeting attendance sheet",
+      "Stocktake sign-in sheet",
+      "Staff fingerprint cards · folder 2",
+      "Key issue register",
+      "Workshop log",
+      "Nurses’ station visitors’ book",
+      "Key return slip",
+      "Out-of-hours key issue · porter’s notebook",
+      "Medical examiner’s report",
+      "Morning meeting minutes"
+    ],
+    "metres": 314.919396471007,
+    "mode": "night",
+    "run_id": "1796810096-26299",
+    "score": [
+      4,
+      4
+    ]
+  },
+  {
+    "code": "N442-V3C2T-D",
+    "dimensions": [
+      {
+        "answer": "p15",
+        "answer_text": "Lenka Pešková",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the rehearsal room. The victim’s call began at 22:28 and broke off mid-sentence at 22:30. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Recepce pavilonu",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "On the register shelf beside the vestry press, at the front of the nave"
+          },
+          {
+            "excerpt": "Recovered in the rehearsal room: workshop pipe wrench, stamped no. 7, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The…",
+            "id": "predmet",
+            "room": "Zkušebna",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Rehearsal room · desk by the left wall"
+          },
+          {
+            "excerpt": "Night issues · workshop pipe wrench. No. 7, issued to K-52 at 20:59, returned at 21:52; No. 7, issued to K-33 at 22:14, no return recorded; No. 10, issued to K-15 at 2…",
+            "id": "vydejka",
+            "room": "Notový archiv",
+            "status": "cited",
+            "title": "Tools and torches issue register",
+            "where": "Sheet music archive · cabinet by the left wall"
+          },
+          {
+            "excerpt": "Staff codes used by stores: K-42 Roman Bartoš, K-59 Bohdana Burešová, K-04 Monika Charvátová, K-35 Jiří Doležal, K-03 Gabriela Dvořáková, K-32 Naděžda Hejduková, K-15…",
+            "id": "kody",
+            "room": "Recepce pavilonu",
+            "status": "cited",
+            "title": "Staff code register",
+            "where": "Vestry reception · cabinet by the bottom wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p15"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Lenka Pešková.",
+        "state": "Správně doloženo",
+        "truth_text": "Lenka Pešková",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "hasak",
+        "answer_text": "hasák z dílny",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the rehearsal room: workshop pipe wrench, stamped no. 7, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The…",
+            "id": "predmet",
+            "room": "Zkušebna",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Rehearsal room · desk by the left wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "hasak"
+        ],
+        "proves": "Tvé přílohy samy dokazují: hasák z dílny.",
+        "state": "Správně doloženo",
+        "truth_text": "hasák z dílny",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "O",
+        "answer_text": "Zkušebna",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Dried blood in the rehearsal room, under the table by the wall. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Zkušebna",
+            "status": "cited",
+            "title": "Blood on the floor · under the table by the wall",
+            "where": "Rehearsal room · under the table by the wall"
+          },
+          {
+            "excerpt": "Examination in the choir changing room. Bohuslav Tomek sustained a blunt-force injury. The victim’s blood markers are E · 14 · T. There is little blood around the body…",
+            "id": "ohledani",
+            "room": "Šatna sboru",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Choir changing room · cabinet by the left wall"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "O"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Zkušebna.",
+        "state": "Správně doloženo",
+        "truth_text": "Zkušebna",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "22.30 až 22.40",
+        "answer_text": "22.30 až 22.40",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the rehearsal room. The victim’s call began at 22:28 and broke off mid-sentence at 22:30. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Recepce pavilonu",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "On the register shelf beside the vestry press, at the front of the nave"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "22.30 až 22.40"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 22.30 až 22.40.",
+        "state": "Správně doloženo",
+        "truth_text": "22.30 až 22.40",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Itemised record of the victim’s last call",
+      "Operations meeting attendance sheet · whole shift",
+      "Departmental shift roster",
+      "Duty register",
+      "Switchboard call log",
+      "Property recovery report",
+      "Tools and torches issue register",
+      "Staff code register",
+      "Blood on the floor · under the table by the wall",
+      "Ambulance trip sheet",
+      "Medical examiner’s report",
+      "Stocktake sign-in sheet",
+      "Corridor card-reader log",
+      "Operations meeting attendance sheet",
+      "Nurses’ station visitors’ book",
+      "Patrol log",
+      "Stocktake sign-in sheet · whole shift",
+      "Treatment record",
+      "Workshop log"
+    ],
+    "metres": 497.170326566,
+    "mode": "night",
+    "run_id": "1796810102-25393",
+    "score": [
+      4,
+      4
+    ]
+  },
+  {
+    "code": "N442-VPARY-G",
+    "dimensions": [
+      {
+        "answer": "p9",
+        "answer_text": "Vlasta Musilová",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the chapel: workshop pipe wrench, stamped no. 9, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner…",
+            "id": "predmet",
+            "room": "Kaple",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Chapel · desk by the bottom wall"
+          },
+          {
+            "excerpt": "Line in the chapel. The victim’s call began at 22:34 and broke off mid-sentence at 22:36. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Šatna sboru",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "Choir changing room · desk by the top wall"
+          },
+          {
+            "excerpt": "Night issues · workshop pipe wrench. No. 9, issued to K-69 at 20:48, returned at 21:48; No. 9, issued to K-53 at 22:15, no return recorded; No. 11, issued to K-32 at 2…",
+            "id": "vydejka",
+            "room": "Notový archiv",
+            "status": "cited",
+            "title": "Tools and torches issue register",
+            "where": "Sheet music archive · desk by the right wall"
+          },
+          {
+            "excerpt": "Staff codes used by stores: K-66 Zdeněk Bartoš, K-67 Irena Benešová, K-51 Petr Brabec, K-69 Božena Burešová, K-25 Ludmila Jelínková, K-74 Josef Kalina, K-28 Marie Kope…",
+            "id": "kody",
+            "room": "Notový archiv",
+            "status": "cited",
+            "title": "Staff code register",
+            "where": "Sheet music archive · desk by the left wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p9"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Vlasta Musilová.",
+        "state": "Správně doloženo",
+        "truth_text": "Vlasta Musilová",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "hasak",
+        "answer_text": "hasák z dílny",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the chapel: workshop pipe wrench, stamped no. 9, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner…",
+            "id": "predmet",
+            "room": "Kaple",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Chapel · desk by the bottom wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "hasak"
+        ],
+        "proves": "Tvé přílohy samy dokazují: hasák z dílny.",
+        "state": "Správně doloženo",
+        "truth_text": "hasák z dílny",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "X",
+        "answer_text": "Kaple",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Dried blood in the chapel, in the middle of the room. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Kaple",
+            "status": "cited",
+            "title": "Blood on the floor · in the middle of the room",
+            "where": "Chapel · in the middle of the room"
+          },
+          {
+            "excerpt": "Examination in the sheet music archive. Ladislav Koubek sustained a blunt-force injury. The victim’s blood markers are C · 14 · R. There is little blood around the bod…",
+            "id": "ohledani",
+            "room": "Notový archiv",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Sheet music archive · cabinet by the bottom wall"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "X"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Kaple.",
+        "state": "Správně doloženo",
+        "truth_text": "Kaple",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "22.36 až 22.46",
+        "answer_text": "22.36 až 22.46",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the chapel. The victim’s call began at 22:34 and broke off mid-sentence at 22:36. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Šatna sboru",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "Choir changing room · desk by the top wall"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "22.36 až 22.46"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 22.36 až 22.46.",
+        "state": "Správně doloženo",
+        "truth_text": "22.36 až 22.46",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "evidence": [
+      "Ambulance trip sheet",
+      "Patrol log",
+      "Duty register",
+      "Treatment record",
+      "Departmental shift roster",
+      "Property recovery report",
+      "Switchboard call log",
+      "Blood on the floor · in the middle of the room",
+      "Operations meeting attendance sheet",
+      "Night duty roster with staff codes",
+      "Corridor card-reader log",
+      "Nurses’ station visitors’ book",
+      "Operations meeting attendance sheet · whole shift",
+      "Medical examiner’s report",
+      "Itemised record of the victim’s last call",
+      "Tools and torches issue register",
+      "Staff code register",
+      "Stocktake sign-in sheet",
+      "Workshop log"
+    ],
+    "metres": 312.087619257007,
+    "mode": "cold",
+    "run_id": "1796810122-90571",
+    "score": [
+      4,
+      4
+    ]
+  }
+]

@@ -9,6 +9,12 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+## 2026-12-09 · Windows sestavení 0.13.5-dev
+
+Ve služebně se mezerníkem přibližuje skutečná plánovací tabule. Na výdejním pultě je otevřený kufr, vlevo kartotéka a pracovní kniha. Pro tabuli používá hra jediný obraz v prostoru i při kliknutí. Kniha a katalog znovu využívají už sestavené rozhraní. Čtyři fotografie se připravují asynchronně. V případu se používá poslední platná stránka deníku a první zvuk dveří již má připravený zdroj. Stejná pevná primitiva v nemocnici mohou sdílet vykreslovací instanci v blízkém okolí téže místnosti.
+
+Testovací ovladač prošel 32 spisů pomocí kolizní navigace a výběru odpovědí ze získaných podkladů. Všech 101 otázek dostalo úplně doloženou odpověď. Každý pokus se vrátil k vlastnímu výsledku v archivu. Tato metoda používá interní polohy. Herní kontroly pouze podle obrazu mají samostatný protokol. [Galerie](../../docs/atlas-0.13.5/README.md) · [Měření](../../docs/atlas-0.13.5/VYKON.md)
+
 ## 2026-12-08 · Windows sestavení 0.13.4-dev
 
 V kapli, třídírně a kině se při výjezdu i obnovení spisu zobrazí současná podoba mapy z původního úhlu. Oprava také řeší oporu dokumentů, vybavení tří pracovišť, prostorový zvuk dveří a první otevření tabule. Na izolovaných profilech prošlo 32 případů se 101 doloženými odpověďmi.

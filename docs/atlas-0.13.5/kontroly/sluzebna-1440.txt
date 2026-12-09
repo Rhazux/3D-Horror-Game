@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+SHOT 01-spawn (2560, 1440)
+SHOT 02-board (2560, 1440)
+SHOT 03-book (2560, 1440)
+OFFICE INPUT PASS

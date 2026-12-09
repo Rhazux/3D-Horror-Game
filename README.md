@@ -4,7 +4,13 @@
 
 Český detektivní horor z pohledu první osoby. Převezmeš odložený spis nevyřešené vraždy, vstoupíš do opuštěné nemocnice sv. Anny a z dokumentů, fotografií, záznamů, vzorků a výslechů zjistíš, kdo to byl, kde, kdy a proč. Každý spis je jiný: hra si případ sama sestaví, ověří, že má jediné řešení, a postaví pro něj budovu. Vše, co najdeš, se zapisuje do koženého vyšetřovacího deníku.
 
-## Aktuální vývojové sestavení 0.13.4-dev
+## Aktuální vývojové sestavení 0.13.5-dev
+
+[Stáhnout hru pro Windows](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/3c99be9bd9dfe8be7adec8a1516020ea63cff991/Odlozene-spisy-0.13.5-dev-Windows.zip) · [Galerie služebny a nemocnice](docs/atlas-0.13.5/README.md) · [Výsledky výkonu](docs/atlas-0.13.5/VYKON.md) · [Přejímka](wiki/technika/prejimka-v0-13-5.md)
+
+Po rozbalení spusť `Odlozene-spisy.exe`. Ve služebně otevře mezerník plánovací tabuli a J vyšetřovací knihu.
+
+## Předchozí vývojové sestavení 0.13.4-dev
 
 [Stáhnout hru pro Windows](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.4-dev/Odlozene-spisy-0.13.4-dev-Windows.zip) · [Stáhnout obrazový atlas](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/distribution/windows-0.13.4-dev/Odlozene-spisy-0.13.4-dev-Obrazovy-atlas.zip)
 

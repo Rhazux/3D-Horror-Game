@@ -1,0 +1,32 @@
+name, pstate, temperature.gpu, clocks.current.graphics [MHz], clocks.current.memory [MHz], utilization.gpu [%], power.draw [W]
+NVIDIA GeForce RTX 4060 Laptop GPU, P3, 75, 2175 MHz, 7001 MHz, 35 %, 47.87 W
+name, pstate, temperature.gpu, clocks.current.graphics [MHz], clocks.current.memory [MHz], utilization.gpu [%], power.draw [W]
+NVIDIA GeForce RTX 4060 Laptop GPU, P0, 75, 2175 MHz, 8001 MHz, 33 %, 43.55 W
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+LATENCY CAPTURE START
+CONTROL_MS 3260 since executable startup
+DISPLAY (1920.0, 1080.0) scale 1.0 preset true true true 2 GPU NVIDIA GeForce RTX 4060 Laptop GPU
+MOMENT board 19.704 35.026
+MOMENT board-repeat 12.879 17.637
+MOMENT kit 12.319 18.111
+Detaily: vloženo 403, přeskočeno (nevešlo se) 46
+CASE_READY_MS 7807.0
+ARRIVAL_MS 9943.477 case N112-6UUPW-A
+MOMENT torch 1.004 16.574
+QA SPAWN (6.0, 0.0, 12.4) N112-6UUPW-A
+WALK_P50_P95_P99_MAX [20.063, 25.81, 28.065, 31.79] frames 568
+MOMENT document 15.347 24.232
+DOCUMENT_PHASES { "tabs": 1.622, "remove_previous_page": 0.287, "page_body": 5.275 }
+MOMENT document-repeat 10.033 16.524
+MOMENT door 3.041 15.575
+MOMENT door-repeat 0.14 10.17
+MOMENT journal 8.859 17.913
+MOMENT journal-repeat 10.268 17.989
+JOURNAL_PHASES { "tabs": 1.168, "remove_previous_page": 0.203, "page_body": 2.605 }
+VSYNC 0 FPS limit 0 JPEG frames 0
+FULL_P50_P95_P99_MAX [18.407, 25.335, 41.575, 3171.559] frames 1285
+QA BOARD TO EVIDENCE PASS N112-6UUPW-A neuplna (6.010836, 0.000911, -6.663649)
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)

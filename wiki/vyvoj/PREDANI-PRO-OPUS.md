@@ -1,0 +1,16 @@
+---
+title: Předání pro Opus
+tags: [vyvoj, wip, predani]
+---
+
+# Odložené spisy · předání WIP · 9. prosince 2026
+
+Pracovní projekt je `D:/Codex/Odlozene-spisy-0.13.4/projekt`. Godot otevírá `src/project.godot`. Obsidian vault je `C:/Users/danie/Documents/3D-Horror-Game`. Předávací balíček a neveřejná lokální záloha jsou v `D:/Codex/Predani-Opus-2026-12-09`.
+
+Vývojová větev je `development/odlozene-spisy-original`, předávací větev `handoff/opus-terminal-2026-12-09`. Poslední doložená vydaná řada je 0.13.5 (`bf39cd1`, dokumentace vydání). Poslední exportovaný a dílčím způsobem ověřený kandidát je 0.13.6-dev ze zdrojů `5e2090d`. Nejnovější změna přidala skutečné trasy místnostmi do příručky a připravila model drženého zařízení při příchodu.
+
+Odložené spisy a Shelved Files jsou dvě jména jedné hry. První mapou je původní nemocnice sv. Anny s kostkovanou recepcí, chodbou A a pokojem 104. Zachovat staré spisy, archivy, nástěnky, vizuál deníku a CRT. Pod J je implementovaný držený polní počítač s příručkou, laboratoří a závěrečným protokolem. Odevzdání případu stále patří k východu.
+
+Práce se zastavila při čtení `src/scripts/cases/nc_generator.gd` (generování osob) a `nc_data.gd` pro požadavek na běžná anglická jména. Změna jmen zatím není napsaná. Rozsah jedinečnosti mezi kariérami ani mezi spisy nebyl potvrzen. Rozehraný vlastní případ `N112-PTX9A-A` v nemocnici nebyl dokončen. Night Shift má změněnou roli napájení. Výsledky kontroly a hranice ověření uvádí delší předání.
+
+**První krok po převzetí:** otevři úplné zadání přenosného terminálu a na kopii izolovaného profilu `hospital-guide/data` obnov uvedený případ v přiloženém Windows kandidátu. Přes J otevři laboratoř a protokol, zavři J a zkontroluj návrat do stejné chodby se zachovanými nálezy. Poznamenej kód případu a počet nálezů před a po. Před implementací jmen vyčkej na avizované upřesnění uživatele.

@@ -13,6 +13,8 @@ const UNKNOWN := "?"
 const OPEN_END := 1 << 30
 const MAX_ATTEMPTS := 24
 const DIMS := ["who", "item", "place", "window"]
+const PLAN_NAMES := {"vystavni": "Exhibition corridor", "cekarna": "Glazed waiting room", "ustredna": "Box office wing", "spojovaci": "Connecting corridor",
+	"expedice": "Dispatch loop", "predavaci": "Handover hall", "lode": "Side aisles", "kur": "Choir loft corridor"}
 const PERSON_FACTS := ["alibi", "group_alibi", "sync", "holder_parts", "blood", "key_hold", "key_return", "key_board", "sig_trace"]
 
 ## Difficulty rules for version 3. Active people: 6 / 8 / 12 / 20.
@@ -254,7 +256,7 @@ static func build_case(map: int, diff: int, seed_v: int, attempt: int) -> Dictio
 		"schema": 1, "type": "nove", "gen": "N", "gen_version": D.GEN_VERSION, "catalog_id": D.CATALOG_ID, "catalog_version": D.CATALOG_VERSION,
 		"lang": "en", "map": map, "diff": diff, "level": diff, "seed": seed_v, "attempt": attempt, "code": encode_code(map, diff, seed_v, attempt),
 		"pavilion": M["id"], "pav_name": M["name"], "landmark": "", "blocker": "screen", "hints": [],
-		"layout": plan_id, "layout_name": L.plan(plan_id)["name"], "roles": NG.D.ROLES.duplicate(), "room_names": room_names,
+		"layout": plan_id, "layout_name": PLAN_NAMES.get(plan_id, plan_id), "roles": NG.D.ROLES.duplicate(), "room_names": room_names,
 		"family": "nove", "family_title": "New case", "relation": "", "premise_id": prem["id"], "premise_title": prem["title"],
 	}
 	var persons := []

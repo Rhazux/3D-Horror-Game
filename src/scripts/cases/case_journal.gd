@@ -482,7 +482,7 @@ func _page_spis() -> void:
 	top.add_child(_lbl(Brief.Terms.difficulty(int(c["level"])).to_upper(), 20, RED, _f_title))
 	_left.add_child(top)
 	_left.add_child(_heading(String(c["title"]).to_upper(), 58))
-	_left.add_child(_lbl("%s  ·  %s" % [c["family_title"], c["layout_name"]], 19, INK_SOFT, _f_italic))
+	_left.add_child(_lbl(("%s  ·  %s" % [c["family_title"], c["layout_name"]]) + ("" if f.is_v3() else "  ·  Legacy Case"), 19, INK_SOFT, _f_italic))
 	var vrow := HBoxContainer.new()
 	vrow.add_theme_constant_override("separation", 18)
 	var v: Dictionary = c["victim"]

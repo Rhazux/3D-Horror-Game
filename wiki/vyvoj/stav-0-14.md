@@ -1,0 +1,41 @@
+---
+title: Stav práce 0.14.0-dev (Opus)
+date: 2026-12-09
+tags: [vyvoj, stav, v0-14]
+aliases: [Průběžný stav 0.14, Status Opus]
+---
+
+# Stav práce 0.14.0-dev
+
+Navazuje na [předání od Astry](PREDANI-PRO-OPUS.md) (větev `handoff/opus-terminal-2026-12-09`, checkpoint `1b8d597`, herní revize `5e2090d`). Pracovní větev `development/opus-2026-12-09`. Zadání: `ZACNI-ZDE.md` ze ZIPu *Odlozene-spisy-Opus-kompletni-zadani*.
+
+Stav: **hotovo** = implementováno a ověřeno uvedenou metodou · **rozpracováno** · **neověřeno**.
+
+| Oblast | Stav | Doklad |
+|---|---|---|
+| Převzetí, pracovní větev | hotovo | checkpoint `1b8d597` beze změny historie |
+| Registr 20 osob, verze `generator_version 3` / `catalog_version 1` | hotovo | `tests/nc_v3_registry_test.gd` PASS (160 spisů) |
+| Oběti a úřední osoby v odděleném registru | hotovo | tentýž test (kolize jmen) |
+| Aktivní 6/8/12/20, neaktivní mimo děj | hotovo | tentýž test + `validate` každého spisu |
+| Charakteristiky A–F, spojovací záznamy, obyčejný výskyt | hotovo | test + průchody |
+| People: involved / not involved, filtr profilu, Why? | hotovo | snímky všech obtížností (`tests/v3_ui_shots`) |
+| 16 premis, 7 struktur, historie New Case | hotovo | test (16 premis, 7 struktur, 20 pachatelů) |
+| Staré kódy v1 a v2 | hotovo | `nc_v1_codes_test` 262/262, `english_case_test`, `regression_test` PASS |
+| Esc: Resume / Settings / Save & Return to Office / Credits / Quit | hotovo | kód; ruční průchod na Windows neověřen |
+| Služebna jediný rozcestník, žádná cesta do `main_menu.tscn` | hotovo | `grep` + průchod do archivu |
+| Výpovědi z J (Statements) s doplňujícími otázkami | hotovo | snímek, kód |
+| Legacy Case označení | hotovo | úvodní desky, Case Overview |
+| Průchod hrou ze spisu po archiv | rozpracováno | nemocnice N113-AAA8T-A 3/3, kaple N413-AED43-A doloženo, třídírna, kino viz [protokol](../technika/testovaci-protokol-v0-14.md) |
+| Prostorový audit dveří, oken, svítidel | neověřeno | |
+| Zvukový audit | neověřeno | |
+| Windows export a měření | rozpracováno | |
+| Lidské hraní a poslech | neověřeno | není k dispozici; neblokuje ostatní práci |
+
+## Rozhodnutí
+
+- Nové spisy jsou psané přímo anglicky (`lang: "en"`). Staré spisy dál používají překladovou vrstvu podle klíčů.
+- Legacy spisy si nechávají původní česká jména. Anglické aliasy nejsou zavedené: jména jsou v nich vložená do vět, podpisů a nahrávek a plošná náhrada by mohla porušit důkazní řetězec. Výjimka je v úvodu označená jako **Legacy Case**.
+- Charakteristika je hypotéza do chvíle, kdy hráč najde záznam spojující stopu s útokem. Řešič ji bez toho nepočítá.
+- Starý analytický počítač na mapě v nových spisech není. Laboratoř, výpovědi a protokol jsou jen v zařízení na J.
+
+Related: [Registr osob](../systemy/registr-osob-a-charakteristiky.md), [Premisy](../systemy/premisy-a-struktury.md), [Deník vývoje](denik-vyvoje.md)

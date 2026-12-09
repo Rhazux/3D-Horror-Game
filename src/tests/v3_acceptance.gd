@@ -165,7 +165,7 @@ func walk_to(dest:Vector2i)->bool:
 			if tick==31:
 				var hit=actor.get_last_slide_collision()
 				var item=hit.get_collider() if hit else null
-				last_reason="stuck at %s toward %s hit %s control %s" % [actor.position,step,item.get_path() if item else "-",actor.controls_enabled]
+				last_reason="stuck at %s toward %s hit %s control %s desk %s pause %s paused %s exit %s player_ui %s" % [actor.position,step,item.get_path() if item else "-",actor.controls_enabled,game.desk.visible,game.pause.is_open,game.get_tree().paused,game._exit_dialog.visible,game._player_ui.visible]
 				if not used.has(str(c)):
 					print("BLOCK ",last_reason)
 					used[str(c)]=true
@@ -192,6 +192,11 @@ func operate(n, aim:Vector3)->bool:
 		await face(aim)
 		if actor._focus!=n:continue
 		await key("interact")
+		await frames(4)
+		# animated actions (brush, swab, flash) finish in real time; wait for them
+		for w in 600:
+			if not is_instance_valid(n) or not n.get("_busy"):break
+			await frames(1)
 		await frames(95)
 		return true
 	print("MISS ",n.name," ",cell(actor.position)," target ",cell(aim)," stances ",points.size()," ",last_reason)
@@ -259,6 +264,7 @@ func run():
 	if not await button(game._intro,tr("brief.take")):problem("intro");return
 	await frames(45)
 	actor=game.player
+	game.desk.visibility_changed.connect(func(): print("DESK ", game.desk.visible, " found ", game.file.found.size(), " at ", actor.position, " walked ", walked))
 	if game.file.c.pavilion=="prijem":
 		if game.level.get_script()!=load("res://scripts/cases/original_case_hospital.gd"):problem("wrong hospital scene");return
 	elif not is_instance_valid(game.level.public_hall) or game.level.public_hall.wing.address!=game.file.c.pavilion:

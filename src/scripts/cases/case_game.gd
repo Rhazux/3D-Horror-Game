@@ -190,6 +190,7 @@ func _ready() -> void:
 	loading.set_progress(1.0, "Hotovo")
 	await get_tree().create_timer(0.3).timeout
 	loading.finish()
+	GameState.play_time = file.play_time   # Continue Case keeps the time spent on this case
 	GameState.timing = true
 	_ready_done = true
 	_t_ready = Time.get_ticks_msec()

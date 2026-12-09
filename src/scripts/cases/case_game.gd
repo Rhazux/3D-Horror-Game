@@ -400,6 +400,10 @@ func _exit_point() -> void:
 	cs.shape = bs
 	sb.add_child(cs)
 	sb.set("game", self)
+	# The original sliding panels and wall switch must submit the same case
+	# as the entrance hotspot, including after loading an existing save.
+	if is_instance_valid(level.exit_door):
+		level.exit_door.submit_case = request_exit
 	var cl := CanvasLayer.new()
 	cl.layer = 30
 	add_child(cl)

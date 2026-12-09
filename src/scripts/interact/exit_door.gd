@@ -11,6 +11,7 @@ var is_open := true
 var powered := false
 var fault_message := ""
 var before_open: Callable
+var submit_case: Callable
 var _left: AnimatableBody3D
 var _right: AnimatableBody3D
 var _lamp_mat: StandardMaterial3D
@@ -64,12 +65,17 @@ func _place(t: float) -> void:
 
 
 func get_prompt() -> String:
+	if submit_case.is_valid():
+		return tr("exit.prompt")
 	if _busy or is_open:
 		return ""
 	return "Otevřít vstupní dveře"
 
 
 func interact(_player: Node) -> void:
+	if submit_case.is_valid():
+		submit_case.call()
+		return
 	if _busy or is_open:
 		return
 	if not powered:

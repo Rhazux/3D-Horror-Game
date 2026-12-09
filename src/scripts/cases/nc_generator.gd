@@ -77,7 +77,10 @@ static func decode_code(code: String) -> Dictionary:
 
 ## Pravidla, podle kterých spis vznikl (řešič, kontrola a texty hodnocení se řídí jimi).
 static func rules_for(c: Dictionary) -> Variant:
-	return V1 if int(c.get("gen_version", D.GEN_VERSION)) == 1 else load("res://scripts/cases/nc_generator.gd")
+	var v := int(c.get("gen_version", D.GEN_VERSION))
+	if v == 3:
+		return load("res://scripts/cases/nc_gen_v3.gd")
+	return V1 if v == 1 else load("res://scripts/cases/nc_generator.gd")
 
 
 static func is_code(code: String) -> bool:
@@ -90,6 +93,8 @@ static func from_code(code: String) -> Dictionary:
 		return {}
 	if int(d["version"]) == 1:
 		return V1.from_code(code)   # kód vydaný v 0.11: přesně tentýž případ podle původních pravidel
+	if int(d["version"]) == 3:
+		return load("res://scripts/cases/nc_gen_v3.gd").from_code(code)   # 0.14: stálý registr osob
 	if int(d["version"]) != D.GEN_VERSION:
 		return {"error": "Kód patří verzi pravidel %d, kterou tato hra nezná." % int(d["version"])}
 	var c := build_case(int(d["map"]), int(d["diff"]), int(d["seed"]), int(d["attempt"]))

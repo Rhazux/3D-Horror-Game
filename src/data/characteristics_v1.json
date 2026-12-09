@@ -1,0 +1,42 @@
+{
+  "artifact_status": "implementation_spec_not_current_game_data",
+  "catalog_version": 1,
+  "characteristics": [
+    {
+      "code": "A",
+      "id": "twin_notch_tool_mark",
+      "display_name": "Twin-Notch Tool Mark",
+      "authoring_note_cs": "Dvojitý zářez: porovnání tvaru a rozestupu na fotografii či fyzickém předmětu."
+    },
+    {
+      "code": "B",
+      "id": "waxed_cord",
+      "display_name": "Waxed Cord",
+      "authoring_note_cs": "Voskovaná šňůra: struktura fragmentu, vzor a dostupný materiálový podklad."
+    },
+    {
+      "code": "C",
+      "id": "blue_wool_fibres",
+      "display_name": "Blue Wool Fibres",
+      "authoring_note_cs": "Modrá vlněná vlákna: porovnání struktury; samotná barva nestačí."
+    },
+    {
+      "code": "D",
+      "id": "diagonal_tape_cut",
+      "display_name": "Diagonal Tape Cut",
+      "authoring_note_cs": "Šikmý řez a skladba pásky: obrazové porovnání nebo fragment."
+    },
+    {
+      "code": "E",
+      "id": "violet_copying_ink",
+      "display_name": "Violet Copying Ink",
+      "authoring_note_cs": "Fialový kopírovací inkoust: originál, kopie a příslušný referenční podklad."
+    },
+    {
+      "code": "F",
+      "id": "clipped_document_corner",
+      "display_name": "Clipped Document Corner",
+      "authoring_note_cs": "Odstřižený roh: líc, rub, hrana a případný protikus či dobová kopie."
+    }
+  ]
+}

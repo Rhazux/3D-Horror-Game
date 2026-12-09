@@ -1,0 +1,305 @@
+{
+  "artifact_status": "implementation_spec_not_current_game_data",
+  "catalog_id": "odlozene_spisy_fixed_people",
+  "catalog_version": 1,
+  "language": "en",
+  "rules": {
+    "immutable_person_id_name_and_signature": true,
+    "new_catalog_version_does_not_authorize_reassignment": true,
+    "people_count": 20,
+    "positive_characteristics_per_person": 3,
+    "unknown_is_not_negative": true,
+    "signature_match_requires_same_actor_hypothesis": true,
+    "signature_match_alone_is_not_proof_of_guilt": true,
+    "victim_is_outside_suspect_catalog": true,
+    "legacy_cases_use_their_own_versioned_cast": true
+  },
+  "difficulty_active_counts": {
+    "Beginner": 6,
+    "Investigator": 8,
+    "Specialist": 12,
+    "Expert": 20
+  },
+  "people": [
+    {
+      "person_id": "person_01",
+      "display_name": "James Parker",
+      "signature_codes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "signature_ids": [
+        "twin_notch_tool_mark",
+        "waxed_cord",
+        "blue_wool_fibres"
+      ]
+    },
+    {
+      "person_id": "person_02",
+      "display_name": "Oliver Hayes",
+      "signature_codes": [
+        "A",
+        "B",
+        "D"
+      ],
+      "signature_ids": [
+        "twin_notch_tool_mark",
+        "waxed_cord",
+        "diagonal_tape_cut"
+      ]
+    },
+    {
+      "person_id": "person_03",
+      "display_name": "Henry Collins",
+      "signature_codes": [
+        "A",
+        "B",
+        "E"
+      ],
+      "signature_ids": [
+        "twin_notch_tool_mark",
+        "waxed_cord",
+        "violet_copying_ink"
+      ]
+    },
+    {
+      "person_id": "person_04",
+      "display_name": "William Mercer",
+      "signature_codes": [
+        "A",
+        "B",
+        "F"
+      ],
+      "signature_ids": [
+        "twin_notch_tool_mark",
+        "waxed_cord",
+        "clipped_document_corner"
+      ]
+    },
+    {
+      "person_id": "person_05",
+      "display_name": "George Foster",
+      "signature_codes": [
+        "A",
+        "C",
+        "D"
+      ],
+      "signature_ids": [
+        "twin_notch_tool_mark",
+        "blue_wool_fibres",
+        "diagonal_tape_cut"
+      ]
+    },
+    {
+      "person_id": "person_06",
+      "display_name": "Samuel Bennett",
+      "signature_codes": [
+        "A",
+        "C",
+        "E"
+      ],
+      "signature_ids": [
+        "twin_notch_tool_mark",
+        "blue_wool_fibres",
+        "violet_copying_ink"
+      ]
+    },
+    {
+      "person_id": "person_07",
+      "display_name": "Daniel Brooks",
+      "signature_codes": [
+        "A",
+        "C",
+        "F"
+      ],
+      "signature_ids": [
+        "twin_notch_tool_mark",
+        "blue_wool_fibres",
+        "clipped_document_corner"
+      ]
+    },
+    {
+      "person_id": "person_08",
+      "display_name": "Arthur Wells",
+      "signature_codes": [
+        "A",
+        "D",
+        "E"
+      ],
+      "signature_ids": [
+        "twin_notch_tool_mark",
+        "diagonal_tape_cut",
+        "violet_copying_ink"
+      ]
+    },
+    {
+      "person_id": "person_09",
+      "display_name": "Thomas Fletcher",
+      "signature_codes": [
+        "A",
+        "D",
+        "F"
+      ],
+      "signature_ids": [
+        "twin_notch_tool_mark",
+        "diagonal_tape_cut",
+        "clipped_document_corner"
+      ]
+    },
+    {
+      "person_id": "person_10",
+      "display_name": "Edward Price",
+      "signature_codes": [
+        "A",
+        "E",
+        "F"
+      ],
+      "signature_ids": [
+        "twin_notch_tool_mark",
+        "violet_copying_ink",
+        "clipped_document_corner"
+      ]
+    },
+    {
+      "person_id": "person_11",
+      "display_name": "Charlotte Mason",
+      "signature_codes": [
+        "B",
+        "C",
+        "D"
+      ],
+      "signature_ids": [
+        "waxed_cord",
+        "blue_wool_fibres",
+        "diagonal_tape_cut"
+      ]
+    },
+    {
+      "person_id": "person_12",
+      "display_name": "Amelia Reed",
+      "signature_codes": [
+        "B",
+        "C",
+        "E"
+      ],
+      "signature_ids": [
+        "waxed_cord",
+        "blue_wool_fibres",
+        "violet_copying_ink"
+      ]
+    },
+    {
+      "person_id": "person_13",
+      "display_name": "Eleanor Blake",
+      "signature_codes": [
+        "B",
+        "C",
+        "F"
+      ],
+      "signature_ids": [
+        "waxed_cord",
+        "blue_wool_fibres",
+        "clipped_document_corner"
+      ]
+    },
+    {
+      "person_id": "person_14",
+      "display_name": "Grace Turner",
+      "signature_codes": [
+        "B",
+        "D",
+        "E"
+      ],
+      "signature_ids": [
+        "waxed_cord",
+        "diagonal_tape_cut",
+        "violet_copying_ink"
+      ]
+    },
+    {
+      "person_id": "person_15",
+      "display_name": "Hannah Dawson",
+      "signature_codes": [
+        "B",
+        "D",
+        "F"
+      ],
+      "signature_ids": [
+        "waxed_cord",
+        "diagonal_tape_cut",
+        "clipped_document_corner"
+      ]
+    },
+    {
+      "person_id": "person_16",
+      "display_name": "Lucy Morgan",
+      "signature_codes": [
+        "B",
+        "E",
+        "F"
+      ],
+      "signature_ids": [
+        "waxed_cord",
+        "violet_copying_ink",
+        "clipped_document_corner"
+      ]
+    },
+    {
+      "person_id": "person_17",
+      "display_name": "Alice Carter",
+      "signature_codes": [
+        "C",
+        "D",
+        "E"
+      ],
+      "signature_ids": [
+        "blue_wool_fibres",
+        "diagonal_tape_cut",
+        "violet_copying_ink"
+      ]
+    },
+    {
+      "person_id": "person_18",
+      "display_name": "Sophie Hughes",
+      "signature_codes": [
+        "C",
+        "D",
+        "F"
+      ],
+      "signature_ids": [
+        "blue_wool_fibres",
+        "diagonal_tape_cut",
+        "clipped_document_corner"
+      ]
+    },
+    {
+      "person_id": "person_19",
+      "display_name": "Emma Wilson",
+      "signature_codes": [
+        "C",
+        "E",
+        "F"
+      ],
+      "signature_ids": [
+        "blue_wool_fibres",
+        "violet_copying_ink",
+        "clipped_document_corner"
+      ]
+    },
+    {
+      "person_id": "person_20",
+      "display_name": "Victoria Lawson",
+      "signature_codes": [
+        "D",
+        "E",
+        "F"
+      ],
+      "signature_ids": [
+        "diagonal_tape_cut",
+        "violet_copying_ink",
+        "clipped_document_corner"
+      ]
+    }
+  ]
+}

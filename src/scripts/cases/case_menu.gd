@@ -7,6 +7,7 @@ const Terms := preload("res://scripts/cases/case_terms.gd")
 
 const G := preload("res://scripts/cases/case_generator.gd")
 const NG := preload("res://scripts/cases/nc_generator.gd")
+const V3 := preload("res://scripts/cases/nc_gen_v3.gd")
 const ND := preload("res://scripts/cases/nc_data.gd")
 const CaseFileScript := preload("res://scripts/cases/case_file.gd")
 const UI := "res://assets/ui/"
@@ -348,16 +349,15 @@ func _enter_new() -> void:
 	_busy = true
 	GameState.last_level = sel_diff
 	GameState.save_settings()
-	var hist := NG.load_history()
 	last_gen_log = []
-	var c := NG.generate_new(sel_map, sel_diff, randi() % 33554432, hist.get(str(sel_map), {}), last_gen_log)
+	var c := V3.generate_new(sel_map, sel_diff, randi() % 33554432, V3.load_history(), last_gen_log)
 	CaseSession.gen_log = last_gen_log
 	if c.is_empty():
 		_busy = false
 		_generation_failed()
 		return
 	c.field_mode = field_mode
-	NG.push_history(c)
+	V3.push_history(c)
 	_enter(c)
 
 

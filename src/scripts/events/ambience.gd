@@ -57,7 +57,7 @@ func _process(delta: float) -> void:
 		var p: Vector3 = _drips[randi() % _drips.size()]
 		GameState.play_3d("drip_%d" % randi_range(1, 3), Vector3(p.x, 0.05, p.z), -8.0, randf_range(0.85, 1.15), 2.0, 14.0)
 	_storm_t -= delta
-	if _storm_t <= 0.0:
+	if _storm_t <= 0.0 and not paced_elsewhere:
 		_storm_t = randf_range(35.0, 75.0)
 		level.lightning_flash(randf_range(0.45, 1.0))
 	_distant_t -= delta

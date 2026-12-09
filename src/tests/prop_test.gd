@@ -1,0 +1,28 @@
+extends Node
+const V3 := preload("res://scripts/cases/nc_gen_v3.gd")
+func _ready() -> void:
+	GameState.calibrated = true
+	await get_tree().process_frame
+	for map in [0, 1]:
+		CaseSession.pending_case = V3.generate_new(map, 1, 5150 + map)
+		var game: Node = load("res://scenes/case_game.tscn").instantiate()
+		get_tree().root.add_child(game)
+		while not game._ready_done: await get_tree().create_timer(0.3).timeout
+		if game._intro.visible: game._intro.hide()
+		game.file.intro_seen = true
+		game._resume()
+		var d: DreadAtmosphere = game.dread
+		print("MAP ", map, " props ", d._props.size(), " rects ", game.level.room_rects.size())
+		for b in d._props: print("  ", b.get_meta("kind"), " at ", b.global_position.snapped(Vector3.ONE*0.01))
+		if d._props.is_empty():
+			game.queue_free(); await get_tree().create_timer(0.3).timeout; continue
+		var b: RigidBody3D = d._props[-1]
+		game.player.global_position = b.global_position + Vector3(5, 0, 0)
+		await get_tree().physics_frame
+		print("  drop: ", d._drop_prop())
+		for i in 8:
+			await get_tree().create_timer(0.5).timeout
+			print("   t%.1f %s frozen %s v %.2f sleeping %s" % [i*0.5, b.global_position.snapped(Vector3.ONE*0.01), b.freeze, b.linear_velocity.length(), b.sleeping])
+		game.queue_free()
+		await get_tree().create_timer(0.3).timeout
+	get_tree().quit()

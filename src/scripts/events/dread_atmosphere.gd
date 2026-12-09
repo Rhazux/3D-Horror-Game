@@ -1,27 +1,32 @@
 class_name DreadAtmosphere
 extends Node
 ## One horror character for every address and difficulty: old, half-working light,
-## deep shadows and a paced soundscape that comes from believable places.
+## deep shadows, a storm behind the windows and a paced soundscape whose every sound
+## has a real 3D source in the building.
 ##
-## Lights: every fitting is dimmed; a deterministic share of them (per case code) is
-## faulty and flickers in irregular bursts, a smaller share is dead. Lights near
+## Light is balanced per room, never by brightening the whole map. Each room keeps at
+## least one working or half-working fitting; the others may be dead or faulty.
+## Every light shines from a visible fitting; a bare light gets one. Lights near
 ## evidence never die, so records stay readable with the torch.
-## Sound: quiet and tense phases alternate. Events never repeat back to back, use
-## several variants, keep a distance and are occluded by walls and closed doors
-## (GameState.play_3d uses occluded audio). Some events echo the public story of the
-## case (the victim and the place of discovery) and never point to a person.
+##
+## Sound: distant hints are common, near events rare, long silences in between.
+## Events never overlap, never repeat back to back, use several variants and come
+## from believable places behind walls and doors (occluded audio, per-address reverb).
+## Physical events are real: a loose iron bar or tin actually falls and every impact
+## plays its own sound. Story echoes use only the victim and the place of discovery.
 
-const LIGHT_SCALE := 0.62          # all fittings run on old, tired tubes
-const AMBIENT_SCALE := 0.5         # deep shadows between the fittings
-const FAULTY_SHARE := 0.3
-const DEAD_SHARE := 0.12
+const AMBIENT_SCALE := 0.45        # deep shadows between the fittings
 const EVIDENCE_SAFE := 3.5         # metres around a record where no light dies
+const REVERB := {                  # address -> room size, damping, wet
+	"prijem": [0.55, 0.55, 0.22], "provoz": [0.62, 0.75, 0.2], "zasobovani": [0.72, 0.35, 0.26], "hudba": [0.9, 0.3, 0.34]}
 
 var level: HospitalLevel
 var player: Node3D
 var case_data: Dictionary
+var storm: StormWindows
 var _rng := RandomNumberGenerator.new()
 var _faulty: Array[Dictionary] = []
+var _rooms := {}                    # room key -> Array of light dicts
 var _phase := "calm"
 var _phase_left := 0.0
 var _next_event := 0.0
@@ -29,17 +34,25 @@ var _silence := 0.0
 var _last_kind := ""
 var _last_variant := {}
 var _whisper_rest := 0.0
+var _near_rest := 0.0               # close events are rare
+var _scare_rest := 0.0
 var _echoes_done := {}
-var _active: AudioStreamPlayer3D
+var _busy := false                  # one event at a time, never overlapping
+var _props: Array[RigidBody3D] = []
 var played := []                    # [time, kind] for tests and tuning
+var bus := "Ambient"
 
 const KINDS := {
 	"pipes": {"clips": ["pipe_knock_1", "pipe_knock_2", "pipe_knock_3", "distant_metal"], "strong": false, "caption": "Pipes knock inside the wall."},
 	"creak": {"clips": ["creak_1", "creak_2", "creak_3", "lamp_creak"], "strong": false, "caption": "The old structure creaks."},
 	"light": {"clips": ["light_crackle_1", "light_crackle_2", "light_pop"], "strong": false, "caption": "A failing tube crackles."},
+	"metal": {"clips": ["metal_bang", "distant_metal", "pipe_knock_2"], "strong": false, "caption": "Metal clangs somewhere far off."},
+	"fall_far": {"clips": ["distant_fall", "chain_fall", "impact"], "strong": false, "caption": "Something falls in a distant room."},
 	"door": {"clips": ["door_creak_1", "door_creak_2", "hinge_wood", "hinge_metal"], "strong": true, "caption": "A door creaks somewhere nearby."},
-	"steps": {"clips": ["step_1", "step_2", "step_3", "step_4", "step_t_1", "step_t_2", "step_t_3", "step_t_4"], "strong": true, "caption": "A single footstep in another room."},
-	"whisper": {"clips": ["whisper", "whisper_2", "whisper_3", "whisper_4"], "strong": true, "caption": "A faint whisper beyond the doorway."},
+	"steps": {"clips": ["step_1", "step_2", "step_3", "step_4", "step_t_1", "step_t_2", "step_t_3", "step_t_4"], "strong": true, "caption": "Footsteps behind a door, then silence."},
+	"whisper": {"clips": ["whisper", "whisper_2", "whisper_3", "whisper_4", "whisper_5", "whisper_6"], "strong": true, "caption": "A whisper further down the corridor."},
+	"prop": {"clips": [], "strong": true, "caption": "Something metal falls and rings on the floor."},
+	"scare": {"clips": ["door_slam", "metal_bang", "impact"], "strong": true, "caption": "A door slams right beside you."},
 }
 
 
@@ -48,13 +61,41 @@ func setup(l: HospitalLevel, p: Node3D, c: Dictionary) -> void:
 	player = p
 	case_data = c
 	add_to_group("dread_atmosphere")
+	_reverb_bus()
 	_rng.seed = hash(str(c.get("code", "")) + "light")
 	_darken()
 	_lights()
+	_place_props()
 	_rng.randomize()
+	storm = StormWindows.new()
+	add_child(storm)
+	storm.setup(level)
 	_enter_phase("calm")
-	_next_event = _rng.randf_range(20.0, 45.0)
+	_next_event = _rng.randf_range(18.0, 40.0)
 	_whisper_rest = _rng.randf_range(90.0, 160.0)
+	_near_rest = _rng.randf_range(80.0, 150.0)
+	_scare_rest = _rng.randf_range(240.0, 420.0)
+
+
+# ------------------------------------------------------------------ reverb
+func _reverb_bus() -> void:
+	var pav := str(case_data.get("pavilion", "prijem"))
+	var name := "Dread"
+	var idx := AudioServer.get_bus_index(name)
+	if idx < 0:
+		AudioServer.add_bus()
+		idx = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(idx, name)
+		AudioServer.set_bus_send(idx, "Ambient")
+		AudioServer.add_bus_effect(idx, AudioEffectReverb.new())
+	var rv := AudioServer.get_bus_effect(idx, 0) as AudioEffectReverb
+	var p: Array = REVERB.get(pav, REVERB.prijem)
+	rv.room_size = p[0]
+	rv.damping = p[1]
+	rv.wet = p[2]
+	rv.dry = 0.85
+	rv.predelay_msec = 35.0 + 50.0 * float(p[0])
+	bus = name
 
 
 # ------------------------------------------------------------------ light
@@ -62,11 +103,11 @@ func _darken() -> void:
 	level.ambient_scale = AMBIENT_SCALE
 	level.apply_quality(GameState.high_quality)
 	if is_instance_valid(level.moon):
-		level.moon.light_energy *= 0.6
+		level.moon.light_energy *= 0.55
 	for we: Node in level.find_children("*", "WorldEnvironment", true, false):
 		var attr := (we as WorldEnvironment).camera_attributes as CameraAttributesPractical
 		if attr:
-			# the eye adapts less: darkness stays dark, the torch matters
+			# the eye adapts less: darkness stays dark, the torch reveals detail
 			attr.auto_exposure_max_sensitivity = minf(attr.auto_exposure_max_sensitivity, 380.0)
 
 
@@ -79,91 +120,398 @@ func _evidence_points() -> Array[Vector3]:
 	return out
 
 
+func room_key(p: Vector3) -> String:
+	if "room_rects" in level:
+		var rects: Dictionary = level.get("room_rects")
+		for role: Variant in rects:
+			if (rects[role] as Rect2).has_point(Vector2(p.x, p.z)):
+				return str(role)
+	var i := level._room_at(p.x, p.z)
+	if i >= 0:
+		return "h%d" % i
+	if "public_hall" in level and is_instance_valid(level.get("public_hall")) and level.get("public_hall").contains(p):
+		return "hall:" + str(level.get("public_hall").public_room(p))
+	return "x%d_%d" % [floori(p.x / 6.0), floori(p.z / 6.0)]
+
+
+func _is_natural(l: Light3D) -> bool:
+	# moonlight spots through windows are not fittings
+	return l.light_color.b > l.light_color.r * 1.45 and l is SpotLight3D
+
+
 func _lights() -> void:
 	var protect := _evidence_points()
 	if level.get("spawn") is Transform3D:
 		protect.append((level.get("spawn") as Transform3D).origin)
+	var all: Array[Dictionary] = []
 	for tube: Node in get_tree().get_nodes_in_group("ceiling_lights"):
-		if level.is_ancestor_of(tube):
-			_adopt(tube, true, protect)
-	for light: Node in level.find_children("*", "OmniLight3D", true, false) + level.find_children("*", "SpotLight3D", true, false):
-		if light.get_parent() is CeilingLight or (light as Light3D).light_energy <= 0.0:
+		if level.is_ancestor_of(tube) and not (tube as CeilingLight).broken:
+			all.append({"node": tube, "tube": true, "base": (tube as CeilingLight).energy})
+	var meshes := _mesh_boxes()
+	for node: Node in level.find_children("*", "OmniLight3D", true, false) + level.find_children("*", "SpotLight3D", true, false):
+		var l := node as Light3D
+		if l.get_parent() is CeilingLight or l.light_energy <= 0.0 or not l.visible or _is_natural(l):
 			continue
-		_adopt(light, false, protect)
+		if l.get_parent() is GPUParticles3D or l.light_energy < 0.25:
+			continue                    # sparks and glints
+		var d := {"node": l, "tube": false, "base": l.light_energy}
+		d["glow"] = _fixture_for(l, meshes)
+		all.append(d)
+	for d: Dictionary in all:
+		var pos: Vector3 = (d.node as Node3D).global_position
+		d["key"] = room_key(pos)
+		d["safe"] = false
+		for q: Vector3 in protect:
+			if q.distance_to(pos) < EVIDENCE_SAFE:
+				d.safe = true
+		if not _rooms.has(d.key):
+			_rooms[d.key] = []
+		_rooms[d.key].append(d)
+	# per room: weak working light, some half-working, some dead, never all dark
+	for key: String in _rooms:
+		var list: Array = _rooms[key]
+		list.shuffle()
+		var n := list.size()
+		var lit := 0
+		for i in n:
+			var d: Dictionary = list[i]
+			var roll := _rng.randf()
+			var state := "work"
+			if roll < 0.24 and not d.safe and n > 1 and i < n - 1:
+				state = "dead"
+			elif roll < 0.62:
+				state = "faulty"
+			if i == n - 1 and lit == 0 and state == "dead":
+				state = "faulty"
+			if state != "dead":
+				lit += 1
+			_apply_state(d, state, n)
 
 
-func _adopt(node: Node, tube: bool, protect: Array[Vector3]) -> void:
-	var pos: Vector3 = (node as Node3D).global_position
-	var safe := false
-	for q: Vector3 in protect:
-		if q.distance_to(pos) < EVIDENCE_SAFE:
-			safe = true
-			break
-	var roll := _rng.randf()
-	var base: float = (node as CeilingLight).energy if tube else (node as Light3D).light_energy
-	if tube:
-		(node as CeilingLight).energy = base * LIGHT_SCALE
-		if (node as CeilingLight).is_on:
-			(node as CeilingLight).set_level(1.0)
+func _apply_state(d: Dictionary, state: String, in_room: int) -> void:
+	# a room with several fittings shares its light; each one is weak on its own
+	var scale := clampf(0.78 - 0.07 * (in_room - 1), 0.42, 0.78)
+	d["state"] = state
+	d["base"] = float(d.base) * scale
+	if d.tube:
+		var t := d.node as CeilingLight
+		t.energy = float(d.base)
+		if state == "dead":
+			t.set_level(0.0)
+			t.is_on = false
+		elif t.is_on:
+			t.set_level(1.0)
 	else:
-		(node as Light3D).light_energy = base * LIGHT_SCALE
-	var main := base >= 0.7
-	if main and not safe and roll < DEAD_SHARE:
-		if tube:
-			(node as CeilingLight).set_level(0.0)
-			(node as CeilingLight).is_on = false
-		else:
-			(node as Light3D).visible = false
-		return
-	if roll < DEAD_SHARE + FAULTY_SHARE:
-		_faulty.append({"node": node, "tube": tube, "base": base * LIGHT_SCALE, "level": 1.0,
-			"wait": _rng.randf_range(4.0, 40.0), "burst": 0.0, "step": 0.0, "floor": 0.5 if safe else 0.05})
+		var l := d.node as Light3D
+		l.light_energy = float(d.base)
+		if state == "dead":
+			l.visible = false
+		_glow(d, 0.0 if state == "dead" else 1.0)
+	if state == "faulty":
+		d["level"] = 1.0
+		d["wait"] = _rng.randf_range(3.0, 30.0)
+		d["burst"] = 0.0
+		d["step"] = 0.0
+		d["floor"] = 0.45 if d.safe else 0.03
+		d["crackle_rest"] = 0.0
+		_faulty.append(d)
+		_buzz(d)
 
 
-func _set_light(f: Dictionary, v: float) -> void:
-	var node: Node = f.node
+## Boxes of visible meshes, used to tell whether a light has a fitting around it.
+func _mesh_boxes() -> Array[AABB]:
+	var out: Array[AABB] = []
+	for m: Node in level.find_children("*", "MeshInstance3D", true, false):
+		var mi := m as MeshInstance3D
+		if mi.is_visible_in_tree() and mi.mesh:
+			var a: AABB = mi.global_transform * mi.get_aabb()
+			if a.size.length() < 4.0:
+				out.append(a)
+	return out
+
+
+## Returns the emissive material of the fitting that holds this light, adding a
+## simple metal shade with a bulb when the light has no visible fitting.
+func _fixture_for(l: Light3D, boxes: Array[AABB]) -> StandardMaterial3D:
+	var p := l.global_position
+	for a: AABB in boxes:
+		if a.grow(0.45).has_point(p):
+			return null
+	var shade := Node3D.new()
+	level.add_child(shade)
+	shade.global_position = p + Vector3.UP * 0.18
+	var metal := Mats.dark_metal()
+	var cone := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.05
+	cm.bottom_radius = 0.17
+	cm.height = 0.13
+	cone.mesh = cm
+	cone.material_override = metal
+	shade.add_child(cone)
+	var cable := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.006
+	cyl.bottom_radius = 0.006
+	cyl.height = 0.6
+	cable.mesh = cyl
+	cable.material_override = metal
+	cable.position.y = 0.36
+	shade.add_child(cable)
+	var bulb := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.045
+	sm.height = 0.09
+	bulb.mesh = sm
+	var glow := StandardMaterial3D.new()
+	glow.albedo_color = l.light_color
+	glow.emission_enabled = true
+	glow.emission = l.light_color
+	glow.emission_energy_multiplier = 2.5
+	bulb.material_override = glow
+	bulb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	bulb.position.y = -0.07
+	shade.add_child(bulb)
+	l.global_position = p + Vector3.DOWN * 0.02
+	return glow
+
+
+func _glow(d: Dictionary, v: float) -> void:
+	var g: Variant = d.get("glow")
+	if g is StandardMaterial3D:
+		(g as StandardMaterial3D).emission_energy_multiplier = 2.5 * v
+
+
+func _buzz(d: Dictionary) -> void:
+	var b: AudioStreamPlayer3D = GameState.OCCLUDED_AUDIO.new()
+	b.stream = GameState.loop_stream("light_buzz_loop")
+	b.bus = bus
+	b.volume_db = -24.0
+	b.unit_size = 1.6
+	b.max_distance = 9.0
+	(d.node as Node).add_child(b)
+	b.play(_rng.randf_range(0.0, 3.0))
+	d["buzz"] = b
+
+
+func _set_light(d: Dictionary, v: float) -> void:
+	var node: Node = d.node
 	if not is_instance_valid(node):
 		return
-	f.level = v
-	if f.tube:
+	d.level = v
+	if d.tube:
 		if (node as CeilingLight).is_on:
 			(node as CeilingLight).set_level(v)
 	else:
 		(node as Light3D).visible = v > 0.02
-		(node as Light3D).light_energy = float(f.base) * v
+		(node as Light3D).light_energy = float(d.base) * v
+		_glow(d, v)
 
 
 func _flicker(delta: float) -> void:
-	for f: Dictionary in _faulty:
-		if f.burst > 0.0:
-			f.burst -= delta
-			f.step -= delta
-			if f.step <= 0.0:
-				f.step = _rng.randf_range(0.03, 0.22)
-				_set_light(f, _rng.randf_range(0.6, 1.0) if _rng.randf() < 0.45 else float(f.floor))
-			if f.burst <= 0.0:
-				_set_light(f, _rng.randf_range(0.7, 1.0))
-				f.wait = 6.0 - 20.0 * log(maxf(0.0001, _rng.randf()))
+	var calm := GameState.calm_motion
+	for d: Dictionary in _faulty:
+		d.crackle_rest -= delta
+		if d.burst > 0.0:
+			d.burst -= delta
+			d.step -= delta
+			if d.step <= 0.0:
+				# limited flicker: slower changes, never fully dark
+				d.step = _rng.randf_range(0.25, 0.6) if calm else _rng.randf_range(0.03, 0.22)
+				var low: float = maxf(float(d.floor), 0.4) if calm else float(d.floor)
+				_set_light(d, _rng.randf_range(0.6, 1.0) if _rng.randf() < 0.45 else low)
+				if d.crackle_rest <= 0.0 and _rng.randf() < 0.5 and _audible(d):
+					d.crackle_rest = _rng.randf_range(7.0, 16.0)
+					var p := GameState.play_3d(["light_crackle_1", "light_crackle_2"][_rng.randi() % 2], (d.node as Node3D).global_position, -19.0, _rng.randf_range(0.9, 1.1), 1.6, 12.0)
+					if is_instance_valid(p): p.bus = bus
+			if d.burst <= 0.0:
+				_set_light(d, _rng.randf_range(0.7, 1.0))
+				d.wait = (10.0 if calm else 5.0) - 22.0 * log(maxf(0.0001, _rng.randf()))
 		else:
-			f.wait -= delta
-			if f.wait <= 0.0:
-				f.burst = _rng.randf_range(0.4, 2.6)
+			d.wait -= delta
+			if d.wait <= 0.0:
+				d.burst = _rng.randf_range(0.4, 2.4)
+
+
+func _audible(d: Dictionary) -> bool:
+	return is_instance_valid(player) and (d.node as Node3D).global_position.distance_to(player.global_position) < 12.0
 
 
 ## Starts a burst on the faulty light nearest to the point; returns it (or {}).
 func burst_near(point: Vector3, max_distance: float) -> Dictionary:
 	var best := {}
 	var best_d := max_distance
-	for f: Dictionary in _faulty:
-		if not is_instance_valid(f.node):
+	for d: Dictionary in _faulty:
+		if not is_instance_valid(d.node):
 			continue
-		var d: float = (f.node as Node3D).global_position.distance_to(point)
-		if d < best_d:
-			best_d = d
-			best = f
+		var dist: float = (d.node as Node3D).global_position.distance_to(point)
+		if dist < best_d:
+			best_d = dist
+			best = d
 	if not best.is_empty():
 		best.burst = _rng.randf_range(0.9, 2.2)
 	return best
+
+
+func light_states() -> Dictionary:
+	var out := {"work": 0, "faulty": 0, "dead": 0, "rooms": _rooms.size(), "dark_rooms": 0}
+	for key: String in _rooms:
+		var lit := 0
+		for d: Dictionary in _rooms[key]:
+			out[d.state] += 1
+			if d.state != "dead": lit += 1
+		if lit == 0: out.dark_rooms += 1
+	return out
+
+
+# ------------------------------------------------------------------ physical props
+## Loose metal in believable places: an iron bar on a free work surface, a tin on a
+## shelf. They stay put until an event knocks them off; every impact plays a sound.
+func _place_props() -> void:
+	var surfaces: Dictionary = level.get("_surfaces") if "_surfaces" in level else {}
+	var protect := _evidence_points()
+	var spots: Array[Dictionary] = []
+	for role: Variant in surfaces:
+		for s: Dictionary in surfaces[role]:
+			if not s.get("free", false):
+				continue
+			var near := false
+			for q: Vector3 in protect:
+				if q.distance_to(s.pos) < 1.2:
+					near = true
+			if not near:
+				spots.append(s)
+	spots.shuffle()
+	if not spots.is_empty():
+		_props.append(_prop("tin", spots[0].pos, float(spots[0].get("rot", 0.0))))
+	# iron bars leaning in free room corners, away from doors, furniture and records
+	var rects: Dictionary = level.get("room_rects") if "room_rects" in level else {}
+	var blocked: Dictionary = level.get("_blocked") if "_blocked" in level else {}
+	var doors: Dictionary = level.get("room_doors") if "room_doors" in level else {}
+	var roles := rects.keys()
+	roles.shuffle()
+	var bars := 0
+	for role: Variant in roles:
+		if bars >= 2:
+			break
+		var r: Rect2 = rects[role]
+		var corners := [r.position + Vector2(0.22, 0.22), Vector2(r.end.x - 0.22, r.position.y + 0.22), r.end - Vector2(0.22, 0.22), Vector2(r.position.x + 0.22, r.end.y - 0.22)]
+		corners.shuffle()
+		for c: Vector2 in corners:
+			var ok := true
+			for b: Variant in blocked.get(role, []):
+				if (b as Rect2).grow(0.15).has_point(c): ok = false
+			for dp: Variant in doors.get(role, []):
+				if Vector2((dp as Vector3).x, (dp as Vector3).z).distance_to(c) < 1.6: ok = false
+			for q: Vector3 in protect:
+				if Vector2(q.x, q.z).distance_to(c) < 1.5: ok = false
+			if ok:
+				var lean := (r.get_center() - c).normalized()
+				_props.append(_leaning_bar(Vector3(c.x, 0.0, c.y), Vector3(lean.x, 0, lean.y)))
+				bars += 1
+				break
+
+
+## An iron bar standing in a corner, its top resting against the walls.
+func _leaning_bar(foot: Vector3, away: Vector3) -> RigidBody3D:
+	var body := _prop("bar", foot, 0.0)
+	var tilt := Basis(away.cross(Vector3.UP).normalized(), deg_to_rad(9.0))
+	# standing: the bar's long axis is local X in _prop, so turn it upright first
+	body.global_transform = Transform3D(tilt * Basis(Vector3.BACK, deg_to_rad(90.0)), foot + Vector3.UP * 0.49 - away * 0.03)
+	body.set_meta("away", away)
+	return body
+
+
+func _prop(kind: String, top: Vector3, rot_deg: float) -> RigidBody3D:
+	var body := RigidBody3D.new()
+	body.collision_layer = 0          # the player walks through it; the world stops it
+	body.collision_mask = 1
+	body.freeze = true
+	body.freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
+	body.contact_monitor = true
+	body.max_contacts_reported = 4
+	body.continuous_cd = true
+	body.set_meta("kind", kind)
+	body.set_meta("hit_rest", 0.0)
+	var shape := CollisionShape3D.new()
+	var mesh := MeshInstance3D.new()
+	if kind == "bar":
+		var cs := CylinderShape3D.new()
+		cs.radius = 0.016
+		cs.height = 0.95
+		shape.shape = cs
+		var cm := CylinderMesh.new()
+		cm.top_radius = 0.016
+		cm.bottom_radius = 0.016
+		cm.height = 0.95
+		mesh.mesh = cm
+		mesh.material_override = Mats.dark_metal()
+		body.mass = 2.4
+		shape.rotation_degrees.z = 90
+		mesh.rotation_degrees.z = 90
+	else:
+		var cs := CylinderShape3D.new()
+		cs.radius = 0.045
+		cs.height = 0.12
+		shape.shape = cs
+		var cm := CylinderMesh.new()
+		cm.top_radius = 0.045
+		cm.bottom_radius = 0.045
+		cm.height = 0.12
+		mesh.mesh = cm
+		mesh.material_override = Mats.metal_cream()
+		body.mass = 0.3
+	body.add_child(shape)
+	body.add_child(mesh)
+	level.add_child(body)
+	body.global_transform = Transform3D(Basis(Vector3.UP, deg_to_rad(rot_deg + _rng.randf_range(-12, 12))), top + Vector3.UP * 0.05)
+	body.body_entered.connect(_prop_hit.bind(body))
+	return body
+
+
+func _prop_hit(_other: Node, body: RigidBody3D) -> void:
+	var speed := body.linear_velocity.length() + body.angular_velocity.length() * 0.1
+	var now := Time.get_ticks_msec() / 1000.0
+	if speed < 0.35 or now - float(body.get_meta("hit_rest")) < 0.07:
+		return
+	body.set_meta("hit_rest", now)
+	var kind := str(body.get_meta("kind"))
+	var clip: String = ("bar_hit_%d" % _rng.randi_range(1, 4)) if kind == "bar" else ("can_hit_%d" % _rng.randi_range(1, 2))
+	var db := clampf(-22.0 + 9.0 * log(speed + 1.0) / log(2.0), -30.0, -4.0)
+	var p := GameState.play_3d(clip, body.global_position, db, _rng.randf_range(0.94, 1.06), 3.0, 30.0)
+	if is_instance_valid(p): p.bus = bus
+
+
+func _drop_prop() -> bool:
+	var best: RigidBody3D = null
+	var best_d := 1e9
+	for b in _props:
+		if not is_instance_valid(b) or not b.freeze:
+			continue
+		var d := b.global_position.distance_to(player.global_position)
+		if d >= 4.0 and d <= 14.0 and d < best_d:
+			best = b
+			best_d = d
+	if best == null:
+		return false
+	best.freeze = false
+	var push: Vector3 = best.get_meta("away") if best.has_meta("away") else Vector3(_rng.randf_range(-1, 1), 0, _rng.randf_range(-1, 1)).normalized()
+	if best.has_meta("away"):
+		# topple from the top: the foot stays, the bar falls into the room
+		best.apply_impulse(push * best.mass * 0.9, best.global_transform.basis.x * 0.45)
+	else:
+		best.apply_central_impulse(push * best.mass * 1.6 + Vector3.UP * best.mass * 0.4)
+	best.apply_torque_impulse(Vector3(_rng.randf_range(-1, 1), _rng.randf_range(-1, 1), _rng.randf_range(-1, 1)) * best.mass * 0.08)
+	_settle(best)
+	_caption(KINDS.prop.caption if best.get_meta("kind") == "bar" else "A tin drops and rolls across the floor.", best.global_position)
+	return true
+
+
+func _settle(b: RigidBody3D) -> void:
+	await get_tree().create_timer(6.0).timeout
+	if is_instance_valid(b):
+		b.freeze = true                   # lies where it fell; cannot be knocked again
+		_props.erase(b)
 
 
 # ------------------------------------------------------------------ sound
@@ -176,7 +524,7 @@ func _quiet_play() -> bool:
 func _enter_phase(p: String) -> void:
 	_phase = p
 	var long := 1.0 if GameState.horror >= 1 else 1.6
-	_phase_left = (_rng.randf_range(70.0, 160.0) * long) if p == "calm" else _rng.randf_range(35.0, 80.0)
+	_phase_left = (_rng.randf_range(80.0, 170.0) * long) if p == "calm" else _rng.randf_range(35.0, 80.0)
 
 
 func _process(delta: float) -> void:
@@ -184,33 +532,46 @@ func _process(delta: float) -> void:
 	if not _quiet_play():
 		return
 	_whisper_rest -= delta
+	_near_rest -= delta
+	_scare_rest -= delta
 	_silence -= delta
 	_phase_left -= delta
 	if _phase_left <= 0.0:
 		_enter_phase("tension" if _phase == "calm" and GameState.horror > 0 else "calm")
 	_next_event -= delta
-	if _next_event > 0.0 or _silence > 0.0 or (is_instance_valid(_active) and _active.playing):
+	if _next_event > 0.0 or _silence > 0.0 or _busy:
 		return
 	var kind := _pick_kind()
-	var ok := _play(kind) if kind != "" else false
-	var gap := _rng.randf_range(32.0, 85.0) if _phase == "calm" else _rng.randf_range(9.0, 26.0)
+	var ok := false
+	if kind != "":
+		_busy = true
+		ok = await _play(kind)
+		_busy = false
+	var gap := _rng.randf_range(35.0, 90.0) if _phase == "calm" else _rng.randf_range(10.0, 28.0)
 	if GameState.horror >= 2:
 		gap *= 0.8
 	_next_event = gap if ok else 6.0
 	if ok and KINDS[kind].strong:
-		_silence = _rng.randf_range(22.0, 45.0)
+		_silence = _rng.randf_range(28.0, 55.0)
+	if ok and kind in ["door", "steps", "prop", "scare"]:
+		_near_rest = _rng.randf_range(70.0, 140.0)
 
 
 func _pick_kind() -> String:
-	var pool := {"pipes": 3.0, "creak": 3.0, "light": 2.0}
+	var pool := {"pipes": 3.0, "creak": 3.0, "light": 2.0, "metal": 1.2, "fall_far": 0.8}
 	if GameState.horror > 0:
-		pool["door"] = 1.0 if _phase == "calm" else 2.5
-		if _phase == "tension":
-			pool["steps"] = 2.0
-			if _whisper_rest <= 0.0:
-				pool["whisper"] = 1.6
+		if _near_rest <= 0.0:
+			pool["door"] = 1.0 if _phase == "calm" else 2.2
+			if _phase == "tension":
+				pool["steps"] = 2.0
+				if not _props.is_empty():
+					pool["prop"] = 1.6
+				if _scare_rest <= 0.0:
+					pool["scare"] = 0.7
+		if _phase == "tension" and _whisper_rest <= 0.0:
+			pool["whisper"] = 1.6
 		if _phase == "tension" and _story_ready():
-			pool["echo"] = 1.4
+			pool["echo"] = 1.2
 	pool.erase(_last_kind)
 	var total := 0.0
 	for k: String in pool: total += pool[k]
@@ -259,82 +620,129 @@ func _door_points(min_d: float, max_d: float) -> Array[Node3D]:
 	return out
 
 
-func _sound(clip: String, pos: Vector3, db: float, unit := 2.6, max_d := 26.0) -> AudioStreamPlayer3D:
+## The far side of a door, seen from the player.
+func _beyond(leaf: Node3D, depth: float, height: float) -> Vector3:
+	var side := -signf(leaf.to_local(player.global_position).z)
+	if side == 0.0: side = 1.0
+	return leaf.to_global(Vector3(0.45, height, side * depth))
+
+
+func _sound(clip: String, pos: Vector3, db: float, unit := 2.6, max_d := 30.0) -> AudioStreamPlayer3D:
 	var p := GameState.play_3d(clip, pos, db, _rng.randf_range(0.9, 1.08), unit, max_d)
 	if is_instance_valid(p):
-		p.bus = "Ambient"
+		p.bus = bus
 	return p
 
 
 func _caption(text: String, pos: Vector3) -> void:
 	var scene := get_tree().current_scene
-	if scene and scene.has_method("_caption_show") and pos.distance_to(player.global_position) < 15.0:
+	if scene and scene.has_method("_caption_show") and pos.distance_to(player.global_position) < 16.0:
 		scene._caption_show(tr("Sound"), tr(text))
+
+
+## Waits for the clip's length (not its signal: a paused or muted player must not
+## block the director forever).
+func _wait_done(p: AudioStreamPlayer3D) -> void:
+	if not is_instance_valid(p) or p.stream == null:
+		return
+	var length := clampf(p.stream.get_length() / maxf(p.pitch_scale, 0.1), 0.2, 9.0)
+	await get_tree().create_timer(length + 0.3, false).timeout
 
 
 func _play(kind: String) -> bool:
 	var done := false
+	var p: AudioStreamPlayer3D = null
 	match kind:
 		"pipes":
-			var pts := _room_points(5.0, 22.0, 2.7)
+			var pts := _room_points(5.0, 26.0, 2.7)
 			if not pts.is_empty():
 				var at: Vector3 = pts[_rng.randi() % pts.size()]
-				_active = _sound(_variant(kind), at, -17.0, 3.0, 28.0)
-				done = is_instance_valid(_active)
-				if done: _caption(KINDS[kind].caption, at)
+				p = _sound(_variant(kind), at, -17.0, 3.0, 32.0)
+				if is_instance_valid(p): _caption(KINDS[kind].caption, at)
 		"creak":
-			var pts := _room_points(0.0, 14.0, 3.0)
+			var pts := _room_points(0.0, 16.0, 3.0)
+			if not pts.is_empty():
+				p = _sound(_variant(kind), pts[_rng.randi() % pts.size()], -18.0, 2.4, 22.0)
+		"metal":
+			var pts := _room_points(14.0, 40.0, 1.0)
 			if not pts.is_empty():
 				var at: Vector3 = pts[_rng.randi() % pts.size()]
-				_active = _sound(_variant(kind), at, -18.0, 2.4, 20.0)
-				done = is_instance_valid(_active)
+				p = _sound(_variant(kind), at, -12.0, 4.0, 48.0)
+				if is_instance_valid(p): _caption(KINDS[kind].caption, at)
+		"fall_far":
+			var pts := _room_points(12.0, 40.0, 0.3)
+			if not pts.is_empty():
+				var at: Vector3 = pts[_rng.randi() % pts.size()]
+				p = _sound(_variant(kind), at, -12.0, 4.0, 48.0)
+				if is_instance_valid(p): _caption(KINDS[kind].caption, at)
 		"light":
 			var f := burst_near(player.global_position, 14.0)
 			if not f.is_empty():
 				var at: Vector3 = (f.node as Node3D).global_position
-				_active = _sound(_variant(kind), at, -14.0, 2.0, 14.0)
-				done = is_instance_valid(_active)
-				if done: _caption(KINDS[kind].caption, at)
+				p = _sound(_variant(kind), at, -14.0, 2.0, 14.0)
+				if is_instance_valid(p): _caption(KINDS[kind].caption, at)
 		"door":
 			var doors := _door_points(4.0, 16.0)
 			if not doors.is_empty():
 				var at: Vector3 = doors[_rng.randi() % doors.size()].global_position + Vector3.UP * 1.2
-				_active = _sound(_variant(kind), at, -15.0, 2.6, 22.0)
-				done = is_instance_valid(_active)
-				if done: _caption(KINDS[kind].caption, at)
+				p = _sound(_variant(kind), at, -15.0, 2.6, 24.0)
+				if is_instance_valid(p): _caption(KINDS[kind].caption, at)
 		"steps":
-			var pts := _room_points(7.0, 18.0, 0.1)
-			if not pts.is_empty():
-				done = true
-				_steps(pts[_rng.randi() % pts.size()])
-		"whisper":
-			var doors := _door_points(4.0, 12.0)
+			var doors := _door_points(4.0, 14.0)
 			if not doors.is_empty():
-				var leaf: Node3D = doors[_rng.randi() % doors.size()]
-				var side := -signf(leaf.to_local(player.global_position).z)
-				var at := leaf.to_global(Vector3(0.45, 1.56, side * 0.85))
-				_active = _sound(_variant(kind), at, -21.0, 2.4, 18.0)
-				done = is_instance_valid(_active)
-				if done:
+				done = await _steps(doors[_rng.randi() % doors.size()])
+		"whisper":
+			var doors := _door_points(5.0, 16.0)
+			if not doors.is_empty():
+				var at := _beyond(doors[_rng.randi() % doors.size()], 2.2, 1.55)
+				p = _sound(_variant(kind), at, -21.0, 2.4, 20.0)
+				if is_instance_valid(p):
 					_whisper_rest = 150.0 - 260.0 * log(maxf(0.0001, _rng.randf()))
 					_caption(KINDS[kind].caption, at)
+		"prop":
+			done = _drop_prop()
+			if done: await get_tree().create_timer(4.0).timeout
+		"scare":
+			done = _scare()
 		"echo":
 			done = _story_echo()
+	if is_instance_valid(p):
+		done = true
+		await _wait_done(p)
 	if done:
 		_last_kind = kind
 		played.append([Time.get_ticks_msec() / 1000.0, kind])
 	return done
 
 
-func _steps(at: Vector3) -> void:
-	var dir := Vector3(_rng.randf_range(-1, 1), 0, _rng.randf_range(-1, 1)).normalized()
+## One to three steps on the far side of a door, moving along it, then silence.
+func _steps(leaf: Node3D) -> bool:
+	var start := _beyond(leaf, 1.6, 0.08)
+	var dir := leaf.global_transform.basis.x.normalized() * (1.0 if _rng.randf() < 0.5 else -1.0)
 	var count := _rng.randi_range(1, 3)
 	for i in count:
 		if not _quiet_play():
-			return
-		_active = _sound(_variant("steps"), at + dir * 0.7 * i, -16.0, 2.2, 20.0)
-		await get_tree().create_timer(_rng.randf_range(0.52, 0.8)).timeout
-	_caption(KINDS.steps.caption if count == 1 else "Footsteps in another room, then silence.", at)
+			return i > 0
+		_sound(_variant("steps"), start + dir * 0.65 * i, -14.0, 2.2, 22.0)
+		await get_tree().create_timer(_rng.randf_range(0.55, 0.85)).timeout
+	_caption(KINDS.steps.caption if count > 1 else "A single footstep behind a door.", start)
+	return true
+
+
+## A rare, short, loud event close to the player: a door slams 2–5 m away and the
+## nearest faulty tube stutters. No flash in calm motion, never with horror off.
+func _scare() -> bool:
+	var doors := _door_points(2.0, 5.0)
+	if doors.is_empty():
+		return false
+	var leaf: Node3D = doors[_rng.randi() % doors.size()]
+	var at := leaf.global_position + Vector3.UP * 1.1
+	_sound(_variant("scare"), at, -6.0, 3.0, 30.0)
+	if not GameState.calm_motion:
+		burst_near(at, 7.0)
+	_scare_rest = _rng.randf_range(300.0, 540.0)
+	_caption(KINDS.scare.caption, at)
+	return true
 
 
 # ------------------------------------------------------------------ story echoes
@@ -353,13 +761,13 @@ func _story_echo() -> bool:
 	var r: Rect2 = rects[room]
 	var at := Vector3(r.get_center().x, 1.4, r.get_center().y)
 	var d := at.distance_to(player.global_position)
-	if d < 5.0 or d > 20.0:
+	if d < 5.0 or d > 22.0:
 		return false
 	var victim: Dictionary = case_data.get("victim", {})
 	var first := str(victim.get("first", str(victim.get("name", "")).get_slice(" ", 0)))
 	var options: Array[Array] = []
 	if not _echoes_done.has("name") and _whisper_rest <= 0.0 and first != "":
-		options.append(["name", _variant("whisper"), -20.0, "A whisper from where %s was found. It sounds like her name." % first if str(victim.get("gender", "f")) == "f" else "A whisper from where %s was found. It sounds like his name." % first])
+		options.append(["name", _variant("whisper"), -20.0, ("A whisper from where %s was found. It sounds like her name." if str(victim.get("gender", "f")) == "f" else "A whisper from where %s was found. It sounds like his name.") % first])
 	if not _echoes_done.has("knock"):
 		options.append(["knock", "knock", -16.0, "Three slow knocks, from the room where %s was found." % first])
 	if not _echoes_done.has("clock"):
@@ -367,12 +775,12 @@ func _story_echo() -> bool:
 	if options.is_empty():
 		return false
 	var o: Array = options[_rng.randi() % options.size()]
-	_active = _sound(str(o[1]), at, float(o[2]), 2.8, 24.0)
-	if not is_instance_valid(_active):
+	var p := _sound(str(o[1]), at, float(o[2]), 2.8, 26.0)
+	if not is_instance_valid(p):
 		return false
 	_echoes_done[o[0]] = true
 	if o[0] == "name":
 		_whisper_rest = 200.0
 	burst_near(at, 8.0)
-	_caption(str(o[3]), Vector3(at.x, player.global_position.y, at.z) if d < 15.0 else at)
+	_caption(str(o[3]), at)
 	return true

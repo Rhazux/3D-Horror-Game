@@ -1,0 +1,195 @@
+class_name StormWindows
+extends Node
+## Night storm seen through the real windows of a case building.
+##
+## Windows are found from their glass panes: a pane counts as a window when one side
+## of it is inside the building and the other is outside. Outside each window it
+## rains (particles) and water runs down the glass (shader). Lightning is a brief
+## directional light with shadows, so it only enters where a window lets it in and
+## respects frames, walls and furniture; the ambient fill of the building is never
+## raised. Thunder follows after a delay that matches the distance of the strike.
+
+const GLASS_SHADER := preload("res://assets/shaders/rain_glass.gdshader")
+
+var level: HospitalLevel
+var windows: Array[Dictionary] = []      # {centre, outward, width, height, basis}
+var _bolt: DirectionalLight3D
+var _rng := RandomNumberGenerator.new()
+var _next := 0.0
+var _busy := false
+var flashes := 0                          # for tests
+var _base_bg: Color
+static var parts := {"rain": true, "glass": true, "bolt": true}   # diagnostics
+
+
+func setup(l: HospitalLevel) -> void:
+	level = l
+	_rng.randomize()
+	_find_windows()
+	for w: Dictionary in windows:
+		if parts.rain: _rain_outside(w)
+		if parts.glass: _glass_rain(w)
+	_bolt = DirectionalLight3D.new()
+	_bolt.light_color = Color(0.74, 0.82, 1.0)
+	_bolt.shadow_enabled = true
+	_bolt.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	_bolt.directional_shadow_max_distance = 40.0
+	_bolt.light_volumetric_fog_energy = 3.0
+	_bolt.visible = false
+	level.add_child(_bolt)
+	_base_bg = level.env.background_color if level.env else Color.BLACK
+	_next = _rng.randf_range(12.0, 40.0)
+
+
+func _inside(p: Vector3) -> bool:
+	var q := Vector2(p.x, p.z)
+	if "room_rects" in level:
+		for r: Variant in level.get("room_rects").values():
+			if (r as Rect2).has_point(q):
+				return true
+	if level._room_at(p.x, p.z) >= 0:
+		return true
+	if "public_hall" in level and is_instance_valid(level.get("public_hall")) and level.get("public_hall").contains(p):
+		return true
+	return false
+
+
+func _find_windows() -> void:
+	var glass := Mats.glass()
+	for node: Node in level.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		var hit := mi.material_override == glass
+		if not hit and mi.mesh:
+			for s in mi.mesh.get_surface_count():
+				if mi.get_active_material(s) == glass:
+					hit = true
+		if not hit:
+			continue
+		var box: AABB = mi.global_transform * mi.get_aabb()
+		var s := box.size
+		var thin := 0 if s.x < s.z else 2
+		if minf(s.x, s.z) > 0.25 or maxf(s.x, s.z) < 0.4 or s.y < 0.4:
+			continue
+		var normal := Vector3.RIGHT if thin == 0 else Vector3.BACK
+		var c := box.get_center()
+		var a := _inside(c + normal * 0.7)
+		var b := _inside(c - normal * 0.7)
+		if a == b:
+			continue                          # an interior door or a screen, not a window
+		var outward := normal if b else -normal
+		var wide := s.z if thin == 0 else s.x
+		var dup := false
+		for w: Dictionary in windows:
+			if (w.centre as Vector3).distance_to(c) < 0.3:
+				dup = true
+		if not dup:
+			windows.append({"centre": c, "outward": outward, "width": wide, "height": s.y,
+				"basis": Basis.looking_at(outward, Vector3.UP)})
+
+
+func _rain_outside(w: Dictionary) -> void:
+	var p := GPUParticles3D.new()
+	p.amount = 220
+	p.lifetime = 0.7
+	p.visibility_aabb = AABB(Vector3(-2, -3, -2), Vector3(4, 6, 4))
+	var pm := ParticleProcessMaterial.new()
+	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pm.emission_box_extents = Vector3(float(w.width) * 0.5 + 0.8, 0.2, 0.6)
+	pm.direction = Vector3(0.12, -1, 0)
+	pm.spread = 4.0
+	pm.initial_velocity_min = 8.0
+	pm.initial_velocity_max = 10.5
+	pm.gravity = Vector3(0, -6, 0)
+	p.process_material = pm
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.008, 0.38)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = Color(0.62, 0.7, 0.8, 0.22)
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+	mat.billboard_keep_scale = true
+	quad.material = mat
+	p.draw_pass_1 = quad
+	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	level.add_child(p)
+	var c: Vector3 = w.centre
+	p.global_position = c + (w.outward as Vector3) * 1.1 + Vector3.UP * (float(w.height) * 0.5 + 1.6)
+
+
+func _glass_rain(w: Dictionary) -> void:
+	var sheet := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(float(w.width) - 0.06, float(w.height) - 0.06)
+	sheet.mesh = q
+	var m := ShaderMaterial.new()
+	m.shader = GLASS_SHADER
+	sheet.material_override = m
+	sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	level.add_child(sheet)
+	# just outside the pane, facing into the room
+	sheet.global_transform = Transform3D(Basis.looking_at(w.outward as Vector3, Vector3.UP), (w.centre as Vector3) + (w.outward as Vector3) * 0.03)
+
+
+func _process(delta: float) -> void:
+	if get_tree().paused or windows.is_empty():
+		return
+	_next -= delta
+	if _next <= 0.0 and not _busy:
+		strike()
+		# irregular: mostly long gaps, sometimes a second strike soon after
+		_next = _rng.randf_range(6.0, 14.0) if _rng.randf() < 0.22 else 30.0 - 55.0 * log(maxf(0.0001, _rng.randf()))
+
+
+## One strike: a few short pulses through the windows, then thunder after a delay.
+func strike(strength := -1.0) -> void:
+	if _busy:
+		return
+	_busy = true
+	flashes += 1
+	var k := strength if strength > 0.0 else _rng.randf_range(0.45, 1.0)
+	var calm := GameState.calm_motion
+	var yaw := _rng.randf_range(0.0, TAU)
+	_bolt.basis = Basis.looking_at(Vector3(cos(yaw), -_rng.randf_range(0.35, 0.7), sin(yaw)).normalized(), Vector3.UP)
+	_bolt.visible = true
+	var pulses := 1 if calm else _rng.randi_range(2, 4)
+	for i in pulses:
+		var e := (2.2 if calm else 7.5) * k * (1.0 if i == 0 else 0.7)
+		_bolt.light_energy = e
+		if level.env:
+			level.env.background_color = _base_bg.lerp(Color(0.45, 0.5, 0.62), 0.6 * k)
+		await get_tree().create_timer(_rng.randf_range(0.05, 0.11) if not calm else 0.18).timeout
+		_bolt.light_energy = e * 0.12
+		if level.env:
+			level.env.background_color = _base_bg.lerp(Color(0.45, 0.5, 0.62), 0.12 * k)
+		await get_tree().create_timer(_rng.randf_range(0.06, 0.2)).timeout
+	var tw := create_tween().set_parallel()
+	tw.tween_property(_bolt, "light_energy", 0.0, 0.35)
+	if level.env:
+		tw.tween_property(level.env, "background_color", _base_bg, 0.5)
+	await tw.finished
+	_bolt.visible = false
+	_thunder(k)
+	_busy = false
+
+
+func _thunder(k: float) -> void:
+	var delay := lerpf(5.5, 0.8, k) + _rng.randf_range(-0.4, 0.6)
+	await get_tree().create_timer(maxf(0.5, delay)).timeout
+	var n := _rng.randi_range(1, 3)
+	var cam := get_viewport().get_camera_3d()
+	var w: Dictionary = windows[_rng.randi() % windows.size()]
+	if cam:
+		var nearest := 1e9
+		for x: Dictionary in windows:
+			var d: float = (x.centre as Vector3).distance_to(cam.global_position)
+			if d < nearest:
+				nearest = d
+				w = x
+	# rumble from outside the nearest window: it reaches the room through the glass
+	var at: Vector3 = (w.centre as Vector3) + (w.outward as Vector3) * 6.0 + Vector3.UP * 2.0
+	var p := GameState.play_3d("thunder_%d" % n, at, linear_to_db(clampf(k, 0.35, 1.0)) - 2.0, _rng.randf_range(0.88, 1.04), 12.0, 80.0)
+	if is_instance_valid(p):
+		p.bus = "Ambient"
+		p.set("occlusion_enabled", false)
+	GameState.play_2d("thunder_%d" % n, linear_to_db(clampf(k, 0.3, 1.0)) - 14.0, 0.8, "Ambient")

@@ -305,23 +305,20 @@ func _card_style(i:int, selected:bool, state:String) -> StyleBoxFlat:
 	var c: Color = LEVEL_COLORS[i]
 	var st := StyleBoxFlat.new()
 	if state == "focus":
-		# keyboard focus: a dark dashed-looking outline outside the card, distinct from selection
+		# Keyboard focus is a thin cool-grey ring outside the card with a gap, never a
+		# coloured border: the colour, tint and "✓ SELECTED" belong to the chosen level.
 		st.draw_center = false
-		st.border_color = TYPE
-		st.set_border_width_all(3)
-		for side in [SIDE_LEFT,SIDE_RIGHT,SIDE_TOP,SIDE_BOTTOM]: st.set_expand_margin(side,6)
+		st.border_color = Color("#5f6b74")
+		st.set_border_width_all(2)
+		for side in [SIDE_LEFT,SIDE_RIGHT,SIDE_TOP,SIDE_BOTTOM]: st.set_expand_margin(side,8)
+		st.set_corner_radius_all(4)
 		return st
 	st.bg_color = Color("#f4eddb").lerp(c, .17) if selected else Color("#efe6cf")
-	if state == "hover": st.bg_color = st.bg_color.darkened(.045)
-	if state == "pressed": st.bg_color = st.bg_color.darkened(.09)
-	st.border_color = c if selected else Color("#b1a48b")
+	if state == "hover" and not selected: st.bg_color = st.bg_color.darkened(.035)
+	if state == "pressed": st.bg_color = st.bg_color.darkened(.07)
+	st.border_color = c if selected else Color("#c9bea7")
 	st.set_border_width_all(3 if selected else 1)
 	st.border_width_left = 14 if selected else 8
-	if not selected:
-		# every level keeps a muted colour edge, so the four read at a glance
-		st.border_color = Color("#b1a48b")
-		st.border_width_left = 8
-		st.bg_color = st.bg_color
 	return st
 
 func _card_edge(i:int) -> ColorRect:
@@ -370,6 +367,9 @@ func _toggle(key:String) -> void:
 
 func pick_diff(i:int) -> void:
 	sel_diff = i
+	# focus follows the confirmed choice, so the ring and the selection never disagree
+	if i < diff_buttons.size() and diff_buttons[i].focus_mode != Control.FOCUS_NONE and diff_buttons[i].is_inside_tree():
+		diff_buttons[i].grab_focus()
 	GameState.play_2d("paper", -18.0, 0.9)
 	show_maps()
 

@@ -80,3 +80,26 @@ def crackle(dur):
     return band(x, 900, 9000) + hum
 save('light_crackle_1.wav', crackle(1.2), .5)
 save('light_crackle_2.wav', crackle(0.7), .5)
+
+# --- 0.14 storm and physical events -------------------------------------------
+def clank(f0, dur, ratios, decay, noise=.5):
+    n = int(dur * SR); t = np.arange(n) / SR
+    x = sum(a * np.sin(2 * np.pi * f0 * r * t + rng.uniform(0, 6)) * np.exp(-t * d * decay)
+            for r, a, d in ratios)
+    x += rng.standard_normal(n) * np.exp(-t * 90) * noise
+    return x
+BAR = [(1, 1, 3), (2.76, .7, 4), (5.4, .5, 6), (8.93, .35, 9), (13.3, .2, 12)]
+for i, f in enumerate([410, 520, 365, 610]):
+    save('bar_hit_%d.wav' % (i + 1), band(clank(f, 1.6, BAR, 1.0 + .25 * i), 120, 12000), .75)
+for i, f in enumerate([980, 1250]):
+    save('can_hit_%d.wav' % (i + 1), band(clank(f, .7, [(1, 1, 9), (1.71, .6, 12), (2.9, .4, 16)], 1.0, .8), 300, 14000), .6)
+for i in range(2):
+    n = int(.5 * SR); t = np.arange(n) / SR
+    th = np.sin(2 * np.pi * (70 + 30 * i) * t) * np.exp(-t * 18) + rng.standard_normal(n) * np.exp(-t * 60) * .6
+    save('wood_thud_%d.wav' % (i + 1), low(th, 2500), .7)
+# distant fall: bar falling far away, filtered and with tail
+far = mix(clank(380, 2.4, BAR, .7), np.pad(clank(400, 1.6, BAR, 1.2) * .5, (int(.32 * SR), 0)), np.pad(clank(390, 1.2, BAR, 1.6) * .25, (int(.55 * SR), 0)))
+save('distant_fall.wav', low(far, 2200), .6)
+# more whispers for corridors: slowed, breathy, layered
+save('whisper_5.wav', band(resample(segs[2], 1.25), 200, 3800), .45)
+save('whisper_6.wav', band(mix(resample(segs[1], .92), np.pad(resample(segs[0], 1.05) * .6, (int(.7 * SR), 0))), 260, 6500), .45)

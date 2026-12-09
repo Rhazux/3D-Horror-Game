@@ -39,6 +39,7 @@ func _ready() -> void:
 	var board = office.board
 	for i in 4:
 		board.pick_diff(i)
+		if board.get_viewport().gui_get_focus_owner() != board.diff_buttons[i]: errors.append("focus did not follow selection %d" % i)
 		await get_tree().create_timer(0.4).timeout
 		await _shot("%sboard_d%d" % [tag, i])
 	# keyboard: Up from Beginner card moves to the mode row; Down returns; Down again -> Investigator

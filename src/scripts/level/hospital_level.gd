@@ -159,10 +159,14 @@ func build_original_hospital(progress: Callable, menu_mode: bool = false) -> voi
 			_outside, _decals, _details, _reflection_probes]
 		steps = steps.filter(func(step: Array) -> bool: return step[1] in visible_steps)
 	for i in steps.size():
+		if not is_inside_tree() or is_queued_for_deletion():
+			return
 		progress.call(float(i) / steps.size(), steps[i][0])
 		(steps[i][1] as Callable).call()
 		if is_inside_tree():
 			await get_tree().process_frame
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
 	if not menu_mode:
 		_zones()
 	apply_quality(GameState.high_quality)

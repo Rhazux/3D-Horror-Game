@@ -533,7 +533,7 @@ msgid "exit.progress"
 msgstr "{filled} of {total} questions answered"
 
 msgid "exit.header"
-msgstr "Hospital exit"
+msgstr "Building exit"
 
 msgid "exit.file"
 msgstr "Case {code} · {pavilion}"
@@ -1325,7 +1325,7 @@ msgid "sign.delivery_book"
 msgstr "SIGN FOR DELIVERIES"
 
 msgid "exit.prompt"
-msgstr "Leave Hospital"
+msgstr "Leave building"
 
 msgid "phone.name"
 msgstr "Staff phone"

@@ -52,6 +52,8 @@ func _ready() -> void:
 	level = HospitalLevel.new()
 	add_child(level)
 	await level.build(true)
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
 	StaticBatcher.merge(level, func(p: Vector3) -> String: return level.room_name_at(p))
 	for n: String in ["corrA_0", "corrA_2", "corrA_3", "lobby_c"]:
 		(level.lights[n] as CeilingLight).power_on(0.5)

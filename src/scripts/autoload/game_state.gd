@@ -390,13 +390,29 @@ func set_fade(alpha: float) -> void:
 	_fade_rect.color.a = alpha
 
 
+var _scene_change_pending := false
+var _scene_change_sequence := 0
+
+
 func change_scene(path: String) -> void:
+	if _scene_change_pending:
+		return
+	_scene_change_pending = true
+	_scene_change_sequence += 1
+	var sequence := _scene_change_sequence
+	var tree := get_tree()
 	await fade_to(1.0, 0.7).finished
-	get_tree().paused = false
-	get_tree().change_scene_to_file(path)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	fade_to(0.0, 1.2)
+	tree.paused = false
+	var error := tree.change_scene_to_file(path)
+	# The incoming scene may request its own transition during _ready().
+	_scene_change_pending = false
+	if error != OK:
+		push_error("Cannot open %s: %s" % [path, error_string(error)])
+		fade_to(0.0, 0.3)
+		return
+	await tree.scene_changed
+	if sequence == _scene_change_sequence:
+		fade_to(0.0, 1.2)
 
 
 ## Do verze 0.9 se hra jmenovala „Explore Abandoned Hospital“ a ukládala do jiné složky.

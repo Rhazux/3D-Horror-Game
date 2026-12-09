@@ -20,7 +20,10 @@ func run() -> void:
 				f.draft.who = c.persons[1].id
 				f.draft.support = ["vyhled"]
 			if i == 2: f.save()
-			else: assert(S.archive_put(f.to_dict(),"uzavřený",f.grade()))
+			elif not S.archive_put(f.to_dict(),"uzavřený",f.grade()):
+				push_error("Could not write historical archive fixture")
+				quit(2)
+				return
 		quit()
 		return
 	var Legacy = load("res://scripts/cases/legacy_text.gd")

@@ -67,7 +67,12 @@ func run():
 	event_board.action="planning_board"
 	event_board.pressed=true
 	var office=get_tree().current_scene
+	var pressed_at := Time.get_ticks_usec()
 	await moment("board",func():get_tree().root.push_input(event_board,true))
+	if office.get("travel") is Tween and office.travel.is_running():
+		await office.travel.finished
+	await RenderingServer.frame_post_draw
+	print("BOARD_READY_MS ",(Time.get_ticks_usec()-pressed_at)/1000.0)
 	await frames(3)
 	event_board.pressed=false
 	get_tree().root.push_input(event_board,true)
@@ -76,6 +81,15 @@ func run():
 	await moment("board-repeat",func():office.open_station("board"))
 	office.close_page()
 	await moment("kit",func():office.open_station("kit"))
+	office.close_page()
+	await frames(5)
+	await moment("kit-repeat",func():office.open_station("kit"))
+	office.close_page()
+	await frames(5)
+	await moment("book",func():office.open_station("practice"))
+	office.close_page()
+	await frames(5)
+	await moment("book-repeat",func():office.open_station("practice"))
 	office.close_page()
 	office.open_station("board")
 	var board=get_tree().current_scene.page
@@ -88,6 +102,9 @@ func run():
 	await frames(16)
 	seed(108031)
 	phase="map_loading"
+	if board.has_signal("face_requested"):
+		board.face_requested.emit(1)
+		await get_tree().create_timer(.38).timeout
 	var departure:=Time.get_ticks_usec()
 	if not await choose(board,TranslationServer.translate("select.enter")):fail("Departure unavailable");return
 	for i in 1800:

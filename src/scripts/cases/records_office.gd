@@ -56,7 +56,7 @@ func _ready() -> void:
 	hint.add_theme_font_size_override("font_size",22)
 	update_hint("")
 	GameState.set_fade(0)
-	surface.size = Vector2i(1600,900)
+	surface.size = Vector2i(3200,900)
 	surface.disable_3d = true
 	surface.gui_disable_input = false
 	surface.render_target_update_mode = SubViewport.UPDATE_ONCE
@@ -78,17 +78,39 @@ func install_board() -> void:
 	board.retained = true
 	surface.add_child(board)
 	board.closed.connect(close_page)
+	board.face_requested.connect(view_face)
 
 func update_equipment() -> void:
 	var profile := Career.load_profile()
-	world.display_loadout(CaseMenu.issued_tool, Career.deck_packed(profile))
+	board.upgraded = Career.deck_packed(profile)
+	world.display_loadout(CaseMenu.issued_tool,board.upgraded)
 	board.show_maps()
 
 func board_pose() -> Transform3D:
 	var screen := get_viewport().get_visible_rect().size
-	var half_height := maxf(world.BOARD_SIZE.y, world.BOARD_SIZE.x * screen.y / screen.x) * .5
-	var distance := 1.10 * half_height / tan(deg_to_rad(camera.fov) * .5)
-	return Transform3D(Basis.IDENTITY, world.BOARD_CENTER + Vector3.BACK * distance)
+	var half_height := maxf(world.BOARD_SIZE.y,world.BOARD_SIZE.x*screen.y/screen.x)*.5
+	var distance := 1.13*half_height/tan(deg_to_rad(camera.fov)*.5)
+	return world.board_frames[board.active_side].global_transform.translated_local(Vector3.BACK*distance)
+
+func view_face(side:int, arriving := false) -> void:
+	board.active_side = side
+	if travel: travel.kill()
+	var end := board_pose()
+	if GameState.calm_motion:
+		camera.global_transform = end
+	else:
+		travel = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		if arriving:
+			var via := end
+			via.origin = Vector3(0,2.1,maxf(end.origin.z+.46,minf(camera.position.z,1.3)))
+			travel.tween_property(camera,"global_transform",via,.15)
+		travel.tween_property(camera,"global_transform",end,.17 if arriving else .30)
+	board.open_board()
+
+func board_point(pixel:Vector2) -> Vector3:
+	var side := clampi(floori(pixel.x/1600.0),0,1)
+	var uv := Vector2(pixel.x/1600.0-side,pixel.y/900.0)
+	return world.board_frames[side].to_global(Vector3((uv.x-.5)*world.BOARD_SIZE.x,(.5-uv.y)*world.BOARD_SIZE.y,0))
 
 func refit_board() -> void:
 	if is_instance_valid(board) and page == board:
@@ -110,12 +132,16 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouse:
 		var origin := camera.project_ray_origin(event.position)
 		var direction := camera.project_ray_normal(event.position)
-		var hit: Variant = Plane(Vector3.BACK,world.BOARD_CENTER.z).intersects_ray(origin,direction)
+		var frame: Node3D = world.board_frames[board.active_side]
+		var local_origin := frame.to_local(origin)
+		var local_dir := frame.global_transform.basis.inverse()*direction
+		var hit: Variant = Plane(Vector3.BACK,0).intersects_ray(local_origin,local_dir)
 		if hit == null: return
-		var point: Vector3 = hit - world.BOARD_CENTER
-		var uv := Vector2(.5+point.x/world.BOARD_SIZE.x,.5-point.y/world.BOARD_SIZE.y)
+		var uv := Vector2(.5+hit.x/world.BOARD_SIZE.x,.5-hit.y/world.BOARD_SIZE.y)
+		# An event outside this face must not click the other half of the texture.
+		if not Rect2(0,0,1,1).has_point(uv): uv = Vector2(-4,-4)
 		var mapped := event.duplicate() as InputEventMouse
-		mapped.position = uv * Vector2(surface.size)
+		mapped.position = Vector2((uv.x+board.active_side)*1600.0,uv.y*900.0)
 		mapped.global_position = mapped.position
 		surface.push_input(mapped,true)
 		board.refresh_surface()
@@ -183,23 +209,17 @@ func open_station(id: String) -> void:
 	if is_instance_valid(page):
 		return
 	enable_desk()
-	if id == "board":
+	if id in ["locations","dispatch","board"]:
 		if board.current_large != GameState.text_large:
 			install_board()
 		page = board
 		camera.fov = player.cam.fov
 		camera.global_transform = player.cam.global_transform
 		camera.make_current()
-		var end := board_pose()
-		if GameState.calm_motion:
-			camera.global_transform = end
-		else:
-			travel = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-			var via := end
-			via.origin = Vector3(0,2.14,maxf(end.origin.z + .55, minf(camera.position.z,1.3)))
-			travel.tween_property(camera,"global_transform",via,.15)
-			travel.tween_property(camera,"global_transform",end,.17)
-		board.open_board()
+		var side := int(board.active_side)
+		if id == "locations": side = 0
+		elif id == "dispatch": side = 1
+		view_face(side,true)
 		return
 	if id in ["archive","folder","kit","practice"]:
 		var menu := desk_page

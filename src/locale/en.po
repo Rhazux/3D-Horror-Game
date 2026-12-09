@@ -278,7 +278,7 @@ msgid "select.back_maps"
 msgstr "Back to Locations"
 
 msgid "select.enter"
-msgstr "Enter Location"
+msgstr "Depart"
 
 msgid "select.suspects"
 msgstr "People on file"

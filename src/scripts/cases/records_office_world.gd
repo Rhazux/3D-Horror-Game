@@ -132,10 +132,12 @@ func desk(p: Vector3, width:=1.3) -> void:
 		for z in [-1,1]:
 			Geo.box(self,Vector3(.065,.82,.075),p+Vector3(x*(width/2-.08),.41,z*.28),Mats.metal_green())
 
-const BOARD_SIZE := Vector2(4.5,2.53125)
-const BOARD_CENTER := Vector3(0,1.94,-4.18)
+const BOARD_SIZE := Vector2(2.80,1.575)
+const BOARD_CENTER := Vector3(-1.61,2.0,-3.76)
+const ORDER_CENTER := Vector3(1.42,2.0,-4.15)
 var case_tools: Dictionary = {}
-var dispatch_surface: MeshInstance3D
+var board_frames: Array[Node3D] = []
+var board_meshes: Array[MeshInstance3D] = []
 var shelf_player: Node3D
 var kit_player: Node3D
 
@@ -181,34 +183,51 @@ func architecture() -> void:
 	prop("radiator",Vector3(-4.6,0,-4.00))
 
 func planning_wall() -> void:
-	var frame := Geo.node(self,BOARD_CENTER)
-	Geo.box(frame,Vector3(4.72,2.75,.12),Vector3(0,0,-.076),Mats.wood())
-	for x in [-2.30,2.30]:
-		Geo.box(frame,Vector3(.105,2.72,.13),Vector3(x,0,0),Mats.wood())
-		for y in [-1.22,1.22]:
-			Geo.cyl(frame,.015,.013,Vector3(x,y,.07),Mats.chrome(),Vector3(90,0,0),12)
-	for y in [-1.32,1.32]:
-		Geo.box(frame,Vector3(4.71,.105,.15),Vector3(0,y,0),Mats.wood())
-	var quad:=QuadMesh.new()
-	quad.size=BOARD_SIZE
-	dispatch_surface=MeshInstance3D.new()
-	dispatch_surface.mesh=quad
-	dispatch_surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	frame.add_child(dispatch_surface)
-	target("board","Planning board",BOARD_CENTER,Vector3(4.6,2.62,.19),0)
-	lamp(Vector3(0,3.49,-3.45),true,4.7)
-	work_light(Vector3(0,3.41,-3.33),BOARD_CENTER,Color("#ffddae"),2.65,64)
-	Geo.box(self,Vector3(4.6,.06,.22),BOARD_CENTER+Vector3(0,-1.37,.05),Mats.wood())
+	for side in 2:
+		var frame := Geo.node(self,BOARD_CENTER if side == 0 else ORDER_CENTER)
+		frame.rotation_degrees.y = 11.0 if side == 0 else 0.0
+		board_frames.append(frame)
+		var trim := Mats.dark_metal() if side == 0 else Mats.wood()
+		Geo.box(frame,Vector3(BOARD_SIZE.x+.10,BOARD_SIZE.y+.10,.095),Vector3(0,0,-.055),Mats.wood())
+		for x in [-1,1]:
+			var edge: float = x*(BOARD_SIZE.x*.5+.024)
+			Geo.box(frame,Vector3(.048,BOARD_SIZE.y+.096,.097),Vector3(edge,0,0),trim)
+			for y in [-1,1]:
+				Geo.cyl(frame,.009,.006,Vector3(edge,y*(BOARD_SIZE.y*.5-.026),.053),Mats.chrome(),Vector3(90,0,0),12)
+		for y in [-1,1]:
+			Geo.box(frame,Vector3(BOARD_SIZE.x,.048,.097),Vector3(0,y*(BOARD_SIZE.y*.5+.024),0),trim)
+		var front := MeshInstance3D.new()
+		var quad := QuadMesh.new()
+		quad.size = BOARD_SIZE
+		front.mesh = quad
+		front.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		frame.add_child(front)
+		board_meshes.append(front)
+		var label := "Location photographs" if side == 0 else "Dispatch order"
+		target("locations" if side == 0 else "dispatch",label,frame.position,Vector3(BOARD_SIZE.x,BOARD_SIZE.y,.13),0)
+		get_child(-1).rotation.y = frame.rotation.y
+		if side == 0:
+			for x in [-1.12,1.12]:
+				Geo.box(frame,Vector3(.047,1.06,.055),Vector3(x,-1.47,-.07),trim)
+				Geo.box(frame,Vector3(.09,.042,.49),Vector3(x,-1.98,-.055),trim)
+			Geo.collider(frame,Vector3(BOARD_SIZE.x+.1,BOARD_SIZE.y+.1,.105),Vector3(0,0,-.054))
+		else:
+			Geo.box(frame,Vector3(BOARD_SIZE.x,.043,.15),Vector3(0,-BOARD_SIZE.y*.5-.061,.02),trim)
+	lamp(Vector3(1.33,3.39,-3.56),true,4.7)
+	work_light(Vector3(.34,3.37,-2.66),Vector3(.05,1.9,-4.0),Color("#ffddae"),2.65,64)
 
-func set_board_texture(texture: Texture2D) -> void:
-	var material:=StandardMaterial3D.new()
-	material.albedo_texture=texture
-	material.roughness=.94
-	material.metallic_specular=.06
-	material.emission_enabled=true
-	material.emission_texture=texture
-	material.emission_energy_multiplier=.23
-	dispatch_surface.material_override=material
+func set_board_texture(texture:Texture2D) -> void:
+	for side in 2:
+		var material := StandardMaterial3D.new()
+		material.albedo_texture = texture
+		material.uv1_scale = Vector3(.5,1,1)
+		material.uv1_offset = Vector3(.5*side,0,0)
+		material.roughness = .94
+		material.metallic_specular = .06
+		material.emission_enabled = true
+		material.emission_texture = texture
+		material.emission_energy_multiplier = .23
+		board_meshes[side].material_override = material
 
 func work_light(at: Vector3, aim: Vector3, col: Color, energy: float, cone: float) -> void:
 	var light:=SpotLight3D.new()
@@ -280,7 +299,7 @@ func issue_counter() -> void:
 	kit_player=prop("case_recorder",at+Vector3(.76,.899,.02),-14,.85)
 	for i in 3:
 		prop("tin_box",at+Vector3(-.87,.90+i*.055,-.03),i*3,.37)
-	var rack:=Vector3(3.60,1.91,-3.99)
+	var rack:=Vector3(4.02,1.91,-3.99)
 	Geo.box(self,Vector3(2.07,1.28,.074),rack,Mats.wood())
 	for i in 4:
 		var x:float= rack.x-.69+i*.45
@@ -326,7 +345,7 @@ func departure() -> void:
 	Geo.box(entrance,Vector3(.38,.47,.026),Vector3(0,1.63,.133),Mats.glass())
 	Geo.box(entrance,Vector3(.155,.028,.065),Vector3(.39,.99,.157),Mats.chrome())
 	Geo.sign_plate(entrance,"DISPATCH",Vector3(0,2.42,.09),0,.82,.16)
-	target("board","Prepare departure",at+Vector3(-.17,1.0,0),Vector3(.32,1.85,1.16),0)
+	target("dispatch","Prepare departure",at+Vector3(-.17,1.0,0),Vector3(.32,1.85,1.16),0)
 
 func display_loadout(tool: String, upgraded: bool) -> void:
 	for id: String in case_tools:

@@ -34,8 +34,11 @@ func check_route(id:String, difficulty:int, night:bool) -> String:
 	var menu=current_scene.page
 	if not menu:return "board"
 	var terms=load("res://scripts/cases/case_terms.gd")
-	if not await press(menu,TranslationServer.translate("mode.night" if night else "mode.cold")):return "mode"
 	if not await press(menu,terms.pavilion(id)):return "location"
+	if not await press(menu,"Prepare departure  →"):return "order"
+	await wait_frames(30)
+	if menu.active_side!=1:return "order camera"
+	if not await press(menu,TranslationServer.translate("mode.night" if night else "mode.cold")):return "mode"
 	if not await press(menu,terms.difficulty(difficulty)):return "difficulty"
 	if not await press(menu,TranslationServer.translate("select.enter")):return "depart"
 	for i in 1600:
@@ -72,6 +75,7 @@ func check_route(id:String, difficulty:int, night:bool) -> String:
 	var archive=load("res://scripts/cases/case_session.gd").archive()
 	if archive[0].run_id!=entry or archive[0].field_mode!=("night" if night else "cold"):return "archived attempt"
 	if not await press(office.page,TranslationServer.translate("archive.result")):return "inspect archived report"
+	print("OFFICE RENDER RESOURCES ",Performance.get_monitor(Performance.OBJECT_NODE_COUNT)," ",Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)," ",Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED))
 	print("MATRIX ",id," ",difficulty," ",("Night Shift" if night else "Cold Case")," ",code," PASS")
 	change_scene_to_file("res://scenes/records_office.tscn")
 	await wait_frames(5)

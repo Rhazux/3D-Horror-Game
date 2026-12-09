@@ -49,20 +49,23 @@ func run() -> void:
 		return
 	await action("planning_board")
 	await frames(30)
-	var b:Button=room.board.map_buttons[2]
-	var center:=b.get_global_rect().get_center()/Vector2(room.surface.size)
-	var wp:Vector3=room.world.BOARD_CENTER+Vector3((center.x-.5)*room.world.BOARD_SIZE.x,(.5-center.y)*room.world.BOARD_SIZE.y,0)
-	var pos:Vector2=room.camera.unproject_position(wp)
-	for state in [true,false]:
-		var click:=InputEventMouseButton.new()
-		click.button_index=MOUSE_BUTTON_LEFT
-		click.position=pos
-		click.global_position=pos
-		click.pressed=state
-		get_viewport().push_input(click,true)
-		await frames(1)
-	await frames(32)
-	if room.board.sel_map!=2:
+	await click_control(room.board.map_buttons[2])
+	await frames(4)
+	if room.board.sel_map != 2:
+		push_error("Location card click missed")
+		get_tree().quit(5)
+		return
+	await click_control(room.board.controls[0].back())
+	await get_tree().create_timer(.50).timeout
+	if room.board.active_side != 1:
+		push_error("Dispatch order could not be reached")
+		get_tree().quit(5)
+		return
+	await click_control(room.board.diff_buttons[1])
+	await click_control(room.board.modes[1])
+	await frames(12)
+	if room.board.sel_diff != 1 or room.board.field_mode != "night" or room.board.sel_map != 2:
+		push_error("Dispatch order did not retain all selections")
 		get_tree().quit(5)
 		return
 	await action("planning_board")

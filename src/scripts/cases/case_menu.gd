@@ -45,7 +45,7 @@ var board_locale := ""
 var board_large := false
 
 static func warm_board_art() -> void:
-	for art in BOARD_PHOTOS:
+	for art in BOARD_PHOTOS + ["sorting_pigeonholes.jpg"]:
 		var path := UI + str(art)
 		if not _tex.has(art) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 			ResourceLoader.load_threaded_request(path)
@@ -329,6 +329,9 @@ func _profile_card() -> Control:
 var last_gen_log: Array = []
 
 
+func _generation_failed() -> void:
+	_right.add_child(_para(tr("select.failure"), 18, RED))
+
 func _enter_new() -> void:
 	if _busy:
 		return
@@ -341,7 +344,7 @@ func _enter_new() -> void:
 	CaseSession.gen_log = last_gen_log
 	if c.is_empty():
 		_busy = false
-		_right.add_child(_para(tr("select.failure"), 18, RED))
+		_generation_failed()
 		return
 	c.field_mode = field_mode
 	NG.push_history(c)

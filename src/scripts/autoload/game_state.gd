@@ -75,6 +75,34 @@ func _ready() -> void:
 	apply_settings()
 
 
+## Frees the cursor for a desk, the field computer or a menu. On Windows the
+## window can miss the cursor entering it once capture ends, and the first click
+## then only re-arms the window. A one-pixel warp produces a real OS mouse move.
+func free_cursor() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_rearm_cursor.call_deferred()
+
+
+func _rearm_cursor() -> void:
+	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE or DisplayServer.get_name() == "headless":
+		return
+	var w := get_window()
+	var p := Vector2(DisplayServer.mouse_get_position() - DisplayServer.window_get_position())
+	if not Rect2(Vector2.ZERO, Vector2(w.size)).has_point(p):
+		return
+	Input.warp_mouse(p + Vector2(1, 0))
+	Input.warp_mouse(p)
+	var m := InputEventMouseMotion.new()
+	m.position = p
+	m.global_position = p
+	Input.parse_input_event(m)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_IN and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+		_rearm_cursor.call_deferred()
+
+
 func _process(delta: float) -> void:
 	if timing and (not get_tree().paused or reading_case):
 		play_time += delta

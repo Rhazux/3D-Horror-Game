@@ -467,7 +467,7 @@ func _next_need() -> Dictionary:
 
 # ------------------------------------------------------------ závěr
 const DIMS := ["who", "place", "window", "dispute"]
-const DIM_NAMES := {"who": "Kdo to byl", "place": "Kde k činu došlo", "window": "Kdy se to stalo", "dispute": "O jaký spor šlo"}
+const DIM_NAMES := {"who": "Who did it", "place": "Where it happened", "window": "When it happened", "dispute": "What the dispute was"}
 const ST_OK := "Správně doloženo"
 const ST_WEAK := "Správně, chybí opora"
 const ST_WRONG := "Chybný závěr"
@@ -504,7 +504,7 @@ func dims() -> Array:
 
 func dim_name(k: String) -> String:
 	if is_new():
-		return {"who": "Koho obviňuješ", "item": "Čím", "place": "Kde k činu došlo", "window": "Kdy se to stalo", "sync": "Jak jdou hodiny kamery proti recepci"}[k]
+		return {"who": "Who did it", "item": "With what", "place": "Where it happened", "window": "When it happened", "sync": "The two camera clocks"}[k]
 	return DIM_NAMES[k]
 
 

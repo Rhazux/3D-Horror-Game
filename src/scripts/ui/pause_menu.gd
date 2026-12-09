@@ -18,25 +18,36 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_root = Control.new()
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_root.theme = UITheme.get_theme()
+	_root.theme = UITheme.paper_theme()
 	_root.visible = false
 	add_child(_root)
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.72)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(dim)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_root.add_child(center)
 	var hb := HBoxContainer.new()
-	hb.position = Vector2(120, 180)
-	hb.add_theme_constant_override("separation", 80)
-	_root.add_child(hb)
+	hb.add_theme_constant_override("separation", 28)
+	center.add_child(hb)
+	var folder := PanelContainer.new()
+	folder.custom_minimum_size.x = 470
+	folder.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hb.add_child(folder)
 	_main = VBoxContainer.new()
 	_main.add_theme_constant_override("separation", 6)
-	hb.add_child(_main)
-	_main.add_child(UITheme.title_label(tr("pause.heading"), 72))
+	folder.add_child(_main)
+	var unit := UITheme.label("COLD CASE UNIT  ·  FIELD FILE", 17)
+	unit.theme_type_variation = "KeyLabel"
+	_main.add_child(unit)
+	_main.add_child(UITheme.title_label(tr("pause.heading"), 66))
 	var spacer := Control.new()
 	spacer.custom_minimum_size.y = 20
 	_main.add_child(spacer)
-	_main.add_child(UITheme.button(tr("pause.resume"), close))
+	var resume := UITheme.button(tr("pause.resume"), close)
+	resume.name = "Resume"
+	_main.add_child(resume)
 	_main.add_child(UITheme.button(tr("pause.settings"), func() -> void: _side(SettingsPanel.new())))
 	if case_mode:
 		# Save & Return to Office: saves the case without grading it. Leaving only if the save succeeded.
@@ -47,12 +58,16 @@ func _ready() -> void:
 			_error()
 			return
 		GameState.quit_game()))
-	_error_label = UITheme.label("", 18, Color(0.95, 0.45, 0.35))
+	_error_label = UITheme.label("", 18)
+	_error_label.theme_type_variation = "ErrorLabel"
+	_error_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_error_label.custom_minimum_size.x = 380
 	_main.add_child(_error_label)
 	var t := UITheme.label("", 18, UITheme.TEXT_DIM)
 	t.name = "Time"
 	_main.add_child(t)
 	_side_box = PanelContainer.new()
+	_side_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hb.add_child(_side_box)
 	_side_box.visible = false
 
@@ -100,8 +115,8 @@ func open() -> void:
 	_root.visible = true
 	(_main.get_node("Time") as Label).text = tr("pause.time").format({"time": GameState.format_time(GameState.play_time)})
 	get_tree().paused = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	(_main.get_child(2) as Button).grab_focus()
+	GameState.free_cursor()
+	(_main.get_node("Resume") as Button).grab_focus()
 
 
 func close() -> void:
@@ -110,4 +125,4 @@ func close() -> void:
 	_side_box.visible = false
 	if _error_label: _error_label.text = ""
 	get_tree().paused = false
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED   # the field resumes; desks free the cursor again

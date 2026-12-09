@@ -134,6 +134,13 @@ func walk_to(dest:Vector2i)->bool:
 			if not path.is_empty():break
 	if path.is_empty():
 		last_reason="no path from %s (blocked %s)" % [start,grid.is_point_solid(start)]
+		if not used.has("doors_dumped"):
+			used["doors_dumped"]=true
+			for dn in game.level.doors:
+				var d=game.level.doors[dn]
+				if d.global_position.distance_to(actor.global_position)<6.0:
+					print("NEAR DOOR ",dn," open ",d.is_open," locked ",d.locked," key ",d.key_item," at ",d.global_position)
+			print("ACTOR AT ",actor.global_position," room ",game.level.room_name_at(actor.global_position))
 		return false
 	var old:Vector3=actor.global_position
 	for c in path:
@@ -237,6 +244,11 @@ func search_floor():
 	if not todo.is_empty():print("REMAIN ",todo.map(func(pair):return pair[2]))
 
 func problem(reason:String):
+	if game and game.get("level"):
+		for dn in game.level.doors:
+			var d=game.level.doors[dn]
+			print("DOOR ",dn," open ",d.is_open," locked ",d.locked," key ",d.key_item," has ",gs.has_item(d.key_item) if d.key_item!="" else "-"," at ",d.global_position)
+		print("ITEMS ",gs.inventory," ACTOR ",actor.global_position if actor else "-")
 	print("CASE FAIL ",code," ",mode," ",reason," distance ",walked)
 	quit(1)
 

@@ -90,7 +90,7 @@ func _open(at_terminal: bool, entry := "") -> void:
 	investigator.set_controls(false)
 	GameState.reading_case = true
 	get_tree().paused = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	GameState.free_cursor()
 	desk.open_desk(at_terminal)
 	if entry != "":
 		desk.open_entry(entry)
@@ -108,7 +108,7 @@ func _confirm_exit() -> bool:
 		return true
 	investigator.set_controls(false)
 	get_tree().paused = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	GameState.free_cursor()
 	_exit_offer.popup_centered()
 	_exit_offer.get_cancel_button().grab_focus()
 	return false

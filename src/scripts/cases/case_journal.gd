@@ -504,8 +504,14 @@ func _page_spis() -> void:
 	_right.add_child(_heading(tr("journal.question"), 34))
 	_right.add_child(_hand(c["open"], 34, INK_BLUE))
 	_right.add_child(_para(c["reason"], 21, INK))
-	if f.found.size() < 3:
-		_right.add_child(_hand("→ " + c["first_task"], 26, RED))
+	if f.is_new():
+		var to_do := PackedStringArray()
+		for k: String in f.dims():
+			to_do.append(("✓ " if String(f.draft.get(k, "")) != "" else "○ ") + f.dim_name(k))
+		_right.add_child(_lbl("TO ESTABLISH", 20, RED, _f_title))
+		_right.add_child(_para("   ·   ".join(to_do), 21, INK))
+	_right.add_child(_lbl("CURRENT LEAD", 20, RED, _f_title))
+	_right.add_child(_hand("→ " + (c["first_task"] if f.found.size() < 3 else _next_lead()), 26, RED))
 	_right.add_child(_rule())
 	_right.add_child(_para("Field Guide lists the public rooms and the route back to the exit. Review collected records in Evidence. Prepare traces in Laboratory. Attach your findings in Final Report, then submit at the building exit.",21,INK))
 	_right.add_child(_heading(tr("journal.hint"), 28))
@@ -539,6 +545,27 @@ func _page_spis() -> void:
 		var shelve := _ink_button(tr("journal.shelve"), 22)
 		shelve.pressed.connect(func() -> void: shelve_requested.emit())
 		_right.add_child(shelve)
+
+
+## The next step that follows from what the player has, without naming an answer.
+func _next_lead() -> String:
+	if f.is_v3():
+		var traces := 0
+		var recognised := 0
+		for id: String in f.found:
+			if String(f.ev(id).get("trait", "")) != "":
+				traces += 1
+				if f.recognised(id): recognised += 1
+		if recognised < traces:
+			return "Compare the traces you hold with their references in Evidence."
+		if recognised < 3:
+			return "Search the scene for the remaining characteristics; check People with the filter."
+	for e: Dictionary in f.display_evidence():
+		if e["kind"] == "sample" and not f.analysed.has(e["id"]):
+			return "A sample is waiting in Laboratory."
+	if f.draft_filled() < f.dims().size():
+		return "Choose your answers in Final Report and attach the records that support them."
+	return "Your report is complete. Submit it at the building exit."
 
 
 ## Přehled stavu vyšetřování: počitadla, místnosti s počtem nalezených podkladů a hráčova
@@ -1241,10 +1268,18 @@ func _crt_verdict() -> void:
 			_redraw())
 		_crt_body.add_child(pa)
 	_crt_body.add_child(_crt_text(tr("report.draft_progress").format({"answered": f.draft_filled(), "total": f.dims().size(), "attached": f.draft["support"].size()}), 20, CRT))
+	# what is still missing before the report can be submitted at the exit
+	var missing := PackedStringArray()
+	for k: String in order:
+		if k in f.dims() and String(_acc.get(k, "")) == "":
+			missing.append(f.dim_name(k))
+	if (f.draft["support"] as Array).is_empty():
+		missing.append("supporting records")
+	_crt_body.add_child(_crt_text(("Still missing: " + ", ".join(missing)) if not missing.is_empty() else "Complete. Submit it at the building exit.", 20, CRT if missing.is_empty() else CRT_DIM))
 
 
 # ------------------------------------------------------------ nové spisy: podezřelí
-const MARK_TXT := {"": "○ otevřené", "check": "? prověřuji", "out": "✕ vyřazeno", "sus": "? prověřuji"}
+const MARK_TXT := {"": "○ open", "check": "? checking", "out": "✕ ruled out", "sus": "? checking"}
 
 
 func _shifts_known() -> bool:
@@ -2227,7 +2262,7 @@ func _person_page_v3(pid: String) -> void:
 	var p: Dictionary = f.person(pid)
 	var involved := not p.is_empty()
 	_right.add_child(_heading(String(rp.name).to_upper(), 36))
-	_right.add_child(_lbl("%s · %s" % [rp.role, pid.replace("_", " ")], 19, INK_SOFT, _f_italic))
+	_right.add_child(_lbl(String(rp.role), 19, INK_SOFT, _f_italic))
 	_right.add_child(_para(String(rp.bio), 17, INK))
 	var sig := PackedStringArray()
 	for code: String in rp.sig:

@@ -48,6 +48,8 @@ func check_route(id:String, difficulty:int, night:bool) -> String:
 	if not game or not game.get("_ready_done"):return "arrival"
 	var file=game.file
 	if file.c.pavilion!=id or file.c.level!=difficulty or file.c.persons.size()!=[6,8,12,20][difficulty]:return "case roster or address"
+	if int(file.c.get("gen_version",0))!=3 or (file.c.not_involved as Array).size()!=20-[6,8,12,20][difficulty]:return "new case must use rules v3 and the twenty-person registry"
+	if file.c.evidence.any(func(e):return e.kind in ["terminal","phone"]):return "world terminal or phone in a new case"
 	if not await press(game._intro,TranslationServer.translate("brief.take")):return "intro"
 	if (game.circuit!=null)!=night:return "circuit type"
 	if night:

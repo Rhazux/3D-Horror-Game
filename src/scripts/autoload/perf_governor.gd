@@ -10,6 +10,8 @@ const CHECK_EVERY := 0.6   # s
 
 var scale := 1.0
 var active := true
+## Set while a paper surface in the 3D world is being read (office board): full 3D resolution.
+var reading := false
 var _acc := 0.0
 var _n := 0
 var _t := 0.0
@@ -31,7 +33,7 @@ func enabled() -> bool:
 
 
 func _process(delta: float) -> void:
-	if not enabled():
+	if not enabled() or reading:
 		if scale != 1.0:
 			scale = 1.0
 		_apply()

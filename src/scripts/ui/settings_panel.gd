@@ -50,7 +50,8 @@ func _ready() -> void:
 	grid.add_theme_constant_override("h_separation", 40)
 	grid.add_theme_constant_override("v_separation", 6)
 	for r: Array in [["W A S D", tr("settings.move")], ["Shift", tr("settings.run")], [tr("settings.mouse"), tr("settings.look")], ["E", tr("settings.use")], ["F", tr("settings.torch")], ["J", tr("settings.journal")], ["Esc", tr("settings.pause")]]:
-		var k := UITheme.label(r[0], 18, Color(0.9, 0.6, 0.5))
+		var k := UITheme.label(r[0], 18)
+		k.theme_type_variation = "KeyLabel"
 		k.add_theme_font_override("font", load(UITheme.FONT_BOLD))
 		grid.add_child(k)
 		grid.add_child(UITheme.label(r[1], 18))

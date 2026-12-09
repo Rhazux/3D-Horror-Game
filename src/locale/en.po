@@ -4391,10 +4391,10 @@ msgid "office.title"
 msgstr "County Records Office"
 
 msgid "office.manual"
-msgstr "Field Manual"
+msgstr "Field Guide"
 
 msgid "office.hint"
-msgstr "{board}  Planning Board     ·     {book}  Field Manual     ·     Esc  Office menu"
+msgstr "{board}  Dispatch Board     ·     {book}  Field Guide     ·     Esc  Office menu"
 
 msgid "office.manual.body"
 msgstr "At the board, choose an address and difficulty. In the field, approach an original and use Interact to examine it. Open your case file to compare sources and review the people they place. A mark records your own opinion. Before leaving, choose your answers and attach the records that support each one. The archive keeps the report you submitted."

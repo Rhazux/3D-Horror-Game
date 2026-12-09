@@ -14,6 +14,9 @@ var page: Control
 var camera := Camera3D.new()
 var focus_text := ""
 
+## The open page came from the office menu: Esc returns to the menu, not to the room.
+var from_menu := false
+
 func _ready() -> void:
 	get_tree().paused = false
 	for option in OS.get_cmdline_user_args():
@@ -80,6 +83,24 @@ func install_board() -> void:
 	surface.add_child(board)
 	board.closed.connect(close_page)
 	board.face_requested.connect(view_face)
+	board.continue_requested.connect(continue_case)
+	board.relayout_requested.connect(_relayout, CONNECT_DEFERRED)
+
+## Large text changed on the order: rebuild the board at the new size and stay on the order.
+func _relayout() -> void:
+	install_board()
+	update_equipment()
+	page = board
+	view_face(1)
+
+## Continue Case from the board or the office menu: the saved case, unchanged.
+func continue_case() -> void:
+	var save := File.load_save()
+	if save.is_empty():
+		update_equipment()
+		return
+	CaseSession.pending_save = save
+	GameState.change_scene("res://scenes/case_game.tscn")
 
 func update_equipment() -> void:
 	var profile := Career.load_profile()
@@ -122,7 +143,14 @@ func refit_board() -> void:
 func _input(event: InputEvent) -> void:
 	if not is_instance_valid(board) or page != board:
 		return
-	if event.is_action_pressed("planning_board") or event.is_action_pressed("ui_cancel"):
+	# Esc steps back one level: dispatch order -> addresses -> office.
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		if board.active_side == 1: view_face(0)
+		else: close_page()
+		return
+	# Space zooms to the board in the room, but on the board it presses the focused control.
+	if event.is_action_pressed("planning_board") and not event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
 		close_page()
 		return
@@ -177,7 +205,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if is_instance_valid(page): close_page()
 		else: open_station("practice")
 	elif event.is_action_pressed("ui_cancel"):
-		if is_instance_valid(page): close_page()
+		# one level back: a page opened from the office menu returns to the menu
+		if is_instance_valid(page) and from_menu: switch_station("menu")
+		elif is_instance_valid(page): close_page()
 		else: open_station("menu")
 	else:
 		return
@@ -186,16 +216,18 @@ func _unhandled_input(event: InputEvent) -> void:
 func enable_desk() -> void:
 	player.set_controls(false)
 	player.look_enabled = false
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	GameState.free_cursor()
 	hint.hide()
 
 func close_page() -> void:
+	from_menu = false
 	if travel: travel.kill()
 	if is_instance_valid(page) and page != board:
 		page.hide()
 		if page != desk_page:
 			page.queue_free()
 	page = null
+	PerfGovernor.reading = false
 	player.set_controls(true)
 	player.look_enabled = true
 	player.cam.make_current()
@@ -211,6 +243,7 @@ func open_station(id: String) -> void:
 		if board.current_large != GameState.text_large:
 			install_board()
 		page = board
+		PerfGovernor.reading = true
 		camera.fov = player.cam.fov
 		camera.global_transform = player.cam.global_transform
 		camera.make_current()
@@ -235,17 +268,12 @@ func open_station(id: String) -> void:
 		return
 	var panel := PanelContainer.new()
 	page = panel
+	panel.theme = UITheme.paper_theme()
 	hud.add_child(panel)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	var backing:=StyleBoxFlat.new()
-	backing.bg_color=Color("#282a28")
-	backing.border_color=Color("#837867")
-	backing.set_border_width_all(2)
-	backing.set_content_margin_all(18)
-	panel.add_theme_stylebox_override("panel",backing)
 	var column := VBoxContainer.new()
 	column.custom_minimum_size.x = 530
-	column.add_theme_constant_override("separation",10)
+	column.add_theme_constant_override("separation",8)
 	panel.add_child(column)
 	if id == "settings":
 		column.add_child(SettingsPanel.new())
@@ -253,19 +281,27 @@ func open_station(id: String) -> void:
 		column.add_child(CreditsPanel.new())
 
 	else:
-		column.add_child(UITheme.title_label(tr("office.title"),36))
+		var unit := UITheme.label("COLD CASE UNIT",17)
+		unit.theme_type_variation = "KeyLabel"
+		column.add_child(unit)
+		column.add_child(UITheme.title_label(tr("office.title"),48))
 		if File.has_save():
-			column.add_child(UITheme.button("Continue Case",func():
-				CaseSession.pending_save = File.load_save()
-				GameState.change_scene("res://scenes/case_game.tscn")))
+			column.add_child(UITheme.button("Continue Case",continue_case))
 		column.add_child(UITheme.button(tr("menu.archive"),switch_station.bind("archive")))
 		column.add_child(UITheme.button(tr("menu.settings"),switch_station.bind("settings")))
 		column.add_child(UITheme.button(tr("menu.credits"),switch_station.bind("credits")))
 		column.add_child(UITheme.button("Quit to Desktop",GameState.quit_game))
-	column.add_child(UITheme.button(tr("select.back"),close_page))
+	column.add_child(UITheme.button(tr("select.back"),func() -> void:
+		if from_menu: switch_station("menu")
+		else: close_page()))
 	panel.reset_size()
 	panel.position = (get_viewport().get_visible_rect().size - panel.size)*.5
+	for b in column.find_children("*","Button",true,false):
+		if b.is_visible_in_tree():
+			(b as Button).grab_focus.call_deferred()
+			break
 
 func switch_station(id: String) -> void:
 	close_page()
 	open_station(id)
+	from_menu = id != "menu"

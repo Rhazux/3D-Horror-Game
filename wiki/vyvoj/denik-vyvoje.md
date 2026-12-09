@@ -9,6 +9,12 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+## 2026-12-09 · 0.14.0-dev: stálí lidé, charakteristiky a vyšetřování přes J
+
+Nové spisy používají pravidla v3: dvacet stálých lidí z registru, šest charakteristik A–F a šestnáct premis pro čtyři budovy. Ve spisu je aktivních 6, 8, 12 nebo 20 lidí; ostatní jsou na stránce People šedě v části *Not involved in this case*. Stopu charakteristiky hráč vyfotí, odebere nebo otočí a porovná s referencí v příručce. Do filtru profilu ji zařadí sám; nesoulad je hypotéza, ne vyloučení. Vina se dokládá záznamem, který stopu spojuje s útokem, a strukturou spisu (klíč, hodiny, kopie, svědek, krev).
+
+Esc v budově nabízí Resume, Settings, Save & Return to Office, Credits a Quit to Desktop. Staré hlavní menu není z hry dosažitelné. Výpovědi a doplňující otázky jsou v zařízení na J. Staré spisy mají označení Legacy Case. [Stav práce](stav-0-14.md) · [Registr osob](../systemy/registr-osob-a-charakteristiky.md) · [Premisy](../systemy/premisy-a-struktury.md)
+
 ## 2026-12-09 · Čtyři uzavřené případy a projekt v Graphify
 
 Ve finálním Windows ZIPu se po restartu otevřely čtyři vlastní archivní zprávy. Nemocnice N112-NTHHV-A a kaple N422-HAQZC-A měly po dvou správně doložených odpovědích, třídírna N332-CQKGB-A a kino N242-JL3QW-A po čtyřech. Samostatná technická zkouška pokryla čtyři mapy, čtyři obtížnosti a oba režimy s výsledkem 101 ze 101. Výběr na fyzické tabuli prošel všemi 32 kombinacemi.

@@ -87,7 +87,7 @@ func open_keypad(lock: KeypadLock) -> void:
 	_refresh()
 	_root.visible = true
 	is_open = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	GameState.free_cursor()
 	for p in get_tree().get_nodes_in_group("player"):
 		(p as Player).set_controls(false)
 

@@ -151,6 +151,13 @@ func _ready() -> void:
 	terminal_save.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(terminal_save)
 	terminal_save.timeout.connect(_autosave)
+	# Regular safety save while walking: a closed window or a crash loses at most a few seconds.
+	var safety := Timer.new()
+	safety.wait_time = 15.0
+	safety.autostart = true
+	add_child(safety)
+	safety.timeout.connect(func() -> void:
+		if _ready_done and file.intro_seen and file.result.is_empty(): _autosave())
 	desk.edited.connect(terminal_save.start)
 	desk.closed.connect(_desk_closed)
 	desk.shelve_requested.connect(_shelve)
@@ -598,7 +605,7 @@ func _pause_for_ui() -> void:
 	player.set_controls(false)
 	GameState.reading_case = true
 	get_tree().paused = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	GameState.free_cursor()
 
 
 func _resume() -> void:
@@ -731,6 +738,12 @@ func _stand_up() -> void:
 
 
 # ------------------------------------------------------------ průběh, události, uložení
+func _notification(what: int) -> void:
+	# Closing the window (title bar X, Alt+F4) keeps the case: save before the engine quits.
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and _ready_done and file != null and file.intro_seen:
+		_autosave()
+
+
 func _process(delta: float) -> void:
 	if not _ready_done:
 		return

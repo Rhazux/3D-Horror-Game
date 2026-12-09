@@ -12,6 +12,13 @@ Pracovní znalostní báze ke hře **Odložené spisy**: jak hra funguje, z čeh
 > [!TIP]
 > Otevři v Obsidianu celou složku repozitáře jako vault (*Open folder as vault*). Odkazy jsou obyčejné relativní markdownové odkazy, takže fungují i na GitHubu a ve VS Code.
 
+## Vývojová verze 0.14
+
+- [Stav práce 0.14.0-dev](vyvoj/stav-0-14.md): co je hotové, rozpracované a neověřené.
+- [Registr dvaceti osob a charakteristiky A–F](systemy/registr-osob-a-charakteristiky.md)
+- [Premisy a důkazní struktury v3 (spoiler)](systemy/premisy-a-struktury.md)
+- [Testovací protokol 0.14](technika/testovaci-protokol-v0-14.md)
+
 ## Vývojová verze 0.13
 
 - [Přejímka 0.13.5-dev a ověřený Windows ZIP](technika/prejimka-v0-13-5.md) · [Galerie čtyř případů](../docs/atlas-0.13.5/README.md)

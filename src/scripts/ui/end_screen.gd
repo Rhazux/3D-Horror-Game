@@ -61,7 +61,7 @@ func show_end(solved: bool) -> void:
 	var credit := UITheme.label("Odložené spisy  ·  Daniel Verner  ·  2026", 16, Color(0.4, 0.42, 0.4))
 	credit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_box.add_child(credit)
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	GameState.free_cursor()
 	GameState.set_fade(0.0)
 	_music = AudioStreamPlayer.new()
 	_music.stream = load("res://assets/music/end_theme.ogg")

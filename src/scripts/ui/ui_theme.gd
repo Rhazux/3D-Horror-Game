@@ -10,7 +10,111 @@ const TEXT := Color(0.8, 0.82, 0.78)
 const TEXT_DIM := Color(0.55, 0.58, 0.55)
 const ACCENT := Color(0.75, 0.16, 0.12)
 
+const INK := Color("#2b261f")
+const INK_DIM := Color("#5b5246")
+const PAPER := Color("#ece2c8")
+const SEAL := Color("#8e2a20")
+
 static var _theme: Theme
+static var _paper: Theme
+
+
+## Paper-and-folder look shared by the office board, the Esc menus and their side panels.
+static func paper_theme() -> Theme:
+	if _paper != null:
+		return _paper
+	var t := get_theme().duplicate(true) as Theme
+	t.default_font = load("res://assets/fonts/CrimsonText-SemiBold.ttf")
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(0, 0, 0, 0)
+	normal.border_width_bottom = 1
+	normal.border_color = Color(INK, .25)
+	normal.content_margin_left = 18
+	normal.content_margin_right = 18
+	normal.content_margin_top = 8
+	normal.content_margin_bottom = 8
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color(.45, .30, .15, .10)
+	hover.border_width_left = 5
+	hover.border_color = SEAL
+	var pressed := hover.duplicate() as StyleBoxFlat
+	pressed.bg_color = Color(.45, .30, .15, .20)
+	var focus := StyleBoxFlat.new()
+	focus.draw_center = false
+	focus.set_border_width_all(2)
+	focus.border_color = INK
+	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]: focus.set_expand_margin(side, 3)
+	var disabled := normal.duplicate() as StyleBoxFlat
+	for type in ["Button", "OptionButton", "CheckBox"]:
+		t.set_stylebox("normal", type, normal)
+		t.set_stylebox("hover", type, hover)
+		t.set_stylebox("pressed", type, pressed)
+		t.set_stylebox("hover_pressed", type, pressed)
+		t.set_stylebox("focus", type, focus)
+		t.set_stylebox("disabled", type, disabled)
+		t.set_color("font_color", type, INK)
+		t.set_color("font_hover_color", type, Color.BLACK)
+		t.set_color("font_focus_color", type, Color.BLACK)
+		t.set_color("font_pressed_color", type, SEAL)
+		t.set_color("font_hover_pressed_color", type, SEAL)
+		t.set_color("font_disabled_color", type, Color(INK, .45))
+	t.set_color("checkbox_checked_color", "CheckBox", SEAL)
+	t.set_color("checkbox_unchecked_color", "CheckBox", INK)
+	t.set_color("font_color", "Label", INK)
+	t.set_type_variation("DimLabel", "Label")
+	t.set_color("font_color", "DimLabel", INK_DIM)
+	t.set_type_variation("KeyLabel", "Label")
+	t.set_color("font_color", "KeyLabel", SEAL)
+	t.set_type_variation("ErrorLabel", "Label")
+	t.set_color("font_color", "ErrorLabel", SEAL)
+	var panel := StyleBoxFlat.new()
+	panel.bg_color = PAPER
+	panel.border_color = Color("#a98a4f")
+	panel.border_width_left = 12
+	panel.shadow_color = Color(0, 0, 0, .45)
+	panel.shadow_size = 10
+	panel.shadow_offset = Vector2(4, 6)
+	panel.content_margin_left = 44
+	panel.content_margin_right = 40
+	panel.content_margin_top = 30
+	panel.content_margin_bottom = 30
+	t.set_stylebox("panel", "PanelContainer", panel)
+	var slider := StyleBoxFlat.new()
+	slider.bg_color = Color(INK, .22)
+	slider.content_margin_top = 3
+	slider.content_margin_bottom = 3
+	t.set_stylebox("slider", "HSlider", slider)
+	var tab_sel := StyleBoxFlat.new()
+	tab_sel.bg_color = Color(.45, .30, .15, .12)
+	tab_sel.border_width_bottom = 3
+	tab_sel.border_color = SEAL
+	tab_sel.set_content_margin_all(10)
+	var tab_un := StyleBoxFlat.new()
+	tab_un.bg_color = Color(0, 0, 0, 0)
+	tab_un.set_content_margin_all(10)
+	var tab_panel := StyleBoxFlat.new()
+	tab_panel.bg_color = Color(1, 1, 1, .35)
+	t.set_stylebox("tab_selected", "TabContainer", tab_sel)
+	t.set_stylebox("tab_unselected", "TabContainer", tab_un)
+	t.set_stylebox("tab_hovered", "TabContainer", tab_sel)
+	t.set_stylebox("tab_focus", "TabContainer", focus)
+	t.set_stylebox("panel", "TabContainer", tab_panel)
+	t.set_color("font_selected_color", "TabContainer", INK)
+	t.set_color("font_unselected_color", "TabContainer", INK_DIM)
+	t.set_color("font_hovered_color", "TabContainer", Color.BLACK)
+	var popup := StyleBoxFlat.new()
+	popup.bg_color = Color("#f3ecda")
+	popup.border_color = Color("#a98a4f")
+	popup.set_border_width_all(2)
+	popup.set_content_margin_all(8)
+	t.set_stylebox("panel", "PopupMenu", popup)
+	t.set_color("font_color", "PopupMenu", INK)
+	t.set_color("font_hover_color", "PopupMenu", Color.BLACK)
+	var hover_item := StyleBoxFlat.new()
+	hover_item.bg_color = Color(.45, .30, .15, .18)
+	t.set_stylebox("hover", "PopupMenu", hover_item)
+	_paper = t
+	return t
 
 
 static func get_theme() -> Theme:
@@ -43,6 +147,12 @@ static func get_theme() -> Theme:
 	t.set_color("font_pressed_color", "Button", Color(1, 0.6, 0.55))
 	t.set_constant("h_separation", "Button", 10)
 	t.set_color("font_color", "Label", TEXT)
+	t.set_type_variation("DimLabel", "Label")
+	t.set_color("font_color", "DimLabel", TEXT_DIM)
+	t.set_type_variation("KeyLabel", "Label")
+	t.set_color("font_color", "KeyLabel", Color(0.9, 0.6, 0.5))
+	t.set_type_variation("ErrorLabel", "Label")
+	t.set_color("font_color", "ErrorLabel", Color(0.95, 0.45, 0.35))
 	t.set_color("font_color", "CheckBox", TEXT)
 	t.set_color("font_hover_color", "CheckBox", Color(1, 0.92, 0.88))
 	var slider := StyleBoxFlat.new()
@@ -86,21 +196,33 @@ static func get_theme() -> Theme:
 	return t
 
 
-static func title_label(text: String, size: int = 64, color: Color = TEXT) -> Label:
+## Without an explicit colour the label follows the theme (dark screens or paper).
+static func title_label(text: String, size: int = 64, color: Color = Color(0, 0, 0, 0)) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_override("font", load(FONT_TITLE))
 	l.add_theme_font_size_override("font_size", size)
-	l.add_theme_color_override("font_color", color)
+	_tint(l, color)
 	return l
 
 
-static func label(text: String, size: int = 20, color: Color = TEXT) -> Label:
+static func label(text: String, size: int = 20, color: Color = Color(0, 0, 0, 0)) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", size)
-	l.add_theme_color_override("font_color", color)
+	_tint(l, color)
 	return l
+
+
+static func _tint(l: Label, color: Color) -> void:
+	if color.a == 0.0:
+		return
+	if color == TEXT_DIM:
+		l.theme_type_variation = "DimLabel"
+	elif color == TEXT:
+		pass
+	else:
+		l.add_theme_color_override("font_color", color)
 
 
 static func button(text: String, cb: Callable) -> Button:

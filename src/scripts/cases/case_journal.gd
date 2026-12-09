@@ -36,7 +36,9 @@ var _hint_level := 0
 var _hint_text := ""
 var _status_text := ""
 var _acc := {"who": "", "place": "", "window": "", "dispute": "", "support": []}
-var _dirty := false
+var _dirty := true
+var _drawn_page: Array = []
+var _drawn_tabs: Array = []
 var _sfilter := "all"     # nové spisy: filtr jmen (all/open/check/out)
 var _sgroup := "odd"      # seskupení: oddělení / směna
 var _cmp := ""            # druhá osoba pro porovnání vedle sebe
@@ -47,7 +49,6 @@ var _sscroll := 0         # poloha v seznamu jmen (zachová se při návratu z d
 var _pair: Array = []     # dva podklady otevřené vedle sebe (stopa a reference)
 var _trace := ""          # vybraná stopa v laboratoři
 var _opened := false      # karta důkazu otevřená hráčem (teprve to ji označí jako přečtenou)
-var _pin_drafts := {}
 var _back_person := ""    # návrat z originálu podkladu ke stejné osobě (filtr i poloha seznamu zůstanou)
 var _escroll := 0         # poloha v mřížce důkazů
 
@@ -249,6 +250,7 @@ func _build_crt() -> void:
 
 # ------------------------------------------------------------ otevření a zavření
 func open_desk(m: String, focus := "") -> void:
+	var had_message := _status_text != "" or _hint_text != ""
 	var protocol := m == "protocol"
 	if protocol:
 		m = "terminal"
@@ -267,12 +269,17 @@ func open_desk(m: String, focus := "") -> void:
 			elif _tab in ["lab", "zaver", "vyslech"]:
 				_tab = "spis"
 	if focus != "":
+		if _sel != focus or not _opened:
+			_flip = false
 		_sel = focus
-		_flip = false
 		_opened = true
 	show()
 	GameState.play_2d("paper", -8.0, 0.9)
-	_redraw()
+	if _tab != "dukazy" or _dirty or had_message or _drawn_page != _page_key():
+		_redraw()
+
+func _page_key() -> Array:
+	return [mode, _tab, _sel, _opened, _flip, _filter, _back_person, TranslationServer.get_locale(), GameState.text_large]
 
 
 func close_desk() -> void:
@@ -322,13 +329,21 @@ func _redraw() -> void:
 	_book.visible = not terminal
 	_crt.visible = terminal
 	if terminal:
+		_drawn_page = []
 		_draw_crt()
 		return
-	_clear(_tabbar)
-	for t: Array in TABS:
-		if t[0] == "vyslech" and mode != "phone" and f.heard.is_empty():
-			continue
-		_tabbar.add_child(_tab_button(t[0], tr("journal.tab." + String(t[0]))))
+	if _tab == "dukazy" and _opened and f.has(_sel):
+		f.mark_read(_sel)
+		_dirty = false
+	var tabs_key := [_tab, mode == "phone" or not f.heard.is_empty(), f.unread.size(), TranslationServer.get_locale(), GameState.text_large]
+	if _drawn_tabs != tabs_key:
+		_drawn_tabs = tabs_key
+		_clear(_tabbar)
+		for t: Array in TABS:
+			if t[0] == "vyslech" and not tabs_key[1]:
+				continue
+			_tabbar.add_child(_tab_button(t[0], tr("journal.tab." + String(t[0]))))
+	_drawn_page = _page_key()
 	_measure_phase("tabs")
 	_clear(_left)
 	_clear(_right)
@@ -627,9 +642,6 @@ func _page_suspects() -> void:
 
 # ------------------------------------------------------------ stránka DŮKAZY
 func _page_evidence() -> void:
-	if _opened and _sel != "" and f.has(_sel):
-		f.mark_read(_sel)
-		_dirty = false
 	var list: Array = f.display_evidence()
 	_left.add_child(_heading(tr("journal.tab.dukazy"), 52))
 	if list.is_empty():
@@ -1361,14 +1373,14 @@ func _person_page(pid: String) -> void:
 		_right.add_child(pick)
 		var reason := LineEdit.new()
 		reason.placeholder_text = tr("journal.pin_reason")
-		reason.text=_pin_drafts.get(pid,"")
-		reason.text_changed.connect(func(value:String):_pin_drafts[pid]=value)
+		reason.text=f.pin_drafts.get(pid,"")
+		reason.text_changed.connect(func(value:String):f.pin_drafts[pid]=value)
 		reason.add_theme_font_size_override("font_size", _sz(18))
 		_right.add_child(reason)
 		var pb := _ink_button(tr("journal.pin"), 18)
 		pb.pressed.connect(func() -> void:
 			f.pin(pid, String(pick.get_item_metadata(pick.selected)), reason.text.strip_edges())
-			_pin_drafts.erase(pid)
+			f.pin_drafts.erase(pid)
 			_redraw())
 		_right.add_child(pb)
 	var cmp := OptionButton.new()

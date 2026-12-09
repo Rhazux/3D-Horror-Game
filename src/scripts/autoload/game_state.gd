@@ -265,6 +265,24 @@ func _setup_audio_buses() -> void:
 	AudioServer.add_bus_effect(0, comp)
 
 
+const DOOR_SOUNDS := ["latch_press", "hinge_wood", "hinge_metal", "latch_close"]
+
+func request_door_sounds() -> void:
+	for clip: String in DOOR_SOUNDS:
+		var path := SND + clip + ".wav"
+		if not _sound_cache.has(clip) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			ResourceLoader.load_threaded_request(path)
+
+func finish_door_sounds() -> void:
+	for clip: String in DOOR_SOUNDS:
+		if _sound_cache.has(clip):
+			continue
+		var path := SND + clip + ".wav"
+		if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			_sound_cache[clip] = ResourceLoader.load_threaded_get(path)
+		else:
+			sound(clip)
+
 func sound(sname: String) -> AudioStream:
 	if _sound_cache.has(sname):
 		return _sound_cache[sname]

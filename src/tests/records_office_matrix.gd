@@ -36,7 +36,6 @@ func check_route(id:String, difficulty:int, night:bool) -> String:
 	var terms=load("res://scripts/cases/case_terms.gd")
 	if not await press(menu,TranslationServer.translate("mode.night" if night else "mode.cold")):return "mode"
 	if not await press(menu,terms.pavilion(id)):return "location"
-	if not await press(menu,TranslationServer.translate("select.next")):return "next"
 	if not await press(menu,terms.difficulty(difficulty)):return "difficulty"
 	if not await press(menu,TranslationServer.translate("select.enter")):return "depart"
 	for i in 1600:

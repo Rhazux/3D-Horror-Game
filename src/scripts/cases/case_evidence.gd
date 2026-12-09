@@ -73,6 +73,16 @@ func _ready() -> void:
 			t.shaded = false
 			t.width = 300
 			t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			if kind == "doc" and not str(data.get("front", "")).is_empty():
+				var slip := Mats.solid(Color("#cec5ac"), 0.96)
+				Geo.box(self, Vector3(.195, .0007, .125), Vector3(0, .0135, -.077), slip, Vector3.ZERO, false)
+				var excerpt := str(data.front).replace("\n", " ").strip_edges()
+				if excerpt.length() > 235:
+					excerpt = excerpt.left(232).rsplit(" ", true, 1)[0] + "…"
+				var ink := Geo.label(self, excerpt, Vector3(0, .0142, -.077), Vector3(-90, 0, 0), 24, .00028, Color("#24221f"))
+				ink.width = 650
+				ink.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				ink.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 			_hit(Vector3(0.28, 0.07, 0.34), Vector3(0, 0.03, 0))
 
 

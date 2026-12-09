@@ -21,6 +21,7 @@ const LEVEL_COLORS := [Color("#4f7a4a"), Color("#3f6385"), Color("#b5822c"), Col
 static var open_new_on_menu := false
 static var prepared: Dictionary = {}     # připravený spis (opakované otevření náhledu = stejný obsah)
 
+signal equipment_changed
 signal closed
 
 var _level := 0
@@ -35,24 +36,57 @@ var _f_semi: Font
 var _f_type: Font
 static var issued_tool := ""
 static var _tex := {}
-const BOARD_ART := ["folder_manila.png","page_plain.png","sheet_typed.png","polaroid.png","tape.png"]
+# The paper and frame are required by the menu shell. The four larger photographs
+# are requested on arrival and assigned to their own card only when ready.
+const BOARD_PHOTOS := ["pavilon_prijem.jpg", "pavilon_provoz.jpg", "pavilon_zasobovani.jpg", "pavilon_hudba.jpg"]
+var retained := false
+var _photo_slots: Dictionary = {}
+var board_locale := ""
+var board_large := false
+
 static func warm_board_art() -> void:
-	for art in BOARD_ART:
-		if not _tex.has(art):ResourceLoader.load_threaded_request(UI+art)
-
-
+	for art in BOARD_PHOTOS:
+		var path := UI + str(art)
+		if not _tex.has(art) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			ResourceLoader.load_threaded_request(path)
 
 func _t(n: String) -> Texture2D:
 	if not _tex.has(n):
-		_tex[n] = ResourceLoader.load_threaded_get(UI+n) if ResourceLoader.load_threaded_get_status(UI+n)!=ResourceLoader.THREAD_LOAD_INVALID_RESOURCE else load(UI+n)
+		_tex[n] = load(UI + n)
 	return _tex[n]
 
+func _process(_delta: float) -> void:
+	for key: String in _photo_slots.keys():
+		if not is_instance_valid(_photo_slots[key]) or not _photo_slots[key].is_inside_tree():
+			_photo_slots.erase(key)
+			continue
+		var slot: TextureRect = _photo_slots[key]
+		var path := UI + key
+		match ResourceLoader.load_threaded_get_status(path):
+			ResourceLoader.THREAD_LOAD_LOADED:
+				_tex[key] = ResourceLoader.load_threaded_get(path)
+				slot.texture = _tex[key]
+				_photo_slots.erase(key)
+			ResourceLoader.THREAD_LOAD_FAILED, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+				push_error("Could not load address photograph: " + path)
+				_photo_slots.erase(key)
+	set_process(not _photo_slots.is_empty())
+
+func open_board() -> void:
+	show()
+	if _language_page != show_maps or board_locale != TranslationServer.get_locale() or board_large != GameState.text_large:
+		show_maps()
+	else:
+		var next_button := _right.find_child("NextAddress", true, false) as Button
+		if next_button:
+			next_button.grab_focus()
 
 func _sz(n: int) -> int:
 	return n + (4 if GameState.text_large else 0)
 
 
 func _ready() -> void:
+	set_process(false)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_f_title = load(F + "Anton-Regular.ttf")
@@ -124,7 +158,8 @@ func _unhandled_input(e: InputEvent) -> void:
 
 func _close() -> void:
 	closed.emit()
-	queue_free()
+	if not retained:
+		queue_free()
 
 
 func _clear() -> void:
@@ -188,6 +223,8 @@ func _notification(what: int) -> void:
 
 func show_maps() -> void:
 	_language_page = show_maps
+	board_locale = TranslationServer.get_locale()
+	board_large = GameState.text_large
 	_clear()
 	_left.add_child(_heading(tr("select.new"), 60))
 	var modes := HBoxContainer.new()
@@ -209,7 +246,8 @@ func show_maps() -> void:
 	var M: Dictionary = ND.MAPS[sel_map]
 	_right.add_child(_lbl(Terms.pavilion(M["id"]).to_upper(), 46, INK, _f_title))
 	var shot := "pavilon_%s.jpg" % M["id"]
-	_right.add_child(_polaroid(_t(shot), 542, -.45, true))
+	warm_board_art()
+	_right.add_child(_polaroid(_tex.get(shot), 542, -.45, true, shot))
 	_right.add_child(_typed(Terms.pavilion(M["id"], "layout"), 20))
 	_right.add_child(_para(Terms.pavilion(M["id"], "landmark"), 19, INK_SOFT))
 	var pl: Array = (M["plans"] as Array).map(func(x: String) -> String: return tr("plan." + x))
@@ -218,13 +256,14 @@ func show_maps() -> void:
 	var bh := HBoxContainer.new()
 	bh.add_theme_constant_override("separation", 14)
 	var ok := _big_button(tr("select.next"), Color("#5b4a33"))
+	ok.name = "NextAddress"
 	ok.pressed.connect(show_diffs)
 	bh.add_child(ok)
 	var back := _ink_button(tr("select.back"), 24)
 	back.pressed.connect(_close)
 	bh.add_child(back)
 	_right.add_child(bh)
-	if ok.is_inside_tree():
+	if ok.is_visible_in_tree():
 		ok.grab_focus()
 
 
@@ -369,7 +408,7 @@ func show_difficulty_legacy() -> void:
 	back.pressed.connect(_close)
 	bh.add_child(back)
 	_right.add_child(bh)
-	if ok.is_inside_tree():
+	if ok.is_visible_in_tree():
 		ok.grab_focus()
 
 
@@ -526,10 +565,59 @@ func show_kit() -> void:
 	for id: String in ["sample","print",""]:
 		var title:String={"sample":"Sterile swab","print":"Fingerprint brush","":"Stow tools"}[id]
 		var choice:=_ink_button(("✓  " if issued_tool==id else "")+tr(title),24)
-		choice.pressed.connect(func(): issued_tool=id; show_kit())
+		choice.pressed.connect(func():
+			var profile := Career.load_profile()
+			profile.issued_tool = id
+			if Career.save_profile(profile):
+				issued_tool = id
+				equipment_changed.emit()
+				show_kit())
 		_left.add_child(choice)
 	_left.add_child(_para(tr("In the field use 1 for the swab, 2 for the brush and 3 to stow."),19,INK_SOFT))
+	var profile := Career.load_profile()
+	_right.add_child(_heading("Equipment ledger",39))
+	_right.add_child(_typed("Available credit  ·  %d" % Career.credits(profile),23))
+	_right.add_child(_para("Archive deck · loop an excerpt and compare two recordings. The standard recorder and its transcripts are always issued.",22,INK))
+	var owned := int(profile.equipment.get("prehravac",1)) >= 2
+	var order := _ink_button(("Unpack archive deck" if Career.deck_packed(profile) else "Pack archive deck") if owned else "Order archive deck · %d credits" % Career.DECK_PRICE,23)
+	order.disabled = not owned and Career.credits(profile) < Career.DECK_PRICE
+	order.pressed.connect(func():
+		var ok := false
+		if owned:
+			var current := Career.load_profile()
+			current.pack_deck = not Career.deck_packed(current)
+			ok = Career.save_profile(current)
+		else:
+			ok = Career.purchase_deck()
+		if ok:
+			equipment_changed.emit()
+			show_kit())
+	_right.add_child(order)
 	_right.add_child(_profile_card())
+	var back := _ink_button(tr("select.back"),24)
+	back.pressed.connect(_close)
+	_right.add_child(back)
+
+static var last_method := 0
+
+func show_handbook() -> void:
+	_language_page = show_handbook
+	_clear()
+	_left.add_child(_heading("Investigation book",48))
+	var chapters := ["Field methods","Working with traces","Making an accusation"]
+	var contents := [
+		"Start with the duty report. Look for an identifiable room, work surface or witness position. Read both sides of the record and compare the time with another source.",
+		"Use a sterile swab on a blood stain and the brush on a fingerprint. At the laboratory compare the sealed sample with a reference. A fingerprint establishes contact. A dated issue record can establish when the person had access.",
+		"Open the suspect’s page, pin the records you rely on and write your reason. At the exit select your answers and attach records that support each one. The archive keeps your report and explains the result."]
+	for i in chapters.size():
+		var item := _ink_button(chapters[i],26)
+		item.pressed.connect(func(): last_method=i; show_handbook())
+		_left.add_child(item)
+	var files := _ink_button("Open case archive",25)
+	files.pressed.connect(show_archive)
+	_left.add_child(files)
+	_right.add_child(_heading(chapters[last_method],39))
+	_right.add_child(_typed(contents[last_method],25))
 	var back := _ink_button(tr("select.back"),24)
 	back.pressed.connect(_close)
 	_right.add_child(back)
@@ -701,7 +789,7 @@ func _portrait_for(name: String, gender: String) -> Texture2D:
 	return _t("portraits/%s_%d.png" % ["f" if gender == "f" else "m", absi(name.hash()) % 8])
 
 
-func _polaroid(img: Texture2D, w: float, tilt: float, landscape:=false) -> Control:
+func _polaroid(img: Texture2D, w: float, tilt: float, landscape:=false, photo_key := "") -> Control:
 	var holder := Control.new()
 	var height:=w*.60 if landscape else w*1.2
 	holder.custom_minimum_size = Vector2(w + 40,height+20)
@@ -724,6 +812,9 @@ func _polaroid(img: Texture2D, w: float, tilt: float, landscape:=false) -> Contr
 	frame.add_child(card)
 	var pic := TextureRect.new()
 	pic.texture = img
+	if img == null and photo_key != "":
+		_photo_slots[photo_key] = pic
+		set_process(true)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	card.add_child(pic)

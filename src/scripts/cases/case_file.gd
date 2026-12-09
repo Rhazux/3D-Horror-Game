@@ -36,6 +36,8 @@ var door_open := {}               # dn -> true: dveře otevřené v okamžiku ul
 var map_revision := ""
 var instrument_power := false
 var held_tool := ""
+var packed_deck := false
+var pin_drafts: Dictionary = {}
 var player_pos := Vector3.ZERO
 var player_yaw := 0.0
 var play_time := 0.0
@@ -975,7 +977,7 @@ func to_dict() -> Dictionary:
 	return {"schema": SCHEMA, "case": c, "found": found, "found_info": found_info, "unread": unread, "analysed": analysed,
 		"lab_log": lab_log, "heard": heard, "asked": asked, "links": links, "notes": notes, "hints_used": hints_used,
 		"attempts": attempts, "solved": solved, "played_events": played_events, "opened_doors": opened_doors, "door_open": door_open,
-		"map_revision": map_revision, "held_tool":held_tool, "instrument_power": instrument_power, "player": [player_pos.x, player_pos.y, player_pos.z, player_yaw], "play_time": play_time, "last_room": last_room, "marks": marks,
+		"map_revision": map_revision, "held_tool":held_tool, "packed_deck":packed_deck, "pin_drafts":pin_drafts, "instrument_power": instrument_power, "player": [player_pos.x, player_pos.y, player_pos.z, player_yaw], "play_time": play_time, "last_room": last_room, "marks": marks,
 		"draft": draft, "result": result, "run_id": run_id, "pins": pins, "lab_results": lab_results, "processed": processed,
 		"timeline_notes": timeline_notes, "seen": seen, "intro_seen": intro_seen,
 		"inventory": GameState.inventory, "saved_at": Time.get_datetime_string_from_system(false, true)}
@@ -1001,6 +1003,8 @@ static func from_dict(d: Dictionary):
 	var p: Array = d.get("player", [0, 0, 0, 0])
 	f.map_revision = str(d.get("map_revision",""))
 	f.held_tool = str(d.get("held_tool",""))
+	f.pin_drafts = d.get("pin_drafts",{})
+	f.packed_deck = bool(d.packed_deck) if d.has("packed_deck") else Career.player_upgraded()
 	f.instrument_power = d.get("instrument_power",false)
 	f.player_pos = Vector3(p[0], p[1], p[2])
 	f.player_yaw = float(p[3])

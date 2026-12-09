@@ -44,8 +44,7 @@ func rear_windows() -> void:
 	Geo.solid_box(self,Vector3(12,sill,.30),Vector3(0,sill*.5,-4.5),wall)
 	Geo.solid_box(self,Vector3(12,3.8-top,.30),Vector3(0,(3.8+top)*.5,-4.5),wall)
 	var edge:=-6.0
-	for i in 5:
-		var x:float=-4.5+i*2.15
+	for x: float in [-4.6,4.6]:
 		var left:=x-.95
 		Geo.solid_box(self,Vector3(left-edge,top-sill,.30),Vector3((left+edge)*.5,2.4,-4.5),wall)
 		edge=x+.95
@@ -57,20 +56,10 @@ func rear_windows() -> void:
 		for y in [.022,.55,1.056]:
 			Geo.box(bay,Vector3(1.90,.041,.08),Vector3(0,y,0),steel)
 	Geo.solid_box(self,Vector3(6-edge,top-sill,.30),Vector3((edge+6)*.5,2.4,-4.5),wall)
-	Geo.box(self,Vector3(20,9,.2),Vector3(0,3,-12),Mats.emissive(Color("#596a72"),.48))
+	Geo.box(self,Vector3(20,9,.2),Vector3(0,3,-12),Mats.emissive(Color("#425968"),.31))
 	for x in [-5,-1,3]:
 		Geo.box(self,Vector3(.24,4.2,.28),Vector3(x,2.1,-8.6),steel)
 	Geo.box(self,Vector3(14,.18,.38),Vector3(0,3.30,-8.6),steel)
-
-func add_photograph(board: Node3D, at: Vector3, index: int) -> void:
-	var addresses := ["prijem","hudba","zasobovani","provoz"]
-	var paper := StandardMaterial3D.new()
-	paper.albedo_texture = load("res://assets/ui/pavilon_%s.jpg" % addresses[index])
-	paper.roughness=1
-	paper.metallic_specular=0
-	var photo := QuadMesh.new()
-	photo.size = Vector2(.64,.36)
-	Geo.mesh(board, photo, paper, at)
 
 func prop(id: String, at: Vector3, angle:=0.0, s:=1.0) -> Node3D:
 	if not props.has(id):
@@ -88,8 +77,8 @@ func environment() -> void:
 	env.background_mode=Environment.BG_COLOR
 	env.background_color=Color("#262e31")
 	env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color=Color("#bbc9cc")
-	env.ambient_light_energy=0.39*GameState.brightness
+	env.ambient_light_color=Color("#9aadb8")
+	env.ambient_light_energy=0.23*GameState.brightness
 	env.tonemap_mode=Environment.TONE_MAPPER_FILMIC
 	var we:=WorldEnvironment.new()
 	we.environment=env
@@ -135,7 +124,7 @@ func lamp(p: Vector3, warm: bool, radius: float=7.0) -> void:
 		Geo.cyl(self,.046,.017,Vector3(p.x+dx,3.776,p.z),Mats.metal_cream())
 	Geo.box(self,Vector3(1.05,.08,.19),p,Mats.dark_metal())
 	Geo.box(self,Vector3(.92,.03,.13),p-Vector3.UP*.052,Mats.emissive(colour,.85))
-	Geo.omni(self,p-Vector3.UP*.19,colour,.79,radius,GameState.high_quality)
+	Geo.omni(self,p-Vector3.UP*.19,colour,.68,radius,false)
 
 func desk(p: Vector3, width:=1.3) -> void:
 	Geo.solid_box(self,Vector3(width,.085,.72),p+Vector3.UP*.85,Mats.wood())
@@ -143,81 +132,203 @@ func desk(p: Vector3, width:=1.3) -> void:
 		for z in [-1,1]:
 			Geo.box(self,Vector3(.065,.82,.075),p+Vector3(x*(width/2-.08),.41,z*.28),Mats.metal_green())
 
+const BOARD_SIZE := Vector2(4.5,2.53125)
+const BOARD_CENTER := Vector3(0,1.94,-4.18)
+var case_tools: Dictionary = {}
+var dispatch_surface: MeshInstance3D
+var shelf_player: Node3D
+var kit_player: Node3D
+
 func office(attempts: Array) -> void:
 	environment()
 	build_room()
 	rear_windows()
-	# Four field photographs share the board with the county survey.
-	var board:=Geo.node(self,Vector3(-1.35,1.8,-3.93))
-	Geo.box(board,Vector3(3.85,1.95,.11),Vector3.ZERO,Mats.wood())
-	Geo.box(board,Vector3(3.70,1.82,.024),Vector3(0,0,.074),Mats.solid(Color("#c8c0a2")))
-	var survey:=StandardMaterial3D.new()
-	survey.albedo_texture=load("res://assets/ui/county_survey.svg")
-	survey.roughness=1
-	survey.metallic_specular=0
-	survey.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	var quad:=QuadMesh.new();quad.size=Vector2(3.68,1.79)
-	Geo.mesh(board,quad,survey,Vector3(0,0,.104))
-	for i in 4:
-		var pin:=Vector3(-1.36+i*.90,[-.10,.33,-.43,.10,-.18][i],.13)
-		add_photograph(board, pin+Vector3(0,.29,-.006), i)
-		Geo.box(board,Vector3(.51,.21,.019),pin,Mats.sheet(),Vector3(0,0,2-i))
-		Geo.label(board,["ST ANNE’S","BLACKTHORN","NORTH QUAY","GREYWICK"][i],pin+Vector3(0,0,.018),Vector3.ZERO,25,.00082)
-		Geo.cyl(board,.022,.025,pin+Vector3(0,.096,.018),Mats.solid(Color("#a33b2c")),Vector3(90,0,0))
-	prop("records_shelf",Vector3(-5.3,0,-3.6))
-	prop("shelf_binders",Vector3(4.35,0,-3.6))
-	prop("office_chair",Vector3(-4.4,0,-.8),25)
-	Geo.sign_plate(self,"COUNTY RECORDS  /  SHELVED FILES",Vector3(-1.35,3.04,-4.05),0,3.26,.27)
-	var stamp:=Vector3(-3.3,.98,-1.62)
-	Geo.box(self,Vector3(.14,.04,.10),stamp,Mats.dark_metal())
-	Geo.cyl(self,.031,.13,stamp+Vector3.UP*.075,Mats.wood())
-	Geo.box(self,Vector3(3.95,.09,.38),board.position+Vector3(0,-1,.12),Mats.wood())
-	target("board","Planning Board",board.position,Vector3(3.8,1.9,.3),0)
-	board_camera=Transform3D(Basis.IDENTITY,board.position+Vector3(1.40,0,2.70))
-	desk(Vector3(2.3,0,-2.9),2.1)
-	var kit:=prop("field_case",Vector3(2.3,.91,-2.9),-8,1.55)
-	for dx in [-.26,.26]:
-		Geo.cyl(kit,.016,.11,Vector3(dx,.105,-.229),Mats.chrome(),Vector3(0,0,90))
-	for dz in [-.195,.191]:
-		Geo.box(kit,Vector3(.71,.019,.018),Vector3(0,.103,dz),Mats.rubber())
-	for dx in [-.339,-.121,.147,.339]:
-		Geo.box(kit,Vector3(.021,.048,.37),Vector3(dx,.124,0),Mats.rubber())
-	prop("tin_box",Vector3(3.12,.91,-3.04),-12,.52)
-	target("kit","Equipment Counter",Vector3(2.3,1.13,-2.9),Vector3(1.5,.7,.95),0)
-	desk(Vector3(-3.9,0,-1.7),1.85)
-	prop("desk_lamp",Vector3(-4.45,.90,-1.75))
-	Geo.box(self,Vector3(.73,.009,.40),Vector3(-3.76,.900,-1.64),Mats.leather(Color("#795c46")))
-	prop("case_folio",Vector3(-3.7,.91,-1.65))
-	var lenses:=Vector3(-3.36,.910,-1.48)
+	architecture()
+	planning_wall()
+	reference_desk()
+	issue_counter()
+	filing_wall(attempts)
+	departure()
+	sound("rain_loop.ogg",Vector3(-4.6,2.4,-4.63),-20)
+	sound("light_buzz_loop.ogg",Vector3(.1,3.32,-3.78),-33)
+
+func architecture() -> void:
+	var paint := Mats.wall_green()
 	for side in [-1,1]:
-		Geo.torus(self,.028,.032,lenses+Vector3(side*.037,0,0),Mats.dark_metal())
-		Geo.box(self,Vector3(.004,.004,.094),lenses+Vector3(side*.066,0,-.044),Mats.dark_metal())
-	Geo.box(self,Vector3(.022,.005,.006),lenses,Mats.dark_metal())
-	Geo.box(self,Vector3(.26,.007,.13),Vector3(3.03,.9,-2.61),Mats.sheet(),Vector3(0,-9,0))
-	for i in 4:
-		Geo.box(self,Vector3(.21,.001,.003),Vector3(-3.76,.942,-1.69+i*.027),Mats.dark_metal())
-	Geo.box(self,Vector3(.085,.012,.029),Vector3(-3.76,.944,-1.73),Mats.chrome())
-	# Intake along the south wall leaves the central aisle clear.
-	prop("chair_row",Vector3(-3.80,0,3.74),180,.78)
-	Geo.collider(self,Vector3(1.98,.82,.59),Vector3(-3.80,.41,3.74))
-	prop("cork_board",Vector3(-3.60,1.67,4.39),180,.84)
-	prop("trash_bin",Vector3(-5.14,0,3.62))
-	target("practice","Reference Desk",Vector3(-3.9,1,-1.65),Vector3(1.85,.56,.9),0)
+		Geo.box(self,Vector3(.045,1.36,8.85),Vector3(side*5.88,.68,0),paint)
+		Geo.box(self,Vector3(.065,.105,8.88),Vector3(side*5.85,.068,0),Mats.skirting())
+		Geo.box(self,Vector3(.059,.045,8.88),Vector3(side*5.85,1.38,0),Mats.wood())
+	for z in [-4.31,4.37]:
+		Geo.box(self,Vector3(11.76,1.36,.055),Vector3(0,.68,z),paint)
+		Geo.box(self,Vector3(11.76,.11,.08),Vector3(0,.065,z+(.04 if z<0 else -.04)),Mats.skirting())
+	for x in [-5.62,5.62]:
+		Geo.box(self,Vector3(.05,3.55,.055),Vector3(x,1.8,-4.25),Mats.dark_metal())
+		for y in [.42,1.40,2.56]:
+			Geo.box(self,Vector3(.09,.035,.075),Vector3(x,y,-4.24),Mats.metal_cream())
+	Geo.box(self,Vector3(11.3,.047,.05),Vector3(0,3.53,-4.26),Mats.metal_green())
+	for x in [-3.6,.2,3.7]:
+		Geo.box(self,Vector3(.14,.20,8.83),Vector3(x,3.72,0),Mats.wood())
+	Geo.box(self,Vector3(.55,.65,.08),Vector3(5.41,1.73,-4.22),Mats.metal_green())
+	for x in [-4.6,4.6]:
+		var wash := Geo.omni(self,Vector3(x,2.4,-4.10),Color("#8eaec6"),.44,3.8,false)
+		wash.light_specular=.22
+	# Old lino was patched where the intake counter used to stand.
+	for x in [-3.65,3.4]:
+		Geo.box(self,Vector3(1.48,.002,2.08),Vector3(x,.002,-.04),Mats.rubber())
+	prop("chair_row",Vector3(-3.9,0,3.77),180,.8)
+	Geo.collider(self,Vector3(1.95,.85,.58),Vector3(-3.9,.425,3.77))
+	prop("trash_bin",Vector3(-5.3,0,3.45))
+	prop("radiator",Vector3(-4.6,0,-4.00))
+
+func planning_wall() -> void:
+	var frame := Geo.node(self,BOARD_CENTER)
+	Geo.box(frame,Vector3(4.72,2.75,.12),Vector3(0,0,-.076),Mats.wood())
+	for x in [-2.30,2.30]:
+		Geo.box(frame,Vector3(.105,2.72,.13),Vector3(x,0,0),Mats.wood())
+		for y in [-1.22,1.22]:
+			Geo.cyl(frame,.015,.013,Vector3(x,y,.07),Mats.chrome(),Vector3(90,0,0),12)
+	for y in [-1.32,1.32]:
+		Geo.box(frame,Vector3(4.71,.105,.15),Vector3(0,y,0),Mats.wood())
+	var quad:=QuadMesh.new()
+	quad.size=BOARD_SIZE
+	dispatch_surface=MeshInstance3D.new()
+	dispatch_surface.mesh=quad
+	dispatch_surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	frame.add_child(dispatch_surface)
+	target("board","Planning board",BOARD_CENTER,Vector3(4.6,2.62,.19),0)
+	lamp(Vector3(0,3.49,-3.45),true,4.7)
+	work_light(Vector3(0,3.41,-3.33),BOARD_CENTER,Color("#ffddae"),2.65,64)
+	Geo.box(self,Vector3(4.6,.06,.22),BOARD_CENTER+Vector3(0,-1.37,.05),Mats.wood())
+
+func set_board_texture(texture: Texture2D) -> void:
+	var material:=StandardMaterial3D.new()
+	material.albedo_texture=texture
+	material.roughness=.94
+	material.metallic_specular=.06
+	material.emission_enabled=true
+	material.emission_texture=texture
+	material.emission_energy_multiplier=.23
+	dispatch_surface.material_override=material
+
+func work_light(at: Vector3, aim: Vector3, col: Color, energy: float, cone: float) -> void:
+	var light:=SpotLight3D.new()
+	add_child(light)
+	light.position=at
+	light.look_at(aim)
+	light.light_color=col
+	light.light_energy=energy
+	light.spot_range=6.0
+	light.spot_angle=cone
+	light.spot_attenuation=.75
+	light.shadow_enabled=GameState.high_quality
+	light.light_specular=.34
+
+func reference_desk() -> void:
+	var at:=Vector3(-3.48,0,-.58)
+	prop("desk",at,90,1.22)
+	Geo.collider(self,Vector3(.88,.9,1.80),at+Vector3.UP*.45)
+	prop("office_chair",at+Vector3(-1.04,0,.20),-74)
+	prop("desk_lamp",at+Vector3(-.14,.924,-.59),-50,.90)
+	work_light(at+Vector3(-.15,1.43,-.50),at+Vector3(.05,.94,.04),Color("#ffcf90"),1.15,52)
+	var book:=Geo.node(self,at+Vector3(.02,.931,.08))
+	book.rotation_degrees.y=78
+	Geo.box(book,Vector3(.53,.033,.34),Vector3.ZERO,Mats.leather(Color("#4b3428")))
+	for side in [-1,1]:
+		Geo.box(book,Vector3(.246,.013,.316),Vector3(side*.127,.022,0),Mats.sheet(),Vector3(0,0,side*2))
+	Geo.label(book,"FIELD METHODS",Vector3(-.122,.034,0),Vector3(-90,0,0),28,.00049)
+	for i in 6:
+		Geo.box(book,Vector3(.155 if i<5 else .09,.001,.002),Vector3(.127,.034,-.077+i*.023),Mats.dark_metal())
+	prop("case_folio",at+Vector3(-.07,.929,.62),12)
+	target("practice","Investigation book",at+Vector3(.12,1.02,.08),Vector3(.82,.43,1.62),0)
+
+func issue_counter() -> void:
+	var at:=Vector3(3.44,0,-1.45)
+	desk(at,2.25)
+	Geo.box(self,Vector3(1.96,.14,.56),at+Vector3.UP*.72,Mats.wood())
+	for x in [-.48,.48]:
+		Geo.box(self,Vector3(.90,.23,.04),at+Vector3(x,.64,.34),Mats.metal_green())
+		Geo.box(self,Vector3(.17,.024,.044),at+Vector3(x,.65,.381),Mats.chrome())
+	var kit:=Geo.node(self,at+Vector3(-.14,.917,0))
+	Geo.box(kit,Vector3(.91,.093,.51),Vector3.ZERO,Mats.leather(Color("#433b30")))
+	Geo.box(kit,Vector3(.84,.018,.45),Vector3(0,.05,0),Mats.rubber())
+	var lid:=Geo.node(kit,Vector3(0,.072,-.23))
+	lid.rotation_degrees.x=-14
+	Geo.box(lid,Vector3(.91,.46,.046),Vector3(0,.21,0),Mats.leather(Color("#403a32")))
+	Geo.box(lid,Vector3(.85,.396,.012),Vector3(0,.21,.03),Mats.rubber())
+	for side in [-1,1]:
+		Geo.cyl(kit,.018,.12,Vector3(side*.31,.049,-.23),Mats.chrome(),Vector3(0,0,90))
+		Geo.box(kit,Vector3(.065,.059,.02),Vector3(side*.31,0,.257),Mats.chrome())
+	for x in [-.414,-.18,.06,.29,.414]:
+		Geo.box(kit,Vector3(.027,.041,.44),Vector3(x,.073,0),Mats.rubber())
+	var torch:=Geo.node(kit,Vector3(-.30,.105,0))
+	Geo.cyl(torch,.032,.22,Vector3.ZERO,Mats.dark_metal(),Vector3(90,0,0))
+	Geo.cyl(torch,.054,.064,Vector3(0,0,-.113),Mats.dark_metal(),Vector3(90,0,0))
+	Geo.cyl(torch,.045,.009,Vector3(0,0,-.15),Mats.glass(),Vector3(90,0,0))
+	Geo.box(torch,Vector3(.021,.012,.029),Vector3(0,.035,.033),Mats.rubber())
+	for id in ["print","sample"]:
+		var tool:=Geo.node(kit,Vector3(-.07 if id=="print" else .18,.097,0))
+		case_tools[id]=tool
+		if id=="print":
+			Geo.cyl(tool,.014,.15,Vector3.ZERO,Mats.wood(),Vector3(90,0,0))
+			Geo.cyl(tool,.022,.038,Vector3(0,0,-.09),Mats.chrome(),Vector3(90,0,0))
+			for j in 9:
+				var a:=TAU*j/9
+				Geo.cyl(tool,.006,.052,Vector3(.014*cos(a),.014*sin(a),-.13),Mats.rubber(),Vector3(90,0,0))
+		else:
+			Geo.cyl(tool,.022,.16,Vector3.ZERO,Mats.metal_cream(),Vector3(90,0,0))
+			Geo.cyl(tool,.024,.039,Vector3(0,0,-.083),Mats.metal_green(),Vector3(90,0,0))
+	kit_player=prop("case_recorder",at+Vector3(.76,.899,.02),-14,.85)
 	for i in 3:
-		prop("filing_cabinet",Vector3(4.05+i*.61,0,1.0),0)
-	Geo.box(self,Vector3(.50,.21,.54),Vector3(4.05,.89,1.35),Mats.metal_green())
-	for dx in [-.23,.23]:
-		Geo.box(self,Vector3(.016,.040,.34),Vector3(4.05+dx,.83,1.27),Mats.chrome())
-	Geo.box(self,Vector3(.18,.024,.044),Vector3(4.05,.91,1.635),Mats.dark_metal())
+		prop("tin_box",at+Vector3(-.87,.90+i*.055,-.03),i*3,.37)
+	var rack:=Vector3(3.60,1.91,-3.99)
+	Geo.box(self,Vector3(2.07,1.28,.074),rack,Mats.wood())
+	for i in 4:
+		var x:float= rack.x-.69+i*.45
+		Geo.box(self,Vector3(.029,.78,.045),Vector3(x,1.95,rack.z+.08),Mats.dark_metal())
+		for y in [1.73,2.12]:
+			Geo.box(self,Vector3(.12,.026,.13),Vector3(x,y,rack.z+.12),Mats.chrome())
+	Geo.sign_plate(self,"FIELD EQUIPMENT",rack+Vector3(0,.49,.055),0,1.24,.15)
+	prop("field_case",Vector3(3.36,.02,-3.64),-5,.84)
+	prop("shelf_binders",Vector3(5.05,0,-3.63),-12)
+	target("kit","Equipment counter",at+Vector3(0,1.04,0),Vector3(2.2,.72,.76),0)
+	lamp(Vector3(3.38,2.70,-1.93),true,3.6)
+	work_light(Vector3(3.40,2.59,-1.98),at+Vector3.UP*.96,Color("#ffdda1"),1.45,46)
+
+func filing_wall(attempts: Array) -> void:
+	for i in 3:
+		var at:=Vector3(-4.80+i*.64,0,-3.55)
+		prop("filing_cabinet",at)
+		Geo.collider(self,Vector3(.56,1.20,.59),at+Vector3.UP*.60)
+		for j in 3:
+			Geo.sign_plate(self,["A – H","I – P","Q – Z"][j],at+Vector3(0,.32+j*.35,.32),0,.22,.07)
+	var tray:=Vector3(-3.52,.83,-3.09)
+	Geo.box(self,Vector3(.48,.033,.57),tray,Mats.metal_green())
+	for dx in [-.234,.234]:
+		Geo.box(self,Vector3(.018,.19,.56),tray+Vector3(dx,.085,0),Mats.metal_green())
+		Geo.box(self,Vector3(.015,.028,.52),tray+Vector3(dx,.01,0),Mats.chrome())
+	Geo.box(self,Vector3(.48,.21,.035),tray+Vector3(0,.1,.275),Mats.metal_green())
+	Geo.box(self,Vector3(.18,.025,.052),tray+Vector3(0,.12,.305),Mats.chrome())
 	for i in mini(9,attempts.size()):
-		Geo.box(self,Vector3(.40,.16,.03),Vector3(4.05,1.00,1.2+i*.045),Mats.sheet())
-	target("archive","Case Archive",Vector3(4.9,.95,1.25),Vector3(1.05,1.5,.85),0)
+		Geo.box(self,Vector3(.406,.21,.024),tray+Vector3(0,.133,-.21+i*.047),Mats.sheet())
 	if not attempts.is_empty():
-		var tab:=Vector3(4.05,1.17,1.79)
-		Geo.sign_plate(self,attempts[0].code,tab,0,.42,.095)
-		target("folder","Filed attempt · "+str(attempts[0].code),tab,Vector3(.51,.32,.38),0)
-	Geo.sign_plate(self,"CASE ARCHIVE",Vector3(4.65,1.9,1.05),0,.73,.13)
-	lamp(Vector3(-1.3,3.18,-2.47),true)
-	lamp(Vector3(2.3,2.85,-2.8),true)
-	sound("light_buzz_loop.ogg",Vector3(0,3,-2),-25)
-	sound("rain_loop.ogg",Vector3(-3,2,-4.4),-25)
+		Geo.sign_plate(self,str(attempts[0].code),tray+Vector3(0,.213,.297),0,.37,.075)
+	prop("records_shelf",Vector3(-5.40,0,-1.93),90)
+	Geo.sign_plate(self,"CASE ARCHIVE",Vector3(-4.14,1.75,-3.73),0,1.12,.15)
+	target("archive","Case archive",Vector3(-4.15,.88,-3.27),Vector3(2.02,1.58,.85),0)
+	work_light(Vector3(-3.48,2.79,-2.61),tray,Color("#efd6aa"),1.4,48)
+
+func departure() -> void:
+	var at:=Vector3(5.84,0,.98)
+	var entrance:=Geo.node(self,at)
+	entrance.rotation_degrees.y=-90
+	Geo.box(entrance,Vector3(1.25,2.30,.09),Vector3(0,1.15,0),Mats.dark_metal())
+	Geo.box(entrance,Vector3(1.11,2.19,.08),Vector3(0,1.105,.082),Mats.wood())
+	Geo.box(entrance,Vector3(.38,.47,.026),Vector3(0,1.63,.133),Mats.glass())
+	Geo.box(entrance,Vector3(.155,.028,.065),Vector3(.39,.99,.157),Mats.chrome())
+	Geo.sign_plate(entrance,"DISPATCH",Vector3(0,2.42,.09),0,.82,.16)
+	target("board","Prepare departure",at+Vector3(-.17,1.0,0),Vector3(.32,1.85,1.16),0)
+
+func display_loadout(tool: String, upgraded: bool) -> void:
+	for id: String in case_tools:
+		case_tools[id].position.y=.127 if tool==id else .097
+	kit_player.scale=Vector3.ONE*(.93 if upgraded else .85)

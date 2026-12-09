@@ -103,7 +103,7 @@ func run():
 	var board=get_tree().current_scene.page
 	if not board or not await choose(board,tr("pavilion."+address+".name")):fail("Address missing on board");return
 	await frames(12)
-	if not await choose(board,tr("select.next")) or not await choose(board,tr("select.enter")):fail("Departure failed");return
+	if not await choose(board,tr("select.enter")):fail("Departure failed");return
 	for i in 1800:
 		await frames(1)
 		var current=get_tree().current_scene

@@ -70,6 +70,25 @@ static func player_upgraded() -> bool:
 	return int(load_profile()["equipment"].get("prehravac", 1)) >= 2
 
 
+const DECK_PRICE := 50
+
+static func credits(profile: Dictionary) -> int:
+	return maxi(0, int(profile.xp) - int(profile.get("spent_credits",0)))
+
+static func deck_packed(profile: Dictionary) -> bool:
+	return int(profile.equipment.get("prehravac",1)) >= 2 and profile.get("pack_deck",true)
+
+static func purchase_deck() -> bool:
+	var profile := load_profile()
+	if int(profile.equipment.get("prehravac",1)) >= 2:
+		return true
+	if credits(profile) < DECK_PRICE:
+		return false
+	profile.spent_credits = int(profile.get("spent_credits",0)) + DECK_PRICE
+	profile.equipment.prehravac = 2
+	profile.pack_deck = true
+	return save_profile(profile)
+
 ## Odměna za odevzdaný protokol. Počítá se jednou při odevzdání a ukládá se k pokusu.
 static func compute(result: Dictionary, file, code: String) -> Dictionary:
 	var p := load_profile()

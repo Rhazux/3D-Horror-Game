@@ -89,6 +89,11 @@ func build_async(progress: Callable, _preview: bool = false) -> void:
 		if key in lights:
 			var fixture:CeilingLight=lights[key]
 			if not fixture.broken:fixture.power_on()
+	# Keep room boundaries for occlusion. Preserve the local texture projection
+	# and all scripted branches, including leaf doors, drawers and evidence.
+	if not "--no-batch" in OS.get_cmdline_user_args():
+		batch_stats = StaticBatcher.instance_repeats(self, func(point: Vector3) -> int:
+			return _room_at(point.x,point.z))
 	progress.call(1.0,"Nemocnice sv. Anny")
 
 

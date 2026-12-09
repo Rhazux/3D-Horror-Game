@@ -5,6 +5,11 @@ var world := Office.new()
 var player := Player.new()
 var hud := CanvasLayer.new()
 var hint := Label.new()
+const DispatchBoard = preload("res://scripts/cases/field_dispatch_board.gd")
+var surface := SubViewport.new()
+var travel: Tween
+var board: CaseMenu
+var desk_page := CaseMenu.new()
 var page: Control
 var camera := Camera3D.new()
 var focus_text := ""
@@ -37,6 +42,11 @@ func _ready() -> void:
 	add_child(camera)
 	player.cam.make_current()
 	add_child(hud)
+	desk_page.retained = true
+	desk_page.hide()
+	hud.add_child(desk_page)
+	desk_page.closed.connect(close_page)
+	desk_page.equipment_changed.connect(update_equipment)
 	hud.add_child(hint)
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	hint.offset_top = -100
@@ -46,9 +56,74 @@ func _ready() -> void:
 	hint.add_theme_font_size_override("font_size",22)
 	update_hint("")
 	GameState.set_fade(0)
+	surface.size = Vector2i(1600,900)
+	surface.disable_3d = true
+	surface.gui_disable_input = false
+	surface.render_target_update_mode = SubViewport.UPDATE_ONCE
+	add_child(surface)
+	install_board()
+	world.set_board_texture(surface.get_texture())
+	get_viewport().size_changed.connect(refit_board)
+	CaseMenu.issued_tool = str(Career.load_profile().get("issued_tool",""))
+	update_equipment()
 	if CaseMenu.open_new_on_menu:
 		CaseMenu.open_new_on_menu = false
 		open_station.call_deferred("board")
+
+func install_board() -> void:
+	if is_instance_valid(board):
+		surface.remove_child(board)
+		board.queue_free()
+	board = DispatchBoard.new()
+	board.retained = true
+	surface.add_child(board)
+	board.closed.connect(close_page)
+
+func update_equipment() -> void:
+	var profile := Career.load_profile()
+	world.display_loadout(CaseMenu.issued_tool, Career.deck_packed(profile))
+	board.show_maps()
+
+func board_pose() -> Transform3D:
+	var screen := get_viewport().get_visible_rect().size
+	var half_height := maxf(world.BOARD_SIZE.y, world.BOARD_SIZE.x * screen.y / screen.x) * .5
+	var distance := 1.10 * half_height / tan(deg_to_rad(camera.fov) * .5)
+	return Transform3D(Basis.IDENTITY, world.BOARD_CENTER + Vector3.BACK * distance)
+
+func refit_board() -> void:
+	if is_instance_valid(board) and page == board:
+		if travel: travel.kill()
+		camera.global_transform = board_pose()
+		board.refresh_surface()
+
+func _input(event: InputEvent) -> void:
+	if not is_instance_valid(board) or page != board:
+		return
+	if event.is_action_pressed("planning_board") or event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		close_page()
+		return
+	if event.is_action_pressed("journal"):
+		get_viewport().set_input_as_handled()
+		switch_station("practice")
+		return
+	if event is InputEventMouse:
+		var origin := camera.project_ray_origin(event.position)
+		var direction := camera.project_ray_normal(event.position)
+		var hit: Variant = Plane(Vector3.BACK,world.BOARD_CENTER.z).intersects_ray(origin,direction)
+		if hit == null: return
+		var point: Vector3 = hit - world.BOARD_CENTER
+		var uv := Vector2(.5+point.x/world.BOARD_SIZE.x,.5-point.y/world.BOARD_SIZE.y)
+		var mapped := event.duplicate() as InputEventMouse
+		mapped.position = uv * Vector2(surface.size)
+		mapped.global_position = mapped.position
+		surface.push_input(mapped,true)
+		board.refresh_surface()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventKey or event is InputEventJoypadButton:
+		surface.push_input(event,true)
+		board.refresh_surface()
+		get_viewport().set_input_as_handled()
 
 func update_hint(label: String) -> void:
 	focus_text = label
@@ -91,9 +166,11 @@ func enable_desk() -> void:
 	hint.hide()
 
 func close_page() -> void:
-	if is_instance_valid(page):
+	if travel: travel.kill()
+	if is_instance_valid(page) and page != board:
 		page.hide()
-		page.queue_free()
+		if page != desk_page:
+			page.queue_free()
 	page = null
 	player.set_controls(true)
 	player.look_enabled = true
@@ -106,20 +183,36 @@ func open_station(id: String) -> void:
 	if is_instance_valid(page):
 		return
 	enable_desk()
-	if id in ["board","archive","folder","kit"]:
-		var menu := CaseMenu.new()
-		page = menu
-		hud.add_child(menu)
-		menu.closed.connect(func():
-			page = null
-			close_page())
-		if id == "board":
-			camera.global_transform = world.board_camera
-			camera.make_current()
-			menu.show_maps()
-		elif id=="kit":
-			menu.show_kit()
+	if id == "board":
+		if board.current_large != GameState.text_large:
+			install_board()
+		page = board
+		camera.fov = player.cam.fov
+		camera.global_transform = player.cam.global_transform
+		camera.make_current()
+		var end := board_pose()
+		if GameState.calm_motion:
+			camera.global_transform = end
 		else:
+			travel = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			var via := end
+			via.origin = Vector3(0,2.14,maxf(end.origin.z + .55, minf(camera.position.z,1.3)))
+			travel.tween_property(camera,"global_transform",via,.15)
+			travel.tween_property(camera,"global_transform",end,.17)
+		board.open_board()
+		return
+	if id in ["archive","folder","kit","practice"]:
+		var menu := desk_page
+		page = menu
+		menu.show()
+		if id=="kit":
+			GameState.play_3d("latch_press", Vector3(3.44,1,-1.45),-19)
+			menu.show_kit()
+		elif id=="practice":
+			GameState.play_3d("paper",Vector3(-3.48,1,-.58),-18)
+			menu.show_handbook()
+		else:
+			GameState.play_3d("drawer_slide",Vector3(-4.15,1,-3.27),-19)
 			menu.show_archive()
 		return
 	var panel := PanelContainer.new()
@@ -138,15 +231,7 @@ func open_station(id: String) -> void:
 	panel.add_child(column)
 	if id == "settings":
 		column.add_child(SettingsPanel.new())
-	elif id == "practice":
-		column.add_child(UITheme.title_label(tr("office.manual"),36))
-		var instructions := Label.new()
-		# Wrap at the reading column width before measuring and centring the panel.
-		instructions.custom_minimum_size.x = column.custom_minimum_size.x
-		instructions.size.x = column.custom_minimum_size.x
-		instructions.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		instructions.text = tr("office.manual.body")
-		column.add_child(instructions)
+
 	else:
 		column.add_child(UITheme.title_label(tr("office.title"),36))
 		if File.has_save():

@@ -45,6 +45,7 @@ const Brief := preload("res://scripts/cases/case_brief.gd")
 
 func _ready() -> void:
 	_t_scene = Time.get_ticks_msec()
+	GameState.request_door_sounds()
 	GameState.reset_run()
 	get_tree().paused = false
 	loading = LoadingScreen.new()
@@ -115,7 +116,9 @@ func _ready() -> void:
 	player = Player.new()
 	player.name = "Player"
 	add_child(player)
-	if save.is_empty():file.held_tool=CaseMenu.issued_tool
+	if save.is_empty():
+		file.held_tool=CaseMenu.issued_tool
+		file.packed_deck=Career.deck_packed(Career.load_profile())
 	_equip(file.held_tool)
 	var tf: Transform3D = level.spawn
 	var matching_layout:bool = not level is OriginalHospital or file.map_revision=="hospital-original"
@@ -169,6 +172,7 @@ func _ready() -> void:
 	_ambience.setup(level, player)
 	loading.set_progress(0.97, "Hotovo")
 	await _prewarm()
+	GameState.finish_door_sounds()
 	loading.set_progress(1.0, "Hotovo")
 	await get_tree().create_timer(0.3).timeout
 	loading.finish()
@@ -407,7 +411,7 @@ func _exit_point() -> void:
 	cl.add_child(_result)
 	_result.action.connect(_on_result_action)
 	_player_ui = CasePlayer.new()
-	_player_ui.setup(file, Career.player_upgraded())
+	_player_ui.setup(file, file.packed_deck)
 	cl.add_child(_player_ui)
 	_player_ui.closed.connect(_resume)
 	_intro = CaseIntro.new()

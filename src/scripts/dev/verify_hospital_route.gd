@@ -92,7 +92,6 @@ func run():
 	await frames(24)
 	await shot("board")
 	await frames(30)
-	if not await choose(board,TranslationServer.translate("select.next")):fail("Difficulty unavailable");return
 	await frames(16)
 	if not await choose(board,TranslationServer.translate("select.enter")):fail("Departure unavailable");return
 	for i in 1800:

@@ -58,7 +58,7 @@ func open(f) -> void:
 	var b := P.button(tr("brief.take"), 26, true)
 	b.pressed.connect(_take)
 	row.add_child(b)
-	row.add_child(P.lbl(tr("brief.reopen"), 19, P.INK_SOFT, "italic"))
+	row.add_child(P.lbl(tr("brief.reopen").format({"key":Brief.key_name("journal")}), 19, P.INK_SOFT, "italic"))
 	v.add_child(row)
 	show()
 	_locked = true

@@ -53,12 +53,12 @@ func check_route(id:String, difficulty:int, night:bool) -> String:
 	if night:
 		var sw=game.circuit
 		sw.interact(game.player)
-		if not file.instrument_power or sw.lamps[0].visible:return "instrument branch"
+		if not file.instrument_power or sw.lamps[0].visible or sw.work_lights.is_empty() or not sw.work_lights[0].visible:return "instrument branch"
 		var disk=load("res://scripts/cases/case_file.gd")
 		var restored=disk.from_dict(disk.load_save())
 		if not restored.instrument_power or restored.c.field_mode!="night":return "resume"
 		sw.interact(game.player)
-		if file.instrument_power or not sw.lamps[0].visible:return "aisle branch"
+		if file.instrument_power or not sw.lamps[0].visible or sw.work_lights[0].visible:return "aisle branch"
 	var code=file.c.code
 	var entry=file.run_id
 	game.request_exit()

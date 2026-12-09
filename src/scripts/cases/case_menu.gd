@@ -25,6 +25,7 @@ signal equipment_changed
 signal closed
 
 var _level := 0
+var handbook_shell: SubViewportContainer
 var _root := Control.new()
 var _left := VBoxContainer.new()
 var _right := VBoxContainer.new()
@@ -146,6 +147,12 @@ func _ready() -> void:
 func _fit() -> void:
 	var vp := get_viewport_rect().size
 	var s := minf(vp.x / DESIGN.x, vp.y / (DESIGN.y + 30)) * 0.97
+	if is_instance_valid(handbook_shell) and handbook_shell.visible:
+		var frame: Vector2 = handbook_shell.FRAME
+		var fit := minf(vp.x/frame.x,vp.y/frame.y)
+		handbook_shell.set_resolution(Vector2i(frame*fit))
+		handbook_shell.position = (vp-handbook_shell.size)*.5
+		s = fit * 1.063
 	_root.scale = Vector2(s, s)
 	_root.position = (vp - DESIGN * s) * 0.5
 
@@ -163,6 +170,9 @@ func _close() -> void:
 
 
 func _clear() -> void:
+	if is_instance_valid(handbook_shell) and handbook_shell.visible:
+		handbook_shell.hide()
+		_fit()
 	for box: VBoxContainer in [_left, _right]:
 		for ch in box.get_children():
 			box.remove_child(ch)
@@ -606,12 +616,18 @@ static var last_method := 0
 func show_handbook() -> void:
 	_language_page = show_handbook
 	_clear()
-	_left.add_child(_heading("Investigation book",48))
+	if not is_instance_valid(handbook_shell):
+		handbook_shell = preload("res://scripts/cases/field_terminal_shell.gd").new()
+		add_child(handbook_shell)
+		move_child(handbook_shell,_root.get_index())
+	handbook_shell.show()
+	_fit()
+	_left.add_child(_heading("Field computer · handbook",48))
 	var chapters := ["Field methods","Working with traces","Making an accusation"]
 	var contents := [
 		"Start with the duty report. Look for an identifiable room, work surface or witness position. Read both sides of the record and compare the time with another source.",
-		"Use a sterile swab on a blood stain and the brush on a fingerprint. At the laboratory compare the sealed sample with a reference. A fingerprint establishes contact. A dated issue record can establish when the person had access.",
-		"Open the suspect’s page, pin the records you rely on and write your reason. At the exit select your answers and attach records that support each one. The archive keeps your report and explains the result."]
+		"Use a sterile swab on a blood stain and the brush on a fingerprint. Open Laboratory in your field computer. Prepare the trace and compare it with a reference card you have collected. A fingerprint establishes contact. A dated issue record can establish when the person had access.",
+		"Open the suspect’s page, pin the records you rely on and write your reason. Open Final Report in your field computer, choose your answers and attach records that support each one. Take the report to the building exit and select Submit and leave. The archive keeps your report and explains the result."]
 	for i in chapters.size():
 		var item := _ink_button(chapters[i],26)
 		item.pressed.connect(func(): last_method=i; show_handbook())

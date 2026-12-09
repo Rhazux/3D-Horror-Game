@@ -37,6 +37,7 @@ var map_revision := ""
 var instrument_power := false
 var held_tool := ""
 var packed_deck := false
+var terminal_view := {}
 var pin_drafts: Dictionary = {}
 var player_pos := Vector3.ZERO
 var player_yaw := 0.0
@@ -386,6 +387,7 @@ func unlink(i: int) -> void:
 func hint(level: int) -> String:
 	hints_used += 1
 	var need := _next_need()
+	if need.has("portable"): return need.q
 	var e: Dictionary = need.get("e", {})
 	# varianta s vlastními stupni nápovědy (otázka → oblast → konkrétní dvojice),
 	# jakmile má hráč základní podklady (soupis, ohledání, poslední záznam oběti)
@@ -413,24 +415,19 @@ func hint(level: int) -> String:
 
 ## Nápověda nového spisu vychází jen z toho, co hráč už má (a co mu do rozhodnutí chybí).
 func _next_need_new() -> Dictionary:
-	if not has("soupis"):
-		return {"q": tr("hint.roster"), "e": ev("soupis")}
-	for id: String in c.get("decisive_ids", []):
-		if not has(id):
-			var e: Dictionary = ev(id)
-			var q := tr("hint.exclude")
-			if e["kind"] in ["sample", "print"]:
-				q = tr("hint.trace")
-			elif e.has("recording"):
-				q = tr("hint.footage")
-			return {"q": q, "e": e}
+	if display_evidence().filter(func(record:Dictionary):return record.kind != "intro").is_empty():
+		return {"q":preload("res://scripts/cases/case_brief.gd").view(c).first_task,"portable":true}
+	if not unread.is_empty():
+		return {"q":"Open Evidence and read the newly collected record on both sides.","portable":true}
 	for e: Dictionary in found_evidence():
 		if e["kind"] in ["sample", "print"] and not processed.has(e["id"]):
-			return {"q": tr("hint.tray"), "e": ev("terminal")}
+			return {"q": "Open Laboratory in your field computer and prepare the collected trace.", "portable": true}
 	for e: Dictionary in found_evidence():
 		if e["kind"] in ["sample", "print"] and not lab_results.any(func(r: Dictionary) -> bool: return r["trace"] == e["id"]):
-			return {"q": tr("hint.match"), "e": ev("terminal")}
-	return {"q": tr("hint.last")}
+			return {"q": "In Laboratory, select a prepared trace and a reference card you have collected.", "portable": true}
+	if draft_filled() < dims().size():
+		return {"q":"Review your timeline and the people named in your records. When you have an account, choose your answers in Final Report and attach the records that establish them.","portable":true}
+	return {"q":"Review the attachments in Final Report, then return to the building exit to submit.","portable":true}
 
 
 func _kind_name(k: String) -> String:
@@ -463,7 +460,7 @@ func _next_need() -> Dictionary:
 			return {"q": tr("s.ui.h5"), "pair": p}
 	for e: Dictionary in found_evidence():
 		if e["kind"] == "sample" and not analysed.has(e["id"]):
-			return {"q": tr("s.ui.h6"), "e": ev("terminal")}
+			return {"q": "Open Laboratory in your field computer to examine the sealed sample.", "portable": true}
 	return {"q": tr("s.ui.h7")}
 
 
@@ -977,7 +974,7 @@ func to_dict() -> Dictionary:
 	return {"schema": SCHEMA, "case": c, "found": found, "found_info": found_info, "unread": unread, "analysed": analysed,
 		"lab_log": lab_log, "heard": heard, "asked": asked, "links": links, "notes": notes, "hints_used": hints_used,
 		"attempts": attempts, "solved": solved, "played_events": played_events, "opened_doors": opened_doors, "door_open": door_open,
-		"map_revision": map_revision, "held_tool":held_tool, "packed_deck":packed_deck, "pin_drafts":pin_drafts, "instrument_power": instrument_power, "player": [player_pos.x, player_pos.y, player_pos.z, player_yaw], "play_time": play_time, "last_room": last_room, "marks": marks,
+		"map_revision": map_revision, "held_tool":held_tool, "packed_deck":packed_deck, "terminal_view":terminal_view, "pin_drafts":pin_drafts, "instrument_power": instrument_power, "player": [player_pos.x, player_pos.y, player_pos.z, player_yaw], "play_time": play_time, "last_room": last_room, "marks": marks,
 		"draft": draft, "result": result, "run_id": run_id, "pins": pins, "lab_results": lab_results, "processed": processed,
 		"timeline_notes": timeline_notes, "seen": seen, "intro_seen": intro_seen,
 		"inventory": GameState.inventory, "saved_at": Time.get_datetime_string_from_system(false, true)}
@@ -1003,6 +1000,7 @@ static func from_dict(d: Dictionary):
 	var p: Array = d.get("player", [0, 0, 0, 0])
 	f.map_revision = str(d.get("map_revision",""))
 	f.held_tool = str(d.get("held_tool",""))
+	f.terminal_view = d.get("terminal_view",{})
 	f.pin_drafts = d.get("pin_drafts",{})
 	f.packed_deck = bool(d.packed_deck) if d.has("packed_deck") else Career.player_upgraded()
 	f.instrument_power = d.get("instrument_power",false)
@@ -1031,8 +1029,18 @@ static func save_path() -> String:
 
 
 func save() -> void:
-	var fa := FileAccess.open(save_path(), FileAccess.WRITE)
+	var path := ProjectSettings.globalize_path(save_path())
+	var tmp := path + ".tmp"
+	var fa := FileAccess.open(tmp, FileAccess.WRITE)
+	if not fa:
+		push_error("Cannot open case save for writing")
+		return
 	fa.store_string(JSON.stringify(to_dict()))
+	fa.flush()
+	var error := fa.get_error()
+	fa.close()
+	if error != OK or DirAccess.rename_absolute(tmp,path) != OK:
+		push_error("Cannot commit case save")
 
 
 static func has_save() -> bool:

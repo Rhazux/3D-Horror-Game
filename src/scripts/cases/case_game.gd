@@ -30,6 +30,8 @@ var _result: CaseResult
 var _player_ui: CasePlayer
 var _intro: CaseIntro
 var held_model: Node3D
+var return_to_exit := false
+var terminal_save := Timer.new()
 var _pending_scare := ""
 var _ambience: Ambience
 var _last_role := ""
@@ -144,11 +146,17 @@ func _ready() -> void:
 	desk = Desk.new()
 	desk.setup(file)
 	_canvas.add_child(desk)
-	desk.closed.connect(_resume)
+	terminal_save.one_shot = true
+	terminal_save.wait_time = .34
+	terminal_save.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(terminal_save)
+	terminal_save.timeout.connect(_autosave)
+	desk.edited.connect(terminal_save.start)
+	desk.closed.connect(_desk_closed)
 	desk.shelve_requested.connect(_shelve)
 	desk.finished_requested.connect(_finished)
 	desk.player_requested.connect(func(id: String) -> void:
-		desk.close_desk()
+		desk.hide()
 		open_player(id))
 	file.changed.connect(_on_case_changed)
 	_caption = Label.new()
@@ -194,7 +202,7 @@ func _ready() -> void:
 		var old_brief := Brief.view(file.c)
 		hud.show_title(String(old_brief.title).to_upper(), tr("s.hud.entry").format({"level": Brief.Terms.difficulty(file.c.level), "room": old_brief.room_names.R, "code": file.c.code}))
 		GameState.set_objective(old_brief.first_task if int(file.c.level) <= 1 else old_brief.open)
-		GameState.show_message(tr("hud.entrance").format({"room": Brief.Terms.room(file.c, "R")}), 7.0)
+		GameState.show_message(tr("hud.entrance").format({"key":Brief.key_name("journal"),"room": Brief.Terms.room(file.c, "R")}), 7.0)
 		_autosave()
 	else:
 		hud.show_title(String(Brief.view(file.c).title).to_upper(), tr("brief.saved"))
@@ -429,7 +437,7 @@ func _on_intro_taken() -> void:
 	var brief := Brief.view(file.c)
 	hud.show_title(brief.title.to_upper(), tr("brief.enter").format({"pavilion": brief.pav_name, "difficulty": Brief.Terms.difficulty(brief.diff), "code": brief.code}))
 	GameState.set_objective(brief.open)
-	GameState.show_message(tr("brief.task_hud").format({"task": brief.first_task}), 8.0)
+	GameState.show_message(tr("brief.task_hud").format({"task": brief.first_task,"key":Brief.key_name("journal")}), 8.0)
 	_autosave()
 
 
@@ -452,7 +460,8 @@ func request_exit() -> void:
 func _on_exit_choice(act: String) -> void:
 	match act:
 		"edit":
-			desk.open_desk("protocol")
+			return_to_exit = true
+			_open("protocol")
 		"shelve":
 			_shelve()
 		"submit":
@@ -516,9 +525,6 @@ func _on_used(id: String) -> void:
 	var node = level.evidence_nodes[id]
 	match String(e["kind"]):
 		"terminal":
-			if circuit and not circuit.instrument_power:
-				GameState.show_message(tr("mode.no_power").format({"branch":circuit.labels[1]}),6.0)
-				return
 			GameState.play_2d("keypad_beep", -15.0)
 			_open("terminal")
 		"phone":
@@ -569,7 +575,17 @@ func _on_used(id: String) -> void:
 
 func _open(mode: String, focus := "") -> void:
 	_pause_for_ui()
+	hud.hide()
+	if is_instance_valid(held_model): held_model.hide()
 	desk.open_desk(mode, focus)
+
+func _desk_closed() -> void:
+	if return_to_exit:
+		return_to_exit = false
+		_autosave()
+		_exit_dialog.open(file)
+	else:
+		_resume()
 
 
 func _pause_for_ui() -> void:
@@ -580,6 +596,8 @@ func _pause_for_ui() -> void:
 
 
 func _resume() -> void:
+	hud.show()
+	if is_instance_valid(held_model): held_model.show()
 	GameState.reading_case = false
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -635,6 +653,8 @@ func _prewarm() -> void:
 			cam.global_transform = Transform3D(Basis(Vector3.UP, k * PI * 0.5), Vector3(rc.get_center().x, 1.6, rc.get_center().y))
 			await get_tree().process_frame
 	var keep: String = desk._tab
+	var keep_mode: String = desk.mode
+	desk.mode = "journal"
 	for tab: Array in desk.TABS:
 		desk._tab = tab[0]
 		desk.show()
@@ -646,16 +666,14 @@ func _prewarm() -> void:
 		desk._tab = t2
 		desk._redraw()
 		await get_tree().process_frame
-	desk.mode = "journal"
+	desk.mode = keep_mode
 	desk._tab = keep
 	desk.hide()
 	# rozhodnutí u dveří a obrazovka výsledku (písma, styly) – za načítací obrazovkou, nic se neukládá
 	_exit_dialog.open(file)
 	await get_tree().process_frame
 	_exit_dialog.hide()
-	_result.show_result(file.grade(), {"case": file.c, "title": file.c["title"]})
-	await get_tree().process_frame
-	_result.hide()
+	# The actual report is evaluated only when the player confirms submission.
 	cam.queue_free()
 	player.cam.current = true
 
@@ -740,6 +758,7 @@ func _entered(role: String) -> void:
 func _on_case_changed() -> void:
 	if not _ready_done:
 		return
+	if desk.visible: terminal_save.start()
 	hud.case_status(file.found_evidence().size(), file.solved)
 	# první strašidelná situace: když hráč získá obě části rozhodného porovnání
 	var pairs := [["znak", "znaky"], ["veta", "rozdelovnik"], ["karta_vlastnik", "karta_predani"], ["hlaseni", "pas"], ["svedek", "vyhled"], ["alibi1", "alibi2"]]
@@ -772,6 +791,7 @@ func _caption_show(source: String, text: String) -> void:
 func _autosave() -> void:
 	if file == null or player == null or not file.result.is_empty():
 		return   # odevzdaný spis se už neukládá (pozice se po zápisu do archivu maže)
+	if desk and desk.visible: desk.remember()
 	file.map_revision = "hospital-original" if level is OriginalHospital else "pavilion"
 	file.player_pos = player.global_position
 	file.player_yaw = player.rotation.y

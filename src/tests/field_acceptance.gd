@@ -261,10 +261,11 @@ func run():
 		return
 	await search_floor()
 	var f=game.file
-	var terminal=game.level.evidence_nodes.terminal
-	if not await operate(terminal,terminal.position+Vector3.UP*.99):problem("terminal");return
-	if not game.desk.visible:problem("terminal power or focus");return
-	await button(game.desk,tr("report.lab"))
+	await key("journal")
+	await frames(24)
+	if not game.desk.visible:problem("portable field computer");return
+	var navigation: Control = game.desk._crt_tabs if game.desk.mode == "terminal" else game.desk._tabbar
+	if not await button(navigation,tr("report.lab")):problem("portable Laboratory");return
 	for e in f.display_evidence():
 		if e.kind not in ["sample","print"]:continue
 		if game.desk._trace!=e.id and not await button(game.desk,str(e.code)):problem("trace selection");return

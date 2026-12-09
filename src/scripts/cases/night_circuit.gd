@@ -1,14 +1,15 @@
 extends StaticBody3D
 signal switched(on_instrument: bool)
 const CIRCUITS := {
-	"prijem": ["Ward A guide lamps", "Exchange and terminal"],
-	"hudba": ["Chapel aisle lamps", "Vestry terminal"],
-	"zasobovani": ["Sorting floor lamps", "Dispatch terminal"],
-	"provoz": ["Auditorium aisle lamps", "Projection terminal"]
+	"prijem": ["Ward A guide lamps", "Ward work lights"],
+	"hudba": ["Chapel aisle lamps", "Vestry work lights"],
+	"zasobovani": ["Sorting floor lamps", "Dispatch work lights"],
+	"provoz": ["Auditorium aisle lamps", "Projection work lights"]
 }
 var labels: Array
 var instrument_power := false
 var lamps: Array[OmniLight3D] = []
+var work_lights: Array[OmniLight3D] = []
 var status := Label3D.new()
 var handle := Node3D.new()
 
@@ -47,12 +48,22 @@ func install(level: CaseLevel, saved: bool) -> void:
 			place = level.public_hall.to_global(Vector3(.85,3.05,7.8+fraction*18.0))
 		Geo.box(level,Vector3(.42,.09,.19),place+Vector3.UP*.10,Mats.metal_green())
 		lamps.append(Geo.omni(level,place,Color("#d7ca9b"),1.8,6,false))
+	# Mount the work fittings over real work surfaces on this generated plan.
+	for role: String in ["O","L"]:
+		var surfaces: Array = level._surfaces.get(role,[])
+		if surfaces.is_empty(): continue
+		var point: Vector3 = surfaces[0].pos
+		point.y = 2.67
+		Geo.box(level,Vector3(.58,.065,.18),point+Vector3.UP*.055,Mats.metal_white())
+		Geo.box(level,Vector3(.52,.025,.13),point,Mats.metal_white())
+		work_lights.append(Geo.omni(level,point-Vector3.UP*.07,Color("#ffe6c1"),2.4,6,false))
 	apply_power(saved)
 
 func apply_power(value: bool) -> void:
 	instrument_power = value
 	for lamp in lamps:
 		lamp.visible = not value
+	for lamp in work_lights: lamp.visible = value
 	handle.rotation.z = -.55 if value else .55
 	status.text = "TEMPORARY SUPPLY\n" + str(labels[int(value)])
 

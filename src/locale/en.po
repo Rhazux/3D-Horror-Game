@@ -440,7 +440,7 @@ msgid "brief.take"
 msgstr "Take Case File"
 
 msgid "brief.reopen"
-msgstr "Press J to reopen the file and duty register."
+msgstr "Press {key} for your field computer and duty register."
 
 msgid "brief.saved"
 msgstr "Resuming your investigation"
@@ -449,7 +449,7 @@ msgid "brief.enter"
 msgstr "{pavilion} · {difficulty} · Case {code}"
 
 msgid "brief.task_hud"
-msgstr "Press J to open your case file. {task}"
+msgstr "Press {key} for your field computer. {task}"
 
 msgid "brief.relationship.0"
 msgstr "The two had argued that week over the duty rota."
@@ -1334,16 +1334,16 @@ msgid "phone.connected"
 msgstr "Connected to the witness archive."
 
 msgid "trace.lifted"
-msgstr "Fingerprint {code} lifted from {object}. Location: {place}. Process it in the laboratory, then compare it with the cards you have collected."
+msgstr "Fingerprint {code} lifted from {object}. Location: {place}. Open Laboratory in your field computer to prepare it, then compare it with the cards you have collected."
 
 msgid "trace.taken"
-msgstr "Sample {code} collected at {place}. Process it in the laboratory."
+msgstr "Sample {code} collected at {place}. Open Laboratory in your field computer to prepare it."
 
 msgid "trace.already"
 msgstr "You have already collected this sample."
 
 msgid "phone.workstation"
-msgstr "Medical Engineering · Laboratory Workstation LS-3"
+msgstr "Field Investigations · Portable Workstation LS-3"
 
 msgid "phone.interviews"
 msgstr "Interviews"
@@ -2110,7 +2110,7 @@ msgid "journal.found_at"
 msgstr "Found at: "
 
 msgid "journal.raw_trace"
-msgstr "Collected · Take the trace to the laboratory terminal for processing."
+msgstr "Collected · Open Laboratory in your field computer to prepare this trace."
 
 msgid "journal.processed_trace"
 msgstr "Processed · Readable markers: %s"
@@ -2209,10 +2209,10 @@ msgid "caption.room_bell"
 msgstr "Present day · Bell in the {room}"
 
 msgid "sample.sealed"
-msgstr "Sample {code} sealed and labelled. Collected in the {room}. Compare it at the laboratory terminal."
+msgstr "Sample {code} sealed and labelled. Collected in the {room}. Open Laboratory in your field computer to compare it."
 
 msgid "hud.entrance"
-msgstr "The entrance hall sign points to the {room}. Press J to open your journal."
+msgstr "The entrance hall sign points to the {room}. Press {key} for your field computer."
 
 msgid "timeline.discovery"
 msgstr "Discovery of the victim"
@@ -2287,7 +2287,7 @@ msgid "hint.link"
 msgstr "Which two records refer to the same interval or the same identifying mark?"
 
 msgid "hint.ready"
-msgstr "You have the records you need. Draft your report at the terminal and attach evidence from independent sources."
+msgstr "You have the records you need. Draft your report in Final Report and attach evidence from independent sources."
 
 msgid "hint.find"
 msgstr "Look here: {place}. Look for {kind}."
@@ -4406,10 +4406,10 @@ msgid "mode.cold"
 msgstr "Cold Case"
 
 msgid "mode.cold.description"
-msgstr "Investigate at your own pace. The field terminal has a dedicated supply."
+msgstr "Investigate at your own pace. The field computer runs on its own battery."
 
 msgid "mode.night.description"
-msgstr "A portable selector at the entrance shares one supply between route lighting and the field terminal."
+msgstr "A portable selector at the entrance shares one supply between route lighting and work lights. Your field computer runs on its own battery."
 
 msgid "mode.no_power"
 msgstr "No supply. At the entrance, switch the selector to {branch}."

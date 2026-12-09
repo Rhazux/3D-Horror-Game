@@ -84,3 +84,9 @@ static func view(c: Dictionary) -> Dictionary:
 	result.layout_name = message("plan." + String(c.layout))
 	result.family_title = message("select.new")
 	return result
+
+static func key_name(action: String) -> String:
+	for event in InputMap.action_get_events(action):
+		if event is InputEventKey:
+			return event.as_text_physical_keycode() if event.physical_keycode else event.as_text_keycode()
+	return action

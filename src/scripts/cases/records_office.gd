@@ -161,10 +161,7 @@ func update_hint(label: String) -> void:
 			hint.text += "   ·   " + tr("menu.continue")
 
 func key_for(action: String) -> String:
-	for event in InputMap.action_get_events(action):
-		if event is InputEventKey:
-			return event.as_text_physical_keycode() if event.physical_keycode != 0 else event.as_text_keycode()
-	return action
+	return preload("res://scripts/cases/case_brief.gd").key_name(action)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not player.is_inside_tree() or (event is InputEventKey and event.echo):

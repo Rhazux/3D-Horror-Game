@@ -25,10 +25,8 @@ func configure(e: Dictionary) -> void:
 func _ready() -> void:
 	match kind:
 		"terminal":
-			Props.spawn(self, "case_terminal", Vector3.ZERO, 0, false)
-			_print("terminal", Vector2(0.284, 0.171), Vector3(-0.11, 1.062, 0.110), false, true)
-			Geo.collider(self, Vector3(0.69, 0.875, 0.49), Vector3(0, 0.4375, 0))
-			_hit(Vector3(0.73, 0.49, 0.52), Vector3(0, 0.97, 0))
+			# Keep the layout reservation and evidence ID for deterministic older files.
+			collision_layer = 0
 		"phone":
 			# nástěnný služební telefon se seznamem linek
 			Geo.box(self, Vector3(0.2, 0.28, 0.08), Vector3(0, 0, 0.04), Mats.solid(Color(0.52, 0.5, 0.42), 0.5))

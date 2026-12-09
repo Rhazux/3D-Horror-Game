@@ -3,6 +3,7 @@ extends Control
 ## stránky, záložky. Laboratorní terminál má vlastní obrazovku s fosforovým písmem.
 ## Pauzu a myš spravuje řadič scény (case_game.gd).
 
+signal edited
 signal closed
 signal shelve_requested
 signal finished_requested(action: String)
@@ -52,6 +53,10 @@ var _opened := false      # karta důkazu otevřená hráčem (teprve to ji ozna
 var _back_person := ""    # návrat z originálu podkladu ke stejné osobě (filtr i poloha seznamu zůstanou)
 var _escroll := 0         # poloha v mřížce důkazů
 
+var carrier := Control.new()
+var shell := preload("res://scripts/cases/field_terminal_shell.gd").new()
+var motion: Tween
+var stowing := false
 var _root := Control.new()
 var _book := Control.new()
 var _left := VBoxContainer.new()
@@ -88,6 +93,14 @@ func _notification(what: int) -> void:
 
 func setup(case_file) -> void:
 	f = case_file
+	var view: Dictionary = f.terminal_view
+	_tab = view.get("tab","spis")
+	mode = "terminal" if _tab in ["lab","zaver"] else "journal"
+	_sel = view.get("selected","")
+	_opened = f.has(_sel) and view.get("opened",false)
+	_flip = view.get("reverse",false)
+	_trace = view.get("trace","")
+	_person = view.get("person","")
 	f.changed.connect(func() -> void: _dirty = true)
 
 
@@ -115,13 +128,16 @@ func _ready() -> void:
 	_f_mono = load(F + "LiberationMono-Regular.ttf")
 	theme = _paper_theme()
 	var shade := ColorRect.new()
-	shade.color = Color(0.0, 0.0, 0.0, 0.78)
+	shade.color = Color(0.0, 0.0, 0.0, 0.44)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
 	_root.size = DESIGN
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_root)
+	carrier.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(carrier)
+	carrier.add_child(shell)
+	carrier.add_child(_root)
 	_build_book()
 	_build_crt()
 	resized.connect(_fit)
@@ -130,9 +146,11 @@ func _ready() -> void:
 
 func _fit() -> void:
 	var vp := get_viewport_rect().size
-	var s := minf(vp.x / DESIGN.x, vp.y / DESIGN.y) * 0.98
+	var s := minf(vp.x / shell.FRAME.x, vp.y / shell.FRAME.y)
 	_root.scale = Vector2(s, s)
 	_root.position = (vp - DESIGN * s) * 0.5
+	shell.set_resolution(Vector2i(shell.FRAME*s))
+	shell.position = (vp-shell.size)*.5
 
 
 # ------------------------------------------------------------ kostra deníku
@@ -250,47 +268,61 @@ func _build_crt() -> void:
 
 # ------------------------------------------------------------ otevření a zavření
 func open_desk(m: String, focus := "") -> void:
-	var had_message := _status_text != "" or _hint_text != ""
-	var protocol := m == "protocol"
-	if protocol:
-		m = "terminal"
-	mode = m
-	_status_text = ""
-	_hint_text = ""
-	_hint_level = 0
-	match m:
-		"terminal":
-			_tab = "zaver" if protocol or not _has_unanalysed() else "lab"
-		"phone":
-			_tab = "vyslech"
-		_:
-			if focus != "":
-				_tab = "dukazy"
-			elif _tab in ["lab", "zaver", "vyslech"]:
-				_tab = "spis"
-	if focus != "":
-		if _sel != focus or not _opened:
-			_flip = false
+	var opening := not visible
+	if motion: motion.kill()
+	stowing = false
+	if m == "protocol":
+		mode = "terminal"
+		_tab = "zaver"
+	elif m == "terminal":
+		mode = "terminal"
+		_tab = "lab"
+	elif m == "phone":
+		mode = "phone"
+		_tab = "vyslech"
+	elif focus != "":
+		mode = "journal"
+		_tab = "dukazy"
+		if _sel != focus or not _opened: _flip = false
 		_sel = focus
 		_opened = true
 	show()
-	GameState.play_2d("paper", -8.0, 0.9)
-	if _tab != "dukazy" or _dirty or had_message or _drawn_page != _page_key():
+	if _dirty or _drawn_page != _page_key():
 		_redraw()
+	if opening:
+		GameState.play_2d("paper", -12.0, 0.9)
+		carrier.position.y = size.y*.80 if not GameState.calm_motion else 0.0
+		motion = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		motion.tween_property(carrier,"position:y",0.0,.29 if not GameState.calm_motion else .01).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+func stow() -> void:
+	if stowing: return
+	stowing = true
+	if motion: motion.kill()
+	motion = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	motion.tween_property(carrier,"position:y",size.y,.22 if not GameState.calm_motion else .01).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	motion.tween_callback(close_desk)
 
 func _page_key() -> Array:
 	return [mode, _tab, _sel, _opened, _flip, _filter, _back_person, TranslationServer.get_locale(), GameState.text_large]
 
 
+func remember() -> void:
+	f.terminal_view.merge({"tab":_tab,"selected":_sel,"opened":_opened,"reverse":_flip,"trace":_trace,"person":_person},true)
+
 func close_desk() -> void:
+	remember()
+	stowing = false
 	hide()
 	closed.emit()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or event.is_action_pressed("journal")):
+		var focus := get_viewport().gui_get_focus_owner()
+		if event.is_action_pressed("journal") and (focus is LineEdit or focus is TextEdit): return
 		get_viewport().set_input_as_handled()
-		close_desk()
+		stow()
 
 
 func _process(_d: float) -> void:
@@ -329,7 +361,7 @@ func _redraw() -> void:
 	_book.visible = not terminal
 	_crt.visible = terminal
 	if terminal:
-		_drawn_page = []
+		_drawn_page = _page_key()
 		_draw_crt()
 		return
 	if _tab == "dukazy" and _opened and f.has(_sel):
@@ -343,12 +375,19 @@ func _redraw() -> void:
 			if t[0] == "vyslech" and not tabs_key[1]:
 				continue
 			_tabbar.add_child(_tab_button(t[0], tr("journal.tab." + String(t[0]))))
+		for entry: Array in [["lab",tr("report.lab")],["zaver","Final Report"],["help","Field Guide"]]:
+			_tabbar.add_child(_tab_button(entry[0],entry[1]))
 	_drawn_page = _page_key()
 	_measure_phase("tabs")
 	_clear(_left)
 	_clear(_right)
 	_measure_phase("remove_previous_page")
 	match _tab:
+		"help":
+			_left.add_child(_heading("Field Guide",48))
+			_left.add_child(_typed(FIELD_GUIDE,22))
+			_right.add_child(_heading("First lead",34))
+			_right.add_child(_hand(Brief.view(f.c).first_task,27,INK_BLUE))
 		"spis": _page_spis()
 		"podezreli": _page_suspects()
 		"dukazy": _page_evidence()
@@ -362,7 +401,7 @@ func _redraw() -> void:
 func _tab_button(id: String, text: String) -> Control:
 	var b := Button.new()
 	var active := _tab == id
-	var col: Color = TAB_COLORS[id]
+	var col: Color = TAB_COLORS.get(id,Color("#3c6567"))
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = col if active else col.darkened(0.35)
 	sb.corner_radius_top_right = 10
@@ -390,6 +429,7 @@ func _tab_button(id: String, text: String) -> Control:
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_pressed_color", Color.WHITE)
 	b.pressed.connect(func() -> void:
+		mode = "terminal" if id in ["lab","zaver"] else "journal"
 		_tab = id
 		_status_text = ""
 		GameState.play_2d("paper", -12.0, randf_range(0.95, 1.1))
@@ -398,6 +438,7 @@ func _tab_button(id: String, text: String) -> Control:
 
 
 # ------------------------------------------------------------ stránka SPIS
+const FIELD_GUIDE := "Read the case and visit the place named in the opening lead. Inspect documents on both sides. Take a swab or lift a print at the scene. In Laboratory, prepare the trace and compare it with a reference card you have found. Use Suspects and Timeline to check your account. Choose your answers in Final Report and attach the records that support them. At the building exit, select Submit and leave."
 func _page_spis() -> void:
 	var c: Dictionary = Brief.view(f.c)
 	var top := HBoxContainer.new()
@@ -430,9 +471,10 @@ func _page_spis() -> void:
 	_right.add_child(_heading(tr("journal.question"), 34))
 	_right.add_child(_hand(c["open"], 34, INK_BLUE))
 	_right.add_child(_para(c["reason"], 21, INK))
-	if int(c["level"]) <= 1 and f.found.size() < 3:
+	if f.found.size() < 3:
 		_right.add_child(_hand("→ " + c["first_task"], 26, RED))
 	_right.add_child(_rule())
+	_right.add_child(_para("Review collected records in Evidence. Prepare traces in Laboratory. Attach your findings in Final Report, then submit at the building exit.",21,INK))
 	_right.add_child(_heading(tr("journal.hint"), 28))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 10)
@@ -760,7 +802,9 @@ func _page_evidence() -> void:
 	note.placeholder_text = tr("journal.note_hint")
 	note.add_theme_font_override("font", _f_italic)
 	note.add_theme_font_size_override("font_size", _sz(24))
-	note.text_changed.connect(func(t: String) -> void: f.notes[_sel] = t)
+	note.text_changed.connect(func(t: String) -> void:
+		f.notes[_sel] = t
+		edited.emit())
 	_right.add_child(note)
 
 
@@ -985,7 +1029,7 @@ func _page_interview() -> void:
 # ------------------------------------------------------------ TERMINÁL
 func _draw_crt() -> void:
 	_clear(_crt_tabs)
-	for t: Array in [["lab", tr("report.lab")], ["zaver", tr("report.report")]]:
+	for t: Array in [["lab", tr("report.lab")], ["zaver", "Final Report"], ["spis","Case file"]]:
 		var b := Button.new()
 		b.text = t[1]
 		b.flat = true
@@ -994,6 +1038,7 @@ func _draw_crt() -> void:
 		b.add_theme_color_override("font_color", CRT if _tab == t[0] else CRT_DIM)
 		b.add_theme_color_override("font_hover_color", Color.WHITE)
 		b.pressed.connect(func() -> void:
+			mode = "journal" if t[0] == "spis" else "terminal"
 			_tab = t[0]
 			_status_text = ""
 			GameState.play_2d("keypad_beep", -18.0)
@@ -1374,7 +1419,9 @@ func _person_page(pid: String) -> void:
 		var reason := LineEdit.new()
 		reason.placeholder_text = tr("journal.pin_reason")
 		reason.text=f.pin_drafts.get(pid,"")
-		reason.text_changed.connect(func(value:String):f.pin_drafts[pid]=value)
+		reason.text_changed.connect(func(value:String):
+			f.pin_drafts[pid]=value
+			edited.emit())
 		reason.add_theme_font_size_override("font_size", _sz(18))
 		_right.add_child(reason)
 		var pb := _ink_button(tr("journal.pin"), 18)
@@ -1437,6 +1484,7 @@ func _evidence_new_extra(e: Dictionary) -> void:
 		var res: Array = f.lab_results.filter(func(r: Dictionary) -> bool: return r["trace"] == e["id"])
 		if not res.is_empty():
 			st += tr("journal.compared_trace") % res.size()
+		if e.id in f.draft.support: st += " · Cited in report"
 		_right.add_child(_hand(st, 20, RED))
 		var rows := VBoxContainer.new()
 		for r: Dictionary in res:
@@ -1446,7 +1494,7 @@ func _evidence_new_extra(e: Dictionary) -> void:
 			var lab := _para("%s  %s" % [{"shoda": tr("lab.match"), "rozpor": tr("lab.no_match"), "nedostatek": tr("lab.inconclusive")}.get(r["result"], r["result"]), who], 16, RED if r["result"] == "shoda" else INK)
 			lab.custom_minimum_size.x = 260
 			row.add_child(lab)
-			var ref_doc := _ref_doc(r["pid"])
+			var ref_doc := _ref_doc(r["pid"],f.trace_kind(e.id))
 			if ref_doc != "":
 				var kb := _ink_button(tr("journal.ref_card"), 15)
 				kb.pressed.connect(func() -> void:
@@ -1460,7 +1508,7 @@ func _evidence_new_extra(e: Dictionary) -> void:
 			note.add_theme_font_size_override("font_size", _sz(15))
 			note.text_changed.connect(func(t: String) -> void:
 				r["note"] = t
-				f.changed.emit())
+				edited.emit())
 			row.add_child(note)
 			rows.add_child(row)
 		var rsc := ScrollContainer.new()
@@ -1478,10 +1526,10 @@ func _evidence_new_extra(e: Dictionary) -> void:
 
 
 ## Podklad s referenční kartou dané osoby (krev / otisk), pokud ho hráč má.
-func _ref_doc(pid: String) -> String:
+func _ref_doc(pid: String, kind: String) -> String:
 	for id: String in f.found:
 		for fa: Dictionary in f.ev(id).get("facts", []):
-			if fa["t"] == "profiles" and (fa["map"] as Dictionary).has(pid):
+			if fa["t"] == "profiles" and fa["kind"] == kind and (fa["map"] as Dictionary).has(pid):
 				return id
 	return ""
 
@@ -1529,11 +1577,12 @@ func _crt_lab_new() -> void:
 			var ref_doc := ""
 			for id: String in f.found:
 				for fa: Dictionary in f.ev(id).get("facts", []):
-					if fa["t"] == "profiles" and (fa["map"] as Dictionary).has(r["pid"]):
+					if fa["t"] == "profiles" and fa["kind"] == kind and (fa["map"] as Dictionary).has(r["pid"]):
 						ref_doc = id
 			mode = "journal"
 			_tab = "dukazy"
 			_sel = _trace
+			_opened = true
 			_pair = [_trace, ref_doc] if ref_doc != "" else []
 			_redraw())
 		rr.add_child(ob)
@@ -1641,9 +1690,13 @@ func _page_timeline_new() -> void:
 	_right.add_child(_heading(tr("timeline.hypotheses"), 28))
 	_right.add_child(_para(tr("timeline.hypotheses_help"), 17, INK_SOFT))
 	var tin := LineEdit.new()
+	tin.text = f.terminal_view.get("time_draft","")
+	tin.text_changed.connect(func(value: String): f.terminal_view.time_draft=value; edited.emit())
 	tin.placeholder_text = tr("timeline.time_hint")
 	_right.add_child(tin)
 	var hin := LineEdit.new()
+	hin.text = f.terminal_view.get("hypothesis_draft","")
+	hin.text_changed.connect(func(value: String): f.terminal_view.hypothesis_draft=value; edited.emit())
 	hin.placeholder_text = tr("timeline.note_hint")
 	_right.add_child(hin)
 	var add := _ink_button(tr("timeline.add"), 19)
@@ -1653,6 +1706,8 @@ func _page_timeline_new() -> void:
 			var parts := tin.text.strip_edges().replace(":", ".").split(".")
 			if parts.size() >= 2:
 				tt = (int(parts[0]) - 21) * 3600 + int(parts[1]) * 60 + (int(parts[2]) if parts.size() > 2 else 0)
+		f.terminal_view.erase("time_draft")
+		f.terminal_view.erase("hypothesis_draft")
 		f.timeline_notes.append({"t": tt, "text": hin.text.strip_edges(), "source": "hypotéza", "precision": "vlastní hypotéza"})
 		f.changed.emit()
 		_redraw())

@@ -15,9 +15,11 @@ Pracovní znalostní báze ke hře **Odložené spisy**: jak hra funguje, z čeh
 ## Vývojová verze 0.14
 
 - [Stav práce 0.14.0-dev](vyvoj/stav-0-14.md): co je hotové, rozpracované a neověřené.
+- [Předání 0.14.0-dev](vyvoj/predani-0-14.md): sestavení, změny, omezení.
 - [Registr dvaceti osob a charakteristiky A–F](systemy/registr-osob-a-charakteristiky.md)
 - [Premisy a důkazní struktury v3 (spoiler)](systemy/premisy-a-struktury.md)
 - [Testovací protokol 0.14](technika/testovaci-protokol-v0-14.md)
+- [Snímky 0.14](grafika-a-zvuk/snimky-v0-14.md): výjezdový rozkaz, Continue Case, J, atmosféra.
 
 ## Vývojová verze 0.13
 

@@ -13,14 +13,19 @@ static func answer(c: Dictionary, key: String, id: String) -> String:
 				return Brief.message("result.other")
 			return Evidence.person_name(c, id)
 		"place": return Brief.Terms.room(c, id)
-		"item": return Brief.message("item." + id)
+		"item":
+			if c.get("lang", "") == "en":
+				for it: Dictionary in c.get("items_list", []):
+					if it.id == id:
+						return String(it.text).left(1).to_upper() + String(it.text).substr(1)
+			return Brief.message("item." + id)
 		"window": return id.replace(" až ", "–").replace(".", ":")
 		"sync": return Evidence.sync_option(c, id)
 	return id
 
 ## Only project the original result. Found/cited flags always come from the historical attempt.
 static func view(result: Dictionary, c: Dictionary) -> Dictionary:
-	if c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2] or not c.has("truth"):
+	if c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2, 3] or not c.has("truth"):
 		return result
 	var out := result.duplicate(true)
 	var evidence := {}
@@ -38,7 +43,10 @@ static func view(result: Dictionary, c: Dictionary) -> Dictionary:
 		d.answer_text = answer(c, k, d.answer)
 		d.truth_text = answer(c, k, c.truth.get("person" if k == "who" else k, ""))
 		d.why = Brief.message("result.explain." + String(STATES[d.state]))
-		if d.get("counter_record", "") in evidence:
+		if String(d.get("counter_t", "")).begins_with("sig:"):
+			var code := String(d.counter_t).substr(4)
+			d.why += " " + Brief.message("result.sig", {"trait": String(preload("res://scripts/cases/nc_data_v3.gd").TRAITS.get(code, {}).get("name", code)), "person": d.answer_text})
+		elif d.get("counter_record", "") in evidence:
 			var counter: Dictionary = evidence[d.counter_record]
 			d.why += " " + Brief.message("result.contradiction", {"record": counter.title, "finding": counter.front})
 		if d.has("possible_ids"):
@@ -71,6 +79,13 @@ static func view(result: Dictionary, c: Dictionary) -> Dictionary:
 				record.where = ev.get("spot_label", Brief.Terms.room(c, ev.room))
 				record.excerpt = ev.front
 	var truth: Dictionary = c.truth
+	if c.get("lang", "") == "en":
+		out.story = c.story
+		out.consequence = c.consequence
+		out.report = c.report
+		out.links = c.get("links", [])
+		out.decisive_text = c.get("decisive", "")
+		return out
 	var params := {"person": Evidence.person_name(c, truth.person), "time": Brief.clock_text(c.attack), "victim": c.victim.name, "room": Brief.Terms.room(c, truth.place).to_lower(), "item": answer(c, "item", truth.item)}
 	out.story = Brief.message("result.story_line", params)
 	if c.find_place != truth.place:

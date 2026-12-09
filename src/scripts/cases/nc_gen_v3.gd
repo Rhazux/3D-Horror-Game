@@ -13,6 +13,7 @@ const UNKNOWN := "?"
 const OPEN_END := 1 << 30
 const MAX_ATTEMPTS := 24
 const DIMS := ["who", "item", "place", "window"]
+const PERSON_FACTS := ["alibi", "group_alibi", "sync", "holder_parts", "blood", "key_hold", "key_return", "key_board", "sig_trace"]
 
 ## Difficulty rules for version 3. Active people: 6 / 8 / 12 / 20.
 const DIFFS := [
@@ -876,6 +877,20 @@ static func _finish(ctx: Dictionary, culprit: String, alt: String, W: Array, ite
 	for p: Dictionary in c["persons"]:
 		p["statement"] = [p.get("claim", "I was %s. I didn’t see anything unusual." % p["detail"])]
 		p["followups"] = []
+	# follow-up questions open only when the player presents the record that prompts them
+	var dec: Array = (c.get("decisive_ids", []) as Array).duplicate()
+	for id: String in dec:
+		tp["followups"].append({"evidence": id, "line": "Yes, that’s right, and it’s what I told them at the time. Nobody listened."})
+		cp["followups"].append({"evidence": id, "line": "I don’t remember the details any more. It was a long time ago."})
+	for id: String in ["scene_photos", "evidence_log"]:
+		cp["followups"].append({"evidence": id, "line": "Plenty of people use things like that. It doesn’t point to me."})
+		tp["followups"].append({"evidence": id, "line": "I never saw those photographs. Does that change anything?"})
+	for e: Dictionary in ctx["ev"]:
+		for fa: Dictionary in e["facts"]:
+			if fa["t"] == "alibi":
+				for pid: String in fa["persons"]:
+					if pid != theory:
+						pmap[pid]["followups"].append({"evidence": e["id"], "line": "That sheet is right. I was there the whole time and other people saw me."})
 	c["decoy_keys"] = []
 
 

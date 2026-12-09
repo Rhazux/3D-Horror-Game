@@ -1,14 +1,16 @@
 class_name PauseMenu
 extends CanvasLayer
-## Pauza (Esc): pokračovat, nastavení, restart, hlavní menu, ukončit.
+## Esc menu in the field: Resume, Settings, Save & Return to Office, Credits, Quit to Desktop.
+## There is no title menu any more: the records office is the only hub.
 
 var _root: Control
 var _main: VBoxContainer
-var _settings: SettingsPanel
 var is_open := false
 ## V samostatném případu: místo restartu „Uložit a odložit spis“, před odchodem uložit.
 var case_mode := false
 var before_leave: Callable
+var _error_label: Label
+var _side_box: PanelContainer
 
 
 func _ready() -> void:
@@ -35,26 +37,40 @@ func _ready() -> void:
 	spacer.custom_minimum_size.y = 20
 	_main.add_child(spacer)
 	_main.add_child(UITheme.button(tr("pause.resume"), close))
-	_main.add_child(UITheme.button(tr("pause.settings"), func() -> void: _settings.visible = not _settings.visible))
+	_main.add_child(UITheme.button(tr("pause.settings"), func() -> void: _side(SettingsPanel.new())))
 	if case_mode:
-		_main.add_child(UITheme.button(tr("pause.shelve"), _leave.bind("res://scenes/main_menu.tscn")))
-	else:
-		_main.add_child(UITheme.button(tr("pause.restart"), func() -> void: GameState.change_scene("res://scenes/game.tscn")))
-	_main.add_child(UITheme.button(tr("pause.menu"), _leave.bind("res://scenes/main_menu.tscn")))
-	_main.add_child(UITheme.button(tr("pause.quit"), func() -> void:
-		if before_leave.is_valid():
-			before_leave.call()
+		# Save & Return to Office: saves the case without grading it. Leaving only if the save succeeded.
+		_main.add_child(UITheme.button("Save & Return to Office", _leave.bind("res://scenes/records_office.tscn")))
+	_main.add_child(UITheme.button(tr("menu.credits"), func() -> void: _side(CreditsPanel.new())))
+	_main.add_child(UITheme.button("Quit to Desktop", func() -> void:
+		if before_leave.is_valid() and before_leave.call() == false:
+			_error()
+			return
 		GameState.quit_game()))
+	_error_label = UITheme.label("", 18, Color(0.95, 0.45, 0.35))
+	_main.add_child(_error_label)
 	var t := UITheme.label("", 18, UITheme.TEXT_DIM)
 	t.name = "Time"
 	_main.add_child(t)
-	var pc := PanelContainer.new()
-	_settings = SettingsPanel.new()
-	pc.add_child(_settings)
-	hb.add_child(pc)
-	_settings.visible = false
-	_settings.visibility_changed.connect(func() -> void: pc.visible = _settings.visible)
-	pc.visible = false
+	_side_box = PanelContainer.new()
+	hb.add_child(_side_box)
+	_side_box.visible = false
+
+
+func _side(panel: Control) -> void:
+	var same: bool = _side_box.get_child_count() > 0 and _side_box.get_child(0).get_script() == panel.get_script()
+	for child in _side_box.get_children():
+		child.queue_free()
+	if same and _side_box.visible:
+		_side_box.visible = false
+		panel.free()
+		return
+	_side_box.add_child(panel)
+	_side_box.visible = true
+
+
+func _error() -> void:
+	_error_label.text = "The case could not be saved. You are still in the building; try again or check the disk."
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -64,14 +80,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	if is_open:
-		close()
+		if _side_box.visible:
+			_side_box.visible = false   # Esc closes the nearest layer first
+		else:
+			close()
 	else:
 		open()
 
 
 func _leave(scene: String) -> void:
-	if before_leave.is_valid():
-		before_leave.call()
+	if before_leave.is_valid() and before_leave.call() == false:
+		_error()
+		return
 	GameState.change_scene(scene)
 
 
@@ -87,6 +107,7 @@ func open() -> void:
 func close() -> void:
 	is_open = false
 	_root.visible = false
-	_settings.visible = false
+	_side_box.visible = false
+	if _error_label: _error_label.text = ""
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

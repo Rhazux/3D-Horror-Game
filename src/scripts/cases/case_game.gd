@@ -540,6 +540,12 @@ func _on_used(id: String) -> void:
 				GameState.show_message(tr("trace.lifted").format({"code": e.get("code", "O"), "object": e.title, "place": e.get("spot_label", Brief.Terms.room(file.c, e.room))}), 7.0)
 				_autosave()
 			_open("journal", id)
+		"trait":
+			if file.collect(id, e["room"], GameState.play_time):
+				node.collected = true
+				GameState.show_message("Evidence added — press %s to review" % Brief.key_name("journal"), 5.0)
+				_autosave()
+			_open("journal", id)
 		"sample":
 			if file.is_new() and file.collect(id, e["room"], GameState.play_time):
 				node.collected = true
@@ -788,9 +794,9 @@ func _caption_show(source: String, text: String) -> void:
 	_caption_t = 6.0
 
 
-func _autosave() -> void:
+func _autosave() -> bool:
 	if file == null or player == null or not file.result.is_empty():
-		return   # odevzdaný spis se už neukládá (pozice se po zápisu do archivu maže)
+		return true   # odevzdaný spis se už neukládá (pozice se po zápisu do archivu maže)
 	if desk and desk.visible: desk.remember()
 	file.map_revision = "hospital-original" if level is OriginalHospital else "pavilion"
 	file.player_pos = player.global_position
@@ -800,7 +806,7 @@ func _autosave() -> void:
 	for dn: String in level.doors:
 		if level.doors[dn].is_open:
 			file.door_open[dn] = level.doors[dn].swing
-	file.save()
+	return file.save()
 
 
 func _shelve() -> void:

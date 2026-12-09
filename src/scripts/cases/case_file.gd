@@ -53,6 +53,7 @@ var processed := {}              # id stopy -> true (odběr/otisk zpracován v l
 var timeline_notes: Array = []   # vlastní hypotézy hráče na časové ose
 var seen := {}                   # id -> místnost (stopa zahlédnutá, ale nevzatá)
 var intro_seen := false          # úvodní spis převzat po vstupu do mapy
+var trait_filter := {}           # v3: id stopy charakteristiky -> true (hráčova pracovní hypotéza)
 
 
 var _records_by_id := {}
@@ -156,8 +157,8 @@ func known_for_solver() -> Array:
 			var e := ev(id)
 			if e.is_empty() or e["kind"] in ["terminal", "phone"]:
 				continue
-			if e["kind"] in ["sample", "print"] and not processed.has(id):
-				continue   # znaky se čtou až v laboratoři
+			if e["kind"] in ["sample", "print", "trait"] and not processed.has(id):
+				continue   # znaky se čtou až v laboratoři / po porovnání s příručkou
 			out.append(e)
 		return out
 	for e: Dictionary in found_evidence():
@@ -357,7 +358,7 @@ func hear(pid: String) -> void:
 
 func ask(pid: String, evid: String) -> String:
 	var p := person(pid)
-	var line := "K tomu nemám co dodat. Na tom papíře nic o mně není."
+	var line := "I have nothing to add. That record says nothing about me." if is_v3() else "K tomu nemám co dodat. Na tom papíře nic o mně není."
 	for fu: Dictionary in p.get("followups", []):
 		if fu["evidence"] == evid:
 			line = fu["line"]
@@ -578,7 +579,7 @@ func sufficient_exhibits(records: Array, dim: int, answer: String) -> Array:
 	return keep.map(func(item):return item.id)
 
 func read_record_reason(pid: String) -> Array:
-	var known:=known_for_solver().filter(func(e):return not unread.has(e.id))
+	var known:=known_for_solver().filter(func(e):return not unread.has(e.id)).map(func(e):return _without_traits(e))
 	if not is_new() or not has("soupis") or unread.has("soupis"):return []
 	var eligible:=func(records: Array) -> bool:
 		for option: Array in gen().solve(c,records):
@@ -590,6 +591,87 @@ func read_record_reason(pid: String) -> Array:
 		var rest:=keep.filter(func(item):return item.id!=e.id)
 		if not eligible.call(rest):keep=rest
 	return keep.map(func(item):return item.id)
+
+func _without_traits(e: Dictionary) -> Dictionary:
+	if not e.get("facts", []).any(func(fa): return String(fa["t"]).begins_with("sig_")):
+		return e
+	var copy := e.duplicate()
+	copy["facts"] = (e["facts"] as Array).filter(func(fa): return not String(fa["t"]).begins_with("sig_"))
+	return copy
+
+
+# ------------------------------------------------------------ v3: stálé charakteristiky
+func is_v3() -> bool:
+	return int(c.get("gen_version", 0)) == 3
+
+## Characteristic code of a found trace ("" for other records).
+func trait_code(id: String) -> String:
+	return String(ev(id).get("trait", ""))
+
+func recognised(id: String) -> bool:
+	return trait_code(id) != "" and processed.has(id)
+
+## Compare a trace with the Field Guide reference: the characteristic is recognised.
+func recognise(id: String) -> void:
+	if trait_code(id) == "" or not has(id):
+		return
+	processed[id] = true
+	lab_log.append("%s recognised as %s" % [ev(id).get("title", id), trait_code(id)])
+	changed.emit()
+
+## Records the player has found that connect a trace to the attack.
+func trait_links(id: String) -> Array:
+	var out := []
+	for rid: String in found:
+		for fa: Dictionary in ev(rid).get("facts", []):
+			if fa["t"] == "sig_link" and id in fa.get("traces", []):
+				out.append(rid)
+	return out
+
+func set_in_filter(id: String, on: bool) -> void:
+	if on and recognised(id):
+		trait_filter[id] = true
+	else:
+		trait_filter.erase(id)
+	changed.emit()
+
+## Codes in the player's working hypothesis (only recognised traces).
+func filter_codes() -> Array:
+	var out := []
+	for id: String in trait_filter:
+		if recognised(id) and not trait_code(id) in out:
+			out.append(trait_code(id))
+	out.sort()
+	return out
+
+func person_signature(pid: String) -> Array:
+	return NG.rules_for(c).signature(pid) if is_v3() else []
+
+func matches_filter(pid: String) -> bool:
+	var sig := person_signature(pid)
+	for code in filter_codes():
+		if not code in sig:
+			return false
+	return true
+
+## Why a person is shown where they are. Each reason keeps its own kind and source;
+## a filter mismatch is never reported as proof.
+func why(pid: String) -> Array:
+	var out := []
+	if pid in c.get("not_involved", []):
+		out.append({"kind": "not_involved", "records": ["absent"] if has("absent") else ["uvod"]})
+		return out
+	var sig := person_signature(pid)
+	for id: String in trait_filter:
+		if recognised(id) and not trait_code(id) in sig:
+			out.append({"kind": "filter", "code": trait_code(id), "records": [id] + trait_links(id), "connected": not trait_links(id).is_empty()})
+	var rr := read_record_reason(pid)
+	if not rr.is_empty():
+		out.append({"kind": "records", "records": rr})
+	if marks.get(pid, "") == "out":
+		out.append({"kind": "manual", "records": []})
+	return out
+
 
 func decisive(i: int) -> Array:
 	if _decisive_cache.has(i):
@@ -882,6 +964,7 @@ func grade() -> Dictionary:
 		var st := ""
 		var why := ""
 		var counter_record := ""
+		var counter_t := ""
 		if ans == "":
 			st = ST_EMPTY
 			why = "Otázka zůstala bez odpovědi."
@@ -891,6 +974,9 @@ func grade() -> Dictionary:
 			h[i] = ans
 			var violation: Dictionary = GN.violation(h, all_facts)
 			counter_record = violation.get("_src", "")
+			counter_t = String(violation.get("t", ""))
+			if counter_t == "sig":
+				counter_t = "sig:" + String(violation.get("code", ""))
 			why = _refute(k, ans, violation)
 		else:
 			var unique := _unique_dim(sols, i, truth[i])
@@ -935,7 +1021,7 @@ func grade() -> Dictionary:
 			left[sl[i]] = true
 		dims_out.append({"key": k, "name": dim_name(k), "answer": ans, "answer_text": answer_text(k, ans), "truth_text": answer_text(k, truth[i]),
 			"state": st, "why": why, "decisive": dec,
-			"possible_ids": left.keys(), "counter_record": counter_record, "proves": _proves_text(k, sols, left)})
+			"possible_ids": left.keys(), "counter_record": counter_record, "counter_t": counter_t, "proves": _proves_text(k, sols, left)})
 	var sup_list := []
 	for id: String in draft["support"]:
 		sup_list.append(ev(id).get("title", id))
@@ -976,7 +1062,8 @@ func to_dict() -> Dictionary:
 		"attempts": attempts, "solved": solved, "played_events": played_events, "opened_doors": opened_doors, "door_open": door_open,
 		"map_revision": map_revision, "held_tool":held_tool, "packed_deck":packed_deck, "terminal_view":terminal_view, "pin_drafts":pin_drafts, "instrument_power": instrument_power, "player": [player_pos.x, player_pos.y, player_pos.z, player_yaw], "play_time": play_time, "last_room": last_room, "marks": marks,
 		"draft": draft, "result": result, "run_id": run_id, "pins": pins, "lab_results": lab_results, "processed": processed,
-		"timeline_notes": timeline_notes, "seen": seen, "intro_seen": intro_seen,
+		"timeline_notes": timeline_notes, "seen": seen, "intro_seen": intro_seen, "trait_filter": trait_filter,
+		"generator_version": int(c.get("gen_version", 0)), "catalog_version": int(c.get("catalog_version", 0)),
 		"inventory": GameState.inventory, "saved_at": Time.get_datetime_string_from_system(false, true)}
 
 
@@ -1021,6 +1108,7 @@ static func from_dict(d: Dictionary):
 	f.timeline_notes = d.get("timeline_notes", [])
 	f.seen = d.get("seen", {})
 	f.intro_seen = bool(d.get("intro_seen", false))
+	f.trait_filter = d.get("trait_filter", {})
 	return f
 
 
@@ -1028,19 +1116,23 @@ static func save_path() -> String:
 	return save_path_override if save_path_override != "" else DataDir.p("case_save.json")
 
 
-func save() -> void:
+## Atomic save. Returns false when the file could not be written; the previous
+## save stays untouched in that case.
+func save() -> bool:
 	var path := ProjectSettings.globalize_path(save_path())
 	var tmp := path + ".tmp"
 	var fa := FileAccess.open(tmp, FileAccess.WRITE)
 	if not fa:
 		push_error("Cannot open case save for writing")
-		return
+		return false
 	fa.store_string(JSON.stringify(to_dict()))
 	fa.flush()
 	var error := fa.get_error()
 	fa.close()
 	if error != OK or DirAccess.rename_absolute(tmp,path) != OK:
 		push_error("Cannot commit case save")
+		return false
+	return true
 
 
 static func has_save() -> bool:

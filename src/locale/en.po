@@ -200,25 +200,25 @@ msgid "difficulty.0.name"
 msgstr "Beginner"
 
 msgid "difficulty.0.rules"
-msgstr "The case file establishes the time of the attack. Check the alibis and make one decisive comparison in the laboratory."
+msgstr "6 of the 20 people are involved; 14 signed out before the attack. The time and place of the attack are on record. Find the three characteristics, connect them to the attack and check the alibis."
 
 msgid "difficulty.1.name"
 msgstr "Investigator"
 
 msgid "difficulty.1.rules"
-msgstr "The time is known. Trace a link between a record or an object and an independent source."
+msgstr "8 of the 20 people are involved; 12 are not. The time is known. Connect a record or an object to an independent source and establish who really held it."
 
 msgid "difficulty.2.name"
 msgstr "Specialist"
 
 msgid "difficulty.2.rules"
-msgstr "Only the time of discovery is known. Establish when the attack took place and whether the body was moved."
+msgstr "12 of the 20 people are involved; 8 are not. Only the time of discovery is known. Reconstruct when the attack happened and whether the body was moved."
 
 msgid "difficulty.3.name"
 msgstr "Expert"
 
 msgid "difficulty.3.rules"
-msgstr "Check entire shifts against the rota, reconcile several clocks and find what ties one of the last two people to the attack."
+msgstr "All 20 people are involved. Check whole groups against the roster, reconcile clocks and records, and document what ties one person to the attack."
 
 msgid "plan.vystavni"
 msgstr "Exhibition corridor"
@@ -386,7 +386,7 @@ msgid "brief.known.unconfirmed"
 msgstr "The body was found in the {room}. Whether the attack took place there is still open."
 
 msgid "brief.known.roster"
-msgstr "The pavilion was closed. The porter’s register lists {count} people on duty."
+msgstr "The building was closed. The porter’s register lists {count} people on duty."
 
 msgid "brief.question"
 msgstr "Where was {first} during the last round, and who among the {count} people on duty could have been with the victim at the critical time?"
@@ -395,7 +395,7 @@ msgid "brief.start"
 msgstr "Start in the {room}, where the body was found. Check the duty register in the {desk}."
 
 msgid "brief.reason.dopis"
-msgstr "An unsigned letter reached the archive. “{victim} wasn’t alone in the pavilion that evening. Ask who had the keys.”"
+msgstr "An unsigned letter reached the archive. “{victim} wasn’t alone in the building that evening. Ask who had the keys.”"
 
 msgid "brief.reason.pitva"
 msgstr "A forensic pathologist reviewing the old post-mortem report noticed that the injury was inconsistent with the reported fall."
@@ -458,7 +458,7 @@ msgid "brief.relationship.1"
 msgstr "The victim was owed a substantial sum and the repayments were overdue."
 
 msgid "brief.relationship.2"
-msgstr "The victim had made a complaint about this person to pavilion management."
+msgstr "The victim had made a complaint about this person to building management."
 
 msgid "brief.relationship.3"
 msgstr "The two were competing for the shift supervisor’s post."
@@ -695,7 +695,7 @@ msgid "doc.soupis.title"
 msgstr "Duty register"
 
 msgid "doc.soupis.front"
-msgstr "The porter recorded everyone inside when the pavilion was closed ({count} people): {names}."
+msgstr "The porter recorded everyone inside when the building was closed ({count} people): {names}."
 
 msgid "doc.soupis.back"
 msgstr "“Nobody came in or went out after {time}. I could see the only entrance the whole time.” Signed by the porter."
@@ -1076,7 +1076,7 @@ msgid "journal.compare"
 msgstr "Compare"
 
 msgid "journal.no_cards"
-msgstr "No reference cards on file. Look for staff record folders in the pavilion."
+msgstr "No reference cards on file. Look for staff record folders in the building."
 
 msgid "journal.hand"
 msgstr "Turn Over"
@@ -1577,7 +1577,7 @@ msgid "staff.role.17"
 msgstr "Building caretaker"
 
 msgid "staff.duty.17"
-msgstr "held the pavilion keys"
+msgstr "held the building keys"
 
 msgid "staff.role.18"
 msgstr "Rehearsal pianist"
@@ -1631,7 +1631,7 @@ msgid "doc.serizeni.title"
 msgstr "Porter’s log · clock adjustment"
 
 msgid "doc.serizeni.front"
-msgstr "At 21:00 the porter set the reception clock to the radio time signal. The pavilion camera clocks are set independently."
+msgstr "At 21:00 the porter set the reception clock to the radio time signal. The building camera clocks are set independently."
 
 msgid "doc.serizeni.back"
 msgstr "“Reception keeps the correct time. Anyone using another clock must work out the difference.”"
@@ -1802,7 +1802,7 @@ msgid "result.explain.empty"
 msgstr "You left this question unanswered."
 
 msgid "result.other"
-msgstr "an unidentified person from outside the pavilion"
+msgstr "an unidentified person from outside the building"
 
 msgid "result.possible"
 msgstr "Your attachments allow these answers: {options}."
@@ -2455,7 +2455,7 @@ msgid "legacy.alibi_otisk.front"
 msgstr "{person} was under observation in the treatment room with a fever from {from} to {to}. Signed by the doctor."
 
 msgid "legacy.alibi_otisk.back"
-msgstr "The treatment room is at the opposite end of the pavilion."
+msgstr "The treatment room is at the opposite end of the building."
 
 msgid "legacy.zaznam_mista.front"
 msgstr "Video from the {room}. The camera’s own clock appears in the lower left of the picture."
@@ -2743,7 +2743,7 @@ msgid "s.prazdne_misto.prvni_rada.relation"
 msgstr "a long-standing colleague"
 
 msgid "s.prazdne_misto.prvni_rada.report"
-msgstr "Organist {victim} died during evening rehearsal in the music pavilion. The oboist said that from the front row she had seen a particular person walk towards the choir loft. For years her account was treated as direct testimony."
+msgstr "Organist {victim} died during evening rehearsal in the music building. The oboist said that from the front row she had seen a particular person walk towards the choir loft. For years her account was treated as direct testimony."
 
 msgid "s.prazdne_misto.prvni_rada.seat_back"
 msgstr "Checked from the oboist’s seat. Movement was visible and a voice audible. Neither identified the person."
@@ -2956,7 +2956,7 @@ msgid "s.posledni_policko.svetlo.alibi.0"
 msgstr "Projection-room loan register. A test screening ran throughout {window}. Signing at the projector: {names}."
 
 msgid "s.posledni_policko.svetlo.alibi.1"
-msgstr "Pavilion switchboard recording. A long call to the catalogue printers covers all of {window}. Taking turns on the line: {names}."
+msgstr "Building switchboard recording. A long call to the catalogue printers covers all of {window}. Taking turns on the line: {names}."
 
 msgid "s.posledni_policko.svetlo.consequence"
 msgstr "Marie Lánová displayed her father’s final photograph uncropped. Underneath she wrote, “This is what Dad saw.”"
@@ -2998,7 +2998,7 @@ msgid "s.posledni_policko.svetlo.hints.2"
 msgstr "Compare the filed enlargement with full negative frame 36, then with the exhibition night-shift photograph."
 
 msgid "s.posledni_policko.svetlo.known"
-msgstr "Exhibition reception reported the incident. The porter’s lodge guarded the pavilion’s only entrance."
+msgstr "Exhibition reception reported the incident. The porter’s lodge guarded the building’s only entrance."
 
 msgid "s.posledni_policko.svetlo.mark.0"
 msgstr "a bandage on the left wrist"
@@ -4455,3 +4455,6 @@ msgstr "Records available in your file: {count}"
 
 msgid "Zamčeno. Za dveřmi je slyšet jen kapání vody – schodiště je zatopené."
 msgstr "Locked. Water drips behind the door. The stairs are flooded."
+
+msgid "result.sig"
+msgstr "The records connect the {trait} to the attack, and {person} does not have that characteristic."

@@ -38,6 +38,8 @@ static func section(raw: String) -> String:
 static func room(c: Dictionary, role: String) -> String:
 	if Legacy.supported(c):
 		return Legacy.text(c.room_names.get(role, role))
+	if c.get("lang", "") == "en":
+		return String(c.get("room_names", {}).get(role, role))
 	var key := "room.%s.%s" % [c.get("pavilion", ""), role]
 	var result := _term(key)
 	return String(c.get("room_names", {}).get(role, role)) if result == key else result

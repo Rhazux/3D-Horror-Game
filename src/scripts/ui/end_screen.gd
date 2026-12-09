@@ -55,8 +55,8 @@ func show_end(solved: bool) -> void:
 	var buttons := VBoxContainer.new()
 	center.add_child(buttons)
 	_box.add_child(center)
-	buttons.add_child(UITheme.button("Hrát znovu", func() -> void: GameState.change_scene("res://scenes/game.tscn")))
-	buttons.add_child(UITheme.button("Hlavní menu", func() -> void: GameState.change_scene("res://scenes/main_menu.tscn")))
+	buttons.add_child(UITheme.button("Play Again", func() -> void: GameState.change_scene("res://scenes/game.tscn")))
+	buttons.add_child(UITheme.button("Return to Office", func() -> void: GameState.change_scene("res://scenes/records_office.tscn")))
 	buttons.add_child(UITheme.button(tr("menu.quit"), func() -> void: GameState.quit_game()))
 	var credit := UITheme.label("Odložené spisy  ·  Daniel Verner  ·  2026", 16, Color(0.4, 0.42, 0.4))
 	credit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

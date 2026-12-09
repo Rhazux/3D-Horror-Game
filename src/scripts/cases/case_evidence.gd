@@ -60,6 +60,8 @@ func _ready() -> void:
 			Geo.box(self, Vector3(0.05, 0.035, 0.003), Vector3(-0.1, 0.02, 0.0), Mats.solid(Color(0.85, 0.85, 0.8), 0.6), Vector3(-25, 0, 0))
 			Geo.label(self, String(data.get("code", "O")), Vector3(-0.1, 0.024, 0.004), Vector3(-25, 0, 0), 40, 0.0011, Color(0.1, 0.1, 0.1))
 			_hit(Vector3(0.3, 0.1, 0.22), Vector3(0, 0.03, 0))
+		"trait":
+			_trait_model(String(data.get("trait", "A")))
 		"overlay":
 			Geo.paper(self, Vector3(0, 0.002, 0), 0.0, "paper_a.png", 0.24)
 			_hit(Vector3(0.3, 0.06, 0.34), Vector3(0, 0.02, 0))
@@ -81,6 +83,53 @@ func _ready() -> void:
 				ink.width = 650
 				ink.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				ink.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			_hit(Vector3(0.28, 0.07, 0.34), Vector3(0, 0.03, 0))
+
+
+## Physical carrier of a characteristic (v3). Each looks like what the record says.
+func _trait_model(code: String) -> void:
+	var brass := Mats.solid(Color(0.55, 0.45, 0.25), 0.45, 0.8)
+	var paper := Mats.solid(Color("#d9cfb5"), 0.95)
+	match code:
+		"A":   # lock plate with two parallel notches beside the keyhole
+			Geo.box(self, Vector3(0.16, 0.012, 0.09), Vector3(0, 0.006, 0), brass)
+			Geo.box(self, Vector3(0.018, 0.004, 0.03), Vector3(0, 0.013, 0), Mats.solid(Color(0.05, 0.05, 0.05), 0.6))
+			for x in [-0.045, -0.036]:
+				Geo.box(self, Vector3(0.004, 0.003, 0.05), Vector3(x, 0.0125, 0.005), Mats.solid(Color(0.25, 0.2, 0.12), 0.5, 0.6))
+			for sx in [-0.068, 0.068]:
+				Geo.cyl(self, 0.006, 0.004, Vector3(sx, 0.013, 0.03), Mats.chrome(), Vector3.ZERO, 8)
+			_hit(Vector3(0.3, 0.08, 0.2), Vector3(0, 0.03, 0))
+		"B":   # bundle tied with brown waxed cord
+			Geo.box(self, Vector3(0.2, 0.04, 0.14), Vector3(0, 0.02, 0), paper)
+			var cord := Mats.solid(Color(0.36, 0.24, 0.12), 0.35)
+			Geo.box(self, Vector3(0.21, 0.006, 0.008), Vector3(0, 0.043, 0), cord)
+			Geo.box(self, Vector3(0.008, 0.006, 0.15), Vector3(0.02, 0.043, 0), cord)
+			Geo.cyl(self, 0.01, 0.008, Vector3(0.02, 0.047, 0), cord, Vector3.ZERO, 8)
+			_hit(Vector3(0.3, 0.1, 0.22), Vector3(0, 0.03, 0))
+		"C":   # splintered wood edge with a tuft of navy fibres
+			Geo.box(self, Vector3(0.22, 0.03, 0.06), Vector3(0, 0.015, 0), Mats.wood())
+			Geo.box(self, Vector3(0.05, 0.012, 0.012), Vector3(0.06, 0.036, 0.02), Mats.wood(), Vector3(0, 25, 18))
+			for i in 5:
+				Geo.box(self, Vector3(0.03, 0.0015, 0.0015), Vector3(0.07 + i * 0.002, 0.038 + i * 0.002, 0.018 + i * 0.003), Mats.solid(Color(0.08, 0.12, 0.32), 0.9), Vector3(0, i * 17, 0))
+			_hit(Vector3(0.3, 0.1, 0.18), Vector3(0, 0.03, 0))
+		"D":   # envelope or tin resealed with two diagonal-cut strips of paper tape
+			Geo.box(self, Vector3(0.22, 0.01, 0.15), Vector3(0, 0.005, 0), paper)
+			var tape := Mats.solid(Color(0.66, 0.5, 0.3), 0.7)
+			Geo.box(self, Vector3(0.12, 0.002, 0.035), Vector3(0.0, 0.011, 0.0), tape, Vector3(0, 45, 0))
+			Geo.box(self, Vector3(0.12, 0.002, 0.035), Vector3(0.012, 0.0125, 0.012), tape, Vector3(0, 40, 0))
+			_hit(Vector3(0.3, 0.08, 0.22), Vector3(0, 0.03, 0))
+		"E", "F":   # register or sheet; violet entry or clipped corner
+			Props.spawn(self, "case_folio", Vector3.ZERO, 0, false)
+			var t := Geo.label(self, String(data.get("title", "")).to_upper(), Vector3(0, 0.0142, 0.045), Vector3(-90, 0, 0), 28, 0.0006, Color(0.94, 0.91, 0.80))
+			t.width = 300
+			t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			if code == "E":
+				Geo.box(self, Vector3(0.09, 0.0008, 0.006), Vector3(0.03, 0.0146, -0.06), Mats.solid(Color(0.45, 0.2, 0.6), 0.8))
+			else:
+				Geo.box(self, Vector3(0.03, 0.002, 0.03), Vector3(0.085, 0.0146, -0.13), Mats.solid(Color(0.08, 0.08, 0.08), 0.9), Vector3(0, 45, 0))
+			_hit(Vector3(0.28, 0.07, 0.34), Vector3(0, 0.03, 0))
+		_:
+			Props.spawn(self, "case_folio", Vector3.ZERO, 0, false)
 			_hit(Vector3(0.28, 0.07, 0.34), Vector3(0, 0.03, 0))
 
 
@@ -130,11 +179,51 @@ func get_prompt() -> String:
 			return tr("interact.photo") if not collected else tr("interact.see_photo")
 		"overlay":
 			return tr("interact.overlay") if not collected else tr("interact.see_note")
+		"trait":
+			if collected:
+				return "[E] Review %s" % data.get("title", "")
+			match String(data.get("method", "")):
+				"photo": return "[E] Photograph the detail: %s" % data.get("title", "")
+				"sample": return "[E] Take a fragment: %s" % data.get("title", "")
+			return "[E] Inspect: %s" % data.get("title", "")
 	return tr("interact.inspect").format({"document": data.get("title", "")}) if not collected else tr("interact.file")
 
 
 func interact(_player: Node) -> void:
 	if _busy:
+		return
+	if kind == "trait" and not collected:
+		var method := String(data.get("method", ""))
+		if method == "sample":
+			var scene := get_tree().current_scene
+			if scene and scene.has_method("_equip") and scene.file.held_tool != "sample":
+				scene._equip("sample")
+				GameState.show_message(tr("Swab kit ready. Interact again to take the fragment."), 3)
+				return
+			_busy = true
+			GameState.play_3d("sample_seal", global_position, -8.0)
+			var tw := Geo.node(self, Vector3(0.05, 0.1, 0.05))
+			Geo.cyl(tw, 0.002, 0.11, Vector3.ZERO, Mats.chrome(), Vector3(50, 0, 0), 6)
+			var mt := create_tween()
+			mt.tween_property(tw, "position", Vector3(0.03, 0.05, 0.0), 0.3)
+			mt.tween_property(tw, "position", Vector3(0.06, 0.12, 0.05), 0.3)
+			await mt.finished
+			tw.queue_free()
+			_busy = false
+		elif method == "photo":
+			_busy = true
+			GameState.play_3d("keypad_beep", global_position, -10.0, 0.5)
+			var flash := OmniLight3D.new()
+			flash.light_energy = 6.0
+			flash.omni_range = 1.6
+			flash.position = Vector3(0, 0.45, 0.2)
+			add_child(flash)
+			var ft := create_tween()
+			ft.tween_property(flash, "light_energy", 0.0, 0.18)
+			await ft.finished
+			flash.queue_free()
+			_busy = false
+		used.emit(evidence_id)
 		return
 	if kind in ["print","sample"] and not collected:
 		var scene:=get_tree().current_scene

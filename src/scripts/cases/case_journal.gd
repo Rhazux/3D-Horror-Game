@@ -52,6 +52,8 @@ var _trace := ""          # vybraná stopa v laboratoři
 var _opened := false      # karta důkazu otevřená hráčem (teprve to ji označí jako přečtenou)
 var _back_person := ""    # návrat z originálu podkladu ke stejné osobě (filtr i poloha seznamu zůstanou)
 var _escroll := 0         # poloha v mřížce důkazů
+var _turned := {}         # v3: dokumenty otočené na rub (otočení patří k rozpoznání znaku F)
+var _show_not_involved := true
 
 var carrier := Control.new()
 var shell := preload("res://scripts/cases/field_terminal_shell.gd").new()
@@ -367,7 +369,7 @@ func _redraw() -> void:
 	if _tab == "dukazy" and _opened and f.has(_sel):
 		f.mark_read(_sel)
 		_dirty = false
-	var tabs_key := [_tab, mode == "phone" or not f.heard.is_empty(), f.unread.size(), TranslationServer.get_locale(), GameState.text_large]
+	var tabs_key := [_tab, mode == "phone" or not f.heard.is_empty() or f.is_new(), f.unread.size(), TranslationServer.get_locale(), GameState.text_large]
 	if _drawn_tabs != tabs_key:
 		_drawn_tabs = tabs_key
 		_clear(_tabbar)
@@ -385,7 +387,10 @@ func _redraw() -> void:
 	match _tab:
 		"help":
 			_left.add_child(_heading("Field Guide",48))
-			_left.add_child(_typed(FIELD_GUIDE,22))
+			_left.add_child(_hand("Read the case → Find evidence → Compare and connect → Prepare your report → Submit at the exit",20,INK_BLUE))
+			_left.add_child(_typed(FIELD_GUIDE_V3 if f.is_v3() else FIELD_GUIDE,19))
+			if f.is_v3():
+				_guide_traits()
 			_right.add_child(_heading("Finding your way",34))
 			_right.add_child(_para(ROUTE_NOTES.get(f.c.get("pavilion",""),"Return to the public entrance to submit your report."),23,INK))
 			_right.add_child(_heading("First lead",34))
@@ -440,6 +445,26 @@ func _tab_button(id: String, text: String) -> Control:
 
 
 # ------------------------------------------------------------ stránka SPIS
+const FIELD_GUIDE_V3 := "Read the case file first: it names the people inside the building, the place of discovery and your first lead. Inspect records on both sides. Photograph tool marks and tape ends, take fragments and fibres with the swab kit (1), lift prints with the brush (2). In Evidence, compare each trace with the reference below; only then can you Use it in the profile filter on People. A characteristic says nothing about guilt until a record connects that trace to the attack. Alibis, keys, clocks and copies still decide who could have been there. Prepare the Final Report at any time, attach the records that support each answer, and submit it at the building exit."
+
+func _guide_traits() -> void:
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(0, 470)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_child(_lbl("REFERENCE PATTERNS · GENERAL, NOT FROM THIS CASE", 16, RED, _f_title))
+	for code: String in V3D.TRAIT_ORDER:
+		var t: Dictionary = V3D.TRAITS[code]
+		box.add_child(_lbl("%s · %s" % [code, t.name], 21, INK, _f_semi))
+		box.add_child(_para("What it is: %s" % t.what, 16, INK))
+		box.add_child(_para("Valid match: %s" % t.valid, 16, INK_BLUE))
+		box.add_child(_para("Looks similar: %s" % t.similar, 16, INK_SOFT))
+		box.add_child(_para("How: %s" % t.action, 16, INK))
+	sc.add_child(box)
+	_left.add_child(sc)
+
+
 const ROUTE_NOTES := {
 	"prijem":"Face Corridor A from the chequered reception. The first door on the right is the nurses’ station (Sesterna), opposite Room 104. Go through the nurses’ station to reach the examination room (Vyšetřovna). Corridor B branches off reception beside the desk and serves Medical Records, the operating theatre and the store. To leave, return to the chequered floor and use the glass entrance doors.",
 	"hudba":"From the service rooms return through the nave, past the pews, into the narthex. Continue into the west porch for the street door. The choir room opens off the narthex and connects to the robing room.",
@@ -620,6 +645,9 @@ func _duty_log(limit: int) -> void:
 
 # ------------------------------------------------------------ stránka PODEZŘELÍ
 func _page_suspects() -> void:
+	if f.is_v3():
+		_page_people_v3()
+		return
 	if f.is_new():
 		_page_suspects_new()
 		return
@@ -792,6 +820,7 @@ func _page_evidence() -> void:
 	var flip := _ink_button(tr("journal.hand") if not _flip else tr("journal.front"), 22)
 	flip.pressed.connect(func() -> void:
 		_flip = not _flip
+		if _flip: _turned[_sel] = true
 		GameState.play_2d("paper", -10.0)
 		_redraw())
 	hb.add_child(flip)
@@ -984,11 +1013,14 @@ func _picker(list: Array, current: String, on_pick: Callable) -> OptionButton:
 # ------------------------------------------------------------ VÝSLECH (služební linka)
 func _page_interview() -> void:
 	var known: Array = f.known_persons()
-	_left.add_child(_heading(tr("phone.interviews"), 52))
+	var live: bool = mode == "phone" or f.is_new()   # the field device carries the radio-telephone
+	_left.add_child(_heading("Statements" if f.is_new() else tr("phone.interviews"), 52))
 	if known.is_empty():
 		_left.add_child(_hand(tr("phone.nobody"), 26, INK_BLUE))
 		return
-	if mode != "phone":
+	if f.is_new():
+		_left.add_child(_para("Select a person to call them on the field telephone and record their statement. Present a record you have found to ask a follow-up question.", 17, INK_SOFT))
+	elif mode != "phone":
 		_left.add_child(_para(tr("phone.transcripts"), 19, INK_SOFT))
 	var grid := GridContainer.new()
 	grid.columns = 3
@@ -998,7 +1030,7 @@ func _page_interview() -> void:
 		card.gui_input.connect(func(ev: InputEvent) -> void:
 			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 				_person = p["id"]
-				if mode == "phone":
+				if live:
 					f.hear(p["id"])
 					GameState.play_2d("phone_ring", -22.0, 1.3)
 				_redraw())
@@ -1014,12 +1046,12 @@ func _page_interview() -> void:
 		_right.add_child(_hand(tr("phone.empty"), 26, INK_SOFT))
 		return
 	for line: String in p["statement"]:
-		_right.add_child(_typed("%s:  „%s“" % [String(p["short"]).to_upper(), f.EvidenceText.statement(f.c, p, line)], 18))
+		_right.add_child(_typed("%s:  “%s”" % [String(p["short"]).to_upper(), f.EvidenceText.statement(f.c, p, line)], 18))
 	for k: String in f.asked:
 		if k.begins_with(_person + "|"):
 			_right.add_child(_para(tr("s.ui.offered") % f.display_ev(k.get_slice("|", 1))["title"], 18, INK_BLUE))
-			_right.add_child(_typed("%s:  „%s“" % [String(p["short"]).to_upper(), tr("phone.nothing") if f.asked[k] == "K tomu nemám co dodat. Na tom papíře nic o mně není." else Brief.Terms.Legacy.text(f.asked[k])], 18))
-	if mode == "phone":
+			_right.add_child(_typed("%s:  “%s”" % [String(p["short"]).to_upper(), tr("phone.nothing") if f.asked[k] == "K tomu nemám co dodat. Na tom papíře nic o mně není." else Brief.Terms.Legacy.text(f.asked[k])], 18))
+	if live:
 		_right.add_child(_rule())
 		_right.add_child(_lbl(tr("phone.present"), 22, INK, _f_semi))
 		var flow := HFlowContainer.new()
@@ -1029,7 +1061,9 @@ func _page_interview() -> void:
 			var b := _ink_button(("✓ " if f.asked.has(key) else "") + e["title"], 18)
 			b.pressed.connect(func() -> void:
 				f.ask(_person, e["id"])
-				GameState.play_2d("paper", -14.0))
+				GameState.play_2d("paper", -14.0)
+				edited.emit()
+				_redraw())
 			flow.add_child(b)
 		_right.add_child(flow)
 
@@ -1479,6 +1513,8 @@ func _compare_page(a: String, b: String) -> void:
 
 # ------------------------------------------------------------ nové spisy: důkazy, laboratoř, osa
 func _evidence_new_extra(e: Dictionary) -> void:
+	if f.is_v3() and e.get("trait", "") != "":
+		_trait_panel(e)
 	var fi: Dictionary = f.found_info.get(e["id"], {})
 	var when := ""
 	if fi.has("t"):
@@ -1997,3 +2033,281 @@ func _paper_theme() -> Theme:
 	t.set_stylebox("grabber_highlight", "VScrollBar", gr)
 	t.set_stylebox("grabber_pressed", "VScrollBar", gr)
 	return t
+
+
+# ------------------------------------------------------------ v3: charakteristiky a lidé
+const V3D := preload("res://scripts/cases/nc_data_v3.gd")
+
+func _trait_name(code: String) -> String:
+	return String(V3D.TRAITS[code]["name"])
+
+## Collected → Compared (recognised) → In profile filter → Cited in report.
+func _trait_panel(e: Dictionary) -> void:
+	var id: String = e["id"]
+	var code: String = e["trait"]
+	var info: Dictionary = V3D.TRAITS[code]
+	var rec: bool = f.recognised(id)
+	var states := ["Collected"]
+	if rec: states.append("Compared with the reference")
+	if f.trait_filter.has(id): states.append("In profile filter")
+	if id in f.draft.support: states.append("Cited in report")
+	_right.add_child(_hand(" · ".join(states), 20, RED))
+	if not rec:
+		var need := ""
+		match String(e.get("method", "")):
+			"turn":
+				if not _turned.has(id): need = "Turn the record over first: this characteristic has to be checked on both sides."
+			"compare":
+				need = "Read the original beside its copy before comparing."
+		if need != "":
+			_right.add_child(_para(need, 17, INK_SOFT))
+		var cb := _ink_button("Compare with the Field Guide reference", 19)
+		cb.disabled = String(e.get("method", "")) == "turn" and not _turned.has(id)
+		cb.pressed.connect(func() -> void:
+			f.recognise(id)
+			GameState.play_2d("paper", -12.0)
+			edited.emit()
+			_redraw())
+		_right.add_child(cb)
+		return
+	_right.add_child(_para("Reference %s · %s. Valid match: %s" % [code, info["name"], info["valid"]], 17, INK))
+	var links: Array = f.trait_links(id)
+	if e.get("ambient", false) or links.is_empty():
+		_right.add_child(_para("Not yet connected to the attack. Using it in the filter is your hypothesis, not proof.", 17, RED))
+	else:
+		var names := PackedStringArray()
+		for rid: String in links:
+			names.append(String(f.display_ev(rid).get("title", rid)))
+		_right.add_child(_para("Connected to the attack by: " + ", ".join(names) + ".", 17, INK_BLUE))
+	var on: bool = f.trait_filter.has(id)
+	var ub := _ink_button("Remove from profile filter" if on else "Use in profile filter", 19)
+	ub.pressed.connect(func() -> void:
+		f.set_in_filter(id, not on)
+		GameState.play_2d("keypad_beep", -20.0, 0.7)
+		edited.emit()
+		_redraw())
+	_right.add_child(ub)
+
+
+func _row_text(p: Dictionary, prefix: String) -> String:
+	var pins: int = f.pins.get(p.id, []).size()
+	return "%s %s — %s%s" % [prefix, p.name, String(p.role), ("   📌%d" % pins) if pins > 0 else ""]
+
+
+func _people_row(pid: String, text: String, colour: Color, strike := false) -> Control:
+	var b := Button.new()
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.add_theme_font_override("font", _f_body)
+	b.add_theme_font_size_override("font_size", _sz(18))
+	b.text = text
+	b.flat = pid != _person
+	b.add_theme_color_override("font_color", Color("#fff9e8") if pid == _person else colour)
+	b.add_theme_color_override("font_hover_color", RED)
+	if pid == _person:
+		var fill := StyleBoxFlat.new()
+		fill.bg_color = Color("#453b32")
+		fill.set_content_margin_all(4)
+		for state in ["normal", "hover", "pressed"]:
+			b.add_theme_stylebox_override(state, fill)
+	b.pressed.connect(func() -> void:
+		_person = pid
+		GameState.play_2d("paper", -16.0)
+		_redraw())
+	if strike:
+		var line := ColorRect.new()
+		line.color = Color(colour, 0.85)
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.set_anchors_preset(Control.PRESET_HCENTER_WIDE)
+		line.offset_left = 30
+		line.offset_right = -6
+		line.offset_top = -1
+		line.offset_bottom = 1
+		b.add_child(line)
+	return b
+
+
+func _page_people_v3() -> void:
+	var involved: Array = f.c["persons"]
+	var inactive: Array = f.c.get("not_involved", [])
+	var codes: Array = f.filter_codes()
+	_left.add_child(_heading("People — %d involved / 20 profiles" % involved.size(), 38))
+	# working hypothesis
+	var hyp := PackedStringArray()
+	for id: String in f.trait_filter:
+		if f.recognised(id):
+			hyp.append("%s %s%s" % [f.trait_code(id), _trait_name(f.trait_code(id)), "" if not f.trait_links(id).is_empty() and not f.ev(id).get("ambient", false) else " (not yet connected to the attack)"])
+	if hyp.is_empty():
+		_left.add_child(_para("Profile filter: none. Recognise a characteristic in Evidence, then choose Use in profile filter.", 16, INK_SOFT))
+	else:
+		_left.add_child(_para("Working hypothesis — same person left: " + "; ".join(hyp), 16, INK_BLUE))
+		var clear := _ink_button("Clear profile filter", 16)
+		clear.pressed.connect(func() -> void:
+			for id: String in f.trait_filter.keys():
+				f.set_in_filter(id, false)
+			edited.emit()
+			_redraw())
+		_left.add_child(clear)
+	var chips := HFlowContainer.new()
+	chips.add_theme_constant_override("h_separation", 6)
+	for fl: Array in [["all", "All"], ["match", "Matching"], ["check", tr("journal.investigating")], ["out", "Ruled out"]]:
+		var b := _ink_button(fl[1], 16)
+		b.toggle_mode = true
+		b.button_pressed = _sfilter == fl[0]
+		b.pressed.connect(func() -> void:
+			_sfilter = fl[0]
+			_redraw())
+		chips.add_child(b)
+	var ni := _ink_button("Hide not involved" if _show_not_involved else "Show not involved", 16)
+	ni.pressed.connect(func() -> void:
+		_show_not_involved = not _show_not_involved
+		_redraw())
+	chips.add_child(ni)
+	_left.add_child(chips)
+	var rows := VBoxContainer.new()
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var matching := []
+	var mismatched := []
+	for p: Dictionary in involved:
+		(matching if f.matches_filter(p.id) else mismatched).append(p)
+	if _person == "" or (f.person(_person).is_empty() and not _person in inactive):
+		_person = involved[0]["id"]
+	var section := func(title: String) -> void:
+		rows.add_child(_lbl(title, 16, RED, _f_title))
+	var shown := 0
+	section.call("INVOLVED · MATCHING THE CURRENT HYPOTHESIS (%d)" % matching.size() if not codes.is_empty() else "INVOLVED IN THIS CASE (%d)" % involved.size())
+	for p: Dictionary in matching:
+		var reasons: Array = f.why(p.id)
+		var ruled: bool = reasons.any(func(r): return r.kind == "records")
+		var m := _mark_of(p.id)
+		if _sfilter == "out" and not (ruled or m == "out"): continue
+		if _sfilter == "check" and m != "check": continue
+		if _sfilter == "match" and codes.is_empty(): pass
+		var prefix := "✕" if ruled else ("?" if m == "check" else ("✕·" if m == "out" else "○"))
+		rows.add_child(_people_row(p.id, _row_text(p, prefix), INK_SOFT if ruled or m == "out" else INK, ruled))
+		shown += 1
+	if not mismatched.is_empty() and _sfilter != "match":
+		section.call("DOES NOT MATCH CURRENT HYPOTHESIS (%d)" % mismatched.size())
+		for p: Dictionary in mismatched:
+			if _sfilter == "check" and _mark_of(p.id) != "check": continue
+			rows.add_child(_people_row(p.id, _row_text(p, "≠"), INK_SOFT))
+			shown += 1
+	if not inactive.is_empty() and _show_not_involved and _sfilter == "all":
+		section.call("NOT INVOLVED IN THIS CASE (%d)" % inactive.size())
+		for pid: String in inactive:
+			var rp: Dictionary = preload("res://scripts/cases/nc_gen_v3.gd").person(pid)
+			rows.add_child(_people_row(pid, "— %s — %s · not involved" % [rp.name, rp.role], Color("#8a8072"), true))
+	rows.add_child(_para("○ open   ? investigating   ✕ ruled out by records   ✕· your own mark   ≠ does not match your hypothesis   — not involved", 14, INK_SOFT))
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(0, 520)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.add_child(rows)
+	_left.add_child(sc)
+	sc.set_deferred("scroll_vertical", _sscroll)
+	sc.get_v_scroll_bar().value_changed.connect(func(v: float) -> void:
+		if sc.is_visible_in_tree(): _sscroll = int(v))
+	if _cmp != "" and _cmp != _person and not f.person(_cmp).is_empty() and not f.person(_person).is_empty():
+		_compare_page(_person, _cmp)
+	else:
+		_person_page_v3(_person)
+
+
+func _open_record(pid: String, id: String) -> void:
+	_back_person = pid
+	_tab = "dukazy"
+	_sel = id
+	_opened = true
+	_filter = ""
+	_pair = []
+	_redraw()
+
+
+func _person_page_v3(pid: String) -> void:
+	var V3 = preload("res://scripts/cases/nc_gen_v3.gd")
+	var rp: Dictionary = V3.person(pid)
+	var p: Dictionary = f.person(pid)
+	var involved := not p.is_empty()
+	_right.add_child(_heading(String(rp.name).to_upper(), 36))
+	_right.add_child(_lbl("%s · %s" % [rp.role, pid.replace("_", " ")], 19, INK_SOFT, _f_italic))
+	_right.add_child(_para(String(rp.bio), 17, INK))
+	var sig := PackedStringArray()
+	for code: String in rp.sig:
+		sig.append("%s %s" % [code, _trait_name(code)])
+	_right.add_child(_para("Characteristics (personal dossier): " + " · ".join(sig), 17, INK_BLUE))
+	if involved:
+		_right.add_child(_para("In the building that night: " + String(p.detail) + (". " + String(p.relation).left(1).to_upper() + String(p.relation).substr(1) + "." if String(p.get("relation", "")) != "" else "."), 17, INK))
+	_right.add_child(_heading("Why?", 22))
+	var reasons: Array = f.why(pid)
+	if reasons.is_empty():
+		_right.add_child(_para("Nothing you have read so far rules this person out, and they match your current hypothesis.", 16, INK_SOFT))
+	for r: Dictionary in reasons:
+		var txt := ""
+		match String(r.kind):
+			"not_involved": txt = "Not involved in this case: signed out before the building was closed. Not available for the accusation."
+			"filter": txt = "Does not match current hypothesis: no %s in this person’s profile. %s" % [_trait_name(r.code), "The trace is connected to the attack by a record." if r.connected else "The trace is not yet connected to the attack."]
+			"records": txt = "Ruled out by records you have read (alibi or other established fact):"
+			"manual": txt = "Your own mark: ruled out. This does not change the case."
+		_right.add_child(_para(txt, 16, RED if r.kind == "records" else INK))
+		for rid: String in r.records:
+			if f.has(rid):
+				var b := _ink_button("Open: " + String(f.display_ev(rid).title), 15)
+				b.pressed.connect(func() -> void: _open_record(pid, rid))
+				_right.add_child(b)
+	if not involved:
+		return
+	var marks := HBoxContainer.new()
+	marks.add_theme_constant_override("separation", 8)
+	for mk: Array in [["", tr("journal.clear")], ["check", tr("journal.investigating")], ["out", "Rule Out"]]:
+		var b := _ink_button(mk[1], 17)
+		b.toggle_mode = true
+		b.button_pressed = _mark_of(pid) == mk[0]
+		b.pressed.connect(func() -> void:
+			f.set_mark(pid, mk[0])
+			GameState.play_2d("keypad_beep", -20.0, 0.6)
+			_redraw())
+		marks.add_child(b)
+	_right.add_child(marks)
+	_right.add_child(_heading(tr("journal.testimony"), 20))
+	if f.heard.has(pid):
+		for line: String in p["statement"]:
+			_right.add_child(_typed("Unverified: " + line, 16))
+		for k: String in f.asked:
+			if k.begins_with(pid + "|"):
+				_right.add_child(_typed(String(f.asked[k]), 15))
+	else:
+		_right.add_child(_hand("Not heard yet. Open Statements to contact this person.", 19, INK_BLUE))
+	_right.add_child(_heading(tr("journal.pins"), 20))
+	for x: Dictionary in f.pins.get(pid, []):
+		var row := HBoxContainer.new()
+		var t := _para("📌 %s – %s" % [f.display_ev(x["ev"]).get("title", x["ev"]), x["reason"] if String(x["reason"]) != "" else tr("journal.no_reason")], 16, INK)
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(t)
+		var op := _ink_button(tr("journal.original"), 15)
+		op.pressed.connect(func() -> void: _open_record(pid, x["ev"]))
+		row.add_child(op)
+		var un := _ink_button(tr("journal.unpin"), 15)
+		un.pressed.connect(func() -> void:
+			f.unpin(pid, x["ev"])
+			_redraw())
+		row.add_child(un)
+		_right.add_child(row)
+	var found: Array = f.display_evidence()
+	if not found.is_empty():
+		var pick := OptionButton.new()
+		for e: Dictionary in found:
+			pick.add_item(String(e["title"]))
+			pick.set_item_metadata(pick.item_count - 1, e["id"])
+		_right.add_child(pick)
+		var reason := LineEdit.new()
+		reason.placeholder_text = tr("journal.pin_reason")
+		reason.text = f.pin_drafts.get(pid, "")
+		reason.text_changed.connect(func(value: String):
+			f.pin_drafts[pid] = value
+			edited.emit())
+		reason.add_theme_font_size_override("font_size", _sz(17))
+		_right.add_child(reason)
+		var pb := _ink_button(tr("journal.pin") + " (a pin is your note, not a verdict)", 16)
+		pb.pressed.connect(func() -> void:
+			f.pin(pid, String(pick.get_item_metadata(pick.selected)), reason.text.strip_edges())
+			f.pin_drafts.erase(pid)
+			_redraw())
+		_right.add_child(pb)

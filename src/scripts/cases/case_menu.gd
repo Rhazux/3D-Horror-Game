@@ -627,11 +627,20 @@ func show_handbook() -> void:
 	handbook_shell.show()
 	_fit()
 	_left.add_child(_heading("Field computer · handbook",48))
-	var chapters := ["Field methods","Working with traces","Making an accusation"]
+	var chapters := ["Field methods","Working with traces","Characteristics","The twenty people","Making an accusation"]
+	var traits := PackedStringArray()
+	for code: String in V3.D.TRAIT_ORDER:
+		var t: Dictionary = V3.D.TRAITS[code]
+		traits.append("%s · %s\n%s Valid match: %s Looks similar: %s" % [code, t.name, t.what, t.valid, t.similar])
+	var people := PackedStringArray()
+	for p: Dictionary in V3.D.PEOPLE:
+		people.append("%s · %s · %s" % [p.name, p.role, " ".join(p.sig)])
 	var contents := [
-		"Start with the duty report. Look for an identifiable room, work surface or witness position. Read both sides of the record and compare the time with another source.",
-		"Use a sterile swab on a blood stain and the brush on a fingerprint. Open Laboratory in your field computer. Prepare the trace and compare it with a reference card you have collected. A fingerprint establishes contact. A dated issue record can establish when the person had access.",
-		"Open the suspect’s page, pin the records you rely on and write your reason. Open Final Report in your field computer, choose your answers and attach records that support each one. Take the report to the building exit and select Submit and leave. The archive keeps your report and explains the result."]
+		"Read the case → Find evidence → Compare and connect → Prepare your report → Submit at the exit. Start with the case file. Look for an identifiable room, work surface or witness position. Read both sides of a record and compare its time with another source.",
+		"Use a sterile swab on a blood stain or a fragment, the brush on a fingerprint, and photograph tool marks and tape ends. Press J at any time to open your field computer: Evidence, People, Laboratory, Statements, Timeline, Final Report and this guide. A fingerprint establishes contact. A dated issue record can establish when the person had access.",
+		"Six working characteristics. Each is shared by ten of the twenty people; three together point to one profile. A characteristic only counts for the profile filter once you have compared it with the reference, and it says nothing about guilt until a record connects that trace to the attack.\n\n" + "\n\n".join(traits),
+		"Every new case draws on the same twenty people. Their names and characteristics never change. In each case only some of them were in the building; the rest are listed as not involved.\n\n" + "\n".join(people),
+		"Open the person’s page, pin the records you rely on and write your reason. Open Final Report in your field computer, choose your answers and attach records that support each one. Take the report to the building exit and select Submit & Leave. The archive keeps your report and explains the result."]
 	for i in chapters.size():
 		var item := _ink_button(chapters[i],26)
 		item.pressed.connect(func(): last_method=i; show_handbook())
@@ -640,7 +649,13 @@ func show_handbook() -> void:
 	files.pressed.connect(show_archive)
 	_left.add_child(files)
 	_right.add_child(_heading(chapters[last_method],39))
-	_right.add_child(_typed(contents[last_method],25))
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(0, 640)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var body := _typed(contents[last_method], 20 if last_method in [2, 3] else 25)
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(body)
+	_right.add_child(sc)
 	var back := _ink_button(tr("select.back"),24)
 	back.pressed.connect(_close)
 	_right.add_child(back)

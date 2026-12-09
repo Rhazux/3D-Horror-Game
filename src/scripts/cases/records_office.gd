@@ -249,16 +249,19 @@ func open_station(id: String) -> void:
 	panel.add_child(column)
 	if id == "settings":
 		column.add_child(SettingsPanel.new())
+	elif id == "credits":
+		column.add_child(CreditsPanel.new())
 
 	else:
 		column.add_child(UITheme.title_label(tr("office.title"),36))
 		if File.has_save():
-			column.add_child(UITheme.button(tr("menu.continue"),func():
+			column.add_child(UITheme.button("Continue Case",func():
 				CaseSession.pending_save = File.load_save()
 				GameState.change_scene("res://scenes/case_game.tscn")))
 		column.add_child(UITheme.button(tr("menu.archive"),switch_station.bind("archive")))
 		column.add_child(UITheme.button(tr("menu.settings"),switch_station.bind("settings")))
-		column.add_child(UITheme.button(tr("menu.quit"),GameState.quit_game))
+		column.add_child(UITheme.button(tr("menu.credits"),switch_station.bind("credits")))
+		column.add_child(UITheme.button("Quit to Desktop",GameState.quit_game))
 	column.add_child(UITheme.button(tr("select.back"),close_page))
 	panel.reset_size()
 	panel.position = (get_viewport().get_visible_rect().size - panel.size)*.5

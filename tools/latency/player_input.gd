@@ -71,7 +71,7 @@ func run() -> void:
 						await get_tree().create_timer(float(item[1])).timeout
 					elif item[0] == "end":
 						audio_chunk()
-						get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+						get_tree().quit()
 						return
 				await get_tree().create_timer(.25).timeout
 				await RenderingServer.frame_post_draw

@@ -4452,3 +4452,6 @@ msgstr "Follow the auditorium aisle towards the screen. The film inspection benc
 
 msgid "links.available"
 msgstr "Records available in your file: {count}"
+
+msgid "Zamčeno. Za dveřmi je slyšet jen kapání vody – schodiště je zatopené."
+msgstr "Locked. Water drips behind the door. The stairs are flooded."

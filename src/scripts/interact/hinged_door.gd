@@ -80,7 +80,7 @@ func interact(_player: Node) -> void:
 			set_open(true)
 		else:
 			GameState.play_3d("door_locked", handle_pos(), -3.0)
-			GameState.show_message(locked_message)
+			GameState.show_message(tr(locked_message))
 			locked_attempt.emit()
 		return
 	if not is_open:

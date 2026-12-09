@@ -87,16 +87,17 @@ static func solid_box(parent: Node, size: Vector3, pos: Vector3, mat: Material, 
 	return mi
 
 
-static func collider(parent: Node, size: Vector3, pos: Vector3, rot: Vector3 = Vector3.ZERO, layer: int = 1) -> StaticBody3D:
+static func collider(parent: Node, size: Vector3, pos: Vector3, rot: Vector3 = Vector3.ZERO, layer: int = 1, shape: BoxShape3D = null) -> StaticBody3D:
 	var sb := StaticBody3D.new()
 	sb.position = pos
 	sb.rotation_degrees = rot
 	sb.collision_layer = layer
 	sb.collision_mask = 0
 	var cs := CollisionShape3D.new()
-	var sh := BoxShape3D.new()
-	sh.size = size
-	cs.shape = sh
+	if shape == null:
+		shape = BoxShape3D.new()
+		shape.size = size
+	cs.shape = shape
 	sb.add_child(cs)
 	parent.add_child(sb)
 	return sb

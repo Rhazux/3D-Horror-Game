@@ -151,6 +151,17 @@ static func has_model(pname: String) -> bool:
 
 
 ## Vloží model. overrides: {"název_materiálu": Material} pro materiály řízené skriptem (např. světla).
+## Keep imported furniture available until this scene is released. Repeated
+## chairs and cabinets reuse the exact PackedScene and still instantiate separate nodes.
+static func _model_library(parent: Node) -> Dictionary:
+	var owner_node := parent
+	while owner_node.get_parent() != null and not owner_node.get_parent() is Window:
+		owner_node = owner_node.get_parent()
+	if not owner_node.has_meta("prop_models"):
+		owner_node.set_meta("prop_models", {})
+	return owner_node.get_meta("prop_models")
+
+
 static func spawn(parent: Node, pname: String, pos: Vector3, rot_y: float = 0.0, collide: bool = true, overrides: Dictionary = {}, extra_rot: Vector3 = Vector3.ZERO) -> Node3D:
 	var root := Node3D.new()
 	root.name = pname.capitalize().replace(" ", "")
@@ -160,15 +171,23 @@ static func spawn(parent: Node, pname: String, pos: Vector3, rot_y: float = 0.0,
 	root.rotation_degrees = Vector3(extra_rot.x, rot_y, extra_rot.z)
 	var path := MODELS + pname + ".glb"
 	var info: Array = INFO.get(pname, [])
-	if ResourceLoader.exists(path):
-		var scene: PackedScene = load(path)
+	var library := _model_library(parent)
+	if not library.has(pname):
+		library[pname] = load(path) if ResourceLoader.exists(path) else null
+	var scene: PackedScene = library[pname]
+	if scene != null:
 		var inst := scene.instantiate()
 		root.add_child(inst)
 		remap_materials(inst, overrides)
 	elif info.size() == 2:
 		Geo.box(root, info[0], info[1], Mats.metal_white())
 	if collide and info.size() == 2:
-		var sb := Geo.collider(root, info[0], info[1])
+		var size_key: Vector3 = info[0]
+		if not library.has(size_key):
+			var shape := BoxShape3D.new()
+			shape.size = size_key
+			library[size_key] = shape
+		var sb := Geo.collider(root, size_key, info[1], Vector3.ZERO, 1, library[size_key])
 		sb.set_meta("prop", pname)
 	return root
 

@@ -1,0 +1,85 @@
+['D:/Codex/Odlozene-spisy-0.13.4/projekt/tools/latency/route.gd', 'high', '--csv=D:/Codex/Odlozene-spisy-0.13.5/nastěnky/vykon-2-po/frames.csv']
+AC=0 battery=73%
+Power Scheme GUID: 64a64f24-65b9-4b56-befd-5ec1eaced9b3  (Silent)
+name, pstate, temperature.gpu, clocks.current.graphics [MHz], clocks.current.memory [MHz], utilization.gpu [%], power.draw [W]
+
+NVIDIA GeForce RTX 4060 Laptop GPU, P3, 57, 2460 MHz, 7001 MHz, 5 %, 22.86 W
+process_name
+
+CrossDeviceResume.exe
+
+explorer.exe
+
+StartMenuExperienceHost.exe
+
+SearchHost.exe
+
+ShellExperienceHost.exe
+
+msedgewebview2.exe
+
+ArmouryCrate.exe
+
+msedge.exe
+
+EpicGamesLauncher.exe
+
+EpicWebHelper.exe
+
+EOSOverlayRenderer-Win64-Shipping.exe
+
+AMDRSSrcExt.exe
+
+ChatGPT.exe
+
+codex-computer-use-swift.exe
+
+RadeonSoftware.exe
+
+chrome.exe
+
+chrome.exe
+
+ShellHost.exe
+AC=0 battery=72%
+Power Scheme GUID: 64a64f24-65b9-4b56-befd-5ec1eaced9b3  (Silent)
+name, pstate, temperature.gpu, clocks.current.graphics [MHz], clocks.current.memory [MHz], utilization.gpu [%], power.draw [W]
+
+NVIDIA GeForce RTX 4060 Laptop GPU, P3, 58, 2460 MHz, 7001 MHz, 5 %, 25.70 W
+process_name
+
+CrossDeviceResume.exe
+
+explorer.exe
+
+StartMenuExperienceHost.exe
+
+SearchHost.exe
+
+ShellExperienceHost.exe
+
+msedgewebview2.exe
+
+ArmouryCrate.exe
+
+msedge.exe
+
+EpicGamesLauncher.exe
+
+EpicWebHelper.exe
+
+EOSOverlayRenderer-Win64-Shipping.exe
+
+AMDRSSrcExt.exe
+
+ChatGPT.exe
+
+codex-computer-use-swift.exe
+
+RadeonSoftware.exe
+
+chrome.exe
+
+chrome.exe
+
+ShellHost.exe

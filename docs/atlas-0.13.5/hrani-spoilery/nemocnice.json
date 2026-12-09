@@ -1,0 +1,151 @@
+{
+  "attempt_no": 1,
+  "code": "N112-NTHHV-A",
+  "date": "2026-12-09 11:39:26",
+  "field_mode": "cold",
+  "found": 11,
+  "level": 0,
+  "notes": [],
+  "pav_name": "Příjmový pavilon",
+  "result": {
+    "answered": 2,
+    "consequence": "Rodina Arnošta Kafky dostala dopis z archivu s jménem, které léta chybělo.",
+    "culprit": "Monika Zíková",
+    "date": "2026-12-09 11:39:26",
+    "decisive_text": "Shoda krevních znaků dokazuje jen původ krve. Dva lidé měli stejné čitelné znaky – rozhodlo alibi.",
+    "dims": [
+      {
+        "answer": "p4",
+        "answer_text": "Monika Zíková",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Dried blood in the examination room, by the radiator. A sample can be collected.",
+            "id": "krev_utocnika",
+            "room": "Vyšetřovna",
+            "status": "cited",
+            "title": "Unidentified blood drops · by the radiator",
+            "where": "Examination room · by the radiator"
+          },
+          {
+            "excerpt": "Examination in the examination room. Arnošt Kafka sustained a blunt-force injury. The victim’s blood markers are A · 11 · S. There is also another person’s blood on th…",
+            "id": "ohledani",
+            "room": "Vyšetřovna",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Examination room · desk by the left wall"
+          },
+          {
+            "excerpt": "Off-site call, 21:17–22:00. Crew: Blanka Šťastná.",
+            "id": "alibi_krev",
+            "room": "Laboratoř",
+            "status": "cited",
+            "title": "Ambulance trip sheet · separate sheet",
+            "where": "Operating theatre laboratory · table by the bottom wall"
+          },
+          {
+            "excerpt": "Reference cards: Naděžda Lásková: E · 16 · S; Gabriela Machová: A · 10 · P; Monika Zíková: D · 17 · R.",
+            "id": "karty_krev2",
+            "room": "Laboratoř",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 2",
+            "where": "Operating theatre laboratory · table by the bottom wall"
+          },
+          {
+            "excerpt": "Reference cards: Irena Hrušková: A · 18 · R; Dana Musilová: C · 13 · T; Blanka Šťastná: D · 17 · P.",
+            "id": "karty_krev1",
+            "room": "Laboratoř",
+            "status": "cited",
+            "title": "Staff blood profiles · folder 1",
+            "where": "Operating theatre laboratory · cabinet by the top wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p4"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Monika Zíková.",
+        "state": "Správně doloženo",
+        "truth_text": "Monika Zíková",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "sluchatko",
+        "answer_text": "telefonní sluchátko",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the examination room: telephone handset, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner identif…",
+            "id": "predmet",
+            "room": "Vyšetřovna",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Examination room · desk by the left wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "sluchatko"
+        ],
+        "proves": "Tvé přílohy samy dokazují: telefonní sluchátko.",
+        "state": "Správně doloženo",
+        "truth_text": "telefonní sluchátko",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "found": 11,
+    "known": "Čas nálezu: 22.05. Čas činu úředně doložen: 21.32 až 21.42 (přerušený hovor oběti v ústředně). Místo činu je totožné s místem nálezu: „Vyšetřovna“. Pavilon byl uzavřený; ve službě bylo 6 lidí (soupis na vrátnici).",
+    "links": [
+      "Na místě činu je cizí krev; čitelné znaky D · 17 odpovídají jen dvěma lidem.",
+      "Blanka Šťastná má stejné znaky, ale v rozhodné době doložené alibi (jízdní výkaz sanitky).",
+      "Útočník se podle ohledání při zápase pořezal – cizí krev na místě činu nepatří oběti a spojuje jeho stopu s činem."
+    ],
+    "of": 2,
+    "ok": 2,
+    "report": "Příjmový pavilon, 3. listopadu 1994. Ve 22.05 našla noční služba v místnosti „Vyšetřovna“ tělo: Arnošt Kafka, skladník. Ve služebním hlášení stojí, že měl být tou dobou na recepci. Naposledy ho spolehlivě viděla Irena Hrušková ve 20.57. Při revizi starých pitevních zpráv si soudní lékař všiml, že zranění neodpovídá pádu, jak stojí v hlášení.",
+    "reward": {
+      "code": "N112-NTHHV-A",
+      "reasons": [
+        [
+          "První smysluplný krok – vlastní zdůvodnění nebo laboratorní porovnání",
+          15
+        ],
+        [
+          "Zdůvodněné vyřešení – doložené obvinění",
+          100
+        ],
+        [
+          "Doložené další odpovědi protokolu (1)",
+          10
+        ],
+        [
+          "První doložené vyřešení spisu N112-NTHHV-A (jednorázový bonus)",
+          25
+        ]
+      ],
+      "solved": true,
+      "xp": 150
+    },
+    "solved": true,
+    "story": "Monika Zíková se ve 21.39 setkala s obětí v místnosti „Vyšetřovna“ a udeřila ho sluchátkem. ",
+    "support": [
+      "Soupis osob ve službě",
+      "Cizí kapky krve – u radiátoru",
+      "Lékařská zpráva a ohledání",
+      "Protokol o zajištění předmětu",
+      "Jízdní výkaz sanitky – samostatný list",
+      "Laboratorní karty – krevní znaky (2. složka)",
+      "Laboratorní karty – krevní znaky (1. složka)"
+    ],
+    "total": 11,
+    "verdict": "Doložené obvinění"
+  },
+  "run_id": "1796810003-4550",
+  "save": {},
+  "status": "uzavřený",
+  "title": "Smrt Arnošta Kafky",
+  "type": "nove",
+  "victim_name": "Arnošt Kafka"
+}

@@ -1,0 +1,183 @@
+{
+  "attempt_no": 1,
+  "code": "N242-JL3QW-A",
+  "date": "2026-12-09 15:09:17",
+  "field_mode": "cold",
+  "found": 20,
+  "level": 3,
+  "notes": [],
+  "pav_name": "Provozní pavilon",
+  "result": {
+    "answered": 4,
+    "consequence": "Rodina Hedviky Sládkové dostala dopis z archivu s jménem, které léta chybělo.",
+    "culprit": "Naděžda Machová",
+    "date": "2026-12-09 15:09:17",
+    "decisive_text": "Otisk dokazuje jen kontakt s pouzdrem, ne čas. Výdejka z něj dělá silnou teorii, list o vrácení ji vyvrací a sešit vrátnice ukazuje, kdo klíč držel v rozhodné době.",
+    "dims": [
+      {
+        "answer": "p9",
+        "answer_text": "Naděžda Machová",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Examination in the operations archive. Hedvika Sládková sustained a blunt-force injury. The victim’s blood markers are D · 10 · R. There is little blood around the bod…",
+            "id": "ohledani",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Operations archive · cabinet by the top wall"
+          },
+          {
+            "excerpt": "21:24 · Naděžda Machová took the operations office key from the board. “Just for a minute. I’ll bring it back.” Issued by Miroslava Brabcová. Return field blank.",
+            "id": "predani",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Out-of-hours key issue · porter’s notebook",
+            "where": "Operations archive · cabinet by the left wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p9"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Naděžda Machová.",
+        "state": "Správně doloženo",
+        "truth_text": "Naděžda Machová",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "hasak",
+        "answer_text": "hasák z dílny",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the operations office: workshop pipe wrench, bearing traces of the victim’s blood. The wound is consistent with the shape of this object. The examiner ide…",
+            "id": "predmet",
+            "room": "Kancelář provozu",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Operations office · desk by the right wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "hasak"
+        ],
+        "proves": "Tvé přílohy samy dokazují: hasák z dílny.",
+        "state": "Správně doloženo",
+        "truth_text": "hasák z dílny",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "X",
+        "answer_text": "Kancelář provozu",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Dried blood in the operations office, by the radiator. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Kancelář provozu",
+            "status": "cited",
+            "title": "Blood on the floor · by the radiator",
+            "where": "Operations office · by the radiator"
+          },
+          {
+            "excerpt": "Examination in the operations archive. Hedvika Sládková sustained a blunt-force injury. The victim’s blood markers are D · 10 · R. There is little blood around the bod…",
+            "id": "ohledani",
+            "room": "Provozní archiv",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Operations archive · cabinet by the top wall"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "X"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Kancelář provozu.",
+        "state": "Správně doloženo",
+        "truth_text": "Kancelář provozu",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "21.30 až 21.40",
+        "answer_text": "21.30 až 21.40",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the operations office. The victim’s call began at 21:28 and broke off mid-sentence at 21:30. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Telefonní ústředna",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "Switchboard room · cabinet by the left wall"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "21.30 až 21.40"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 21.30 až 21.40.",
+        "state": "Správně doloženo",
+        "truth_text": "21.30 až 21.40",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "found": 20,
+    "known": "Čas nálezu: 21.57. Čas činu zatím neznámý – známý je jen čas nálezu. Místo nálezu: „Provozní archiv“. Zda tam došlo i k činu, není ověřeno. Pavilon byl uzavřený; ve službě bylo 20 lidí (soupis na vrátnici).",
+    "links": [
+      "Otisk na pouzdře patří Monika Křížová – dotýkala se ho, a podle výdejky měla klíč od 19.06.",
+      "List o vrácení: klíč se vrátil na vrátnici v 20.16, dávno před rozhodnou dobou. Kontakt s pouzdrem je z odpolední práce.",
+      "V 21.24 si klíč z tabule vzala Naděžda Machová (sešit vrátnice) – v rozhodné době ho držela jen ona."
+    ],
+    "of": 4,
+    "ok": 4,
+    "report": "Provozní pavilon, 21. února 1998. Ve 21.57 našla noční služba v místnosti „Provozní archiv“ tělo: Hedvika Sládková, laborantka. Ve služebním hlášení stojí, že měla být tou dobou na recepci. Naposledy ji spolehlivě viděla Eva Holubová ve 21.13. Bývalý zaměstnanec pavilonu se po letech ozval, že tu noc viděl něco, co do hlášení nikdo nezapsal.",
+    "reward": {
+      "code": "N242-JL3QW-A",
+      "reasons": [
+        [
+          "První smysluplný krok – vlastní zdůvodnění nebo laboratorní porovnání",
+          15
+        ],
+        [
+          "Zdůvodněné vyřešení – doložené obvinění",
+          100
+        ],
+        [
+          "Doložené další odpovědi protokolu (3)",
+          30
+        ],
+        [
+          "První doložené vyřešení spisu N242-JL3QW-A (jednorázový bonus)",
+          25
+        ]
+      ],
+      "solved": true,
+      "xp": 170
+    },
+    "solved": true,
+    "story": "Naděžda Machová se ve 21.31 setkala s obětí v místnosti „Kancelář provozu“ a udeřila ji hasákem. Tělo pak přenesla do místnosti „Provozní archiv“.",
+    "support": [
+      "Náhradní výdej klíče (sešit vrátnice)",
+      "List o vrácení klíče",
+      "Soupis osob ve službě",
+      "Výpis posledního hovoru oběti",
+      "Protokol o zajištění předmětu",
+      "Krevní stopa na podlaze – u radiátoru",
+      "Výdejka klíčů",
+      "Lékařská zpráva a ohledání"
+    ],
+    "total": 22,
+    "verdict": "Doložené obvinění"
+  },
+  "run_id": "1796823038-37079",
+  "status": "uzavřený",
+  "title": "Smrt Hedviky Sládkové",
+  "type": "nove",
+  "victim_name": "Hedvika Sládková"
+}

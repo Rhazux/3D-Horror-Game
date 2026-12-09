@@ -1,0 +1,27 @@
+Dvě aktivace návratu do nabídky v odstupu 70 ms.
+Před opravou: 0xC0000005 při stavbě již odpojené scény.
+Po opravě: tři procesy skončily s kódem 0.
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START MENU TRANSITION
+Detaily: vloženo 114, přeskočeno (nevešlo se) 17
+MENU TRANSITION entries 1 passed true
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START MENU TRANSITION
+Detaily: vloženo 114, přeskočeno (nevešlo se) 17
+MENU TRANSITION entries 1 passed true
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START MENU TRANSITION
+Detaily: vloženo 114, přeskočeno (nevešlo se) 17
+MENU TRANSITION entries 1 passed true
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

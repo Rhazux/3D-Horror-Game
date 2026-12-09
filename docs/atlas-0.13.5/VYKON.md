@@ -1,74 +1,59 @@
-# Výkon Windows 0.13.5-dev
+# Výkon rozbaleného Windows sestavení
 
-Stejný spis N112-6UUPW-A. Vulkan Forward+, RTX 4060 Laptop, skutečných 1920 × 1080, 3D 1,0, High, VSync vypnutý a FPS bez omezení. Notebook byl na síti, baterie 100 %, úspora baterie vypnutá a napájecí profil Silent. Na ploše běžely i další grafické aplikace včetně jiné hry. Frekvence a vytížení tedy kolísaly. Jednotlivé páry byly postupné, každý start použil nový proces a izolovaný profil. Cache ovladače a systému se mezi starty nemazaly.
+Herní revize `4ed54caa5f0f2fb002d3a5ca8703ca1fd716c19a`. Godot 4.7.2, Forward+, Vulkan, RTX 4060 Laptop, skutečný cíl 1920 × 1080, High, render scale 1, VSync vypnutý a FPS bez limitu. V měření se nepořizovalo video ani snímky. Každý proces dostal samostatný profil. Disková a ovladačová cache systému mezi starty zůstávaly zahřáté.
 
-## Chůze od recepce do chodby A
+Notebook běžel na baterii v profilu Silent. Soupisy klientů GPU, teploty, napájení a takty jsou u každého páru. Telemetrie před a po běhu neurčuje dobu vytížení ostatních aplikací během jednotlivého snímku.
 
-| Pár/verze | Snímky | FPS | p50 ms | p95 | p99 | max | >25 ms | >50 ms | GPU p50 ms | Volání p50 | Objekty p50 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 / 0.13.4 | 646 | 56.45 | 17.71 | 23.61 | 26.95 | 31.5 | 17 | 0 | 16.48 | 2594.5 | 4857.0 |
-| 1 / 0.13.5 | 544 | 47.07 | 21.57 | 27.1 | 29.53 | 33.25 | 70 | 0 | 19.43 | 2545.0 | 4641.5 |
-| 2 / 0.13.4 | 567 | 49.09 | 20.08 | 25.81 | 28.07 | 31.79 | 47 | 0 | 18.59 | 2600.0 | 4857.0 |
-| 2 / 0.13.5 | 633 | 54.98 | 18.29 | 22.81 | 26.62 | 68.87 | 13 | 2 | 16.83 | 2608.0 | 4624.0 |
-| 3 / 0.13.4 | 636 | 55.72 | 17.85 | 23.74 | 26.25 | 27.54 | 14 | 0 | 16.78 | 2542.0 | 4811.5 |
-| 3 / 0.13.5 | 575 | 50.2 | 20.06 | 26.35 | 29.91 | 32.3 | 65 | 0 | 18.23 | 2601.0 | 4711.0 |
+## Nemocnice, stejný spis N112-6UUPW-A
 
-## Čas do obrazu a načtení
+Pořadí bylo před → po, po → před, před → po. Každá dvojice používá skutečnou chůzi kolem recepce a do chodby A se shodnými cílovými body. Tabulka počítá FPS jako počet vykreslených snímků dělený dobou úseku. Percentil používá nejbližší pořadovou statistiku směrem nahoru. Low FPS je převrácená hodnota průměru nejpomalejšího 1 % či 0,1 % snímků, zaokrouhleného počtem snímků nahoru.
 
-Interakce mají dva sloupce v každém poli, nejprve CPU obsluhy a poté dobu do prvního vykreslení v ms. Čas tabule zachycuje začátek přiblížení. Pohyb kamery trvá dalších přibližně 320 ms.
+| Úsek | Snímků | s | FPS | p50 ms | p95 | p99 | max | >25 | >50 | 1 % low FPS | 0,1 % low FPS | GPU p50 ms | render CPU p50 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [1 / pred](mereni-nastenky/vykon-1-pred/frames.csv) | 950 | 12.08 | 78.67 | 12.78 | 14.53 | 16.36 | 17.01 | 0 | 0 | 60.11 | 58.78 | 12.22 | 3.60 |
+| [1 / po](mereni-nastenky/vykon-1-po/frames.csv) | 943 | 12.11 | 77.87 | 12.89 | 14.68 | 16.44 | 17.45 | 0 | 0 | 59.23 | 57.32 | 12.34 | 3.81 |
+| [2 / pred](mereni-nastenky/vykon-2-pred/frames.csv) | 931 | 12.11 | 76.87 | 13.06 | 14.83 | 16.68 | 17.20 | 0 | 0 | 59.10 | 58.14 | 12.49 | 3.23 |
+| [2 / po](mereni-nastenky/vykon-2-po/frames.csv) | 931 | 12.12 | 76.82 | 13.12 | 14.93 | 16.71 | 17.57 | 0 | 0 | 58.61 | 56.91 | 12.56 | 3.69 |
+| [3 / pred](mereni-nastenky/vykon-3-pred/frames.csv) | 922 | 12.11 | 76.15 | 13.18 | 15.04 | 16.83 | 17.47 | 0 | 0 | 58.55 | 57.23 | 12.62 | 3.23 |
+| [3 / po](mereni-nastenky/vykon-3-po/frames.csv) | 931 | 12.11 | 76.90 | 13.05 | 14.74 | 16.77 | 17.31 | 0 | 0 | 58.84 | 57.78 | 12.48 | 3.25 |
 
-| Pár/verze | Tabule | Znovu | Kufr | Dokument | Znovu | Deník | Znovu | Dveře | Znovu | Služebna od spuštění ms | Mapa do úvodu ms |
-|---|---|---|---|---|---|---|---|---|---|---:|---:|
-| 1 / 0.13.4 | 17.701 / 29.501 | 13.417 / 17.751 | 10.05 / 15.894 | 12.697 / 21.045 | 10.487 / 18.438 | 12.77 / 23.085 | 11.5 / 21.964 | 4.318 / 16.786 | 0.131 / 15.628 | 2992 | 7817.748 |
-| 1 / 0.13.5 | 1.503 / 6.452 | 1.711 / 5.45 | 10.532 / 18.206 | 14.863 / 22.276 | 6.461 / 20.251 | 6.097 / 21.226 | 5.364 / 19.59 | 0.12 / 18.071 | 0.113 / 16.777 | 3192 | 10322.97 |
-| 2 / 0.13.4 | 19.704 / 35.026 | 12.879 / 17.637 | 12.319 / 18.111 | 15.347 / 24.232 | 10.033 / 16.524 | 8.859 / 17.913 | 10.268 / 17.989 | 3.041 / 15.575 | 0.14 / 10.17 | 3260 | 7807.0 |
-| 2 / 0.13.5 | 1.788 / 4.799 | 1.71 / 5.212 | 12.815 / 21.676 | 13.891 / 21.674 | 6.646 / 17.209 | 6.527 / 19.236 | 6.59 / 21.901 | 0.112 / 20.361 | 0.111 / 16.029 | 3085 | 8001.619 |
-| 3 / 0.13.4 | 13.917 / 24.941 | 12.788 / 17.575 | 7.363 / 12.568 | 16.975 / 26.826 | 9.129 / 20.892 | 9.992 / 21.716 | 10.003 / 16.796 | 1.434 / 19.029 | 0.11 / 18.053 | 2921 | 8020.559 |
-| 3 / 0.13.5 | 2.025 / 4.115 | 1.745 / 5.301 | 9.667 / 17.339 | 14.151 / 23.414 | 6.293 / 20.618 | 5.528 / 22.095 | 5.182 / 20.686 | 0.107 / 20.308 | 0.109 / 19.297 | 2756 | 7575.436 |
+## Obsluha interakcí a první vykreslený snímek
 
-## Fáze
+Časy jsou v ms. V každé dvojici je první čas návrat CPU z požadavku, druhý zahrnuje první dokončený snímek. Nový výjezd mění stav až tlačítkem Depart.
 
-| Pár/verze | Fáze | FPS | p50 | p95 | p99 | max ms | >25 | >50 |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 / 0.13.4 | office | 137.66 | 6.48 | 8.7 | 15.89 | 117.72 | 1 | 1 |
-| 1 / 0.13.4 | map_loading | 31.59 | 14.75 | 43.75 | 180.19 | 2957.27 | 25 | 11 |
-| 1 / 0.13.4 | intro | 56.28 | 17.73 | 21.74 | 22.46 | 27.46 | 1 | 0 |
-| 1 / 0.13.4 | walk | 56.45 | 17.71 | 23.61 | 26.95 | 31.5 | 17 | 0 |
-| 1 / 0.13.4 | interaction | 52.84 | 18.85 | 21.75 | 22.66 | 22.84 | 0 | 0 |
-| 1 / 0.13.5 | office | 185.62 | 5.41 | 7.96 | 8.42 | 9.24 | 0 | 0 |
-| 1 / 0.13.5 | map_loading | 29.35 | 11.3 | 44.16 | 172.29 | 5226.07 | 28 | 15 |
-| 1 / 0.13.5 | intro | 64.96 | 15.74 | 18.43 | 19.55 | 35.6 | 1 | 0 |
-| 1 / 0.13.5 | walk | 47.07 | 21.57 | 27.1 | 29.53 | 33.25 | 70 | 0 |
-| 1 / 0.13.5 | interaction | 49.02 | 20.94 | 23.63 | 24.49 | 24.6 | 0 | 0 |
-| 2 / 0.13.4 | office | 194.64 | 4.5 | 8.27 | 12.24 | 16.44 | 0 | 0 |
-| 2 / 0.13.4 | map_loading | 34.97 | 12.31 | 41.37 | 163.12 | 3171.56 | 24 | 10 |
-| 2 / 0.13.4 | intro | 51.51 | 19.12 | 22.17 | 23.14 | 29.43 | 1 | 0 |
-| 2 / 0.13.4 | walk | 49.09 | 20.08 | 25.81 | 28.07 | 31.79 | 47 | 0 |
-| 2 / 0.13.4 | interaction | 59.33 | 17.44 | 19.97 | 21.66 | 23.39 | 0 | 0 |
-| 2 / 0.13.5 | office | 231.76 | 3.75 | 7.47 | 8.28 | 8.61 | 0 | 0 |
-| 2 / 0.13.5 | map_loading | 37.36 | 6.94 | 45.53 | 186.94 | 3087.07 | 25 | 11 |
-| 2 / 0.13.5 | intro | 50.69 | 19.82 | 21.33 | 23.41 | 28.39 | 1 | 0 |
-| 2 / 0.13.5 | walk | 54.98 | 18.29 | 22.81 | 26.62 | 68.87 | 13 | 2 |
-| 2 / 0.13.5 | interaction | 54.44 | 18.49 | 21.45 | 22.65 | 22.8 | 0 | 0 |
-| 3 / 0.13.4 | office | 150.34 | 6.57 | 9.1 | 13.21 | 15.4 | 0 | 0 |
-| 3 / 0.13.4 | map_loading | 31.42 | 13.99 | 42.77 | 189.91 | 3297.79 | 23 | 11 |
-| 3 / 0.13.4 | intro | 61.51 | 16.51 | 20.15 | 21.16 | 32.28 | 1 | 0 |
-| 3 / 0.13.4 | walk | 55.72 | 17.85 | 23.74 | 26.25 | 27.54 | 14 | 0 |
-| 3 / 0.13.4 | interaction | 46.77 | 21.63 | 24.35 | 26.49 | 26.85 | 6 | 0 |
-| 3 / 0.13.5 | office | 181.09 | 5.39 | 7.79 | 9.17 | 26.21 | 1 | 0 |
-| 3 / 0.13.5 | map_loading | 40.79 | 10.67 | 33.96 | 149.22 | 3062.42 | 20 | 11 |
-| 3 / 0.13.5 | intro | 59.54 | 17.2 | 19.34 | 21.04 | 27.22 | 1 | 0 |
-| 3 / 0.13.5 | walk | 50.2 | 20.06 | 26.35 | 29.91 | 32.3 | 65 | 0 |
-| 3 / 0.13.5 | interaction | 47.78 | 20.85 | 23.85 | 25.43 | 26.89 | 2 | 0 |
+| Akce | vykon-1-pred | vykon-1-po | vykon-2-pred | vykon-2-po | vykon-3-pred | vykon-3-po |
+|---|---:|---:|---:|---:|---:|---:|
+| board | 26.33 / 39.20 | 4.32 / 6.24 | 19.48 / 31.76 | 3.46 / 5.23 | 18.74 / 31.52 | 2.27 / 4.21 |
+| board-repeat | 16.49 / 22.28 | 2.06 / 3.38 | 15.63 / 20.68 | 1.72 / 3.24 | 16.19 / 21.43 | 1.82 / 3.29 |
+| kit | 10.57 / 16.14 | 12.27 / 21.77 | 8.74 / 13.68 | 12.15 / 21.48 | 8.57 / 13.68 | 11.22 / 20.73 |
+| kit-repeat | 12.61 / 16.24 | 4.80 / 7.64 | 11.87 / 15.20 | 5.98 / 8.59 | 11.70 / 15.15 | 5.93 / 8.56 |
+| book | 4.27 / 7.95 | 5.40 / 8.68 | 4.36 / 8.00 | 6.72 / 9.61 | 4.68 / 8.12 | 7.97 / 11.66 |
+| book-repeat | 4.34 / 6.35 | 3.24 / 5.60 | 4.61 / 6.61 | 6.76 / 10.53 | 4.35 / 6.42 | 3.28 / 5.30 |
+| document | 16.89 / 27.62 | 16.49 / 26.86 | 15.62 / 24.52 | 16.17 / 28.93 | 15.26 / 24.02 | 20.84 / 32.92 |
+| document-repeat | 12.06 / 18.44 | 6.10 / 14.79 | 11.79 / 18.40 | 5.93 / 13.87 | 11.11 / 17.75 | 5.91 / 12.03 |
+| journal | 10.95 / 18.89 | 8.40 / 16.14 | 11.26 / 19.51 | 5.85 / 12.28 | 11.81 / 20.68 | 5.82 / 12.97 |
+| journal-repeat | 10.68 / 18.48 | 5.72 / 12.55 | 11.85 / 20.13 | 5.66 / 12.22 | 11.30 / 19.84 | 5.76 / 12.26 |
+| door | 3.90 / 11.51 | 0.12 / 11.35 | 1.45 / 11.26 | 0.12 / 11.24 | 1.20 / 11.43 | 0.14 / 11.34 |
+| door-repeat | 0.14 / 9.15 | 0.17 / 11.52 | 0.12 / 11.59 | 0.12 / 11.55 | 0.14 / 11.65 | 0.12 / 11.78 |
 
-## Interpretace
+| Běh | Získání kontroly ve služebně ms | Konec přiblížení tabule ms | Výjezd až úvod případu ms | Výjezd až převzetí ms |
+|---|---:|---:|---:|---:|
+| vykon-1-pred | 4510 | 43.841 | 8236.421 | 9516.448 |
+| vykon-1-po | 3376 | 321.07 | 7898.192 | 9229.801 |
+| vykon-2-pred | 3322 | 35.613 | 8112.874 | 9387.114 |
+| vykon-2-po | 3503 | 322.977 | 7589.578 | 8888.956 |
+| vykon-3-pred | 3420 | 35.76 | 8156.41 | 9486.314 |
+| vykon-3-po | 3367 | 320.217 | 7835.153 | 9168.911 |
 
-Obsluha první tabule klesla ve všech párech. Stejně tak CPU při prvním pohybu dveří a při otevření deníku. Celkový čas do prvního snímku dále závisí na GPU. Doba dokumentu kolísá a současná měření nepotvrzují spolehlivé zrychlení prvního otevření. Menší skupiny stejných primitiv v nemocnici snížily počet vykazovaných objektů ve všech třech párech. Počet kreslicích volání a čas chůze se konzistentně nezlepšily. Cíl 100–144 FPS v těchto podmínkách dosažen nebyl.
+## Ostatní prostory
 
-Dřívější kontrolní jízda 0.13.4 bez fotografování naměřila medián 11,116 ms. Ukládání JPEG po každém snímku na stejné trase vedlo k 56,497 ms. Šest běhů v tabulkách proběhlo bez fotografování. Sekce walk v CSV vylučuje krátce přeznačený okamžik zapnutí baterky. V úplné sérii jsou i načítací snímky.
+Každý úsek zahrnuje čtyři úseky chůze s rozhlížením mezi stejnými dvěma body v hotové scéně. Výchozí postavení bylo zvoleno testovacím ovladačem.
 
-Externí autoload [start.gd](../../tools/latency/start.gd) načítá [route.gd](../../tools/latency/route.gd). Ve vedlejší složce distribučního EXE a PCK vytvoř override.cfg se sekcí [autoload] a položkou LatencyCapture="*D:/cesta/start.gd". Spusť příkaz s vlastními absolutními cestami.
+| Úsek | Snímků | s | FPS | p50 ms | p95 | p99 | max | >25 | >50 | 1 % low FPS | 0,1 % low FPS | GPU p50 ms | render CPU p50 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [chuze-kaple](mereni-nastenky/chuze-kaple/frames.csv) | 2034 | 22.08 | 92.12 | 10.79 | 12.83 | 14.66 | 35.19 | 1 | 0 | 60.75 | 38.98 | 10.24 | 1.58 |
+| [chuze-kino](mereni-nastenky/chuze-kino/frames.csv) | 2080 | 22.60 | 92.03 | 10.93 | 12.08 | 14.53 | 15.07 | 0 | 0 | 68.03 | 66.67 | 10.36 | 1.74 |
+| [chuze-office](mereni-nastenky/chuze-office/frames.csv) | 3358 | 7.85 | 427.90 | 2.19 | 2.79 | 2.86 | 4.50 | 0 | 0 | 331.95 | 275.24 | 1.72 | 0.41 |
+| [chuze-posta](mereni-nastenky/chuze-posta/frames.csv) | 1812 | 19.03 | 95.24 | 10.38 | 12.28 | 13.72 | 14.40 | 0 | 0 | 71.60 | 69.72 | 9.81 | 1.66 |
 
-```powershell
-./Odlozene-spisy.exe --resolution 1920x1080 -- D:/cesta/route.gd high --csv=D:/izolovane/frames.csv --data-dir=D:/izolovane/data
-```
+Stejný výkon ve všech místnostech z těchto vzorků nevyplývá. Výsledky chůze patří konkrétním trasám. Náklady sestavení rekvizit zachycuje [samostatný test modelů](objekty/README.md). [Ovladač nemocnice](../../tools/latency/route.gd) · [Nastavení měření](../../tools/latency/start.gd) · [Chůze v ostatních prostorách](../../tools/latency/walk_public_rooms.gd).

@@ -1,43 +1,83 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 Detaily: vloženo 403, přeskočeno (nevešlo se) 46
-MATRIX prijem 0 Cold Case N112-886JC-A PASS
+OFFICE RENDER RESOURCES 586.0 0.0 0.0
+MATRIX prijem 0 Cold Case N112-6KXD3-A PASS
 Detaily: vloženo 403, přeskočeno (nevešlo se) 46
-MATRIX prijem 1 Cold Case N122-STVRH-G PASS
+OFFICE RENDER RESOURCES 599.0 0.0 0.0
+MATRIX prijem 1 Cold Case N122-BZGPK-B PASS
 Detaily: vloženo 403, přeskočeno (nevešlo se) 46
-MATRIX prijem 2 Cold Case N132-ETRR7-A PASS
+OFFICE RENDER RESOURCES 670.0 0.0 0.0
+MATRIX prijem 2 Cold Case N132-J2J6W-A PASS
 Detaily: vloženo 403, přeskočeno (nevešlo se) 46
-MATRIX prijem 3 Cold Case N142-ENNSM-A PASS
-MATRIX hudba 0 Cold Case N412-939LQ-A PASS
-MATRIX hudba 1 Cold Case N422-2YCQZ-B PASS
-MATRIX hudba 2 Cold Case N432-DT2YB-A PASS
-MATRIX hudba 3 Cold Case N442-49US6-C PASS
-MATRIX zasobovani 0 Cold Case N312-YLVNN-A PASS
-MATRIX zasobovani 1 Cold Case N322-BWTXR-D PASS
-MATRIX zasobovani 2 Cold Case N332-HV3ML-C PASS
-MATRIX zasobovani 3 Cold Case N342-JUVD4-Q PASS
-MATRIX provoz 0 Cold Case N212-T98DG-A PASS
-MATRIX provoz 1 Cold Case N222-FKK2L-L PASS
-MATRIX provoz 2 Cold Case N232-NEL7P-B PASS
-MATRIX provoz 3 Cold Case N242-CQEZB-B PASS
+OFFICE RENDER RESOURCES 640.0 0.0 0.0
+MATRIX prijem 3 Cold Case N142-GJ85Y-D PASS
+OFFICE RENDER RESOURCES 638.0 0.0 0.0
+MATRIX hudba 0 Cold Case N412-6BLJH-A PASS
+OFFICE RENDER RESOURCES 647.0 0.0 0.0
+MATRIX hudba 1 Cold Case N422-RG7E3-C PASS
+OFFICE RENDER RESOURCES 724.0 0.0 0.0
+MATRIX hudba 2 Cold Case N432-M3DEH-N PASS
+OFFICE RENDER RESOURCES 698.0 0.0 0.0
+MATRIX hudba 3 Cold Case N442-GA8AC-N PASS
+OFFICE RENDER RESOURCES 704.0 0.0 0.0
+MATRIX zasobovani 0 Cold Case N312-7T8V4-A PASS
+OFFICE RENDER RESOURCES 697.0 0.0 0.0
+MATRIX zasobovani 1 Cold Case N322-XTLVL-C PASS
+WARNING: Nedosažitelné místo v S: [[[P: (1.37, 0.73), S: (0.8, 0.8)], @Node3D@45515:<Node3D#2264689284606>], [[P: (5.7, 0.7), S: (0.8, 0.8)], @Node3D@45535:<Node3D#2265662362543>], [[P: (0.28, 5.406827), S: (1.0, 0.8)]]] (místnost [P: (0.0, 0.0), S: (8.25, 8.25)])
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+WARNING: Nedosažitelné místo v S: [[[P: (1.37, 0.73), S: (0.8, 0.8)], @Node3D@45515:<Node3D#2264689284606>], [[P: (5.7, 0.7), S: (0.8, 0.8)], @Node3D@45535:<Node3D#2265662362543>], [[P: (0.28, 5.406827), S: (1.0, 0.8)]]] (místnost [P: (0.0, 0.0), S: (8.25, 8.25)])
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+OFFICE RENDER RESOURCES 732.0 0.0 0.0
+MATRIX zasobovani 2 Cold Case N332-EKJ6E-A PASS
+WARNING: Málo místa u zdi v R
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+OFFICE RENDER RESOURCES 732.0 0.0 0.0
+MATRIX zasobovani 3 Cold Case N342-3GPFB-D PASS
+OFFICE RENDER RESOURCES 726.0 0.0 0.0
+MATRIX provoz 0 Cold Case N212-VP6J3-A PASS
+OFFICE RENDER RESOURCES 741.0 0.0 0.0
+MATRIX provoz 1 Cold Case N222-ZCH32-K PASS
+OFFICE RENDER RESOURCES 808.0 0.0 0.0
+MATRIX provoz 2 Cold Case N232-NDKEQ-A PASS
+OFFICE RENDER RESOURCES 773.0 0.0 0.0
+MATRIX provoz 3 Cold Case N242-TZ3B9-J PASS
 Detaily: vloženo 403, přeskočeno (nevešlo se) 46
-MATRIX prijem 0 Night Shift N112-469YD-B PASS
+OFFICE RENDER RESOURCES 770.0 0.0 0.0
+MATRIX prijem 0 Night Shift N112-CP9DP-D PASS
 Detaily: vloženo 403, přeskočeno (nevešlo se) 46
-MATRIX prijem 1 Night Shift N122-4HAPV-P PASS
+OFFICE RENDER RESOURCES 807.0 0.0 0.0
+MATRIX prijem 1 Night Shift N122-DRVTY-N PASS
 Detaily: vloženo 403, přeskočeno (nevešlo se) 46
-MATRIX prijem 2 Night Shift N132-E46HB-B PASS
+OFFICE RENDER RESOURCES 821.0 0.0 0.0
+MATRIX prijem 2 Night Shift N132-ZYY3L-C PASS
 Detaily: vloženo 403, přeskočeno (nevešlo se) 46
-MATRIX prijem 3 Night Shift N142-J5X6F-K PASS
-MATRIX hudba 0 Night Shift N412-ZDMVQ-C PASS
-MATRIX hudba 1 Night Shift N422-6XUJF-F PASS
-MATRIX hudba 2 Night Shift N432-9XKHE-C PASS
-MATRIX hudba 3 Night Shift N442-A36DZ-C PASS
-MATRIX zasobovani 0 Night Shift N312-5FZPN-B PASS
-MATRIX zasobovani 1 Night Shift N322-N8ZVT-D PASS
-MATRIX zasobovani 2 Night Shift N332-LZ8DD-C PASS
-MATRIX zasobovani 3 Night Shift N342-CJHRA-C PASS
-MATRIX provoz 0 Night Shift N212-SUWBT-E PASS
-MATRIX provoz 1 Night Shift N222-YFKCR-H PASS
-MATRIX provoz 2 Night Shift N232-5353X-D PASS
-MATRIX provoz 3 Night Shift N242-TJYTJ-J PASS
+OFFICE RENDER RESOURCES 821.0 0.0 0.0
+MATRIX prijem 3 Night Shift N142-XWM2X-B PASS
+OFFICE RENDER RESOURCES 818.0 0.0 0.0
+MATRIX hudba 0 Night Shift N412-73X3T-K PASS
+OFFICE RENDER RESOURCES 828.0 0.0 0.0
+MATRIX hudba 1 Night Shift N422-C2SF8-F PASS
+OFFICE RENDER RESOURCES 898.0 0.0 0.0
+MATRIX hudba 2 Night Shift N432-UACYY-J PASS
+OFFICE RENDER RESOURCES 879.0 0.0 0.0
+MATRIX hudba 3 Night Shift N442-XFV5U-B PASS
+OFFICE RENDER RESOURCES 862.0 0.0 0.0
+MATRIX zasobovani 0 Night Shift N312-6EPKM-C PASS
+OFFICE RENDER RESOURCES 891.0 0.0 0.0
+MATRIX zasobovani 1 Night Shift N322-22UYL-K PASS
+OFFICE RENDER RESOURCES 911.0 0.0 0.0
+MATRIX zasobovani 2 Night Shift N332-S3ERE-P PASS
+OFFICE RENDER RESOURCES 961.0 0.0 0.0
+MATRIX zasobovani 3 Night Shift N342-E5H9G-N PASS
+OFFICE RENDER RESOURCES 906.0 0.0 0.0
+MATRIX provoz 0 Night Shift N212-6ZJJS-E PASS
+OFFICE RENDER RESOURCES 916.0 0.0 0.0
+MATRIX provoz 1 Night Shift N222-QPDJF-M PASS
+OFFICE RENDER RESOURCES 986.0 0.0 0.0
+MATRIX provoz 2 Night Shift N232-BVY4T-G PASS
+OFFICE RENDER RESOURCES 950.0 0.0 0.0
+MATRIX provoz 3 Night Shift N242-TUVD7-N PASS
 MATRIX PASS 32
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

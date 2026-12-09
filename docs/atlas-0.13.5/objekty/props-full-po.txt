@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROPS {"collision_nodes":160,"geometry_and_collisions":"69038228eba78ad4cb15d63dfb31ec3a8a5faeb775b83c74230c4ab6881b1e90","materials_and_render_state":"3e91dd872518633db240e202a5a755b3ef985e259b7a3666ac27ab6165380de3","meshes":160,"models":160,"pass":0,"spawn_ms":49.139,"surfaces":680,"unique_shapes":8,"vertices":383600}
+SHAPES AFTER SCENE 0
+PROPS {"collision_nodes":160,"geometry_and_collisions":"69038228eba78ad4cb15d63dfb31ec3a8a5faeb775b83c74230c4ab6881b1e90","materials_and_render_state":"3e91dd872518633db240e202a5a755b3ef985e259b7a3666ac27ab6165380de3","meshes":160,"models":160,"pass":1,"spawn_ms":35.995,"surfaces":680,"unique_shapes":8,"vertices":383600}
+SHAPES AFTER SCENE 0
+PROPS {"collision_nodes":160,"geometry_and_collisions":"69038228eba78ad4cb15d63dfb31ec3a8a5faeb775b83c74230c4ab6881b1e90","materials_and_render_state":"3e91dd872518633db240e202a5a755b3ef985e259b7a3666ac27ab6165380de3","meshes":160,"models":160,"pass":2,"spawn_ms":40.404,"surfaces":680,"unique_shapes":8,"vertices":383600}
+SHAPES AFTER SCENE 0

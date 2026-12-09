@@ -3,6 +3,8 @@ Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 La
 
 SHOT 01-spawn (1920, 1080)
 SHOT 02-board (1920, 1080)
+SHOT 02-selection (1920, 1080)
+SHOT 02-order (1920, 1080)
 SHOT 03-book (1920, 1080)
 SHOT 04-kit (1920, 1080)
 SHOT 05-ledger (1920, 1080)

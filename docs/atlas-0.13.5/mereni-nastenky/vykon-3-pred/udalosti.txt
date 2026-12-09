@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+LATENCY CAPTURE START
+CONTROL_MS 3420 since executable startup
+DISPLAY (1920.0, 1080.0) scale 1.0 preset true true true 2 GPU NVIDIA GeForce RTX 4060 Laptop GPU
+MOMENT board 18.738 31.524
+BOARD_READY_MS 35.76
+MOMENT board-repeat 16.194 21.431
+MOMENT kit 8.567 13.683
+MOMENT kit-repeat 11.7 15.155
+MOMENT book 4.677 8.12
+MOMENT book-repeat 4.354 6.416
+Detaily: vloženo 403, přeskočeno (nevešlo se) 46
+CASE_READY_MS 8156.41
+ARRIVAL_MS 9486.314 case N112-6UUPW-A
+MOMENT torch 0.909 11.573
+QA SPAWN (6.0, 0.0, 12.4) N112-6UUPW-A
+WALK_P50_P95_P99_MAX [13.179, 15.037, 16.829, 17.473] frames 923
+MOMENT document 15.26 24.025
+DOCUMENT_PHASES { "tabs": 1.781, "remove_previous_page": 0.287, "page_body": 5.987 }
+MOMENT document-repeat 11.113 17.753
+MOMENT door 1.196 11.43
+MOMENT door-repeat 0.135 11.646
+MOMENT journal 11.807 20.684
+MOMENT journal-repeat 11.304 19.844
+JOURNAL_PHASES { "tabs": 1.564, "remove_previous_page": 0.225, "page_body": 3.816 }
+VSYNC 0 FPS limit 0 JPEG frames 0
+FULL_P50_P95_P99_MAX [12.203, 15.23, 28.4, 3169.765] frames 1745
+QA BOARD TO EVIDENCE PASS N112-6UUPW-A neuplna (6.008933, 0.000827, -6.646939)

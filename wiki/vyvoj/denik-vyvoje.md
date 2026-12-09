@@ -9,9 +9,23 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+## 2026-12-09 · Čtyři uzavřené případy a projekt v Graphify
+
+Ve finálním Windows ZIPu se po restartu otevřely čtyři vlastní archivní zprávy. Nemocnice N112-NTHHV-A a kaple N422-HAQZC-A měly po dvou správně doložených odpovědích, třídírna N332-CQKGB-A a kino N242-JL3QW-A po čtyřech. Samostatná technická zkouška pokryla čtyři mapy, čtyři obtížnosti a oba režimy s výsledkem 101 ze 101. Výběr na fyzické tabuli prošel všemi 32 kombinacemi.
+
+Dvojí návrat do hlavní nabídky během stmívání mohl odpojit rozestavěnou scénu nemocnice. Hra nyní vyřídí jeden přechod a ukončí práci na odpojené scéně. Ve třech opakováních se nabídka otevřela vždy jednou a proces skončil s kódem 0. Při ukončení některých automatických kontrol Godot hlásil neuvolněné prostředky.
+
+Místní Graphify propojuje verzované scény, skripty, modely, média a výsledky. Při další úpravě se používá pro vyhledání podkladů a aktualizuje se se změnou. [Postup pro Graphify](../technika/graphify.md) · [Galerie případů se spoilery](../../docs/atlas-0.13.5/hrani-spoilery/README.md) · [Přejímka a stažení](../technika/prejimka-v0-13-5.md)
+
+## 2026-12-09 · Dvě nástěnky pro přípravu výjezdu
+
+Vlevo na kovovém stojanu jsou čtyři korkem podložené fotografie, vpravo na stěně výjezdový rozkaz. Space přiblíží fotografie, E obslouží přímo tu nástěnku, u které hráč stojí. Sponu výběru zastupuje čitelné razítko. Při změně adresy zůstává obtížnost a režim, seznam výbavy přebírá skutečný stav kufru. Karta třídírny ukazuje adresní přihrádky. Fotografie pro načítání třídírny zůstává širokým pohledem přes zpracování zásilek. Původní recepce a její dveře jsou součástí aktuálního vyšetřování.
+
+Čisté měření na RTX 4060 Laptop na baterii při 1080p High dalo v nemocnici 76,8–77,9 FPS. První snímek po stisku mezerníku se vykreslil za 4,2–6,3 ms. Přiblížení kamery má vlastní změřenou délku. [Fotografie a záznam ze hry](../../docs/atlas-0.13.5/README.md) · [Jednotlivé snímky a metodika](../../docs/atlas-0.13.5/VYKON.md) · [Dohraný nemocniční spis se spoilery](../../docs/atlas-0.13.5/hrani-spoilery/README.md)
+
 ## 2026-12-09 · Windows sestavení 0.13.5-dev
 
-Ve služebně se mezerníkem přibližuje skutečná plánovací tabule. Na výdejním pultě je otevřený kufr, vlevo kartotéka a pracovní kniha. Pro tabuli používá hra jediný obraz v prostoru i při kliknutí. Kniha a katalog znovu využívají už sestavené rozhraní. Čtyři fotografie se připravují asynchronně. V případu se používá poslední platná stránka deníku a první zvuk dveří již má připravený zdroj. Stejná pevná primitiva v nemocnici mohou sdílet vykreslovací instanci v blízkém okolí téže místnosti.
+Ve služebně se mezerníkem přibližuje skutečná plánovací tabule. Na výdejním pultě je otevřený kufr, vlevo kartotéka a pracovní kniha. Pro tabuli používá hra jediný obraz v prostoru i při kliknutí. Kniha a katalog znovu využívají už sestavené rozhraní. Čtyři fotografie se připravují asynchronně. V případu se používá poslední platná stránka deníku a první zvuk dveří již má připravený zdroj. Služebna i adresy uchovávají importované modely po dobu scény a opakované kusy sdílejí kolizní tvary přesně stejné velikosti.
 
 Testovací ovladač prošel 32 spisů pomocí kolizní navigace a výběru odpovědí ze získaných podkladů. Všech 101 otázek dostalo úplně doloženou odpověď. Každý pokus se vrátil k vlastnímu výsledku v archivu. Tato metoda používá interní polohy. Herní kontroly pouze podle obrazu mají samostatný protokol. [Galerie](../../docs/atlas-0.13.5/README.md) · [Měření](../../docs/atlas-0.13.5/VYKON.md)
 

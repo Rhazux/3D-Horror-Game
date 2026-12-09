@@ -1,0 +1,208 @@
+{
+  "attempt_no": 1,
+  "code": "N332-CQKGB-A",
+  "date": "2026-12-09 15:00:33",
+  "field_mode": "cold",
+  "found": 16,
+  "level": 2,
+  "notes": [],
+  "pav_name": "Zásobovací pavilon",
+  "result": {
+    "answered": 4,
+    "consequence": "Rodina Prokopa Kadleca dostala dopis z archivu s jménem, které léta chybělo.",
+    "culprit": "Šimon Šindelář",
+    "date": "2026-12-09 15:00:33",
+    "decisive_text": "Předmět byl evidován na oddělení a nesl jen číslo. Rozhodla kombinace výdejní knihy a seznamu kódů.",
+    "dims": [
+      {
+        "answer": "p11",
+        "answer_text": "Šimon Šindelář",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the dispatch store. The victim’s call began at 21:29 and broke off mid-sentence at 21:31. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "Stores office · desk by the top wall"
+          },
+          {
+            "excerpt": "Staff codes used by stores: K-56 Radka Benešová, K-10 Libor Charvát, K-04 Bohdana Fialová, K-07 Božena Jelínková, K-22 Jana Kolářová, K-69 Martin Málek, K-25 Zdeněk Po…",
+            "id": "kody",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Staff code register",
+            "where": "Stores office · cabinet by the left wall"
+          },
+          {
+            "excerpt": "Recovered in the dispatch store: switchgear key in its metal case, stamped no. 7.0, bearing traces of the victim’s blood. The wound is consistent with the shape of thi…",
+            "id": "predmet",
+            "room": "Expediční sklad",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Dispatch store · desk by the right wall"
+          },
+          {
+            "excerpt": "Off-site call, 21:05–21:54. Crew: Přemysl Zíka.",
+            "id": "alibi3",
+            "room": "Služební vestibul",
+            "status": "cited",
+            "title": "Ambulance trip sheet",
+            "where": "Staff entrance · side table by the top wall"
+          },
+          {
+            "excerpt": "Night issues · switchgear key in its metal case. No. 7.0, issued to K-12 at 20:11, no return recorded; No. 7.0, issued to K-75 at 21:04, no return recorded; No. 11.0,…",
+            "id": "vydejka",
+            "room": "Kartotéka dodávek",
+            "status": "cited",
+            "title": "Tools and torches issue register",
+            "where": "Delivery records · desk by the bottom wall"
+          }
+        ],
+        "key": "who",
+        "name": "Koho obviňuješ",
+        "possible_ids": [
+          "p11"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Šimon Šindelář.",
+        "state": "Správně doloženo",
+        "truth_text": "Šimon Šindelář",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "klic",
+        "answer_text": "klíč od rozvodny v kovovém pouzdře",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Recovered in the dispatch store: switchgear key in its metal case, stamped no. 7.0, bearing traces of the victim’s blood. The wound is consistent with the shape of thi…",
+            "id": "predmet",
+            "room": "Expediční sklad",
+            "status": "cited",
+            "title": "Property recovery report",
+            "where": "Dispatch store · desk by the right wall"
+          }
+        ],
+        "key": "item",
+        "name": "Čím",
+        "possible_ids": [
+          "klic"
+        ],
+        "proves": "Tvé přílohy samy dokazují: klíč od rozvodny v kovovém pouzdře.",
+        "state": "Správně doloženo",
+        "truth_text": "klíč od rozvodny v kovovém pouzdře",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "O",
+        "answer_text": "Expediční sklad",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Dried blood in the dispatch store, under the table by the wall. A sample can be collected.",
+            "id": "krev_obeti",
+            "room": "Expediční sklad",
+            "status": "cited",
+            "title": "Blood on the floor · under the table by the wall",
+            "where": "Dispatch store · under the table by the wall"
+          },
+          {
+            "excerpt": "Examination in the stores office. Prokop Kadlec sustained a blunt-force injury. The victim’s blood markers are D · 12 · T. There is little blood around the body. Drag…",
+            "id": "ohledani",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Medical examiner’s report",
+            "where": "Stores office · cabinet by the right wall"
+          }
+        ],
+        "key": "place",
+        "name": "Kde k činu došlo",
+        "possible_ids": [
+          "O"
+        ],
+        "proves": "Tvé přílohy samy dokazují: Expediční sklad.",
+        "state": "Správně doloženo",
+        "truth_text": "Expediční sklad",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      },
+      {
+        "answer": "21.31 až 21.41",
+        "answer_text": "21.31 až 21.41",
+        "counter_record": "",
+        "decisive": [
+          {
+            "excerpt": "Line in the dispatch store. The victim’s call began at 21:29 and broke off mid-sentence at 21:31. There were no further connections.",
+            "id": "hovor_obeti",
+            "room": "Kancelář skladu",
+            "status": "cited",
+            "title": "Itemised record of the victim’s last call",
+            "where": "Stores office · desk by the top wall"
+          }
+        ],
+        "key": "window",
+        "name": "Kdy se to stalo",
+        "possible_ids": [
+          "21.31 až 21.41"
+        ],
+        "proves": "Tvé přílohy samy dokazují: 21.31 až 21.41.",
+        "state": "Správně doloženo",
+        "truth_text": "21.31 až 21.41",
+        "why": "Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."
+      }
+    ],
+    "found": 16,
+    "known": "Čas nálezu: 21.54. Čas činu zatím neznámý – známý je jen čas nálezu. Místo nálezu: „Kancelář skladu“. Zda tam došlo i k činu, není ověřeno. Pavilon byl uzavřený; ve službě bylo 12 lidí (soupis na vrátnici).",
+    "links": [
+      "Předmět činu nese číslo 7. Výdejní kniha ho v rozhodné době vede pod kódem K-75.",
+      "Seznam služebních kódů přiřazuje kód K-75 jménu Šimon Šindelář.",
+      "Dřívější držitel čísla 7 (Přemysl Zíka) ho vrátil v 20.38, dávno před činem."
+    ],
+    "of": 4,
+    "ok": 4,
+    "report": "Zásobovací pavilon, 28. září 1993. Ve 21.54 našla noční služba v místnosti „Kancelář skladu“ tělo: Prokop Kadlec, vrátný. Ve služebním hlášení stojí, že seděl celý večer v ústředně. Naposledy ho spolehlivě viděla Bohdana Fialová ve 21.00. Do archivu přišel nepodepsaný dopis: „Ten večer nebyl Prokop Kadlec v pavilonu sám. Ptejte se, kdo měl klíče.“",
+    "reward": {
+      "code": "N332-CQKGB-A",
+      "reasons": [
+        [
+          "První smysluplný krok – vlastní zdůvodnění nebo laboratorní porovnání",
+          15
+        ],
+        [
+          "Zdůvodněné vyřešení – doložené obvinění",
+          100
+        ],
+        [
+          "Doložené další odpovědi protokolu (3)",
+          30
+        ],
+        [
+          "První doložené vyřešení spisu N332-CQKGB-A (jednorázový bonus)",
+          25
+        ]
+      ],
+      "solved": true,
+      "xp": 170
+    },
+    "solved": true,
+    "story": "Šimon Šindelář se ve 21.37 setkal s obětí v místnosti „Expediční sklad“ a udeřil ho klíčem v pouzdře. Tělo pak přenesl do místnosti „Kancelář skladu“.",
+    "support": [
+      "Záznam čtečky u chodby",
+      "Seznam služebních kódů",
+      "Lékařská zpráva a ohledání",
+      "Protokol o zajištění předmětu",
+      "Jízdní výkaz sanitky",
+      "Výdejní kniha nářadí a svítilen",
+      "Výpis posledního hovoru oběti",
+      "Krevní stopa na podlaze – pod stolem u zdi",
+      "Soupis osob ve službě"
+    ],
+    "total": 17,
+    "verdict": "Doložené obvinění"
+  },
+  "run_id": "1796823038-50566",
+  "status": "uzavřený",
+  "title": "Smrt Prokopa Kadleca",
+  "type": "nove",
+  "victim_name": "Prokop Kadlec"
+}

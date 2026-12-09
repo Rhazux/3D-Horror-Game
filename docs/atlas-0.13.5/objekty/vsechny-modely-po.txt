@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROPS {"collision_nodes":51,"geometry_and_collisions":"f32283a1b01c27d42a44d12f25fa1833d97c6c756849544ba3d3b74926eb3ee6","materials_and_render_state":"1ec8ee8e2792dbfbfd555ae1d038fa484ebf89b0a13b0a043ca8f8b482cdc114","meshes":127,"models":102,"pass":0,"spawn_ms":286.206,"surfaces":475,"unique_shapes":46,"vertices":311034}
+SHAPES AFTER SCENE 0

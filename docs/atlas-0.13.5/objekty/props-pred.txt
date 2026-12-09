@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROPS {"collision_nodes":160,"geometry_and_collisions":"ca65b277522eab6ebaccfa1fd1ecf01515087bd70120a86de631e23ac89a4f72","meshes":160,"models":160,"pass":0,"spawn_ms":125.022,"surfaces":680,"unique_shapes":160,"vertices":383600}
+SHAPES AFTER SCENE 0
+PROPS {"collision_nodes":160,"geometry_and_collisions":"ca65b277522eab6ebaccfa1fd1ecf01515087bd70120a86de631e23ac89a4f72","meshes":160,"models":160,"pass":1,"spawn_ms":101.919,"surfaces":680,"unique_shapes":160,"vertices":383600}
+SHAPES AFTER SCENE 0
+PROPS {"collision_nodes":160,"geometry_and_collisions":"ca65b277522eab6ebaccfa1fd1ecf01515087bd70120a86de631e23ac89a4f72","meshes":160,"models":160,"pass":2,"spawn_ms":94.123,"surfaces":680,"unique_shapes":160,"vertices":383600}
+SHAPES AFTER SCENE 0

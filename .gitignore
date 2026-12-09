@@ -25,3 +25,7 @@ assets-raw/sounds/wav/
 .obsidian/workspace-mobile.json
 .obsidian/cache
 .obsidian/plugins/*/data.json
+
+# Projektový graf je přenositelný, pracovní cache Graphify je místní.
+/graphify-out/*
+!/graphify-out/graph.json

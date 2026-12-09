@@ -6,9 +6,11 @@
 
 ## Aktuální vývojové sestavení 0.13.5-dev
 
-[Stáhnout hru pro Windows](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/3c99be9bd9dfe8be7adec8a1516020ea63cff991/Odlozene-spisy-0.13.5-dev-Windows.zip) · [Galerie služebny a nemocnice](docs/atlas-0.13.5/README.md) · [Výsledky výkonu](docs/atlas-0.13.5/VYKON.md) · [Přejímka](wiki/technika/prejimka-v0-13-5.md)
+[Stáhnout hru pro Windows](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/f00a2eb71ef633d9e6d5441c2d607a81a779e84d/Odlozene-spisy-0.13.5-dev-Windows.zip) · [Galerie služebny a vyšetřování](docs/atlas-0.13.5/README.md) · [Výsledky výkonu](docs/atlas-0.13.5/VYKON.md) · [Přejímka](wiki/technika/prejimka-v0-13-5.md)
 
 Po rozbalení spusť `Odlozene-spisy.exe`. Ve služebně otevře mezerník plánovací tabuli a J vyšetřovací knihu.
+
+V archivu prošly všechny čtyři hrané případy s 12 doloženými odpověďmi. [Průchody se spoilery](docs/atlas-0.13.5/hrani-spoilery/README.md) · [Projekt v Graphify](wiki/technika/graphify.md)
 
 ## Předchozí vývojové sestavení 0.13.4-dev
 

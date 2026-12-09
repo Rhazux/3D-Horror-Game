@@ -45,6 +45,7 @@ func _ready() -> void:
 	desk_page.retained = true
 	desk_page.hide()
 	hud.add_child(desk_page)
+	desk_page.prepare_handbook()
 	desk_page.closed.connect(close_page)
 	desk_page.equipment_changed.connect(update_equipment)
 	hud.add_child(hint)

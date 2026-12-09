@@ -386,6 +386,8 @@ func _redraw() -> void:
 		"help":
 			_left.add_child(_heading("Field Guide",48))
 			_left.add_child(_typed(FIELD_GUIDE,22))
+			_right.add_child(_heading("Finding your way",34))
+			_right.add_child(_para(ROUTE_NOTES.get(f.c.get("pavilion",""),"Return to the public entrance to submit your report."),23,INK))
 			_right.add_child(_heading("First lead",34))
 			_right.add_child(_hand(Brief.view(f.c).first_task,27,INK_BLUE))
 		"spis": _page_spis()
@@ -438,6 +440,12 @@ func _tab_button(id: String, text: String) -> Control:
 
 
 # ------------------------------------------------------------ stránka SPIS
+const ROUTE_NOTES := {
+	"prijem":"Face Corridor A from the chequered reception. The first door on the right is the nurses’ station (Sesterna), opposite Room 104. Go through the nurses’ station to reach the examination room (Vyšetřovna). Corridor B branches off reception beside the desk and serves Medical Records, the operating theatre and the store. To leave, return to the chequered floor and use the glass entrance doors.",
+	"hudba":"From the service rooms return through the nave, past the pews, into the narthex. Continue into the west porch for the street door. The choir room opens off the narthex and connects to the robing room.",
+	"zasobovani":"From the service rooms cross the sorting floor to parcel acceptance. The weighing bay opens off parcel acceptance. For the street door, go from parcel acceptance into the staff entrance. Check the scale beside the loading shutter when the opening file mentions a weighed parcel.",
+	"provoz":"From the service rooms cross the auditorium into the foyer. The film inspection bench stands near the stage. From the foyer, go through the ticket lobby to reach the street door. The interval lounge connects the foyer to the film store."
+}
 const FIELD_GUIDE := "Read the case and visit the place named in the opening lead. Inspect documents on both sides. Take a swab or lift a print at the scene. In Laboratory, prepare the trace and compare it with a reference card you have found. Use Suspects and Timeline to check your account. Choose your answers in Final Report and attach the records that support them. At the building exit, select Submit and leave."
 func _page_spis() -> void:
 	var c: Dictionary = Brief.view(f.c)
@@ -474,7 +482,7 @@ func _page_spis() -> void:
 	if f.found.size() < 3:
 		_right.add_child(_hand("→ " + c["first_task"], 26, RED))
 	_right.add_child(_rule())
-	_right.add_child(_para("Review collected records in Evidence. Prepare traces in Laboratory. Attach your findings in Final Report, then submit at the building exit.",21,INK))
+	_right.add_child(_para("Field Guide lists the public rooms and the route back to the exit. Review collected records in Evidence. Prepare traces in Laboratory. Attach your findings in Final Report, then submit at the building exit.",21,INK))
 	_right.add_child(_heading(tr("journal.hint"), 28))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 10)
@@ -699,7 +707,7 @@ func _page_evidence() -> void:
 	for r: String in ["*nove", ""] + rooms.keys():
 		if r == "*nove" and n_new == 0 and _filter != "*nove":
 			continue
-		var b := _ink_button((tr_n("journal.unread_count.one", "journal.unread_count.other", n_new).format({"count": n_new})) if r == "*nove" else (tr("journal.all") if r == "" else Brief.Terms.room(f.c, r)), 18)
+		var b := _ink_button((tr_n("journal.unread_count.one", "journal.unread_count.other", n_new).format({"count": n_new})) if r == "*nove" else (tr("journal.all") if r == "" else "Room · " + Brief.Terms.room(f.c, r)), 18)
 		b.toggle_mode = true
 		b.button_pressed = _filter == r
 		b.pressed.connect(func() -> void:

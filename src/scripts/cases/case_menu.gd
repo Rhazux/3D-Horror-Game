@@ -613,13 +613,17 @@ func show_kit() -> void:
 
 static var last_method := 0
 
-func show_handbook() -> void:
-	_language_page = show_handbook
-	_clear()
+func prepare_handbook() -> void:
 	if not is_instance_valid(handbook_shell):
 		handbook_shell = preload("res://scripts/cases/field_terminal_shell.gd").new()
 		add_child(handbook_shell)
 		move_child(handbook_shell,_root.get_index())
+		handbook_shell.hide()
+
+func show_handbook() -> void:
+	_language_page = show_handbook
+	_clear()
+	prepare_handbook()
 	handbook_shell.show()
 	_fit()
 	_left.add_child(_heading("Field computer · handbook",48))

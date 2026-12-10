@@ -26,6 +26,7 @@ var ray: RayCast3D
 var _flash_pivot: Node3D
 var _bob_t := 0.0
 var _last_step := 0
+var _last_footfall := 0
 var _focus: Node = null
 var _focus_prompt := ""
 var _flicker_time := 0.0
@@ -262,11 +263,27 @@ func _physics_process(delta: float) -> void:
 		_breath.stop()
 
 
+# A thin runner changes footfall only. Keep it out of the walkable collision mesh.
+static func floor_surface(body: StaticBody3D, point: Vector3) -> String:
+	if body.has_meta("runner"):
+		var hit := body.to_local(point)
+		var runner: Rect2 = body.get_meta("runner")
+		if runner.has_point(Vector2(hit.x,hit.z)): return "carpet"
+	return str(body.get_meta("surface","lino"))
+
+
+static func step_family(surface: String) -> String:
+	match surface:
+		"wood", "carpet": return surface
+		"concrete": return "boot"
+		_: return "shoe"
+
+
 func _surface() -> String:
 	if _floor_ray.is_colliding():
 		var c := _floor_ray.get_collider()
-		if c and c.has_meta("surface"):
-			return String(c.get_meta("surface"))
+		if c is StaticBody3D:
+			return floor_surface(c, _floor_ray.get_collision_point())
 	return "lino"
 
 
@@ -279,17 +296,14 @@ func _head_bob(delta: float) -> void:
 		if step != _last_step:
 			_last_step = step
 			var surf := _surface()
-			var snd := "step_%d" % randi_range(1, 4)
-			var pitch := randf_range(0.9, 1.08)
-			match surf:
-				"tile":
-					snd = "step_t_%d" % randi_range(1, 4)
-				"concrete":
-					snd = "step_t_%d" % randi_range(1, 4)
-					pitch *= 0.85
-				"wood":
-					pitch *= 0.8
-			GameState.play_2d(snd, -11.0 if running else -14.0, pitch)
+			# Four distinct strikes per surface. Avoid an identical strike twice.
+			_last_footfall = (_last_footfall + randi_range(1,3)) % 4
+			var family := step_family(surf)
+			var pitch := randf_range(.96,1.04) * (.91 if surf == "lino" else 1.0)
+			var db := -13.0 if running else -16.0
+			if surf == "lino": db -= 2.5
+			if surf == "carpet": db -= 4.0
+			GameState.play_2d("foley_%s%d" % [family, _last_footfall+1],db,pitch)
 	else:
 		_bob_t = lerpf(_bob_t, round(_bob_t / PI) * PI, delta * 4.0)
 	var amp := clampf(hspeed / SPEED, 0.0, 1.6)

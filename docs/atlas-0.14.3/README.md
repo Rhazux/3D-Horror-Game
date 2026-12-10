@@ -2,6 +2,21 @@
 
 [Atlas pro prohlížeč](ATLAS.html) · [Vyšetřování podle obrazovky](PRUCHODY.md) · [Výkon](VYKON.md) · [Technická přejímka](../../wiki/technika/prejimka-v0-14-3.md) · [Obsidian](../../wiki/vyvoj/stav-0-14-3.md) · [61 místností](../atlas-0.14.2/README.md)
 
+## Poslech před a po · 0.14.3.1-dev
+
+[Zvuková galerie pro prohlížeč](zvuk/POSLECH.html) · [Měření](zvuk/mereni.csv) · [Metoda a omezení](../../wiki/grafika-a-zvuk/zvuky-a-hudba.md) · [Původ nahrávek](../../tools/SOUND-SOURCES.md)
+
+V nemocnici je pád za stejnou stěnou na stejném místě. Na zbývajících mapách je stejná pozice hráče, ale změnil se výběr místnosti se zdrojem. Ukázky obsahují celý stereo mix hry při stejné hlasitosti bez dodatečné normalizace. Pro přehrání offline rozbal celý atlas a otevři `ATLAS.html`.
+
+| Mapa | Před úpravou | Po úpravě |
+|---|---|---|
+| Nemocnice | [Úder](zvuk/nemocnice-pred.wav) | [Kovový tác](zvuk/nemocnice-po.wav) |
+| Kino | [Úder](zvuk/kino-pred.wav) | [Ocel](zvuk/kino-po.wav) |
+| Třídírna | [Plech](zvuk/tridirna-pred.wav) | [Rachot plechu](zvuk/tridirna-po.wav) |
+| Kaple | [Úder](zvuk/kaple-pred.wav) | [Prkna](zvuk/kaple-po.wav) |
+
+[Deset vyvolaných událostí za sebou](zvuk/nemocnice-sekvence.wav). Krátké mezery patří poslechové kontrole. Běžné rozestupy řídí hra.
+
 ## Přenosný počítač
 
 [Odpovědi](terminal/report.jpg) · [Výběr](terminal/objects.jpg) · [Přílohy](terminal/exhibits.jpg) · [Kontrola](terminal/review.jpg) · [AP-2](terminal/deck.jpg) · [Velké písmo](velke/objects.jpg)

@@ -45,16 +45,16 @@ var bus := "Ambient"
 
 const KINDS := {
 	"echo": {"strong": true}, # The story chooses its own sound and caption.
-	"pipes": {"clips": ["pipe_knock_1", "pipe_knock_2", "pipe_knock_3", "distant_metal"], "strong": false, "caption": "Pipes knock inside the wall."},
-	"creak": {"clips": ["creak_1", "creak_2", "creak_3", "lamp_creak"], "strong": false, "caption": "The old structure creaks."},
+	"pipes": {"clips": ["foley_pipe_a", "foley_pipe_b", "pipe_knock_2"], "strong": false, "caption": "Pipes knock inside the wall."},
+	"creak": {"clips": ["foley_frame_a", "foley_frame_b", "foley_frame_c"], "strong": false, "caption": "The old structure creaks."},
 	"light": {"clips": ["light_crackle_1", "light_crackle_2", "light_pop"], "strong": false, "caption": "A failing tube crackles."},
-	"metal": {"clips": ["metal_bang", "distant_metal", "pipe_knock_2", "chain_snap", "bar_hit_2", "bar_hit_4"], "strong": false, "caption": "Metal clangs somewhere far off."},
-	"fall_far": {"clips": ["distant_fall", "chain_fall", "impact", "wood_thud_1", "wood_thud_2"], "strong": false, "caption": "Something falls in a distant room."},
-	"door": {"clips": ["door_creak_1", "door_creak_2", "hinge_wood", "hinge_metal"], "strong": true, "caption": "A door creaks somewhere nearby."},
-	"steps": {"clips": ["step_1", "step_2", "step_3", "step_4", "step_t_1", "step_t_2", "step_t_3", "step_t_4"], "strong": true, "caption": "Footsteps behind a door, then silence."},
-	"whisper": {"clips": ["whisper", "whisper_2", "whisper_3", "whisper_4", "whisper_5", "whisper_6"], "strong": true, "caption": "A whisper further down the corridor."},
+	"metal": {"clips": ["foley_clang_a", "foley_clang_b", "foley_clang_c"], "strong": false, "caption": "Metal clangs somewhere far off."},
+	"fall_far": {"clips": ["foley_tray", "foley_trolley", "foley_steel", "foley_case"], "strong": false, "caption": "Something falls in a distant room."},
+	"door": {"clips": ["foley_swing_a", "foley_swing_b", "foley_swing_c"], "strong": true, "caption": "A door creaks somewhere nearby."},
+	"steps": {"clips": ["foley_shoe1", "foley_shoe2", "foley_shoe3", "foley_shoe4"], "strong": true, "caption": "Footsteps behind a door, then silence."},
+	"whisper": {"clips": ["foley_voice1", "foley_voice2", "foley_voice3", "foley_voice4"], "strong": true, "caption": "A whisper further down the corridor."},
 	"prop": {"clips": [], "strong": true, "caption": "Something metal falls and rings on the floor."},
-	"scare": {"clips": ["door_slam", "metal_bang", "impact"], "strong": true, "caption": "A door slams right beside you."},
+	"scare": {"clips": ["foley_slam"], "strong": true, "caption": "A door slams right beside you."},
 }
 
 
@@ -512,10 +512,15 @@ func _prop_hit(_other: Node, body: RigidBody3D) -> void:
 	body.set_meta("hit_rest", now)
 	body.set_meta("impacts",int(body.get_meta("impacts",0))+1)
 	var kind := str(body.get_meta("kind"))
-	var clip: String = ("bar_hit_%d" % _rng.randi_range(1, 4)) if kind == "bar" else ("can_hit_%d" % _rng.randi_range(1, 2))
-	var db := clampf(-22.0 + 9.0 * log(speed + 1.0) / log(2.0), -30.0, -4.0)
-	var p := GameState.play_3d(clip, body.global_position, db, _rng.randf_range(0.94, 1.06), 3.0, 30.0)
-	if is_instance_valid(p): p.bus = bus
+	var suffix := "a" if _rng.randi_range(0,1) == 0 else "b"
+	var clip := ("foley_rod_" if kind == "bar" else "foley_tin_") + suffix
+	var db := clampf(-17.0 + 7.0 * log(speed + 1.0) / log(2.0), -24.0, -2.5)
+	var first := not body.has_meta("impact_caption")
+	if first: db = maxf(-4.0, db)
+	var p := _sound(clip,body.global_position,db,12.0,46.0)
+	if first and is_instance_valid(p) and p.playing:
+		body.set_meta("impact_caption",true)
+		_caption(KINDS.prop.caption if kind=="bar" else "A tin drops and rolls across the floor.",body.global_position)
 
 
 func _drop_prop(only: RigidBody3D = null) -> bool:
@@ -542,7 +547,6 @@ func _drop_prop(only: RigidBody3D = null) -> bool:
 		best.apply_central_impulse(push * best.mass * 1.6 + Vector3.UP * best.mass * 0.4)
 	best.apply_torque_impulse(Vector3(_rng.randf_range(-1, 1), _rng.randf_range(-1, 1), _rng.randf_range(-1, 1)) * best.mass * 0.08)
 	_settle(best)
-	_caption(KINDS.prop.caption if best.get_meta("kind") == "bar" else "A tin drops and rolls across the floor.", best.global_position)
 	return true
 
 
@@ -639,21 +643,26 @@ func _pick_kind() -> String:
 	return ""
 
 
-func _variant(kind: String) -> String:
+func _variant(kind: String, material := "") -> String:
 	var clips: Array = KINDS[kind].clips.duplicate()
 	# Preserve event pacing, distance, evidence recordings and accessibility captions.
 	# The material changes with the building. Only existing spatial sources are used.
 	match case_data.get("pavilion",""):
 		"hudba":
-			if kind=="door": clips=["hinge_wood","door_creak_1","door_creak_2"]
-			if kind=="steps": clips=["step_1","step_2","step_3","step_4"]
+			if kind=="door": clips=["foley_swing_a","foley_swing_b"]
+			if kind=="steps": clips=["foley_wood1","foley_wood2","foley_wood3","foley_wood4"]
+			if kind=="fall_far": clips=["foley_boards","foley_panel","foley_box","foley_case"]
 		"zasobovani":
-			if kind=="door": clips=["hinge_metal","door_creak_2"]
-			if kind=="steps": clips=["step_t_1","step_t_2","step_t_3","step_t_4"]
-			if kind=="fall_far": clips=["chain_fall","distant_fall","bar_hit_3","can_hit_2"]
+			if kind=="door": clips=["foley_swing_c","foley_swing_b"]
+			if kind=="steps": clips=["foley_boot1","foley_boot2","foley_boot3","foley_boot4"]
+			if kind=="fall_far": clips=["foley_rattle","foley_box","foley_steel","foley_case"]
 		"provoz":
-			if kind=="creak": clips=["lamp_creak","creak_2","creak_3","creak_1","hinge_wood"]
-			if kind=="door": clips=["door_creak_1","hinge_wood"]
+			if kind=="fall_far": clips=["foley_case","foley_panel","foley_trolley","foley_steel"]
+			if kind=="door": clips=["foley_swing_b","foley_swing_a"]
+	if kind == "steps" and material != "":
+		var family := "foley_" + Player.step_family(material)
+		clips = [family+"1",family+"2",family+"3",family+"4"]
+		kind += ":" + family
 	var bag: Array = _remaining.get(kind, [])
 	if bag.is_empty():
 		bag = clips.duplicate()
@@ -702,15 +711,17 @@ func _beyond(leaf: Node3D, depth: float, height: float) -> Vector3:
 
 
 func _sound(clip: String, pos: Vector3, db: float, unit := 2.6, max_d := 30.0) -> AudioStreamPlayer3D:
-	var p := GameState.play_3d(clip, pos, db, _rng.randf_range(0.9, 1.08), unit, max_d)
-	if is_instance_valid(p):
-		p.bus = bus
+	var pitch := _rng.randf_range(.96,1.04) if clip.begins_with("foley_") else _rng.randf_range(.92,1.07)
+	var p := GameState.play_3d(clip, pos, db, pitch, unit, max_d, bus)
+	if is_instance_valid(p) and not p.playing:
+		p.queue_free()
+		return null
 	return p
 
 
 func _caption(text: String, pos: Vector3) -> void:
 	var scene := get_tree().current_scene
-	if scene and scene.has_method("_caption_show") and pos.distance_to(player.global_position) < 16.0:
+	if scene and scene.has_method("_caption_show") and pos.distance_to(player.global_position) < 23.0:
 		scene._caption_show(tr("Sound"), tr(text))
 
 
@@ -723,43 +734,62 @@ func _wait_done(p: AudioStreamPlayer3D) -> void:
 	await get_tree().create_timer(length + 0.3, false).timeout
 
 
+# Prefer a neighbouring room. In a large public hall the next room centre
+# may be 35 m away. In that case place the sound just beyond an actual door.
+func _fall_points(height := .3) -> Array[Vector3]:
+	var points := _room_points(12.0,40.0,height)
+	var near: Array[Vector3] = []
+	for point in points:
+		if point.distance_to(player.global_position) <= 19.0 and room_key(point) != room_key(player.global_position):
+			near.append(point)
+	if not near.is_empty(): return near
+	for door in _door_points(5.0,18.0):
+		near.append(_beyond(door,1.35,height))
+	if not near.is_empty(): return near
+	for point in _room_points(6.0,22.0,height):
+		if room_key(point) != room_key(player.global_position): near.append(point)
+	return near
+
 func _play(kind: String) -> bool:
 	var done := false
 	var p: AudioStreamPlayer3D = null
 	match kind:
 		"pipes":
-			var pts := _room_points(5.0, 26.0, 2.7)
+			var pts := _room_points(5.0, 21.0, 2.7)
+			if pts.is_empty(): pts = _fall_points(2.7)
 			if not pts.is_empty():
 				var at: Vector3 = pts[_rng.randi() % pts.size()]
-				p = _sound(_variant(kind), at, -17.0, 3.0, 32.0)
+				p = _sound(_variant(kind), at, -3.5, 11.0, 48.0)
 				if is_instance_valid(p): _caption(KINDS[kind].caption, at)
 		"creak":
 			var pts := _room_points(0.0, 16.0, 3.0)
 			if not pts.is_empty():
-				p = _sound(_variant(kind), pts[_rng.randi() % pts.size()], -18.0, 2.4, 22.0)
+				p = _sound(_variant(kind), pts[_rng.randi() % pts.size()], -5.0, 11.0, 45.0)
+				if is_instance_valid(p): _caption(KINDS[kind].caption, p.global_position)
 		"metal":
-			var pts := _room_points(14.0, 40.0, 1.0)
+			var pts := _room_points(8.0, 22.0, 1.0)
+			if pts.is_empty(): pts = _fall_points(1.0)
 			if not pts.is_empty():
 				var at: Vector3 = pts[_rng.randi() % pts.size()]
-				p = _sound(_variant(kind), at, -12.0, 4.0, 48.0)
+				p = _sound(_variant(kind), at, -2.5, 13.0, 54.0)
 				if is_instance_valid(p): _caption(KINDS[kind].caption, at)
 		"fall_far":
-			var pts := _room_points(12.0, 40.0, 0.3)
+			var pts := _fall_points()
 			if not pts.is_empty():
 				var at: Vector3 = pts[_rng.randi() % pts.size()]
-				p = _sound(_variant(kind), at, -12.0, 4.0, 48.0)
+				p = _sound(_variant(kind), at, -1.0, 15.0, 65.0)
 				if is_instance_valid(p): _caption(KINDS[kind].caption, at)
 		"light":
 			var f := burst_near(player.global_position, 14.0)
 			if not f.is_empty():
 				var at: Vector3 = (f.node as Node3D).global_position
-				p = _sound(_variant(kind), at, -14.0, 2.0, 14.0)
+				p = _sound(_variant(kind), at, -6.5, 6.0, 28.0)
 				if is_instance_valid(p): _caption(KINDS[kind].caption, at)
 		"door":
 			var doors := _door_points(4.0, 16.0)
 			if not doors.is_empty():
 				var at: Vector3 = doors[_rng.randi() % doors.size()].global_position + Vector3.UP * 1.2
-				p = _sound(_variant(kind), at, -15.0, 2.6, 24.0)
+				p = _sound(_variant(kind), at, -4.5, 12.0, 50.0)
 				if is_instance_valid(p): _caption(KINDS[kind].caption, at)
 		"steps":
 			var doors := _door_points(4.0, 14.0)
@@ -769,7 +799,7 @@ func _play(kind: String) -> bool:
 			var doors := _door_points(2.7 if _rng.randf()<.22 else 5.0, 16.0)
 			if not doors.is_empty():
 				var at := _beyond(doors[_rng.randi() % doors.size()], 2.2, 1.55)
-				p = _sound(_variant(kind), at, -21.0, 2.4, 20.0)
+				p = _sound(_variant(kind), at, -5.0, 12.0, 48.0)
 				if is_instance_valid(p):
 					_whisper_rest = 150.0 - 260.0 * log(maxf(0.0001, _rng.randf()))
 					_caption(KINDS[kind].caption, at)
@@ -797,9 +827,16 @@ func _steps(leaf: Node3D) -> bool:
 	for i in count:
 		if not _quiet_play():
 			return i > 0
-		_sound(_variant("steps"), start + dir * 0.65 * i, -14.0, 2.2, 22.0)
+		var point := start + dir * 0.65 * i
+		var ray := PhysicsRayQueryParameters3D.create(point+Vector3.UP*.18,point-Vector3.UP*.38,1)
+		var hit := leaf.get_world_3d().direct_space_state.intersect_ray(ray)
+		var material := ""
+		if not hit.is_empty() and hit.collider is StaticBody3D and hit.collider.has_meta("surface"):
+			material = Player.floor_surface(hit.collider,hit.position)
+		var step := _sound(_variant("steps",material),point,-5.0 if material=="carpet" else -2.5,12.0,50.0)
+		if not is_instance_valid(step): return i > 0
+		if i == 0: _caption(KINDS.steps.caption if count > 1 else "A single footstep behind a door.", start)
 		await get_tree().create_timer(_rng.randf_range(0.55, 0.85)).timeout
-	_caption(KINDS.steps.caption if count > 1 else "A single footstep behind a door.", start)
 	return true
 
 
@@ -823,11 +860,11 @@ func _scare() -> bool:
 func _impact_at_latch(leaf: HingedDoor) -> void:
 	if not is_instance_valid(leaf) or leaf.is_open or not is_inside_tree(): return
 	var at := leaf.handle_pos()
-	var slam:=_sound("door_slam", at, -6.5, 3.0, 30.0)
+	var slam:=_sound("foley_slam", at, -3.0, 8.0, 36.0)
 	if is_instance_valid(slam) and absf(leaf._pivot.rotation.y)<.0001:
 		leaf.set_meta("last_atmosphere_latch",Engine.get_physics_frames())
 	if not GameState.calm_motion: burst_near(at, 7.0)
-	_caption(KINDS.scare.caption, at)
+	if is_instance_valid(slam): _caption(KINDS.scare.caption, at)
 
 
 # ------------------------------------------------------------------ story echoes
@@ -852,7 +889,7 @@ func _story_echo() -> bool:
 	var first := str(victim.get("first", str(victim.get("name", "")).get_slice(" ", 0)))
 	var options: Array[Array] = []
 	if not _echoes_done.has("name") and _whisper_rest <= 0.0 and first != "":
-		options.append(["name", _variant("whisper"), -20.0, ("A whisper from where %s was found. It sounds like her name." if str(victim.get("gender", "f")) == "f" else "A whisper from where %s was found. It sounds like his name.") % first])
+		options.append(["name", _variant("whisper"), -20.0, "Indistinct whispering from the room where %s was found." % first])
 	if not _echoes_done.has("knock"):
 		options.append(["knock", "knock", -16.0, "Three slow knocks, from the room where %s was found." % first])
 	if not _echoes_done.has("clock"):
@@ -860,7 +897,7 @@ func _story_echo() -> bool:
 	if options.is_empty():
 		return false
 	var o: Array = options[_rng.randi() % options.size()]
-	var p := _sound(str(o[1]), at, float(o[2]), 2.8, 26.0)
+	var p := _sound(str(o[1]), at, float(o[2])+13.0, 12.0, 47.0)
 	if not is_instance_valid(p):
 		return false
 	_echoes_done[o[0]] = true

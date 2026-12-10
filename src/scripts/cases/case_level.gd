@@ -129,12 +129,27 @@ func _room_wall_mat(role: String) -> Material:
 	return Mats.wall_cream()
 
 
+func _floor_surface(role: String) -> String:
+	match case_data.pavilion:
+		"provoz":
+			if role in ["T","L"]: return "concrete"
+			if role in ["O","X"]: return "carpet"
+			return "wood"
+		"zasobovani": return "concrete"
+		"hudba": return "tile" if role in ["V","R","L","X"] else "wood"
+	if role in ["L","R","V"]: return "tile"
+	if role == "T": return "concrete"
+	if role in ["O","X"] and case_data.family in ["prazdne_misto","jmeno_pod_sklem","posledni_policko"]: return "wood"
+	return "lino"
+
+
 func _floor_mat(role: String) -> Material:
 	if case_data.pavilion in AddressHall.WORKBENCHES:
-		if (case_data.pavilion=="provoz" and role in ["T","L"]) or case_data.pavilion=="zasobovani":return AddressHall.Finish.surface("worn_concrete_floor",5.72,Color("#aba79f"))
-		if case_data.pavilion=="hudba" and role in ["V","R","L","X"]:return AddressHall.Finish.surface("monastery_stone_floor",2.8)
-		if case_data.pavilion=="provoz" and role in ["O","X"]:return AddressHall.Finish.surface("dirty_carpet",2.65)
-		return AddressHall.Finish.surface("oak_wood_planks",2.65)
+		match _floor_surface(role):
+			"concrete": return AddressHall.Finish.surface("worn_concrete_floor",5.72,Color("#aba79f"))
+			"tile": return AddressHall.Finish.surface("monastery_stone_floor",2.8)
+			"carpet": return AddressHall.Finish.surface("dirty_carpet",2.65)
+			_: return AddressHall.Finish.surface("oak_wood_planks",2.65)
 	match role:
 		"L":
 			return Mats.pbr("floor_tiles", 0.5, true, Color(1.05, 1.08, 1.08), 1.0, 0.8)
@@ -160,7 +175,7 @@ func _case_shell() -> void:
 		_surfaces[r] = []
 		var center := Vector3(rect.get_center().x, 0, rect.get_center().y)
 		var f := Geo.solid_box(self, Vector3(C, 0.1, C), center + Vector3(0, -0.05, 0), _floor_mat(r))
-		f.get_child(0).set_meta("surface", "tile" if r in ["R", "V", "L"] else "lino")
+		f.get_child(0).set_meta("surface", _floor_surface(r))
 		Geo.box(self, Vector3(C + 0.2, 0.2, C + 0.2), center + Vector3(0, H + 0.1, 0), joinery.ceiling(case_data.pavilion) if case_data.pavilion in AddressHall.WORKBENCHES else Mats.ceiling()).add_to_group("ceiling")
 	# hrany mřížky: každá hrana jednou
 	var done := {}
@@ -260,6 +275,7 @@ func _edge(r: String, cell: Vector2i, d: Vector2i, other: String) -> void:
 
 
 var _door_record := []
+var _room_plates: Array[Dictionary] = []
 var case_openings := []
 var _window_record := []
 var _access := {}   # role -> Array[Rect2]: místa před deskami a stopami, která musí zůstat volná
@@ -286,7 +302,9 @@ func _case_doors() -> void:
 				var center: Vector2 = room_rects[destination].get_center()
 				var face := (dp - Vector3(center.x,0,center.y)).normalized()
 				var tangent := Vector3.RIGHT if along_x else Vector3.BACK
-				Geo.sign_plate(self,Terms.room(case_data,destination).to_upper(),dp+face*.108+tangent*1.14+Vector3.UP*1.55,rad_to_deg(atan2(face.x,face.z)),.57,.138,Color("#e8e1d0"),Color("#1e201c"),52)
+				var plate := Geo.sign_plate(self,Terms.room(case_data,destination).to_upper(),dp+face*.108+tangent*1.14+Vector3.UP*1.55,rad_to_deg(atan2(face.x,face.z)),.57,.138,Color("#e8e1d0"),Color("#1e201c"),52)
+				var from_role: String = lk[1] if destination == lk[0] else lk[0]
+				_room_plates.append({"node":plate, "door":dp, "face":face, "axis":tangent, "room":from_role})
 		hd.consume_key = false
 		hd.swing_away = true
 		if locked:
@@ -1589,7 +1607,35 @@ func _finish_pavilions() -> void:
 
 
 
+# The shelf layout is only known at the end of furnishing. Fit the whole
+# plaque on the approach side of the doorway, never changing the walkable route.
+func _fit_room_plates() -> void:
+	for plate in _room_plates:
+		var node: Node3D = plate.node
+		var face: Vector3 = plate.face
+		var tangent: Vector3 = plate.axis
+		var origin: Vector3 = plate.door + face*.108 + Vector3.UP*1.55
+		var best := INF
+		for offset: float in [1.14,.978,-1.14,-.978]:
+			var center := origin + tangent*offset
+			var score := 0.0
+			for block: Rect2 in _blocked[plate.room]:
+				var rect := block.grow(.025)
+				var volume := AABB(Vector3(rect.position.x,0,rect.position.y),Vector3(rect.size.x,2,rect.size.y))
+				for side: float in [-.30,0.0,.30]:
+					var end := center+tangent*side
+					var start := origin+face*1.7+tangent*(offset*.28)
+					if volume.intersects_segment(start,end) != null:
+						score += 1.0
+					if rect.has_point(Vector2(end.x,end.z)): score += 5.0
+			if score < best:
+				best = score
+				node.position = center
+			if is_zero_approx(best): break
+
+
 func _case_batch() -> void:
+	_fit_room_plates()
 	if "--no-batch" in OS.get_cmdline_user_args() or OS.get_environment("NO_BATCH") == "1":
 		return
 	var t0 := Time.get_ticks_msec()

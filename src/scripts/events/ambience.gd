@@ -21,14 +21,14 @@ func setup(l: HospitalLevel, p: Player) -> void:
 	_drone = AudioStreamPlayer.new()
 	_drone.stream = GameState.loop_stream("drone_loop")
 	_drone.bus = "Ambient"
-	_drone.volume_db = -11.0
+	_drone.volume_db = -17.5
 	add_child(_drone)
 	_drone.play()
 	for wp: Vector3 in l.window_positions:
 		var w := AudioStreamPlayer3D.new()
 		w.stream = GameState.loop_stream("wind_loop")
 		w.bus = "Ambient"
-		w.volume_db = -9.0
+		w.volume_db = -12.5
 		w.unit_size = 2.5
 		w.max_distance = 16.0
 		add_child(w)
@@ -38,7 +38,7 @@ func setup(l: HospitalLevel, p: Player) -> void:
 		var rn := AudioStreamPlayer3D.new()
 		rn.stream = GameState.loop_stream("rain_loop")
 		rn.bus = "Ambient"
-		rn.volume_db = -13.0
+		rn.volume_db = -16.5
 		rn.unit_size = 2.0
 		rn.max_distance = 12.0
 		add_child(rn)
@@ -92,10 +92,10 @@ func spatial_event(request_whisper := false) -> bool:
 	var listener:=door.to_local(player.global_position)
 	var pos:=door.to_global(Vector3(.45,1.56,-signf(listener.z)*.85))
 	var whisper:bool=_whisper_wait<=0.0 and (request_whisper or randf()<.33)
-	var clip:="distant_metal"
+	var clip:="foley_pipe_b"
 	var caption:="A pipe ticks in the distance."
 	if whisper:
-		clip="whisper"
+		clip="foley_voice%d" % randi_range(1,4)
 		caption="Faint whisper beyond the doorway."
 		_whisper_wait=next_whisper()
 	elif request_whisper:
@@ -105,10 +105,10 @@ func spatial_event(request_whisper := false) -> bool:
 		match str(level.case_data.get("pavilion","prijem")):
 			"hudba":
 				pos=hall.to_global(Vector3(-2.2,4.35,6.45))
-				clip="lamp_creak";caption="Timber creaks overhead."
+				clip="foley_frame_a";caption="Timber creaks overhead."
 			"zasobovani":
 				pos=hall.to_global(Vector3(0,1.25,1.2))
-				clip="distant_metal";caption="Metal shifts at the loading bay."
+				clip="foley_clang_b";caption="Metal shifts at the loading bay."
 			"provoz":
 				pos=hall.to_global(Vector3(-1.3,1.9,.55))
 				clip="breath";caption="Air stirs the screen curtain."
@@ -117,9 +117,8 @@ func spatial_event(request_whisper := false) -> bool:
 					pos=level.drip_positions.pick_random()+Vector3.UP*1.9
 	var distance:=player.global_position.distance_to(pos)
 	if distance>23.0:return false
-	_foreground=GameState.play_3d(clip,pos,-22.0 if whisper else -19.0,randf_range(.89,1.07),2.6,24)
-	if not is_instance_valid(_foreground):return false
-	_foreground.bus="Ambient"
+	_foreground=GameState.play_3d(clip,pos,-7.0 if whisper else -5.0,randf_range(.94,1.04),10.0,42.0,"Ambient")
+	if not is_instance_valid(_foreground) or not _foreground.playing:return false
 	var scene:=get_tree().current_scene
 	if scene and scene.has_method("_caption_show") and distance<14 and AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Ambient"))>-45:
 		scene._caption_show(tr("Sound"),tr(caption))

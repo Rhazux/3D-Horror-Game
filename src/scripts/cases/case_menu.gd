@@ -52,7 +52,12 @@ static func warm_board_art() -> void:
 	for art in BOARD_PHOTOS:
 		var path := UI + str(art)
 		if not _tex.has(art) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			ResourceLoader.load_threaded_request(path)
+			# RendererDummy texture allocation can race between the four worker loads.
+			# Load the same art serially there. Keep async loading for graphical play.
+			if DisplayServer.get_name() == "headless":
+				_tex[art] = load(path)
+			else:
+				ResourceLoader.load_threaded_request(path)
 
 static func collect_art(wait:bool=false)->void:
 	for key:String in BOARD_PHOTOS:

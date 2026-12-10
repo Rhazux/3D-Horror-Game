@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-10 · 0.14.3.1-dev, zvuk za dveřmi
+
+[[zvuky-a-hudba|Původ nahrávek a měření]] · [Přímé srovnání](../../docs/atlas-0.14.3/zvuk/POSLECH.html). Nově hrají nahrané dopady, panty, kroky a šepot. Povrch běhounu v kině se liší od dřeva po stranách. Vedle dveří se po rozmístění nábytku kontroluje, zda se před tabulku nedostal vysoký regál.
+
 ## 2026-12-10 · Windows K, 0.14.3-dev
 
 [[prejimka-v0-14-3|Výsledky a ověřený ZIP]], [75 snímků](../../docs/atlas-0.14.3/README.md), [technické kontroly](../../docs/atlas-0.14.3/data/matice.csv) a [průchody agenta](../../docs/atlas-0.14.3/PRUCHODY.md). Opravené protokoly, AP-2, čitelnost, počty a archiv. Výkonnostní cíl zůstává otevřený.

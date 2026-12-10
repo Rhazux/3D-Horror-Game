@@ -293,7 +293,18 @@ func _setup_audio_buses() -> void:
 	AudioServer.add_bus_effect(0, comp)
 
 
-const DOOR_SOUNDS := ["latch_press", "hinge_wood", "hinge_metal", "latch_close",
+const DOOR_SOUNDS := [
+	"foley_carpet1", "foley_carpet2", "foley_carpet3", "foley_carpet4",
+	"foley_boot1", "foley_boot2", "foley_boot3", "foley_boot4",
+	"foley_clang_a", "foley_clang_b", "foley_clang_c", "foley_frame_a",
+	"foley_frame_b", "foley_frame_c", "foley_pipe_a", "foley_pipe_b",
+	"foley_shoe1", "foley_shoe2", "foley_shoe3", "foley_shoe4",
+	"foley_slam", "foley_swing_a", "foley_swing_b", "foley_swing_c",
+	"foley_voice1", "foley_voice2", "foley_voice3", "foley_voice4",
+	"foley_wood1", "foley_wood2", "foley_wood3", "foley_wood4",
+	"foley_tray","foley_trolley","foley_steel","foley_case","foley_box",
+	"foley_boards","foley_panel","foley_rattle","foley_tin_a","foley_tin_b","foley_rod_a","foley_rod_b",
+	"latch_press", "hinge_wood", "hinge_metal", "latch_close",
 	"paper", "flashlight_click", "tape_start", "sample_seal", "pickup_item",
 	"bar_hit_1","bar_hit_2","bar_hit_3","bar_hit_4","can_hit_1","can_hit_2",
 	"light_crackle_1","light_crackle_2","metal_bang","door_slam","impact"]
@@ -344,13 +355,19 @@ func loop_stream_music(sname: String) -> AudioStream:
 
 
 ## Jednorázový prostorový zvuk na pozici (s jednoduchou okluzí přes zdi).
-func play_3d(sname: String, pos: Vector3, volume_db: float = 0.0, pitch: float = 1.0, unit_size: float = 4.0, max_dist: float = 30.0) -> AudioStreamPlayer3D:
+func play_3d(sname: String, pos: Vector3, volume_db: float = 0.0, pitch: float = 1.0, unit_size: float = 4.0, max_dist: float = 30.0, event_bus := "") -> AudioStreamPlayer3D:
 	var scene := get_tree().current_scene
 	if scene == null:
 		return null
 	var p: AudioStreamPlayer3D = OCCLUDED_AUDIO.new()
 	p.stream = sound(sname)
-	p.bus = "SFX"
+	if p.stream == null or p.stream.get_length() <= 0.0:
+		p.free()
+		return null
+	p.bus = event_bus if not event_bus.is_empty() else "SFX"
+	if not event_bus.is_empty():
+		p.set("field_event", true)
+		p.max_db = minf(-1.0,volume_db)
 	p.volume_db = volume_db
 	p.pitch_scale = pitch
 	p.unit_size = unit_size

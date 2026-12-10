@@ -128,13 +128,13 @@ func set_open(v: bool, speed: float = 1.0, sound: bool = true) -> void:
 	_stop_motion()
 	if sound:
 		GameState.play_3d("latch_press",handle_pos(),-11,randf_range(.92,1.06),1.4,11)
-		var clip := "hinge_metal" if hinge_material=="metal" else "hinge_wood"
+		var clip := "foley_swing_c" if hinge_material=="metal" else ("foley_swing_a" if v else "foley_swing_b")
 		_motion=GameState.OCCLUDED_AUDIO.new()
 		_motion.stream=GameState.sound(clip)
 		_motion.bus="SFX"
 		_motion.unit_size=1.6
 		_motion.max_distance=16
-		_motion.volume_db=-14
+		_motion.volume_db = -16.0 if clip == "foley_swing_b" else -13.0
 		_motion.pitch_scale=randf_range(.91,1.08)*clampf(speed,.64,1.6)
 		_pivot.add_child(_motion)
 		_motion.position=Vector3(.035,height*.58,0)

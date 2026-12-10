@@ -47,7 +47,8 @@ func build(id: String, wall_mat: Material) -> void:
 		var a: Array = ROOMS[id][index][1]
 		var r := Rect2(a[0],a[1],a[2],a[3])
 		var mid := r.get_center()
-		Geo.solid_box(self,Vector3(r.size.x,.14,r.size.y),Vector3(mid.x,-.07,mid.y),flooring)
+		var slab := Geo.solid_box(self,Vector3(r.size.x,.14,r.size.y),Vector3(mid.x,-.07,mid.y),flooring)
+		slab.get_child(0).set_meta("surface",{"hudba":"tile","zasobovani":"concrete","provoz":"carpet"}[id])
 		Geo.box(self,Vector3(r.size.x,.16,r.size.y),Vector3(mid.x,3.54,mid.y),joinery.ceiling(id))
 		joinery.overhead(self,r,3.46,id,ROOMS[id][index][2])
 		for axis in [0,1]:

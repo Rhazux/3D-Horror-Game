@@ -826,7 +826,7 @@ func _caption_show(source: String, text: String) -> void:
 	if not GameState.subtitles:
 		return
 	_caption.text = "[%s]  %s" % [source, text]
-	_caption_t = 6.0
+	_caption_t = 2.8 if source == tr("Sound") else 6.0
 
 
 func _autosave() -> bool:

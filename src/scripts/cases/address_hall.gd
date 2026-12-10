@@ -31,7 +31,11 @@ func build(address: String) -> void:
 	elif not chapel:
 		wall = Finish.surface("brick_wall_005",2.7,Color("#d4c8ad"))
 		floor_mat = Finish.surface("worn_concrete_floor",3.2)
-	Geo.solid_box(self, Vector3(width,.16,depth), Vector3(0,-.08,depth/2), floor_mat)
+	var slab := Geo.solid_box(self, Vector3(width,.16,depth), Vector3(0,-.08,depth/2), floor_mat)
+	var floor_body := slab.get_child(0)
+	floor_body.set_meta("surface", "wood" if cinema else ("tile" if chapel else "concrete"))
+	if cinema:
+		floor_body.set_meta("runner",Rect2(-.585,.5-depth/2,1.17,depth-1))
 	for sign_side in [-1,1]:
 		side_wall(sign_side,height,wall,chapel,cinema)
 	# At z=0 the service building supplies the wall and the actual opening below 3 m.
@@ -255,7 +259,7 @@ func chapel_interior() -> void:
 				if index in [1,6,14,21]:
 					Geo.paper(pew,Vector3(-.48,.002,.57),index*5.3,"paper_a.png",.155)
 	# Shallow step, linen and carved front. The right-hand aisle leads into the sacristy.
-	Geo.solid_box(self,Vector3(3.66,.14,1.25),Vector3(-.36,.07,.87),stone)
+	Geo.solid_box(self,Vector3(3.66,.14,1.25),Vector3(-.36,.07,.87),stone).get_child(0).set_meta("surface","tile")
 	Geo.solid_box(self,Vector3(2.12,.96,.72),Vector3(-.36,.62,.86),oak)
 	for i in 4:
 		var x := -.36+(i-1.5)*.49
@@ -464,7 +468,7 @@ func auditorium() -> void:
 		var riser := .035+row*.055
 		for side in [-1,1]:
 			var base := Geo.node(self,Vector3(side*2.75,0,z))
-			Geo.solid_box(base,Vector3(4.02,riser,1.32),Vector3(0,riser/2,0),walnut)
+			Geo.solid_box(base,Vector3(4.02,riser,1.32),Vector3(0,riser/2,0),walnut).get_child(0).set_meta("surface","wood")
 			for seat in 6:
 				var pos := Vector3((seat-2.5)*.64,riser,0)
 				var chair := Geo.node(base,pos,180)

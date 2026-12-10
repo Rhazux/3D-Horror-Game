@@ -5,6 +5,9 @@ extends AudioStreamPlayer3D
 
 @export var occlusion_enabled := true
 var base_volume_db := 0.0
+# Directed one-shots must remain distinguishable from continuous machinery and rain.
+# Preserve the existing response for doors, movement, field recordings and loops.
+var field_event := false
 var _timer := 0.0
 var _occ := 0.0
 var _target := 0.0
@@ -12,12 +15,12 @@ var _target := 0.0
 
 func _ready() -> void:
 	base_volume_db = volume_db
-	attenuation_filter_db = -12.0
+	attenuation_filter_db = -8.0 if field_event else -12.0
 
 
 func set_base_volume(db: float) -> void:
 	base_volume_db = db
-	volume_db = db - 10.0 * _occ
+	_apply_filter()
 
 
 func _physics_process(delta: float) -> void:
@@ -47,8 +50,8 @@ func prime_occlusion() -> void:
 
 
 func _apply_filter() -> void:
-	volume_db = base_volume_db - 10.0 * _occ
-	attenuation_filter_cutoff_hz = 12000.0 * pow(0.075, _occ)
+	volume_db = base_volume_db - (4.0 if field_event else 10.0) * _occ
+	attenuation_filter_cutoff_hz = 12000.0 * pow(0.20 if field_event else 0.075, _occ)
 
 
 func _coverage(cam: Camera3D) -> float:

@@ -18,7 +18,7 @@ Uživatel 10. 12. 2026 ve 13:43 ukončil vývoj na straně Opusu. Další vývoj
 |---|---|
 | Repozitář | https://github.com/Rhazux/3D-Horror-Game (GitHub hlásí přesun na stejnou adresu, funguje) |
 | Pracovní větev | `development/opus-2026-12-09` |
-| Předávací větev a značka | `handoff/astra-2026-12-10`, značka `checkpoint-astra-2026-12-10` (rozpracovaný stav, **není** to ověřené vydání) |
+| Předávací checkpoint | commit `4cb560a` na `development/opus-2026-12-09` (rozpracovaný stav, **není** to ověřené vydání). Větev `handoff/astra-2026-12-10` a značku `checkpoint-astra-2026-12-10` GitHub/proxy z mého prostředí odmítl (HTTP 403); založ je příkazem v [ASTRA-START-HERE](../../ASTRA-START-HERE.md). |
 | Verze | 0.14.0-dev |
 | Godot | 4.7.2, otevírá se `src/project.godot` |
 | Obsidian vault | celý kořen repozitáře (wiki je ve `wiki/`, rozcestník [wiki/README.md](../README.md)) |
@@ -54,7 +54,7 @@ Osobní profil uživatele (`profile.json`, `.bak`, archiv, historie, rozehraný 
 
 ## 4. Všechny změny Opusu (od checkpointu `1b8d597`)
 
-Commity na `development/opus-2026-12-09` (od nejstaršího): `197dece` výjezdový rozkaz a UI · `f8ac1ba` jedna atmosféra bez režimů, J, anglické názvy otázek · `7397b3c` Continue Case s časem · `1aff833` wiki · `555afc3` bouřka, světla po místnostech, prostorové zvuky, tyč, leknutí, fokus karet · `fa717b3` blesk bodovými světly za okny, tyče u dveří, menší titulek, oprava shaderu · `ebe1c56` optimalizace bez ztráty kvality · `2161ceb` sloučení geometrie původní nemocnice, měřič ceny efektů · poslední commit předání: audit dveří a zárubní + dokumentace (SHA v [ASTRA-START-HERE](../../ASTRA-START-HERE.md) a v ZIPu).
+Commity na `development/opus-2026-12-09` (od nejstaršího): `197dece` výjezdový rozkaz a UI · `f8ac1ba` jedna atmosféra bez režimů, J, anglické názvy otázek · `7397b3c` Continue Case s časem · `1aff833` wiki · `555afc3` bouřka, světla po místnostech, prostorové zvuky, tyč, leknutí, fokus karet · `fa717b3` blesk bodovými světly za okny, tyče u dveří, menší titulek, oprava shaderu · `ebe1c56` optimalizace bez ztráty kvality · `2161ceb` sloučení geometrie původní nemocnice, měřič ceny efektů · `4cb560a` audit dveří a zárubní, nástroje auditu, předání a wiki · následuje commit s opravou údajů o větvích (SHA v `CHECKPOINT.txt` v ZIPu).
 
 ## 5. Systémy, soubory a rozhodnutí
 
@@ -152,7 +152,7 @@ Ověření (Linux, Godot 4.7.2): `tests/door_audit.tscn` – 1cm mřížka paprs
 
 ## 9. Postup pro Astru (pořadí)
 
-1. `git fetch` a `git checkout handoff/astra-2026-12-10` (nebo `development/opus-2026-12-09`) ve své pracovní kopii; nebo rozbal předávací ZIP. Ověř SHA.
+1. `git fetch` a `git checkout development/opus-2026-12-09` ve své pracovní kopii (obsahuje `4cb560a`), nebo rozbal předávací ZIP. Založ předávací větev a značku (příkaz v ASTRA-START-HERE).
 2. Na PC spusť `python tools/graphify/refresh.py` (vyžaduje balík `graphify`), přidej `graphify-out/graph.json` a commitni.
 3. Oprav `tests/v3_acceptance.gd` (`game.circuit`) a pusť průchody `N113-AAA8T-A`, `N213-AD4CK-A`, `N313-AD885-A`, `N413-AED43-A` (`--solve=KÓD --data-dir=izolovaná_složka`, varianta `--door-test`). Ověř průchodnost po změně dveří.
 4. Exportuj Windows build a v něm projdi dveře na všech 4 mapách z obou stran (otevřít/zavřít), schodiště, venkovní dveře adres, kino (opona).

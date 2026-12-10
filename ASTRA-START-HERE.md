@@ -5,8 +5,8 @@
 ## Kde je skutečný projekt
 
 - GitHub: https://github.com/Rhazux/3D-Horror-Game
-  - předávací větev `handoff/astra-2026-12-10`, značka `checkpoint-astra-2026-12-10` (rozpracovaný stav, ne vydání)
-  - pracovní větev `development/opus-2026-12-09` (stejný commit)
+  - větev `development/opus-2026-12-09`; předávací checkpoint je commit `4cb560a` (kód, wiki) a za ním commit s touto opravou dokumentace (SHA ve zprávě předání a v souboru `CHECKPOINT.txt` v ZIPu)
+  - samostatnou větev `handoff/astra-2026-12-10` a značku `checkpoint-astra-2026-12-10` se z mého prostředí nepodařilo nahrát (GitHub/proxy odmítl nové reference, HTTP 403). Založ je sama: `git branch handoff/astra-2026-12-10 4cb560a && git tag -a checkpoint-astra-2026-12-10 4cb560a -m "Předání Opus → Astra"`. Rozpracovaný stav, ne vydání.
 - Předávací ZIP s celým projektem: na PC `D:\Codex\Predani-Astra-2026-12-10\` (SHA-256 vedle ZIPu)
 - Verze 0.14.0-dev, Godot 4.7.2. Otevři `src/project.godot`.
 - Obsidian: otevři kořen repozitáře jako vault, začni [wiki/vyvoj/PREDANI-PRO-ASTRU.md](wiki/vyvoj/PREDANI-PRO-ASTRU.md).
@@ -22,7 +22,7 @@ Po regresních testech (PASS) jsem pouštěl průchod `tests/v3_acceptance.gd`. 
 
 ## Co udělat jako první
 
-1. Stáhnout větev `handoff/astra-2026-12-10` a ověřit SHA (viz konec souboru).
+1. Stáhnout větev `development/opus-2026-12-09` a ověřit, že obsahuje commit `4cb560a`.
 2. `python tools/graphify/refresh.py` na PC (Graphify se v mém prostředí nedal nainstalovat), commitnout `graphify-out/graph.json`.
 3. Opravit `game.circuit` v `tests/v3_acceptance.gd` a projít `N113-AAA8T-A`, `N213-AD4CK-A`, `N313-AD885-A`, `N413-AED43-A` (i s `--door-test`), vždy s `--data-dir` v izolované složce.
 4. Exportovat Windows build a projít dveře na všech mapách z obou stran.

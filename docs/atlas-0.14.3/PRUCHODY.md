@@ -28,7 +28,7 @@ Po první hře jsme upravili čitelnost a zavírání AP-2, vracení do deníku,
 
 Windows K, `6f0b13a`. Samostatný testující agent dokončil první pokus s výsledkem **Supported accusation, 3/3 podloženo**. 12 ze 17 nalezených stop, 10 příloh, 145 XP. Po odevzdání u vchodu otevřel uzavřený spis znovu v archivu. Laboratoř navštívil, vlákna porovnal s příručkou. Rozbor vloženého vzorku při tomto hraní neproběhl. Místně existují dva oddělené úseky videa. Souvislý záznam celé hry zůstává u nemocnice.
 
-[Výjezd](kino-k/dispatch.jpg) · [První rozpis](kino-k/evidence.jpg) · [Páska](kino-k/tape.jpg) · [Odevzdání](kino-k/exit.jpg) · [Archiv](kino-k/archive.jpg)
+[Výjezd](kino-k/dispatch.jpg) · [První rozpis](kino-k/evidence.jpg) · [Páska](kino-k/tape.jpg) · [Přehrávač](kino-k/desk.jpg) · [Odevzdání](kino-k/exit.jpg) · [Archiv](kino-k/archive.jpg)
 
 <details><summary>Jak rozhodl a co si pouze odvodil · rozuzlení</summary>
 

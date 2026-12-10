@@ -1,9 +1,9 @@
 code,version,sound,metres,start_ms,caption_ms,event_peak_dbfs_550ms,mix_peak_dbfs_550ms,mix_peak_dbfs,duration_s
 N113-AAA8T-A,pred,wood_thud_1.wav,13.81,1284,1284,-42.1,-13.8,-8.0,3.344
-N113-AAA8T-A,po,foley_tray.wav,13.81,1283,1283,-13.0,-12.2,-8.0,4.365
+N113-AAA8T-A,po,foley_tray.wav,13.81,1284,1284,-12.9,-11.1,-7.5,4.551
 N213-AD4CK-A,pred,wood_thud_1.wav,35.7,1283,,-47.6,-15.6,-15.4,3.158
-N213-AD4CK-A,po,foley_steel.wav,12.79,1284,1284,-7.4,-8.0,-8.0,3.994
+N213-AD4CK-A,po,foley_steel.wav,12.79,1283,1283,-7.5,-8.0,-8.0,4.551
 N313-AD885-A,pred,can_hit_2.wav,32.75,1282,,-47.9,-15.5,-15.4,3.344
-N313-AD885-A,po,foley_rattle.wav,13.79,1283,1283,-4.9,-8.0,-8.0,4.365
+N313-AD885-A,po,foley_rattle.wav,13.79,1282,1282,-4.9,-8.0,-8.0,4.83
 N413-AED43-A,pred,wood_thud_1.wav,33.19,1282,,-63.5,-15.5,-15.4,3.158
-N413-AED43-A,po,foley_boards.wav,9.71,1284,1284,-3.8,-8.0,-8.0,3.529
+N413-AED43-A,po,foley_boards.wav,9.71,1283,1283,-3.8,-8.0,-8.0,3.715

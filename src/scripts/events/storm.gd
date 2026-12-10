@@ -181,7 +181,7 @@ func strike(strength := -1.0, at: Dictionary = {}) -> void:
 	# the strike is outside one side of the building: usually the side the player
 	# can see, so the flash comes in through those windows and nowhere else
 	var w: Dictionary = at if not at.is_empty() else (_window_near_camera() if _rng.randf() < 0.7 else windows[_rng.randi() % windows.size()])
-	_last_window = w
+	_thunder(k,w)
 	# the windows on the struck side near that one light up together
 	var lit: Array[Dictionary] = [w]
 	for x: Dictionary in windows:
@@ -206,12 +206,12 @@ func strike(strength := -1.0, at: Dictionary = {}) -> void:
 			b.light_energy = e
 		if level.env:
 			level.env.background_color = _base_bg.lerp(Color(0.45, 0.5, 0.62), 0.6 * k)
-		await get_tree().create_timer(_rng.randf_range(0.05, 0.11) if not calm else 0.18).timeout
+		await get_tree().create_timer(_rng.randf_range(0.05, 0.11) if not calm else 0.18,false).timeout
 		for b in _bolts:
 			b.light_energy = e * 0.12
 		if level.env:
 			level.env.background_color = _base_bg.lerp(Color(0.45, 0.5, 0.62), 0.12 * k)
-		await get_tree().create_timer(_rng.randf_range(0.06, 0.2)).timeout
+		await get_tree().create_timer(_rng.randf_range(0.06, 0.2),false).timeout
 	var tw := create_tween().set_parallel()
 	for b in _bolts:
 		tw.tween_property(b, "light_energy", 0.0, 0.35)
@@ -220,11 +220,10 @@ func strike(strength := -1.0, at: Dictionary = {}) -> void:
 	await tw.finished
 	for b in _bolts:
 		b.visible = false
-	_thunder(k)
 	_busy = false
 
 
-var _last_window := {}
+var _previous_roll := -1
 
 func _window_near_camera() -> Dictionary:
 	var cam := get_viewport().get_camera_3d()
@@ -239,15 +238,14 @@ func _window_near_camera() -> Dictionary:
 	return w
 
 
-func _thunder(k: float) -> void:
-	var delay := lerpf(5.5, 0.8, k) + _rng.randf_range(-0.4, 0.6)
-	await get_tree().create_timer(maxf(0.5, delay)).timeout
-	var n := _rng.randi_range(1, 3)
-	var w: Dictionary = _last_window if not _last_window.is_empty() else _window_near_camera()
-	# rumble from outside the nearest window: it reaches the room through the glass
-	var at: Vector3 = (w.centre as Vector3) + (w.outward as Vector3) * 6.0 + Vector3.UP * 2.0
-	var p := GameState.play_3d("thunder_%d" % n, at, linear_to_db(clampf(k, 0.35, 1.0)) - 2.0, _rng.randf_range(0.88, 1.04), 12.0, 80.0)
-	if is_instance_valid(p):
-		p.bus = "Ambient"
-		p.set("occlusion_enabled", false)
-	GameState.play_2d("thunder_%d" % n, linear_to_db(clampf(k, 0.3, 1.0)) - 14.0, 0.8, "Ambient")
+func _thunder(k: float, w: Dictionary) -> void:
+	# Time of flight starts with the flash. Freeze the countdown while reading.
+	var delay := lerpf(5.5, .8, k) + _rng.randf_range(-.4,.6)
+	var at: Vector3 = w.centre + w.outward * 6.0 + Vector3.UP * 2.0
+	await get_tree().create_timer(maxf(.5,delay),false).timeout
+	if not is_inside_tree() or not is_instance_valid(level) or GameState.reading_case: return
+	var n := _rng.randi_range(1,3)
+	if n == _previous_roll: n = n%3+1
+	_previous_roll = n
+	var db := linear_to_db(clampf(k,.35,1.0))-3.0
+	GameState.play_3d("field_storm%d" % n,at,db,_rng.randf_range(.955,1.025),20.0,110.0,"Ambient")

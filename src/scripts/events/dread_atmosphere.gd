@@ -45,9 +45,9 @@ var bus := "Ambient"
 
 const KINDS := {
 	"echo": {"strong": true}, # The story chooses its own sound and caption.
-	"pipes": {"clips": ["foley_pipe_a", "foley_pipe_b", "pipe_knock_2"], "strong": false, "caption": "Pipes knock inside the wall."},
+	"pipes": {"clips": ["foley_pipe_a", "foley_pipe_b", "foley_pipe_c"], "strong": false, "caption": "Pipes knock inside the wall."},
 	"creak": {"clips": ["foley_frame_a", "foley_frame_b", "foley_frame_c"], "strong": false, "caption": "The old structure creaks."},
-	"light": {"clips": ["light_crackle_1", "light_crackle_2", "light_pop"], "strong": false, "caption": "A failing tube crackles."},
+	"light": {"clips": ["field_tube1", "field_tube2", "field_tube3"], "strong": false, "caption": "A failing tube crackles."},
 	"metal": {"clips": ["foley_clang_a", "foley_clang_b", "foley_clang_c"], "strong": false, "caption": "Metal clangs somewhere far off."},
 	"fall_far": {"clips": ["foley_tray", "foley_trolley", "foley_steel", "foley_case"], "strong": false, "caption": "Something falls in a distant room."},
 	"door": {"clips": ["foley_swing_a", "foley_swing_b", "foley_swing_c"], "strong": true, "caption": "A door creaks somewhere nearby."},
@@ -336,7 +336,7 @@ func _flicker(delta: float) -> void:
 				_set_light(d, _rng.randf_range(0.6, 1.0) if _rng.randf() < 0.45 else low)
 				if d.crackle_rest <= 0.0 and _rng.randf() < 0.5 and _audible(d):
 					d.crackle_rest = _rng.randf_range(7.0, 16.0)
-					var p := GameState.play_3d(["light_crackle_1", "light_crackle_2"][_rng.randi() % 2], (d.node as Node3D).global_position, -19.0, _rng.randf_range(0.9, 1.1), 1.6, 12.0)
+					var p := GameState.play_3d(["field_tick1", "field_tick2"][_rng.randi() % 2], (d.node as Node3D).global_position, -26.0, _rng.randf_range(0.95, 1.05), 1.6, 12.0)
 					if is_instance_valid(p): p.bus = bus
 			if d.burst <= 0.0:
 				_set_light(d, _rng.randf_range(0.7, 1.0))
@@ -782,8 +782,9 @@ func _play(kind: String) -> bool:
 		"light":
 			var f := burst_near(player.global_position, 14.0)
 			if not f.is_empty():
+				f.crackle_rest = 3.0
 				var at: Vector3 = (f.node as Node3D).global_position
-				p = _sound(_variant(kind), at, -6.5, 6.0, 28.0)
+				p = _sound(_variant(kind), at, -7.5, 8.0, 36.0)
 				if is_instance_valid(p): _caption(KINDS[kind].caption, at)
 		"door":
 			var doors := _door_points(4.0, 16.0)
@@ -891,7 +892,7 @@ func _story_echo() -> bool:
 	if not _echoes_done.has("name") and _whisper_rest <= 0.0 and first != "":
 		options.append(["name", _variant("whisper"), -20.0, "Indistinct whispering from the room where %s was found." % first])
 	if not _echoes_done.has("knock"):
-		options.append(["knock", "knock", -16.0, "Three slow knocks, from the room where %s was found." % first])
+		options.append(["knock", "foley_knock", -16.0, "Three slow knocks, from the room where %s was found." % first])
 	if not _echoes_done.has("clock"):
 		options.append(["clock", "admissions_clock", -18.0, "A clock strikes somewhere. Nobody has wound it in years."])
 	if options.is_empty():

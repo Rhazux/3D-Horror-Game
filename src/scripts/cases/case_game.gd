@@ -192,11 +192,11 @@ func _ready() -> void:
 	cl.add_child(_caption)
 	_ambience = Ambience.new()
 	add_child(_ambience)
-	_ambience.setup(level, player)
 	_ambience.paced_elsewhere = true
 	dread = DreadAtmosphere.new()
 	add_child(dread)
 	dread.setup(level, player, file.c)
+	_ambience.setup(level, player, dread.storm.windows)
 	loading.set_progress(0.97, "Hotovo")
 	await _prewarm()
 	GameState.finish_door_sounds()

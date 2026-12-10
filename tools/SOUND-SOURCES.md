@@ -1,6 +1,6 @@
 # Odložené spisy · Field recordings
 
-The 44 mono foley clips in this update use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) material. Each row links to the creator's page and the exact input, including HQ previews for Freesound. The SHA-256 is for that input. Keep the local filenames literally as written. The game has no dependency on the network.
+The 46 object, movement and voice clips and ten weather and fixture recordings in this update use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) material. Each row links to the creator's page and the exact input, including HQ previews for Freesound. The SHA-256 is for that input. Keep the local filenames literally as written. The game has no dependency on the network.
 
 | Author and sound | Input | SHA-256 |
 |---|---|---|
@@ -15,4 +15,18 @@ The 44 mono foley clips in this update use [CC0 1.0](https://creativecommons.org
 
 From the checkout root run `python tools/prepare_field_foley.py INPUT_DIR src/assets/sounds ffmpeg`. This revision used FFmpeg 7.1. The script decodes into mono PCM, trims individual strikes and spoken textures, offsets layers, adjusts pitch, removes DC and shapes transients. Reverb and occlusion are applied at runtime. Import WAV assets in Godot 4.7.2 before export. The two source ZIPs are read directly, without unpacking their contents onto disk.
 
-Concrete recordings also stand in for footsteps on other hard surfaces. A softer pitched strike is used on linoleum. The cinema runner uses the carpet recording. Distant voices are indistinct by design and supply no case information. Existing evidence tapes and the ambient weather and lighting beds are separate.
+Concrete recordings also stand in for footsteps on other hard surfaces. A softer pitched strike is used on linoleum. The cinema runner uses the carpet recording. Distant voices are indistinct by design and supply no case information. The evidence tapes and their timing are unchanged.
+
+## Weather and fluorescent fixtures · 0.14.3.2-dev
+
+Use `python tools/prepare_weather.py INPUT_DIR src/assets/sounds ffmpeg` with the following [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) recordings. Name the inputs as shown. The game uses the Vorbis and PCM files from the project. The Vorbis loops crossfade the last three seconds with the first three. Electrical transients come from the recorded flicker and starter noises. The three different outdoor thunder rolls have independent tails and play once per strike.
+
+| Creator and source | Input | SHA-256 |
+|---|---|---|
+| [cinnxi · Heavy Rain Indoors](https://freesound.org/people/cinnxi/sounds/854720/) | [`854720.mp3`](https://cdn.freesound.org/previews/854/854720_14328669-hq.mp3) | `14a84fae0ce502228a781e6421fdf7245a5164694b3f075651bdd50783a0c100` |
+| [TRP · winter wind from window](https://freesound.org/people/TRP/sounds/567356/) | [`567356.mp3`](https://cdn.freesound.org/previews/567/567356_97550-hq.mp3) | `80f56b6c90b82db1522b23523c1f4e0803a27476e92d71aebaacca34f826dbd0` |
+| [TRP · fluorescent light fixture](https://freesound.org/people/TRP/sounds/574100/) | [`574100.mp3`](https://cdn.freesound.org/previews/574/574100_97550-hq.mp3) | `32d98678c552c427c41f2427adbfecfc4e777070abc6205fa087f71d28446942` |
+| [gilligan_itm · fluorescent lamps](https://freesound.org/people/gilligan_itm/sounds/145118/) | [`145118.mp3`](https://cdn.freesound.org/previews/145/145118_1803710-hq.mp3) | `1101a83f7ed6767a245fe8f43adecd7e23e69d472c4e65cea3408527be4f6c82` |
+| [cognito perceptu · thunder sharp dry crack 2](https://freesound.org/people/cognito%20perceptu/sounds/721072/) | [`721072.mp3`](https://cdn.freesound.org/previews/721/721072_57789-hq.mp3) | `ec5176a575b972a4802a2589296a8474371eeab186a65bb195f53733ea83d5f8` |
+| [cognito perceptu · thunder sharp crack approaching](https://freesound.org/people/cognito%20perceptu/sounds/536902/) | [`536902.mp3`](https://cdn.freesound.org/previews/536/536902_57789-hq.mp3) | `a4a6c673311987f0ecb0cbc3233a203b092e34e5522f23f316a6c37bfcacb38e` |
+| [cognito perceptu · thunder sharp dry crack](https://freesound.org/people/cognito%20perceptu/sounds/536900/) | [`536900.mp3`](https://cdn.freesound.org/previews/536/536900_57789-hq.mp3) | `59e6cc573a2de967c7d4b6a3315710ae38ba6561796bd51dc868a891ecb5e1b8` |

@@ -340,7 +340,9 @@ func _case_doors() -> void:
 	# místo před venkovními dveřmi zůstane volné (nábytek by se prolnul s křídlem)
 	var lp := back - tan * 0.65 + to_r * 0.5
 	_blocked["V"].append(Rect2(lp.x - 1.3, lp.z - 1.3, 2.6, 2.6))
-	Geo.sign_plate(self, "→ " + Terms.room(case_data, "R").to_upper(), door_to_r - to_r * 0.12 + Vector3(0, 1.62, 0) + to_r.cross(Vector3.UP) * 1.75, rad_to_deg(atan2(-to_r.x, -to_r.z)), 1.6, 0.24, Color(0.2, 0.36, 0.42), Color(0.92, 0.92, 0.88), 60)
+	# The public addresses already have a destination plate on each face.
+	if not public_hall:
+		Geo.sign_plate(self, "→ " + Terms.room(case_data, "R").to_upper(), door_to_r - to_r * 0.12 + Vector3(0, 1.62, 0) + to_r.cross(Vector3.UP) * 1.75, rad_to_deg(atan2(-to_r.x, -to_r.z)), 1.6, 0.24, Color(0.2, 0.36, 0.42), Color(0.92, 0.92, 0.88), 60)
 
 
 func _case_windows() -> void:

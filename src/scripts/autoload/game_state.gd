@@ -294,6 +294,8 @@ func _setup_audio_buses() -> void:
 
 
 const DOOR_SOUNDS := [
+	"field_storm1","field_storm2","field_storm3","field_tube1","field_tube2","field_tube3",
+	"field_tick1","field_tick2","foley_pipe_c","foley_knock",
 	"foley_carpet1", "foley_carpet2", "foley_carpet3", "foley_carpet4",
 	"foley_boot1", "foley_boot2", "foley_boot3", "foley_boot4",
 	"foley_clang_a", "foley_clang_b", "foley_clang_c", "foley_frame_a",

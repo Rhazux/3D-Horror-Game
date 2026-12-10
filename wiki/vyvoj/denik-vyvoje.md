@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-10 · 0.14.3.2-dev, bouřka a průchody
+
+[[zvuky-a-hudba|Déšť a vítr od konkrétních oken, hrom při čtení spisu, nahrané zářivky]]. [Poslech](../../docs/atlas-0.14.3/zvuk/POSLECH.html). V třídírně při samostatném hraní zůstávala přes malou tabulku Goods Reception starší směrovka. Původní šipka se na třech rozšířených adresách už nepřidává. Samostatné kontroly vstupních tabulek a načasování hromu prošly na čtyřech mapách.
+
 ## Kino Greywick · první samostatný pokus
 
 [Průchod N213-CLMUB-A](../../docs/atlas-0.14.3/PRUCHODY.md) ve Windows K skončil 3/3 s podklady. V archivu se znovu zobrazilo 12 nálezů a 10 příloh. Opravu zakryté cedulky jsme porovnali ve stejném spisu v K a P. [[prejimka-v0-14-3-1|Windows ZIP 0.14.3.1-dev]]

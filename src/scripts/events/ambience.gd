@@ -11,7 +11,7 @@ var _storm_t := 18.0
 var _drone: AudioStreamPlayer
 
 
-func setup(l: HospitalLevel, p: Player) -> void:
+func setup(l: HospitalLevel, p: Player, panes: Array[Dictionary] = []) -> void:
 	add_to_group("ambience")
 	level = l
 	player = p
@@ -24,29 +24,94 @@ func setup(l: HospitalLevel, p: Player) -> void:
 	_drone.volume_db = -17.5
 	add_child(_drone)
 	_drone.play()
-	for wp: Vector3 in l.window_positions:
-		var w := AudioStreamPlayer3D.new()
-		w.stream = GameState.loop_stream("wind_loop")
-		w.bus = "Ambient"
-		w.volume_db = -12.5
-		w.unit_size = 2.5
-		w.max_distance = 16.0
-		add_child(w)
-		w.global_position = wp
-		w.play(randf_range(0.0, 20.0))
-		# déšť bubnující do skla
-		var rn := AudioStreamPlayer3D.new()
-		rn.stream = GameState.loop_stream("rain_loop")
-		rn.bus = "Ambient"
-		rn.volume_db = -16.5
-		rn.unit_size = 2.0
-		rn.max_distance = 12.0
-		add_child(rn)
-		rn.global_position = wp
-		rn.play(randf_range(0.0, 18.0))
+	# Use the exact glazing chosen by StormWindows, grouping neighbouring panes.
+	for window: Dictionary in panes:
+		var center: Vector3 = window.centre
+		if _glass.all(func(other: Vector3) -> bool: return other.distance_squared_to(center)>2.25):
+			_glass.append(center)
+	if _glass.is_empty(): _glass.assign(l.window_positions)
+	var wind := GameState.loop_stream("weather_wind")
+	var rain := GameState.loop_stream("weather_rain")
+	for i in mini(4,_glass.size()):
+		var pair: Array[AudioStreamPlayer3D] = []
+		for stream in [wind,rain]:
+			var voice := AudioStreamPlayer3D.new()
+			voice.stream = stream
+			voice.bus = "Ambient"
+			voice.unit_size = 2.65 if stream == wind else 2.2
+			voice.max_distance = 16.0 if stream == wind else 12.0
+			voice.volume_db = -72.0
+			add_child(voice)
+			pair.append(voice)
+		_weather.append({"voices":pair, "pane":-1, "fade":null})
+	_update_windows()
+
+
+var _glass: Array[Vector3] = []
+var _weather: Array[Dictionary] = []
+var _last_ear := Vector3.INF
+var _check_weather := 0.0
+
+
+# Each window keeps a timeline even while its decoder is idle. Crossfade on
+# entry and exit. A voice is moved to a different pane only after fading out.
+func _update_windows() -> void:
+	if _weather.is_empty() or not is_instance_valid(player): return
+	var ear := player.cam.global_position if is_instance_valid(player.cam) else player.global_position
+	if ear.distance_squared_to(_last_ear) < .16: return
+	_last_ear = ear
+	var candidates: Array[int] = []
+	var distance: Dictionary = {}
+	for i in _glass.size():
+		var d := ear.distance_to(_glass[i])
+		if d > 16.5: continue
+		for slot in _weather:
+			if slot.pane == i: d -= .9
+		distance[i] = d
+		candidates.append(i)
+	candidates.sort_custom(func(a: int,b: int) -> bool: return distance[a] < distance[b])
+	candidates.resize(mini(_weather.size(),candidates.size()))
+	for slot in _weather:
+		if slot.pane < 0 or slot.get("leaving",false): continue
+		if candidates.has(slot.pane):
+			candidates.erase(slot.pane)
+			continue
+		slot.leaving = true
+		if slot.fade and slot.fade.is_valid(): slot.fade.kill()
+		var fade := create_tween().set_parallel()
+		slot.fade = fade
+		for v: AudioStreamPlayer3D in slot.voices:
+			fade.tween_property(v,"volume_db",-72.0,.42)
+		fade.chain().tween_callback(_sleep_window.bind(slot))
+	for slot in _weather:
+		if candidates.is_empty(): break
+		if slot.pane >= 0: continue
+		var pane: int = candidates.pop_front()
+		slot.leaving = false
+		slot.pane = pane
+		var fade := create_tween().set_parallel()
+		slot.fade = fade
+		for j in 2:
+			var v: AudioStreamPlayer3D = slot.voices[j]
+			v.global_position = _glass[pane]
+			var position := fposmod(GameState.play_time + pane*8.652 + j*4.143, v.stream.get_length())
+			v.play(position)
+			fade.tween_property(v,"volume_db",-11.5 if j == 0 else -14.0,.68)
+
+
+func _sleep_window(slot: Dictionary) -> void:
+	for v: AudioStreamPlayer3D in slot.voices: v.stop()
+	slot.pane = -1
+	slot.leaving = false
+	slot.fade = null
+	_last_ear = Vector3.INF
 
 
 func _process(delta: float) -> void:
+	_check_weather -= delta
+	if _check_weather <= 0.0:
+		_check_weather = .22
+		_update_windows()
 	if not quiet_play():
 		if is_instance_valid(_foreground): _foreground.stop(); _foreground.queue_free()
 		return

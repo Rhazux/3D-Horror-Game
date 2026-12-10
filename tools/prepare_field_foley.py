@@ -57,6 +57,8 @@ def render(folder, dest, ff):
         'clang_b':[('metal_slam_01',0,.9,.79),('steel',95,.42,.89)],
         'clang_c':[('metal_sheet_03',0,.85,.96),('clang_metal',240,.72,.93)],
         'pipe_a':[('metal_hit_03',0,1,.68),('metal_hit_03',252,.56,.66),('metal_hit_04',897,.45,.69)],
+        'pipe_c':[('metal_hit_04',0,.96,.74),('metal_hit_03',635,.63,.77),('metal_hit_03',832,.38,.75)],
+        'knock':[('wood_hit_05',0,.96,.87),('wood_hit_05',827,.83,.89),('wood_hit_05',1773,1,.85)],
         'pipe_b':[('metal_hit_05',0,.87,.84),('metal_hit_05',415,.55,.82)],
         'slam':[('door_close',0,1,.86),('wood_slam_01',285,.52,.88)]
     })

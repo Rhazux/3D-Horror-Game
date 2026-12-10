@@ -2,7 +2,7 @@
 
 [Atlas pro prohlížeč](ATLAS.html) · [Vyšetřování podle obrazovky](PRUCHODY.md) · [Výkon](VYKON.md) · [Technická přejímka](../../wiki/technika/prejimka-v0-14-3.md) · [Obsidian](../../wiki/vyvoj/stav-0-14-3.md) · [61 místností](../atlas-0.14.2/README.md)
 
-## Poslech před a po · 0.14.3.1-dev
+## Poslech před a po · 0.14.3.2-dev
 
 [Windows a výsledky po stažení](../../wiki/technika/prejimka-v0-14-3-1.md) · [Technická matice](data/matice-audio.csv) · [Tabulky u dveří](data/cedule.csv)
 
@@ -17,7 +17,7 @@ V nemocnici je pád za stejnou stěnou na stejném místě. Na zbývajících ma
 | Třídírna | [Plech](zvuk/tridirna-pred.wav) | [Rachot plechu](zvuk/tridirna-po.wav) |
 | Kaple | [Úder](zvuk/kaple-pred.wav) | [Prkna](zvuk/kaple-po.wav) |
 
-[Deset vyvolaných událostí za sebou](zvuk/nemocnice-sekvence.wav). Krátké mezery patří poslechové kontrole. Běžné rozestupy řídí hra.
+[Déšť, vítr a hrom na recepci](zvuk/bourka.wav) · [Deset vyvolaných událostí za sebou](zvuk/nemocnice-sekvence.wav). Krátké mezery patří poslechové kontrole. Běžné rozestupy řídí hra.
 
 ## Přenosný počítač
 

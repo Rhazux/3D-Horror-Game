@@ -85,6 +85,7 @@ func build_async(progress: Callable, _preview: bool = false) -> void:
 			corridor_record=e.id
 			break
 	_case_evidence()
+	preload("res://scripts/cases/period_stations.gd").new().service(self)
 	for key:String in ["corrA_0","corrA_2","corrA_3","lobby_c","nurse_a","or_a","office_a","r104_a"]:
 		if key in lights:
 			var fixture:CeilingLight=lights[key]

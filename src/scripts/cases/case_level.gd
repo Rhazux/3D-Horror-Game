@@ -653,6 +653,7 @@ const DRESS_SURFACE := ["sideboard", "table_low", "table_dining", "workbench", "
 
 
 func _case_dress() -> void:
+	preload("res://scripts/cases/period_stations.gd").new().service(self)
 	for r: String in case_data["roles"]:
 		var list: Array = DRESS.get(r, [])
 		for model: String in list:
@@ -1524,6 +1525,11 @@ func _case_batch() -> void:
 		return
 	var t0 := Time.get_ticks_msec()
 	batch_stats = StaticBatcher.merge(self, func(p: Vector3) -> String:
+		if public_hall and public_hall.contains(p):
+			var room: String = public_hall.public_room(p)
+			if room != "": return "wing/" + room
+			var local: Vector3 = public_hall.to_local(p)
+			return "hall/%d" % floori(local.z/6.0)
 		var r := role_at(p)
 		return r if r != "" else "venku")
 	batch_stats["ms"] = Time.get_ticks_msec() - t0

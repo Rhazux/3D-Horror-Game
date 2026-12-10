@@ -38,6 +38,7 @@ func build(id: String, wall_mat: Material) -> void:
 	address = id
 	wall = wall_mat
 	flooring = Finish.surface({"hudba":"monastery_stone_floor","zasobovani":"worn_concrete_floor","provoz":"dirty_carpet"}[id],2.65)
+	var stations := preload("res://scripts/cases/period_stations.gd").new()
 	for index in ROOMS[id].size():
 		var a: Array = ROOMS[id][index][1]
 		var r := Rect2(a[0],a[1],a[2],a[3])
@@ -69,6 +70,7 @@ func build(id: String, wall_mat: Material) -> void:
 					cursor=at+half
 				segment(axis,line,cursor,begin+span,0,3.47,far)
 		dress(index,r,ROOMS[id][index][2])
+		stations.wing(self,index,r,ROOMS[id][index][2])
 
 	for link: Array in LINKS[id]:
 		var a: Array = ROOMS[id][link[1]][1]

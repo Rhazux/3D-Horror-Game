@@ -6,8 +6,7 @@ var game: Node
 var cam: Camera3D
 var torch: Node3D
 var shots: Array = []
-var eye: Vector3
-var focus: Vector3
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -45,6 +44,13 @@ func room(prefix: String, title: String, origin: Node3D, r: Rect2, detail: Vecto
 	await shot(prefix+"-a",a,middle)
 	await shot(prefix+"-b",b,middle)
 	var target := origin.to_global(detail)
+	for station in origin.find_children("Station_*","Node3D",true,false):
+		var pos:Vector3 = origin.to_local(station.global_position)
+		if not r.has_point(Vector2(pos.x,pos.z)): continue
+		var subject:Vector3 = station.global_position+Vector3.UP*1.02
+		print("STATION ",prefix," ",station.get_meta("station")," ",station.global_position)
+		await shot(prefix+"-station",subject+station.global_basis.z*1.85+station.global_basis.x*.51+Vector3.UP*.38,subject)
+		break
 	var dir := (middle-target).slide(Vector3.UP).normalized()
 	if dir.is_zero_approx(): dir = origin.global_basis.z
 	await shot(prefix+"-detail",target+dir*minf(1.75,minf(r.size.x,r.size.y)*.34)+Vector3.UP*.48,target)

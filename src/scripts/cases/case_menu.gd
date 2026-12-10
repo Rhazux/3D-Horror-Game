@@ -48,10 +48,19 @@ var board_locale := ""
 var board_large := false
 
 static func warm_board_art() -> void:
-	for art in BOARD_PHOTOS + ["sorting_pigeonholes.jpg"]:
+	for art in BOARD_PHOTOS:
 		var path := UI + str(art)
 		if not _tex.has(art) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 			ResourceLoader.load_threaded_request(path)
+
+static func collect_art(wait:bool=false)->void:
+	for key:String in BOARD_PHOTOS:
+		var path:=UI+key
+		var status:=ResourceLoader.load_threaded_get_status(path)
+		if status==ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:continue
+		if status==ResourceLoader.THREAD_LOAD_IN_PROGRESS and not wait:continue
+		var texture:=ResourceLoader.load_threaded_get(path)
+		if texture is Texture2D:_tex[key]=texture
 
 func _t(n: String) -> Texture2D:
 	if not _tex.has(n):
@@ -59,11 +68,16 @@ func _t(n: String) -> Texture2D:
 	return _tex[n]
 
 func _process(_delta: float) -> void:
+	collect_art()
 	for key: String in _photo_slots.keys():
 		if not is_instance_valid(_photo_slots[key]) or not _photo_slots[key].is_inside_tree():
 			_photo_slots.erase(key)
 			continue
 		var slot: TextureRect = _photo_slots[key]
+		if _tex.has(key):
+			slot.texture=_tex[key]
+			_photo_slots.erase(key)
+			continue
 		var path := UI + key
 		match ResourceLoader.load_threaded_get_status(path):
 			ResourceLoader.THREAD_LOAD_LOADED:

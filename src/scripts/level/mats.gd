@@ -88,8 +88,9 @@ static func glass() -> StandardMaterial3D:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.albedo_texture = tex("glass_dirty.png")
 	m.albedo_color = Color(0.75, 0.85, 0.85, 1.0)
-	m.roughness = 0.12
-	m.metallic_specular = 0.8
+	# Pitted exterior glazing scatters fluorescent reflections across the pane.
+	m.roughness = 0.365
+	m.metallic_specular = 0.31
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.uv1_triplanar = true
 	m.uv1_scale = Vector3(0.6, 0.6, 0.6)

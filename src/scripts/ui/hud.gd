@@ -209,12 +209,23 @@ func _on_inventory() -> void:
 		_inv.add_child(box)
 
 
+var _arrival: Tween
+
 func show_title(title: String, sub: String) -> void:
+	if _arrival: _arrival.kill()
+	# Keep the live objective intact underneath the title transition.
+	_obj_box.position.y = 184.0
 	for c in _title.get_children():
 		c.queue_free()
 	var t := UITheme.title_label(title, 52, Color(0.93, 0.91, 0.85))
 	t.add_theme_font_override("font", load("res://assets/fonts/Anton-Regular.ttf"))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var available:=minf(1200.0,get_viewport().get_visible_rect().size.x-96)
+	_title.offset_left=-available*.5
+	_title.offset_right=available*.5
+	var text_width:=t.get_theme_font("font").get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,52).x
+	t.add_theme_font_size_override("font_size",clampi(int(52*available/maxf(text_width,1.0)),34,52))
 	t.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.55))
 	t.add_theme_constant_override("outline_size", 10)
 	_title.add_child(t)
@@ -225,12 +236,14 @@ func show_title(title: String, sub: String) -> void:
 	s.add_theme_constant_override("outline_size", 6)
 	_title.add_child(s)
 	var tw := create_tween()
+	_arrival=tw
 	tw.tween_interval(0.5)
 	tw.tween_property(_title, "modulate:a", 1.0, 0.8)
 	tw.parallel().tween_property(_title_bg, "modulate:a", 0.7, 0.8)
 	tw.tween_interval(2.0)
 	tw.tween_property(_title, "modulate:a", 0.0, 1.0)
 	tw.parallel().tween_property(_title_bg, "modulate:a", 0.0, 1.0)
+	tw.tween_property(_obj_box,"position:y",40.0,0.0 if GameState.calm_motion else .26).set_trans(Tween.TRANS_SINE)
 
 
 func _post_mat() -> ShaderMaterial:

@@ -74,6 +74,7 @@ func overhead(parent:Node3D,r:Rect2,h:float,id:String,key:String)->void:
 
 func wall_bays(level:Node3D,role:String,r:Rect2,id:String)->void:
 	var mid:=r.get_center()
+	var hatch:=false
 	for j in 4:
 		var yaw:float=[0.0,180.0,90.0,-90.0][j]
 		var inward:=Basis(Vector3.UP,deg_to_rad(yaw)).z
@@ -96,6 +97,23 @@ func wall_bays(level:Node3D,role:String,r:Rect2,id:String)->void:
 			var length:=g.x-start
 			if length>.24:
 				var x:=start+length*.5
+				if length>1.22 and posmod(hash([role,j,roundi(x*10)]),4)==0:
+					var stain:= "decal_leak.png" if j%2==0 else "decal_crack.png"
+					Geo.wall_decal(wall,stain,Vector3(x,2.13,.014),Vector3.BACK,minf(1.85,length-.1),1.70,Color(1,1,1,.58))
+				if not hatch and id=="zasobovani" and role=="X" and length>2.06:
+					hatch=true
+					var bay:=Geo.node(wall,Vector3(x,0,.033))
+					var width:=minf(length-.22,2.96)
+					Geo.box(bay,Vector3(width,2.56,.027),Vector3(0,1.28,0),soot)
+					for rib in 25:
+						Geo.box(bay,Vector3(width-.07,.091,.039),Vector3(0,.067+rib*.101,.025),iron,Vector3(-5,0,0))
+					for side in [-1,1]:
+						Geo.box(bay,Vector3(.095,2.61,.093),Vector3(side*(width*.5-.025),1.305,.04),soot)
+						for stripe in 7:
+							Geo.box(bay,Vector3(.086,.112,.004),Vector3(side*(width*.5-.025),.17+stripe*.235,.089),ochre,Vector3(0,0,-18*side))
+					Geo.box(bay,Vector3(width+.13,.185,.12),Vector3(0,2.559,.054),iron)
+					Geo.label(bay,"NORTH QUAY    /    BAY  03",Vector3(0,2.559,.119),Vector3.ZERO,32,.00253,Color("#ead8af"))
+					Geo.box(bay,Vector3(.298,.045,.032),Vector3(0,.49,.068),soot)
 				if id=="hudba" or id=="provoz":
 					var wood:=oak if id=="hudba" else walnut
 					var panel:=walnut if id=="hudba" else oxblood

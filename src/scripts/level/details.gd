@@ -164,7 +164,21 @@ func _try_wall(side: Dictionary, model: String, t: float, y: float, w: float, h:
 		return false
 	var pos: Vector3 = side["a"] + side["dir"] * t + side["n"] * 0.001
 	pos.y = y - h * 0.5 + origin_y
-	Props.spawn(level, model, pos, _rot_for(side), collide, overrides)
+	var venue:=str(level.get("case_data").get("pavilion","")) if level.get("public_hall") else ""
+	if venue!="" and model in ["whiteboard","tv_wall","crucifix"]:
+		if model=="crucifix" and venue!="hudba":return false
+		if model!="crucifix":
+			var panel:=Geo.node(level,pos,_rot_for(side))
+			var frame:=Mats.wood()
+			Geo.box(panel,Vector3(w,h,.043),Vector3(0,h*.5,.0215),frame)
+			Geo.box(panel,Vector3(w-.068,h-.07,.012),Vector3(0,h*.5,.049),Mats.solid(Color("#28372f")))
+			var text: String={"hudba":"SUNDAY    ·    EVENSONG","provoz":"GREYWICK    /    REEL LOG","zasobovani":"NORTH QUAY    ·    DISPATCH"}[venue]
+			Geo.label(panel,text,Vector3(0,h*.79,.058),Vector3.ZERO,26,w*.00182,Color("#e0cd9b"))
+			for i in 4:
+				Geo.box(panel,Vector3(w*.78,.005,.003),Vector3(0,h*(.63-i*.128),.058),Mats.metal_cream())
+				Geo.box(panel,Vector3(w*.104,h*.074,.003),Vector3(w*(.21-i*.08),h*(.579-i*.128),.06),Mats.sheet())
+		else:Props.spawn(level,model,pos,_rot_for(side),collide,overrides)
+	else:Props.spawn(level, model, pos, _rot_for(side), collide, overrides)
 	_reserve(box)
 	placed += 1
 	return true

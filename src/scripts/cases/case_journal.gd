@@ -13,7 +13,7 @@ const UI := "res://assets/ui/"
 const F := "res://assets/fonts/"
 const DESIGN := Vector2(1720, 1000)
 const INK := Color("#26211b")
-const INK_SOFT := Color("#5b5246")
+const INK_SOFT := Color("#494033")
 const INK_BLUE := Color("#1f3550")
 const RED := Color("#a3241c")
 const PAPER := Color("#e8dfc8")
@@ -393,7 +393,9 @@ func _redraw() -> void:
 				_guide_traits()
 			_right.add_child(_heading("Finding your way",34))
 			_right.add_child(_para(ROUTE_NOTES.get(f.c.get("pavilion",""),"Return to the public entrance to submit your report."),23,INK))
-			_right.add_child(_heading("First lead",34))
+			_right.add_child(_heading("Blood and prints",28))
+			_right.add_child(_para("In Laboratory, prepare the trace. Choose a reference of the same type from a record you collected. An inconclusive comparison leaves the person in play.",19,INK))
+			_right.add_child(_heading("First lead",30))
 			_right.add_child(_hand(Brief.view(f.c).first_task,27,INK_BLUE))
 		"spis": _page_spis()
 		"podezreli": _page_suspects()
@@ -422,8 +424,15 @@ func _tab_button(id: String, text: String) -> Control:
 	sb.shadow_offset = Vector2(3, 3)
 	for st: String in ["normal", "hover", "pressed", "focus"]:
 		var s2 := sb.duplicate() as StyleBoxFlat
-		if st == "hover":
-			s2.bg_color = col.lightened(0.1)
+		if st=="focus":
+			s2.bg_color=Color.TRANSPARENT
+			s2.set_border_width_all(2)
+			s2.border_color=Color("#ffe7aa")
+		elif st=="hover":
+			s2.bg_color=sb.bg_color.lightened(.10)
+		if active and st!="focus":
+			s2.border_width_left=6
+			s2.border_color=Color("#fff3d7")
 		b.add_theme_stylebox_override(st, s2)
 	b.custom_minimum_size = Vector2(186 if active else 170, 62)
 	b.text = text
@@ -440,12 +449,17 @@ func _tab_button(id: String, text: String) -> Control:
 		_tab = id
 		_status_text = ""
 		GameState.play_2d("paper", -12.0, randf_range(0.95, 1.1))
-		_redraw())
+		_redraw()
+		if mode=="journal":
+			for tab_button in _tabbar.get_children():
+				if tab_button is Button and tab_button.text.begins_with(text):
+					tab_button.grab_focus.call_deferred()
+					break)
 	return b
 
 
 # ------------------------------------------------------------ stránka SPIS
-const FIELD_GUIDE_V3 := "Read the case file first: it names the people inside the building, the place of discovery and your first lead. Inspect records on both sides. Photograph tool marks and tape ends, take fragments and fibres with the swab kit (1), lift prints with the brush (2). In Evidence, compare each trace with the reference below; only then can you Use it in the profile filter on People. A characteristic says nothing about guilt until a record connects that trace to the attack. Alibis, keys, clocks and copies still decide who could have been there. Prepare the Final Report at any time, attach the records that support each answer, and submit it at the building exit."
+const FIELD_GUIDE_V3 := "1   Start with the first lead on the right. Use E to inspect a record and turn it over. Photograph marks, use the swab (1) for samples and the brush (2) for prints.\n\n2   In Evidence, compare each characteristic with its reference. Use it in People to see which profiles fit all selected traits. Remove a filter to test your theory.\n\n3   Check Statements against dated records. In Timeline, distinguish when something happened from when it was reported.\n\n4   Choose each answer in Final Report. Attach the record establishing it and anything that rules out another explanation. Submit at the exit."
 
 func _guide_traits() -> void:
 	var sc := ScrollContainer.new()
@@ -549,23 +563,23 @@ func _page_spis() -> void:
 
 ## The next step that follows from what the player has, without naming an answer.
 func _next_lead() -> String:
+	if f.is_new() and f.draft_filled()==f.dims().size():
+		if f.draft.get("support",[]).is_empty():
+			return "Your answers are saved. Attach supporting records in Final Report before leaving."
+		return "Check that each answer has support. Use the exit in Field Guide to submit your report."
+	for e:Dictionary in f.display_evidence():
+		if e.kind in ["sample","print"] and not f.processed.has(e.id) and f.is_new():
+			return "Open Laboratory and prepare the trace from %s." % Brief.Terms.room(f.c,e.room)
 	if f.is_v3():
-		var traces := 0
-		var recognised := 0
-		for id: String in f.found:
-			if String(f.ev(id).get("trait", "")) != "":
-				traces += 1
-				if f.recognised(id): recognised += 1
-		if recognised < traces:
-			return "Compare the traces you hold with their references in Evidence."
-		if recognised < 3:
-			return "Search the scene for the remaining characteristics; check People with the filter."
-	for e: Dictionary in f.display_evidence():
-		if e["kind"] == "sample" and not f.analysed.has(e["id"]):
-			return "A sample is waiting in Laboratory."
-	if f.draft_filled() < f.dims().size():
-		return "Choose your answers in Final Report and attach the records that support them."
-	return "Your report is complete. Submit it at the building exit."
+		for id:String in f.found:
+			if String(f.ev(id).get("trait",""))!="" and not f.recognised(id):
+				return "Open the trace in Evidence. Check both sides and compare it with the Field Guide."
+		if f.filter_codes().is_empty():
+			return "Check which characteristics belong to this incident. Use a verified trace to filter People."
+		return "Check your remaining names against Statements and Timeline. Cite the records that settle each question."
+	for e:Dictionary in f.display_evidence():
+		if e.kind=="sample" and not f.analysed.has(e.id):return "A sample is waiting in Laboratory."
+	return "Choose your answers in Final Report and attach the records that support them."
 
 
 ## Přehled stavu vyšetřování: počitadla, místnosti s počtem nalezených podkladů a hráčova
@@ -1197,6 +1211,11 @@ func _crt_lab() -> void:
 		_crt_body.add_child(_crt_text("· " + Brief.Terms.Legacy.text(t), 17, CRT_DIM))
 
 
+var _progress_label:Label
+func _refresh_progress()->void:
+	if is_instance_valid(_progress_label):
+		_progress_label.text=tr("report.draft_progress").format({"answered":f.draft_filled(),"total":f.dims().size(),"attached":f.draft["support"].size()})
+
 func _crt_verdict() -> void:
 	_acc = f.draft
 	_crt_body.add_child(_crt_text(tr("report.draft"), 18, CRT_DIM))
@@ -1235,7 +1254,12 @@ func _crt_verdict() -> void:
 		sb.set_border_width_all(2)
 		sb.set_content_margin_all(8)
 		for st: String in ["normal", "hover", "pressed", "focus"]:
-			ob.add_theme_stylebox_override(st, sb)
+			var state:=sb.duplicate() as StyleBoxFlat
+			if st=="focus":
+				state.bg_color=Color.TRANSPARENT
+				state.border_color=Color("#f5d89a")
+			elif st=="hover":state.bg_color=Color("#195337")
+			ob.add_theme_stylebox_override(st,state)
 		ob.add_item(tr("report.none"))
 		ob.set_item_metadata(0, "")
 		var i := 1
@@ -1245,7 +1269,10 @@ func _crt_verdict() -> void:
 			if o[0] == String(_acc.get(k, "")):
 				ob.select(i)
 			i += 1
-		ob.item_selected.connect(func(idx: int) -> void: f.set_draft(k, String(ob.get_item_metadata(idx))))
+		ob.item_selected.connect(func(idx: int) -> void:
+			f.set_draft(k,String(ob.get_item_metadata(idx)))
+			edited.emit()
+			_refresh_progress())
 		grid.add_child(ob)
 	_crt_body.add_child(grid)
 	_crt_body.add_child(_crt_text(tr("report.attachments"), 22))
@@ -1267,7 +1294,9 @@ func _crt_verdict() -> void:
 					f.toggle_support(x["ev"])
 			_redraw())
 		_crt_body.add_child(pa)
-	_crt_body.add_child(_crt_text(tr("report.draft_progress").format({"answered": f.draft_filled(), "total": f.dims().size(), "attached": f.draft["support"].size()}), 20, CRT))
+	_progress_label=_crt_text("",20,CRT)
+	_crt_body.add_child(_progress_label)
+	_refresh_progress()
 	# what is still missing before the report can be submitted at the exit
 	var missing := PackedStringArray()
 	for k: String in order:
@@ -1565,37 +1594,46 @@ func _evidence_new_extra(e: Dictionary) -> void:
 			st += tr("journal.compared_trace") % res.size()
 		if e.id in f.draft.support: st += " · Cited in report"
 		_right.add_child(_hand(st, 20, RED))
-		var rows := VBoxContainer.new()
-		for r: Dictionary in res:
-			var who: String = f.c["victim"]["name"] + tr("journal.victim_suffix") if r["pid"] == "victim" else String(f.person(r["pid"]).get("name", r["pid"]))
-			var row := HBoxContainer.new()
-			row.add_theme_constant_override("separation", 8)
-			var lab := _para("%s  %s" % [{"shoda": tr("lab.match"), "rozpor": tr("lab.no_match"), "nedostatek": tr("lab.inconclusive")}.get(r["result"], r["result"]), who], 16, RED if r["result"] == "shoda" else INK)
-			lab.custom_minimum_size.x = 260
-			row.add_child(lab)
-			var ref_doc := _ref_doc(r["pid"],f.trace_kind(e.id))
-			if ref_doc != "":
-				var kb := _ink_button(tr("journal.ref_card"), 15)
-				kb.pressed.connect(func() -> void:
-					_pair = [e["id"], ref_doc]
-					_redraw())
-				row.add_child(kb)
-			var note := LineEdit.new()
-			note.placeholder_text = tr("journal.result_note")
-			note.text = String(r.get("note", ""))
-			note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			note.add_theme_font_size_override("font_size", _sz(15))
-			note.text_changed.connect(func(t: String) -> void:
-				r["note"] = t
-				edited.emit())
-			row.add_child(note)
-			rows.add_child(row)
-		var rsc := ScrollContainer.new()
-		rsc.custom_minimum_size = Vector2(0, mini(220, 34 * res.size() + 4))
-		rsc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		rsc.add_child(rows)
-		if not res.is_empty():
+		# A raw sample has no rows yet. Never allocate a detached scroll tree.
+		if res.is_empty():
+			var open_lab:=_ink_button("Open Laboratory  ·  "+("Compare a reference" if f.processed.has(_sel) else "Prepare this trace"),18)
+			open_lab.pressed.connect(func()->void:
+				_trace=e.id
+				mode="terminal"
+				_tab="lab"
+				_redraw())
+			_right.add_child(open_lab)
+		else:
+			var rows := VBoxContainer.new()
+			for r: Dictionary in res:
+				var who: String = f.c["victim"]["name"] + tr("journal.victim_suffix") if r["pid"] == "victim" else String(f.person(r["pid"]).get("name", r["pid"]))
+				var row := HBoxContainer.new()
+				row.add_theme_constant_override("separation", 8)
+				var lab := _para("%s  %s" % [{"shoda": tr("lab.match"), "rozpor": tr("lab.no_match"), "nedostatek": tr("lab.inconclusive")}.get(r["result"], r["result"]), who], 16, RED if r["result"] == "shoda" else INK)
+				lab.custom_minimum_size.x = 260
+				row.add_child(lab)
+				var ref_doc := _ref_doc(r["pid"],f.trace_kind(e.id))
+				if ref_doc != "":
+					var kb := _ink_button(tr("journal.ref_card"), 15)
+					kb.pressed.connect(func() -> void:
+						_pair = [e["id"], ref_doc]
+						_redraw())
+					row.add_child(kb)
+				var note := LineEdit.new()
+				note.placeholder_text = tr("journal.result_note")
+				note.text = String(r.get("note", ""))
+				note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				note.add_theme_font_size_override("font_size", _sz(15))
+				note.text_changed.connect(func(t: String) -> void:
+					r["note"] = t
+					edited.emit())
+				row.add_child(note)
+				rows.add_child(row)
+			var rsc := ScrollContainer.new()
+			rsc.custom_minimum_size = Vector2(0, mini(220, 34 * res.size() + 4))
+			rsc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+			rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			rsc.add_child(rows)
 			_right.add_child(rsc)
 		_right.add_child(_para(tr("journal.weight"), 15, INK_SOFT))
 	if _pair.size() == 2 and _pair[0] == e["id"]:
@@ -1634,6 +1672,7 @@ func _crt_lab_new() -> void:
 	var kind: String = f.trace_kind(_trace)
 	_crt_body.add_child(_crt_text("%s · %s · %s" % [e.get("code", ""), tr("lab.print") if kind == "otisk" else tr("lab.blood"), e.get("spot_label", Brief.Terms.room(f.c, e["room"]))], 24))
 	if not f.processed.has(_trace):
+		_crt_body.add_child(_crt_text("Preparation reveals the readable marks. You will also need a reference card of the same type.",18,CRT_DIM))
 		var pb := _crt_button(tr("journal.process"))
 		pb.pressed.connect(func() -> void:
 			f.processed[_trace] = true
@@ -1859,7 +1898,7 @@ func _typed(t: String, size: int) -> Label:
 	return l
 
 
-func _sheet(text: String, back: bool, size := 18) -> Control:
+func _sheet(text: String, back: bool, size := 20) -> Control:
 	var pc := PanelContainer.new()
 	var sb := StyleBoxTexture.new()
 	sb.texture = _t("sheet_back.png" if back else "sheet_typed.png")
@@ -1924,7 +1963,11 @@ func _ink_button(t: String, size: int) -> Button:
 	b.add_theme_stylebox_override("normal", n)
 	b.add_theme_stylebox_override("hover", h)
 	b.add_theme_stylebox_override("pressed", p)
-	b.add_theme_stylebox_override("focus", h)
+	var ring:=StyleBoxFlat.new()
+	ring.bg_color=Color.TRANSPARENT
+	ring.border_color=INK_BLUE
+	ring.set_border_width_all(2)
+	b.add_theme_stylebox_override("focus",ring)
 	b.add_theme_stylebox_override("disabled", n)
 	return b
 

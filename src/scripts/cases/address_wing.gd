@@ -293,7 +293,30 @@ func dress(index: int, rect: Rect2, use: String) -> void:
 					preload("res://scripts/cases/period_stations.gd").new().habit(rail,Vector3(xh,1.676,.13),.374,1.23 if use=="robes" else .86+.097*(i%3),cloth,use=="robes")
 			if use=="coat":
 				Props.spawn(self,"desk",Vector3(rect.end.x-.85,0,centre.y),-90)
-				# A single collision-checked bench is installed by the wing planner.
+				var coat_shop=preload("res://scripts/cases/period_stations.gd").new()
+				coat_shop.install(self,Vector3(centre.x,0,rect.end.y-.56),180,"cloakroom",hash(use))
+				coat_shop.install(self,Vector3(rect.position.x+1.86,0,rect.position.y+.96),0,"bench",hash("coat_bench"))
+				# Numbered claim tokens hang above the return desk. A varnished
+				# rail and a framed tariff use the wall next to the lobby door.
+				var claims:=Geo.node(self,Vector3(rect.end.x-.15,1.68,centre.y),-90)
+				Geo.box(claims,Vector3(1.64,1.17,.062),Vector3.ZERO,timber)
+				Geo.box(claims,Vector3(1.53,1.056,.019),Vector3(0,0,.034),joinery.baize)
+				Geo.label(claims,"C L O A K R O O M   /   2 d",Vector3(0,.391,.051),Vector3.ZERO,32,.00212,Color("#eed5a3"))
+				for slot in 24:
+					var hook:=Vector3((slot%8-3.5)*.179,.224-floorf(slot/8.0)*.242,.071)
+					Geo.cyl(claims,.012,.058,hook,joinery.accent,Vector3(90,0,0))
+					if slot in [0,2,6,9,10,20,22]:continue
+					var tag_at:=hook+Vector3(0,-.054,.014)
+					Geo.box(claims,Vector3(.103,.141,.008),tag_at,coat_shop.old_page,Vector3(0,0,5*sin(slot)))
+					Geo.label(claims,str(slot+1),tag_at+Vector3(0,-.016,.006),Vector3.ZERO,28,.00163,Color("#291f1b"))
+				var fare:=Geo.node(self,Vector3(rect.position.x+.156,1.69,rect.position.y+1.83),90)
+				Geo.box(fare,Vector3(.866,.689,.043),Vector3.ZERO,timber)
+				Geo.box(fare,Vector3(.78,.604,.012),Vector3(0,0,.024),coat_shop.old_page)
+				for j in 4:
+					Geo.label(fare,["G R E Y W I C K","COATS   •   2d","HATS   •   1d","KEEP YOUR TICKET"][j],Vector3(0,.196-.13*j,.032),Vector3.ZERO,28,.00195,Color("#3a271d"))
+				Geo.paper(self,Vector3(rect.end.x-.83,.751,centre.y+.32),-11,"paper_b.png",.181)
+				Geo.box(self,Vector3(.337,.071,.218),Vector3(rect.end.x-.85,.786,centre.y-.38),timber)
+				for k in 4:Geo.box(self,Vector3(.178,.008,.091),Vector3(rect.end.x-.85,.826+.008*k,centre.y-.381),Mats.sheet(),Vector3(0,k*3,0))
 				# Claim checks are fastened to the rail, not loose pickups.
 				for i in [0,2,3]:
 					var tag:=Vector3((i-2)*.44,1.777,.163)

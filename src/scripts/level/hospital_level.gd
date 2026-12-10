@@ -511,8 +511,7 @@ var _frames: Array[Dictionary] = []
 ## Zárubně s dveřmi se přestaví na míru křídlu: křídlo je uprostřed otvoru, kolem má 3 mm
 ## spáru a u jednosměrných dveří dosedá na polodrážku (doraz), takže skrz zavřené dveře
 ## není nikde vidět. Průchody bez dveří si ponechají obyčejné ostění.
-func _fit_frames() -> void:
-	var fm := Mats.metal_white()
+func _fit_frames(fm:Material=Mats.metal_white()) -> void:
 	var depth := T + 0.06
 	for f: Dictionary in _frames:
 		if f.get("fitted", false):
@@ -816,6 +815,8 @@ func _room_plate(caption: String, wall_xz: Vector2, facing: float) -> void:
 	const WIDTH := 0.32
 	const HEIGHT := 0.115
 	const TYPE_SIZE := 72
+	if TranslationServer.get_locale().begins_with("en"):
+		caption = {"POKOJ 104": "ROOM 104", "POKOJ 103": "ROOM 103", "SESTERNA": "NURSES’ STATION", "ÚDRŽBA": "MAINTENANCE", "DENNÍ MÍSTNOST": "DAY ROOM", "PRIMÁŘ": "CONSULTANT", "VYŠETŘOVNA": "EXAMINATION", "KARTOTÉKA": "RECORDS", "OPERAČNÍ SÁL": "OPERATING THEATRE", "TECHNICKÁ MÍSTNOST": "PLANT ROOM", "SKLAD": "STORES", "PATOLOGIE": "PATHOLOGY"}.get(caption,caption)
 	var holder := Geo.node(self, Vector3(wall_xz.x, 1.55, wall_xz.y), facing)
 	holder.name = "RoomPlate_" + caption
 	# Černě lakovaný ocelový držák přesahuje bílý smaltovaný plech po obvodu o 5 mm.

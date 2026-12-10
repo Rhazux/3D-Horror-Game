@@ -146,7 +146,6 @@ func _ready() -> void:
 		photo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		card.add_child(photo)
 		var key := "pavilon_%s.jpg" % ND.MAPS[idx].id
-		if ND.MAPS[idx].id == "zasobovani": key = "sorting_pigeonholes.jpg"
 		if _tex.has(key): photo.texture = _tex[key]
 		else:
 			_photo_slots[key] = photo

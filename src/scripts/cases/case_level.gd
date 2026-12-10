@@ -131,7 +131,7 @@ func _room_wall_mat(role: String) -> Material:
 
 func _floor_mat(role: String) -> Material:
 	if case_data.pavilion in AddressHall.WORKBENCHES:
-		if (case_data.pavilion=="provoz" and role in ["T","L"]) or case_data.pavilion=="zasobovani":return AddressHall.Finish.surface("worn_concrete_floor",3.2)
+		if (case_data.pavilion=="provoz" and role in ["T","L"]) or case_data.pavilion=="zasobovani":return AddressHall.Finish.surface("worn_concrete_floor",5.72,Color("#aba79f"))
 		if case_data.pavilion=="hudba" and role in ["V","R","L","X"]:return AddressHall.Finish.surface("monastery_stone_floor",2.8)
 		if case_data.pavilion=="provoz" and role in ["O","X"]:return AddressHall.Finish.surface("dirty_carpet",2.65)
 		return AddressHall.Finish.surface("oak_wood_planks",2.65)
@@ -290,7 +290,7 @@ func _case_doors() -> void:
 				Geo.box(self, Vector3(0.09, 0.14, 0.03) if along_x else Vector3(0.03, 0.14, 0.09), dp + off, Mats.solid(Color(0.15, 0.16, 0.15), 0.4, 0.3))
 				Geo.box(self, Vector3(0.03, 0.02, 0.035) if along_x else Vector3(0.035, 0.02, 0.03), dp + off + Vector3(0, 0.04, 0), Mats.emissive(Color(0.9, 0.2, 0.15), 1.5))
 		i += 1
-	_fit_frames()
+	_fit_frames((joinery.oak if case_data.pavilion=="hudba" else (joinery.walnut if case_data.pavilion=="provoz" else joinery.iron)) if public_hall else Mats.metal_white())
 	# vstup do vestibulu (venkovní dveře – zavřené, zpět do auta) a orientační cedule
 	var vr: Rect2 = room_rects["V"]
 	var rr: Rect2 = room_rects["R"]
@@ -340,10 +340,12 @@ func _case_lights() -> void:
 		var cz := rect.get_center().y
 		for k in 2:
 			var p := Vector3(cx + (k * 2 - 1) * 2.1, H, cz)
-			var broken := r == "X" or (r == "O" and k == 1)
-			var flick := r in ["S", "A"] and k == 0
+			var broken := (r=="X" and (k==1 or not public_hall)) or (r=="O" and k==1)
+			var flick := r in ["S", "A","X"] and k == 0
 			var l := _light("%s_%d" % [r, k], p, "A", broken, flick, false, r in lit_rooms and k == 0)
-			if r in lit_rooms or flick:
+			if public_hall and k==0:
+				l.energy*=.73 if r in ["S","A","L","T"] else .54
+			if r in lit_rooms or flick or (public_hall and k==0):
 				l.power_on(0.4 + k * 0.3)
 		if r == "V":
 			EmergencyGlow.attach(self, Vector3(cx, 2.4, cz) + Vector3(0, 0, 0), false, EmergencyGlow.lens_material())
@@ -648,9 +650,9 @@ func _case_furnish() -> void:
 				_against_wall(r, "oil_drum", 3, 0.15)
 				_against_wall(r, "oil_drum", 3, 0.3)
 			"X":
+				if case_data.pavilion=="zasobovani":continue
 				_center(r, "table_dining", Vector2(-0.65, 0), 90.0, true)
 				_center(r, "table_dining", Vector2(0.65, 0), 90.0, true)
-				if case_data.pavilion=="zasobovani":continue
 				for z in [-1.0, 0.0, 1.0]:
 					_center(r, "chair", Vector2(-1.6, z), 90.0)
 					_center(r, "chair", Vector2(1.6, z), -90.0)
@@ -673,7 +675,9 @@ const DRESS_SURFACE := ["sideboard", "table_low", "table_dining", "workbench", "
 
 
 func _case_dress() -> void:
-	preload("res://scripts/cases/period_stations.gd").new().service(self)
+	var stations=preload("res://scripts/cases/period_stations.gd").new()
+	stations.service(self)
+	if public_hall:stations.islands(self)
 	for r: String in case_data["roles"]:
 		var list: Array = DRESS.get(r, [])
 		for model: String in list:
@@ -696,6 +700,15 @@ func _case_tabletop() -> void:
 				continue
 			var p: Vector3 = sfc.pos
 			var angle: float = sfc.rot
+			if r=="X" and case_data.pavilion=="zasobovani":
+				var loading:=Geo.node(self,p,angle)
+				var h:=.14+.022*posmod(hash(p),4)
+				Geo.box(loading,Vector3(.21,h,.168),Vector3.UP*h*.5,Mats.wood())
+				Geo.box(loading,Vector3(.054,.002,.17),Vector3(.031,h+.001,0),Mats.sheet())
+				Geo.box(loading,Vector3(.087,.046,.003),Vector3(-.051,h*.58,.085),Mats.sheet())
+				sfc.free=false
+				sfc.keep=true
+				continue
 			match _rng.randi_range(0,4):
 				0:
 					Props.spawn(self,"tin_box",p,angle,false)
@@ -1444,18 +1457,24 @@ func _wall_spot(role: String, w: float, d: float, wall_mounted := false) -> Arra
 
 ## Drobnosti v prostoru: krabice, převržené židle, papíry, suť, střepy.
 func _case_clutter() -> void:
+	var effects=preload("res://scripts/cases/period_stations.gd").new()
 	for r: String in case_data["roles"]:
 		var n := 4 if r in ["V", "R"] else 6
 		for i in n:
 			var kind := _rng.randi() % 6
-			var p := _floor_spot(r, [0.6, 1.9, 0.9, 0.8, 0.5, 0.5][kind])
+			if public_hall and (kind==5 or (kind==0 and case_data.pavilion!="zasobovani")):kind=6
+			var p := _floor_spot(r, [0.6, 1.9, 0.9, 0.8, 0.5, 0.5, 0.56][kind])
 			if p == Vector3.INF:
 				continue   # místo se nenašlo – raději nic, než aby se kusy prolínaly
-			var size: float = [0.6, 1.9, 0.9, 0.8, 0.5, 0.5][kind]
+			var size: float = [0.6, 1.9, 0.9, 0.8, 0.5, 0.5, 0.56][kind]
 			var cl: Node3D = null
 			match kind:
 				0:
-					cl = Props.spawn(self, "cardboard_box", p, _rng.randf_range(0, 360))
+					if public_hall and i%2==0:
+						cl=Geo.node(self,p,_rng.randf_range(-20,20))
+						effects.torn_box(cl,Vector3.ZERO)
+						Geo.collider(cl,Vector3(.46,.33,.34),Vector3.UP*.165)
+					else:cl = Props.spawn(self, "cardboard_box", p, _rng.randf_range(0, 360))
 				1:
 					cl = Props.spawn(self, "chair", p + Vector3(0, 0.28, 0), _rng.randf_range(0, 360), true, {}, Vector3(-90, 0, 0))
 				2:
@@ -1465,6 +1484,9 @@ func _case_clutter() -> void:
 				4:
 					for k in 3:
 						Geo.paper(self, p + Vector3(_rng.randf_range(-0.25, 0.25), 0.004 + k * 0.002, _rng.randf_range(-0.25, 0.25)), _rng.randf_range(0, 360), ["paper_a.png", "paper_b.png"][k % 2], 0.22)
+				6:
+					cl=Geo.node(self,p,_rng.randf_range(0,360))
+					effects.floor_loss(cl,case_data.pavilion)
 				_:
 					cl = Props.spawn(self, "trash_bin", p, _rng.randf_range(0, 360))
 			if cl != null:

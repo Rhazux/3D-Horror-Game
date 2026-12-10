@@ -305,3 +305,7 @@ func switch_station(id: String) -> void:
 	close_page()
 	open_station(id)
 	from_menu = id != "menu"
+
+func _exit_tree() -> void:
+	CaseMenu.collect_art(true)
+	if is_instance_valid(surface):surface.render_target_update_mode=SubViewport.UPDATE_DISABLED

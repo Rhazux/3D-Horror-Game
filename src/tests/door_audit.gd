@@ -69,7 +69,7 @@ func _ready() -> void:
 	lines.append("PROBLEMS %d" % problems)
 	_save()
 	print("PROBLEMS %d" % problems)
-	get_tree().quit(1 if problems else 0)
+	GameState.quit_game(1 if problems else 0)
 
 func _save() -> void:
 	var f := FileAccess.open(out.path_join("report.txt"), FileAccess.WRITE)

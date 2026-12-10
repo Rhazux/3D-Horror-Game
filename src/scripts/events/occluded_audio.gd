@@ -32,25 +32,39 @@ func _physics_process(delta: float) -> void:
 			_timer = 0.5
 			return
 		_timer = 0.12 if dist < 8.0 else 0.25
-		_target = 1.0 if _is_occluded() else 0.0
-	_occ = move_toward(_occ, _target, delta * 4.0)
+		_target = _coverage(cam)
+	_occ = move_toward(_occ, _target, delta * 5.0)
+	_apply_filter()
+
+
+func prime_occlusion() -> void:
+	# Apply at the actual emitter position before the first transient.
+	if not occlusion_enabled: return
+	_target = _coverage(get_viewport().get_camera_3d())
+	_occ = _target
+	_timer = 0.13
+	_apply_filter()
+
+
+func _apply_filter() -> void:
 	volume_db = base_volume_db - 10.0 * _occ
-	attenuation_filter_cutoff_hz = lerpf(12000.0, 900.0, _occ)
+	attenuation_filter_cutoff_hz = 12000.0 * pow(0.075, _occ)
 
 
-func _is_occluded() -> bool:
-	var cam := get_viewport().get_camera_3d()
-	if cam == null:
-		return false
-	var from := cam.global_position
-	var to := global_position
-	if from.distance_to(to) < 1.0:
-		return false
-	var q := PhysicsRayQueryParameters3D.create(from, to, 1)
-	var players := get_tree().get_nodes_in_group("player")
-	if players.size() > 0 and players[0] is CollisionObject3D:
-		q.exclude = [(players[0] as CollisionObject3D).get_rid()]
-	var hit := get_world_3d().direct_space_state.intersect_ray(q)
-	if hit.is_empty():
-		return false
-	return (hit["position"] as Vector3).distance_to(to) > 0.8
+func _coverage(cam: Camera3D) -> float:
+	if not cam or not is_inside_tree(): return 0.0
+	var origin := cam.global_position
+	var target := global_position
+	if origin.distance_to(target) < 0.44: return 0.0
+	var query := PhysicsRayQueryParameters3D.create(origin, target, 1)
+	var listener := get_tree().get_first_node_in_group("player") as CollisionObject3D
+	if listener: query.exclude = [listener.get_rid()]
+	var space := get_world_3d().direct_space_state
+	var partial := 0.0
+	# Three paths from the head to the same point soften the doorway boundary.
+	for offset: float in [0.0, -0.134, 0.134]:
+		query.from = origin + cam.global_basis.x * offset
+		var hit := space.intersect_ray(query)
+		if hit.is_empty() or (hit.position as Vector3).distance_to(target) < 0.09: continue
+		partial += 0.78 if hit.collider is AnimatableBody3D else 1.0
+	return partial / 3.0

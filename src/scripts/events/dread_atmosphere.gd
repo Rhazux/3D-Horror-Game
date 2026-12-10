@@ -15,7 +15,7 @@ extends Node
 ## Physical events are real: a loose iron bar or tin actually falls and every impact
 ## plays its own sound. Story echoes use only the victim and the place of discovery.
 
-const AMBIENT_SCALE := 0.45        # deep shadows between the fittings
+const AMBIENT_SCALE := 0.61        # deep shadows between the fittings
 const EVIDENCE_SAFE := 3.5         # metres around a record where no light dies
 const REVERB := {                  # address -> room size, damping, wet
 	"prijem": [0.55, 0.55, 0.22], "provoz": [0.62, 0.75, 0.2], "zasobovani": [0.72, 0.35, 0.26], "hudba": [0.9, 0.3, 0.34]}
@@ -33,6 +33,7 @@ var _next_event := 0.0
 var _silence := 0.0
 var _last_kind := ""
 var _last_variant := {}
+var _remaining := {}
 var _whisper_rest := 0.0
 var _near_rest := 0.0               # close events are rare
 var _scare_rest := 0.0
@@ -47,8 +48,8 @@ const KINDS := {
 	"pipes": {"clips": ["pipe_knock_1", "pipe_knock_2", "pipe_knock_3", "distant_metal"], "strong": false, "caption": "Pipes knock inside the wall."},
 	"creak": {"clips": ["creak_1", "creak_2", "creak_3", "lamp_creak"], "strong": false, "caption": "The old structure creaks."},
 	"light": {"clips": ["light_crackle_1", "light_crackle_2", "light_pop"], "strong": false, "caption": "A failing tube crackles."},
-	"metal": {"clips": ["metal_bang", "distant_metal", "pipe_knock_2"], "strong": false, "caption": "Metal clangs somewhere far off."},
-	"fall_far": {"clips": ["distant_fall", "chain_fall", "impact"], "strong": false, "caption": "Something falls in a distant room."},
+	"metal": {"clips": ["metal_bang", "distant_metal", "pipe_knock_2", "chain_snap", "bar_hit_2", "bar_hit_4"], "strong": false, "caption": "Metal clangs somewhere far off."},
+	"fall_far": {"clips": ["distant_fall", "chain_fall", "impact", "wood_thud_1", "wood_thud_2"], "strong": false, "caption": "Something falls in a distant room."},
 	"door": {"clips": ["door_creak_1", "door_creak_2", "hinge_wood", "hinge_metal"], "strong": true, "caption": "A door creaks somewhere nearby."},
 	"steps": {"clips": ["step_1", "step_2", "step_3", "step_4", "step_t_1", "step_t_2", "step_t_3", "step_t_4"], "strong": true, "caption": "Footsteps behind a door, then silence."},
 	"whisper": {"clips": ["whisper", "whisper_2", "whisper_3", "whisper_4", "whisper_5", "whisper_6"], "strong": true, "caption": "A whisper further down the corridor."},
@@ -101,7 +102,7 @@ func _reverb_bus() -> void:
 
 # ------------------------------------------------------------------ light
 func _darken() -> void:
-	level.ambient_scale = AMBIENT_SCALE
+	level.ambient_scale = AMBIENT_SCALE * float({"hudba":1.07, "provoz":1.13, "zasobovani":0.97}.get(case_data.pavilion,1.0))
 	level.apply_quality(GameState.high_quality)
 	if is_instance_valid(level.moon):
 		level.moon.light_energy *= 0.55
@@ -649,13 +650,18 @@ func _variant(kind: String) -> String:
 		"zasobovani":
 			if kind=="door": clips=["hinge_metal","door_creak_2"]
 			if kind=="steps": clips=["step_t_1","step_t_2","step_t_3","step_t_4"]
-			if kind=="fall_far": clips=["chain_fall","distant_fall"]
+			if kind=="fall_far": clips=["chain_fall","distant_fall","bar_hit_3","can_hit_2"]
 		"provoz":
-			if kind=="creak": clips=["lamp_creak","creak_2","creak_3"]
+			if kind=="creak": clips=["lamp_creak","creak_2","creak_3","creak_1","hinge_wood"]
 			if kind=="door": clips=["door_creak_1","hinge_wood"]
-	if clips.size() > 1:
-		clips.erase(_last_variant.get(kind, ""))
-	var clip: String = clips[_rng.randi() % clips.size()]
+	var bag: Array = _remaining.get(kind, [])
+	if bag.is_empty():
+		bag = clips.duplicate()
+		_shuffle_local(bag)
+		if bag.size() > 1 and bag.back() == _last_variant.get(kind, ""):
+			bag.push_front(bag.pop_back())
+		_remaining[kind] = bag
+	var clip: String = bag.pop_back()
 	_last_variant[kind] = clip
 	return clip
 
@@ -760,7 +766,7 @@ func _play(kind: String) -> bool:
 			if not doors.is_empty():
 				done = await _steps(doors[_rng.randi() % doors.size()])
 		"whisper":
-			var doors := _door_points(5.0, 16.0)
+			var doors := _door_points(2.7 if _rng.randf()<.22 else 5.0, 16.0)
 			if not doors.is_empty():
 				var at := _beyond(doors[_rng.randi() % doors.size()], 2.2, 1.55)
 				p = _sound(_variant(kind), at, -21.0, 2.4, 20.0)
@@ -797,20 +803,31 @@ func _steps(leaf: Node3D) -> bool:
 	return true
 
 
-## A rare, short, loud event close to the player: a door slams 2–5 m away and the
-## nearest faulty tube stutters. No flash in calm motion, never with horror off.
+## Only a free, already-open passage, outside the player’s reach. The
+## collider travels with the leaf. A cancelled tween cannot emit the impact.
 func _scare() -> bool:
-	var doors := _door_points(2.0, 5.0)
-	if doors.is_empty():
-		return false
-	var leaf: Node3D = doors[_rng.randi() % doors.size()]
-	var at := leaf.global_position + Vector3.UP * 1.1
-	_sound(_variant("scare"), at, -6.0, 3.0, 30.0)
-	if not GameState.calm_motion:
-		burst_near(at, 7.0)
-	_scare_rest = _rng.randf_range(300.0, 540.0)
+	if GameState.calm_motion: return false
+	var doors := _door_points(4.1, 8.0)
+	_shuffle_local(doors)
+	for candidate in doors:
+		var leaf := candidate as HingedDoor
+		if not leaf or leaf.locked or leaf._busy or not leaf.is_open: continue
+		if leaf.interact_override.is_valid() or leaf.width > 1.45: continue
+		leaf.set_open(false, 5.0, false)
+		leaf._tween.tween_callback(_impact_at_latch.bind(leaf))
+		_scare_rest = _rng.randf_range(300.0, 540.0)
+		return true
+	return false
+
+
+func _impact_at_latch(leaf: HingedDoor) -> void:
+	if not is_instance_valid(leaf) or leaf.is_open or not is_inside_tree(): return
+	var at := leaf.handle_pos()
+	var slam:=_sound("door_slam", at, -6.5, 3.0, 30.0)
+	if is_instance_valid(slam) and absf(leaf._pivot.rotation.y)<.0001:
+		leaf.set_meta("last_atmosphere_latch",Engine.get_physics_frames())
+	if not GameState.calm_motion: burst_near(at, 7.0)
 	_caption(KINDS.scare.caption, at)
-	return true
 
 
 # ------------------------------------------------------------------ story echoes

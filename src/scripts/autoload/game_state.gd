@@ -293,23 +293,23 @@ func _setup_audio_buses() -> void:
 	AudioServer.add_bus_effect(0, comp)
 
 
-const DOOR_SOUNDS := ["latch_press", "hinge_wood", "hinge_metal", "latch_close"]
+const DOOR_SOUNDS := ["latch_press", "hinge_wood", "hinge_metal", "latch_close",
+	"paper", "flashlight_click", "tape_start", "sample_seal", "pickup_item",
+	"bar_hit_1","bar_hit_2","bar_hit_3","bar_hit_4","can_hit_1","can_hit_2",
+	"light_crackle_1","light_crackle_2","metal_bang","door_slam","impact"]
+
+var _sound_requests := {}
 
 func request_door_sounds() -> void:
 	for clip: String in DOOR_SOUNDS:
 		var path := SND + clip + ".wav"
-		if not _sound_cache.has(clip) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			ResourceLoader.load_threaded_request(path)
+		if not _sound_cache.has(clip) and not _sound_requests.has(path):
+			if ResourceLoader.load_threaded_request(path) == OK:
+				_sound_requests[path] = true
 
 func finish_door_sounds() -> void:
 	for clip: String in DOOR_SOUNDS:
-		if _sound_cache.has(clip):
-			continue
-		var path := SND + clip + ".wav"
-		if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			_sound_cache[clip] = ResourceLoader.load_threaded_get(path)
-		else:
-			sound(clip)
+		sound(clip)
 
 func sound(sname: String) -> AudioStream:
 	if _sound_cache.has(sname):
@@ -317,7 +317,10 @@ func sound(sname: String) -> AudioStream:
 	var path := SND + sname
 	if not sname.contains("."):
 		path += ".wav"
-	var s: AudioStream = load(path)
+	var s:AudioStream
+	if _sound_requests.erase(path):
+		s=ResourceLoader.load_threaded_get(path)
+	else:s=load(path)
 	_sound_cache[sname] = s
 	return s
 
@@ -354,6 +357,7 @@ func play_3d(sname: String, pos: Vector3, volume_db: float = 0.0, pitch: float =
 	p.max_distance = max_dist
 	scene.add_child(p)
 	p.global_position = pos
+	p.prime_occlusion()
 	p.finished.connect(p.queue_free)
 	p.play()
 	return p
@@ -362,12 +366,12 @@ func play_3d(sname: String, pos: Vector3, volume_db: float = 0.0, pitch: float =
 ## Jednorázový neprostorový zvuk (UI, vlastní kroky hráče…).
 var _quitting := false
 
-func quit_game() -> void:
+func quit_game(exit_code: int = 0) -> void:
 	if _quitting: return
 	_quitting = true
-	_finish_quit.call_deferred()
+	_finish_quit.call_deferred(exit_code)
 
-func _finish_quit() -> void:
+func _finish_quit(exit_code: int) -> void:
 	var tree := get_tree()
 	tree.paused = true
 	for type in ["AudioStreamPlayer","AudioStreamPlayer3D","AudioStreamPlayer2D"]:
@@ -375,12 +379,16 @@ func _finish_quit() -> void:
 			player.stop()
 			player.stream = null
 	tree.unload_current_scene()
+	for clip:String in DOOR_SOUNDS:
+		var path:=SND+clip+".wav"
+		if _sound_requests.erase(path):
+			ResourceLoader.load_threaded_get(path)
 	_sound_cache.clear()
 	# The audio server releases stopped playbacks on its own mix thread.
 	var release_at := Time.get_ticks_msec() + maxi(120, ceili(AudioServer.get_output_latency()*2000.0))
 	while Time.get_ticks_msec() < release_at:
 		await tree.process_frame
-	tree.quit()
+	tree.quit(exit_code)
 
 
 func play_2d(sname: String, volume_db: float = 0.0, pitch: float = 1.0, bus: String = "SFX") -> AudioStreamPlayer:

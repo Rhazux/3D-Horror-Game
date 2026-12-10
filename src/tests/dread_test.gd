@@ -43,9 +43,22 @@ func _ready() -> void:
 		for k in ["pipes", "creak", "light", "metal", "fall_far", "door", "steps", "whisper", "prop", "scare", "echo"]:
 			# stand somewhere central so rooms and doors lie at a distance
 			for attempt in 6:
+				if k=="scare":
+					# The event requires a real, already-open, unlocked passage.
+					for candidate in d._door_points(4.1,8.0):
+						if candidate is HingedDoor and not candidate.locked and not candidate.interact_override.is_valid() and candidate.width<=1.45:
+							candidate.restore_open()
+							break
 				d._whisper_rest = 0.0
 				if await d._play(k):
 					kinds[k] = true
+					if k=="scare":
+						await get_tree().create_timer(.34).timeout
+						var landed:=false
+						for candidate in d._door_points(4.1,8.0):
+							if candidate is HingedDoor and candidate.has_meta("last_atmosphere_latch"):
+								landed=not candidate.is_open and absf(candidate._pivot.rotation.y)<.0001 and not candidate.locked
+						if not landed: errors.append("map %d: missing latch impact" % map)
 					if k == "prop":
 						await get_tree().create_timer(3.0).timeout
 						var fallen := 0
@@ -90,4 +103,4 @@ func _ready() -> void:
 		await get_tree().create_timer(0.5).timeout
 	print("ERRORS: ", errors if not errors.is_empty() else "none")
 	print("PASS" if errors.is_empty() else "FAIL")
-	get_tree().quit(0 if errors.is_empty() else 1)
+	GameState.quit_game(0 if errors.is_empty() else 1)

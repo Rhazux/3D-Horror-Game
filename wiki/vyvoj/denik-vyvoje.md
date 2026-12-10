@@ -10,6 +10,10 @@ aliases: [Changelog, Historie verzí]
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
 
+## 2026-12-10 · 0.14.2-dev · kontrolní světlo, terminál a odrazy
+
+[Průběh a konkrétní opravy](stav-0-14-2.md) · [Oprava vykreslovače](../../tools/engine/README.md). Výchozí větev a ověřený balíček 0.14.1 zůstávají beze změny.
+
 ## 2026-12-10 · 0.14.2-dev · interiéry a měření
 
 [Stav vývoje](stav-0-14-2.md) zachycuje změny architektury vedlejších prostor, původní audit, opakování technických tras a omezení měření.

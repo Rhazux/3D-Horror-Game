@@ -1,0 +1,20 @@
+diff --git a/platform/windows/detect.py b/platform/windows/detect.py
+index 4f6a726..c51b513 100644
+--- a/platform/windows/detect.py
++++ b/platform/windows/detect.py
+@@ -176,11 +176,13 @@ def get_tools(env: "SConsEnvironment"):
+     from SCons.Tool.MSCommon import msvc_exists
+     from SCons.Tool.MSCommon.vc import get_default_version
+ 
+-    if os.name != "nt" or env.get("use_mingw") or not msvc_exists():
++    if os.name != "nt" or env.get("use_mingw") or (not msvc_exists() and not os.environ.get("VCToolsInstallDir")):
+         return ["mingw"]
+     else:
+         msvc_arch_aliases = {"x86_32": "x86", "arm32": "arm"}
+-        msvc_ver = get_default_version(env)
++        msvc_ver = env.get("msvc_version") or get_default_version(env)
++        env["MSVC_USE_SCRIPT"] = False
++        env["ENV"].update({k: os.environ[k] for k in ("PATH","INCLUDE","LIB","LIBPATH")})
+         if env.get("msvc_version"):
+             msvc_ver = env.get("msvc_version")
+ 

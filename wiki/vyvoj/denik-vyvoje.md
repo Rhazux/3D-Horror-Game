@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-10 · projekční kabina při přímém světle
+
+V R kontrola kolize neviděla tenkou nástěnku. Místní meziverze S (0.14.3.4) vyhradila místo pro oba směry montáže. V T (0.14.3.5) regulace světla reaguje i na vzdálenost od tabulky. [Srovnání v kině a na poště](../../docs/atlas-0.14.3/PRUCHODY.md#kontrola-ze-stejných-míst--samostatná-technická-zkouška). Kamera se při kontrole posunula také o 42 cm do strany.
+
 ## 2026-12-10 · archiv třídírny a kontrola stažené hry
 
 [[prejimka-v0-14-3-3|Stažená verze 0.14.3.3-dev]] prošla 19 kontrolami. V dřívějším N agent podle obrazovky opravil původní podezření po porovnání dvou časů. V archivu ověřil 3/3 s doklady a 145 XP. [Průchod včetně snímků](../../docs/atlas-0.14.3/PRUCHODY.md). Přímá kontrola snímku v kině odhalila překryv cedulky tenkou nástěnkou.

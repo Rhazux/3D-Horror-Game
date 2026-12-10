@@ -55,3 +55,15 @@ První pokus ve Windows N. Testující agent otevřel spis, prošel přes úzkou
 [Druhá páska](tridirna-n/desk_exact.jpg) · [Přílohy](tridirna-n/citations.jpg) · [Archiv](tridirna-n/archived_report.jpg)
 
 </details>
+
+## Kontrola ze stejných míst · samostatná technická zkouška
+
+Fotoaparát testovacího skriptu má pevné souřadnice. Tyto záběry se nezapočítávají do vyšetřování podle obrazovky. [Skript pro opakování](../../tools/latency/plate_views_143.gd) se spouští v izolované kopii exportu jako externí autoload na 1600 × 900, s argumenty `--solve=N213-CLMUB-A` nebo `--solve=N313-K6DSZ-A` a `--out` pro složku snímků.
+
+| Místo | Původní stav | Opravený stav v T |
+|---|---|---|
+| Promítací kabina | [R, korková nástěnka](pristupy/litverifiedr-booth0.jpg) · [S, přesvícený nápis](pristupy/lits-booth0.jpg) | [Přímý pohled](pristupy/litt-booth0.jpg) · [Úkrok o 42 cm](pristupy/litt-booth42.jpg) |
+| Rampa | [Q](pristupy/rackviewsverifiedq-load0.jpg) | [T](pristupy/rackviewst-load0.jpg) |
+| Sklad nářadí | [Q](pristupy/rackviewsverifiedq-tool0.jpg) | [T](pristupy/rackviewst-tool0.jpg) · [Ze strany](pristupy/rackviewst-tool42.jpg) |
+
+Při výběru stěny pro nástěnku se předem rezervuje místo na obou možných stranách zárubně. V kině nestačila samotná rezervace. Při přímém nasvícení záře zesvětlovala písmo. Změna barvy písma ani rozptylu v mlze nepomohla. Zkouška sedmi úrovní baterky našla čitelný rozsah přibližně na polovině místního jasu. U tabulky se proto používá stávající paprsek automatického tlumení. Do 22 cm od středu činí násobek 0,48, ve vzdálenosti 60 cm od středu účinek mizí. S odstupem čtenáře mezi 3 a 4,6 m rovněž plynule mizí. Podlaha, zadní strana stěny a vzdálené cíle tuto korekci nedostávají. Globální nastavení záře i mlhy zůstávají stejná.

@@ -1543,6 +1543,15 @@ func _case_details() -> void:
 	d.openings_override = case_openings
 	d.corridors = ["V"]
 	d.rng.seed = int(case_data["seed"])
+	# The last shelving pass can move a plate to either jamb after wall
+	# decoration. Reserve the full span of both mounting positions now.
+	for plate in _room_plates:
+		var normal: Vector3 = plate.face
+		var axis: Vector3 = plate.axis
+		var size := axis.abs() * .84 + normal.abs() * .12 + Vector3.UP * .22
+		for side: float in [-1.0, 1.0]:
+			var center: Vector3 = plate.door + normal * .14 + axis * (side * 1.06) + Vector3.UP * 1.55
+			d._reserve(AABB(center - size * .5, size))
 	d.run(case_data["roles"])
 	build_log.append("Detaily: %d vloženo, %d přeskočeno" % [d.placed, d.skipped])
 

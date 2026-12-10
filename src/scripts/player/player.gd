@@ -30,6 +30,8 @@ var _last_footfall := 0
 var _focus: Node = null
 var _focus_prompt := ""
 var _flicker_time := 0.0
+# Static room signs. Use the existing beam hit, with no extra physics queries.
+var sign_centers := PackedVector3Array()
 var _flash_energy := 7.5
 var _flash_k := 1.0   # automatické ztlumení baterky u blízkých povrchů (proti přepalu)
 var _shake := 0.0
@@ -347,6 +349,23 @@ func teleport(tf: Transform3D) -> void:
 	_sync_cam()
 
 
+func _sign_exposure(point: Vector3, normal: Vector3, distance: float) -> float:
+	if distance >= 4.6 or absf(normal.y) > .25:
+		return 1.0
+	for center in sign_centers:
+		var offset := center - point
+		var squared := offset.length_squared()
+		if squared > .36:
+			continue
+		# A plate on the far side of the wall must not affect this side.
+		var depth := offset.dot(normal)
+		if depth < -.06 or depth > .12:
+			continue
+		var weight := (1.0 - smoothstep(.22, .60, sqrt(squared))) * (1.0 - smoothstep(3.0, 4.6, distance))
+		return 1.0 - .52 * weight
+	return 1.0
+
+
 func _process(delta: float) -> void:
 	_sync_cam()
 	var target_t := cam.global_transform
@@ -366,7 +385,7 @@ func _process(delta: float) -> void:
 			bounce.global_position = bounce.global_position.lerp(p + n * 0.4, clampf(delta * 10.0, 0, 1))
 			var dist := from.distance_to(p)
 			bounce.light_energy = lerpf(0.12, 0.06, clampf(dist / 12.0, 0, 1)) * (0.45 if GameState.gi else 1.0)  # se SDFGI se odraz baterky počítá sám
-			var k := lerpf(0.040, 1.0, smoothstep(0.45, 4.0, dist))
+			var k := lerpf(0.040, 1.0, smoothstep(0.45, 4.0, dist)) * _sign_exposure(p, n, dist)
 			_flash_k = lerpf(_flash_k, k, clampf(delta * 8.0, 0, 1))
 		else:
 			bounce.light_energy = 0.0

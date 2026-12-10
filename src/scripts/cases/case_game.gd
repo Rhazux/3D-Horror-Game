@@ -119,6 +119,8 @@ func _ready() -> void:
 	await get_tree().physics_frame
 	# --- 3. hráč na pevné podlaze
 	player = Player.new()
+	for plate in level._room_plates:
+		player.sign_centers.append(plate.node.global_position)
 	player.name = "Player"
 	add_child(player)
 	if save.is_empty():

@@ -2,6 +2,10 @@
 
 [Atlas pro prohlížeč](ATLAS.html) · [Vyšetřování podle obrazovky](PRUCHODY.md) · [Výkon](VYKON.md) · [Technická přejímka](../../wiki/technika/prejimka-v0-14-3.md) · [Obsidian](../../wiki/vyvoj/stav-0-14-3.md) · [61 místností](../atlas-0.14.2/README.md)
 
+## Tabulky ve světle baterky
+
+[Před a po ve stejném záběru](PRUCHODY.md#kontrola-ze-stejných-míst--samostatná-technická-zkouška) · [Čelo](pristupy/litt-booth0.jpg) · [Boční úhel](pristupy/litt-booth42.jpg)
+
 ## Třídírna · 0.14.3.3-dev
 
 [Ověření po stažení](../../wiki/technika/prejimka-v0-14-3-3.md) · [Výsledky 17 případů](data/matice-pruchody.csv) · [Kontrola zvuku z exportu](data/zvuk-export-r.csv) · [První pokus ve třídírně v N](PRUCHODY.md#třídírna--n313-k6dsz-a--beginner)

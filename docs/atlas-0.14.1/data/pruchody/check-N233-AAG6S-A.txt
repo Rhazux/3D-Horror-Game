@@ -1,0 +1,64 @@
+DESK true found 2 at (-3.896086, 0.000861, 10.06054) walked 33.6887136368714
+DESK false found 2 at (-3.896086, 0.000861, 10.06054) walked 33.6887136368714
+INSPECT N233-AAG6S-A neuplna 2
+DESK true found 3 at (8.737901, 0.000938, 9.704982) walked 57.0873578831488
+DESK false found 3 at (8.737901, 0.000938, 9.704982) walked 57.0873578831488
+INSPECT N233-AAG6S-A absent 3
+DESK true found 4 at (8.737901, 0.000938, 9.704982) walked 57.0873578831488
+DESK false found 4 at (8.737901, 0.000938, 9.704982) walked 57.0873578831488
+INSPECT N233-AAG6S-A scene_photos 4
+DESK true found 5 at (10.40248, 0.000938, 14.45302) walked 63.4297280004648
+DESK false found 5 at (10.40248, 0.000938, 14.45302) walked 63.4297280004648
+INSPECT N233-AAG6S-A soupis 5
+INSPECT N233-AAG6S-A key 5
+DESK true found 6 at (9.460588, 0.000826, 7.738518) walked 77.0087487280653
+DESK false found 6 at (9.460588, 0.000826, 7.738518) walked 77.0087487280653
+INSPECT N233-AAG6S-A alibi0 6
+DESK true found 7 at (16.94355, 0.00094, 9.234962) walked 97.5232656851767
+DESK false found 7 at (16.94355, 0.00094, 9.234962) walked 97.5232656851767
+INSPECT N233-AAG6S-A hovor_obeti 7
+MISS Stopa_ambient_E (77, 42) target (79, 105) stances 71 no path from (77, 42) (blocked false)
+DESK true found 8 at (16.91928, -0.000232, 7.699401) walked 108.42946074835
+DESK false found 8 at (16.91928, -0.000232, 7.699401) walked 108.42946074835
+INSPECT N233-AAG6S-A predmet 8
+INSPECT N233-AAG6S-A key 8
+DESK true found 9 at (15.26608, 0.00093, 4.029261) walked 136.932073835927
+DESK false found 9 at (15.26608, 0.00093, 4.029261) walked 136.932073835927
+INSPECT N233-AAG6S-A alibi1 9
+DESK true found 10 at (18.07991, 0.00093, 14.42297) walked 154.840747202707
+DESK false found 10 at (18.07991, 0.00093, 14.42297) walked 154.840747202707
+INSPECT N233-AAG6S-A karty_krev1 10
+INSPECT N233-AAG6S-A trait_B 10
+DESK true found 11 at (17.48011, 0.000943, 4.400546) walked 168.79863811094
+DESK false found 11 at (17.48011, 0.000943, 4.400546) walked 168.79863811094
+INSPECT N233-AAG6S-A trait_A 11
+INSPECT N233-AAG6S-A krev_utocnika 12
+DESK true found 13 at (21.15072, 0.000943, 6.820005) walked 175.402537675098
+DESK false found 13 at (21.15072, 0.000943, 6.820005) walked 175.402537675098
+INSPECT N233-AAG6S-A ohledani 13
+DESK true found 14 at (23.95726, 0.000826, 16.90381) walked 191.07682366866
+DESK false found 14 at (23.95726, 0.000826, 16.90381) walked 191.07682366866
+INSPECT N233-AAG6S-A alibi_krev 14
+DESK true found 15 at (24.20122, 0.000934, 16.09992) walked 201.472774846756
+DESK false found 15 at (24.20122, 0.000934, 16.09992) walked 201.472774846756
+INSPECT N233-AAG6S-A alibi2 15
+DESK true found 16 at (26.18, 0.00094, 10.41607) walked 210.571238251854
+DESK false found 16 at (26.18, 0.00094, 10.41607) walked 210.571238251854
+INSPECT N233-AAG6S-A evidence_log 16
+DESK true found 17 at (26.44248, 0.00094, 14.68723) walked 215.632378665076
+DESK false found 17 at (26.44248, 0.00094, 14.68723) walked 215.632378665076
+INSPECT N233-AAG6S-A karty_krev2 17
+DESK true found 18 at (31.07257, 0.00094, 6.819999) walked 227.477124332348
+DESK false found 18 at (31.07257, 0.00094, 6.819999) walked 227.477124332348
+INSPECT N233-AAG6S-A trait_C 18
+DESK true found 19 at (19.81943, 0.00094, 8.798227) walked 245.90646002553
+DESK false found 19 at (19.81943, 0.00094, 8.798227) walked 245.90646002553
+INSPECT N233-AAG6S-A trait_B 19
+DESK true found 20 at (17.78172, 0.00094, 21.42101) walked 260.74554719666
+DESK false found 20 at (17.78172, 0.00094, 21.42101) walked 260.74554719666
+INSPECT N233-AAG6S-A ambient_E 20
+DESK true found 20 at (17.78172, 0.00094, 21.42101) walked 260.74554719666
+DESK false found 20 at (17.78172, 0.00094, 21.42101) walked 260.74554719666
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N233-AAG6S-A", "mode": "standard", "metres": 328.991976668851, "score": [3, 3], "evidence": ["Visitors’ book", "Contractors’ sign-out sheet", "Scene photographs, 3 November 1994", "Attendance list", "Staff meeting minutes", "Switchboard log · last call", "Property recovery report", "Café till roll", "Blood marker cards · folder 1", "The lock of the projection-booth door", "Someone else’s blood drops · by the cabinet", "Medical examiner’s report", "Box-office telephone log · separate sheet", "Usher rota for the late showing", "Evidence log of the first inquiry", "Blood marker cards · folder 2", "Fibres caught on a broken seat spring", "A cord tying a bundle of letters", "A copying-pencil note on a stock list"]}

@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Detaily: vloženo 403, přeskočeno (nevešlo se) 46
+   BODY bar y 0.01201367937028 hit 1 frozen true
+   BODY bar y 0.49000000953674 hit 0 frozen true
+   prop fell: 1
+MAP 0 N113-AAFA8-A  lights { "work": 16, "faulty": 19, "dead": 2, "rooms": 14, "dark_rooms": 0 }  windows 13  props left 1  kinds ["pipes", "creak", "light", "metal", "fall_far", "door", "steps", "whisper", "prop", "scare", "echo"]  echoes ["clock"]
+   BODY bar y 0.01199972163886 hit 1 frozen true
+   BODY bar y 0.49000000953674 hit 0 frozen true
+   prop fell: 1
+MAP 1 N223-AAFA9-A  lights { "work": 8, "faulty": 20, "dead": 2, "rooms": 15, "dark_rooms": 0 }  windows 14  props left 1  kinds ["pipes", "creak", "light", "metal", "fall_far", "door", "steps", "whisper", "prop", "scare", "echo"]  echoes ["name"]
+   BODY bar y 0.49000000953674 hit 0 frozen true
+   BODY bar y 0.01200015842915 hit 2 frozen true
+   prop fell: 1
+MAP 2 N333-AAFBA-A  lights { "work": 6, "faulty": 17, "dead": 2, "rooms": 14, "dark_rooms": 0 }  windows 14  props left 1  kinds ["pipes", "creak", "light", "metal", "fall_far", "door", "steps", "whisper", "prop", "scare", "echo"]  echoes ["clock"]
+   BODY bar y 0.01200699433684 hit 1 frozen true
+   BODY bar y 0.49000000953674 hit 0 frozen true
+   prop fell: 1
+MAP 3 N443-AAFBB-A  lights { "work": 6, "faulty": 18, "dead": 3, "rooms": 15, "dark_rooms": 0 }  windows 20  props left 1  kinds ["pipes", "creak", "light", "metal", "fall_far", "door", "steps", "whisper", "prop", "scare", "echo"]  echoes ["clock"]
+ERRORS: none
+PASS
+WARNING: 268 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 26 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

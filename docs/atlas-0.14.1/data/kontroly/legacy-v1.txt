@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+kódy v1 beze změny: 262 z 262
+V1KÓDY: PASS

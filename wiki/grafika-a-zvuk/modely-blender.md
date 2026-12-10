@@ -7,6 +7,35 @@ aliases: [hospital_props, Modely]
 
 # 3D modely z Blenderu
 
+## 0.14.1-dev · doplnění vytvářené v Godotu
+
+Nové sestavy vznikají z [procedurálního zdroje](../../src/scripts/cases/period_stations.gd). Pro čtyři výchozí spisy je doloženo 87 umístění v 18 kategoriích. Opakované kusy stejného vybavení se v tomto počtu počítají zvlášť. Starší skripty v assets-raw/blender zůstaly zachované.
+
+| Druh | Vybavení | Umístění ve vzorku |
+|---|---|---|
+| records | zásuvková kartotéka | 2 |
+| medical | ošetřovací vozík | 3 |
+| hymns | zpěvníky | 9 |
+| harmonium | harmonium s pedály | 3 |
+| parish | farní knihy | 5 |
+| linen | komoda na liturgické prádlo | 3 |
+| votive | stojan na svíčky | 7 |
+| bench | lavice | 5 |
+| wrap | balicí stůl | 4 |
+| mail | třídicí přihrádky | 7 |
+| sacks | poštovní pytle na paletě | 6 |
+| roller | válečkový dopravník | 5 |
+| cage | pojízdná klec | 4 |
+| tickets | pokladna | 5 |
+| poster | filmový plakát | 6 |
+| splicer | lepička filmu a cívky | 4 |
+| films | regál filmových krabic | 8 |
+| projector | promítačka s průběhem pásu | 1 |
+
+[Seznam místností](../README.md) · [Podklady a licence](reference-0-14-1.md)
+
+## Původní modely
+
 Všechny modely jsou **vytvořené skriptem**, bez cizích assetů. Zdroj: `assets-raw/blender/hospital_props.py` (nábytek, vybavení, dveře, duch…) a `assets-raw/blender/investigation_props.py` (terminál, záznamník, desky). Výstup: `src/assets/models/*.glb` (97 modelů).
 
 ## Stavebnice `Prop`

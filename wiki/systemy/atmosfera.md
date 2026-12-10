@@ -7,6 +7,12 @@ aliases: [Atmosféra, DreadAtmosphere, Dread]
 
 # Jednotná hororová atmosféra
 
+## 0.14.1-dev · okna a předměty
+
+Déšť využívá vlastní souřadnice skutečných tabulí v lomeném ostění kaple. Prosklení dveří je mimo soubor venkovních oken. Blesk vychází z vybraného okenního otvoru. Zvuk dopadu se řídí povrchem a může vzniknout až po uvolnění tělesa. Zmrazení po uklidnění zachová dosaženou polohu a náklon. Mezi událostmi je opět dostupná ozvěna. [Scénář atmosféry](../../src/scripts/events/dread_atmosphere.gd) · [Ukázky s původním zvukem](../../docs/atlas-0.14.1/README.md)
+
+## Výchozí systém
+
 Od 0.14 hráč vybírá jen adresu a obtížnost. Volba *Cold Case / Night Shift* je z tabulí, archivu i výjezdu odstraněná a nic ji nenahrazuje. Všechny čtyři mapy a všechny obtížnosti (6/8/12/20 osob) mají stejný temný charakter. Starší uložení s `field_mode = "night"` se načtou, hodnota se ignoruje. Přenosné zařízení J na elektřině nezávisí.
 
 Kód: `src/scripts/events/dread_atmosphere.gd`, připojený v `case_game.gd` ke každému spisu.

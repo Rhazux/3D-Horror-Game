@@ -7,6 +7,17 @@ aliases: [TODO]
 
 # Otevřené úkoly
 
+## Po exportu 0.14.1-dev
+
+- [ ] Dohledat 7 textur a jednu instanci ObjectDB při ukončení na GPU. Oddělit od úklidu bezgrafických testů.
+- [ ] Vyšetřit ojedinělou chybu dummy rendereru N323-AAG6V-A. Opakování prošlo bez této chyby.
+- [ ] Změřit cestu k první stopě bez výpočtu trasy ve stejném vlákně, profilovat přípravu vybavení a odzkoušet delší relaci.
+- [ ] Ověřit desktop 1440p, samostatné hraní bez znalosti češtiny a poslech skutečným člověkem.
+
+[Podklady a stav](stav-0-14-1.md)
+
+## Dřívější úkoly
+
 - [x] Ověřit plynulost po úpravách z 6. 12. na autorově notebooku – nejhorší zásek ze 100 ms na 28 ms, viz [Výkon a optimalizace](../technika/vykon.md).
 - [ ] Ověřit v reálném hraní na 144Hz displeji, že pohyb kamery už neposkakuje (měření procházkou to nezachytí, protože hráče posouvá mimo fyziku).
 - [ ] Test se slabší grafikou: jak nízko sjede automatické rozlišení.

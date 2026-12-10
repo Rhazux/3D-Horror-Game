@@ -1,0 +1,68 @@
+DESK true found 2 at (1.899096, 0.000934, 28.45713) walked 28.1120921649272
+DESK false found 2 at (1.899096, 0.000934, 28.45713) walked 28.1120921649272
+INSPECT N313-AAG6U-A alibi0 2
+DESK true found 3 at (21.50915, 0.00094, 23.76015) walked 72.5596333016874
+DESK false found 3 at (21.50915, 0.00094, 23.76015) walked 72.5596333016874
+INSPECT N313-AAG6U-A alibi1 3
+DESK true found 4 at (7.298599, 0.00094, 22.75325) walked 111.360647462541
+DESK false found 4 at (7.298599, 0.00094, 22.75325) walked 111.360647462541
+INSPECT N313-AAG6U-A ambient_F 4
+DESK true found 5 at (13.01828, 0.00094, 15.61917) walked 132.427981039596
+DESK false found 5 at (13.01828, 0.00094, 15.61917) walked 132.427981039596
+INSPECT N313-AAG6U-A pouzdro 5
+DESK true found 6 at (10.18446, 0.00094, 15.13043) walked 135.216949337017
+DESK false found 6 at (10.18446, 0.00094, 15.13043) walked 135.216949337017
+INSPECT N313-AAG6U-A ohledani 6
+DESK true found 7 at (2.04722, 0.00094, 15.2425) walked 147.396632196236
+DESK false found 7 at (2.04722, 0.00094, 15.2425) walked 147.396632196236
+INSPECT N313-AAG6U-A absent 7
+INSPECT N313-AAG6U-A trait_C 7
+DESK true found 8 at (16.72086, 0.00094, 12.2375) walked 163.745731931471
+DESK false found 8 at (16.72086, 0.00094, 12.2375) walked 163.745731931471
+INSPECT N313-AAG6U-A trait_A 8
+DESK true found 9 at (2.093279, 0.00094, 11.73479) walked 179.531208127504
+DESK false found 9 at (2.093279, 0.00094, 11.73479) walked 179.531208127504
+INSPECT N313-AAG6U-A karty_otisk2 9
+INSPECT N313-AAG6U-A key 9
+DESK true found 10 at (12.09947, 0.00094, 9.288335) walked 193.635300649083
+DESK false found 10 at (12.09947, 0.00094, 9.288335) walked 193.635300649083
+INSPECT N313-AAG6U-A predmet 10
+INSPECT N313-AAG6U-A key 10
+DESK true found 11 at (3.767827, 0.000825, 9.239009) walked 206.717873692032
+DESK false found 11 at (3.767827, 0.000825, 9.239009) walked 206.717873692032
+INSPECT N313-AAG6U-A soupis 11
+DESK true found 12 at (22.8154, 0.000825, 9.622888) walked 230.371445244527
+DESK false found 12 at (22.8154, 0.000825, 9.622888) walked 230.371445244527
+INSPECT N313-AAG6U-A vydejka_klic 12
+DESK true found 13 at (7.000421, 0.000825, 6.280978) walked 252.793902149086
+DESK false found 13 at (7.000421, 0.000825, 6.280978) walked 252.793902149086
+INSPECT N313-AAG6U-A scene_photos 13
+DESK true found 14 at (8.660994, 0.000934, 6.649565) walked 259.547936344028
+DESK false found 14 at (8.660994, 0.000934, 6.649565) walked 259.547936344028
+INSPECT N313-AAG6U-A karty_otisk1 14
+DESK true found 15 at (21.61717, 0.00094, 7.006983) walked 276.416591746198
+DESK false found 15 at (21.61717, 0.00094, 7.006983) walked 276.416591746198
+INSPECT N313-AAG6U-A trait_B 15
+DESK true found 16 at (1.829991, 0.00094, 7.112701) walked 300.503774301633
+DESK false found 16 at (1.829991, 0.00094, 7.112701) walked 300.503774301633
+INSPECT N313-AAG6U-A neuplna 16
+DESK true found 17 at (22.28271, 0.00094, 5.875943) walked 325.233784552187
+DESK false found 17 at (22.28271, 0.00094, 5.875943) walked 325.233784552187
+INSPECT N313-AAG6U-A vraceni 17
+DESK true found 18 at (18.33062, 0.00094, 3.013612) walked 330.923044234038
+DESK false found 18 at (18.33062, 0.00094, 3.013612) walked 330.923044234038
+INSPECT N313-AAG6U-A evidence_log 18
+DESK true found 19 at (22.61115, 0.00094, 1.760598) walked 336.095686795179
+DESK false found 19 at (22.61115, 0.00094, 1.760598) walked 336.095686795179
+INSPECT N313-AAG6U-A predani 19
+DESK true found 20 at (17.84011, 0.000825, 12.35979) walked 349.851163897652
+DESK false found 20 at (17.84011, 0.000825, 12.35979) walked 349.851163897652
+INSPECT N313-AAG6U-A trait_C 20
+DESK true found 20 at (17.84011, 0.000825, 12.35979) walked 349.851163897652
+DESK false found 20 at (17.84011, 0.000825, 12.35979) walked 349.851163897652
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+WARNING: 7 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N313-AAG6U-A", "mode": "standard", "metres": 411.439105157722, "score": [2, 2], "evidence": ["Union meeting attendance", "Van run sheet", "A clipped corner on an old rota", "Key case · Sorting hall", "Medical examiner’s report", "Contractors’ sign-out sheet", "The hasp of the registered-mail cage", "Fingerprint cards · folder 2", "Property recovery report", "Attendance list", "Key issue register", "Scene photographs, 28 September 1993", "Fingerprint cards · folder 1", "A cord on a sealed mail bag", "Visitors’ book", "Key return slip", "Evidence log of the first inquiry", "Out-of-hours key issue · porter’s notebook", "Fibres caught on the sack trolley handle"]}

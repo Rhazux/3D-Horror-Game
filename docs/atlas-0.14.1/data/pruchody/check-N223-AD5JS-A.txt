@@ -1,0 +1,81 @@
+WARNING: Nedosažitelné místo v A: [[[P: (17.48, 22.64), S: (0.8, 0.8)], @Node3D@5581:<Node3D#280246624031>], [[P: (17.48, 22.25), S: (0.8, 0.8)], @Node3D@5581:<Node3D#280246624031>], [[P: (17.48, 22.2), S: (0.8, 0.8)], @Node3D@5581:<Node3D#280246624031>], [[P: (17.48, 21.84), S: (0.8, 0.8)], @Node3D@5581:<Node3D#280246624031>], [[P: (18.65, 22.97), S: (0.8, 0.8)], @Node3D@5600:<Node3D#281353920337>], [[P: (18.26, 22.97), S: (0.8, 0.8)], @Node3D@5600:<Node3D#281353920337>], [[P: (18.21, 22.97), S: (0.8, 0.8)], @Node3D@5600:<Node3D#281353920337>], [[P: (17.85, 22.97), S: (0.8, 0.8)], @Node3D@5600:<Node3D#281353920337>], [[P: (22.97, 21.8), S: (0.8, 0.8)], @Node3D@5603:<Node3D#281437806422>], [[P: (22.97, 22.19), S: (0.8, 0.8)], @Node3D@5603:<Node3D#281437806422>], [[P: (22.97, 22.24), S: (0.8, 0.8)], @Node3D@5603:<Node3D#281437806422>], [[P: (22.97, 22.6), S: (0.8, 0.8)], @Node3D@5603:<Node3D#281437806422>], [[P: (18.21, 17.2), S: (0.8, 0.8)], @Node3D@5618:<Node3D#281823682413>], [[P: (19.805, 22.275), S: (0.8, 0.8)], @Node3D@5664:<Node3D#285363675150>], [[P: (20.195, 22.275), S: (0.8, 0.8)], @Node3D@5664:<Node3D#285363675150>], [[P: (20.245, 22.275), S: (0.8, 0.8)], @Node3D@5664:<Node3D#285363675150>], [[P: (20.605, 22.275), S: (0.8, 0.8)], @Node3D@5664:<Node3D#285363675150>]] (místnost [P: (16.5, 16.5), S: (8.25, 8.25)])
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+WARNING: Nedosažitelné místo v A: [[[P: (17.48, 22.64), S: (0.8, 0.8)], @Node3D@5581:<Node3D#280246624031>], [[P: (17.48, 22.25), S: (0.8, 0.8)], @Node3D@5581:<Node3D#280246624031>], [[P: (17.48, 22.2), S: (0.8, 0.8)], @Node3D@5581:<Node3D#280246624031>], [[P: (17.48, 21.84), S: (0.8, 0.8)], @Node3D@5581:<Node3D#280246624031>], [[P: (18.65, 22.97), S: (0.8, 0.8)], @Node3D@5600:<Node3D#281353920337>], [[P: (18.26, 22.97), S: (0.8, 0.8)], @Node3D@5600:<Node3D#281353920337>], [[P: (18.21, 22.97), S: (0.8, 0.8)], @Node3D@5600:<Node3D#281353920337>], [[P: (17.85, 22.97), S: (0.8, 0.8)], @Node3D@5600:<Node3D#281353920337>], [[P: (22.97, 21.8), S: (0.8, 0.8)], @Node3D@5603:<Node3D#281437806422>], [[P: (22.97, 22.19), S: (0.8, 0.8)], @Node3D@5603:<Node3D#281437806422>], [[P: (22.97, 22.24), S: (0.8, 0.8)], @Node3D@5603:<Node3D#281437806422>], [[P: (22.97, 22.6), S: (0.8, 0.8)], @Node3D@5603:<Node3D#281437806422>], [[P: (18.21, 17.2), S: (0.8, 0.8)], @Node3D@5618:<Node3D#281823682413>], [[P: (19.805, 22.275), S: (0.8, 0.8)], @Node3D@5664:<Node3D#285363675150>], [[P: (20.195, 22.275), S: (0.8, 0.8)], @Node3D@5664:<Node3D#285363675150>], [[P: (20.245, 22.275), S: (0.8, 0.8)], @Node3D@5664:<Node3D#285363675150>], [[P: (20.605, 22.275), S: (0.8, 0.8)], @Node3D@5664:<Node3D#285363675150>]] (místnost [P: (16.5, 16.5), S: (8.25, 8.25)])
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+DESK true found 2 at (-3.901819, 0.000857, 10.05531) walked 33.7186018793545
+DESK false found 2 at (-3.901819, 0.000857, 10.05531) walked 33.7186018793545
+INSPECT N223-AD5JS-A karty_otisk1 2
+DESK true found 3 at (8.725927, 0.000826, 7.834695) walked 65.5058462730194
+DESK false found 3 at (8.725927, 0.000826, 7.834695) walked 65.5058462730194
+INSPECT N223-AD5JS-A vydejka_klic 3
+INSPECT N223-AD5JS-A key 3
+DESK true found 4 at (14.4825, 0.000934, 14.52) walked 80.057338265975
+DESK false found 4 at (14.4825, 0.000934, 14.52) walked 80.057338265975
+INSPECT N223-AD5JS-A soupis 4
+DESK true found 5 at (16.94013, 0.00094, 13.31988) walked 85.3837027014633
+DESK false found 5 at (16.94013, 0.00094, 13.31988) walked 85.3837027014633
+INSPECT N223-AD5JS-A alibi2 5
+DESK true found 6 at (17.83995, 0.000825, 12.14401) walked 87.3247238875301
+DESK false found 6 at (17.83995, 0.000825, 12.14401) walked 87.3247238875301
+INSPECT N223-AD5JS-A absent 6
+MISS Stopa_vraceni (81, 55) target (79, 105) stances 68 no path from (81, 55) (blocked false)
+MISS Stopa_ambient_F (81, 55) target (85, 77) stances 101 no path from (81, 55) (blocked false)
+DESK true found 7 at (18.12248, 0.000825, 14.38236) walked 89.5398408726724
+DESK false found 7 at (18.12248, 0.000825, 14.38236) walked 89.5398408726724
+INSPECT N223-AD5JS-A scene_photos 7
+INSPECT N223-AD5JS-A key 7
+INSPECT N223-AD5JS-A trait_C 7
+DESK true found 8 at (18.42626, 0.000934, 10.18212) walked 138.932554730283
+DESK false found 8 at (18.42626, 0.000934, 10.18212) walked 138.932554730283
+INSPECT N223-AD5JS-A alibi0 8
+DESK true found 9 at (20.85726, 0.000934, 9.020231) walked 142.45197042271
+DESK false found 9 at (20.85726, 0.000934, 9.020231) walked 142.45197042271
+INSPECT N223-AD5JS-A alibi1 9
+DESK true found 10 at (23.62618, 0.000934, 20.67817) walked 155.708909049234
+DESK false found 10 at (23.62618, 0.000934, 20.67817) walked 155.708909049234
+INSPECT N223-AD5JS-A trait_A 10
+DESK true found 11 at (23.99901, 0.000934, 19.69978) walked 156.635489081567
+DESK false found 11 at (23.99901, 0.000934, 19.69978) walked 156.635489081567
+INSPECT N223-AD5JS-A predani 11
+DESK true found 12 at (22.74259, 0.00094, 1.834947) walked 178.614426382552
+DESK false found 12 at (22.74259, 0.00094, 1.834947) walked 178.614426382552
+INSPECT N223-AD5JS-A trait_B 12
+DESK true found 13 at (24.97841, 0.00094, 12.38063) walked 192.241419111608
+DESK false found 13 at (24.97841, 0.00094, 12.38063) walked 192.241419111608
+INSPECT N223-AD5JS-A neuplna 13
+DESK true found 14 at (26.18103, 0.00094, 4.022726) walked 205.510739711401
+DESK false found 14 at (26.18103, 0.00094, 4.022726) walked 205.510739711401
+INSPECT N223-AD5JS-A predmet 14
+DESK true found 15 at (26.23506, 0.00094, 8.751747) walked 216.279419332099
+DESK false found 15 at (26.23506, 0.00094, 8.751747) walked 216.279419332099
+INSPECT N223-AD5JS-A pozorovani 15
+DESK true found 16 at (31.06818, 0.00094, 13.35263) walked 224.678993004662
+DESK false found 16 at (31.06818, 0.00094, 13.35263) walked 224.678993004662
+INSPECT N223-AD5JS-A karty_otisk2 16
+DESK true found 17 at (31.89912, 0.00094, 11.94113) walked 226.79019735596
+DESK false found 17 at (31.89912, 0.00094, 11.94113) walked 226.79019735596
+INSPECT N223-AD5JS-A evidence_log 17
+DESK true found 18 at (32.11746, 0.00021, 7.849916) walked 238.989750729463
+DESK false found 18 at (32.11746, 0.00021, 7.849916) walked 238.989750729463
+INSPECT N223-AD5JS-A ohledani 18
+DESK true found 19 at (32.11248, 0.000938, 3.503605) walked 244.128268121563
+DESK false found 19 at (32.11248, 0.000938, 3.503605) walked 244.128268121563
+INSPECT N223-AD5JS-A pouzdro 19
+DESK true found 20 at (19.57996, 0.000943, 16.90783) walked 268.406231846366
+DESK false found 20 at (19.57996, 0.000943, 16.90783) walked 268.406231846366
+INSPECT N223-AD5JS-A ambient_F 20
+INSPECT N223-AD5JS-A trait_C 20
+DESK true found 21 at (18.76834, 0.000943, 22.44009) walked 274.264923605773
+DESK false found 21 at (18.76834, 0.000943, 22.44009) walked 274.264923605773
+INSPECT N223-AD5JS-A vraceni 21
+DESK true found 22 at (18.76834, 0.000943, 22.44009) walked 274.264923605773
+DESK false found 22 at (18.76834, 0.000943, 22.44009) walked 274.264923605773
+INSPECT N223-AD5JS-A trait_C 22
+DESK true found 22 at (18.76834, 0.000943, 22.44009) walked 274.264923605773
+DESK false found 22 at (18.76834, 0.000943, 22.44009) walked 274.264923605773
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+WARNING: 7 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N223-AD5JS-A", "mode": "standard", "metres": 340.455264146505, "score": [2, 2], "evidence": ["Fingerprint cards · folder 1", "Key issue register", "Attendance list", "Box-office telephone log", "Contractors’ sign-out sheet", "Scene photographs, 3 November 1994", "Fire watch log", "Staff meeting minutes", "The lock of the projection-booth door", "Out-of-hours key issue · porter’s notebook", "A cord tying a bundle of letters", "Visitors’ book", "Property recovery report", "Morning meeting minutes", "Fingerprint cards · folder 2", "Evidence log of the first inquiry", "Medical examiner’s report", "Key case · Auditorium", "A clipped corner on a used ticket stub", "Key return slip", "Fibres caught on a broken seat spring"]}

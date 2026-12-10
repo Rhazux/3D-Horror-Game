@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+V3 REGISTRY: 160 cases, 20 culprits, 16 premises, structures ["clock", "witness", "chain", "copy", "order", "moved", "blood"]
+V3 REGISTRY: PASS

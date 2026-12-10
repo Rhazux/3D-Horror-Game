@@ -1,0 +1,259 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Detaily: vloženo 403, přeskočeno (nevešlo se) 46
+DISPLAY (1600.0, 900.0) true 75.0
+ROOM 0-lobby Recepce [P: (-3.0, 4.0), S: (17.0, 10.0)]
+SHOT 0-lobby-a.jpg
+SHOT 0-lobby-b.jpg
+SHOT 0-lobby-detail.jpg
+ROOM 0-corrA Chodba A [P: (4.5, -26.0), S: (3.0, 30.0)]
+SHOT 0-corrA-a.jpg
+SHOT 0-corrA-b.jpg
+SHOT 0-corrA-detail.jpg
+ROOM 0-r104 Pokoj 104 [P: (-3.0, -7.0), S: (7.5, 11.0)]
+SHOT 0-r104-a.jpg
+SHOT 0-r104-b.jpg
+SHOT 0-r104-detail.jpg
+ROOM 0-r103 Pokoj 103 [P: (-3.0, -17.0), S: (7.5, 10.0)]
+SHOT 0-r103-a.jpg
+SHOT 0-r103-b.jpg
+SHOT 0-r103-detail.jpg
+ROOM 0-staff Denní místnost [P: (-3.0, -26.0), S: (7.5, 9.0)]
+SHOT 0-staff-a.jpg
+SHOT 0-staff-b.jpg
+SHOT 0-staff-detail.jpg
+ROOM 0-nurse Sesterna [P: (7.5, -5.0), S: (6.5, 9.0)]
+SHOT 0-nurse-a.jpg
+SHOT 0-nurse-b.jpg
+SHOT 0-nurse-detail.jpg
+ROOM 0-exam Vyšetřovna [P: (7.5, -12.0), S: (6.5, 7.0)]
+SHOT 0-exam-a.jpg
+SHOT 0-exam-b.jpg
+SHOT 0-exam-detail.jpg
+ROOM 0-janitor Údržba [P: (7.5, -17.0), S: (3.0, 5.0)]
+SHOT 0-janitor-a.jpg
+SHOT 0-janitor-b.jpg
+SHOT 0-janitor-detail.jpg
+ROOM 0-office Kancelář primáře [P: (7.5, -26.0), S: (6.5, 9.0)]
+SHOT 0-office-a.jpg
+SHOT 0-office-b.jpg
+SHOT 0-office-detail.jpg
+ROOM 0-corrB Chodba B [P: (14.0, 8.5), S: (20.0, 3.0)]
+SHOT 0-corrB-a.jpg
+SHOT 0-corrB-b.jpg
+SHOT 0-corrB-detail.jpg
+ROOM 0-records Kartotéka [P: (14.0, 1.5), S: (6.0, 7.0)]
+SHOT 0-records-a.jpg
+SHOT 0-records-b.jpg
+SHOT 0-records-detail.jpg
+ROOM 0-or Operační sál [P: (20.0, -1.0), S: (8.0, 9.5)]
+SHOT 0-or-a.jpg
+SHOT 0-or-b.jpg
+SHOT 0-or-detail.jpg
+ROOM 0-tech Technická místnost [P: (28.0, 2.0), S: (6.0, 6.5)]
+SHOT 0-tech-a.jpg
+SHOT 0-tech-b.jpg
+SHOT 0-tech-detail.jpg
+ROOM 0-storage Sklad [P: (14.0, 11.5), S: (7.0, 6.5)]
+SHOT 0-storage-a.jpg
+SHOT 0-storage-b.jpg
+SHOT 0-storage-detail.jpg
+ROOM 0-morgue Márnice [P: (21.0, 11.5), S: (13.0, 6.5)]
+SHOT 0-morgue-a.jpg
+SHOT 0-morgue-b.jpg
+SHOT 0-morgue-detail.jpg
+DISPLAY (1600.0, 900.0) true 75.0
+ROOM 1-hall Auditorium [P: (-7.2, 0.0), S: (14.4, 19.8)]
+SHOT 1-hall-a.jpg
+SHOT 1-hall-b.jpg
+SHOT 1-hall-detail.jpg
+ROOM 1-foyer Foyer [P: (1.0, 0.0), S: (7.5, 8.0)]
+SHOT 1-foyer-a.jpg
+SHOT 1-foyer-b.jpg
+SHOT 1-foyer-detail.jpg
+ROOM 1-coat Cloakroom [P: (8.5, 2.0), S: (4.8, 6.0)]
+SHOT 1-coat-a.jpg
+SHOT 1-coat-b.jpg
+SHOT 1-coat-detail.jpg
+ROOM 1-ticket Ticket lobby [P: (1.0, 8.0), S: (7.5, 4.8)]
+SHOT 1-ticket-a.jpg
+SHOT 1-ticket-b.jpg
+SHOT 1-ticket-detail.jpg
+ROOM 1-lounge Interval lounge [P: (-6.0, 0.0), S: (7.0, 8.0)]
+SHOT 1-lounge-a.jpg
+SHOT 1-lounge-b.jpg
+SHOT 1-lounge-detail.jpg
+ROOM 1-cans Film store [P: (-11.0, 0.0), S: (5.0, 4.0)]
+SHOT 1-cans-a.jpg
+SHOT 1-cans-b.jpg
+SHOT 1-cans-detail.jpg
+ROOM 1-rewind Rewind room [P: (-11.0, 4.0), S: (5.0, 4.0)]
+SHOT 1-rewind-a.jpg
+SHOT 1-rewind-b.jpg
+SHOT 1-rewind-detail.jpg
+ROOM 1-ushers Usher's office [P: (-6.0, 8.0), S: (7.0, 4.8)]
+SHOT 1-ushers-a.jpg
+SHOT 1-ushers-b.jpg
+SHOT 1-ushers-detail.jpg
+ROOM 1-V Staff entrance [P: (0.0, 0.0), S: (8.25, 8.25)]
+SHOT 1-V-a.jpg
+SHOT 1-V-b.jpg
+SHOT 1-V-detail.jpg
+ROOM 1-R Box office [P: (0.0, 8.25), S: (8.25, 8.25)]
+SHOT 1-R-a.jpg
+SHOT 1-R-b.jpg
+SHOT 1-R-detail.jpg
+ROOM 1-S Projection booth [P: (16.5, 8.25), S: (8.25, 8.25)]
+SHOT 1-S-a.jpg
+SHOT 1-S-b.jpg
+SHOT 1-S-detail.jpg
+ROOM 1-O Manager’s office [P: (8.25, 8.25), S: (8.25, 8.25)]
+SHOT 1-O-a.jpg
+SHOT 1-O-b.jpg
+SHOT 1-O-detail.jpg
+ROOM 1-L Rewind room [P: (24.75, 8.25), S: (8.25, 8.25)]
+SHOT 1-L-a.jpg
+SHOT 1-L-b.jpg
+SHOT 1-L-detail.jpg
+ROOM 1-A Film store [P: (8.25, 0.0), S: (8.25, 8.25)]
+SHOT 1-A-a.jpg
+SHOT 1-A-b.jpg
+SHOT 1-A-detail.jpg
+ROOM 1-T Plant room [P: (0.0, 16.5), S: (8.25, 8.25)]
+SHOT 1-T-a.jpg
+SHOT 1-T-b.jpg
+SHOT 1-T-detail.jpg
+ROOM 1-X Auditorium [P: (24.75, 0.0), S: (8.25, 8.25)]
+SHOT 1-X-a.jpg
+SHOT 1-X-b.jpg
+SHOT 1-X-detail.jpg
+DISPLAY (1600.0, 900.0) true 75.0
+ROOM 2-hall Sorting floor [P: (-7.1, 0.0), S: (14.2, 17.6)]
+SHOT 2-hall-a.jpg
+SHOT 2-hall-b.jpg
+SHOT 2-hall-detail.jpg
+ROOM 2-counter Parcel acceptance [P: (-4.0, 0.0), S: (10.0, 7.0)]
+SHOT 2-counter-a.jpg
+SHOT 2-counter-b.jpg
+SHOT 2-counter-detail.jpg
+ROOM 2-pigeon Lost mail [P: (-11.0, 2.0), S: (7.0, 5.0)]
+SHOT 2-pigeon-a.jpg
+SHOT 2-pigeon-b.jpg
+SHOT 2-pigeon-detail.jpg
+ROOM 2-claims Claims office [P: (-11.0, 7.0), S: (7.0, 5.0)]
+SHOT 2-claims-a.jpg
+SHOT 2-claims-b.jpg
+SHOT 2-claims-detail.jpg
+ROOM 2-cage Secure store [P: (-4.0, 7.0), S: (6.0, 5.0)]
+SHOT 2-cage-a.jpg
+SHOT 2-cage-b.jpg
+SHOT 2-cage-detail.jpg
+ROOM 2-pallet Weighing bay [P: (6.0, 0.0), S: (8.0, 7.0)]
+SHOT 2-pallet-a.jpg
+SHOT 2-pallet-b.jpg
+SHOT 2-pallet-detail.jpg
+ROOM 2-lockers Staff entrance [P: (2.0, 7.0), S: (7.0, 5.0)]
+SHOT 2-lockers-a.jpg
+SHOT 2-lockers-b.jpg
+SHOT 2-lockers-detail.jpg
+ROOM 2-V Staff entrance [P: (0.0, 16.5), S: (8.25, 8.25)]
+SHOT 2-V-a.jpg
+SHOT 2-V-b.jpg
+SHOT 2-V-detail.jpg
+ROOM 2-R Goods reception [P: (0.0, 8.25), S: (8.25, 8.25)]
+SHOT 2-R-a.jpg
+SHOT 2-R-b.jpg
+SHOT 2-R-detail.jpg
+ROOM 2-S Supervisor’s office [P: (0.0, 0.0), S: (8.25, 8.25)]
+SHOT 2-S-a.jpg
+SHOT 2-S-b.jpg
+SHOT 2-S-detail.jpg
+ROOM 2-O Sorting hall [P: (8.25, 8.25), S: (8.25, 8.25)]
+SHOT 2-O-a.jpg
+SHOT 2-O-b.jpg
+SHOT 2-O-detail.jpg
+ROOM 2-L Registered-mail cage [P: (8.25, 0.0), S: (8.25, 8.25)]
+SHOT 2-L-a.jpg
+SHOT 2-L-b.jpg
+SHOT 2-L-detail.jpg
+ROOM 2-A Delivery records [P: (16.5, 0.0), S: (8.25, 8.25)]
+SHOT 2-A-a.jpg
+SHOT 2-A-b.jpg
+SHOT 2-A-detail.jpg
+ROOM 2-T Tool store [P: (16.5, 8.25), S: (8.25, 8.25)]
+SHOT 2-T-a.jpg
+SHOT 2-T-b.jpg
+SHOT 2-T-detail.jpg
+ROOM 2-X Loading bay [P: (16.5, 16.5), S: (8.25, 8.25)]
+SHOT 2-X-a.jpg
+SHOT 2-X-b.jpg
+SHOT 2-X-detail.jpg
+DISPLAY (1600.0, 900.0) true 75.0
+ROOM 3-hall Chapel nave [P: (-6.2, 0.0), S: (12.4, 19.5)]
+SHOT 3-hall-a.jpg
+SHOT 3-hall-b.jpg
+SHOT 3-hall-detail.jpg
+ROOM 3-porch Narthex [P: (-6.2, 0.0), S: (12.4, 5.0)]
+SHOT 3-porch-a.jpg
+SHOT 3-porch-b.jpg
+SHOT 3-porch-detail.jpg
+ROOM 3-font Baptistery [P: (-11.8, 0.0), S: (5.6, 5.0)]
+SHOT 3-font-a.jpg
+SHOT 3-font-b.jpg
+SHOT 3-font-detail.jpg
+ROOM 3-choir Choir room [P: (6.2, 0.0), S: (8.2, 5.0)]
+SHOT 3-choir-a.jpg
+SHOT 3-choir-b.jpg
+SHOT 3-choir-detail.jpg
+ROOM 3-register Parish registry [P: (-11.8, 5.0), S: (7.8, 6.0)]
+SHOT 3-register-a.jpg
+SHOT 3-register-b.jpg
+SHOT 3-register-detail.jpg
+ROOM 3-entry West porch [P: (-4.0, 5.0), S: (7.0, 6.0)]
+SHOT 3-entry-a.jpg
+SHOT 3-entry-b.jpg
+SHOT 3-entry-detail.jpg
+ROOM 3-robes Robing room [P: (3.0, 5.0), S: (7.0, 6.0)]
+SHOT 3-robes-a.jpg
+SHOT 3-robes-b.jpg
+SHOT 3-robes-detail.jpg
+ROOM 3-V Porch [P: (8.25, 24.75), S: (8.25, 8.25)]
+SHOT 3-V-a.jpg
+SHOT 3-V-b.jpg
+SHOT 3-V-detail.jpg
+ROOM 3-R Vestry [P: (8.25, 16.5), S: (8.25, 8.25)]
+SHOT 3-R-a.jpg
+SHOT 3-R-b.jpg
+SHOT 3-R-detail.jpg
+ROOM 3-S Choir room [P: (0.0, 16.5), S: (8.25, 8.25)]
+SHOT 3-S-a.jpg
+SHOT 3-S-b.jpg
+SHOT 3-S-detail.jpg
+ROOM 3-O Side chapel [P: (8.25, 8.25), S: (8.25, 8.25)]
+SHOT 3-O-a.jpg
+SHOT 3-O-b.jpg
+SHOT 3-O-detail.jpg
+ROOM 3-L Sacristy [P: (16.5, 8.25), S: (8.25, 8.25)]
+SHOT 3-L-a.jpg
+SHOT 3-L-b.jpg
+SHOT 3-L-detail.jpg
+ROOM 3-A Parish archive [P: (0.0, 8.25), S: (8.25, 8.25)]
+SHOT 3-A-a.jpg
+SHOT 3-A-b.jpg
+SHOT 3-A-detail.jpg
+ROOM 3-T Organ loft [P: (8.25, 0.0), S: (8.25, 8.25)]
+SHOT 3-T-a.jpg
+SHOT 3-T-b.jpg
+SHOT 3-T-detail.jpg
+ROOM 3-X Nave [P: (16.5, 16.5), S: (8.25, 8.25)]
+SHOT 3-X-a.jpg
+SHOT 3-X-b.jpg
+SHOT 3-X-detail.jpg
+SHOT 3-lancet.jpg
+SHOT 3-dark.jpg
+ATLAS PASS 185
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

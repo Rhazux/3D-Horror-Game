@@ -1,0 +1,71 @@
+DESK true found 2 at (9.999557, 0.000853, 36.93649) walked 28.190797141142
+DESK false found 2 at (9.999557, 0.000853, 36.93649) walked 28.190797141142
+INSPECT N443-AAG63-A alibi1 2
+DESK true found 3 at (5.059999, 0.000942, 24.34789) walked 58.4361211175274
+DESK false found 3 at (5.059999, 0.000942, 24.34789) walked 58.4361211175274
+INSPECT N443-AAG63-A alibi0 3
+DESK true found 4 at (17.6, 0.000942, 24.33899) walked 76.9515340686339
+DESK false found 4 at (17.6, 0.000942, 24.33899) walked 76.9515340686339
+INSPECT N443-AAG63-A predmet 4
+DESK true found 5 at (4.309995, 0.000942, 24.29001) walked 94.9743606186967
+DESK false found 5 at (4.309995, 0.000942, 24.29001) walked 94.9743606186967
+INSPECT N443-AAG63-A rozpis 5
+DESK true found 6 at (14.44649, 0.000942, 22.66) walked 108.659521058493
+DESK false found 6 at (14.44649, 0.000942, 22.66) walked 108.659521058493
+INSPECT N443-AAG63-A soupis 6
+DESK true found 7 at (1.827289, 0.000942, 22.7225) walked 123.598746630083
+DESK false found 7 at (1.827289, 0.000942, 22.7225) walked 123.598746630083
+INSPECT N443-AAG63-A alibi2 7
+DESK true found 8 at (22.813, 0.000942, 22.74245) walked 146.847160868358
+DESK false found 8 at (22.813, 0.000942, 22.74245) walked 146.847160868358
+INSPECT N443-AAG63-A ohledani 8
+INSPECT N443-AAG63-A key 8
+DESK true found 9 at (16.90002, -0.00001, 19.57994) walked 173.568119543354
+DESK false found 9 at (16.90002, -0.00001, 19.57994) walked 173.568119543354
+INSPECT N443-AAG63-A skupina1 9
+DESK true found 10 at (2.047154, 0.000934, 19.20253) walked 193.271948375976
+DESK false found 10 at (2.047154, 0.000934, 19.20253) walked 193.271948375976
+INSPECT N443-AAG63-A hovor_obeti 10
+DESK true found 11 at (4.329037, 0.000934, 18.17007) walked 196.042207243157
+DESK false found 11 at (4.329037, 0.000934, 18.17007) walked 196.042207243157
+INSPECT N443-AAG63-A pohled 11
+INSPECT N443-AAG63-A key 11
+DESK true found 12 at (3.120167, 0.00094, 16.94036) walked 223.847118842914
+DESK false found 12 at (3.120167, 0.00094, 16.94036) walked 223.847118842914
+INSPECT N443-AAG63-A svedek 12
+DESK true found 13 at (21.14704, 0.00094, 16.10454) walked 247.074762536944
+DESK false found 13 at (21.14704, 0.00094, 16.10454) walked 247.074762536944
+INSPECT N443-AAG63-A neuplna 13
+DESK true found 14 at (21.55954, 0.00094, 16.06034) walked 247.425757686873
+DESK false found 14 at (21.55954, 0.00094, 16.06034) walked 247.425757686873
+INSPECT N443-AAG63-A ambient_F 14
+INSPECT N443-AAG63-A trait_B 14
+DESK true found 15 at (2.261773, 0.00094, 15.39905) walked 281.164022279761
+DESK false found 15 at (2.261773, 0.00094, 15.39905) walked 281.164022279761
+INSPECT N443-AAG63-A scene_photos 15
+DESK true found 16 at (6.451755, 0.00094, 11.28693) walked 288.38980920715
+DESK false found 16 at (6.451755, 0.00094, 11.28693) walked 288.38980920715
+INSPECT N443-AAG63-A desk_log 16
+DESK true found 17 at (2.349243, 0.00094, 11.3386) walked 293.372419544819
+DESK false found 17 at (2.349243, 0.00094, 11.3386) walked 293.372419544819
+INSPECT N443-AAG63-A trait_E 17
+DESK true found 18 at (13.44684, 0.00094, 7.693614) walked 308.545595956162
+DESK false found 18 at (13.44684, 0.00094, 7.693614) walked 308.545595956162
+INSPECT N443-AAG63-A trait_D 18
+DESK true found 19 at (14.47586, 0.00094, 7.260099) walked 310.2700424787
+DESK false found 19 at (14.47586, 0.00094, 7.260099) walked 310.2700424787
+INSPECT N443-AAG63-A alibi_svedek 19
+DESK true found 20 at (9.953684, 0.00094, 6.82) walked 315.243714181048
+DESK false found 20 at (9.953684, 0.00094, 6.82) walked 315.243714181048
+INSPECT N443-AAG63-A evidence_log 20
+DESK true found 21 at (13.19923, 0.00094, 1.600872) walked 322.605544116621
+DESK false found 21 at (13.19923, 0.00094, 1.600872) walked 322.605544116621
+INSPECT N443-AAG63-A skupina0 21
+DESK true found 22 at (15.70847, 0.00094, 12.75649) walked 336.12345260556
+DESK false found 22 at (15.70847, 0.00094, 12.75649) walked 336.12345260556
+INSPECT N443-AAG63-A trait_B 22
+DESK true found 22 at (15.70847, 0.00094, 12.75649) walked 336.12345260556
+DESK false found 22 at (15.70847, 0.00094, 12.75649) walked 336.12345260556
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N443-AAG63-A", "mode": "standard", "metres": 398.241770450422, "score": [3, 3], "evidence": ["Parish council minutes", "Concert stewarding rota", "Property recovery report", "Visitors’ roster", "Attendance list", "Hospital visiting book", "Medical examiner’s report", "Tea rota · whole group", "Switchboard log · last call", "Corridor plan with the sightline", "Statement of Ivy Sutcliffe", "Visitors’ book", "A clipped corner on an old notice", "Scene photographs, 9 December 1995", "Vestry desk log", "An altered entry in the service register", "Tape resealing the collection bag", "Parish archive work sheet", "Evidence log of the first inquiry", "Hospital visiting book · whole group", "A cord on the bundle of offering envelopes"]}

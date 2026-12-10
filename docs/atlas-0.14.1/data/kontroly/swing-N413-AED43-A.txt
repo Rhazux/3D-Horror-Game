@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+DOORS AND SAVE PASS N413-AED43-A { "wing_0_2": [true, -90.0], "wing_1_3": [true, 90.0], "wing_2_5": [false, 90.0], "wing_3_4": [true, -90.0], "service_hall": [false, -90.0] }
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

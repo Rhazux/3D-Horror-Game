@@ -1,0 +1,82 @@
+DESK true found 2 at (4.096893, 0.000853, 3.509664) walked 22.2562690949417
+DESK false found 2 at (4.096893, 0.000853, 3.509664) walked 22.2562690949417
+INSPECT N143-AAG6P-A predmet 2
+DESK true found 3 at (10.76931, 0.00094, 2.266395) walked 40.2759245158522
+DESK false found 3 at (10.76931, 0.00094, 2.266395) walked 40.2759245158522
+INSPECT N143-AAG6P-A alibi1 3
+DESK true found 4 at (10.76931, 0.00094, 2.266395) walked 40.2759245158522
+DESK false found 4 at (10.76931, 0.00094, 2.266395) walked 40.2759245158522
+INSPECT N143-AAG6P-A alibi0 4
+DESK true found 5 at (15.36153, 0.00093, 15.52505) walked 76.0951570287798
+DESK false found 5 at (15.36153, 0.00093, 15.52505) walked 76.0951570287798
+INSPECT N143-AAG6P-A trait_A 5
+DESK true found 6 at (1.062168, 0.000943, 3.103028) walked 114.605311542538
+DESK false found 6 at (1.062168, 0.000943, 3.103028) walked 114.605311542538
+INSPECT N143-AAG6P-A trait_E 6
+DESK true found 7 at (10.78648, 0.000943, 2.235101) walked 133.286953974086
+DESK false found 7 at (10.78648, 0.000943, 2.235101) walked 133.286953974086
+INSPECT N143-AAG6P-A skupina0 7
+DESK true found 8 at (1.251677, 0.000943, 2.246654) walked 151.163335624376
+DESK false found 8 at (1.251677, 0.000943, 2.246654) walked 151.163335624376
+INSPECT N143-AAG6P-A trait_F 8
+DESK true found 9 at (14.9609, 0.000943, 15.7813) walked 188.679872940891
+DESK false found 9 at (14.9609, 0.000943, 15.7813) walked 188.679872940891
+INSPECT N143-AAG6P-A vydejka_klic 9
+DESK true found 10 at (13.45428, 0.000934, 3.510041) walked 229.377514789789
+DESK false found 10 at (13.45428, 0.000934, 3.510041) walked 229.377514789789
+INSPECT N143-AAG6P-A hovor_obeti 10
+DESK true found 11 at (3.519084, 0.00094, 2.147086) walked 248.441135317122
+DESK false found 11 at (3.519084, 0.00094, 2.147086) walked 248.441135317122
+INSPECT N143-AAG6P-A skupina1 11
+DESK true found 12 at (18.1679, 0.00094, 12.1188) walked 279.371256150573
+DESK false found 12 at (18.1679, 0.00094, 12.1188) walked 279.371256150573
+INSPECT N143-AAG6P-A alibi2 12
+DESK true found 13 at (18.54434, 0.00094, 7.260048) walked 285.920588337851
+DESK false found 13 at (18.54434, 0.00094, 7.260048) walked 285.920588337851
+INSPECT N143-AAG6P-A ambient_D 13
+DESK true found 14 at (9.355793, 0.000854, -1.18251) walked 313.19954513632
+DESK false found 14 at (9.355793, 0.000854, -1.18251) walked 313.19954513632
+INSPECT N143-AAG6P-A scene_photos 14
+DESK true found 15 at (20.41537, 0.000937, 0.219969) walked 356.137838135199
+DESK false found 15 at (20.41537, 0.000937, 0.219969) walked 356.137838135199
+INSPECT N143-AAG6P-A vraceni 15
+DESK true found 16 at (20.41537, 0.000937, 0.219969) walked 356.137838135199
+DESK false found 16 at (20.41537, 0.000937, 0.219969) walked 356.137838135199
+INSPECT N143-AAG6P-A predani 16
+DESK true found 17 at (20.41537, 0.000937, 0.219969) walked 356.137838135199
+DESK false found 17 at (20.41537, 0.000937, 0.219969) walked 356.137838135199
+INSPECT N143-AAG6P-A evidence_log 17
+DESK true found 18 at (3.959208, 0.000938, -4.436113) walked 402.412882685154
+DESK false found 18 at (3.959208, 0.000938, -4.436113) walked 402.412882685154
+INSPECT N143-AAG6P-A pouzdro 18
+DESK true found 19 at (5.80251, 0.000938, -5.393708) walked 411.505448261118
+DESK false found 19 at (5.80251, 0.000938, -5.393708) walked 411.505448261118
+INSPECT N143-AAG6P-A soupis 19
+DESK true found 20 at (2.86, 0.000938, -5.87592) walked 422.096089510667
+DESK false found 20 at (2.86, 0.000938, -5.87592) walked 422.096089510667
+INSPECT N143-AAG6P-A ohledani 20
+DESK true found 21 at (5.197499, 0.000938, -6.935243) walked 434.121740990608
+DESK false found 21 at (5.197499, 0.000938, -6.935243) walked 434.121740990608
+INSPECT N143-AAG6P-A skupina2 21
+INSPECT N143-AAG6P-A key 21
+INSPECT N143-AAG6P-A key 21
+DESK true found 22 at (5.950882, 0.000796, -17.1465) walked 481.647034402091
+DESK false found 22 at (5.950882, 0.000796, -17.1465) walked 481.647034402091
+INSPECT N143-AAG6P-A rozpis 22
+DESK true found 23 at (6.163661, 0.000796, -17.76757) walked 482.242046767466
+DESK false found 23 at (6.163661, 0.000796, -17.76757) walked 482.242046767466
+INSPECT N143-AAG6P-A karty_otisk1 23
+DESK true found 24 at (5.921389, 0.00093, -17.8356) walked 482.419421476397
+DESK false found 24 at (5.921389, 0.00093, -17.8356) walked 482.419421476397
+INSPECT N143-AAG6P-A karty_otisk2 24
+DESK true found 25 at (5.939209, 0.00093, -18.0781) walked 482.559972380839
+DESK false found 25 at (5.939209, 0.00093, -18.0781) walked 482.559972380839
+INSPECT N143-AAG6P-A neuplna 25
+DESK true found 25 at (5.939209, 0.00093, -18.0781) walked 482.559972380839
+DESK false found 25 at (5.939209, 0.00093, -18.0781) walked 482.559972380839
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+WARNING: 7 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N143-AAG6P-A", "mode": "standard", "metres": 512.697153210725, "score": [3, 3], "evidence": ["Property recovery report", "Works department job sheet", "Basement patrol log", "The latch of the drug cabinet", "An altered entry in the night book", "Night meeting attendance · whole group", "A clipped corner on the handover sheet", "Key issue register", "Switchboard log · last call", "Pharmacy stock-take sheet · whole group", "Ambulance run sheet", "Tape on a repaired light switch cover", "Scene photographs, 14 October 1996", "Key return slip", "Out-of-hours key issue · porter’s notebook", "Evidence log of the first inquiry", "Key case · Room 104", "Attendance list", "Medical examiner’s report", "Switchboard call log · whole group", "Visitors’ roster", "Fingerprint cards · folder 1", "Fingerprint cards · folder 2", "Visitors’ book"]}

@@ -1,0 +1,35 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Detaily: vloženo 403, přeskočeno (nevešlo se) 46
+SAMPLE field 0 5193 896 0 1705391904
+SAMPLE office 0 819 319 0 1154715008
+SAMPLE field 1 6950 584 0 1759628784
+SAMPLE office 1 819 335 0 1226576384
+SAMPLE field 2 5688 558 0 1769168768
+SAMPLE office 2 819 339 0 1243581744
+SAMPLE field 3 5737 559 0 1766990480
+SAMPLE office 3 819 340 0 1244107408
+Detaily: vloženo 403, přeskočeno (nevešlo se) 46
+SAMPLE field 4 5202 917 0 1794915376
+SAMPLE office 4 819 340 0 1244107408
+SAMPLE field 5 6950 589 0 1777159808
+SAMPLE office 5 819 340 0 1244107408
+SAMPLE field 6 5687 559 0 1769694432
+SAMPLE office 6 819 340 0 1244107408
+SAMPLE field 7 5737 559 0 1766990480
+SAMPLE office 7 819 340 0 1244107408
+Detaily: vloženo 403, přeskočeno (nevešlo se) 46
+SAMPLE field 8 5202 917 0 1794915376
+SAMPLE office 8 819 340 0 1244107408
+SAMPLE field 9 6950 589 0 1777159808
+SAMPLE office 9 819 340 0 1244107408
+SAMPLE field 10 5687 559 0 1769694432
+SAMPLE office 10 819 340 0 1244107408
+SAMPLE field 11 5737 559 0 1766990480
+SAMPLE office 11 819 340 0 1244107408
+LOOP PASS
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

@@ -1,0 +1,68 @@
+DESK true found 2 at (1.899096, 0.000934, 28.45713) walked 28.1120921649272
+DESK false found 2 at (1.899096, 0.000934, 28.45713) walked 28.1120921649272
+INSPECT N333-AAG6W-A hovor_obeti 2
+DESK true found 3 at (21.33943, 0.00094, 24.34931) walked 76.0939550113981
+DESK false found 3 at (21.33943, 0.00094, 24.34931) walked 76.0939550113981
+INSPECT N333-AAG6W-A predmet 3
+DESK true found 4 at (22.81148, 0.00094, 22.80963) walked 78.3013227801421
+DESK false found 4 at (22.81148, 0.00094, 22.80963) walked 78.3013227801421
+INSPECT N333-AAG6W-A alibi4 4
+INSPECT N333-AAG6W-A krev_obeti 5
+DESK true found 6 at (7.836358, 0.000934, 16.06417) walked 110.85075787433
+DESK false found 6 at (7.836358, 0.000934, 16.06417) walked 110.85075787433
+INSPECT N333-AAG6W-A soupis 6
+DESK true found 7 at (3.446195, 0.000934, 14.95999) walked 116.652328772368
+DESK false found 7 at (3.446195, 0.000934, 14.95999) walked 116.652328772368
+INSPECT N333-AAG6W-A alibi0 7
+DESK true found 8 at (2.047256, 0.000934, 15.17888) walked 117.935466865674
+DESK false found 8 at (2.047256, 0.000934, 15.17888) walked 117.935466865674
+INSPECT N333-AAG6W-A neuplna 8
+DESK true found 9 at (16.90991, 0.00094, 15.40677) walked 142.355944973955
+DESK false found 9 at (16.90991, 0.00094, 15.40677) walked 142.355944973955
+INSPECT N333-AAG6W-A trait_C 9
+INSPECT N333-AAG6W-A key 9
+DESK true found 10 at (22.97253, 0.00094, 14.61255) walked 192.42248092543
+DESK false found 10 at (22.97253, 0.00094, 14.61255) walked 192.42248092543
+INSPECT N333-AAG6W-A alibi3 10
+DESK true found 11 at (7.991156, 0.00094, 12.10093) walked 212.135155581993
+DESK false found 11 at (7.991156, 0.00094, 12.10093) walked 212.135155581993
+INSPECT N333-AAG6W-A absent 11
+DESK true found 12 at (16.89966, -0.000012, 11.43998) walked 227.76240016782
+DESK false found 12 at (16.89966, -0.000012, 11.43998) walked 227.76240016782
+INSPECT N333-AAG6W-A vydejka 12
+INSPECT N333-AAG6W-A key 12
+DESK true found 13 at (3.571199, 0.00094, 9.24) walked 250.381347360497
+DESK false found 13 at (3.571199, 0.00094, 9.24) walked 250.381347360497
+INSPECT N333-AAG6W-A kopie 13
+DESK true found 14 at (22.82754, 0.00094, 9.239063) walked 277.337702092394
+DESK false found 14 at (22.82754, 0.00094, 9.239063) walked 277.337702092394
+INSPECT N333-AAG6W-A trait_D 14
+DESK true found 15 at (12.10051, 0.00094, 6.864472) walked 293.571375163883
+DESK false found 15 at (12.10051, 0.00094, 6.864472) walked 293.571375163883
+INSPECT N333-AAG6W-A ambient_E 15
+DESK true found 16 at (3.799846, 0.00094, 7.04) walked 304.970740899575
+DESK false found 16 at (3.799846, 0.00094, 7.04) walked 304.970740899575
+INSPECT N333-AAG6W-A alibi1 16
+DESK true found 17 at (16.93944, 0.00094, 5.050935) walked 322.308488111681
+DESK false found 17 at (16.93944, 0.00094, 5.050935) walked 322.308488111681
+INSPECT N333-AAG6W-A ohledani 17
+DESK true found 18 at (10.19767, 0.00094, 5.06) walked 330.665358259284
+DESK false found 18 at (10.19767, 0.00094, 5.06) walked 330.665358259284
+INSPECT N333-AAG6W-A evidence_log 18
+DESK true found 19 at (16.90995, 0.00094, 3.079887) walked 341.811633905745
+DESK false found 19 at (16.90995, 0.00094, 3.079887) walked 341.811633905745
+INSPECT N333-AAG6W-A trait_F 19
+DESK true found 20 at (7.826272, 0.000825, 3.078303) walked 359.831340933939
+DESK false found 20 at (7.826272, 0.000825, 3.078303) walked 359.831340933939
+INSPECT N333-AAG6W-A kody 20
+DESK true found 21 at (7.053732, 0.000825, 1.929834) walked 362.256167190404
+DESK false found 21 at (7.053732, 0.000825, 1.929834) walked 362.256167190404
+INSPECT N333-AAG6W-A alibi2 21
+DESK true found 22 at (3.17856, 0.000825, 0.880489) walked 366.904271143743
+DESK false found 22 at (3.17856, 0.000825, 0.880489) walked 366.904271143743
+INSPECT N333-AAG6W-A scene_photos 22
+DESK true found 22 at (3.17856, 0.000825, 0.880489) walked 366.904271143743
+DESK false found 22 at (3.17856, 0.000825, 0.880489) walked 366.904271143743
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N333-AAG6W-A", "mode": "standard", "metres": 428.008326985851, "score": [4, 4], "evidence": ["Switchboard log · last call", "Property recovery report", "Van run sheet", "Bloodstain on the floor · by the radiator", "Attendance list", "Canteen till roll", "Visitors’ book", "Fibres caught on the sack trolley handle", "Union meeting attendance", "Contractors’ sign-out sheet", "Store issue book · original", "Store issue book · duty copy", "Tape resealing a registered packet", "A copying-pencil note on a canteen list", "Weighbridge ticket book", "Medical examiner’s report", "Evidence log of the first inquiry", "A clipped corner on the weighbill", "Visitor pass list", "Switchboard call log", "Scene photographs, 9 December 1995"]}

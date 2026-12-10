@@ -1,0 +1,65 @@
+DESK true found 2 at (-3.933907, 0.00094, 1.755069) walked 28.1818253094098
+DESK false found 2 at (-3.933907, 0.00094, 1.755069) walked 28.1818253094098
+INSPECT N433-AAG62-A alibi2 2
+DESK true found 3 at (0.415201, 0.000942, 8.965095) walked 89.6635856106805
+DESK false found 3 at (0.415201, 0.000942, 8.965095) walked 89.6635856106805
+INSPECT N433-AAG62-A alibi3 3
+INSPECT N433-AAG62-A trait_C 3
+DESK true found 4 at (1.6225, 0.000942, 14.43458) walked 96.1575251810646
+DESK false found 4 at (1.6225, 0.000942, 14.43458) walked 96.1575251810646
+INSPECT N433-AAG62-A trait_B 4
+DESK true found 5 at (5.362489, 0.000942, 10.18699) walked 103.78393980796
+DESK false found 5 at (5.362489, 0.000942, 10.18699) walked 103.78393980796
+INSPECT N433-AAG62-A alibi0 5
+INSPECT N433-AAG62-A key 5
+DESK true found 6 at (8.78316, 0.000943, 7.645208) walked 144.367583503736
+DESK false found 6 at (8.78316, 0.000943, 7.645208) walked 144.367583503736
+INSPECT N433-AAG62-A absent 6
+MISS Stopa_vypadky (40, 35) target (40, 87) stances 64 no path from (40, 35) (blocked false)
+INSPECT N433-AAG62-A key 6
+DESK true found 7 at (9.897632, 0.000853, 14.58697) walked 177.975303493404
+DESK false found 7 at (9.897632, 0.000853, 14.58697) walked 177.975303493404
+INSPECT N433-AAG62-A predmet 7
+DESK true found 8 at (14.10582, 0.000942, 2.198339) walked 204.831063251455
+DESK false found 8 at (14.10582, 0.000942, 2.198339) walked 204.831063251455
+INSPECT N433-AAG62-A scene_photos 8
+DESK true found 9 at (14.34832, 0.000942, 2.199954) walked 204.968603472204
+DESK false found 9 at (14.34832, 0.000942, 2.199954) walked 204.968603472204
+INSPECT N433-AAG62-A soupis 9
+DESK true found 10 at (15.68248, 0.000942, 8.668149) walked 226.738134939784
+DESK false found 10 at (15.68248, 0.000942, 8.668149) walked 226.738134939784
+INSPECT N433-AAG62-A ohledani 10
+DESK true found 11 at (15.6194, 0.000942, 16.90265) walked 242.393687881391
+DESK false found 11 at (15.6194, 0.000942, 16.90265) walked 242.393687881391
+INSPECT N433-AAG62-A evidence_log 11
+INSPECT N433-AAG62-A zaznam_recepce 12
+DESK true found 13 at (15.18104, 0.000942, 22.39308) walked 301.210047734756
+DESK false found 13 at (15.18104, 0.000942, 22.39308) walked 301.210047734756
+INSPECT N433-AAG62-A serizeni 13
+DESK true found 14 at (17.83707, 0.000942, 20.48999) walked 327.449240823378
+DESK false found 14 at (17.83707, 0.000942, 20.48999) walked 327.449240823378
+INSPECT N433-AAG62-A neuplna 14
+DESK true found 15 at (17.59323, 0.000942, 16.09008) walked 338.193591660398
+DESK false found 15 at (17.59323, 0.000942, 16.09008) walked 338.193591660398
+INSPECT N433-AAG62-A ambient_A 15
+DESK true found 16 at (21.84084, 0.000826, 1.823162) walked 354.408151369586
+DESK false found 16 at (21.84084, 0.000826, 1.823162) walked 354.408151369586
+INSPECT N433-AAG62-A alibi4 16
+INSPECT N433-AAG62-A zaznam_mista 17
+DESK true found 18 at (23.31951, 0.000826, 2.90377) walked 363.556809337388
+DESK false found 18 at (23.31951, 0.000826, 2.90377) walked 363.556809337388
+INSPECT N433-AAG62-A trait_F 18
+DESK true found 19 at (23.62251, 0.000826, 4.509431) walked 365.132779221793
+DESK false found 19 at (23.62251, 0.000826, 4.509431) walked 365.132779221793
+INSPECT N433-AAG62-A alibi1 19
+DESK true found 20 at (9.974841, 0.000853, 18.04) walked 391.599071816614
+DESK false found 20 at (9.974841, 0.000853, 18.04) walked 391.599071816614
+INSPECT N433-AAG62-A vypadky 20
+DESK true found 21 at (2.363264, 0.000942, 10.56) walked 410.916398109068
+DESK false found 21 at (2.363264, 0.000942, 10.56) walked 410.916398109068
+INSPECT N433-AAG62-A trait_C 21
+DESK true found 21 at (2.363264, 0.000942, 10.56) walked 410.916398109068
+DESK false found 21 at (2.363264, 0.000942, 10.56) walked 410.916398109068
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N433-AAG62-A", "mode": "night", "metres": 490.405172785409, "score": [4, 4], "evidence": ["Parish council minutes", "Choir practice register", "A cord on the bundle of offering envelopes", "Hospital visiting book", "Contractors’ sign-out sheet", "Property recovery report", "Scene photographs, 3 November 1994", "Attendance list", "Medical examiner’s report", "Evidence log of the first inquiry", "Camera tape · Vestry desk", "Porter’s book · clock setting", "Visitors’ book", "An old lock on the coke store", "Bell-ringing log", "Camera tape · Side chapel", "A clipped corner on the register page", "Vicarage telephone log", "Electrical log book", "Fibres caught on the pew end"]}

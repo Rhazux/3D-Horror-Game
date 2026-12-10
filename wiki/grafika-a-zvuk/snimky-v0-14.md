@@ -7,6 +7,12 @@ aliases: [Galerie 0.14]
 
 # Snímky 0.14.0-dev
 
+## Novější galerie 0.14.1-dev
+
+[Atlas místností, dveří, oken a služebny](../../docs/atlas-0.14.1/README.md) · [Místnosti podle adres](../README.md)
+
+## Archiv 0.14.0-dev
+
 ## Výjezdový rozkaz (bez herních režimů)
 
 | Beginner | Investigator |

@@ -1,10 +1,33 @@
 # Odložené spisy
 
-**Shelved Files** je anglický název české hry **Odložené spisy**. Výchozí hratelná verze této větve je 0.13-beta. [Windows beta, výsledky a reprodukce měření](wiki/technika/prejimka-v0-13-beta.md).
+**Shelved Files** je anglický název hry Odložené spisy. V téhle detektivce z pohledu první osoby se vracíš k neuzavřeným případům. Co svědek opravdu viděl, komu patří nalezený předmět a která část výpovědi se dá doložit? Závěry i důkazy do protokolu vybíráš sám.
 
-Český detektivní horor z pohledu první osoby. Převezmeš odložený spis nevyřešené vraždy, vstoupíš do opuštěné nemocnice sv. Anny a z dokumentů, fotografií, záznamů, vzorků a výslechů zjistíš, kdo to byl, kde, kdy a proč. Každý spis je jiný: hra si případ sama sestaví, ověří, že má jediné řešení, a postaví pro něj budovu. Vše, co najdeš, se zapisuje do koženého vyšetřovacího deníku.
+## Windows · 0.14.1-dev
 
-## Aktuální vývojové sestavení 0.13.5-dev
+[**Stáhnout pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/5d3879151ffe210a662bb763b09d36601f1e60f8/Odlozene-spisy-0.14.1-dev-Windows.zip) · [Zdrojový kód](https://github.com/Rhazux/3D-Horror-Game/tree/22e21f775cddc2940248d0bd9420ad50d1c40632)
+
+SHA-256 `e8307b6c3d87edbd118cc9e6963081a7b7be565557e414e5065caa7b53e42e03`
+
+Rozbal celý ZIP a spusť `Odlozene-spisy.exe`. Soubor PCK nech vedle něj. Před zkouškou vývojové verze si ponech soukromou kopii uložených her.
+
+**Ve služebně** otevři mezerníkem nástěnku, potvrď adresu a obtížnost a vyraž. První adresa vede na původní kostkovanou recepci nemocnice sv. Anny. Pult obejdi zprava do chodby A. **Na místě** prozkoumávej stopy klávesou E. Pod J najdeš v přenosném počítači deník, laboratoř a protokol. Vyber odpovědi, přilož podklady a u východu odevzdej spis. Ve služebně si můžeš otevřít vysvětlení v archivu.
+
+[Obrazový atlas a čtyři videa](docs/atlas-0.14.1/README.md) · [Technické průchody](docs/atlas-0.14.1/PRUCHODY.md) · [Měření výkonu](docs/atlas-0.14.1/VYKON.md) · [Stav a známé chyby](wiki/vyvoj/stav-0-14-1.md) · [Obsidian](wiki/README.md)
+
+| [Nemocnice sv. Anny](wiki/grafika-a-zvuk/nemocnice-0-14-1.md) | [Blackthorn Chapel](wiki/grafika-a-zvuk/kaple-0-14-1.md) |
+|---|---|
+| ![Nemocnice](docs/atlas-0.14.1/mapy/nemocnice.jpg) | ![Kaple](docs/atlas-0.14.1/mapy/kaple.jpg) |
+| [North Quay Sorting Office](wiki/grafika-a-zvuk/tridirna-0-14-1.md) | [Greywick Picture House](wiki/grafika-a-zvuk/kino-0-14-1.md) |
+| ![Třídírna](docs/atlas-0.14.1/mapy/tridirna.jpg) | ![Kino](docs/atlas-0.14.1/mapy/kino.jpg) |
+
+V testu exportu prošlo všech 16 kombinací a dalších pět kontrolních spisů. Průchody řídil skript se znalostí poloh stop. Na RTX 4060 Laptop při 1080p High dosáhly krátké trasy 106 až 130 FPS v průměru. Zůstávají jednotlivé delší snímky a hlášení o prostředcích při ukončení.
+
+<details>
+<summary>Předchozí sestavení a původní dokumentace k vývoji</summary>
+
+Následující popis ovládání, starších režimů a deníku odpovídá dřívějším verzím. [Původní 0.13-beta](wiki/technika/prejimka-v0-13-beta.md).
+
+## Archiv vývojového sestavení 0.13.5-dev
 
 [Stáhnout hru pro Windows](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/f00a2eb71ef633d9e6d5441c2d607a81a779e84d/Odlozene-spisy-0.13.5-dev-Windows.zip) · [Galerie služebny a vyšetřování](docs/atlas-0.13.5/README.md) · [Výsledky výkonu](docs/atlas-0.13.5/VYKON.md) · [Přejímka](wiki/technika/prejimka-v0-13-5.md)
 
@@ -182,3 +205,5 @@ Podrobná znalostní báze o tom, jak je hra postavená (generátor, mapa, dení
 ## Licence
 
 Kód projektu má licenci [MIT](LICENSE). Texty licencí písem v balíčku pro Windows jsou ve složce `Licence/`.
+
+</details>

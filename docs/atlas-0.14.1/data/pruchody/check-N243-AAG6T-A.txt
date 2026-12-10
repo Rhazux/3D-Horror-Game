@@ -1,0 +1,68 @@
+DESK true found 2 at (-3.901819, 0.000857, 10.05531) walked 33.7186018793545
+DESK false found 2 at (-3.901819, 0.000857, 10.05531) walked 33.7186018793545
+INSPECT N243-AAG6T-A skupina0 2
+DESK true found 3 at (1.240254, 0.000854, 15.26245) walked 43.1743397620558
+DESK false found 3 at (1.240254, 0.000854, 15.26245) walked 43.1743397620558
+INSPECT N243-AAG6T-A ambient_A 3
+DESK true found 4 at (8.541613, 0.000854, 12.54001) walked 51.6407092440459
+DESK false found 4 at (8.541613, 0.000854, 12.54001) walked 51.6407092440459
+INSPECT N243-AAG6T-A neuplna 4
+DESK true found 5 at (8.655433, 0.000854, 11.43231) walked 55.4024508135444
+DESK false found 5 at (8.655433, 0.000854, 11.43231) walked 55.4024508135444
+INSPECT N243-AAG6T-A alibi3 5
+DESK true found 6 at (9.323, 0.000854, 7.122497) walked 65.2132458694796
+DESK false found 6 at (9.323, 0.000854, 7.122497) walked 65.2132458694796
+INSPECT N243-AAG6T-A trait_D 6
+DESK true found 7 at (9.16647, 0.000854, 8.695907) walked 74.5916998350112
+DESK false found 7 at (9.16647, 0.000854, 8.695907) walked 74.5916998350112
+INSPECT N243-AAG6T-A soupis 7
+DESK true found 8 at (10.11897, 0.000825, 2.233822) walked 87.5033374810846
+DESK false found 8 at (10.11897, 0.000825, 2.233822) walked 87.5033374810846
+INSPECT N243-AAG6T-A alibi0 8
+DESK true found 9 at (12.32, 0.000825, 8.306176) walked 94.6690709034701
+DESK false found 9 at (12.32, 0.000825, 8.306176) walked 94.6690709034701
+INSPECT N243-AAG6T-A scene_photos 9
+INSPECT N243-AAG6T-A key 9
+DESK true found 10 at (14.95919, 0.000825, 12.78901) walked 101.543018055261
+DESK false found 10 at (14.95919, 0.000825, 12.78901) walked 101.543018055261
+INSPECT N243-AAG6T-A alibi2 10
+INSPECT N243-AAG6T-A zaznam_mista 11
+MISS Stopa_skupina1 (77, 52) target (82, 77) stances 71 no path from (77, 52) (blocked false)
+INSPECT N243-AAG6T-A key 11
+INSPECT N243-AAG6T-A zaznam_recepce 12
+DESK true found 13 at (21.78, 0.000937, 22.80596) walked 144.765274566311
+DESK false found 13 at (21.78, 0.000937, 22.80596) walked 144.765274566311
+INSPECT N243-AAG6T-A vypadky 13
+DESK true found 14 at (23.10115, 0.000937, 19.83243) walked 148.762628950823
+DESK false found 14 at (23.10115, 0.000937, 19.83243) walked 148.762628950823
+INSPECT N243-AAG6T-A serizeni 14
+DESK true found 15 at (24.27321, 0.000937, 11.53712) walked 162.263932386155
+DESK false found 15 at (24.27321, 0.000937, 11.53712) walked 162.263932386155
+INSPECT N243-AAG6T-A alibi1 15
+DESK true found 16 at (25.15236, 0.000938, 7.784994) walked 176.252415348052
+DESK false found 16 at (25.15236, 0.000938, 7.784994) walked 176.252415348052
+INSPECT N243-AAG6T-A rozpis 16
+INSPECT N243-AAG6T-A trait_C 16
+DESK true found 17 at (25.70748, 0.000943, 2.043284) walked 182.665753985264
+DESK false found 17 at (25.70748, 0.000943, 2.043284) walked 182.665753985264
+INSPECT N243-AAG6T-A ohledani 17
+DESK true found 18 at (31.07801, 0.000943, 9.460012) walked 194.133394385968
+DESK false found 18 at (31.07801, 0.000943, 9.460012) walked 194.133394385968
+INSPECT N243-AAG6T-A evidence_log 18
+DESK true found 19 at (30.93748, 0.000943, 2.084829) walked 205.094179944183
+DESK false found 19 at (30.93748, 0.000943, 2.084829) walked 205.094179944183
+INSPECT N243-AAG6T-A predmet 19
+DESK true found 20 at (31.23998, 0.000943, 4.453013) walked 207.474133712287
+DESK false found 20 at (31.23998, 0.000943, 4.453013) walked 207.474133712287
+INSPECT N243-AAG6T-A trait_B 20
+DESK true found 21 at (28.34925, 0.000943, 6.202538) walked 211.435986647895
+DESK false found 21 at (28.34925, 0.000943, 6.202538) walked 211.435986647895
+INSPECT N243-AAG6T-A trait_C 21
+DESK true found 22 at (19.62297, 0.000943, 17.54782) walked 232.809827639285
+DESK false found 22 at (19.62297, 0.000943, 17.54782) walked 232.809827639285
+INSPECT N243-AAG6T-A skupina1 22
+DESK true found 22 at (19.62297, 0.000943, 17.54782) walked 232.809827639285
+DESK false found 22 at (19.62297, 0.000943, 17.54782) walked 232.809827639285
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N243-AAG6T-A", "mode": "standard", "metres": 294.957543142926, "score": [4, 4], "evidence": ["Staff meeting minutes · whole group", "An old lock in the plant room", "Visitors’ book", "Usher rota for the late showing", "Tape holding a spliced reel tin shut", "Attendance list", "Fire watch log", "Scene photographs, 6 April 1992", "Seat repair job sheet", "Camera tape · Auditorium", "Camera tape · Box office desk", "Electrical log book", "Porter’s book · clock setting", "Staff meeting minutes", "Visitors’ roster", "Medical examiner’s report", "Evidence log of the first inquiry", "Property recovery report", "A cord tying a bundle of letters", "Fibres caught on a broken seat spring", "Café till roll · whole group"]}

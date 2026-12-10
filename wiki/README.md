@@ -7,6 +7,14 @@ aliases: [Wiki, Rozcestník wiki]
 
 # Odložené spisy – wiki projektu
 
+## 0.14.1-dev · 10. prosince 2026
+
+[Windows, novinky a otevřené body](vyvoj/stav-0-14-1.md) · [Přejímka](technika/prejimka-v0-14-1.md) · [Obrazový atlas](../docs/atlas-0.14.1/README.md) · [Výkon](../docs/atlas-0.14.1/VYKON.md) · [Deník](vyvoj/denik-vyvoje.md)
+
+Přehled všech 61 místností a jejich vybavení je rozdělený podle adres. [Nemocnice](grafika-a-zvuk/nemocnice-0-14-1.md) · [Kaple](grafika-a-zvuk/kaple-0-14-1.md) · [Třídírna](grafika-a-zvuk/tridirna-0-14-1.md) · [Kino](grafika-a-zvuk/kino-0-14-1.md)
+
+## Starší podklady
+
 Pracovní znalostní báze ke hře **Odložené spisy**: jak hra funguje, z čeho je postavená a proč je udělaná tak, jak je. Školní dokumentace podle zadání je v [docs/](../docs/01-koncepce.md) a v [README repozitáře](../README.md). Tahle wiki jde víc do hloubky a je psaná pro autora, který se ke kódu vrací.
 
 > [!TIP]
@@ -14,7 +22,7 @@ Pracovní znalostní báze ke hře **Odložené spisy**: jak hra funguje, z čeh
 
 ## Vývojová verze 0.14
 
-- **[Předání pro Astru (10. 12. 2026)](vyvoj/PREDANI-PRO-ASTRU.md)** – aktuální stav, co je hotové a co dál.
+- **[Předání pro Astru (10. 12. 2026)](vyvoj/PREDANI-PRO-ASTRU.md)** – tehdejší stav, co je hotové a co dál.
 
 - [Stav práce 0.14.0-dev](vyvoj/stav-0-14.md): co je hotové, rozpracované a neověřené.
 - [Předání 0.14.0-dev](vyvoj/predani-0-14.md): sestavení, změny, omezení.

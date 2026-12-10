@@ -1,0 +1,62 @@
+ERROR: Parameter "t" is null.
+   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)
+DESK true found 2 at (10.07749, 0.000827, 36.87969) walked 27.7239826382138
+DESK false found 2 at (10.07749, 0.000827, 36.87969) walked 27.7239826382138
+INSPECT N323-AAG6V-A alibi2 2
+INSPECT N323-AAG6V-A trait_C 2
+INSPECT N323-AAG6V-A key 2
+DESK true found 3 at (11.76474, 0.00094, 23.26002) walked 73.2927979572123
+DESK false found 3 at (11.76474, 0.00094, 23.26002) walked 73.2927979572123
+INSPECT N323-AAG6V-A kody 3
+DESK true found 4 at (1.798406, 0.000205, 23.32) walked 89.3999430710246
+DESK false found 4 at (1.798406, 0.000205, 23.32) walked 89.3999430710246
+INSPECT N323-AAG6V-A vydejka 4
+DESK true found 5 at (16.91045, 0.000853, 19.58) walked 111.683723978662
+DESK false found 5 at (16.91045, 0.000853, 19.58) walked 111.683723978662
+INSPECT N323-AAG6V-A predmet 5
+DESK true found 6 at (22.51661, 0.000853, 18.22215) walked 118.578135133335
+DESK false found 6 at (22.51661, 0.000853, 18.22215) walked 118.578135133335
+INSPECT N323-AAG6V-A alibi1 6
+DESK true found 7 at (7.772902, 0.000942, 17.5883) walked 142.247892072155
+DESK false found 7 at (7.772902, 0.000942, 17.5883) walked 142.247892072155
+INSPECT N323-AAG6V-A trait_E 7
+DESK true found 8 at (20.45939, 0.00021, 17.45585) walked 164.704871848277
+DESK false found 8 at (20.45939, 0.00021, 17.45585) walked 164.704871848277
+INSPECT N323-AAG6V-A ohledani 8
+DESK true found 9 at (15.18, 0.00021, 17.67799) walked 174.793714818974
+DESK false found 9 at (15.18, 0.00021, 17.67799) walked 174.793714818974
+INSPECT N323-AAG6V-A scene_photos 9
+DESK true found 10 at (11.99011, 0.00021, 17.51752) walked 178.054907402453
+DESK false found 10 at (11.99011, 0.00021, 17.51752) walked 178.054907402453
+INSPECT N323-AAG6V-A soupis 10
+DESK true found 11 at (12.54041, 0.00021, 16.13795) walked 179.814353689981
+DESK false found 11 at (12.54041, 0.00021, 16.13795) walked 179.814353689981
+INSPECT N323-AAG6V-A neuplna 11
+DESK true found 12 at (9.941827, 0.00021, 15.39974) walked 183.621676756498
+DESK false found 12 at (9.941827, 0.00021, 15.39974) walked 183.621676756498
+INSPECT N323-AAG6V-A alibi0 12
+DESK true found 13 at (14.91061, 0.00021, 11.00055) walked 190.757697455549
+DESK false found 13 at (14.91061, 0.00021, 11.00055) walked 190.757697455549
+INSPECT N323-AAG6V-A kopie 13
+INSPECT N323-AAG6V-A key 13
+DESK true found 14 at (22.72038, 0.00021, 10.77999) walked 226.784991317036
+DESK false found 14 at (22.72038, 0.00021, 10.77999) walked 226.784991317036
+INSPECT N323-AAG6V-A evidence_log 14
+DESK true found 15 at (7.850029, 0.000938, 11.44078) walked 246.955698331774
+DESK false found 15 at (7.850029, 0.000938, 11.44078) walked 246.955698331774
+INSPECT N323-AAG6V-A trait_F 15
+DESK true found 16 at (12.18793, 0.000943, 9.420202) walked 256.775794036643
+DESK false found 16 at (12.18793, 0.000943, 9.420202) walked 256.775794036643
+INSPECT N323-AAG6V-A absent 16
+DESK true found 17 at (15.26213, 0.000943, 3.529049) walked 263.957716780205
+DESK false found 17 at (15.26213, 0.000943, 3.529049) walked 263.957716780205
+INSPECT N323-AAG6V-A ambient_A 17
+DESK true found 18 at (17.82, 0.000826, 22.94612) walked 287.753078613794
+DESK false found 18 at (17.82, 0.000826, 22.94612) walked 287.753078613794
+INSPECT N323-AAG6V-A trait_C 18
+DESK true found 18 at (17.82, 0.000826, 22.94612) walked 287.753078613794
+DESK false found 18 at (17.82, 0.000826, 22.94612) walked 287.753078613794
+ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N323-AAG6V-A", "mode": "standard", "metres": 342.340795289798, "score": [2, 2], "evidence": ["Sorting frame rota", "Visitor pass list", "Store issue book · original", "Property recovery report", "Switchboard call log", "An altered entry in the registered ledger", "Medical examiner’s report", "Scene photographs, 14 October 1996", "Attendance list", "Visitors’ book", "Canteen till roll", "Store issue book · duty copy", "Evidence log of the first inquiry", "A clipped corner on the weighbill", "Contractors’ sign-out sheet", "An old hasp in the tool store", "Fibres caught on the sack trolley handle"]}

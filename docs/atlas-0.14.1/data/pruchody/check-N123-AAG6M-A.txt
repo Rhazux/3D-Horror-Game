@@ -1,0 +1,65 @@
+DESK true found 2 at (15.1068, 0.000934, 7.039992) walked 17.8063059410633
+DESK false found 2 at (15.1068, 0.000934, 7.039992) walked 17.8063059410633
+INSPECT N123-AAG6M-A trait_D 2
+DESK true found 3 at (9.020001, 0.00094, 3.591685) walked 51.1562350125168
+DESK false found 3 at (9.020001, 0.00094, 3.591685) walked 51.1562350125168
+INSPECT N123-AAG6M-A svedek 3
+DESK true found 4 at (15.15118, 0.00093, 5.231716) walked 83.9985347047041
+DESK false found 4 at (15.15118, 0.00093, 5.231716) walked 83.9985347047041
+INSPECT N123-AAG6M-A evidence_log 4
+DESK true found 5 at (9.522485, 0.000853, 2.792825) walked 117.761038459721
+DESK false found 5 at (9.522485, 0.000853, 2.792825) walked 117.761038459721
+INSPECT N123-AAG6M-A desk_log 5
+DESK true found 6 at (1.44758, 0.000853, 2.13165) walked 133.08132537629
+DESK false found 6 at (1.44758, 0.000853, 2.13165) walked 133.08132537629
+INSPECT N123-AAG6M-A alibi1 6
+DESK true found 7 at (7.899576, -0.00001, 2.6415) walked 150.919588993613
+DESK false found 7 at (7.899576, -0.00001, 2.6415) walked 150.919588993613
+INSPECT N123-AAG6M-A scene_photos 7
+DESK true found 8 at (7.899576, -0.00001, 2.6415) walked 150.919588993613
+DESK false found 8 at (7.899576, -0.00001, 2.6415) walked 150.919588993613
+INSPECT N123-AAG6M-A absent 8
+DESK true found 9 at (19.29102, 0.000853, 12.1) walked 182.786788002919
+DESK false found 9 at (19.29102, 0.000853, 12.1) walked 182.786788002919
+INSPECT N123-AAG6M-A alibi3 9
+DESK true found 10 at (19.01281, 0.000853, 7.260002) walked 191.661551025794
+DESK false found 10 at (19.01281, 0.000853, 7.260002) walked 191.661551025794
+INSPECT N123-AAG6M-A alibi_svedek 10
+DESK true found 11 at (4.095502, 0.000942, -2.859999) walked 223.772424303792
+DESK false found 11 at (4.095502, 0.000942, -2.859999) walked 223.772424303792
+INSPECT N123-AAG6M-A ohledani 11
+DESK true found 12 at (2.161315, 0.000942, -5.15103) walked 227.409041300281
+DESK false found 12 at (2.161315, 0.000942, -5.15103) walked 227.409041300281
+INSPECT N123-AAG6M-A predmet 12
+DESK true found 13 at (5.197505, 0.000826, -6.904666) walked 238.208464622654
+DESK false found 13 at (5.197505, 0.000826, -6.904666) walked 238.208464622654
+INSPECT N123-AAG6M-A alibi0 13
+DESK true found 14 at (21.86251, 0.00093, -0.554195) walked 284.820777541747
+DESK false found 14 at (21.86251, 0.00093, -0.554195) walked 284.820777541747
+INSPECT N123-AAG6M-A ambient_F 14
+DESK true found 15 at (9.372214, 0.000839, -9.016987) walked 337.410788036366
+DESK false found 15 at (9.372214, 0.000839, -9.016987) walked 337.410788036366
+INSPECT N123-AAG6M-A trait_A 15
+INSPECT N123-AAG6M-A key 15
+INSPECT N123-AAG6M-A trait_C 15
+DESK true found 16 at (6.670403, 0.000839, -13.57277) walked 369.506673461125
+DESK false found 16 at (6.670403, 0.000839, -13.57277) walked 369.506673461125
+INSPECT N123-AAG6M-A pohled 16
+DESK true found 17 at (6.647902, 0.000839, -13.59527) walked 369.527886475269
+DESK false found 17 at (6.647902, 0.000839, -13.59527) walked 369.527886475269
+INSPECT N123-AAG6M-A neuplna 17
+DESK true found 18 at (6.312902, 0.000839, -13.63741) walked 369.73149962008
+DESK false found 18 at (6.312902, 0.000839, -13.63741) walked 369.73149962008
+INSPECT N123-AAG6M-A soupis 18
+INSPECT N123-AAG6M-A key 18
+DESK true found 19 at (6.462501, 0.000839, -22.30067) walked 378.292456640462
+DESK false found 19 at (6.462501, 0.000839, -22.30067) walked 378.292456640462
+INSPECT N123-AAG6M-A alibi2 19
+DESK true found 20 at (11.0, 0.000209, -11.04983) walked 414.569295625588
+DESK false found 20 at (11.0, 0.000209, -11.04983) walked 414.569295625588
+INSPECT N123-AAG6M-A trait_C 20
+DESK true found 20 at (11.0, 0.000209, -11.04983) walked 414.569295625588
+DESK false found 20 at (11.0, 0.000209, -11.04983) walked 414.569295625588
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N123-AAG6M-A", "mode": "standard", "metres": 442.098890288886, "score": [2, 2], "evidence": ["Tape resealing the property envelope", "Statement of Norman Tate", "Evidence log of the first inquiry", "Corridor A desk log", "Night meeting attendance", "Scene photographs, 17 March 1997", "Contractors’ sign-out sheet", "Switchboard call log", "Linen store work sheet", "Medical examiner’s report", "Property recovery report", "Pharmacy stock-take sheet", "A clipped corner on an old timetable", "The latch of the drug cabinet", "Corridor plan with the sightline", "Visitors’ book", "Attendance list", "Casualty treatment record", "Fibres caught on the splintered door frame"]}

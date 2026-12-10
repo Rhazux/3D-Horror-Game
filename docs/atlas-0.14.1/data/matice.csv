@@ -1,0 +1,38 @@
+﻿Mapa,Obtížnost,Spis,Osob,Podkladů,Metry,Výsledek,Archiv,Příznak
+St. Anne’s Hospital,Beginner,N113-AAG6L-A,6,18,513.2,2/2,PASS,standard
+St. Anne’s Hospital,Investigator,N123-AAG6M-A,8,19,442.1,2/2,PASS,standard
+St. Anne’s Hospital,Specialist,N133-AAG6N-A,12,22,534.4,3/3,PASS,standard
+St. Anne’s Hospital,Expert,N143-AAG6P-A,20,24,512.7,3/3,PASS,standard
+Greywick Picture House,Beginner,N213-AAG6Q-A,6,16,349.0,2/2,PASS,standard
+Greywick Picture House,Investigator,N223-AAG6R-A,8,18,314.6,3/3,PASS,standard
+Greywick Picture House,Specialist,N233-AAG6S-A,12,19,329.0,3/3,PASS,standard
+Greywick Picture House,Expert,N243-AAG6T-A,20,21,295.0,4/4,PASS,standard
+North Quay Sorting Office,Beginner,N313-AAG6U-A,6,19,411.4,2/2,PASS,standard
+North Quay Sorting Office,Investigator,N323-AAG6V-A,8,17,342.3,2/2,PASS,standard
+North Quay Sorting Office,Specialist,N333-AAG6W-A,12,21,428.0,4/4,PASS,standard
+North Quay Sorting Office,Expert,N343-AAG6X-A,20,23,449.3,3/3,PASS,standard
+Blackthorn Chapel,Beginner,N413-AAG6Y-A,6,17,314.6,3/3,PASS,standard
+Blackthorn Chapel,Investigator,N423-AAG6Z-A,8,19,359.9,2/2,PASS,standard
+Blackthorn Chapel,Specialist,N433-AAG62-A,12,20,490.4,4/4,PASS,standard
+Blackthorn Chapel,Expert,N443-AAG63-A,20,21,398.2,3/3,PASS,standard
+St. Anne’s Hospital,Beginner,N113-AAA8T-A,6,17,388.8,3/3,PASS,standard
+Greywick Picture House,Beginner,N213-AD4CK-A,6,19,488.4,2/2,PASS,standard
+North Quay Sorting Office,Beginner,N313-AD885-A,6,20,389.3,2/2,PASS,standard
+Blackthorn Chapel,Beginner,N413-AED43-A,6,17,288.5,2/2,PASS,standard
+Greywick Picture House,Investigator,N223-AD5JS-A,8,21,340.5,2/2,PASS,standard
+St. Anne’s Hospital,Beginner,N113-AAG6L-A,6,18,513.2,2/2,PASS,night
+St. Anne’s Hospital,Investigator,N123-AAG6M-A,8,19,442.1,2/2,PASS,night
+St. Anne’s Hospital,Specialist,N133-AAG6N-A,12,22,534.4,3/3,PASS,night
+St. Anne’s Hospital,Expert,N143-AAG6P-A,20,24,512.7,3/3,PASS,night
+Greywick Picture House,Beginner,N213-AAG6Q-A,6,16,349.0,2/2,PASS,night
+Greywick Picture House,Investigator,N223-AAG6R-A,8,18,314.6,3/3,PASS,night
+Greywick Picture House,Specialist,N233-AAG6S-A,12,19,329.0,3/3,PASS,night
+Greywick Picture House,Expert,N243-AAG6T-A,20,21,295.0,4/4,PASS,night
+North Quay Sorting Office,Beginner,N313-AAG6U-A,6,19,411.4,2/2,PASS,night
+North Quay Sorting Office,Investigator,N323-AAG6V-A,8,17,342.3,2/2,PASS,night
+North Quay Sorting Office,Specialist,N333-AAG6W-A,12,21,428.0,4/4,PASS,night
+North Quay Sorting Office,Expert,N343-AAG6X-A,20,23,449.3,3/3,PASS,night
+Blackthorn Chapel,Beginner,N413-AAG6Y-A,6,17,314.6,3/3,PASS,night
+Blackthorn Chapel,Investigator,N423-AAG6Z-A,8,19,359.9,2/2,PASS,night
+Blackthorn Chapel,Specialist,N433-AAG62-A,12,20,490.4,4/4,PASS,night
+Blackthorn Chapel,Expert,N443-AAG63-A,20,21,398.2,3/3,PASS,night

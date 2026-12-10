@@ -1,0 +1,3 @@
+AC=1 battery=100
+name, driver_version, power.draw [W], utilization.gpu [%], temperature.gpu, memory.used [MiB]
+NVIDIA GeForce RTX 4060 Laptop GPU, 617.42, 39.22 W, 6 %, 70, 677 MiB

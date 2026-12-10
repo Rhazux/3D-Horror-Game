@@ -1,0 +1,71 @@
+DESK true found 2 at (1.899096, 0.000934, 28.45713) walked 28.1120921649272
+DESK false found 2 at (1.899096, 0.000934, 28.45713) walked 28.1120921649272
+INSPECT N313-AD885-A alibi1 2
+DESK true found 3 at (17.58595, 0.000943, 23.79478) walked 78.1817764223961
+DESK false found 3 at (17.58595, 0.000943, 23.79478) walked 78.1817764223961
+INSPECT N313-AD885-A pouzdro 3
+DESK true found 4 at (17.58595, 0.000943, 23.79478) walked 78.1817764223961
+DESK false found 4 at (17.58595, 0.000943, 23.79478) walked 78.1817764223961
+INSPECT N313-AD885-A trait_D 4
+INSPECT N313-AD885-A ambient_B 4
+DESK true found 5 at (20.98252, 0.000943, 23.87393) walked 163.402447288998
+DESK false found 5 at (20.98252, 0.000943, 23.87393) walked 163.402447288998
+INSPECT N313-AD885-A predmet 5
+DESK true found 6 at (18.66986, 0.000943, 18.69859) walked 171.429045420224
+DESK false found 6 at (18.66986, 0.000943, 18.69859) walked 171.429045420224
+INSPECT N313-AD885-A ohledani 6
+INSPECT N313-AD885-A key 6
+DESK true found 7 at (20.46205, 0.000943, 16.27284) walked 198.645805621341
+DESK false found 7 at (20.46205, 0.000943, 16.27284) walked 198.645805621341
+INSPECT N313-AD885-A alibi0 7
+DESK true found 8 at (9.890327, 0.000943, 15.46248) walked 213.446370326328
+DESK false found 8 at (9.890327, 0.000943, 15.46248) walked 213.446370326328
+INSPECT N313-AD885-A trait_C 8
+DESK true found 9 at (21.49639, 0.000943, 15.839) walked 229.186024746679
+DESK false found 9 at (21.49639, 0.000943, 15.839) walked 229.186024746679
+INSPECT N313-AD885-A vydejka_klic 9
+DESK true found 10 at (7.888932, 0.000943, 12.02242) walked 247.800273441037
+DESK false found 10 at (7.888932, 0.000943, 12.02242) walked 247.800273441037
+INSPECT N313-AD885-A absent 10
+INSPECT N313-AD885-A key 10
+DESK true found 11 at (4.554954, 0.000943, 9.460797) walked 257.564555534886
+DESK false found 11 at (4.554954, 0.000943, 9.460797) walked 257.564555534886
+INSPECT N313-AD885-A scene_photos 11
+DESK true found 12 at (3.718959, 0.000943, 9.24038) walked 258.73899123634
+DESK false found 12 at (3.718959, 0.000943, 9.24038) walked 258.73899123634
+INSPECT N313-AD885-A soupis 12
+DESK true found 13 at (9.511268, 0.000943, 7.117901) walked 269.787258673019
+DESK false found 13 at (9.511268, 0.000943, 7.117901) walked 269.787258673019
+INSPECT N313-AD885-A evidence_log 13
+DESK true found 14 at (13.31988, 0.000943, 7.522501) walked 273.67396805112
+DESK false found 14 at (13.31988, 0.000943, 7.522501) walked 273.67396805112
+INSPECT N313-AD885-A vraceni 14
+DESK true found 15 at (20.90159, 0.000943, 8.633189) walked 285.634905295472
+DESK false found 15 at (20.90159, 0.000943, 8.633189) walked 285.634905295472
+INSPECT N313-AD885-A trait_A 15
+DESK true found 16 at (20.90009, 0.000943, 8.298189) walked 285.829926395349
+DESK false found 16 at (20.90009, 0.000943, 8.298189) walked 285.829926395349
+INSPECT N313-AD885-A karty_otisk1 16
+DESK true found 17 at (21.4059, 0.000943, 7.692357) walked 287.407370018565
+DESK false found 17 at (21.4059, 0.000943, 7.692357) walked 287.407370018565
+INSPECT N313-AD885-A predani 17
+DESK true found 18 at (8.391689, 0.000943, 4.178994) walked 304.507590109079
+DESK false found 18 at (8.391689, 0.000943, 4.178994) walked 304.507590109079
+INSPECT N313-AD885-A neuplna 18
+DESK true found 19 at (14.47693, 0.000943, 5.06) walked 311.275583417275
+DESK false found 19 at (14.47693, 0.000943, 5.06) walked 311.275583417275
+INSPECT N313-AD885-A karty_otisk2 19
+DESK true found 20 at (6.82, 0.000943, 1.584033) walked 321.98144170619
+DESK false found 20 at (6.82, 0.000943, 1.584033) walked 321.98144170619
+INSPECT N313-AD885-A alibi2 20
+DESK true found 21 at (1.336581, 0.000943, 21.78166) walked 347.238241581512
+DESK false found 21 at (1.336581, 0.000943, 21.78166) walked 347.238241581512
+INSPECT N313-AD885-A ambient_B 21
+DESK true found 21 at (1.336581, 0.000943, 21.78166) walked 347.238241581512
+DESK false found 21 at (1.336581, 0.000943, 21.78166) walked 347.238241581512
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+WARNING: 7 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N313-AD885-A", "mode": "standard", "metres": 389.307360309966, "score": [2, 2], "evidence": ["Sorting frame rota", "Key case · Loading bay", "Tape resealing a registered packet", "Property recovery report", "Medical examiner’s report", "Van run sheet", "Fibres caught on the sack trolley handle", "Key issue register", "Contractors’ sign-out sheet", "Scene photographs, 28 September 1993", "Attendance list", "Evidence log of the first inquiry", "Key return slip", "The hasp of the registered-mail cage", "Fingerprint cards · folder 1", "Out-of-hours key issue · porter’s notebook", "Visitors’ book", "Fingerprint cards · folder 2", "Canteen till roll", "Cord on a bale of spare sacks"]}

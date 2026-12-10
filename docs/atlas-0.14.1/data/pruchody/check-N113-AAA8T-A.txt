@@ -1,0 +1,55 @@
+DESK true found 2 at (9.900937, 0.000827, 6.217408) walked 9.27427421521861
+DESK false found 2 at (9.900937, 0.000827, 6.217408) walked 9.27427421521861
+INSPECT N113-AAA8T-A ambient_D 2
+DESK true found 3 at (15.15446, 0.00094, 6.110834) walked 26.8678968719323
+DESK false found 3 at (15.15446, 0.00094, 6.110834) walked 26.8678968719323
+INSPECT N113-AAA8T-A vypadky 3
+DESK true found 4 at (15.15446, 0.00094, 6.110834) walked 26.8678968719323
+DESK false found 4 at (15.15446, 0.00094, 6.110834) walked 26.8678968719323
+INSPECT N113-AAA8T-A serizeni 4
+DESK true found 5 at (15.15446, 0.00094, 6.110834) walked 26.8678968719323
+DESK false found 5 at (15.15446, 0.00094, 6.110834) walked 26.8678968719323
+INSPECT N113-AAA8T-A trait_E 5
+DESK true found 6 at (14.40016, -0.000012, 3.477503) walked 34.6362813703017
+DESK false found 6 at (14.40016, -0.000012, 3.477503) walked 34.6362813703017
+INSPECT N113-AAA8T-A scene_photos 6
+INSPECT N113-AAA8T-A trait_B 6
+INSPECT N113-AAA8T-A zaznam_mista 7
+DESK true found 8 at (9.186681, -0.000232, -7.011882) walked 79.7123302340915
+DESK false found 8 at (9.186681, -0.000232, -7.011882) walked 79.7123302340915
+INSPECT N113-AAA8T-A ohledani 8
+DESK true found 9 at (9.186681, -0.000232, -7.011882) walked 79.7123302340915
+DESK false found 9 at (9.186681, -0.000232, -7.011882) walked 79.7123302340915
+INSPECT N113-AAA8T-A trait_C 9
+DESK true found 10 at (3.971247, 0.000943, -5.938962) walked 103.415308957832
+DESK false found 10 at (3.971247, 0.000943, -5.938962) walked 103.415308957832
+INSPECT N113-AAA8T-A alibi1 10
+INSPECT N113-AAA8T-A key 10
+DESK true found 11 at (7.082506, 0.000943, -6.305438) walked 147.976318867095
+DESK false found 11 at (7.082506, 0.000943, -6.305438) walked 147.976318867095
+INSPECT N113-AAA8T-A alibi0 11
+DESK true found 12 at (20.46, 0.000211, -0.599935) walked 192.810532305302
+DESK false found 12 at (20.46, 0.000211, -0.599935) walked 192.810532305302
+INSPECT N113-AAA8T-A evidence_log 12
+DESK true found 13 at (13.5158, 0.00093, -6.604971) walked 243.466383901134
+DESK false found 13 at (13.5158, 0.00093, -6.604971) walked 243.466383901134
+INSPECT N113-AAA8T-A predmet 13
+DESK true found 14 at (22.8375, 0.00093, -0.585336) walked 294.3720687526
+DESK false found 14 at (22.8375, 0.00093, -0.585336) walked 294.3720687526
+INSPECT N113-AAA8T-A neuplna 14
+INSPECT N113-AAA8T-A zaznam_recepce 15
+DESK true found 16 at (6.627467, 0.000943, -13.82174) walked 346.737453664893
+DESK false found 16 at (6.627467, 0.000943, -13.82174) walked 346.737453664893
+INSPECT N113-AAA8T-A soupis 16
+DESK true found 17 at (6.292466, 0.000943, -13.85871) walked 346.939837884864
+DESK false found 17 at (6.292466, 0.000943, -13.85871) walked 346.939837884864
+INSPECT N113-AAA8T-A absent 17
+INSPECT N113-AAA8T-A key 17
+DESK true found 18 at (12.3209, 0.000826, 1.480163) walked 368.01886044455
+DESK false found 18 at (12.3209, 0.000826, 1.480163) walked 368.01886044455
+INSPECT N113-AAA8T-A trait_B 18
+DESK true found 18 at (12.3209, 0.000826, 1.480163) walked 368.01886044455
+DESK false found 18 at (12.3209, 0.000826, 1.480163) walked 368.01886044455
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N113-AAA8T-A", "mode": "standard", "metres": 388.801641262711, "score": [3, 3], "evidence": ["Tape on a repaired light switch cover", "Electrical log book", "Porter’s book · clock setting", "An altered entry in the night book", "Scene photographs, 9 December 1995", "Camera tape · Examination room", "Medical examiner’s report", "Fibres caught on the splintered door frame", "Basement patrol log", "Casualty treatment record", "Evidence log of the first inquiry", "Property recovery report", "Visitors’ book", "Camera tape · Corridor A desk", "Attendance list", "Contractors’ sign-out sheet", "A cord tying the bundle of drug cards"]}

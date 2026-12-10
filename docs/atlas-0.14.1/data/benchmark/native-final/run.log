@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+BENCH NVIDIA GeForce RTX 4060 Laptop GPU 4.7.2-stable (official) AMD Ryzen 9 7845HX with Radeon Graphics
+Detaily: vloženo 403, přeskočeno (nevešlo se) 46
+LOADED N113-AAA8T-A 6103.228 ms (1920.0, 1080.0) scale 1.0 High 2
+ROUTE N113-AAA8T-A walked 9.66126155853271 m; opened true closed true scale 1.0
+LOADED N213-AD4CK-A 5510.045 ms (1920.0, 1080.0) scale 1.0 High 2
+ROUTE N213-AD4CK-A walked 9.67864019423723 m; opened true closed true scale 1.0
+LOADED N313-AD885-A 4458.586 ms (1920.0, 1080.0) scale 1.0 High 2
+ROUTE N313-AD885-A walked 7.39577303390251 m; opened true closed true scale 1.0
+LOADED N413-AED43-A 4354.514 ms (1920.0, 1080.0) scale 1.0 High 2
+ROUTE N413-AED43-A walked 9.64392006769776 m; opened true closed true scale 1.0
+BENCH DONE
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

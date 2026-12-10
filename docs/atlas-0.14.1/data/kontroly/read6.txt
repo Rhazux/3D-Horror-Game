@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+NEAR DOOR service_hall open false locked false key  at (14.467, 0.0, 33.0)
+ACTOR AT (9.999557, 0.000853, 36.93649) room Chapel nave
+LAYOUT CRT AND PEOPLE (1280, 720) people 20 longest Thomas Fletcher choices 3
+LAYOUT CRT AND PEOPLE (1920, 1080) people 20 longest Thomas Fletcher choices 3
+LAYOUT CRT AND PEOPLE (2560, 1440) people 20 longest Thomas Fletcher choices 3
+LAYOUT ARCHIVE (1280, 720) entries 1 column (640.0, 291.0) scroll (640.0, 780.0)
+LAYOUT ARCHIVE (1920, 1080) entries 1 column (640.0, 291.0) scroll (640.0, 780.0)
+LAYOUT ARCHIVE (2560, 1440) entries 1 column (640.0, 291.0) scroll (640.0, 780.0)
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED [3, 3]

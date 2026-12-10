@@ -1,0 +1,492 @@
+extends Node
+# Black-box input replay. Answer candidates come exclusively from acquired records.
+var game
+var actor
+var grid := AStarGrid2D.new()
+const STEP := .22
+var gs
+var space:PhysicsDirectSpaceState3D
+var used := {}
+var last_reason := ""
+var walked := 0.0
+var exits
+var code := ""
+var mode := "standard"
+var negative := ""
+
+func _ready():
+	process_mode=Node.PROCESS_MODE_ALWAYS
+	run.call_deferred()
+
+func frames(count:int):
+	for i in count:await get_tree().process_frame
+
+func key(action:String):
+	for down in [true,false]:
+		var ev:=InputEventAction.new()
+		ev.action=action
+		ev.pressed=down
+		get_tree().root.push_input(ev,true)
+		await frames(2)
+
+func button(panel, label:String) -> bool:
+	for b in panel.find_children("*","Button",true,false):
+		if b.is_visible_in_tree() and b.text.trim_prefix("›  ")==label:
+			b.grab_focus()
+			await frames(2)
+			await key("ui_accept")
+			await frames(4)
+			return true
+	return false
+
+func button_prefix(panel, label:String) -> bool:
+	for b in panel.find_children("*","Button",true,false):
+		if b.is_visible_in_tree() and b.text.begins_with(label):
+			b.grab_focus()
+			await frames(2)
+			await key("ui_accept")
+			await frames(4)
+			return true
+	return false
+
+func cell(v:Vector3)->Vector2i:return Vector2i(roundi(v.x/STEP),roundi(v.z/STEP))
+func point(c:Vector2i)->Vector3:return Vector3(c.x*STEP,0,c.y*STEP)
+
+func build_grid():
+	var bounds:Rect2=game.level.room_rects.values()[0]
+	for r:Rect2 in game.level.room_rects.values():bounds=bounds.merge(r)
+	var hall=game.level.public_hall
+	if hall:
+		for row:Array in hall.wing.ROOMS[hall.wing.address]:
+			var r:Array=row[1]
+			for x in [r[0],r[0]+r[2]]:
+				for z in [r[1],r[1]+r[3]]:
+					var g:Vector3=hall.wing.to_global(Vector3(x,0,z))
+					bounds=bounds.expand(Vector2(g.x,g.z))
+	grid.region=Rect2i(Rect2(bounds.position/STEP,bounds.size/STEP).grow(18))
+	grid.cell_size=Vector2.ONE*STEP
+	grid.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	grid.update()
+	var omit:Array[RID]=[actor.get_rid()]
+	for leaf in game.level.doors.values():
+		if not leaf.locked or (leaf.key_item!="" and gs.has_item(leaf.key_item)):
+			if not leaf.is_open:omit.append(leaf._body.get_rid())
+	var shape:=CapsuleShape3D.new()
+	shape.radius=.298
+	shape.height=1.72
+	var sq:=PhysicsShapeQueryParameters3D.new()
+	sq.shape=shape
+	sq.collision_mask=1
+	sq.exclude=omit
+	var ray:=PhysicsRayQueryParameters3D.new()
+	ray.collision_mask=1
+	ray.exclude=omit
+	for z in range(grid.region.position.y,grid.region.end.y):
+		for x in range(grid.region.position.x,grid.region.end.x):
+			var c:=Vector2i(x,z)
+			var pos:=point(c)
+			ray.from=pos+Vector3.UP*.17
+			ray.to=pos-Vector3.UP*.12
+			var floor_hit:=space.intersect_ray(ray)
+			var solid:=floor_hit.is_empty()
+			if not solid:
+				sq.transform.origin=Vector3(pos.x,floor_hit.position.y+.88,pos.z)
+				solid=not space.intersect_shape(sq,1).is_empty()
+			grid.set_point_solid(c,solid)
+
+func trace(a:Vector3,b:Vector3):
+	var q:=PhysicsRayQueryParameters3D.create(a,b,3,[actor.get_rid()])
+	return space.intersect_ray(q).get("collider")
+
+func belongs(n,target)->bool:
+	return n and (n==target or target.is_ancestor_of(n))
+
+func face(v:Vector3):
+	var dir:Vector3=(v-actor.head.global_position).normalized()
+	actor.rotation.y=atan2(-dir.x,-dir.z)
+	actor.head.rotation.x=asin(clampf(dir.y,-1,1))
+	await frames(3)
+
+func walk_to(dest:Vector2i)->bool:
+	var start:=cell(actor.global_position)
+	if not grid.is_in_boundsv(start):return false
+	if grid.is_point_solid(start):
+		var candidate:=start
+		var nearest:=INF
+		for dz in range(-2,3):
+			for dx in range(-2,3):
+				var c:=start+Vector2i(dx,dz)
+				var dist:=point(c).distance_squared_to(actor.position)
+				if grid.is_in_boundsv(c) and not grid.is_point_solid(c) and dist<nearest:
+					nearest=dist
+					candidate=c
+		start=candidate
+	var path:=grid.get_id_path(start,dest)
+	# Near a hinge the capsule can stand between grid cells. Try a short step
+	# onto the adjacent reachable floor; the player still walks it with collision.
+	if path.is_empty():
+		for dz in range(-2,3):
+			for dx in range(-2,3):
+				var alt:=start+Vector2i(dx,dz)
+				if not grid.is_in_boundsv(alt) or grid.is_point_solid(alt):continue
+				if Vector2(point(alt).x-actor.position.x,point(alt).z-actor.position.z).length()>.47:continue
+				path=grid.get_id_path(alt,dest)
+				if not path.is_empty():break
+			if not path.is_empty():break
+	if path.is_empty():
+		last_reason="no path from %s (blocked %s)" % [start,grid.is_point_solid(start)]
+		if not used.has("doors_dumped"):
+			used["doors_dumped"]=true
+			for dn in game.level.doors:
+				var d=game.level.doors[dn]
+				if d.global_position.distance_to(actor.global_position)<6.0:
+					print("NEAR DOOR ",dn," open ",d.is_open," locked ",d.locked," key ",d.key_item," at ",d.global_position)
+			print("ACTOR AT ",actor.global_position," room ",game.level.room_name_at(actor.global_position))
+		return false
+	var old:Vector3=actor.global_position
+	for c in path:
+		var step:=point(c)
+		for tick in 32:
+			var diff:Vector3=step-actor.global_position
+			diff.y=0
+			if diff.length()<.080:break
+			actor.rotation.y=atan2(-diff.x,-diff.z)
+			actor.head.rotation.x=0
+			var node=trace(actor.head.global_position,actor.head.global_position+diff.normalized()*.96)
+			while node and node!=game.level and not node.has_method("handle_pos"):node=node.get_parent()
+			if node and node.has_method("handle_pos") and not node.is_open:
+				Input.action_release("move_forward")
+				await face(node.handle_pos())
+				if actor._focus!=node:
+					last_reason="door focus "+str(node.name)+" saw "+str(actor._focus)
+					return false
+				await key("interact")
+				await frames(124)
+				if not node.is_open:return false
+				grid.set_point_solid(c,false)
+				build_grid()
+				return await walk_to(dest)
+			Input.action_press("move_forward")
+			await get_tree().physics_frame
+			walked+=actor.global_position.distance_to(old)
+			old=actor.global_position
+			if tick==31:
+				var hit=actor.get_last_slide_collision()
+				var item=hit.get_collider() if hit else null
+				last_reason="stuck at %s toward %s hit %s control %s desk %s pause %s get_tree().paused %s exit %s player_ui %s" % [actor.position,step,item.get_path() if item else "-",actor.controls_enabled,game.desk.visible,game.pause.is_open,game.get_tree().paused,game._exit_dialog.visible,game._player_ui.visible]
+				if not used.has(str(c)):
+					print("BLOCK ",last_reason)
+					used[str(c)]=true
+				if c!=cell(actor.position):grid.set_point_solid(c,true)
+				Input.action_release("move_forward")
+				return false
+	Input.action_release("move_forward")
+	await frames(4)
+	return true
+
+func operate(n, aim:Vector3)->bool:
+	var points:Array[Vector2i]=[]
+	var cc:=cell(aim)
+	for dz in range(-8,9):
+		for dx in range(-8,9):
+			var c:=cc+Vector2i(dx,dz)
+			if not grid.is_in_boundsv(c) or grid.is_point_solid(c):continue
+			var eye:=point(c)+Vector3.UP*1.6
+			if eye.distance_to(aim)>2.02 or Vector2(dx,dz).length()*STEP<.52:continue
+			if belongs(trace(eye,aim+(aim-eye).normalized()*.15),n):points.append(c)
+	points.sort_custom(func(a,b):return point(a).distance_squared_to(actor.position)<point(b).distance_squared_to(actor.position))
+	for c in points:
+		if not await walk_to(c):continue
+		await face(aim)
+		if actor._focus!=n:continue
+		await key("interact")
+		await frames(4)
+		# animated actions (brush, swab, flash) finish in real time; wait for them
+		for w in 600:
+			if not is_instance_valid(n) or not n.get("_busy"):break
+			await frames(1)
+		await frames(95)
+		return true
+	print("MISS ",n.name," ",cell(actor.position)," target ",cell(aim)," stances ",points.size()," ",last_reason)
+	return false
+
+func close_panels():
+	for i in 4:
+		if game._player_ui.visible or game.desk.visible:await key("ui_cancel")
+		else:break
+		await frames(14)
+
+func search_floor():
+	var todo:Array=[]
+	for n in game.level.pickup_nodes.values():todo.append([n,n.position+Vector3.UP*.05,"key"])
+	for n in game.level.evidence_nodes.values():
+		if n.kind not in ["terminal","phone","intro"]:todo.append([n,n.position+Vector3.UP*(.50 if n.kind=="seat" else .035),n.evidence_id])
+	var progress:=true
+	while progress and not todo.is_empty():
+		progress=false
+		todo.sort_custom(func(a,b):return a[1].distance_squared_to(actor.position)<b[1].distance_squared_to(actor.position))
+		for pair in todo.duplicate():
+			var n=pair[0]
+			if not is_instance_valid(n) or game.file.has(pair[2]):
+				todo.erase(pair)
+				continue
+			if not await operate(n,pair[1]):continue
+			if is_instance_valid(n) and n.get("kind") in ["sample","print"] and not game.file.has(pair[2]):
+				if not await operate(n,pair[1]):continue
+			await close_panels()
+			if game._seated:
+				await key("interact")
+				await frames(50)
+			if pair[2]=="key":build_grid()
+			print("INSPECT ",code," ",pair[2]," ",game.file.found.size())
+			if pair[2]=="key" or game.file.has(pair[2]):
+				todo.erase(pair)
+				progress=true
+	if not todo.is_empty():print("REMAIN ",todo.map(func(pair):return pair[2]))
+
+func problem(reason:String):
+	if game and game.get("level"):
+		for dn in game.level.doors:
+			var d=game.level.doors[dn]
+			print("DOOR ",dn," open ",d.is_open," locked ",d.locked," key ",d.key_item," has ",gs.has_item(d.key_item) if d.key_item!="" else "-"," at ",d.global_position)
+		print("ITEMS ",gs.inventory," ACTOR ",actor.global_position if actor else "-")
+	print("CASE FAIL ",code," ",mode," ",reason," distance ",walked)
+	get_tree().quit(1)
+
+func run():
+	await frames(3)
+	var isolated:=false
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--data-dir="):isolated=true
+		if a.begins_with("--solve="):code=a.trim_prefix("--solve=")
+		if a=="--night":mode="night"
+		if a.begins_with("--negative="):negative=a.trim_prefix("--negative=")
+	if not isolated or code=="":problem("profile or code");return
+	gs=get_tree().root.get_node("GameState")
+	var session=load("res://scripts/cases/case_session.gd")
+	var gen=load("res://scripts/cases/nc_generator.gd")
+	# Fixture selection only. No access to the case's solution or unrevealed facts.
+	var selected:Dictionary=gen.from_code(code)
+	if selected.has("error") or selected.is_empty():problem("code "+str(selected.get("error","")));return
+	if mode=="night":selected.field_mode=mode
+	session.pending_case=selected
+	get_tree().change_scene_to_file("res://scenes/case_game.tscn")
+	for i in 2000:
+		await get_tree().process_frame
+		game=get_tree().current_scene
+		if game and game.get("_ready_done") and game._intro.visible and not game._intro._locked:break
+	if not await button(game._intro,tr("brief.take")):problem("intro");return
+	await frames(45)
+	actor=game.player
+	game.desk.visibility_changed.connect(func(): print("DESK ", game.desk.visible, " found ", game.file.found.size(), " at ", actor.position, " walked ", walked))
+	if game.file.c.pavilion=="prijem":
+		if game.level.get_script()!=load("res://scripts/cases/original_case_hospital.gd"):problem("wrong hospital scene");return
+	elif not is_instance_valid(game.level.public_hall) or game.level.public_hall.wing.address!=game.file.c.pavilion:
+		problem("missing address or wrong public hall")
+		return
+	space=game.get_world_3d().direct_space_state
+	build_grid()
+	if "--door-test" in OS.get_cmdline_user_args():
+		await check_doors(session)
+		return
+	await search_floor()
+	var f=game.file
+	await key("journal")
+	await frames(24)
+	if not game.desk.visible:problem("portable field computer");return
+	var navigation: Control = game.desk._crt_tabs if game.desk.mode == "terminal" else game.desk._tabbar
+	if not await button(navigation,tr("report.lab")):problem("portable Laboratory");return
+	for e in f.display_evidence():
+		if e.kind not in ["sample","print"]:continue
+		if game.desk._trace!=e.id and not await button(game.desk,str(e.code)):problem("trace selection");return
+		if not f.processed.has(e.id) and not await button(game.desk,tr("journal.process")):problem("trace processing");return
+	# Characteristics: open each trace in Evidence and compare it with the Field Guide
+	# reference through the page buttons. Selecting the card is a technical assist.
+	if game.desk.mode=="terminal":
+		game.desk.mode="journal"
+		game.desk._redraw()
+		await frames(4)
+	if not await button_prefix(game.desk._tabbar,tr("journal.tab.dukazy")):problem("evidence tab "+game.desk.mode+" "+str(game.desk._tabbar.get_children().map(func(b):return b.text)));return
+	for e in f.display_evidence():
+		if str(e.get("trait",""))=="" or f.recognised(e.id):continue
+		game.desk._sel=e.id
+		game.desk._opened=true
+		game.desk._redraw()
+		await frames(4)
+		if e.get("method","")=="turn" and not await button(game.desk,tr("journal.hand")):problem("turn "+e.id);return
+		if not await button(game.desk,"Compare with the Field Guide reference"):problem("recognise "+e.id);return
+		if not f.recognised(e.id):problem("not recognised "+e.id);return
+		if not e.get("ambient",false) and not await button(game.desk,"Use in profile filter"):problem("filter "+e.id);return
+	print("FILTER ",code," ",f.filter_codes()," matching ",f.c.persons.filter(func(p):return f.matches_filter(p.id)).map(func(p):return p.name))
+	if not await button(game.desk._tabbar,tr("report.lab")):problem("portable Laboratory again");return
+	var known:Array=f.known_for_solver()
+	var options:Array=f.gen().solve(f.c,known)
+	if options.is_empty():problem("inconsistent evidence");return
+	var answers:Dictionary={}
+	for k:String in f.dims():
+		if k=="sync":continue
+		var ix:int=["who","item","place","window"].find(k)
+		if ix<0:problem("unknown question");return
+		for h:Array in options:
+			if answers.has(k) and answers[k]!=h[ix]:problem("ambiguous "+k);return
+			answers[k]=h[ix]
+	if not await button(game.desk,tr("report.report")):problem("report tab");return
+	for i in f.dims().size():
+		var menus=game.desk._crt_body.find_children("*","OptionButton",true,false)
+		var k:String=f.dims()[i]
+		var ob:OptionButton=menus[i]
+		var idx:=-1
+		if k=="sync":
+			var cam=null
+			var rec=null
+			var unique:=false
+			for e in known:
+				for fact in e.facts:
+					if fact.t=="cam":cam=fact.flicker
+					if fact.t=="sync":rec=fact.flicker
+					if fact.t=="flicker_unique":unique=true
+			if cam==null or rec==null or not unique:problem("clock evidence");return
+			var off:int=int(cam)-int(rec)
+			for j in ob.item_count:
+				var label:=ob.get_item_text(j).to_lower()
+				if label.contains("%d min %02d s" % [absi(off)/60,absi(off)%60]) and label.contains("ahead" if off>0 else "behind"):idx=j
+		else:
+			for j in ob.item_count:
+				if str(ob.get_item_metadata(j))==str(answers[k]):idx=j
+		if negative=="empty":continue
+		if negative=="wrong" and k=="who":idx=1+idx%(ob.item_count-1)
+		if idx<1:problem("missing answer "+k);return
+		var expected:=str(ob.get_item_metadata(idx))
+		ob.grab_focus()
+		await key("ui_accept")
+		var popup:=ob.get_popup()
+		if not popup.visible:ob.show_popup()
+		await frames(3)
+		popup.set_focused_item(idx)
+		# Commit the selected visible row through the OptionButton's normal selection signal.
+		ob.select(idx)
+		ob.item_selected.emit(idx)
+		popup.hide()
+		await frames(4)
+		if str(f.draft.get(k,""))!=expected:problem("dropdown "+k);return
+	if "--layout" in OS.get_cmdline_user_args() and not await geometry_check(false):problem("large text or CRT geometry");return
+	for e in f.display_evidence():
+		if negative in ["empty","weak"]:break
+		if not await button(game.desk,"[ ] "+str(e.title)):problem("attachment "+e.id);return
+	await close_panels()
+	for n in game.level.get_children():
+		if n.get_script()==load("res://scripts/cases/case_exit.gd"):exits=n;break
+	if exits==null or not await operate(exits,exits.position):problem("exit");return
+	if not await button(game._exit_dialog,tr("exit.ask")) or not await button(game._exit_dialog,tr("exit.yes")):problem("submission");return
+	var result:Dictionary=game.report.get("submitted",{})
+	if result.is_empty():problem("missing result");return
+	if negative!="":
+		var who:Dictionary=result.dims.filter(func(row):return row.key=="who")[0]
+		var expected_state={"empty":f.ST_EMPTY,"wrong":f.ST_WRONG,"weak":f.ST_WEAK}
+		if who.state!=expected_state[negative]:problem("negative state "+who.state);return
+	elif result.ok!=result.of:problem("unsupported submission "+str(result.dims.map(func(row):return [row.key,row.state]))+" acquired "+str(f.found));return
+	var report={"code":code,"mode":mode,"metres":walked,"evidence":f.display_evidence().map(func(e):return e.title),"dimensions":result.dims,"score":[result.ok,result.of],"run_id":f.run_id}
+	if not await button(game._result,tr("result.menu")):problem("office return");return
+	for i in 1200:
+		await get_tree().process_frame
+		if get_tree().current_scene and get_tree().current_scene.get("world"):break
+	await key("ui_cancel")
+	if not await button(get_tree().current_scene.page,tr("menu.archive")):problem("archive");return
+	if "--layout" in OS.get_cmdline_user_args() and not await geometry_check(true):problem("archive geometry");return
+	if session.archive()[0].run_id!=report.run_id or not await button(get_tree().current_scene.page,tr("archive.result")):problem("archived result");return
+	print("SOLVED " if negative=="" else "NEGATIVE "+negative+" ",JSON.stringify(report))
+	gs.quit_game()
+
+func door_landing(leaf:Node3D,landing:Vector3)->bool:
+	var side:=signf(leaf.to_local(landing).z)
+	for depth in [1.32,1.10,1.53,.92]:
+		for offset in [0,.23,-.23,.41,-.41]:
+			var pos:=leaf.to_global(Vector3(.55+float(offset),0,side*float(depth)))
+			if await walk_to(cell(pos)) and signf(leaf.to_local(actor.position).z)==side:return true
+	return false
+
+func check_doors(session):
+	var leaves:Dictionary=game.level.doors if game.file.c.pavilion=="prijem" else game.level.public_hall.wing.passage_doors
+	var pairs:=0
+	for id:String in leaves:
+		var leaf:Node3D=leaves[id]
+		if leaf.locked:
+			if id!="stairs":problem("unexpected locked door "+id);return
+			continue
+		var left:Vector3=leaf.to_global(Vector3(.55,0,1.28))
+		var right:Vector3=leaf.to_global(Vector3(.55,0,-1.28))
+		if left.distance_to(actor.position)>right.distance_to(actor.position):
+			var swap:=left
+			left=right
+			right=swap
+		if not await door_landing(leaf,left):problem("approach "+id);return
+		if leaf.is_open:
+			if not await operate(leaf,leaf.handle_pos()):problem("initial close "+id);return
+			build_grid()
+		if not await operate(leaf,leaf.handle_pos()) or not leaf.is_open:problem("first open "+id);return
+		build_grid()
+		if not await door_landing(leaf,right):problem("cross "+id);return
+		if not await operate(leaf,leaf.handle_pos()) or leaf.is_open:problem("far close "+id);return
+		build_grid()
+		if not await operate(leaf,leaf.handle_pos()) or not leaf.is_open:problem("far open "+id);return
+		build_grid()
+		if not await door_landing(leaf,left):problem("return "+id);return
+		if pairs%2==0:
+			if not await operate(leaf,leaf.handle_pos()) or leaf.is_open:problem("near close "+id);return
+			build_grid()
+		pairs+=1
+		print("DOOR BOTH SIDES ",id)
+	var states:Dictionary={}
+	for id:String in leaves:states[id]=[leaves[id].is_open,leaves[id].swing]
+	await frames(1320)
+	var disk=load("res://scripts/cases/case_file.gd")
+	var save:Dictionary=disk.load_save()
+	if save.is_empty():problem("autosave");return
+	session.pending_save=save
+	get_tree().change_scene_to_file("res://scenes/case_game.tscn")
+	for i in 2000:
+		await get_tree().process_frame
+		game=get_tree().current_scene
+		if game and game.get("_ready_done"):break
+	for id:String in states:
+		var restored=game.level.doors[id]
+		if restored.is_open!=states[id][0] or (restored.is_open and not is_equal_approx(restored.swing,states[id][1])):problem("resume "+id);return
+	print("DOORS AND SAVE PASS ",code," ",states)
+	gs.quit_game()
+
+func geometry_check(office:bool)->bool:
+	var gs_state=get_tree().root.get_node("GameState")
+	gs_state.text_large=true
+	for resolution in [Vector2i(1280,720),Vector2i(1920,1080),Vector2i(2560,1440)]:
+		get_tree().root.size=resolution
+		await frames(9)
+		if office:
+			var page=get_tree().current_scene.page
+			page.show_archive()
+			await frames(8)
+			var sc:ScrollContainer=page._left.get_parent()
+			if sc.get_global_rect().end.x>page._right.get_global_rect().position.x:return false
+			if page._left.size.x>sc.size.x+1:return false
+			print("LAYOUT ARCHIVE ",resolution," entries ",load("res://scripts/cases/case_session.gd").archive().size()," column ",page._left.size," scroll ",sc.size)
+		else:
+			game.desk.open_desk("journal")
+			game.desk._tab="podezreli"
+			game.desk._redraw()
+			await frames(5)
+			var longest:Dictionary=game.file.c.persons[0]
+			for person:Dictionary in game.file.c.persons:
+				if str(person.name).length()>str(longest.name).length():longest=person
+			var row:Button=game.desk._people_controls[longest.id]
+			row.grab_focus()
+			await key("ui_accept")
+			await frames(4)
+			if game.desk._person!=longest.id:return false
+			game.desk.open_desk("protocol")
+			await frames(8)
+			var container:ScrollContainer=game.desk._crt_body.get_parent()
+			for menu:OptionButton in game.desk._crt_body.find_children("*","OptionButton",true,false):
+				var r:=menu.get_global_rect()
+				var viewport:=container.get_global_rect()
+				if r.position.x<viewport.position.x-1 or r.end.x>viewport.end.x+1:return false
+			print("LAYOUT CRT AND PEOPLE ",resolution," people ",game.file.c.persons.size()," longest ",longest.name," choices ",game.desk._crt_body.find_children("*","OptionButton",true,false).size())
+	return true

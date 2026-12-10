@@ -9,6 +9,15 @@ aliases: [Changelog, Historie verzí]
 
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
+
+## 2026-12-10 · 0.14.1-dev · návrat do budov
+
+- Z ověřeného předání Opuse vznikla větev `development/astra-0.14.1`. Starší export a historii lze stále otevřít. Zdroje současné hry jsou na `22e21f7`. [Windows a stav](stav-0-14-1.md).
+- Zavřená křídla B se po obnovení chybně otevírala. Záznam výslovného zavření má proto přednost před výchozím průchodem. Opraveno dosednutí u operačního traktu, vstupu, předsíně kaple a skříňky. U lomených oken se sklo i déšť řídí tvarem ostění.
+- Po vyhrazení prostoru pro stopy se doplňují místní pracoviště. V obraze z rampy byla odhalena venkovní plocha uvnitř budovy. Její výchozí poloha se nyní řídí skutečným obvodem. Starší pokus byl nahrazen novým balíkem a znovu se pořídily pohledy i měření.
+- Opraven návrat fokusu z odjezdu, přechod při ukončování rozehraného případu, ozvěna, dopad a poloha předmětu. Ovladač přejímky už nevolá zrušený průchod Night Shift a vyhodnocuje současné řádky osob.
+- [Přejímka](../technika/prejimka-v0-14-1.md) dokumentuje 16 současných průchodů, pět doplňkových a kontrolu starého příznaku. [Atlas](../../docs/atlas-0.14.1/README.md) obsahuje i neupravené diagnostické pohledy. [Výkon](../../docs/atlas-0.14.1/VYKON.md) uvádí časy jednotlivých snímků i omezení porovnání.
+
 ## 2026-12-09 · 0.14.0-dev: výjezdový rozkaz, Continue Case, jedna temná atmosféra
 
 - **Výjezdový rozkaz** na pravé tabuli služebny: okrová složka se dvěma listy, čtyři velké barevné karty obtížnosti (zelená, modrá, okrová, tmavě červená), vybraná karta má barevný okraj, tónované pozadí a text „✓ SELECTED“, fokus klávesnice je samostatný tmavý rámeček. Detail vpravo popisuje pravidla generátoru v3 (lidé, čas, místo, postup, vedení, výbava) bez spoilerů a bez slibů délky. Souhrn před odjezdem, přepínače *Subtitles* a *Large text*, jediný *Depart* (dvojklik nezaloží dva spisy).

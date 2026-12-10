@@ -1,0 +1,27 @@
+﻿Map,Action,Frames,Median ms,P95 ms,Max ms
+nemocnice,walk,886,9.43,10.76,13.369
+nemocnice,use,114,9.94,10.36,22.27
+nemocnice,reading,81,10.01,10.28,10.659
+nemocnice,torch,64,9.52,10.28,11.027
+nemocnice,storm,102,10.37,11.11,11.229
+nemocnice,journal,92,10.74,11.11,17.114
+kino,walk,1702,8.21,9.44,109.257
+kino,door,174,8.32,8.85,9.976
+kino,use,103,9.06,9.41,25.141
+kino,reading,81,8.98,9.29,9.885
+kino,torch,64,8.41,9.24,9.626
+kino,storm,102,8.7,9.28,10.001
+kino,journal,92,9.11,12.77,15.81
+tridirna,walk,1380,8.31,9.8,98.108
+tridirna,door,183,7.93,8.52,9.878
+tridirna,use,103,7.93,10.73,24.638
+tridirna,reading,81,7.95,8.24,8.488
+tridirna,torch,64,7.2,7.93,8.721
+tridirna,storm,102,7.63,8.02,8.22
+tridirna,journal,92,7.94,8.26,15.903
+kaple,walk,1788,8.96,10.08,12.598
+kaple,use,103,9.6,9.79,24.785
+kaple,reading,81,9.58,9.82,11.853
+kaple,torch,64,9.07,9.79,10.085
+kaple,storm,102,10.14,10.74,11.186
+kaple,journal,92,10.63,11.11,17.187

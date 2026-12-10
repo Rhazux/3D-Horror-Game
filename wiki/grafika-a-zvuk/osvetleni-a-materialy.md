@@ -7,6 +7,12 @@ aliases: [Světla, Mats]
 
 # Osvětlení a materiály
 
+## 0.14.1-dev · orientace podle povrchu
+
+Materiály odlišují dřevo lavic a varhan, čalounění a reliéf kina, plech třídicího vybavení, pytlovinu, karton a světlé zdravotnické plochy. Okna kaple mají samostatně triangulované tabule s UV pro stékání vody. [Srovnání stejných kamer](../../docs/atlas-0.14.1/README.md) odděluje diagnostické světlo od herní scény. [Reference a použité licence](reference-0-14-1.md) evidují studijní zdroje zvlášť od prostředků distribuovaných ve hře.
+
+## Starší stav
+
 ## Světla
 
 - **Zářivky** (`scripts/level/ceiling_light.gd`): stropní svítidla s OmniLight3D, některá nesvítí, jedna může blikat. Stíny jen u vybraných světel, útlum stínů od 13 m.

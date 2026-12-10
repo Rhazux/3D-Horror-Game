@@ -22,4 +22,4 @@ graphify path "src/project.godot" "src/scripts/cases/field_dispatch_board.gd" --
 
 Po změně připrav zdrojové soubory, galerii a zápisy do Git indexu. Příkaz `python tools/graphify/refresh.py` z nich vytvoří nový graf pomocí místního Graphify. Podporované formáty zpracuje vlastní extraktor Graphify, další vrstva doplní vazby Godotu a soupis všech verzovaných souborů včetně médií. Vygenerovaný graf přidej do stejného commitu. Pro instalaci na dalším počítači slouží `uv tool install --python 3.12 graphifyy==0.9.129`.
 
-[Datový soubor grafu](../../graphify-out/graph.json) · [Vývojový deník](../vyvoj/denik-vyvoje.md) · [Galerie](../../docs/atlas-0.13.5/README.md)
+[Datový soubor grafu](../../graphify-out/graph.json) · [Vývojový deník](../vyvoj/denik-vyvoje.md) · [Galerie 0.14.1](../../docs/atlas-0.14.1/README.md)

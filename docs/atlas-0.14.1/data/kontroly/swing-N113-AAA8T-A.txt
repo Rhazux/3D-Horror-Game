@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Detaily: vloženo 403, přeskočeno (nevešlo se) 46
+NEAR DOOR nurse open true locked false key key at (7.5, 0.0, -1.548)
+NEAR DOOR exam open true locked false key  at (10.452, 0.0, -5.0)
+ACTOR AT (11.03957, 0.000827, -3.873772) room Nurses’ station
+Detaily: vloženo 403, přeskočeno (nevešlo se) 46
+DOORS AND SAVE PASS N113-AAA8T-A { "r104": [false, -90.0], "nurse": [true, 90.0], "exam": [false, 90.0], "r103": [true, -90.0], "staff": [false, -90.0], "janitor": [true, 90.0], "office": [false, 90.0], "stairs": [false, 0.0], "records": [true, 90.0], "tech": [true, 90.0], "storage": [true, -90.0], "morgue": [true, -90.0], "or_l": [true, 90.0], "or_r": [false, -90.0], "b_left": [true, 90.0], "b_right": [false, -90.0] }
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

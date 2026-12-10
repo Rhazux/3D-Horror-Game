@@ -1,0 +1,64 @@
+DESK true found 2 at (6.439154, 0.000857, -3.896091) walked 33.6881213779707
+DESK false found 2 at (6.439154, 0.000857, -3.896091) walked 33.6881213779707
+INSPECT N223-AAG6R-A alibi0 2
+MISS Stopa_serizeni (29, -18) target (39, 10) stances 78 no path from (29, -18) (blocked false)
+MISS Stopa_vypadky (29, -18) target (63, 4) stances 99 no path from (29, -18) (blocked false)
+MISS Stopa_ambient_C (29, -18) target (73, 7) stances 51 no path from (29, -18) (blocked false)
+DESK true found 3 at (4.40817, 0.000943, 8.507449) walked 51.0228656254621
+DESK false found 3 at (4.40817, 0.000943, 8.507449) walked 51.0228656254621
+INSPECT N223-AAG6R-A soupis 3
+MISS Stopa_evidence_log (20, 39) target (71, 26) stances 92 no path from (20, 39) (blocked false)
+MISS Stopa_ohledani (20, 39) target (120, 4) stances 73 no path from (20, 39) (blocked false)
+MISS Stopa_predmet (20, 39) target (114, 10) stances 92 no path from (20, 39) (blocked false)
+INSPECT N223-AAG6R-A zaznam_mista 4
+DESK true found 5 at (16.0901, 0.000943, 8.942878) walked 79.7277715815726
+DESK false found 5 at (16.0901, 0.000943, 8.942878) walked 79.7277715815726
+INSPECT N223-AAG6R-A trait_A 5
+DESK true found 6 at (17.51762, 0.000943, 9.127538) walked 89.9875480875635
+DESK false found 6 at (17.51762, 0.000943, 9.127538) walked 89.9875480875635
+INSPECT N223-AAG6R-A absent 6
+DESK true found 7 at (20.31275, 0.000943, 8.910517) walked 93.3309495535941
+DESK false found 7 at (20.31275, 0.000943, 8.910517) walked 93.3309495535941
+INSPECT N223-AAG6R-A alibi2 7
+INSPECT N223-AAG6R-A key 7
+INSPECT N223-AAG6R-A key 7
+INSPECT N223-AAG6R-A zaznam_recepce 8
+DESK true found 9 at (4.180001, 0.000943, 16.67786) walked 132.180619814026
+DESK false found 9 at (4.180001, 0.000943, 16.67786) walked 132.180619814026
+INSPECT N223-AAG6R-A trait_E 9
+DESK true found 10 at (2.032703, 0.000826, 18.04) walked 135.821869665117
+DESK false found 10 at (2.032703, 0.000826, 18.04) walked 135.821869665117
+INSPECT N223-AAG6R-A alibi1 10
+DESK true found 11 at (17.31249, 0.00094, 16.09587) walked 161.086466909583
+DESK false found 11 at (17.31249, 0.00094, 16.09587) walked 161.086466909583
+INSPECT N223-AAG6R-A scene_photos 11
+INSPECT N223-AAG6R-A trait_B 11
+DESK true found 12 at (31.13436, 0.00094, 10.91751) walked 177.997140105472
+DESK false found 12 at (31.13436, 0.00094, 10.91751) walked 177.997140105472
+INSPECT N223-AAG6R-A neuplna 12
+DESK true found 13 at (24.4973, 0.00094, 12.6225) walked 186.429391724399
+DESK false found 13 at (24.4973, 0.00094, 12.6225) walked 186.429391724399
+INSPECT N223-AAG6R-A trait_B 13
+DESK true found 14 at (25.16816, 0.00094, 3.875142) walked 200.841290617238
+DESK false found 14 at (25.16816, 0.00094, 3.875142) walked 200.841290617238
+INSPECT N223-AAG6R-A predmet 14
+DESK true found 15 at (25.74, 0.00094, 2.245771) walked 203.217545598796
+DESK false found 15 at (25.74, 0.00094, 2.245771) walked 203.217545598796
+INSPECT N223-AAG6R-A ohledani 15
+DESK true found 16 at (16.0717, 0.00094, 4.025698) walked 241.186080479521
+DESK false found 16 at (16.0717, 0.00094, 4.025698) walked 241.186080479521
+INSPECT N223-AAG6R-A evidence_log 16
+DESK true found 17 at (15.62533, 0.00094, 3.198376) walked 242.677495304721
+DESK false found 17 at (15.62533, 0.00094, 3.198376) walked 242.677495304721
+INSPECT N223-AAG6R-A ambient_C 17
+DESK true found 18 at (14.73883, 0.00094, 2.452902) walked 244.528560490573
+DESK false found 18 at (14.73883, 0.00094, 2.452902) walked 244.528560490573
+INSPECT N223-AAG6R-A vypadky 18
+DESK true found 19 at (10.17714, 0.00094, 2.42) walked 248.875194845481
+DESK false found 19 at (10.17714, 0.00094, 2.42) walked 248.875194845481
+INSPECT N223-AAG6R-A serizeni 19
+DESK true found 19 at (10.17714, 0.00094, 2.42) walked 248.875194845481
+DESK false found 19 at (10.17714, 0.00094, 2.42) walked 248.875194845481
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N223-AAG6R-A", "mode": "night", "metres": 314.568921986069, "score": [3, 3], "evidence": ["Café till roll", "Attendance list", "Camera tape · Auditorium", "The lock of the projection-booth door", "Contractors’ sign-out sheet", "Fire watch log", "Camera tape · Box office desk", "An altered entry in the booth log", "Staff meeting minutes", "Scene photographs, 14 October 1996", "Visitors’ book", "A cord tying a bundle of letters", "Property recovery report", "Medical examiner’s report", "Evidence log of the first inquiry", "Fibres on the cloakroom rail", "Electrical log book", "Porter’s book · clock setting"]}

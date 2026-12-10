@@ -7,6 +7,14 @@ aliases: [Struktura kódu]
 
 # Architektura kódu
 
+## 0.14.1-dev · vybavení a životnost scény
+
+Původní nemocnici obsluhuje original_case_hospital.gd. Při obnově stavu se musí rozlišit chybějící hodnota od uloženého false. Prostředí se staví kolem průchodů, dveří a potřebných stop. [Period stations](../../src/scripts/cases/period_stations.gd) používá pro doplňky volné místo po zohlednění obsluhy. Vybavení bez bezpečné polohy lze vynechat. Identitu spisu ani stav důkazů nemění.
+
+Statické části se sdružují po místnostech a úsecích haly, aby šly skrýt nezávisle. Pohyblivá křídla, předměty a fyzika zůstávají samostatné. Cache materiálů nemá přežívat mapu. Před odloženým otevřením úvodu se ověřuje životnost scény. [Testovací postup](prejimka-v0-14-1.md) zahrnuje i návrat během aktivního případu.
+
+## Původní přehled
+
 Projekt Godotu je v `src/` (Godot 4.7.2, GDScript, renderer Forward+).
 
 ```mermaid

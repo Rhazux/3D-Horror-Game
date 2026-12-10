@@ -1,0 +1,62 @@
+DESK true found 2 at (15.4919, 0.000934, 7.286936) walked 18.1049601012928
+DESK false found 2 at (15.4919, 0.000934, 7.286936) walked 18.1049601012928
+INSPECT N113-AAG6L-A desk_log 2
+DESK true found 3 at (2.640604, 0.00094, 3.139289) walked 52.464274429105
+DESK false found 3 at (2.640604, 0.00094, 3.139289) walked 52.464274429105
+INSPECT N113-AAG6L-A alibi1 3
+DESK true found 4 at (15.1514, 0.000934, 5.231935) walked 87.4567001626892
+DESK false found 4 at (15.1514, 0.000934, 5.231935) walked 87.4567001626892
+INSPECT N113-AAG6L-A evidence_log 4
+DESK true found 5 at (13.43959, 0.00094, 3.592063) walked 125.340673081704
+DESK false found 5 at (13.43959, 0.00094, 3.592063) walked 125.340673081704
+INSPECT N113-AAG6L-A trait_A 5
+DESK true found 6 at (13.43959, 0.00094, 3.592063) walked 125.340673081704
+DESK false found 6 at (13.43959, 0.00094, 3.592063) walked 125.340673081704
+INSPECT N113-AAG6L-A pohled 6
+DESK true found 7 at (13.43959, 0.00094, 3.592063) walked 125.340673081704
+DESK false found 7 at (13.43959, 0.00094, 3.592063) walked 125.340673081704
+INSPECT N113-AAG6L-A svedek 7
+DESK true found 8 at (13.43959, 0.00094, 3.592063) walked 125.340673081704
+DESK false found 8 at (13.43959, 0.00094, 3.592063) walked 125.340673081704
+INSPECT N113-AAG6L-A alibi2 8
+DESK true found 9 at (18.04098, 0.000943, 6.194762) walked 161.311480697037
+DESK false found 9 at (18.04098, 0.000943, 6.194762) walked 161.311480697037
+INSPECT N113-AAG6L-A alibi_svedek 9
+DESK true found 10 at (7.082506, 0.000943, -6.106986) walked 192.469395140801
+DESK false found 10 at (7.082506, 0.000943, -6.106986) walked 192.469395140801
+INSPECT N113-AAG6L-A alibi0 10
+INSPECT N113-AAG6L-A trait_B 10
+DESK true found 11 at (20.46, 0.000943, -0.599935) walked 263.332553679389
+DESK false found 11 at (20.46, 0.000943, -0.599935) walked 263.332553679389
+INSPECT N113-AAG6L-A neuplna 11
+DESK true found 12 at (6.159999, 0.000943, -7.41874) walked 310.212095309664
+DESK false found 12 at (6.159999, 0.000943, -7.41874) walked 310.212095309664
+INSPECT N113-AAG6L-A scene_photos 12
+DESK true found 13 at (12.09924, 0.000683, -7.644973) walked 327.304482334908
+DESK false found 13 at (12.09924, 0.000683, -7.644973) walked 327.304482334908
+INSPECT N113-AAG6L-A ohledani 13
+DESK true found 14 at (6.985368, 0.000915, -9.020631) walked 349.069633242671
+DESK false found 14 at (6.985368, 0.000915, -9.020631) walked 349.069633242671
+INSPECT N113-AAG6L-A soupis 14
+DESK true found 15 at (6.825367, 0.000915, -9.020032) walked 349.159640961323
+DESK false found 15 at (6.825367, 0.000915, -9.020032) walked 349.159640961323
+INSPECT N113-AAG6L-A absent 15
+INSPECT N113-AAG6L-A key 15
+DESK true found 16 at (7.900114, 0.000943, -9.017154) walked 374.733733853031
+DESK false found 16 at (7.900114, 0.000943, -9.017154) walked 374.733733853031
+INSPECT N113-AAG6L-A predmet 16
+DESK true found 17 at (22.29776, 0.000934, -0.044582) walked 427.659740829487
+DESK false found 17 at (22.29776, 0.000934, -0.044582) walked 427.659740829487
+INSPECT N113-AAG6L-A ambient_C 17
+DESK true found 18 at (9.651287, 0.000208, -9.239854) walked 480.729603588577
+DESK false found 18 at (9.651287, 0.000208, -9.239854) walked 480.729603588577
+INSPECT N113-AAG6L-A trait_F 18
+INSPECT N113-AAG6L-A key 18
+DESK true found 19 at (11.22, 0.000208, -8.549608) walked 488.13879609777
+DESK false found 19 at (11.22, 0.000208, -8.549608) walked 488.13879609777
+INSPECT N113-AAG6L-A trait_B 19
+DESK true found 19 at (11.22, 0.000208, -8.549608) walked 488.13879609777
+DESK false found 19 at (11.22, 0.000208, -8.549608) walked 488.13879609777
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N113-AAG6L-A", "mode": "night", "metres": 513.180753465505, "score": [2, 2], "evidence": ["Corridor A desk log", "Pharmacy stock-take sheet", "Evidence log of the first inquiry", "The latch of the drug cabinet", "Corridor plan with the sightline", "Statement of Bernard Croft", "Works department job sheet", "Medical records work sheet", "Casualty treatment record", "Visitors’ book", "Scene photographs, 17 March 1997", "Medical examiner’s report", "Attendance list", "Contractors’ sign-out sheet", "Property recovery report", "Fibres on a coat hook in the staff room", "A clipped corner on the handover sheet", "A cord tying the bundle of drug cards"]}

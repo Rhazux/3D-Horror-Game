@@ -1,0 +1,82 @@
+DESK true found 2 at (10.07749, 0.000827, 36.87969) walked 27.7239826382138
+DESK false found 2 at (10.07749, 0.000827, 36.87969) walked 27.7239826382138
+INSPECT N343-AAG6X-A alibi1 2
+DESK true found 3 at (10.11883, 0.000827, 26.6505) walked 44.4823761610314
+DESK false found 3 at (10.11883, 0.000827, 26.6505) walked 44.4823761610314
+INSPECT N343-AAG6X-A ambient_E 3
+DESK true found 4 at (13.51947, 0.000827, 23.58529) walked 50.7733856212581
+DESK false found 4 at (13.51947, 0.000827, 23.58529) walked 50.7733856212581
+INSPECT N343-AAG6X-A soupis 4
+INSPECT N343-AAG6X-A key 4
+DESK true found 5 at (16.91001, 0.00094, 23.53971) walked 59.9791090088256
+DESK false found 5 at (16.91001, 0.00094, 23.53971) walked 59.9791090088256
+INSPECT N343-AAG6X-A ohledani 5
+DESK true found 6 at (16.08662, 0.00094, 23.61925) walked 69.8255468266725
+DESK false found 6 at (16.08662, 0.00094, 23.61925) walked 69.8255468266725
+INSPECT N343-AAG6X-A karty_otisk1 6
+DESK true found 7 at (7.547503, 0.00094, 23.80952) walked 85.4885968629096
+DESK false found 7 at (7.547503, 0.00094, 23.80952) walked 85.4885968629096
+INSPECT N343-AAG6X-A vydejka_klic 7
+DESK true found 8 at (22.18838, 0.000201, 22.44101) walked 108.111994537394
+DESK false found 8 at (22.18838, 0.000201, 22.44101) walked 108.111994537394
+INSPECT N343-AAG6X-A rozpis 8
+DESK true found 9 at (8.023233, 0.000853, 20.92368) walked 125.057266856813
+DESK false found 9 at (8.023233, 0.000853, 20.92368) walked 125.057266856813
+INSPECT N343-AAG6X-A alibi2 9
+DESK true found 10 at (17.53177, 0.000937, 19.63392) walked 138.871814418038
+DESK false found 10 at (17.53177, 0.000937, 19.63392) walked 138.871814418038
+INSPECT N343-AAG6X-A predmet 10
+DESK true found 11 at (2.107443, 0.000942, 22.09106) walked 159.752875378334
+DESK false found 11 at (2.107443, 0.000942, 22.09106) walked 159.752875378334
+INSPECT N343-AAG6X-A alibi0 11
+DESK true found 12 at (8.516016, 0.000854, 20.44792) walked 166.443067974855
+DESK false found 12 at (8.516016, 0.000854, 20.44792) walked 166.443067974855
+INSPECT N343-AAG6X-A neuplna 12
+INSPECT N343-AAG6X-A trait_B 12
+DESK true found 13 at (21.13363, 0.000943, 17.61136) walked 190.669930499025
+DESK false found 13 at (21.13363, 0.000943, 17.61136) walked 190.669930499025
+INSPECT N343-AAG6X-A pouzdro 13
+DESK true found 14 at (2.197483, 0.000943, 18.0453) walked 216.231257338222
+DESK false found 14 at (2.197483, 0.000943, 18.0453) walked 216.231257338222
+INSPECT N343-AAG6X-A skupina0 14
+DESK true found 15 at (16.90245, 0.000943, 11.43995) walked 242.473236715567
+DESK false found 15 at (16.90245, 0.000943, 11.43995) walked 242.473236715567
+INSPECT N343-AAG6X-A evidence_log 15
+DESK true found 16 at (16.06092, 0.000943, 11.28928) walked 247.612698275276
+DESK false found 16 at (16.06092, 0.000943, 11.28928) walked 247.612698275276
+INSPECT N343-AAG6X-A scene_photos 16
+INSPECT N343-AAG6X-A trait_C 16
+DESK true found 17 at (20.45841, 0.000943, 8.775928) walked 280.061880454734
+DESK false found 17 at (20.45841, 0.000943, 8.775928) walked 280.061880454734
+INSPECT N343-AAG6X-A vraceni 17
+DESK true found 18 at (11.4302, -0.00001, 8.740004) walked 294.788932283984
+DESK false found 18 at (11.4302, -0.00001, 8.740004) walked 294.788932283984
+INSPECT N343-AAG6X-A hovor_obeti 18
+MISS Stopa_predani (52, 40) target (67, 34) stances 82 no path from (52, 40) (blocked false)
+INSPECT N343-AAG6X-A key 18
+DESK true found 19 at (3.255343, 0.000934, 8.796524) walked 310.287123001726
+DESK false found 19 at (3.255343, 0.000934, 8.796524) walked 310.287123001726
+INSPECT N343-AAG6X-A trait_F 19
+DESK true found 20 at (8.663679, 0.000934, 3.960853) walked 334.145929019483
+DESK false found 20 at (8.663679, 0.000934, 3.960853) walked 334.145929019483
+INSPECT N343-AAG6X-A skupina1 20
+DESK true found 21 at (12.54942, 0.000934, 1.736884) walked 340.012379951942
+DESK false found 21 at (12.54942, 0.000934, 1.736884) walked 340.012379951942
+INSPECT N343-AAG6X-A karty_otisk2 21
+DESK true found 22 at (14.33898, 0.000934, 5.809574) walked 345.243623180249
+DESK false found 22 at (14.33898, 0.000934, 5.809574) walked 345.243623180249
+INSPECT N343-AAG6X-A predani 22
+DESK true found 23 at (7.70106, 0.00094, 8.781333) walked 363.521509664562
+DESK false found 23 at (7.70106, 0.00094, 8.781333) walked 363.521509664562
+INSPECT N343-AAG6X-A trait_C 23
+DESK true found 24 at (7.722326, 0.00094, 16.9383) walked 389.637430175579
+DESK false found 24 at (7.722326, 0.00094, 16.9383) walked 389.637430175579
+INSPECT N343-AAG6X-A trait_B 24
+DESK true found 24 at (7.722326, 0.00094, 16.9383) walked 389.637430175579
+DESK false found 24 at (7.722326, 0.00094, 16.9383) walked 389.637430175579
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+WARNING: 7 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N343-AAG6X-A", "mode": "night", "metres": 449.273343313071, "score": [3, 3], "evidence": ["Canteen till roll", "A copying-pencil note on a canteen list", "Attendance list", "Medical examiner’s report", "Fingerprint cards · folder 1", "Key issue register", "Visitors’ roster", "Union meeting attendance", "Property recovery report", "Weighbridge ticket book", "Visitors’ book", "Key case · Loading bay", "Union meeting attendance · whole group", "Evidence log of the first inquiry", "Scene photographs, 21 February 1998", "Key return slip", "Switchboard log · last call", "A clipped corner on the weighbill", "Canteen till roll · whole group", "Fingerprint cards · folder 2", "Out-of-hours key issue · porter’s notebook", "Fibres caught on the sack trolley handle", "A cord on a sealed mail bag"]}

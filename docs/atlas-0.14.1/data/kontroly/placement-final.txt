@@ -1,0 +1,71 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== mapa 0
+  1) N122-AAADF-A · obtížnost 1 · cislo · opakované role: 0, přesunuté: 0, na stejném místě: 0
+  2) N122-AAAGL-N · obtížnost 1 · otisk · opakované role: 4, přesunuté: 4, na stejném místě: 0
+       ohledani:ohledani: O/s6 → X/s4
+       protokol:predmet: O/s5 → X/s6
+       neuplna:neuplna: R/s2 → S/s7
+       soupis:soupis: R/s0 → R/s3
+  3) N142-AAAKR-F · obtížnost 3 · krev · opakované role: 4, přesunuté: 4, na stejném místě: 0
+       ohledani:ohledani: X/s4 → O/s6
+       protokol:predmet: X/s6 → O/s3
+       neuplna:neuplna: S/s7 → L/s0
+       soupis:soupis: R/s3 → R/s5
+  4) N112-AAANW-A · obtížnost 0 · synchronizace · opakované role: 5, přesunuté: 5, na stejném místě: 0
+       ohledani:ohledani: O/s6 → O/s5
+       protokol:predmet: O/s3 → O/s6
+       hovory:alibi2: R/s0 → S/s1
+       neuplna:neuplna: L/s0 → L/s4
+== mapa 1
+  1) N222-AAADG-A · obtížnost 1 · otisk · opakované role: 0, přesunuté: 0, na stejném místě: 0
+  2) N222-AAAGM-B · obtížnost 1 · cislo · opakované role: 4, přesunuté: 4, na stejném místě: 0
+       ohledani:ohledani: X/s4 → O/s3
+       protokol:predmet: X/s2 → O/s5
+       neuplna:neuplna: S/s0 → R/s5
+       soupis:soupis: R/s7 → R/s4
+  3) N242-AAAKS-B · obtížnost 3 · krev · opakované role: 4, přesunuté: 4, na stejném místě: 0
+       ohledani:ohledani: O/s3 → T/s6
+       protokol:predmet: O/s5 → O/s2
+       neuplna:neuplna: R/s5 → R/s3
+       soupis:soupis: R/s4 → R/s1
+  4) N212-AAANX-A · obtížnost 0 · synchronizace · opakované role: 4, přesunuté: 4, na stejném místě: 0
+       ohledani:ohledani: T/s6 → O/s4
+       protokol:predmet: O/s2 → O/s5
+       neuplna:neuplna: R/s3 → L/s5
+       soupis:soupis: R/s1 → R/s5
+== mapa 2
+  1) N322-AAADH-A · obtížnost 1 · cislo · opakované role: 0, přesunuté: 0, na stejném místě: 0
+  2) N322-AAAGN-E · obtížnost 1 · otisk · opakované role: 4, přesunuté: 4, na stejném místě: 0
+       ohledani:ohledani: X/s7 → O/s7
+       protokol:predmet: X/s2 → O/s3
+       neuplna:neuplna: R/s1 → L/s4
+       soupis:soupis: R/s2 → R/s1
+  3) N342-AAAKT-A · obtížnost 3 · synchronizace · opakované role: 5, přesunuté: 5, na stejném místě: 0
+       ohledani:ohledani: O/s7 → O/s5
+       protokol:predmet: O/s3 → O/s1
+       osetrovna:alibi0: S/s3 → S/s6
+       neuplna:neuplna: L/s4 → L/s1
+  4) N312-AAANY-P · obtížnost 0 · krev · opakované role: 4, přesunuté: 4, na stejném místě: 0
+       ohledani:ohledani: O/s5 → O/s1
+       protokol:predmet: O/s1 → O/s4
+       neuplna:neuplna: L/s1 → L/s2
+       soupis:soupis: R/s5 → R/s7
+== mapa 3
+  1) N422-AAADJ-A · obtížnost 1 · otisk · opakované role: 0, přesunuté: 0, na stejném místě: 0
+  2) N422-AAAGP-D · obtížnost 1 · cislo · opakované role: 4, přesunuté: 4, na stejném místě: 0
+       ohledani:ohledani: X/s5 → O/s5
+       protokol:predmet: X/s6 → O/s4
+       neuplna:neuplna: R/s4 → S/s2
+       soupis:soupis: R/s1 → R/s4
+  3) N442-AAAKU-F · obtížnost 3 · synchronizace · opakované role: 4, přesunuté: 4, na stejném místě: 0
+       ohledani:ohledani: O/s5 → T/s5
+       protokol:predmet: O/s4 → X/s0
+       neuplna:neuplna: S/s2 → R/s0
+       soupis:soupis: R/s4 → R/s7
+  4) N412-AAANZ-D · obtížnost 0 · krev · opakované role: 4, přesunuté: 4, na stejném místě: 0
+       ohledani:ohledani: T/s5 → O/s1
+       protokol:predmet: X/s0 → O/s6
+       neuplna:neuplna: R/s0 → L/s7
+       soupis:soupis: R/s7 → R/s6
+ROZMÍSTĚNÍ: PASS

@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+staré kódy beze změny: 12 z 12
+stará pozice: 5 stop, koncept 2 ze 4, typ starý
+archivní výsledek: stejná hodnocení a vysvětlení (3 ze 4)
+starý archivní záznam i záznam bez výsledku se otevřou
+REGRESE: PASS

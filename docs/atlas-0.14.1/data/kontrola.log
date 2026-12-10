@@ -1,0 +1,99 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Detaily: vloženo 403, přeskočeno (nevešlo se) 46
+SHEET map0 Door_r104
+SHEET map0 Door_nurse
+SHEET map0 Door_exam
+SHEET map0 Door_r103
+SHEET map0 Door_staff
+SHEET map0 Door_janitor
+SHEET map0 Door_office
+SHEET map0 Door_stairs
+SHEET map0 Door_records
+SHEET map0 Door_tech
+SHEET map0 Door_storage
+SHEET map0 Door_morgue
+SHEET map0 Door_or_l
+SHEET map0 Door_or_r
+SHEET map0 Door_b_left
+SHEET map0 Door_b_right
+SHEET map0 entrance 0
+SHEET map0 entrance 1
+SHEET map0 windows 0
+SHEET map0 windows 1
+SHEET map0 windows 2
+SHEET map0 windows 3
+SHEET map0 windows 4
+SHEET map0 windows 5
+SHEET map0 windows 6
+SHEET map1 wing_-1_0
+SHEET map1 wing_0_1
+SHEET map1 wing_3_4
+SHEET map1 wing_4_5
+SHEET map1 wing_3_6
+SHEET map1 service_hall
+SHEET map1 Door_V_R
+SHEET map1 Door_R_O
+SHEET map1 Door_R_T
+SHEET map1 Door_S_L
+SHEET map1 Door_O_S
+SHEET map1 Door_O_A
+SHEET map1 Door_L_X
+SHEET map1 entrance 0
+SHEET map1 windows 0
+SHEET map1 windows 1
+SHEET map1 windows 2
+SHEET map1 windows 3
+SHEET map1 windows 4
+SHEET map1 windows 5
+SHEET map1 windows 6
+SHEET map2 ReturnsLocker
+SHEET map2 wing_0_1
+SHEET map2 wing_1_2
+SHEET map2 wing_2_3
+SHEET map2 wing_0_3
+SHEET map2 wing_0_5
+SHEET map2 service_hall
+SHEET map2 Door_V_R
+SHEET map2 Door_R_O
+SHEET map2 Door_R_S
+SHEET map2 Door_S_L
+SHEET map2 Door_O_T
+SHEET map2 Door_O_L
+SHEET map2 Door_L_A
+SHEET map2 Door_T_A
+SHEET map2 Door_T_X
+SHEET map2 entrance 0
+SHEET map2 windows 0
+SHEET map2 windows 1
+SHEET map2 windows 2
+SHEET map2 windows 3
+SHEET map2 windows 4
+SHEET map2 windows 5
+SHEET map2 windows 6
+SHEET map3 wing_0_2
+SHEET map3 wing_1_3
+SHEET map3 wing_2_5
+SHEET map3 wing_3_4
+SHEET map3 service_hall
+SHEET map3 Door_V_R
+SHEET map3 Door_R_S
+SHEET map3 Door_S_T
+SHEET map3 Door_T_O
+SHEET map3 Door_O_X
+SHEET map3 Door_O_A
+SHEET map3 Door_T_L
+SHEET map3 entrance 0
+SHEET map3 windows 0
+SHEET map3 windows 1
+SHEET map3 windows 2
+SHEET map3 windows 3
+SHEET map3 windows 4
+SHEET map3 windows 5
+SHEET map3 windows 6
+SHEET map3 windows 7
+SHEET map3 windows 8
+SHEET map3 windows 9
+WARNING: 5 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

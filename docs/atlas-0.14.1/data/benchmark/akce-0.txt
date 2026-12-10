@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Detaily: vloženo 403, přeskočeno (nevešlo se) 46
+NATIVE (1920.0, 1080.0) scale 1.0 high 2
+BLOCK stuck at (6.717199, 0.0, 11.30958) toward (6.6, 0.0, 11.44) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (7.13135, 0.0, 10.44237) toward (7.04, 0.0, 10.56) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (7.179183, 0.0, 10.11938) toward (7.26, 0.0, 10.12) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (8.028734, 0.0, 9.106953) toward (7.92, 0.0, 9.24) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (8.043614, 0.0, 8.80429) toward (8.14, 0.0, 8.8) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (8.91619, 0.0, 7.786055) toward (8.8, 0.0, 7.92) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (10.47352, 0.0, 6.044619) toward (10.34, 0.0, 6.16) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (10.47248, 0.0, 5.945411) toward (10.34, 0.0, 5.94) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (10.38504, 0.0, 5.940131) toward (10.56, 0.0, 5.94) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (10.02718, 0.0, 5.84726) toward (10.12, 0.0, 5.94) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (10.00443, 0.0, 6.014572) toward (9.9, 0.0, 5.72) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (9.911985, 0.0, 6.013481) toward (10.12, 0.0, 6.16) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (9.85095, 0.0, 6.029376) toward (9.68, 0.0, 5.94) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+NEAR DOOR b_left open true locked false key  at (14.0, 0.0, 8.965)
+ACTOR AT (9.85095, 0.0, 6.029376) room Reception
+BLOCK stuck at (9.803803, 0.0, 5.905513) toward (9.9, 0.0, 5.94) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (10.30285, 0.0, 5.75212) toward (10.12, 0.0, 5.72) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (11.03626, 0.0, 5.897167) toward (10.78, 0.0, 5.94) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (11.00484, 0.0, 5.818202) toward (11.0, 0.0, 5.72) hit /root/CaseGame/CaseHospital/@MeshInstance3D@770/@StaticBody3D@772 control true desk false pause false get_tree().paused false exit false player_ui false
+DESK true found 2 at (9.719913, 0.0, 5.464365) walked 13.2025518672599
+DESK false found 2 at (9.719913, 0.0, 5.464365) walked 13.2025518672599
+DESK true found 2 at (9.719913, 0.0, 5.464365) walked 13.2025518672599
+FIELD N113-AAA8T-A metres 13.2025518672599 doors 0 evidence 2 J true
+DESK false found 2 at (9.719913, 0.0, 5.464365) walked 13.2025518672599
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

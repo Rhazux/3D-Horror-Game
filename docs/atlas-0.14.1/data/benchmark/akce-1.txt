@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+NATIVE (1920.0, 1080.0) scale 1.0 high 2
+BLOCK stuck at (-1.319964, -0.000056, -31.10136) toward (-1.32, 0.0, -31.02) hit /root/CaseGame/CaseHospital/PublicHall/@Node3D@875/@MeshInstance3D@1165/@StaticBody3D@1167 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (0.111064, -0.000056, -24.06772) toward (0.0, 0.0, -24.2) hit /root/CaseGame/CaseHospital/PublicHall/@Node3D@875/@MeshInstance3D@876/@StaticBody3D@878 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (-0.089896, -0.000056, -19.89374) toward (0.0, 0.0, -20.02) hit /root/CaseGame/CaseHospital/PublicHall/@Node3D@875/@MeshInstance3D@876/@StaticBody3D@878 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (2.553091, 0.000924, -17.48062) toward (2.42, 0.0, -17.6) hit /root/CaseGame/CaseHospital/PublicHall/@MeshInstance3D@829/@StaticBody3D@831 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (3.651617, 0.000924, -16.60677) toward (3.52, 0.0, -16.72) hit /root/CaseGame/CaseHospital/PublicHall/@MeshInstance3D@829/@StaticBody3D@831 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (4.270156, 0.000924, -11.08118) toward (4.18, 0.0, -11.22) hit /root/CaseGame/CaseHospital/PublicHall/@MeshInstance3D@829/@StaticBody3D@831 control true desk false pause false get_tree().paused false exit false player_ui false
+BLOCK stuck at (4.797775, 0.00094, -3.926797) toward (4.84, 0.0, -4.18) hit /root/CaseGame/CaseHospital/PublicHall/@MeshInstance3D@829/@StaticBody3D@831 control true desk false pause false get_tree().paused false exit false player_ui false
+DESK true found 2 at (5.54147, 0.00094, -3.259011) walked 31.120048566343
+DESK false found 2 at (5.54147, 0.00094, -3.259011) walked 31.120048566343
+DESK true found 2 at (5.54147, 0.00094, -3.259011) walked 31.120048566343
+FIELD N213-AD4CK-A metres 31.120048566343 doors 1 evidence 2 J true
+DESK false found 2 at (5.54147, 0.00094, -3.259011) walked 31.120048566343
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

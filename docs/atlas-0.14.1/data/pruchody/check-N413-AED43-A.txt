@@ -1,0 +1,59 @@
+DESK true found 2 at (9.999557, 0.000853, 36.93649) walked 28.190797141142
+DESK false found 2 at (9.999557, 0.000853, 36.93649) walked 28.190797141142
+INSPECT N413-AED43-A pohled 2
+INSPECT N413-AED43-A trait_C 2
+DESK true found 3 at (21.56129, 0.000938, 24.33908) walked 63.3338408678828
+DESK false found 3 at (21.56129, 0.000938, 24.33908) walked 63.3338408678828
+INSPECT N413-AED43-A alibi1 3
+DESK true found 4 at (4.290375, 0.000938, 24.30963) walked 84.3554042614123
+DESK false found 4 at (4.290375, 0.000938, 24.30963) walked 84.3554042614123
+INSPECT N413-AED43-A trait_B 4
+DESK true found 5 at (6.632537, 0.000938, 23.31966) walked 87.9033565362042
+DESK false found 5 at (6.632537, 0.000938, 23.31966) walked 87.9033565362042
+INSPECT N413-AED43-A alibi0 5
+DESK true found 6 at (22.61469, 0.000943, 22.22) walked 107.614337811017
+DESK false found 6 at (22.61469, 0.000943, 22.22) walked 107.614337811017
+INSPECT N413-AED43-A svedek 6
+DESK true found 7 at (10.41419, 0.000943, 19.27001) walked 122.069166640958
+DESK false found 7 at (10.41419, 0.000943, 19.27001) walked 122.069166640958
+INSPECT N413-AED43-A scene_photos 7
+INSPECT N413-AED43-A key 7
+DESK true found 8 at (7.263196, 0.000943, 19.16461) walked 130.949185505615
+DESK false found 8 at (7.263196, 0.000943, 19.16461) walked 130.949185505615
+INSPECT N413-AED43-A desk_log 8
+DESK true found 9 at (14.21713, 0.000943, 18.69929) walked 145.45072795745
+DESK false found 9 at (14.21713, 0.000943, 18.69929) walked 145.45072795745
+INSPECT N413-AED43-A neuplna 9
+DESK true found 10 at (14.22713, 0.000943, 18.69983) walked 145.45825632304
+DESK false found 10 at (14.22713, 0.000943, 18.69983) walked 145.45825632304
+INSPECT N413-AED43-A soupis 10
+DESK true found 11 at (7.301292, 0.000943, 17.30074) walked 160.047179802077
+DESK false found 11 at (7.301292, 0.000943, 17.30074) walked 160.047179802077
+INSPECT N413-AED43-A absent 11
+DESK true found 12 at (9.456363, 0.000943, 15.11364) walked 176.683898931446
+DESK false found 12 at (9.456363, 0.000943, 15.11364) walked 176.683898931446
+INSPECT N413-AED43-A predmet 12
+INSPECT N413-AED43-A key 12
+DESK true found 13 at (9.456363, 0.000943, 15.11364) walked 176.683898931446
+DESK false found 13 at (9.456363, 0.000943, 15.11364) walked 176.683898931446
+INSPECT N413-AED43-A ohledani 13
+DESK true found 14 at (7.04, -0.00001, 15.26857) walked 184.607709611377
+DESK false found 14 at (7.04, -0.00001, 15.26857) walked 184.607709611377
+INSPECT N413-AED43-A trait_D 14
+DESK true found 15 at (7.04, 0.000826, 11.29022) walked 188.364538353711
+DESK false found 15 at (7.04, 0.000826, 11.29022) walked 188.364538353711
+INSPECT N413-AED43-A ambient_E 15
+DESK true found 16 at (8.668217, 0.000934, 7.542493) walked 202.98792942621
+DESK false found 16 at (8.668217, 0.000934, 7.542493) walked 202.98792942621
+INSPECT N413-AED43-A evidence_log 16
+DESK true found 17 at (13.19943, 0.000797, 1.745907) walked 212.629104462587
+DESK false found 17 at (13.19943, 0.000797, 1.745907) walked 212.629104462587
+INSPECT N413-AED43-A alibi_svedek 17
+DESK true found 18 at (16.9049, 0.000797, 21.55893) walked 240.653895339634
+DESK false found 18 at (16.9049, 0.000797, 21.55893) walked 240.653895339634
+INSPECT N413-AED43-A trait_C 18
+DESK true found 18 at (16.9049, 0.000797, 21.55893) walked 240.653895339634
+DESK false found 18 at (16.9049, 0.000797, 21.55893) walked 240.653895339634
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N413-AED43-A", "mode": "standard", "metres": 288.537831645572, "score": [2, 2], "evidence": ["Corridor plan with the sightline", "Concert stewarding rota", "A cord on the bundle of offering envelopes", "Bell-ringing log", "Statement of Norman Tate", "Scene photographs, 11 January 1999", "Vestry desk log", "Visitors’ book", "Attendance list", "Contractors’ sign-out sheet", "Property recovery report", "Medical examiner’s report", "Tape resealing the collection bag", "A copying-pencil note on a flower rota", "Evidence log of the first inquiry", "Parish archive work sheet", "Fibres caught on the pew end"]}

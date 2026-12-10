@@ -1,0 +1,65 @@
+DESK true found 2 at (9.999557, 0.000934, 36.93649) walked 28.190797141142
+DESK false found 2 at (9.999557, 0.000934, 36.93649) walked 28.190797141142
+INSPECT N423-AAG6Z-A soupis 2
+INSPECT N423-AAG6Z-A ambient_B 2
+DESK true found 3 at (3.875993, 0.00094, 24.33225) walked 61.0305271206889
+DESK false found 3 at (3.875993, 0.00094, 24.33225) walked 61.0305271206889
+INSPECT N423-AAG6Z-A trait_D 3
+DESK true found 4 at (22.66139, 0.00094, 23.28702) walked 85.8053013070603
+DESK false found 4 at (22.66139, 0.00094, 23.28702) walked 85.8053013070603
+INSPECT N423-AAG6Z-A trait_A 4
+INSPECT N423-AAG6Z-A key 4
+DESK true found 5 at (14.73963, 0.00094, 19.42) walked 100.836057819251
+DESK false found 5 at (14.73963, 0.00094, 19.42) walked 100.836057819251
+INSPECT N423-AAG6Z-A absent 5
+DESK true found 6 at (7.291677, 0.000825, 17.59678) walked 113.964833185291
+DESK false found 6 at (7.291677, 0.000825, 17.59678) walked 113.964833185291
+INSPECT N423-AAG6Z-A alibi0 6
+DESK true found 7 at (2.041005, 0.000825, 19.14) walked 120.247771369741
+DESK false found 7 at (2.041005, 0.000825, 19.14) walked 120.247771369741
+INSPECT N423-AAG6Z-A desk_log 7
+DESK true found 8 at (16.90442, 0.000934, 18.32873) walked 141.845562489067
+DESK false found 8 at (16.90442, 0.000934, 18.32873) walked 141.845562489067
+INSPECT N423-AAG6Z-A alibi3 8
+DESK true found 9 at (22.59101, 0.000934, 18.26) walked 147.326892394402
+DESK false found 9 at (22.59101, 0.000934, 18.26) walked 147.326892394402
+INSPECT N423-AAG6Z-A alibi1 9
+DESK true found 10 at (7.291673, 0.000797, 17.59678) walked 168.658841983652
+DESK false found 10 at (7.291673, 0.000797, 17.59678) walked 168.658841983652
+INSPECT N423-AAG6Z-A pohled 10
+INSPECT N423-AAG6Z-A key 10
+DESK true found 11 at (13.46043, 0.000826, 15.18304) walked 187.245446756398
+DESK false found 11 at (13.46043, 0.000826, 15.18304) walked 187.245446756398
+INSPECT N423-AAG6Z-A ohledani 11
+DESK true found 12 at (3.397751, 0.00094, 15.00801) walked 203.169981049989
+DESK false found 12 at (3.397751, 0.00094, 15.00801) walked 203.169981049989
+INSPECT N423-AAG6Z-A alibi2 12
+DESK true found 13 at (8.662763, 0.00094, 15.61997) walked 215.175124736579
+DESK false found 13 at (8.662763, 0.00094, 15.61997) walked 215.175124736579
+INSPECT N423-AAG6Z-A predmet 13
+DESK true found 14 at (2.241024, 0.00094, 15.39957) walked 228.911744574103
+DESK false found 14 at (2.241024, 0.00094, 15.39957) walked 228.911744574103
+INSPECT N423-AAG6Z-A scene_photos 14
+DESK true found 15 at (6.470524, 0.00094, 11.27879) walked 236.747384535516
+DESK false found 15 at (6.470524, 0.00094, 11.27879) walked 236.747384535516
+INSPECT N423-AAG6Z-A svedek 15
+DESK true found 16 at (16.91627, 0.00094, 8.794963) walked 253.959028340079
+DESK false found 16 at (16.91627, 0.00094, 8.794963) walked 253.959028340079
+INSPECT N423-AAG6Z-A neuplna 16
+DESK true found 17 at (16.06092, 0.00094, 7.713801) walked 270.974562437932
+DESK false found 17 at (16.06092, 0.00094, 7.713801) walked 270.974562437932
+INSPECT N423-AAG6Z-A alibi_svedek 17
+DESK true found 18 at (10.014, 0.00094, 3.194004) walked 279.852299710928
+DESK false found 18 at (10.014, 0.00094, 3.194004) walked 279.852299710928
+INSPECT N423-AAG6Z-A trait_F 18
+DESK true found 19 at (14.66617, 0.00094, 2.200777) walked 285.483293216403
+DESK false found 19 at (14.66617, 0.00094, 2.200777) walked 285.483293216403
+INSPECT N423-AAG6Z-A evidence_log 19
+DESK true found 20 at (15.08311, 0.00094, 26.88029) walked 322.623182983036
+DESK false found 20 at (15.08311, 0.00094, 26.88029) walked 322.623182983036
+INSPECT N423-AAG6Z-A ambient_B 20
+DESK true found 20 at (15.08311, 0.00094, 26.88029) walked 322.623182983036
+DESK false found 20 at (15.08311, 0.00094, 26.88029) walked 322.623182983036
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+SOLVED {"code": "N423-AAG6Z-A", "mode": "night", "metres": 359.856944241052, "score": [2, 2], "evidence": ["Attendance list", "Tape resealing the collection bag", "The lock of the vestry safe", "Contractors’ sign-out sheet", "Parish council minutes", "Vestry desk log", "Hospital visiting book", "Tea rota", "Corridor plan with the sightline", "Medical examiner’s report", "Bell-ringing log", "Property recovery report", "Scene photographs, 3 November 1994", "Statement of Bernard Croft", "Visitors’ book", "Choir room work sheet", "A clipped corner on the register page", "Evidence log of the first inquiry", "Cord on a bundle of old hymn books"]}

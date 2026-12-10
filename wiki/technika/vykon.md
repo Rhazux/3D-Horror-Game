@@ -7,6 +7,14 @@ aliases: [Optimalizace, Performance, FPS]
 
 # Výkon a optimalizace
 
+## 0.14.1-dev · srovnání exe na notebooku
+
+[Časy a postup](../../docs/atlas-0.14.1/VYKON.md) · [Data po snímcích](../../docs/atlas-0.14.1/data/benchmark/)
+
+Členění hal po šesti metrech dovoluje skrýt části za zdí bez odstranění vybavení. Zakrývací plochy jsou ustoupené od okrajů neprůhledných stěn a vynechávají otvory. Kontrola s vypnutou a zapnutou variantou doložila pokles odeslané geometrie. Příprava nových adres přesto trvá o 0,74 až 0,80 s déle oproti předání. Před dalším zásahem sledovat samostatně stavbu místností a první zobrazení.
+
+## Historie měření
+
 Cíl: plynulá hra na jakémkoli PC **při stejném vzhledu**. Hra proto nesnižuje efekty, ale šetří práci, kterou hráč nevidí.
 
 ## Co bylo příčinou „sekání“ (6. 12. 2026)

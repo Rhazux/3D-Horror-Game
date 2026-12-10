@@ -1,0 +1,12 @@
+  Duration: 00:00:23.77, start: 0.000000, bitrate: 12437 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1600x900 [SAR 1:1 DAR 16:9], 12232 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 194 kb/s (default)
+  Stream #0:0(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+[Parsed_volumedetect_0 @ 000001ab037c2c00] mean_volume: -26.1 dB
+[Parsed_volumedetect_0 @ 000001ab037c2c00] max_volume: -10.0 dB
+BEGIN FILM N213-AD4CK-A 148 (1600.0, 900.0)
+WALK 5.14473962783813
+COMPUTER true
+LIGHTNING (12.375, 1.65, 0.0)
+IMPACT 6 at (29.79793, 0.012007, 7.644076)
+FILM END 842

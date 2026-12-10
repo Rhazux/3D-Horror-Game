@@ -46,6 +46,17 @@ Doplňkový běh s fyzickým pohybem k prvnímu nálezu sleduje každý snímek 
 
 V kině a třídírně trval jeden snímek při chůzi 109 a 98 ms. Automat se při průchodu opakovaně střetl s překážkou a přepočítával trasu na hlavním vlákně. Tento náklad se do záznamu dostal spolu s prací hry. Přímou příčinu špičky nelze z těchto dat oddělit. Pro další měření přehrát předem uložené vstupy bez plánování trasy. Čas fáze použití zahrnuje i otevření podkladu. Jde o dobu snímku, nikoli latenci od vstupu po zobrazení na monitoru.
 
+## Původ dvou nejdelších snímků
+
+Při opakování na tomtéž ZIPu jsme do externího testovacího skriptu přidali časovač kolem celé funkce build_grid(). Herní EXE ani PCK se neměnily. Ovladač znovu došel ke stejnému nálezu, otevřel jedny dveře, získal dvě položky a použil J. Čas v posledním sloupci se počítá jen ze snímků chůze, ve kterých skript mřížku nestavěl.
+
+| Trasa | Nejpomalejší snímek | Z toho tvorba mřížky testu | Nejdelší chůze bez přestavby |
+|---|---|---|---|
+| [Kino, 31,12 m](data/benchmark/mrizka-1.csv) | 100,266 ms | 93,821 ms | 10,911 ms |
+| [Třídírna, 27,41 m](data/benchmark/mrizka-2.csv) | 97,985 ms | 90,597 ms | 11,971 ms |
+
+V obou opakováních spotřeboval přes 92 % času nejdelšího snímku přepočet kolizní mřížky testovacího automatu. Hráčská distribuce tento ovladač nespouští. Původní hodnoty 109 a 98 ms zůstaly v základním výpisu. Opakování nepřepisuje starší data a nevylučuje prodlevy při jiných trasách. [Ovladač s časovačem](data/ovladace/interakce-cas-mrizky.gd) používá stejné parametry jako interakce.gd. [Výpis kina](data/benchmark/mrizka-1.txt) · [Výpis třídírny](data/benchmark/mrizka-2.txt)
+
 ## Podmínky a reprodukce
 
 - Windows, Godot 4.7.2 stable, Vulkan Forward+, Ryzen 9 7845HX, RTX 4060 Laptop, ovladač 617.42. Napájení ze sítě, baterie 100 %. Bez ukládání obrázků během měření. Automatické rozlišení, limit FPS a VSync vypnuty. Okno 1920 × 1080, 3D měřítko 1,0.

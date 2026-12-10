@@ -13,6 +13,8 @@ aliases: [Optimalizace, Performance, FPS]
 
 Členění hal po šesti metrech dovoluje skrýt části za zdí bez odstranění vybavení. Zakrývací plochy jsou ustoupené od okrajů neprůhledných stěn a vynechávají otvory. Kontrola s vypnutou a zapnutou variantou doložila pokles odeslané geometrie. Příprava nových adres přesto trvá o 0,74 až 0,80 s déle oproti předání. Před dalším zásahem sledovat samostatně stavbu místností a první zobrazení.
 
+Doplňkový časovač zaznamenal 93,821 ms ze 100,266 ms v kině a 90,597 ms z 97,985 ms ve třídírně uvnitř přepočtu kolizí testovacího automatu. V distribuční hře tento externí skript není. [Srovnání obou záznamů](../../docs/atlas-0.14.1/VYKON.md).
+
 ## Historie měření
 
 Cíl: plynulá hra na jakémkoli PC **při stejném vzhledu**. Hra proto nesnižuje efekty, ale šetří práci, kterou hráč nevidí.

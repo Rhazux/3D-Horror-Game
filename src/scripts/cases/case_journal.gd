@@ -1719,12 +1719,12 @@ func _crt_lab_new() -> void:
 		_crt_body.add_child(_crt_text("Only physical samples appear here. Look for a blood stain or a fingerprint. Use 1 for the swab or 2 for the brush, then press E at the mark.",22,CRT_DIM))
 		_crt_body.add_child(_crt_text("Check Evidence for documents and recordings. Some cases can be solved without a sample.",21,CRT_DIM))
 		return
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", 10)
 	if _trace == "" or not f.has(_trace):
 		_trace = traces[0]["id"]
 	for e: Dictionary in traces:
-		var b := _crt_button(("▶ " if e["id"] == _trace else "") + String(e.get("code", "?")))
+		var b := _crt_button((">  " if e["id"] == _trace else "") + String(e.get("code", "?")))
 		b.pressed.connect(func() -> void:
 			_trace = e["id"]
 			_redraw())
@@ -1756,7 +1756,7 @@ func _crt_lab_new() -> void:
 		for k in 3:
 			compare.append("%d  %s" % [k+1,"UNKNOWN" if k>=marks.size() or k>=key.size() else ("MATCH" if marks[k]==key[k] else "DIFFERENT")])
 		_crt_body.add_child(_crt_text("    |    ".join(compare),19,Color("#f7d898")))
-		_crt_body.add_child(_crt_text("Contact does not establish when it happened. Check the timeline.",16,CRT_DIM))
+		_crt_body.add_child(_crt_text("Contact does not establish when it happened. Check the timeline.",19,CRT_DIM))
 	for r: Dictionary in res.slice(maxi(0, res.size() - 3)):
 		var rr := HBoxContainer.new()
 		rr.add_theme_constant_override("separation", 14)
@@ -1775,7 +1775,8 @@ func _crt_lab_new() -> void:
 			_pair = [_trace, ref_doc] if ref_doc != "" else []
 			_redraw())
 		rr.add_child(ob)
-		var rl := _crt_text("· " + f.display_comparison(r), 16, CRT_DIM)
+		var rl := _crt_text(f.display_comparison(r), 19, CRT_DIM)
+		rl.custom_minimum_size.x = 0
 		rl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		rl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		rr.add_child(rl)
@@ -1804,14 +1805,27 @@ func _crt_lab_new() -> void:
 			_redraw())
 		lrow.add_child(b)
 		var nm := _crt_text((f.c["victim"]["name"] + tr("journal.victim_suffix")) if who == "victim" else String(f.person(who).get("name", who)), 19)
-		nm.custom_minimum_size = Vector2(300, 0)
+		nm.custom_minimum_size.x = 0
+		nm.size_flags_stretch_ratio = 0.30
+		nm.add_theme_font_override("font",preload("res://assets/fonts/LiberationSans-Bold.ttf"))
 		lrow.add_child(nm)
-		lrow.add_child(_crt_text("[ %s ]" % " | ".join(f.EvidenceText.marks_text(refs[who])), 19))
+		var markers := _crt_text("  |  ".join(f.EvidenceText.marks_text(refs[who])), 19, Color("#ecfff6"))
+		markers.custom_minimum_size.x = 0
+		markers.size_flags_stretch_ratio = 0.50
+		lrow.add_child(markers)
+		var status := "Not compared"
 		if done.has(who):
-			lrow.add_child(_crt_text({"shoda": tr("lab.match"), "rozpor": tr("lab.no_match"), "nedostatek": tr("lab.inconclusive")}[done[who]], 19, Color("#ffd28a") if done[who] == "shoda" else CRT_DIM))
+			status = {"shoda": tr("lab.match"), "rozpor": tr("lab.no_match"), "nedostatek": tr("lab.inconclusive")}[done[who]]
+		var outcome := _crt_text(status, 19, Color("#ffd28a") if done.has(who) else CRT_DIM)
+		outcome.add_theme_font_override("font",preload("res://assets/fonts/LiberationSans-Bold.ttf"))
+		outcome.custom_minimum_size.x = 0
+		outcome.size_flags_stretch_ratio = 0.20
+		lrow.add_child(outcome)
+		lrow.set_meta("reference_row", true)
 		grid.add_child(lrow)
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(0, 290)
+	sc.follow_focus = true
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.add_child(grid)
 	_crt_body.add_child(sc)

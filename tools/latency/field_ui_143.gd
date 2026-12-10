@@ -52,6 +52,7 @@ func run():
 	await wait_ticks(4)
 	var state=get_node("/root/GameState")
 	state.calibrated=true
+	state.text_large="--large" in OS.get_cmdline_user_args()
 	state.set_preset(2)
 	state.auto_resolution=false
 	state.fullscreen=false
@@ -203,6 +204,15 @@ func run():
 		desk._trace=trace
 		desk._redraw()
 		await snap("sample" if trace==blood else "print")
+		var checked_rows:=0
+		for row in desk._crt_body.find_children("*","HBoxContainer",true,false):
+			if not row.has_meta("reference_row"):continue
+			checked_rows+=1
+			var outer=row.get_parent().get_parent().get_global_rect()
+			for col in row.get_children():
+				expect(col.get_global_rect().end.x<=outer.end.x+1,"lab column clipped")
+		expect(checked_rows==recordFile.references(kind).size(),"lab reference rows")
+		print("LAB ",trace," rows ",checked_rows," failures ",fails)
 	desk.mode="terminal"
 	desk._tab="zaver"
 	desk._redraw()

@@ -1,5 +1,5 @@
 extends SceneTree
-# Black-box input replay. Answer candidates come exclusively from acquired records.
+# Technical traversal. Uses the solver on acquired records and authored world geometry.
 var game
 var actor
 var grid := AStarGrid2D.new()
@@ -209,6 +209,22 @@ func operate(n, aim:Vector3)->bool:
 	print("MISS ",n.name," ",cell(actor.position)," target ",cell(aim)," stances ",points.size()," ",last_reason)
 	return false
 
+func visible_report(panel: Node, expected: Dictionary) -> bool:
+	var text := PackedStringArray()
+	for l: Label in panel.find_children("*","Label",true,false):
+		text.append(l.text)
+	var body := "\n".join(text)
+	for token in ["Tvé přílohy", "Odpověď sedí", "Přiložené podklady", "Společná událost", "Otázka zůstala", "Posun sedí", "item.", "result.explain.", "report.who"]:
+		if body.contains(token):
+			print("UNTRANSLATED ",token)
+			return false
+	var progress := tr("result.progress").format({"found":expected.found, "total":expected.total, "cited":expected.support.size(), "answered":expected.answered, "questions":expected.of})
+	if not body.contains(progress):return false
+	for row in expected.dims:
+		if not body.contains(tr("report."+str(row.key)).to_upper()):return false
+	print("ENGLISH ",code," result counts ",progress)
+	return true
+
 func report_action(id:String) -> bool:
 	for b in game.desk._crt_body.find_children("*","Button",true,false):
 		if b.get_meta("report_action","")!=id:continue
@@ -381,6 +397,7 @@ func run():
 	if not await button(game._exit_dialog,tr("exit.ask")) or not await button(game._exit_dialog,tr("exit.yes")):problem("submission");return
 	var result:Dictionary=game.report.get("submitted",{})
 	if result.is_empty():problem("missing result");return
+	if result.found!=f.display_evidence().size() or not visible_report(game._result,result):problem("English result or evidence count");return
 	if negative!="":
 		var who:Dictionary=result.dims.filter(func(row):return row.key=="who")[0]
 		var expected_state={"empty":f.ST_EMPTY,"wrong":f.ST_WRONG,"weak":f.ST_WEAK}
@@ -395,6 +412,7 @@ func run():
 	if not await button(current_scene.page,tr("menu.archive")):problem("archive");return
 	if "--layout" in OS.get_cmdline_user_args() and not await geometry_check(true):problem("archive geometry");return
 	if session.archive()[0].run_id!=report.run_id or not await button(current_scene.page,tr("archive.result")):problem("archived result");return
+	if int(session.archive()[0].found)!=int(result.found) or not visible_report(current_scene.page,result):problem("archive language or count");return
 	print("SOLVED " if negative=="" else "NEGATIVE "+negative+" ",JSON.stringify(report))
 	gs.quit_game()
 

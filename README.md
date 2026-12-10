@@ -2,7 +2,25 @@
 
 **Shelved Files** je anglický název hry Odložené spisy. V téhle detektivce z pohledu první osoby se vracíš k neuzavřeným případům. Co svědek opravdu viděl, komu patří nalezený předmět a která část výpovědi se dá doložit? Závěry i důkazy do protokolu vybíráš sám.
 
-## Windows · 0.14.2-dev
+## Windows · 0.14.3-dev
+
+[**Stáhnout pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/34878327ab458bee9e925fde31f26f718c986964/Odlozene-spisy-0.14.3-dev-Windows.zip) · [Zdrojový kód](https://github.com/Rhazux/3D-Horror-Game/tree/6f0b13af290620eb6d04afa9685ff8e54b564df7) · [Ověření staženého ZIPu](docs/atlas-0.14.3/data/download.txt)
+
+SHA-256 `918f4b73842af91b0f142f82188305b277a26f6c7d490b8459dfc12e2eaa32ab`
+
+Rozbal celý ZIP a spusť `Odlozene-spisy.exe`. PCK nech vedle něj. Před hraním vývojové verze si ponech soukromou kopii uložených her.
+
+**Ve služebně** otevřeš přes J krátké cvičení, mezerníkem nástěnku. První výjezd vede do původní nemocnice sv. Anny. Z kostkované recepce vede cesta vpravo kolem pultu do chodby A.
+
+**Na místě** použij E u předmětu. J otevře deník, půdorys Field Guide i laboratoř. Přehrávač AP-2 zavřeš klávesou X. V protokolu Final Report vyber odpovědi, přilož záznamy a zkontroluj návrh. U východu ho odevzdej. Výsledek můžeš znovu otevřít v archivu služebny.
+
+[Obrazový atlas](docs/atlas-0.14.3/README.md) · [Průchody podle stop](docs/atlas-0.14.3/PRUCHODY.md) · [Měření výkonu](docs/atlas-0.14.3/VYKON.md) · [Technické zkoušky](wiki/technika/prejimka-v0-14-3.md) · [Obsidian](wiki/README.md)
+
+| Odpovědi v protokolu | Přílohy a původní dokumenty |
+|---|---|
+| ![Volba odpovědi](docs/atlas-0.14.3/terminal/objects.jpg) | ![Přílohy](docs/atlas-0.14.3/terminal/exhibits.jpg) |
+
+## Předchozí Windows · 0.14.2-dev
 
 [**Stáhnout pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/2975274267797ca0ffeb995f7f32f7d0164d9aaa/Odlozene-spisy-0.14.2-dev-Windows.zip) · [Zdrojový kód](https://github.com/Rhazux/3D-Horror-Game/tree/80dc0b64b75d205606bd4476cf1dafe5208504d0)
 

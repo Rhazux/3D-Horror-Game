@@ -9,7 +9,7 @@ aliases: [Wiki, Rozcestník wiki]
 
 ## 0.14.3-dev · vyšetřování
 
-[[stav-0-14-3|Stav vývoje a ověření]] · [Obrazová kontrola](../docs/atlas-0.14.3/README.md)
+[[stav-0-14-3|Stav vývoje a ověření]] · [[prejimka-v0-14-3|Přejímka Windows]] · [Obrazová kontrola](../docs/atlas-0.14.3/README.md)
 
 ## 0.14.2-dev · 10. prosince 2026
 

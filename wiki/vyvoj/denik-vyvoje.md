@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-10 · 0.14.3-dev · od nálezu k odevzdání
+
+[[stav-0-14-3|Záznam změn, původní čtyři případy a oddělené testy]] · [Praktické zaučení](../../docs/atlas-0.14.3/README.md)
+
 ## 2026-12-10 · Windows 0.14.2-dev
 
 Hra 80dc0b6, distribuce 2975274. [Ověření a otevřené body](../technika/prejimka-v0-14-2.md). U všech 61 místností jsou oba směry kamery i celkové nasvícení. Dlouhé trasy a původní stereo zvuk jsou v [atlasu](../../docs/atlas-0.14.2/README.md).

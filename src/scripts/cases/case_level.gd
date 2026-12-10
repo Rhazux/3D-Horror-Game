@@ -64,7 +64,7 @@ func build_async(progress: Callable, menu_mode: bool = false) -> void:
 func room_name_at(p: Vector3) -> String:
 	if public_hall and public_hall.contains(p):
 		var room := public_hall.public_room(p)
-		return room if room!="" else tr("hall."+case_data.pavilion)
+		return room if room!="" else String({"hudba":"Main nave","provoz":"Main auditorium","zasobovani":"Public sorting floor"}[case_data.pavilion])
 	for r: String in room_rects:
 		var rect: Rect2 = room_rects[r]
 		if rect.has_point(Vector2(p.x, p.z)):
@@ -280,7 +280,13 @@ func _case_doors() -> void:
 			hd = _door(dname, dp + Vector3(-0.548, 0, 0), 0, DOOR_SWING if i % 2 == 0 else -DOOR_SWING, locked, need, msg)
 		else:
 			hd = _door(dname, dp + Vector3(0, 0, -0.548), -90, -DOOR_SWING if i % 2 == 0 else DOOR_SWING, locked, need, msg)
-		if public_hall:joinery.door(hd,case_data.pavilion)
+		if public_hall:
+			joinery.door(hd,case_data.pavilion)
+			for destination: String in [lk[0],lk[1]]:
+				var center: Vector2 = room_rects[destination].get_center()
+				var face := (dp - Vector3(center.x,0,center.y)).normalized()
+				var tangent := Vector3.RIGHT if along_x else Vector3.BACK
+				Geo.sign_plate(self,Terms.room(case_data,destination).to_upper(),dp+face*.108+tangent*1.14+Vector3.UP*1.55,rad_to_deg(atan2(face.x,face.z)),.57,.138,Color("#e8e1d0"),Color("#1e201c"),52)
 		hd.consume_key = false
 		hd.swing_away = true
 		if locked:
@@ -1332,7 +1338,7 @@ func _case_evidence() -> void:
 	if public_hall:
 		# A physical register or original already belonging to this file.
 		for candidate: Dictionary in case_data.evidence:
-			if candidate.room in ["V","R"] and candidate.kind == "doc":
+			if candidate.room in ["V","R"] and candidate.kind == "doc" and candidate.id != "soupis":
 				hall_record = candidate.id
 				candidate.field_location = "hall.record."+case_data.pavilion
 				break

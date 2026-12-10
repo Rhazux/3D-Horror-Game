@@ -79,7 +79,7 @@ func get_prompt() -> String:
 		return ""
 	if prompt_override != "":
 		return prompt_override
-	return tr("door.close") if is_open else tr("door.open")
+	return "Close door" if is_open else ("Check locked door" if locked else "Open door")
 
 
 func interact(_player: Node) -> void:

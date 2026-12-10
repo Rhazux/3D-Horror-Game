@@ -364,10 +364,37 @@ func flicker_flashlight(duration: float = 1.0) -> void:
 	_flicker_time = duration
 
 
+# A near miss on a table is common with paper-thin records. Test the line
+# to the small object itself, never an expanded collision through a partition.
+var field_records: Array[Node] = []
+func _near_record() -> Node:
+	var eye := ray.global_position
+	var forward := -ray.global_basis.z
+	var best := 0.0
+	var choice: Node
+	for item in field_records:
+		if not is_instance_valid(item) or not item.is_visible_in_tree(): continue
+		var centre: Vector3 = item.global_position + Vector3.UP * .027
+		var delta := centre - eye
+		var along := delta.dot(forward)
+		if along < .12 or along > REACH or delta.length_squared() > REACH*REACH: continue
+		var tolerance := minf(.214, .055 + along*.082)
+		var score := tolerance*tolerance - (delta - forward*along).length_squared()
+		if score <= best: continue
+		var query := PhysicsRayQueryParameters3D.create(eye,centre,3,[get_rid()])
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		if hit.get("collider") != item: continue
+		best = score
+		choice = item
+	return choice
+
+
 func _update_focus() -> void:
 	var found: Node = null
 	if controls_enabled and ray.is_colliding():
 		found = _find_interactable(ray.get_collider())
+	if controls_enabled and found == null and not field_records.is_empty():
+		found = _near_record()
 	var prompt := ""
 	if found != null:
 		prompt = String(found.call("get_prompt"))

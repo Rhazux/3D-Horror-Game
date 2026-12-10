@@ -7,6 +7,10 @@ aliases: [Wiki, Rozcestník wiki]
 
 # Odložené spisy – wiki projektu
 
+## 0.14.3-dev · vyšetřování
+
+[[stav-0-14-3|Stav vývoje a ověření]] · [Obrazová kontrola](../docs/atlas-0.14.3/README.md)
+
 ## 0.14.2-dev · 10. prosince 2026
 
 [[stav-0-14-2|Změny a známá omezení]] · [[prejimka-v0-14-2|Přejímka Windows]] · [Atlas](../docs/atlas-0.14.2/README.md) · [Výkon](../docs/atlas-0.14.2/VYKON.md) · [Zvuk](../docs/atlas-0.14.2/ZVUK.md)

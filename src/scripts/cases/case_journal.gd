@@ -32,7 +32,13 @@ var _person := ""
 var _sample := ""
 var _link_a := ""
 var _link_b := ""
+var field_level: Node3D
+var field_actor: Node3D
+var _category := "All types"
+var _state := "All states"
 var _filter := ""
+var _timeline_source := ""
+
 var _hint_level := 0
 var _hint_text := ""
 var _status_text := ""
@@ -96,6 +102,7 @@ func _notification(what: int) -> void:
 func setup(case_file) -> void:
 	f = case_file
 	var view: Dictionary = f.terminal_view
+	_turned = view.get("turned",{}).duplicate()
 	_tab = view.get("tab","spis")
 	mode = "terminal" if _tab in ["lab","zaver"] else "journal"
 	_sel = view.get("selected","")
@@ -286,10 +293,11 @@ func open_desk(m: String, focus := "") -> void:
 		mode = "journal"
 		_tab = "dukazy"
 		if _sel != focus or not _opened: _flip = false
+		_reset_filters()
 		_sel = focus
 		_opened = true
 	show()
-	if _dirty or _drawn_page != _page_key():
+	if _tab=="help" or _dirty or _drawn_page != _page_key():
 		_redraw()
 	if opening:
 		GameState.play_2d("paper", -12.0, 0.9)
@@ -310,7 +318,7 @@ func _page_key() -> Array:
 
 
 func remember() -> void:
-	f.terminal_view.merge({"tab":_tab,"selected":_sel,"opened":_opened,"reverse":_flip,"trace":_trace,"person":_person},true)
+	f.terminal_view.merge({"turned":_turned.duplicate(),"tab":_tab,"selected":_sel,"opened":_opened,"reverse":_flip,"trace":_trace,"person":_person},true)
 
 func close_desk() -> void:
 	remember()
@@ -392,6 +400,19 @@ func _redraw() -> void:
 			if f.is_v3():
 				_guide_traits()
 			_right.add_child(_heading("Finding your way",34))
+			if is_instance_valid(field_level) and is_instance_valid(field_actor):
+				var plan := preload("res://scripts/cases/field_plan.gd").new()
+				plan.survey(field_level,field_actor)
+				_right.add_child(plan)
+				_right.add_child(_para("Blue pointer · you     Red square · street exit     Gaps · doorways",17,INK_BLUE))
+				var key := GridContainer.new()
+				key.columns = 2
+				key.add_theme_constant_override("h_separation",14)
+				for n in plan.names.size():
+					var entry := _lbl("%02d   %s" % [n+1,plan.names[n]],17,INK,_f_semi)
+					entry.custom_minimum_size.x=286
+					key.add_child(entry)
+				_right.add_child(key)
 			_right.add_child(_para(ROUTE_NOTES.get(f.c.get("pavilion",""),"Return to the public entrance to submit your report."),23,INK))
 			_right.add_child(_heading("Blood and prints",28))
 			_right.add_child(_para("In Laboratory, prepare the trace. Choose a reference of the same type from a record you collected. An inconclusive comparison leaves the person in play.",19,INK))
@@ -481,9 +502,9 @@ func _guide_traits() -> void:
 
 const ROUTE_NOTES := {
 	"prijem":"Face Corridor A from the chequered reception. The first door on the right is the nurses’ station, opposite Room 104. Go through the nurses’ station to reach the examination room. Corridor B branches off reception beside the desk and serves Medical Records, the operating theatre and the store. To leave, return to the chequered floor and use the glass entrance doors.",
-	"hudba":"From the service rooms return through the nave, past the pews, into the narthex. Continue into the west porch for the street door. The choir room opens off the narthex and connects to the robing room.",
-	"zasobovani":"From the service rooms cross the sorting floor to parcel acceptance. The weighing bay opens off parcel acceptance. For the street door, go from parcel acceptance into the staff entrance. Check the scale beside the loading shutter when the opening file mentions a weighed parcel.",
-	"provoz":"From the service rooms cross the auditorium into the foyer. The film inspection bench stands near the stage. From the foyer, go through the ticket lobby to reach the street door. The interval lounge connects the foyer to the film store."
+	"hudba":"From the service rooms return through the nave, past the pews, into the narthex. Continue into the west porch for the street door. The choir rehearsal room opens off the narthex and connects to the robing room.",
+	"zasobovani":"From the service rooms cross the sorting floor to parcel acceptance. The weighing bay opens off parcel acceptance. For the street door, go from parcel acceptance into the street entrance. Check the scale beside the loading shutter when the opening file mentions a weighed parcel.",
+	"provoz":"From the service rooms cross the auditorium into the foyer. The film inspection bench stands near the stage. From the foyer, go through the ticket lobby to reach the street door. The interval lounge connects the foyer to the public film library."
 }
 const FIELD_GUIDE := "Read the case and visit the place named in the opening lead. Inspect documents on both sides. Take a swab or lift a print at the scene. In Laboratory, prepare the trace and compare it with a reference card you have found. Use Suspects and Timeline to check your account. Choose your answers in Final Report and attach the records that support them. At the building exit, select Submit and leave."
 func _page_spis() -> void:
@@ -525,7 +546,15 @@ func _page_spis() -> void:
 		_right.add_child(_lbl("TO ESTABLISH", 20, RED, _f_title))
 		_right.add_child(_para("   ·   ".join(to_do), 21, INK))
 	_right.add_child(_lbl("CURRENT LEAD", 20, RED, _f_title))
-	_right.add_child(_hand("→ " + (c["first_task"] if f.found.size() < 3 else _next_lead()), 26, RED))
+	_right.add_child(_para(c.first_task if f.display_evidence().is_empty() else _next_lead(),21,INK_BLUE))
+	var recent: Array = f.display_evidence().slice(-3)
+	if not recent.is_empty():
+		_right.add_child(_lbl("LAST COLLECTED   /   OPEN RECORD",17,RED,_f_title))
+		recent.reverse()
+		for record: Dictionary in recent:
+			var jump := _ink_button(String(record.title).left(52) + "  ·  " + _evidence_state(record),16)
+			jump.pressed.connect(_read_source.bind(record.id))
+			_right.add_child(jump)
 	_right.add_child(_rule())
 	_right.add_child(_para("Field Guide lists the public rooms and the route back to the exit. Review collected records in Evidence. Prepare traces in Laboratory. Attach your findings in Final Report, then submit at the building exit.",21,INK))
 	_right.add_child(_heading(tr("journal.hint"), 28))
@@ -536,7 +565,7 @@ func _page_spis() -> void:
 		b.disabled = i > _hint_level + 1
 		b.pressed.connect(func() -> void:
 			_hint_level = maxi(_hint_level, i)
-			_hint_text = f.hint(i)
+			_hint_text = _field_hint(i) if f.is_v3() else f.hint(i)
 			_redraw())
 		hb.add_child(b)
 	_right.add_child(hb)
@@ -563,6 +592,8 @@ func _page_spis() -> void:
 
 ## The next step that follows from what the player has, without naming an answer.
 func _next_lead() -> String:
+	if f.is_v3() and not f.has("soupis"):
+		return "Check the attendance list in the %s. Follow the staff door at the far end of the main hall. Use the floor plan in Field Guide." % Brief.Terms.room(f.c,"R") if f.c.pavilion!="prijem" else "Check the attendance list in Corridor A. Use Field Guide for the floor plan."
 	if f.is_new() and f.draft_filled()==f.dims().size():
 		if f.draft.get("support",[]).is_empty():
 			return "Your answers are saved. Attach supporting records in Final Report before leaving."
@@ -589,11 +620,11 @@ func _overview() -> void:
 	var found: Array = f.display_evidence()
 	var total := 0
 	for e: Dictionary in f.c["evidence"]:
-		if not e["kind"] in ["terminal", "phone"]:
+		if not e.kind in ["terminal", "phone","intro"]:
 			total += 1
 	var waiting := 0
 	for e: Dictionary in found:
-		if e["kind"] == "sample" and not f.analysed.has(e["id"]):
+		if e.kind in ["print","sample"] and not (f.processed if f.is_new() else f.analysed).has(e.id):
 			waiting += 1
 	var tiles := HBoxContainer.new()
 	tiles.add_theme_constant_override("separation", 12)
@@ -601,29 +632,13 @@ func _overview() -> void:
 	tiles.add_child(_tile(tr("overview.unread"), str(f.unread.size()), RED if f.unread.size() > 0 else INK_SOFT))
 	tiles.add_child(_tile(tr("overview.samples"), str(waiting), RED if waiting > 0 else INK_SOFT))
 	_right.add_child(tiles)
-	# místnosti: ● nalezeno, ○ ještě chybí
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 22)
-	grid.add_theme_constant_override("v_separation", 2)
-	for r: String in f.c["roles"]:
-		var have := 0
-		var all := 0
-		for e: Dictionary in f.c["evidence"]:
-			if e["room"] == r and not e["kind"] in ["terminal", "phone"]:
-				all += 1
-				if f.has(e["id"]):
-					have += 1
-		if all == 0:
-			continue
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 8)
-		var nm := _lbl(Brief.Terms.room(f.c, r), 19, INK if have < all else INK_SOFT, _f_semi)
-		nm.custom_minimum_size.x = 190
-		row.add_child(nm)
-		row.add_child(_lbl("●".repeat(have) + "○".repeat(all - have), 18, RED if have < all else Color("#3d6b3a"), _f_semi))
-		grid.add_child(row)
-	_right.add_child(grid)
+	# Do not reveal a room's unused evidence slots.
+	var located := {}
+	for e: Dictionary in found:
+		var room := _where(e)
+		located[room] = int(located.get(room,0))+1
+	for room: String in located:
+		_right.add_child(_para("%s   ·   %d filed" % [room,located[room]],17,INK_SOFT))
 	var sus := 0
 	var out := 0
 	var known: Array = f.known_persons()
@@ -760,6 +775,75 @@ func _page_suspects() -> void:
 
 
 # ------------------------------------------------------------ stránka DŮKAZY
+func _where(e: Dictionary) -> String:
+	if e.has("field_location"):
+		return String({"hudba":"Main nave","provoz":"Main auditorium","zasobovani":"Public sorting floor"}.get(f.c.pavilion,Brief.Terms.room(f.c,e.room)))
+	return Brief.Terms.room(f.c,e.room)
+
+func _field_hint(stage: int) -> String:
+	f.hints_used += 1
+	var guidance := _next_lead()
+	var first := String(Brief.view(f.c).first_task)
+	if f.display_evidence().is_empty() or not f.has("soupis"):
+		if stage == 1: return first
+		var route := String(ROUTE_NOTES.get(f.c.pavilion,""))
+		if stage == 2: return route
+		return first + "  " + ("Follow the chequered floor to Corridor A." if f.c.pavilion=="prijem" else "Cross the large public hall. Use the staff door near the far right corner, then follow the side plates.") + " Sweep the desk and shelves with your torch. Look for the red stripe on a buff tab. Aim at the paper until Read document appears."
+	if stage == 1: return guidance
+	if _has_unanalysed():
+		return guidance + (" Compare like with like. Blood cards cannot identify a print." if stage==2 else " Open Evidence, choose Samples and select the record. Open Laboratory, prepare it, then choose Compare beside a name. A question mark is unreadable. Check more than one reference.")
+	if stage == 2: return guidance + " Open a dated source in Timeline. Compare the interval it covers with the witness statement."
+	return guidance + " In Evidence, turn a record over. Use the Field Guide comparison for a characteristic, then test that filter in People. In Final Report, attach the original records that let you reject other explanations."
+
+func _reset_filters() -> void:
+	_category = "All types"
+	_state = "All states"
+	_filter = ""
+	_escroll = 0
+
+func _read_source(id: String) -> void:
+	_reset_filters()
+	mode="journal"
+	_tab="spis" if id=="uvod" else "dukazy"
+	_sel=id
+	_opened=true
+	_flip=false
+	_back_person=""
+	_redraw()
+
+func _type_of(e: Dictionary) -> String:
+	if e.kind in ["sample","print"]: return "Samples"
+	if e.has("recording") or e.kind=="tape": return "Recordings"
+	if e.get("trait","")!="": return "Traits"
+	if e.kind=="photo": return "Photos"
+	return "Documents"
+
+func _evidence_state(e: Dictionary) -> String:
+	if f.unread.has(e.id): return "Unread"
+	if e.kind in ["sample","print"]:
+		if not (f.processed if f.is_new() else f.analysed).has(e.id): return "Needs lab"
+		if f.is_new() and not f.lab_results.any(func(r): return r.trace==e.id): return "Prepared"
+		return "Compared"
+	if e.get("trait","")!="": return "Compared" if f.recognised(e.id) else "Check trait"
+	return "Both sides" if _turned.has(e.id) else "Opened"
+
+func _filters(values: Array, current: String, field: String) -> OptionButton:
+	var pick := OptionButton.new()
+	pick.theme = _paper_theme()
+	pick.add_theme_font_size_override("font_size",_sz(18))
+	pick.fit_to_longest_item=false
+	pick.custom_minimum_size.x = 175 if field!="_filter" else 216
+	for s: String in values:
+		pick.add_item(s if s!="" else "All rooms")
+		if s==current: pick.select(pick.item_count-1)
+	pick.item_selected.connect(func(idx:int):
+		set(field,values[idx])
+		_escroll=0
+		_opened=false
+		_sel=""
+		_redraw())
+	return pick
+
 func _page_evidence() -> void:
 	var list: Array = f.display_evidence()
 	_left.add_child(_heading(tr("journal.tab.dukazy"), 52))
@@ -767,38 +851,43 @@ func _page_evidence() -> void:
 		_left.add_child(_hand(tr("journal.empty_evidence"), 28, INK_BLUE))
 		_right.add_child(_hand(tr("journal.torch"), 26, INK_SOFT))
 		return
-	var rooms := {}
+	var rooms := [""]
+	var categories := ["All types"]
+	var states := ["All states","Cited"]
 	for e: Dictionary in list:
-		rooms[e["room"]] = true
+		if _where(e) not in rooms: rooms.append(_where(e))
+		if _type_of(e) not in categories: categories.append(_type_of(e))
+		if _evidence_state(e) not in states: states.append(_evidence_state(e))
+	if _state not in states: _state="All states"
+	if _filter not in rooms: _filter=""
 	var chips := HFlowContainer.new()
-	chips.add_theme_constant_override("h_separation", 8)
-	var n_new := list.filter(func(x: Dictionary) -> bool: return f.unread.has(x["id"])).size()
-	for r: String in ["*nove", ""] + rooms.keys():
-		if r == "*nove" and n_new == 0 and _filter != "*nove":
-			continue
-		var b := _ink_button((tr_n("journal.unread_count.one", "journal.unread_count.other", n_new).format({"count": n_new})) if r == "*nove" else (tr("journal.all") if r == "" else "Room · " + Brief.Terms.room(f.c, r)), 18)
-		b.toggle_mode = true
-		b.button_pressed = _filter == r
-		b.pressed.connect(func() -> void:
-			_filter = r
-			_escroll = 0
-			_redraw())
-		chips.add_child(b)
+	chips.add_child(_filters(categories,_category,"_category"))
+	chips.add_child(_filters(states,_state,"_state"))
+	chips.add_child(_filters(rooms,_filter,"_filter"))
 	_left.add_child(chips)
+	var n_new := 0
+	var filtered := []
+	for record:Dictionary in list:
+		if _filter!="" and _where(record)!=_filter:continue
+		if _category!="All types" and _type_of(record)!=_category:continue
+		if _state=="Cited" and record.id not in f.draft.support:continue
+		if _state not in ["All states","Cited"] and _state!=_evidence_state(record) and record.id!=_sel:continue
+		filtered.append(record)
+		if f.unread.has(record.id):n_new+=1
+	list=filtered
+	if list.is_empty():
+		var reset := _ink_button("No matches  ·  Clear filters",20)
+		reset.pressed.connect(func(): _reset_filters(); _redraw())
+		_left.add_child(reset)
+		return
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	if _sel != "" and not f.has(_sel):
 		_sel = ""
-	var shown := 0
 	for e: Dictionary in list:
-		if _filter == "*nove" and not f.unread.has(e["id"]) and e["id"] != _sel:
-			continue
-		if _filter != "" and _filter != "*nove" and e["room"] != _filter:
-			continue
 		grid.add_child(_evidence_card(e))
-		shown += 1
 	var gsc := ScrollContainer.new()
 	gsc.custom_minimum_size = Vector2(0, 600)
 	gsc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -806,8 +895,6 @@ func _page_evidence() -> void:
 	_left.add_child(gsc)
 	gsc.set_deferred("scroll_vertical", _escroll)
 	gsc.get_v_scroll_bar().value_changed.connect(func(v2: float) -> void: _escroll = int(v2))
-	if _filter == "*nove" and shown == 0:
-		_left.add_child(_para(tr("journal.nothing_new"), 18, INK_SOFT))
 	if _back_person != "":
 		var bp := _ink_button(tr("journal.back_person") % f.person(_back_person).get("name", ""), 19)
 		bp.pressed.connect(func() -> void:
@@ -844,9 +931,17 @@ func _page_evidence() -> void:
 	head.add_child(ic)
 	var hc := VBoxContainer.new()
 	hc.add_child(_heading(String(e["title"]).to_upper(), 30))
-	hc.add_child(_lbl(tr("journal.origin").format({"room": Brief.Terms.room(f.c, e.room), "source": f.display_origin(e)}), 18, INK_SOFT, _f_italic))
+	hc.add_child(_lbl(tr("journal.origin").format({"room": _where(e), "source": f.display_origin(e)}), 18, INK_SOFT, _f_italic))
 	head.add_child(hc)
 	_right.add_child(head)
+	var bar := HFlowContainer.new()
+	var cite := _ink_button("Remove citation" if e.id in f.draft.support else "Attach to Final Report",17)
+	cite.pressed.connect(func(): f.toggle_support(e.id); edited.emit(); _redraw())
+	bar.add_child(cite)
+	var timeline := _ink_button("Note on Timeline",17)
+	timeline.pressed.connect(func(): _timeline_source=e.id; _tab="osa"; _redraw())
+	bar.add_child(timeline)
+	_right.add_child(bar)
 	_right.add_child(_sheet(e["back"] if _flip else e["front"], _flip))
 	if f.is_new():
 		_evidence_new_extra(e)
@@ -917,7 +1012,10 @@ func _evidence_card(e: Dictionary) -> Control:
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.custom_minimum_size.x = 170
 	v.add_child(t)
-	var r := _lbl(Brief.Terms.room(f.c, e["room"]), 15, INK_SOFT, _f_italic)
+	var r := _lbl(_where(e), 15, INK_SOFT, _f_italic)
+	var state := _lbl(_evidence_state(e) + ("  ·  Cited" if e.id in f.draft.support else ""),15,RED,_f_semi)
+	state.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(state)
 	r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(r)
 	if f.unread.has(e["id"]):
@@ -927,9 +1025,11 @@ func _evidence_card(e: Dictionary) -> Control:
 		card.add_child(st)
 		st.size_flags_horizontal = Control.SIZE_SHRINK_END
 		st.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	card.focus_mode = Control.FOCUS_ALL
 	card.mouse_filter = Control.MOUSE_FILTER_STOP
 	card.gui_input.connect(func(ev: InputEvent) -> void:
-		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+		if (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) or ev.is_action_pressed("ui_accept"):
+			card.accept_event()
 			_sel = e["id"]
 			_opened = true
 			_flip = false
@@ -1275,6 +1375,7 @@ func _crt_verdict() -> void:
 			_refresh_progress())
 		grid.add_child(ob)
 	_crt_body.add_child(grid)
+	_crt_body.add_child(_crt_text("Attach the original records for each answer. Include the documents that rule out alternatives.",17,CRT_DIM))
 	_crt_body.add_child(_crt_text(tr("report.attachments"), 22))
 	var flow := HFlowContainer.new()
 	flow.add_theme_constant_override("h_separation", 10)
@@ -1304,7 +1405,7 @@ func _crt_verdict() -> void:
 			missing.append(f.dim_name(k))
 	if (f.draft["support"] as Array).is_empty():
 		missing.append("supporting records")
-	_crt_body.add_child(_crt_text(("Still missing: " + ", ".join(missing)) if not missing.is_empty() else "Complete. Submit it at the building exit.", 20, CRT if missing.is_empty() else CRT_DIM))
+	_crt_body.add_child(_crt_text(("Still missing: " + ", ".join(missing)) if not missing.is_empty() else "Draft filled. Check your sources for every answer, then submit at the street exit.", 20, CRT if missing.is_empty() else CRT_DIM))
 
 
 # ------------------------------------------------------------ nové spisy: podezřelí
@@ -1687,6 +1788,14 @@ func _crt_lab_new() -> void:
 		shown.append("?")
 	_crt_body.add_child(_crt_text(tr("lab.readable").format({"marks": " | ".join(shown)}), 30))
 	var res: Array = f.lab_results.filter(func(r: Dictionary) -> bool: return r["trace"] == _trace)
+	if not res.is_empty():
+		var latest: Dictionary=res.back()
+		var key: Array=f.references(kind).get(latest.pid,[])
+		var compare := PackedStringArray()
+		for k in 3:
+			compare.append("%d  %s" % [k+1,"UNKNOWN" if k>=marks.size() or k>=key.size() else ("MATCH" if marks[k]==key[k] else "DIFFERENT")])
+		_crt_body.add_child(_crt_text("    |    ".join(compare),19,Color("#f7d898")))
+		_crt_body.add_child(_crt_text("Contact does not establish when it happened. Check the timeline.",16,CRT_DIM))
 	for r: Dictionary in res.slice(maxi(0, res.size() - 3)):
 		var rr := HBoxContainer.new()
 		rr.add_theme_constant_override("separation", 14)
@@ -1699,6 +1808,7 @@ func _crt_lab_new() -> void:
 						ref_doc = id
 			mode = "journal"
 			_tab = "dukazy"
+			_reset_filters()
 			_sel = _trace
 			_opened = true
 			_pair = [_trace, ref_doc] if ref_doc != "" else []
@@ -1729,7 +1839,7 @@ func _crt_lab_new() -> void:
 		b.pressed.connect(func() -> void:
 			var r: Dictionary = f.lab_compare_ref(_trace, who)
 			GameState.play_2d("keypad_ok" if r["ok"] else "keypad_err", -12.0)
-			_status_text = f.display_comparison(f.lab_results.back())
+			_status_text = ""
 			_redraw())
 		lrow.add_child(b)
 		var nm := _crt_text((f.c["victim"]["name"] + tr("journal.victim_suffix")) if who == "victim" else String(f.person(who).get("name", who)), 19)
@@ -1754,7 +1864,7 @@ func _page_timeline_new() -> void:
 		if k == "window":
 			rows.append([NG_tparse(String(f.c["known_facts"]["window"]).get_slice(" až ", 0)), tr("timeline.interval").format({"window": String(f.c.known_facts.window).replace(" až ", "–").replace(".", ":")}), tr("timeline.brief"), tr("timeline.official"), -1.0, "uvod", -1])
 	var rx := RegEx.new()
-	rx.compile("\\b(1[6-9]|2[0-3])\\.(\\d{2})(?:\\.(\\d{2}))?\\b")
+	rx.compile("\\b([01]?[0-9]|2[0-3])[:.]([0-5][0-9])(?:[:.]([0-5][0-9]))?\\b")
 	for e: Dictionary in f.found_evidence():
 		var found_t := float(f.found_info.get(e["id"], {}).get("t", -1.0))
 		var shown: Dictionary = f.display_ev(e.id)
@@ -1768,19 +1878,20 @@ func _page_timeline_new() -> void:
 			continue
 		if e["kind"] in ["sample", "print"]:
 			continue
-		var txt: String = String(e["front"])
-		for m in rx.search_all(txt):
-			var t := (int(m.get_string(1)) - 21) * 3600 + int(m.get_string(2)) * 60
-			var prec := tr("timeline.incomplete" if e.get("incomplete", false) else "timeline.entry")
-			var translated: String = shown.front
-			var at := translated.find(m.get_string(0).replace(".", ":"))
-			rows.append([t, _snip(translated, at) if at >= 0 else translated, shown.title, prec, found_t, e["id"], -1])
+		if f.unread.has(e.id): continue
+		for face: String in ["front","back"]:
+			if face=="back" and not _turned.has(e.id): continue
+			var txt := String(shown.get(face,""))
+			for m in rx.search_all(txt):
+				var t := (int(m.get_string(1))-21)*3600+int(m.get_string(2))*60+int(m.get_string(3))
+				var prec := tr("timeline.incomplete" if e.get("incomplete",false) else "timeline.entry")
+				rows.append([t,_snip(txt,m.get_start()),String(shown.title)+(" · reverse" if face=="back" else ""),prec,found_t,e.id,-1,face])
 	for pid: String in f.heard:
 		var p: Dictionary = f.person(pid)
 		rows.append([NOTIME, tr("timeline.says").format({"person": p.name, "statement": f.EvidenceText.statement(f.c, p, p.statement[0])}), tr("timeline.testimony"), tr("timeline.allegation"), -1.0, "", -1])
 	for i in f.timeline_notes.size():
 		var n: Dictionary = f.timeline_notes[i]
-		rows.append([int(n.get("t", NOTIME)), tr("timeline.read_time").format({"record": f.display_ev(n.recording_id).title, "time": NG.tstr(n.t, true).replace(".", ":")}) if n.has("recording_id") else String(n.text), tr("timeline.observation" if n.get("source", "") == "pozorování" else "timeline.hypothesis"), tr("timeline.clock_note" if n.get("source", "") == "pozorování" else "timeline.personal"), -1.0, "", i])
+		rows.append([int(n.get("t", NOTIME)), tr("timeline.read_time").format({"record": f.display_ev(n.recording_id).title, "time": NG.tstr(n.t, true).replace(".", ":")}) if n.has("recording_id") else String(n.text), tr("timeline.observation" if n.get("source", "") == "pozorování" else "timeline.hypothesis"), tr("timeline.clock_note" if n.get("source", "") == "pozorování" else "timeline.personal"), -1.0, n.get("source_id",n.get("recording_id","")), i])
 	rows.sort_custom(func(a2: Array, b2: Array) -> bool: return int(a2[0]) < int(b2[0]))
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(0, 600)
@@ -1791,7 +1902,17 @@ func _page_timeline_new() -> void:
 	for r: Array in rows:
 		var t := "—" if int(r[0]) == NOTIME else NG.tstr(int(r[0]), String(r[3]).contains(tr("timeline.camera").format({"clock": ""}).strip_edges())).replace(".", ":")
 		var head := HBoxContainer.new()
-		head.add_child(_lbl("%s   [%s · %s]" % [t, r[3], r[2]], 16, RED if r[3] == tr("timeline.official") else INK_SOFT, _f_type))
+		var title := _para("%s   [%s · %s]" % [t,r[3],r[2]],16,RED if r[3]==tr("timeline.official") else INK_SOFT)
+		title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		head.add_child(title)
+		if r[5]!="" and f.has(r[5]):
+			var origin := _ink_button("Source",16)
+			origin.pressed.connect(func():
+				_read_source(r[5])
+				if r.size()>7 and r[7]=="back":
+					_flip=true
+					_redraw())
+			head.add_child(origin)
 		if int(r[6]) >= 0:
 			var idx: int = r[6]
 			var del := _ink_button(tr("timeline.remove"), 14)
@@ -1807,6 +1928,19 @@ func _page_timeline_new() -> void:
 	_left.add_child(sc)
 	_right.add_child(_heading(tr("timeline.hypotheses"), 28))
 	_right.add_child(_para(tr("timeline.hypotheses_help"), 17, INK_SOFT))
+	var sources := OptionButton.new()
+	sources.theme=_paper_theme()
+	sources.fit_to_longest_item=false
+	sources.add_item("My observation · no record")
+	sources.set_item_metadata(0,"")
+	for entry: Dictionary in f.display_evidence():
+		sources.add_item(entry.title)
+		sources.set_item_metadata(sources.item_count-1,entry.id)
+		if _timeline_source==entry.id: sources.select(sources.item_count-1)
+	sources.item_selected.connect(func(idx:int): _timeline_source=sources.get_item_metadata(idx))
+	_right.add_child(sources)
+	var error := _para("",16,RED)
+	_right.add_child(error)
 	var tin := LineEdit.new()
 	tin.text = f.terminal_view.get("time_draft","")
 	tin.text_changed.connect(func(value: String): f.terminal_view.time_draft=value; edited.emit())
@@ -1820,13 +1954,20 @@ func _page_timeline_new() -> void:
 	var add := _ink_button(tr("timeline.add"), 19)
 	add.pressed.connect(func() -> void:
 		var tt := NOTIME
+		if hin.text.strip_edges()=="":
+			error.text="Add an observation or a contradiction to check."
+			return
 		if tin.text.strip_edges() != "":
+			var check := rx.search(tin.text.strip_edges())
+			if not check or check.get_string()!=tin.text.strip_edges():
+				error.text="Use a 24-hour time such as 21:05, or leave the time blank."
+				return
 			var parts := tin.text.strip_edges().replace(":", ".").split(".")
 			if parts.size() >= 2:
 				tt = (int(parts[0]) - 21) * 3600 + int(parts[1]) * 60 + (int(parts[2]) if parts.size() > 2 else 0)
 		f.terminal_view.erase("time_draft")
 		f.terminal_view.erase("hypothesis_draft")
-		f.timeline_notes.append({"t": tt, "text": hin.text.strip_edges(), "source": "hypotéza", "precision": "vlastní hypotéza"})
+		f.timeline_notes.append({"t": tt, "text": hin.text.strip_edges(), "source_id":_timeline_source, "source": "hypotéza", "precision": "vlastní hypotéza"})
 		f.changed.emit()
 		_redraw())
 	_right.add_child(add)
@@ -2267,7 +2408,10 @@ func _page_people_v3() -> void:
 		section.call("DOES NOT MATCH CURRENT HYPOTHESIS (%d)" % mismatched.size())
 		for p: Dictionary in mismatched:
 			if _sfilter == "check" and _mark_of(p.id) != "check": continue
-			rows.add_child(_people_row(p.id, _row_text(p, "≠"), INK_SOFT))
+			var ruled: bool = f.why(p.id).any(func(r): return r.kind=="records")
+			var manual := _mark_of(p.id)=="out"
+			if _sfilter=="out" and not (manual or ruled): continue
+			rows.add_child(_people_row(p.id, _row_text(p, "✕ ≠" if ruled else ("✕· ≠" if manual else "≠")), INK_SOFT,ruled))
 			shown += 1
 	if not inactive.is_empty() and _show_not_involved and _sfilter == "all":
 		section.call("NOT INVOLVED IN THIS CASE (%d)" % inactive.size())
@@ -2294,7 +2438,7 @@ func _open_record(pid: String, id: String) -> void:
 	_tab = "dukazy"
 	_sel = id
 	_opened = true
-	_filter = ""
+	_reset_filters()
 	_pair = []
 	_redraw()
 
@@ -2322,7 +2466,12 @@ func _person_page_v3(pid: String) -> void:
 		match String(r.kind):
 			"not_involved": txt = "Not involved in this case: signed out before the building was closed. Not available for the accusation."
 			"filter": txt = "Does not match current hypothesis: no %s in this person’s profile. %s" % [_trait_name(r.code), "The trace is connected to the attack by a record." if r.connected else "The trace is not yet connected to the attack."]
-			"records": txt = "Ruled out by records you have read (alibi or other established fact):"
+			"records":
+				txt = "Ruled out by the records below."
+				for ref: String in r.records:
+					for fact: Dictionary in f.ev(ref).get("facts",[]):
+						if fact.t=="alibi" and pid in fact.get("persons",[]):
+							txt="Documented alibi · %s to %s. Check the interval in the source below." % [Brief.clock_text(fact["from"]),Brief.clock_text(fact.to)]
 			"manual": txt = "Your own mark: ruled out. This does not change the case."
 		_right.add_child(_para(txt, 16, RED if r.kind == "records" else INK))
 		for rid: String in r.records:

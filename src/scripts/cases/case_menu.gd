@@ -22,6 +22,7 @@ const LEVEL_COLORS := [Color("#4f7a4a"), Color("#3f6385"), Color("#b5822c"), Col
 static var open_new_on_menu := false
 static var prepared: Dictionary = {}     # připravený spis (opakované otevření náhledu = stejný obsah)
 
+signal practice_requested
 signal equipment_changed
 signal closed
 signal shelve_failed
@@ -660,6 +661,10 @@ func show_handbook() -> void:
 		var item := _ink_button(chapters[i],26)
 		item.pressed.connect(func(): last_method=i; show_handbook())
 		_left.add_child(item)
+	var try_it := _ink_button("Practise with evidence   ·   2 min",25)
+	try_it.pressed.connect(func():practice_requested.emit())
+	_left.add_child(try_it)
+	_left.move_child(try_it,1)
 	var files := _ink_button("Open case archive",25)
 	files.pressed.connect(show_archive)
 	_left.add_child(files)

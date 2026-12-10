@@ -62,6 +62,7 @@ func build(address: String) -> void:
 	wing.build(address,wall)
 	# the hall finish is cut 1.54 m wide here; the timber case closes it right up to that edge
 	wing.fit_door(Geo.node(self,Vector3(PASSAGE_X,0,0)),1.54,2.35,"service_hall")
+	Geo.sign_plate(self,"STAFF ONLY  /  "+{"hudba":"PORCH","zasobovani":"STAFF ENTRANCE","provoz":"STAFF ENTRANCE"}[address],Vector3(PASSAGE_X+1.39,1.55,.168),0,.91,.16,Color("#e8e1d0"),Color("#28231f"),58)
 	var street:Vector2=Wing.STREET[address]
 	exit_point = Vector3(street.x,0,depth+street.y-.17)
 	door_point = Vector3(street.x,0,depth+street.y)

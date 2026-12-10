@@ -13,6 +13,22 @@ var desk_page := CaseMenu.new()
 var page: Control
 var camera := Camera3D.new()
 var focus_text := ""
+const Drill = preload("res://scripts/cases/office_practice.gd")
+func start_drill() -> void:
+	desk_page.hide()
+	enable_desk()
+	var mat := Geo.node(world,Vector3(-3.48,1.036,-.5),90)
+	Geo.box(mat,Vector3(1.26,.025,.57),Vector3.ZERO,Mats.leather(Color("#524638")))
+	camera.fov=48
+	camera.global_position=Vector3(-2.85,2.01,-.5)
+	camera.look_at(mat.global_position,Vector3.UP)
+	camera.make_current()
+	var exercise := Drill.new()
+	hud.add_child(exercise)
+	page=exercise
+	exercise.closed.connect(close_page)
+	exercise.start(camera,mat)
+
 
 ## The open page came from the office menu: Esc returns to the menu, not to the room.
 var from_menu := false
@@ -50,6 +66,7 @@ func _ready() -> void:
 	hud.add_child(desk_page)
 	desk_page.prepare_handbook()
 	desk_page.closed.connect(close_page)
+	desk_page.practice_requested.connect(start_drill)
 	desk_page.equipment_changed.connect(update_equipment)
 	hud.add_child(hint)
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
@@ -185,7 +202,7 @@ func update_hint(label: String) -> void:
 	if label != "":
 		hint.text = key_for("interact") + "   " + label
 	else:
-		hint.text = tr("office.hint").format({"board":key_for("planning_board"),"book":key_for("journal")})
+		hint.text = tr("office.hint").format({"board":key_for("planning_board"),"book":key_for("journal")}) + "   ·   "+key_for("journal")+"  Practice"
 		if File.has_save():
 			hint.text += "   ·   " + tr("menu.continue")
 
@@ -193,6 +210,7 @@ func key_for(action: String) -> String:
 	return preload("res://scripts/cases/case_brief.gd").key_name(action)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if page is Drill: return
 	if not player.is_inside_tree() or (event is InputEventKey and event.echo):
 		return
 	var focus := get_viewport().gui_get_focus_owner()

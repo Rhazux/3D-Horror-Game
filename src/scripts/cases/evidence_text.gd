@@ -109,6 +109,10 @@ static func recording(c: Dictionary, e: Dictionary) -> Dictionary:
 	return rec
 
 static func view(c: Dictionary, e: Dictionary) -> Dictionary:
+	if e.has("field_location") and c.get("lang","") == "en":
+		var moved := e.duplicate()
+		moved.spot_label = Brief.message(e.field_location)
+		return moved
 	if Terms.Legacy.supported(c):
 		return Terms.Legacy.evidence(e)
 	if e.is_empty() or c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2]:

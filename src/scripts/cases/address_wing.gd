@@ -2,9 +2,9 @@ extends Node3D
 const Finish = preload("res://scripts/cases/address_finishes.gd")
 # [name, floor rectangle in metres, fittings]. Coordinates relative to the main hall's rear wall.
 const ROOMS := {
-	"hudba":[["Narthex",[-6.2,0,12.4,5],"porch"],["Baptistery",[-11.8,0,5.6,5],"font"],["Choir room",[6.2,0,8.2,5],"choir"],["Parish registry",[-11.8,5,7.8,6],"register"],["West porch",[-4,5,7,6],"entry"],["Robing room",[3,5,7,6],"robes"]],
-	"zasobovani":[["Parcel acceptance",[-4,0,10,7],"counter"],["Lost mail",[-11,2,7,5],"pigeon"],["Claims office",[-11,7,7,5],"claims"],["Secure store",[-4,7,6,5],"cage"],["Weighing bay",[6,0,8,7],"pallet"],["Staff entrance",[2,7,7,5],"lockers"]],
-	"provoz":[["Foyer",[1,0,7.5,8],"foyer"],["Cloakroom",[8.5,2,4.8,6],"coat"],["Ticket lobby",[1,8,7.5,4.8],"ticket"],["Interval lounge",[-6,0,7,8],"lounge"],["Film store",[-11,0,5,4],"cans"],["Rewind room",[-11,4,5,4],"rewind"],["Usher's office",[-6,8,7,4.8],"ushers"]]
+	"hudba":[["Narthex",[-6.2,0,12.4,5],"porch"],["Baptistery",[-11.8,0,5.6,5],"font"],["Choir rehearsal room",[6.2,0,8.2,5],"choir"],["Parish registry",[-11.8,5,7.8,6],"register"],["West porch",[-4,5,7,6],"entry"],["Robing room",[3,5,7,6],"robes"]],
+	"zasobovani":[["Parcel acceptance",[-4,0,10,7],"counter"],["Lost mail",[-11,2,7,5],"pigeon"],["Claims office",[-11,7,7,5],"claims"],["Secure store",[-4,7,6,5],"cage"],["Weighing bay",[6,0,8,7],"pallet"],["Street entrance",[2,7,7,5],"lockers"]],
+	"provoz":[["Foyer",[1,0,7.5,8],"foyer"],["Cloakroom",[8.5,2,4.8,6],"coat"],["Ticket lobby",[1,8,7.5,4.8],"ticket"],["Interval lounge",[-6,0,7,8],"lounge"],["Public film library",[-11,0,5,4],"cans"],["Preview room",[-11,4,5,4],"rewind"],["Usher's office",[-6,8,7,4.8],"ushers"]]
 }
 # [first room, second room, x, z]. -1 is the main hall.
 const LINKS := {
@@ -92,6 +92,14 @@ func build(id: String, wall_mat: Material) -> void:
 		var side_wall := is_equal_approx(float(link[2]),float(a[0])) or is_equal_approx(float(link[2]),float(a[0]+a[2]))
 		var frame := Geo.node(self,Vector3(link[2],0,link[3]),90.0 if side_wall else 0.0)
 		var pair := [link[0],link[1]]
+		var normal := Vector3.RIGHT if side_wall else Vector3.BACK
+		var tangent := Vector3.BACK if side_wall else Vector3.RIGHT
+		if float(link[2 if side_wall else 3]) == float(a[0 if side_wall else 1]): normal = -normal
+		var other := String(ROOMS[id][link[0]][0]) if link[0] >= 0 else {"hudba":"Main nave","provoz":"Main auditorium","zasobovani":"Public sorting floor"}[id] as String
+		for side: float in [1.0,-1.0]:
+			var face := normal*side
+			var where := frame.position+Vector3.UP*1.55+tangent*1.245+face*(.147 if link[0]==-1 and side>0 else .111)
+			Geo.sign_plate(self, String(ROOMS[id][link[1]][0] if side>0 else other).to_upper(),where,rad_to_deg(atan2(face.x,face.z)),.58,.135,Color("#e8e1d0"),Color("#25241c"),52)
 		if address=="provoz" and link[0]==-1:
 			frame.rotate_y(PI)
 		if pair in OPEN_LINKS[id]:

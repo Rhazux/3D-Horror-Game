@@ -51,6 +51,8 @@ func _ready() -> void:
 	_prompt.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	_prompt.add_theme_constant_override("shadow_offset_x", 2)
 	_prompt.add_theme_constant_override("shadow_offset_y", 2)
+	_prompt.add_theme_color_override("font_outline_color", Color(0.035,0.025,0.018,0.92))
+	_prompt.add_theme_constant_override("outline_size", 6)
 	root.add_child(_prompt)
 
 	_obj_box = VBoxContainer.new()
@@ -168,7 +170,7 @@ func _draw_dot() -> void:
 
 func _on_focus(prompt: String) -> void:
 	_focused = prompt != ""
-	_prompt.text = "[E]  " + prompt if prompt != "" else ""
+	_prompt.text = preload("res://scripts/cases/case_brief.gd").key_name("interact") + " — " + prompt.trim_prefix("[E] ") if prompt != "" else ""
 	_dot.queue_redraw()
 
 

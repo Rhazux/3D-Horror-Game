@@ -54,6 +54,8 @@ func open(f) -> void:
 	v.add_child(P.lbl(c["known"], 21, P.INK_BLUE, "body", true))
 	v.add_child(P.lbl(tr("brief.ask"), 18, P.RED, "type"))
 	v.add_child(P.lbl(c["open"], 26, P.INK, "semi", true))
+	if f.is_v3():
+		v.add_child(P.lbl(String(c.first_task) + "  ·  " + Brief.key_name("journal") + " / Field Guide for the floor plan. Look for buff record tabs with a red stripe.",18,P.RED,"semi",true))
 	var names: Array = (c["persons"] as Array).map(func(p: Dictionary) -> String: return p["name"])
 	v.add_child(P.lbl(tr("brief.duty").format({"count": names.size(), "names": ", ".join(names)}), 17, P.INK_SOFT, "italic", true))
 	v.add_child(P.rule())

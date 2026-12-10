@@ -70,6 +70,8 @@ func _build() -> void:
 	stats.add_child(P.lbl(tr("exit.collected"), 26, P.INK, "semi"))
 	stats.add_child(P.lbl("%d" % _file.found_evidence().size(), 26, P.INK, "semi"))
 	_box.add_child(stats)
+	if sup==0:
+		_box.add_child(P.lbl("No evidence attached. Edit the Final Report to cite your sources.",20,P.RED,"semi",true))
 	if n < total:
 		_box.add_child(P.lbl(tr("exit.empty"), 22, P.INK_SOFT, "italic", true))
 	_box.add_child(P.lbl(tr("exit.final"), 22, P.RED, "italic", true))

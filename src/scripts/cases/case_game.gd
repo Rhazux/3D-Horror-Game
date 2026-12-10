@@ -135,6 +135,7 @@ func _ready() -> void:
 	report["spawn"] = player.global_position
 	hud = HUD.new()
 	add_child(hud)
+	player.field_records = get_tree().get_nodes_in_group("field_records")
 	hud.bind(player)
 	hud.case_label = String(file.c.get("code", ""))
 	hud.case_total = 0
@@ -147,6 +148,8 @@ func _ready() -> void:
 	add_child(_canvas)
 	desk = Desk.new()
 	desk.setup(file)
+	desk.field_level = level
+	desk.field_actor = player
 	_canvas.add_child(desk)
 	terminal_save.one_shot = true
 	terminal_save.wait_time = .34
@@ -576,6 +579,7 @@ func _on_used(id: String) -> void:
 				_autosave()
 			else:
 				GameState.show_message(tr("sample.already"), 3.5)
+			if file.is_new(): _open("journal", id)
 		_:
 			var first: bool = file.collect(id, e["room"], GameState.play_time)
 			node.collected = true

@@ -9,7 +9,13 @@ const PRINTS := "res://assets/investigation/"
 var data: Dictionary
 var evidence_id := ""
 var kind := ""
-var collected := false
+var ticket: Label3D
+var collected := false:
+	set(value):
+		collected = value
+		if is_instance_valid(ticket):
+			ticket.text = "✓  FILED" if value else "◆  RECORD"
+			ticket.modulate = Color("#344039") if value else Color("#761e15")
 var _busy := false
 
 
@@ -85,6 +91,21 @@ func _ready() -> void:
 				ink.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 			_hit(Vector3(0.28, 0.07, 0.34), Vector3(0, 0.03, 0))
 
+
+	if kind in ["doc", "photo", "overlay", "trait", "tape", "sample", "print"]:
+		add_to_group("field_records")
+		# Folded stock, not a billboard. Keep the short tab inside the pick volume.
+		var xy := Vector2(.092, -.112)
+		if kind == "photo": xy = Vector2(.062, -.05)
+		if kind in ["trait", "tape", "print"]: xy = Vector2(.098, -.079)
+		if kind == "sample": xy = Vector2(.202, -.076)
+		var y := .017 if kind == "doc" else .0035
+		var tab := Geo.node(self, Vector3(xy.x, y, xy.y))
+		Geo.box(tab, Vector3(.105,.002,.046),Vector3.ZERO,Mats.solid(Color("#d7b677"),.9),Vector3.ZERO,false)
+		Geo.box(tab, Vector3(.01,.0025,.046),Vector3(-.046,0,0),Mats.solid(Color("#762e22"),.82),Vector3.ZERO,false)
+		ticket = Geo.label(tab,"",Vector3(.005,.0016,0),Vector3(-90,0,0),36,.00045)
+		ticket.shaded = true
+		collected = collected
 
 ## Physical carrier of a characteristic (v3). Each looks like what the record says.
 func _trait_model(code: String) -> void:
@@ -162,31 +183,22 @@ func _print(file: String, size_m: Vector2, center: Vector3, flat: bool, glow := 
 func get_prompt() -> String:
 	if _busy:
 		return ""
+	if collected and kind not in ["phone","terminal","seat"]:
+		return "Review evidence"
 	match kind:
-		"terminal":
-			return tr("interact.terminal")
-		"phone":
-			return tr("interact.phone")
-		"seat":
-			return tr("interact.seat") if not collected else tr("interact.seat_again")
-		"sample":
-			return tr("interact.sample").format({"code": data.get("code", "A")}) if not collected else tr("interact.sample_again")
-		"print":
-			return tr("interact.print").format({"code": data.get("code", "O")}) if not collected else tr("interact.print_again")
-		"tape":
-			return tr("interact.play") if not collected else tr("interact.replay")
-		"photo":
-			return tr("interact.photo") if not collected else tr("interact.see_photo")
-		"overlay":
-			return tr("interact.overlay") if not collected else tr("interact.see_note")
+		"phone": return "Call a witness"
+		"seat": return "Check the witness view"
+		"sample": return "Collect blood sample"
+		"print": return "Examine fingerprint"
+		"tape": return "Collect recording"
+		"photo": return "Inspect photograph"
 		"trait":
-			if collected:
-				return "[E] Review %s" % data.get("title", "")
-			match String(data.get("method", "")):
-				"photo": return "[E] Photograph the detail: %s" % data.get("title", "")
-				"sample": return "[E] Take a fragment: %s" % data.get("title", "")
-			return "[E] Inspect: %s" % data.get("title", "")
-	return tr("interact.inspect").format({"document": data.get("title", "")}) if not collected else tr("interact.file")
+			match String(data.get("method","")):
+				"photo": return "Photograph detail"
+				"sample": return "Take a fragment"
+			return "Inspect trace"
+		"terminal": return ""
+	return "Read document"
 
 
 func interact(_player: Node) -> void:

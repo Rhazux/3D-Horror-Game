@@ -816,7 +816,7 @@ func _room_plate(caption: String, wall_xz: Vector2, facing: float) -> void:
 	const HEIGHT := 0.115
 	const TYPE_SIZE := 72
 	if TranslationServer.get_locale().begins_with("en"):
-		caption = {"POKOJ 104": "ROOM 104", "POKOJ 103": "ROOM 103", "SESTERNA": "NURSES’ STATION", "ÚDRŽBA": "MAINTENANCE", "DENNÍ MÍSTNOST": "DAY ROOM", "PRIMÁŘ": "CONSULTANT", "VYŠETŘOVNA": "EXAMINATION", "KARTOTÉKA": "RECORDS", "OPERAČNÍ SÁL": "OPERATING THEATRE", "TECHNICKÁ MÍSTNOST": "PLANT ROOM", "SKLAD": "STORES", "PATOLOGIE": "PATHOLOGY"}.get(caption,caption)
+		caption = {"POKOJ 104": "ROOM 104", "POKOJ 103": "ROOM 103", "SESTERNA": "NURSES’ STATION", "ÚDRŽBA": "MAINTENANCE", "DENNÍ MÍSTNOST": "DAY ROOM", "PRIMÁŘ": "CONSULTANT", "VYŠETŘOVNA": "EXAMINATION ROOM", "KARTOTÉKA": "MEDICAL RECORDS", "OPERAČNÍ SÁL": "THEATRE ANNEXE", "TECHNICKÁ MÍSTNOST": "PLANT ROOM", "SKLAD": "LINEN STORE", "PATOLOGIE": "PATHOLOGY"}.get(caption,caption)
 	var holder := Geo.node(self, Vector3(wall_xz.x, 1.55, wall_xz.y), facing)
 	holder.name = "RoomPlate_" + caption
 	# Černě lakovaný ocelový držák přesahuje bílý smaltovaný plech po obvodu o 5 mm.
@@ -839,7 +839,7 @@ func _lobby() -> void:
 	Props.spawn(self, "office_chair", Vector3(12.2, 0, 5.55), 200)
 	Props.spawn(self, "shelf_binders", Vector3(14.0 - WB - 0.19, 0, 6.6), -90)
 	Props.spawn(self, "wall_clock", Vector3(11.0, 2.35, 4.11), 0, false)
-	Geo.sign_plate(self, "RECEPCE", Vector3(11.2, 2.5, 8.2), 0, 1.3, 0.2)
+	Geo.sign_plate(self, "RECEPTION" if TranslationServer.get_locale().begins_with("en") else "RECEPCE", Vector3(11.2, 2.5, 8.2), 0, 1.3, 0.2)
 	_papers(Vector3(11.8, 0, 9.5), 5, 0.9, 11)
 	_papers(Vector3(12.6, 0.772, 4.5), 3, 0.15, 3)
 	Props.spawn(self, "chair_row", Vector3(-3.0 + WB + 0.31, 0, 9.0), 90)

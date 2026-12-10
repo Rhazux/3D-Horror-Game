@@ -61,7 +61,7 @@ func _ready() -> void:
 	lines.append("PROBLEMS %d" % problems)
 	_save()
 	print("PROBLEMS %d" % problems)
-	get_tree().quit()
+	get_tree().quit(1 if problems else 0)
 
 func _save() -> void:
 	var f := FileAccess.open(out.path_join("report.txt"), FileAccess.WRITE)
@@ -129,9 +129,12 @@ func _door(map: int, d: HingedDoor) -> void:
 	var tf := d.global_transform
 	pivot.rotation.y = 0.0
 	for i in 2: await get_tree().physics_frame
-	var x0 := -0.15
-	var x1 := w + 0.15
-	var y1 := h + 0.25
+	# A free-standing locker has no surrounding wall or lintel.
+	# Scan its actual cabinet opening and check the full swing as for a door.
+	var furniture:=d.model=="locker_sheet"
+	var x0 := 0.0 if furniture else -0.15
+	var x1 := w if furniture else w + 0.15
+	var y1 := h if furniture else h + 0.25
 	var cols := int((x1 - x0) / 0.01)
 	var rows := int((y1 - 0.0) / 0.01)
 	var img := Image.create(cols, rows, false, Image.FORMAT_RGB8)
@@ -203,14 +206,18 @@ func _window(map: int, win: Dictionary) -> void:
 	var hw: float = win.width * 0.5
 	var hh: float = win.height * 0.5
 	var miss := 0
+	var missed:=AABB()
 	var y := -hh - 0.12
 	while y <= hh + 0.12:
 		var x := -hw - 0.12
 		while x <= hw + 0.12:
 			var p := c + right * x + Vector3.UP * y
-			if _ray(p - o * 0.6, p + o * 0.6).is_empty(): miss += 1
+			if _ray(p - o * 0.6, p + o * 0.6).is_empty():
+				missed = AABB(p,Vector3.ZERO) if miss==0 else missed.expand(p)
+				miss += 1
 			x += 0.01
 		y += 0.01
+	if miss > 6: lines.append("Missing ray bounds %s" % missed)
 	var status := "OK" if miss <= 6 else "GAP"
 	if status != "OK": problems += 1
 	lines.append("window at %s %.2fx%.2f  see-through cm² %d -> %s" % [c.snapped(Vector3.ONE * 0.01), win.width, win.height, miss, status])

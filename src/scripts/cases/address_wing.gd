@@ -18,6 +18,8 @@ const STREET := {"hudba":Vector2(.6,11),"zasobovani":Vector2(5.5,12),"provoz":Ve
 # Passage types follow the same room pairs as LINKS; the postal handling lanes stay cart-width.
 const OPEN_LINKS := {"hudba":[[-1,0],[0,1],[0,4]], "zasobovani":[[-1,0],[0,4]], "provoz":[[0,2],[0,3]]}
 var passage_doors: Dictionary = {}
+var occlusion_points:=PackedVector3Array()
+var occlusion_faces:=PackedInt32Array()
 var locker_leaf: HingedDoor
 var address := ""
 var wall: Material
@@ -72,6 +74,16 @@ func build(id: String, wall_mat: Material) -> void:
 		dress(index,r,ROOMS[id][index][2])
 		stations.wing(self,index,r,ROOMS[id][index][2])
 
+	# Single local occluder per wing. Only opaque wall segments contribute.
+	# Keep the complete door opening visible, including the jamb.
+	if not occlusion_faces.is_empty() and not "--qa-no-wing-occlusion" in OS.get_cmdline_user_args():
+		var mesh:=ArrayOccluder3D.new()
+		mesh.set_arrays(occlusion_points,occlusion_faces)
+		var inst:=OccluderInstance3D.new()
+		inst.occluder=mesh
+		inst.name="WingPartitions"
+		add_child(inst)
+
 	for link: Array in LINKS[id]:
 		var a: Array = ROOMS[id][link[1]][1]
 		var side_wall := is_equal_approx(float(link[2]),float(a[0])) or is_equal_approx(float(link[2]),float(a[0]+a[2]))
@@ -122,6 +134,11 @@ func fit_door(frame: Node3D, opening: float, top: float, key: String, infill: Ma
 		# planted architrave, 3 cm proud of the wall face on both sides
 		Geo.box(frame,Vector3(.065,head+.065,.30),Vector3(side*(half_clear+.0325),(head+.065)*.5,0),casing)
 	Geo.box(frame,Vector3(half_clear*2+.13,.065,.30),Vector3(0,head+.0325,0),casing)
+	# A flexible brush strip closes the 3 mm expansion joint. It sits in
+	# the centre of the rebate so both directions of swing remain usable.
+	for side in [-1,1]:
+		Geo.box(frame,Vector3(.0036,head,.016),Vector3(side*(half_clear-.0016),head*.5,0),Mats.rubber())
+	Geo.box(frame,Vector3(half_clear*2,.0036,.016),Vector3(0,head-.0016,0),Mats.rubber())
 	var leaf := HingedDoor.new()
 	leaf.name=key
 	leaf.position.x=-slab.x*.5
@@ -145,11 +162,35 @@ func segment(axis: int, line: float, a: float, b: float, bottom: float, top: flo
 	var at := Vector3(t,y,line) if axis==0 else Vector3(line,y,t)
 	var size := Vector3(b-a,top-bottom,.103) if axis==0 else Vector3(.103,top-bottom,b-a)
 	Geo.solid_box(self,size,at,wall)
+	if b-a>.06 and top-bottom>.06:
+		var right:Vector3=(Vector3.RIGHT if axis==0 else Vector3.BACK)*((b-a)*.5-.025)
+		var up:=Vector3.UP*((top-bottom)*.5-.025)
+		var start:=occlusion_points.size()
+		occlusion_points.append_array(PackedVector3Array([at-right-up,at+right-up,at+right+up,at-right+up]))
+		for k in [0,1,2,0,2,3,2,1,0,3,2,0]:occlusion_faces.append(start+k)
 	if bottom>0:return
 	var inset := -.064 if far else .064
 	at.y=.084
 	at += Vector3(0,0,inset) if axis==0 else Vector3(inset,0,0)
-	Geo.box(self,Vector3(size.x,.165,size.z),at,Finish.surface("oak_wood_planks",1.25,Color("#735944")))
+	var oak:=Finish.surface("oak_wood_planks",1.25,Color("#735944"))
+	var protection:=Mats.metal_green() if address=="zasobovani" else oak
+	Geo.box(self,Vector3(size.x,.165,size.z),at,protection)
+	# The same cuts as the partition keep trim out of the door reveals.
+	var rail:=Vector3(size.x,.063,.031) if axis==0 else Vector3(.031,.063,size.z)
+	if address=="provoz":
+		at.y=1.018
+		Geo.box(self,rail,at,oak)
+		at.y=1.064
+		Geo.box(self,rail*Vector3(1,.16,1),at,Mats.solid(Color("#a68a5b"),.44,.5))
+	elif address=="zasobovani":
+		for h in [.32,.66]:
+			at.y=h
+			Geo.box(self,rail,at,Mats.rubber())
+	else:
+		at.y=3.28
+		Geo.box(self,rail,at,oak)
+		at.y=3.349
+		Geo.box(self,rail*Vector3(1,.64,1),at,oak)
 
 func work_shelf(at: Vector3, width: float, wood: Material, brackets: Material) -> void:
 	Geo.box(self,Vector3(width,.042,.32),at,wood)
@@ -315,12 +356,13 @@ func dress(index: int, rect: Rect2, use: String) -> void:
 			Geo.paper(cabinet,Vector3(0,.886,0),0,"paper_a.png",.17)
 			Geo.label(cabinet,"STAFF RETURNS",Vector3(0,1.47,-.194),Vector3.ZERO,20,.0012,Color.WHITE)
 			locker_leaf=HingedDoor.new()
+			locker_leaf.name="ReturnsLocker"
 			locker_leaf.model="locker_sheet"
 			locker_leaf.width=.46
 			locker_leaf.height=1.56
 			locker_leaf.open_angle=-95
 			locker_leaf.hinge_material="metal"
-			locker_leaf.position=Vector3(-.23,.09,.234)
+			locker_leaf.position=Vector3(-.23,.097,.261)
 			cabinet.add_child(locker_leaf)
 			Geo.box(locker_leaf._body,Vector3(.025,.11,.033),Vector3(.407,.80,.045),Mats.chrome())
 			var bench := Geo.node(self,Vector3(rect.end.x-1.95,0,centre.y))

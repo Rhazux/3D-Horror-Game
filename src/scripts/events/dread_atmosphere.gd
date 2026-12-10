@@ -171,7 +171,7 @@ func _lights() -> void:
 	# per room: weak working light, some half-working, some dead, never all dark
 	for key: String in _rooms:
 		var list: Array = _rooms[key]
-		list.shuffle()
+		_shuffle_local(list)
 		var n := list.size()
 		var lit := 0
 		for i in n:
@@ -380,6 +380,13 @@ func light_states() -> Dictionary:
 # ------------------------------------------------------------------ physical props
 ## Loose metal in believable places: an iron bar on a free work surface, a tin on a
 ## shelf. They stay put until an event knocks them off; every impact plays a sound.
+func _shuffle_local(values: Array) -> void:
+	for i in range(values.size()-1,0,-1):
+		var j:=_rng.randi_range(0,i)
+		var keep=values[i]
+		values[i]=values[j]
+		values[j]=keep
+
 func _place_props() -> void:
 	var surfaces: Dictionary = level.get("_surfaces") if "_surfaces" in level else {}
 	var protect := _evidence_points()
@@ -394,7 +401,7 @@ func _place_props() -> void:
 					near = true
 			if not near:
 				spots.append(s)
-	spots.shuffle()
+	_shuffle_local(spots)
 	if not spots.is_empty():
 		_props.append(_prop("tin", spots[0].pos, float(spots[0].get("rot", 0.0))))
 	# iron bars leaning in free room corners, away from doors, furniture and records
@@ -402,8 +409,7 @@ func _place_props() -> void:
 	var blocked: Dictionary = level.get("_blocked") if "_blocked" in level else {}
 	var doors: Dictionary = level.get("room_doors") if "room_doors" in level else {}
 	var roles := rects.keys()
-	roles.shuffle()
-	var clutter := _mesh_boxes()
+	_shuffle_local(roles)
 	var bars := 0
 	# beside a door: the floor in front of doors is kept clear for walking, so the
 	# bar stands against the wall next to the frame and falls into an empty floor
@@ -497,11 +503,13 @@ func _prop(kind: String, top: Vector3, rot_deg: float) -> RigidBody3D:
 
 
 func _prop_hit(_other: Node, body: RigidBody3D) -> void:
+	if body.freeze or not body.has_meta("released"): return
 	var speed := body.linear_velocity.length() + body.angular_velocity.length() * 0.1
 	var now := Time.get_ticks_msec() / 1000.0
 	if speed < 0.35 or now - float(body.get_meta("hit_rest")) < 0.07:
 		return
 	body.set_meta("hit_rest", now)
+	body.set_meta("impacts",int(body.get_meta("impacts",0))+1)
 	var kind := str(body.get_meta("kind"))
 	var clip: String = ("bar_hit_%d" % _rng.randi_range(1, 4)) if kind == "bar" else ("can_hit_%d" % _rng.randi_range(1, 2))
 	var db := clampf(-22.0 + 9.0 * log(speed + 1.0) / log(2.0), -30.0, -4.0)
@@ -521,6 +529,7 @@ func _drop_prop(only: RigidBody3D = null) -> bool:
 			best_d = d
 	if best == null:
 		return false
+	best.set_meta("released",true)
 	best.freeze = false
 	var push: Vector3 = best.get_meta("away") if best.has_meta("away") else Vector3(_rng.randf_range(-1, 1), 0, _rng.randf_range(-1, 1)).normalized()
 	best.can_sleep = false
@@ -550,7 +559,13 @@ func _settle(b: RigidBody3D) -> void:
 		b.can_sleep = true
 	await get_tree().create_timer(3.0).timeout
 	if is_instance_valid(b):
-		b.freeze = true                   # lies where it fell; cannot be knocked again
+		# Returning to a kinematic body can restore its original transform.
+		# Keep the actual resting pose, including the rotation after impact.
+		var resting:=b.global_transform
+		b.freeze_mode=RigidBody3D.FREEZE_MODE_STATIC
+		b.freeze=true
+		b.global_transform=resting
+		b.reset_physics_interpolation()
 		_props.erase(b)
 
 
@@ -625,6 +640,19 @@ func _pick_kind() -> String:
 
 func _variant(kind: String) -> String:
 	var clips: Array = KINDS[kind].clips.duplicate()
+	# Preserve event pacing, distance, evidence recordings and accessibility captions.
+	# The material changes with the building. Only existing spatial sources are used.
+	match case_data.get("pavilion",""):
+		"hudba":
+			if kind=="door": clips=["hinge_wood","door_creak_1","door_creak_2"]
+			if kind=="steps": clips=["step_1","step_2","step_3","step_4"]
+		"zasobovani":
+			if kind=="door": clips=["hinge_metal","door_creak_2"]
+			if kind=="steps": clips=["step_t_1","step_t_2","step_t_3","step_t_4"]
+			if kind=="fall_far": clips=["chain_fall","distant_fall"]
+		"provoz":
+			if kind=="creak": clips=["lamp_creak","creak_2","creak_3"]
+			if kind=="door": clips=["door_creak_1","hinge_wood"]
 	if clips.size() > 1:
 		clips.erase(_last_variant.get(kind, ""))
 	var clip: String = clips[_rng.randi() % clips.size()]

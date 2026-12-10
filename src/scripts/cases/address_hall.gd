@@ -215,10 +215,18 @@ func chapel_interior() -> void:
 		Geo.box(self,Vector3(.15,2.96,.16),Vector3(0,5.98,z),oak)
 		for side in [-1,1]:
 			beam(self,Vector3(0,4.51,z),Vector3(side*2.84,6.02,z),.11,.13,oak)
+	var books:=preload("res://scripts/cases/period_stations.gd").new()
+	var hymn_cover:=Mats.leather(Color("#47332b"))
 	for z in [5.0,6.65,8.3,9.95,11.60,13.25,14.90]:
 		for side in [-1,1]:
 			for distance in [1.73,3.34]:
-				Fittings.prayer_bench(Geo.node(self,Vector3(side*distance,0,z),180),Vector3.ZERO,oak)
+				var pew:=Geo.node(self,Vector3(side*distance,0,z),180)
+				Fittings.prayer_bench(pew,Vector3.ZERO,oak)
+				var index:=roundi((z-5.0)/1.65)*4+(2 if side>0 else 0)+(1 if distance>2 else 0)
+				if index in [0,3,6,9,15,16,22,24,27]:
+					books.book(pew,Vector3(.42*sin(index*4.1),.501,.04),sin(index*2.7)*12,hymn_cover)
+				if index in [1,6,14,21]:
+					Geo.paper(pew,Vector3(-.48,.002,.57),index*5.3,"paper_a.png",.155)
 	# Shallow step, linen and carved front. The right-hand aisle leads into the sacristy.
 	Geo.solid_box(self,Vector3(3.66,.14,1.25),Vector3(-.36,.07,.87),stone)
 	Geo.solid_box(self,Vector3(2.12,.96,.72),Vector3(-.36,.62,.86),oak)
@@ -348,8 +356,13 @@ func sorting_floor() -> void:
 			for col in 5:
 				var x := (col-2)*.416
 				Geo.box(rack,Vector3(.024,.37,.52),Vector3(x-.208,y+.20,0),oak)
-				if (col+row)%3==0:
-					Geo.box(rack,Vector3(.29,.056,.21),Vector3(x,y+.046,.02),Mats.sheet(),Vector3(0,col*3-5,0))
+				var route: int=(col*7+row*11+roundi(z*10))%9
+				if route>2:
+					for k in 1+(route%4):
+						var bundle:=Geo.node(rack,Vector3(x+.022*sin(k+route),y+.0165+k*.029,.043+k*.013),sin(route*5.7+k)*6)
+						Geo.box(bundle,Vector3(.275,.027,.193),Vector3.UP*.0135,Mats.sheet() if k%2==0 else carton)
+						Geo.box(bundle,Vector3(.014,.028,.194),Vector3(.049,.014,0),Mats.fabric_double(Color("#967c58")))
+						Geo.box(bundle,Vector3(.037,.001,.029),Vector3(-.10,.0275,-.062),Mats.solid(Color("#76493b")))
 				var brass := Mats.solid(Color("#86714c"),.57,.62)
 				Geo.box(rack,Vector3(.31,.084,.013),Vector3(x,y+.019,.268),brass)
 				Geo.box(rack,Vector3(.275,.059,.006),Vector3(x,y+.019,.278),Mats.sheet())
@@ -428,7 +441,17 @@ func auditorium() -> void:
 			for seat in 6:
 				var pos := Vector3((seat-2.5)*.64,riser,0)
 				var chair := Geo.node(base,pos,180)
-				Fittings.cinema_seat(chair,Vector3.ZERO,velvet,walnut)
+				var wear:=posmod(row*13+seat*7+side*3,19)
+				var cloth:=velvet
+				if wear in [2,5,7]:
+					cloth=Finish.surface("quatrefoil_jacquard_fabric",.62,Color("#986151"))
+				elif wear in [1,8]:
+					cloth=Finish.surface("quatrefoil_jacquard_fabric",.62,Color("#643436"))
+				Fittings.cinema_seat(chair,Vector3.ZERO,cloth,walnut)
+				if wear in [0,2,14]:
+					var stub:=Geo.node(chair,Vector3(.15,.001,.43),row*29.0+seat*7.0)
+					Geo.box(stub,Vector3(.11,.001,.054),Vector3.ZERO,Mats.sheet())
+					Geo.box(stub,Vector3(.008,.0005,.051),Vector3(-.026,.0008,0),Mats.solid(Color("#965548")))
 				Geo.box(chair,Vector3(.408,.034,.023),Vector3(0,.93,-.205),walnut,Vector3(-8,0,0))
 				var back := Vector3(0,.79,-.245)
 				Geo.box(chair,Vector3(.089,.043,.012),back,Mats.solid(Color("#987c50"),.61,.48))

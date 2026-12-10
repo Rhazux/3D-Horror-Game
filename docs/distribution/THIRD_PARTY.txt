@@ -1,4 +1,4 @@
-St. Anne’s Case Files · Credits and distribution notices
+Odložené spisy / Shelved Files · Credits and distribution notices
 
 Project material, procedural artwork and sound: see LICENSE.txt. The new switchboard, pavilion sounds, document printing and signs are generated from source in assets-raw.
 

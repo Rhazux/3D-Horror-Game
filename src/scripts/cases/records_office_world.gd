@@ -181,6 +181,45 @@ func architecture() -> void:
 	Geo.collider(self,Vector3(1.95,.85,.58),Vector3(-3.9,.425,3.77))
 	prop("trash_bin",Vector3(-5.3,0,3.45))
 	prop("radiator",Vector3(-4.6,0,-4.00))
+	records_return()
+
+func records_return() -> void:
+	# Working files behind the spawn. No furniture protrudes into the
+	# entrance, board zoom or the standing area beside the issue counter.
+	var casework:=Geo.node(self,Vector3(2.73,0,4.01),180)
+	var oak:=preload("res://scripts/cases/address_finishes.gd").surface("oak_wood_planks",1.55,Color("#a17e5a"))
+	var metal:=Mats.metal_green()
+	var dark:=Mats.dark_metal()
+	Geo.solid_box(casework,Vector3(3.42,.86,.56),Vector3.UP*.43,metal)
+	Geo.box(casework,Vector3(3.5,.049,.64),Vector3.UP*.885,oak)
+	for i in 5:
+		var x:float=(i-2)*.674
+		for y in [.268,.64]:
+			Geo.box(casework,Vector3(.65,.346,.023),Vector3(x,y,.29),metal)
+			Geo.box(casework,Vector3(.162,.034,.044),Vector3(x,y+.076,.32),dark)
+			Geo.box(casework,Vector3(.119,.059,.012),Vector3(x,y-.014,.309),Mats.chrome())
+			Geo.box(casework,Vector3(.105,.045,.004),Vector3(x,y-.014,.317),Mats.sheet())
+	for i in 3:
+		var x:float=(i-1)*1.09
+		Geo.box(casework,Vector3(1.055,.72,.039),Vector3(x,1.71,-.318),oak)
+		Geo.box(casework,Vector3(1.015,.68,.012),Vector3(x,1.71,-.293),Mats.fabric_double(Color("#716049")))
+		for k in 4:
+			var paper:=Geo.node(casework,Vector3(x+(k-1.5)*.237,1.66+.05*cos(i+k),-.275))
+			paper.rotation.z=sin(float(i*4+k))*.046
+			Geo.box(paper,Vector3(.205,.29,.003),Vector3.ZERO,Mats.sheet())
+			Geo.cyl(paper,.009,.009,Vector3(0,.129,.007),Mats.metal_green(),Vector3(90,0,0),10)
+			for j in 7:
+				Geo.box(paper,Vector3(.148 if j<6 else .08,.003,.001),Vector3(0,.076-j*.023,.002),dark)
+		Geo.sign_plate(casework,["RETURNS","TRANSFERS","ON DUTY"][i],Vector3(x,1.967,-.271),0,.47,.075)
+	for j in 3:
+		var tray:=Geo.node(casework,Vector3(1.272,.912+j*.089,0))
+		Geo.box(tray,Vector3(.31,.012,.4),Vector3.ZERO,dark)
+		Geo.box(tray,Vector3(.245,.019,.345),Vector3.UP*.016,Mats.sheet())
+		for x in [-.15,.15]: Geo.box(tray,Vector3(.01,.088,.394),Vector3(x,.038,0),metal)
+	prop("case_folio",casework.to_global(Vector3(-.42,.912,.04)),14)
+	prop("desk_lamp",casework.to_global(Vector3(-1.26,.912,.04)),162,.85)
+	work_light(casework.to_global(Vector3(-1.22,1.38,.04)),casework.to_global(Vector3(-.85,.92,.03)),Color("#ffddae"),.85,52)
+	prop("wall_clock",Vector3(-3.83,2.31,4.33),180)
 
 func planning_wall() -> void:
 	for side in 2:
@@ -227,6 +266,7 @@ func set_board_texture(texture:Texture2D) -> void:
 		material.emission_enabled = true
 		material.emission_texture = texture
 		material.emission_energy_multiplier = .23
+		if side==1: material.albedo_color=Color("#d3cfc9")
 		board_meshes[side].material_override = material
 
 func work_light(at: Vector3, aim: Vector3, col: Color, energy: float, cone: float) -> void:
@@ -257,6 +297,19 @@ func reference_desk() -> void:
 	Geo.label(book,"FIELD METHODS",Vector3(-.122,.034,0),Vector3(-90,0,0),28,.00049)
 	for i in 6:
 		Geo.box(book,Vector3(.155 if i<5 else .09,.001,.002),Vector3(.127,.034,-.077+i*.023),Mats.dark_metal())
+	# Bookmark, elastic band and brass clips on the field manual.
+	Geo.box(book,Vector3(.012,.001,.383),Vector3(.016,.033,.025),Mats.leather(Color("#823c35")))
+	for z in [-.093,.093]:
+		Geo.cyl(book,.003,.032,Vector3(-.006,.035,z),Mats.chrome(),Vector3(90,0,0),10)
+	var tray:=Geo.node(self,at+Vector3(.265,.924,-.39),-7)
+	Geo.box(tray,Vector3(.135,.012,.274),Vector3.UP*.006,Mats.wood())
+	for side in [-1,1]:
+		Geo.box(tray,Vector3(.009,.027,.27),Vector3(side*.063,.014,0),Mats.wood())
+		Geo.box(tray,Vector3(.13,.027,.008),Vector3(0,.014,side*.132),Mats.wood())
+		var pen:=Geo.node(tray,Vector3(side*.024,.020,.016),side*7)
+		Geo.cyl(pen,.007,.145,Vector3.ZERO,Mats.dark_metal(),Vector3(90,0,0),12)
+		Geo.cyl(pen,.008,.032,Vector3(0,0,-.059),Mats.chrome(),Vector3(90,0,0),12)
+		Geo.box(pen,Vector3(.003,.004,.043),Vector3(0,.008,-.049),Mats.chrome())
 	prop("case_folio",at+Vector3(-.07,.929,.62),12)
 	target("practice","Investigation book",at+Vector3(.12,1.02,.08),Vector3(.82,.43,1.62),0)
 

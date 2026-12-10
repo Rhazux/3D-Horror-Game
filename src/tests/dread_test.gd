@@ -50,8 +50,11 @@ func _ready() -> void:
 						await get_tree().create_timer(3.0).timeout
 						var fallen := 0
 						for b in game.level.find_children("*", "RigidBody3D", true, false):
-							if (b as RigidBody3D).global_position.y < 0.3: fallen += 1
+							if not b.has_meta("kind"): continue
+							print("   BODY ",b.get_meta("kind")," y ",b.global_position.y," hit ",b.get_meta("impacts",0)," frozen ",b.freeze)
+							if b.global_position.y < 0.3 and b.has_meta("impacts"): fallen += 1
 						print("   prop fell: ", fallen)
+						if fallen==0: errors.append("map %d: no prop settled on the floor after impact" % map)
 					break
 				var rects: Dictionary = game.level.room_rects
 				var keys := rects.keys()

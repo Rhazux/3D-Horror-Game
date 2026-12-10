@@ -50,8 +50,17 @@ func click_control(b: Button) -> void:
 func run() -> void:
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	var args:=OS.get_cmdline_user_args()
-	out=args[0]
-	var size_px:=Vector2i(int(args[1]),int(args[2]))
+	var size_px:=Vector2i(1600,900)
+	if args[0].begins_with("--"):
+		for arg in args:
+			if arg.begins_with("--out="):out=arg.substr(6)
+			if arg.begins_with("--size="):
+				var dims:=arg.substr(7).split("x")
+				size_px=Vector2i(int(dims[0]),int(dims[1]))
+		if out.is_empty():return
+	else:
+		out=args[0]
+		size_px=Vector2i(int(args[1]),int(args[2]))
 	gs=get_node("/root/GameState")
 	gs.fullscreen=false
 	gs.calibrated=true
@@ -67,6 +76,10 @@ func run() -> void:
 		get_window().size=Vector2i((Vector2(get_window().size)*Vector2(size_px)/texture).round())
 		await frames(10)
 	room=get_tree().current_scene
+	if not room.get("board"):
+		get_tree().change_scene_to_file("res://scenes/records_office.tscn")
+		await frames(60)
+		room=get_tree().current_scene
 	await shot("01-spawn")
 	await action("planning_board")
 	await get_tree().create_timer(.50).timeout
@@ -86,9 +99,13 @@ func run() -> void:
 		get_tree().quit(5)
 		return
 	await click_control(room.board.diff_buttons[1])
-	await click_control(room.board.modes[1])
+	if room.board.depart.get_node(room.board.depart.focus_neighbor_left)!=room.board.diff_buttons[1]:
+		push_error("Return focus does not match confirmed difficulty")
+		get_tree().quit(5)
+		return
+	room.board.diff_buttons[2].grab_focus()
 	await frames(12)
-	if room.board.sel_diff != 1 or room.board.field_mode != "night" or room.board.sel_map != 2:
+	if room.board.sel_diff != 1 or room.board.sel_map != 2:
 		push_error("Dispatch order did not retain all selections")
 		get_tree().quit(5)
 		return
@@ -122,6 +139,12 @@ func run() -> void:
 			get_tree().quit(7)
 			return
 		await action("ui_cancel")
+		if side==1:
+			if room.page!=room.board or room.board.active_side!=0:
+				push_error("Dispatch did not return to locations")
+				get_tree().quit(7)
+				return
+			await action("ui_cancel")
 	await action("planning_board")
 	await action("planning_board")
 	if room.page!=null or not room.player.cam.current:

@@ -66,6 +66,10 @@ func _ready() -> void:
 	_body.add_child(cs)
 	if Props.has_model(model):
 		Props.spawn(_body, model, Vector3.ZERO, 0.0, false)
+		if model=="or_door_leaf":
+			# Twin theatre leaves meet on a flexible dark edge, carried by
+			# each moving body so the seal travels with the door.
+			Geo.box(_body, Vector3(.009,2.274,.026),Vector3(.881,1.14,0),Mats.rubber())
 	else:
 		Geo.box(_body, Vector3(width - 0.02, height, 0.05), Vector3(width * 0.5, height * 0.5, 0), Mats.metal_cream())
 

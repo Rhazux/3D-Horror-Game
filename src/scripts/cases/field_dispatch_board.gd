@@ -367,6 +367,8 @@ func _toggle(key:String) -> void:
 
 func pick_diff(i:int) -> void:
 	sel_diff = i
+	# Returning left from Depart must land on the last confirmed card.
+	if is_instance_valid(depart): depart.focus_neighbor_left = depart.get_path_to(diff_buttons[i])
 	# focus follows the confirmed choice, so the ring and the selection never disagree
 	if i < diff_buttons.size() and diff_buttons[i].focus_mode != Control.FOCUS_NONE and diff_buttons[i].is_inside_tree():
 		diff_buttons[i].grab_focus()

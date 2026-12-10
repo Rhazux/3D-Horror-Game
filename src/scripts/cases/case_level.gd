@@ -109,7 +109,12 @@ func _link(a: String, b: String) -> Array:
 
 func _room_wall_mat(role: String) -> Material:
 	if role != "" and case_data.pavilion in AddressHall.WORKBENCHES:
-		if case_data.pavilion=="zasobovani" and role in ["T","R","S"]:return AddressHall.Finish.surface("brick_wall_005",2.7)
+		if case_data.pavilion=="zasobovani" and role in ["T","R","L","X","O"]:
+			return AddressHall.Finish.surface("brick_wall_005",2.7)
+		if case_data.pavilion=="hudba" and role in ["V","O","X","T"]:
+			return AddressHall.Finish.surface("plaster_stone_wall_02",2.85,Color("#c8bba6"))
+		if case_data.pavilion=="provoz" and role in ["X","R","V"]:
+			return AddressHall.Finish.surface("plastered_wall_02",2.65,Color("#be9278"))
 		return AddressHall.Finish.surface("plastered_wall_02",2.25,Color("#c1c2b2") if role in ["S","L"] else Color("#cec4ac"))
 	match role:
 		"":
@@ -609,12 +614,13 @@ func _case_furnish() -> void:
 				_against_wall(r, "sofa", 2, 0.5)
 				_against_wall(r, "sideboard", 3, 0.3, true)
 			"L":
-				_against_wall(r, "med_cabinet", 0, 0.15)
-				_against_wall(r, "sink_mirror", 0, 0.85)
+				var venue:String=case_data.pavilion
+				_against_wall(r, "records_shelf" if venue=="zasobovani" else "locker_bank", 0, 0.15)
+				_against_wall(r, "sink_mirror" if venue=="hudba" else "filing_cabinet", 0, 0.85)
 				_against_wall(r, "kitchen_counter", 1, 0.3, true)
-				_against_wall(r, "fridge", 1, 0.9)
+				_against_wall(r, "sideboard" if venue=="hudba" else "cardboard_box", 1, 0.9)
 				_against_wall(r, "instrument_trolley", 2, 0.75, true)
-				_center(r, "exam_table", Vector2(1.3, 0.0), 90.0)
+				_center(r, "workbench" if venue=="provoz" else "table_dining", Vector2(1.3, 0.0), 90.0)
 			"A":
 				for t in [0.15, 0.5, 0.85]:
 					_against_wall(r, "records_shelf", 0, t)
@@ -657,6 +663,8 @@ func _case_dress() -> void:
 	for r: String in case_data["roles"]:
 		var list: Array = DRESS.get(r, [])
 		for model: String in list:
+			if model in ["bio_bin","wheelchair","iv_stand","scale_weight"] and case_data.pavilion!="prijem":
+				continue
 			for tries in 10:
 				if _against_wall(r, model, _rng.randi() % 4, _rng.randf_range(0.05, 0.95), model in DRESS_SURFACE) != null:
 					break

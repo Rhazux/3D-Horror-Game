@@ -75,6 +75,10 @@ static func _collect(n: Node, out: Array) -> void:
 
 ## chunk_of(world_pos) -> String: klíč oblasti (místnost), aby fungovalo zakrývání.
 static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
+	# Bound the cache of material variants to a single merge. The committed
+	# surfaces retain the materials they need after the level is unloaded.
+	_world_copies.clear()
+	var inverse:=root.global_transform.affine_inverse()
 	var meshes := []
 	_collect(root, meshes)
 	var groups := {}
@@ -126,7 +130,7 @@ static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for p: Array in parts:
 			var mi: MeshInstance3D = p[0]
-			st.append_from(mi.mesh, p[1], root.global_transform.affine_inverse() * mi.global_transform)
+			st.append_from(mi.mesh, p[1], inverse * mi.global_transform)
 		var am := st.commit()
 		if am.get_surface_count() == 0:
 			continue
@@ -140,8 +144,21 @@ static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
 		for p: Array in parts:
 			done[p[0]] = true
 	# zdrojové sítě odebrat (uzly zůstávají – mohou nést děti, skripty nebo metadata)
+	var removed:=0
 	for mi: MeshInstance3D in done:
 		mi.mesh = null
+		# Only the new stations opt in. Existing node references (including
+		# dynamic lamp materials, the evidence and their colliders) stay valid.
+		if mi.get_child_count()!=0 or mi.get_script()!=null or mi.has_meta("no_batch"):continue
+		var parent:=mi.get_parent()
+		while parent!=null and parent!=root:
+			if parent.has_meta("station"):
+				mi.free()
+				removed+=1
+				break
+			parent=parent.get_parent()
+	_world_copies.clear()
+	print_verbose("Merged station mesh nodes released: ",removed)
 	return {"source": merged_nodes, "batches": created, "candidates": meshes.size()}
 
 

@@ -44,13 +44,16 @@ func room(prefix: String, title: String, origin: Node3D, r: Rect2, detail: Vecto
 	await shot(prefix+"-a",a,middle)
 	await shot(prefix+"-b",b,middle)
 	var target := origin.to_global(detail)
-	for station in origin.find_children("Station_*","Node3D",true,false):
+	var n:=0
+	for station in origin.find_children("*","Node3D",true,false):
+		if not station.has_meta("station"): continue
 		var pos:Vector3 = origin.to_local(station.global_position)
 		if not r.has_point(Vector2(pos.x,pos.z)): continue
 		var subject:Vector3 = station.global_position+Vector3.UP*1.02
 		print("STATION ",prefix," ",station.get_meta("station")," ",station.global_position)
-		await shot(prefix+"-station",subject+station.global_basis.z*1.85+station.global_basis.x*.51+Vector3.UP*.38,subject)
-		break
+		n+=1
+		var suffix:="" if n==1 else str(n)
+		await shot(prefix+"-station"+suffix,subject+station.global_basis.z*1.85+station.global_basis.x*.51+Vector3.UP*.38,subject)
 	var dir := (middle-target).slide(Vector3.UP).normalized()
 	if dir.is_zero_approx(): dir = origin.global_basis.z
 	await shot(prefix+"-detail",target+dir*minf(1.75,minf(r.size.x,r.size.y)*.34)+Vector3.UP*.48,target)
@@ -82,6 +85,22 @@ func run() -> void:
 		game.player.set_flashlight(true)
 		var level = game.level
 		print("DISPLAY ",get_viewport().get_visible_rect().size," ",state.high_quality, " ",cam.fov)
+		if "--plates" in OS.get_cmdline_user_args():
+			var at:=Vector3(8.7,1.62,11.9)
+			var aim:=Vector3(5.9,1.52,1.9)
+			if m!=0:
+				var hall:Node3D=level.public_hall
+				at=hall.to_global(Vector3(.1,1.62,hall.depth-2.42))
+				aim=hall.to_global(Vector3(-.66,1.66,3.8))
+				if m==2:
+					at=hall.to_global(Vector3(-3.9,1.62,10.05))
+					aim=hall.to_global(Vector3(-hall.width*.5+.52,1.52,7.50))
+			cam.global_position=at
+			cam.look_at(aim)
+			torch.global_transform=cam.global_transform.translated_local(Vector3(.12,-.13,-.06))
+			await frames(48)
+			await shot("pavilon_"+game.file.c.pavilion,at,aim)
+			continue
 		if m==0:
 			for key in level.ROOMS:
 				var a: Array=level.ROOMS[key]

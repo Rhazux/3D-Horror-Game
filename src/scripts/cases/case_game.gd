@@ -208,6 +208,9 @@ func _ready() -> void:
 			_pause_for_ui()
 			if is_instance_valid(loading) and loading.is_inside_tree():
 				await loading.tree_exited   # desky až po doznění načítací obrazovky
+			# Unloading the scene can itself emit loading.tree_exited.
+			if not is_inside_tree() or not _intro.is_inside_tree() or GameState._quitting:
+				return
 			_intro.open(file)
 		else:
 			hud.show_title(String(Brief.view(file.c).title).to_upper(), tr("brief.saved"))

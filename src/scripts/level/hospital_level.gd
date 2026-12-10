@@ -862,6 +862,8 @@ func _lobby() -> void:
 	add_child(el)
 	el.position = Vector3(13.85, 1.2, 12.6)
 	Geo.label(self, "MIMO\nPROVOZ", Vector3(13.82, 1.35, 12.6), Vector3(0, -90, -6), 34, 0.0016, Color(0.6, 0.05, 0.04))
+	# Continuous header bridges the two sidelights and the central entrance.
+	Geo.box(self,Vector3(4.98,.047,.115),Vector3(6,2.536,13.81),Mats.metal_green())
 	exit_sign_mat = Mats.emissive_unique(Color(0.15, 1.0, 0.4), 1.6)
 	Geo.box(self, Vector3(0.13, 0.065, 0.045), Vector3(7.5, 2.55, 13.88), exit_sign_mat)
 	exit_sign_light = Geo.omni(self, Vector3(7.5, 2.55, 13.5), Color(0.2, 1.0, 0.45), 0.35, 3.5)

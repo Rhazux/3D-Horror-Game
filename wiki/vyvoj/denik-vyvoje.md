@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-10 · archiv třídírny a kontrola stažené hry
+
+[[prejimka-v0-14-3-3|Stažená verze 0.14.3.3-dev]] prošla 19 kontrolami. V dřívějším N agent podle obrazovky opravil původní podezření po porovnání dvou časů. V archivu ověřil 3/3 s doklady a 145 XP. [Průchod včetně snímků](../../docs/atlas-0.14.3/PRUCHODY.md). Přímá kontrola snímku v kině odhalila překryv cedulky tenkou nástěnkou.
+
 ## 2026-12-10 · průchod přes příjem zboží
 
 V N313-K6DSZ-A hráč obešel regál úzkou mezerou. Rozmístění nově chrání trasu od středu místnosti k prahu a ponechá místo před cedulkou. [Porovnání pěti spisů](../../docs/atlas-0.14.3/data/pruchody-regaly.csv) zaznamenává 18 přístupů, z toho v R 16 přímých a dva mírně ze strany. Přesun se týká regálů bez stop. Generátor důkazů ani uložené pozice jsme neupravovali.

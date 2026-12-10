@@ -40,4 +40,18 @@ Rozpis doložil přítomnost tří dalších lidí jinde, účtenka z kavárny �
 
 ### Nález při chůzi
 
-[Regál zakrýval část názvu Projection Booth](kino-k/obscured.jpg) při pohledu z kanceláře vedoucího. V témže kódu v K narazil jeden ze tří kontrolních paprsků před tabulkou do překážky. V P `267fc25` zvolila tabulka volnou stranu vedle zárubně a prošly všechny tři. Změna nehýbe nábytkem, dveřmi ani stopami. Všech 14 kontrolovaných cedulek na dané trase v P prošlo.
+[Regál zakrýval část názvu Projection Booth](kino-k/obscured.jpg) při pohledu z kanceláře vedoucího. V témže kódu v K narazil jeden ze tří kontrolních paprsků před tabulkou do překážky. V P `267fc25` se tabulka přesunula na opačnou stranu zárubně a prošly všechny tři kolizní paprsky. Na snímku z R však přes text stále zasahuje tenká korková nástěnka. Samotná kolizní zkouška tento překryv nezachytila. Změna nehýbe nábytkem, dveřmi ani stopami. Všech 14 kontrolovaných cedulek na dané trase v P prošlo pouze zkouškou kolizí.
+
+## Třídírna · N313-K6DSZ-A · Beginner
+
+První pokus ve Windows N. Testující agent otevřel spis, prošel přes úzkou mezeru u regálu a dohledal 13 ze 17 podkladů. Připojil 11 příloh. Po fyzickém odchodu potvrdilo nové otevření v archivu všechny tři podložené odpovědi a první pokus za 145 XP. V laboratorní přihrádce nebyl mezi získanými nálezy žádný vzorek. Záznam trvá 5 549 sekund včetně dlouhého čekání při zaplnění systémového disku. Délka proto nevypovídá o běžné době řešení.
+
+[Výjezd](tridirna-n/board.jpg) · [Přístup v N](tridirna-n/shelf.jpg) · [Půdorys](tridirna-n/map.jpg) · [Laboratoř](tridirna-n/lab.jpg)
+
+<details><summary>Jak čas na kameře změnil obvinění · obsahuje řešení</summary>
+
+Účtenky a vážní lístky vyloučily čtyři osoby. Podpis původně vedl k podezření na Samuela Bennetta. Ze začátku a konce možného intervalu vyšel jediný slučitelný posun hodin. Po přičtení 5 minut a 16 sekund k času 21.29.24 našel agent na druhé pásce ve 21.34.40 Bennetta u příjmu. Zůstal Edward Price. Protokol o nálezu propojil s lékařskou zprávou. K oběma záznamům přidal provozní deník a doklad o seřízení hodin. Snímek ověřoval přítomnost na místě dvanáct sekund po události.
+
+[Druhá páska](tridirna-n/desk_exact.jpg) · [Přílohy](tridirna-n/citations.jpg) · [Archiv](tridirna-n/archived_report.jpg)
+
+</details>

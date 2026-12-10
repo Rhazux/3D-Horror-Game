@@ -2,13 +2,13 @@
 
 **Shelved Files** je anglický název hry Odložené spisy. V téhle detektivce z pohledu první osoby se vracíš k neuzavřeným případům. Co svědek opravdu viděl, komu patří nalezený předmět a která část výpovědi se dá doložit? Závěry i důkazy do protokolu vybíráš sám.
 
-## Windows · 0.14.3.2-dev
+## Windows · 0.14.3.3-dev
 
-[**Stáhnout pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/1dad4d8875a57223256efdd8467bf8e071bc64a2/Odlozene-spisy-0.14.3.2-dev-Windows.zip) · [Zdrojový kód](https://github.com/Rhazux/3D-Horror-Game/tree/45834e69504fbbe2ec61ecdc12925825f292a1fe) · [Ověření staženého ZIPu](wiki/technika/prejimka-v0-14-3-2.md)
+[**Stáhnout pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/56b0de61017f2057e45f4da7cf94b86c741e32bc/Odlozene-spisy-0.14.3.3-dev-Windows.zip) · [Zdrojový kód](https://github.com/Rhazux/3D-Horror-Game/tree/1112ef885c9e1cdcfb2a600275fc9120ccd4896b) · [Ověření staženého ZIPu](wiki/technika/prejimka-v0-14-3-3.md)
 
-SHA-256 `7cd72096463075b5fed2ecc74e4b30893368c37da137e1162c2bd9d2207264e6`
+SHA-256 `9083b56ca085777556d89f726a042f01090d003e007f383d3d72f81f959f8431`
 
-[Poslech na čtyřech mapách](docs/atlas-0.14.3/README.md) · [Pád v nemocnici](docs/atlas-0.14.3/zvuk/nemocnice-po.wav) · [Bouřka na recepci](docs/atlas-0.14.3/zvuk/bourka.wav) · [Původ nahrávek](tools/SOUND-SOURCES.md) · [Předchozí sestavení](wiki/technika/prejimka-v0-14-3-1.md)
+[Poslech na čtyřech mapách](docs/atlas-0.14.3/README.md) · [Pád v nemocnici](docs/atlas-0.14.3/zvuk/nemocnice-po.wav) · [Bouřka na recepci](docs/atlas-0.14.3/zvuk/bourka.wav) · [Původ nahrávek](tools/SOUND-SOURCES.md) · [Předchozí sestavení](wiki/technika/prejimka-v0-14-3-2.md)
 
 Rozbal celý ZIP a spusť `Odlozene-spisy.exe`. PCK nech vedle něj. Před hraním vývojové verze si ponech soukromou kopii uložených her.
 

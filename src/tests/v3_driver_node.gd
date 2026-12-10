@@ -203,9 +203,20 @@ func operate(n, aim:Vector3)->bool:
 	print("MISS ",n.name," ",cell(actor.position)," target ",cell(aim)," stances ",points.size()," ",last_reason)
 	return false
 
+func report_action(id:String) -> bool:
+	for b in game.desk._crt_body.find_children("*","Button",true,false):
+		if b.get_meta("report_action","")!=id:continue
+		b.grab_focus()
+		await frames(2)
+		await key("ui_accept")
+		await frames(5)
+		return true
+	return false
+
 func close_panels():
 	for i in 4:
-		if game._player_ui.visible or game.desk.visible:await key("ui_cancel")
+		if game._player_ui.visible:await button(game._player_ui,tr("deck.close"))
+		elif game.desk.visible:await key("ui_cancel")
 		else:break
 		await frames(14)
 
@@ -321,9 +332,9 @@ func run():
 			answers[k]=h[ix]
 	if not await button(game.desk,tr("report.report")):problem("report tab");return
 	for i in f.dims().size():
-		var menus=game.desk._crt_body.find_children("*","OptionButton",true,false)
 		var k:String=f.dims()[i]
-		var ob:OptionButton=menus[i]
+		if not await report_action("question/"+k):problem("question "+k);return
+		var choices=game.desk._crt_body.find_children("*","Button",true,false).filter(func(b):return b.has_meta("answer"))
 		var idx:=-1
 		if k=="sync":
 			var cam=null
@@ -336,32 +347,24 @@ func run():
 					if fact.t=="flicker_unique":unique=true
 			if cam==null or rec==null or not unique:problem("clock evidence");return
 			var off:int=int(cam)-int(rec)
-			for j in ob.item_count:
-				var label:=ob.get_item_text(j).to_lower()
+			for j in choices.size():
+				var label:String=choices[j].text.to_lower()
 				if label.contains("%d min %02d s" % [absi(off)/60,absi(off)%60]) and label.contains("ahead" if off>0 else "behind"):idx=j
 		else:
-			for j in ob.item_count:
-				if str(ob.get_item_metadata(j))==str(answers[k]):idx=j
+			for j in choices.size():
+				if str(choices[j].get_meta("answer"))==str(answers[k]):idx=j
 		if negative=="empty":continue
-		if negative=="wrong" and k=="who":idx=1+idx%(ob.item_count-1)
-		if idx<1:problem("missing answer "+k);return
-		var expected:=str(ob.get_item_metadata(idx))
-		ob.grab_focus()
-		await key("ui_accept")
-		var popup:=ob.get_popup()
-		if not popup.visible:ob.show_popup()
-		await frames(3)
-		popup.set_focused_item(idx)
-		# Commit the selected visible row through the OptionButton's normal selection signal.
-		ob.select(idx)
-		ob.item_selected.emit(idx)
-		popup.hide()
-		await frames(4)
-		if str(f.draft.get(k,""))!=expected:problem("dropdown "+k);return
+		if idx<0:problem("missing answer "+k);return
+		if negative=="wrong" and k=="who":idx=(idx+1)%choices.size()
+		var expected:=str(choices[idx].get_meta("answer"))
+		if not await report_action("answer/"+expected):problem("answer "+k);return
+		if str(f.draft.get(k,""))!=expected:problem("selection "+k);return
 	if "--layout" in OS.get_cmdline_user_args() and not await geometry_check(false):problem("large text or CRT geometry");return
+	if not await report_action("page/1"):problem("evidence page");return
 	for e in f.display_evidence():
 		if negative in ["empty","weak"]:break
-		if not await button(game.desk,"[ ] "+str(e.title)):problem("attachment "+e.id);return
+		if not await report_action("attach/"+e.id) or e.id not in f.draft.support:problem("attachment "+e.id);return
+	if not await report_action("page/2"):problem("review page");return
 	await close_panels()
 	for n in game.level.get_children():
 		if n.get_script()==load("res://scripts/cases/case_exit.gd"):exits=n;break
@@ -470,9 +473,11 @@ func geometry_check(office:bool)->bool:
 			game.desk.open_desk("protocol")
 			await frames(8)
 			var container:ScrollContainer=game.desk._crt_body.get_parent()
-			for menu:OptionButton in game.desk._crt_body.find_children("*","OptionButton",true,false):
+			var fields=game.desk._crt_body.find_children("*","Button",true,false).filter(func(b):return b.has_meta("report_action"))
+			if fields.is_empty():return false
+			for menu:Button in fields:
 				var r:=menu.get_global_rect()
 				var viewport:=container.get_global_rect()
 				if r.position.x<viewport.position.x-1 or r.end.x>viewport.end.x+1:return false
-			print("LAYOUT CRT AND PEOPLE ",resolution," people ",game.file.c.persons.size()," longest ",longest.name," choices ",game.desk._crt_body.find_children("*","OptionButton",true,false).size())
+			print("LAYOUT CRT AND PEOPLE ",resolution," people ",game.file.c.persons.size()," longest ",longest.name," choices ",fields.size())
 	return true

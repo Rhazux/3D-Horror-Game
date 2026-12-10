@@ -1026,8 +1026,8 @@ func grade() -> Dictionary:
 	var sup_list := []
 	for id: String in draft["support"]:
 		sup_list.append(ev(id).get("title", id))
-	var out := {"dims": dims_out, "ok": ok_n, "solved": ok_n == dims().size(), "support": sup_list, "found": found.size(),
-		"total": _all_clues().size(), "answered": draft_filled(), "date": Time.get_datetime_string_from_system(false, true),
+	var out := {"dims": dims_out, "ok": ok_n, "solved": ok_n == dims().size(), "support": sup_list, "found": found_evidence().size(), "evidence_counts": true,
+		"total": _all_clues().filter(func(e: Dictionary) -> bool: return e.kind != "intro").size(), "answered": draft_filled(), "date": Time.get_datetime_string_from_system(false, true),
 		"story": c["story"], "consequence": c["consequence"], "decisive_text": c.get("decisive", ""), "known": c.get("known", ""), "report": c.get("report", "")}
 	if is_new():
 		out["of"] = dims().size()

@@ -13,8 +13,8 @@ const CaseFileScript := preload("res://scripts/cases/case_file.gd")
 const UI := "res://assets/ui/"
 const F := "res://assets/fonts/"
 const DESIGN := Vector2(1600, 940)
-const INK := Color("#26211b")
-const INK_SOFT := Color("#5b4a33")
+const INK := Color("#191612")
+const INK_SOFT := Color("#403326")
 const INK_BLUE := Color("#1f3550")
 const RED := Color("#a3241c")
 const LEVEL_COLORS := [Color("#4f7a4a"), Color("#3f6385"), Color("#b5822c"), Color("#a3241c")]
@@ -108,7 +108,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_f_title = load(F + "Anton-Regular.ttf")
-	_f_body = load(F + "CrimsonText-Regular.ttf")
+	_f_body = load(F + "CrimsonText-SemiBold.ttf")
 	_f_italic = load(F + "CrimsonText-Italic.ttf")
 	_f_semi = load(F + "CrimsonText-SemiBold.ttf")
 	_f_type = load(F + "texgyrecursor-bold.otf")
@@ -259,7 +259,7 @@ func show_maps() -> void:
 	for i in ND.MAPS.size():
 		var m: Dictionary = ND.MAPS[i]
 		var mi := i
-		_left.add_child(_choice(Terms.pavilion(m["id"]), Terms.pavilion(m["id"], "landmark"), i == sel_map, Color("#5b4a33"), func() -> void:
+		_left.add_child(_choice(Terms.pavilion(m["id"]), Terms.pavilion(m["id"], "landmark"), i == sel_map, Color("#403326"), func() -> void:
 			sel_map = mi
 			show_maps()))
 	var M: Dictionary = ND.MAPS[sel_map]
@@ -274,7 +274,7 @@ func show_maps() -> void:
 	_right.add_child(_rule())
 	var bh := HBoxContainer.new()
 	bh.add_theme_constant_override("separation", 14)
-	var ok := _big_button(tr("select.next"), Color("#5b4a33"))
+	var ok := _big_button(tr("select.next"), Color("#403326"))
 	ok.name = "NextAddress"
 	ok.pressed.connect(show_diffs)
 	bh.add_child(ok)
@@ -703,7 +703,7 @@ func show_archive() -> void:
 		head.add_child(tl)
 		head.add_child(_lbl(tr("archive.closed") if x.status == "uzavřený" else tr("archive.in_progress"), 20, Color("#1e5a3c") if x["status"] == "uzavřený" else RED, _f_title))
 		box.add_child(head)
-		box.add_child(_para(tr("archive.summary").format({"code": x.code, "difficulty": lvn, "count": int(x.get("found", 0)), "date": String(x.get("date", "")).left(16).replace("T", " ")}), 18, INK_SOFT))
+		box.add_child(_para(tr("archive.summary").format({"code": x.code, "difficulty": lvn, "count": maxi(0,int(x.get("found", 0)) - (1 if x.code.begins_with("N") and not x.get("evidence_counts",false) else 0)), "date": String(x.get("date", "")).left(16).replace("T", " ")}), 18, INK_SOFT))
 		var res: Dictionary = x.get("result", {})
 		if not res.is_empty():
 			box.add_child(_lbl(tr("archive.supported").format({"count": int(res.get("ok", 0)), "total": int(res.get("of", 4))}), 20, Color("#1e5a3c") if int(res.get("ok", 0)) == int(res.get("of", 4)) else RED, _f_type))
@@ -941,7 +941,7 @@ func _big_button(t: String, col: Color) -> Button:
 
 func _theme() -> Theme:
 	var t := Theme.new()
-	t.default_font = load(F + "CrimsonText-Regular.ttf")
+	t.default_font = load(F + "CrimsonText-SemiBold.ttf")
 	t.default_font_size = _sz(22)
 	t.set_color("font_color", "Label", INK)
 	t.set_color("font_color", "CheckBox", INK)

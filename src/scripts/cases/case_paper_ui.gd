@@ -3,12 +3,12 @@ extends RefCounted
 ## Společné prvky „papírových“ obrazovek mimo deník: odchod z nemocnice a výsledek spisu.
 
 const F := "res://assets/fonts/"
-const INK := Color("#26211b")
-const INK_SOFT := Color("#5b5246")
+const INK := Color("#191612")
+const INK_SOFT := Color("#3d3428")
 const INK_BLUE := Color("#1f3550")
 const RED := Color("#a3241c")
 const GREEN := Color("#1e5a3c")
-const AMBER := Color("#8a5a12")
+const AMBER := Color("#714406")
 const PAPER := Color("#e8dfc8")
 const PAPER_DARK := Color("#d9cdb0")
 
@@ -17,7 +17,7 @@ static var _fonts := {}
 
 static func font(n: String) -> Font:
 	if not _fonts.has(n):
-		_fonts[n] = load(F + {"title": "Anton-Regular.ttf", "body": "CrimsonText-Regular.ttf", "semi": "CrimsonText-SemiBold.ttf",
+		_fonts[n] = load(F + {"title": "Anton-Regular.ttf", "body": "CrimsonText-SemiBold.ttf", "semi": "CrimsonText-SemiBold.ttf",
 			"italic": "CrimsonText-Italic.ttf", "type": "texgyrecursor-bold.otf"}[n])
 	return _fonts[n]
 

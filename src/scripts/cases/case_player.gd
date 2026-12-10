@@ -9,7 +9,7 @@ signal closed
 const P := preload("res://scripts/cases/case_paper_ui.gd")
 const NG := preload("res://scripts/cases/nc_generator.gd")
 const MON_BG := Color(0.03, 0.06, 0.05)
-const MON_FG := Color(0.62, 0.95, 0.72)
+const MON_FG := Color(0.74, 1.0, 0.82)
 
 var f
 var upgraded := false
@@ -78,6 +78,8 @@ func _build() -> void:
 	cb.toggled.connect(func(v: bool) -> void: _show_sound = v)
 	head.add_child(cb)
 	var close := _btn(tr("deck.close"))
+	close.add_theme_color_override("font_color", Color("#ffdf99"))
+	close.custom_minimum_size = Vector2(142,48)
 	close.pressed.connect(close_player)
 	head.add_child(close)
 	root.add_child(head)
@@ -88,14 +90,15 @@ func _build() -> void:
 	_list = VBoxContainer.new()
 	_list.custom_minimum_size = Vector2(300, 0)
 	body.add_child(_list)
-	_list.add_child(P.lbl(tr("deck.list"), 20, Color("#c8bfa8"), "type"))
+	_list.add_child(P.lbl(tr("deck.list"), 20, Color("#f0e5cc"), "type"))
 	var recs := recordings()
 	if recs.is_empty():
-		_list.add_child(P.lbl(tr("deck.empty"), 18, Color("#c8bfa8"), "italic", true))
+		_list.add_child(P.lbl(tr("deck.empty"), 18, Color("#f0e5cc"), "semi", true))
 	for e: Dictionary in recs:
 		var row := HBoxContainer.new()
 		var b := _btn(String(e["title"]))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.pressed.connect(func() -> void: _load_deck(0, e["id"]))
 		row.add_child(b)
 		if upgraded:
@@ -105,7 +108,7 @@ func _build() -> void:
 			row.add_child(b2)
 		_list.add_child(row)
 	if not upgraded:
-		_list.add_child(P.lbl(tr("deck.upgrade_hint"), 16, Color("#8c836f"), "italic", true))
+		_list.add_child(P.lbl(tr("deck.upgrade_hint"), 18, Color("#dbcdb2"), "semi", true))
 	_decks_box = HBoxContainer.new()
 	_decks_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_decks_box.add_theme_constant_override("separation", 14)
@@ -116,8 +119,8 @@ func _btn(t: String) -> Button:
 	var b := Button.new()
 	b.text = t
 	b.focus_mode = Control.FOCUS_ALL
-	b.add_theme_font_override("font", P.font("type"))
-	b.add_theme_font_size_override("font_size", P.sz(17))
+	b.add_theme_font_override("font", preload("res://assets/fonts/LiberationSans-Bold.ttf"))
+	b.add_theme_font_size_override("font_size", P.sz(18))
 	return b
 
 
@@ -127,6 +130,7 @@ func _load_deck(i: int, id: String) -> void:
 	while _decks.size() <= i:
 		_decks.append({})
 	var e: Dictionary = f.display_ev(id)
+	f.mark_read(id)
 	var d := {"id": id, "t": 0.0, "playing": false, "speed": 1.0, "a": -1.0, "b": -1.0, "loop": false, "rec": e["recording"], "title": e["title"],
 		"flash": 0.0, "cue_epoch": 0, "dark": 0}
 	if not _decks[i].is_empty() and _decks[i].has("ui"):
@@ -149,7 +153,7 @@ func _deck_ui(i: int, d: Dictionary) -> Dictionary:
 	col.add_child(cue)
 	ui["cue"] = cue
 	col.add_child(P.lbl(tr("deck.track") % [i + 1, d["title"]], 18, Color("#e8dfc8"), "type", true))
-	col.add_child(P.lbl(tr("deck.device") % [d["rec"]["device"], d["rec"]["clock"]], 15, Color("#a89f88"), "italic", true))
+	col.add_child(P.lbl(tr("deck.device") % [d["rec"]["device"], d["rec"]["clock"]], 18, Color("#e0d6bd"), "semi", true))
 	var mon := PanelContainer.new()
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = MON_BG
@@ -171,13 +175,13 @@ func _deck_ui(i: int, d: Dictionary) -> Dictionary:
 	var state := Label.new()
 	state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	state.add_theme_font_override("font", load("res://assets/fonts/LiberationMono-Regular.ttf"))
-	state.add_theme_font_size_override("font_size", P.sz(19))
+	state.add_theme_font_size_override("font_size", P.sz(21))
 	state.add_theme_color_override("font_color", MON_FG)
 	state.custom_minimum_size = Vector2(300, 150)
 	mv.add_child(state)
 	ui["state"] = state
 	var snd := Label.new()
-	snd.add_theme_font_size_override("font_size", P.sz(17))
+	snd.add_theme_font_size_override("font_size", P.sz(18))
 	snd.add_theme_color_override("font_color", Color("#ffd28a"))
 	mv.add_child(snd)
 	ui["sound"] = snd
@@ -214,8 +218,8 @@ func _deck_ui(i: int, d: Dictionary) -> Dictionary:
 	spd.item_selected.connect(func(ix: int) -> void: d["speed"] = float(spd.get_item_metadata(ix)))
 	row.add_child(spd)
 	col.add_child(row)
-	var row2 := HBoxContainer.new()
-	row2.add_theme_constant_override("separation", 6)
+	var row2 := HFlowContainer.new()
+	row2.add_theme_constant_override("h_separation", 6)
 	var note := _btn(tr("deck.log"))
 	note.pressed.connect(func() -> void:
 		f.timeline_notes.append({"recording_id": d.id, "t": _clock_val(d), "text": "%s: %s (odečteno z přehrávače)" % [d["title"], _clock(d)], "source": "pozorování", "precision": "hodiny záznamu, posun neověřen"})
@@ -245,7 +249,7 @@ func _deck_ui(i: int, d: Dictionary) -> Dictionary:
 		row2.add_child(bb)
 		row2.add_child(bl)
 	col.add_child(row2)
-	var ab := P.lbl("", 15, Color("#a89f88"), "type")
+	var ab := P.lbl("", 18, Color("#e0d6bd"), "type")
 	col.add_child(ab)
 	ui["ab"] = ab
 	return ui
@@ -373,6 +377,7 @@ func _process(delta: float) -> void:
 
 
 func close_player() -> void:
+	if not visible: return
 	hide()
 	for d: Dictionary in _decks:
 		if not d.is_empty():
@@ -381,7 +386,13 @@ func close_player() -> void:
 	closed.emit()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if visible and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree(): return
+	# Consume pause before the field menu, including when a deck button has focus.
+	if event.is_action_pressed("ui_cancel", true) or event.is_action_pressed("pause", true):
 		get_viewport().set_input_as_handled()
-		close_player()
+		return
+	if event is InputEventKey and event.pressed and (event.keycode == KEY_X or event.physical_keycode == KEY_X):
+		if event.ctrl_pressed or event.alt_pressed or event.meta_pressed: return
+		get_viewport().set_input_as_handled()
+		if not event.echo: close_player()

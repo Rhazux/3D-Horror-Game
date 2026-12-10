@@ -38,7 +38,7 @@ func build(address: String) -> void:
 	Geo.box(self,Vector3(width,height-3.0,.16),Vector3(0,(height+3)/2,0),wall)
 	for side in [-1,1]:
 		var extension := (width-8.25)/2.0
-		Geo.solid_box(self,Vector3(extension,3,.18),Vector3(side*(4.125+extension/2),1.5,0),wall)
+		_opaque(Vector3(extension,3,.18),Vector3(side*(4.125+extension/2),1.5,0),wall)
 	# Bring the interior finish up to the stone/steel jamb of the service opening.
 	for ends in [[-width/2,PASSAGE_X-.77],[PASSAGE_X+.77,width/2]]:
 		Geo.box(self,Vector3(ends[1]-ends[0],3.05,.05),Vector3((ends[1]+ends[0])/2,1.525,.134),wall)
@@ -49,14 +49,21 @@ func build(address: String) -> void:
 		if cinema and ends[0]<-1.40:
 			var cursor:float=ends[0]
 			for px in [-.91,.79]:
-				Geo.solid_box(self,Vector3(px-.35-cursor,height,.12),Vector3((px-.35+cursor)*.5,height*.5,depth-.08),wall)
-				Geo.solid_box(self,Vector3(.70,3.67,.12),Vector3(px,1.835,depth-.08),wall)
-				Geo.solid_box(self,Vector3(.70,height-4.13,.12),Vector3(px,(4.13+height)*.5,depth-.08),wall)
+				_opaque(Vector3(px-.35-cursor,height,.12),Vector3((px-.35+cursor)*.5,height*.5,depth-.08),wall)
+				_opaque(Vector3(.70,3.67,.12),Vector3(px,1.835,depth-.08),wall)
+				_opaque(Vector3(.70,height-4.13,.12),Vector3(px,(4.13+height)*.5,depth-.08),wall)
 				cursor=px+.35
-			Geo.solid_box(self,Vector3(ends[1]-cursor,height,.12),Vector3((ends[1]+cursor)*.5,height*.5,depth-.08),wall)
+			_opaque(Vector3(ends[1]-cursor,height,.12),Vector3((ends[1]+cursor)*.5,height*.5,depth-.08),wall)
 		else:
-			Geo.solid_box(self,Vector3(span,height,.12),Vector3((ends[1]+ends[0])/2,height/2,depth-.08),wall)
-	Geo.solid_box(self,Vector3(1.74,height-2.41,.12),Vector3(mouth,(height+2.41)/2,depth-.08),wall)
+			_opaque(Vector3(span,height,.12),Vector3((ends[1]+ends[0])/2,height/2,depth-.08),wall)
+	_opaque(Vector3(1.74,height-2.41,.12),Vector3(mouth,(height+2.41)/2,depth-.08),wall)
+	if not _indices.is_empty() and not "--qa-no-hall-occlusion" in OS.get_cmdline_user_args():
+		var skin := ArrayOccluder3D.new()
+		skin.set_arrays(_points,_indices)
+		var shield := OccluderInstance3D.new()
+		shield.occluder=skin
+		shield.name="SolidHallWalls"
+		add_child(shield)
 	add_child(wing)
 	wing.position.z = depth
 	wing.build(address,wall)
@@ -117,6 +124,20 @@ func beam(parent: Node3D, a: Vector3, b: Vector3, width: float, depth: float, ma
 	var piece := Geo.box(parent,Vector3(width,a.distance_to(b),depth),(a+b)/2,mat)
 	piece.quaternion = Quaternion(Vector3.UP,(b-a).normalized())
 
+var _points := PackedVector3Array()
+var _indices := PackedInt32Array()
+
+# Use the same solid segments that build the hall. No proxy can bridge a
+# window, projection port or doorway. The plane is inset inside the wall.
+func _opaque(dims:Vector3,at:Vector3,material:Material)->void:
+	Geo.solid_box(self,dims,at,material)
+	if dims.y<=.10 or maxf(dims.x,dims.z)<=.25:return
+	var right := Vector3.RIGHT*(dims.x*.5-.04) if dims.z<dims.x else Vector3.BACK*(dims.z*.5-.04)
+	var up := Vector3.UP*(dims.y*.5-.04)
+	var index:=_points.size()
+	_points.append_array(PackedVector3Array([at-right-up,at+right-up,at+right+up,at-right+up]))
+	for k in [0,1,2,2,3,0,2,1,0,0,3,2]:_indices.append(index+k)
+
 func side_wall(side: int, height: float, wall: Material, chapel: bool, cinema: bool) -> void:
 	var x := side * width / 2.0
 	var openings: Array = [3.0,6.45,9.85,13.2,16.75] if chapel else ([4.6,8.0,11.4] if not cinema and side == 1 else [])
@@ -126,9 +147,9 @@ func side_wall(side: int, height: float, wall: Material, chapel: bool, cinema: b
 	var edge := -.09
 	for z: float in openings:
 		var start := z - opening_width / 2.0
-		Geo.solid_box(self,Vector3(.20,height,start-edge),Vector3(x,height/2.0,(edge+start)/2.0),wall)
-		Geo.solid_box(self,Vector3(.20,sill,opening_width),Vector3(x,sill/2.0,z),wall)
-		Geo.solid_box(self,Vector3(.20,height-head,opening_width),Vector3(x,(height+head)/2.0,z),wall)
+		_opaque(Vector3(.20,height,start-edge),Vector3(x,height/2.0,(edge+start)/2.0),wall)
+		_opaque(Vector3(.20,sill,opening_width),Vector3(x,sill/2.0,z),wall)
+		_opaque(Vector3(.20,height-head,opening_width),Vector3(x,(height+head)/2.0,z),wall)
 		Geo.collider(self,Vector3(.06,head-sill,opening_width),Vector3(x,(head+sill)/2.0,z))
 		if chapel:
 			var bay := Geo.node(self,Vector3(x,sill,z),-90.0*side)
@@ -148,7 +169,7 @@ func side_wall(side: int, height: float, wall: Material, chapel: bool, cinema: b
 					Geo.box(sash,Vector3(opening_width-.085,.012,.06),Vector3(0,1.61-slat*.052,.102),steel,Vector3(33,0,0))
 		edge = z + opening_width/2.0
 	var end := depth+.09
-	Geo.solid_box(self,Vector3(.20,height,end-edge),Vector3(x,height/2.0,(end+edge)/2.0),wall)
+	_opaque(Vector3(.20,height,end-edge),Vector3(x,height/2.0,(end+edge)/2.0),wall)
 	if openings.is_empty():return
 	# A courtyard with two separate depth planes, seen through the panes while moving.
 	var offset := 13.15 if chapel else 11.6

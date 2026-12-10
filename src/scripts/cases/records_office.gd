@@ -17,10 +17,10 @@ const Drill = preload("res://scripts/cases/office_practice.gd")
 func start_drill() -> void:
 	desk_page.hide()
 	enable_desk()
-	var mat := Geo.node(world,Vector3(-3.48,1.036,-.5),90)
-	Geo.box(mat,Vector3(1.26,.025,.57),Vector3.ZERO,Mats.leather(Color("#524638")))
+	var mat := Geo.node(world,Vector3(-3.42,.998,-.362),90)
+	Geo.box(mat,Vector3(1.14,.025,.57),Vector3.ZERO,Mats.leather(Color("#524638")))
 	camera.fov=48
-	camera.global_position=Vector3(-2.85,2.01,-.5)
+	camera.global_position=Vector3(-2.79,1.97,-.362)
 	camera.look_at(mat.global_position,Vector3.UP)
 	camera.make_current()
 	var exercise := Drill.new()
@@ -199,10 +199,12 @@ func _input(event: InputEvent) -> void:
 
 func update_hint(label: String) -> void:
 	focus_text = label
-	if label != "":
+	if Player.pointer_walk and label=="":
+		hint.text = "Click to aim   ·   Use or right-click to interact   ·   Esc  Office menu"
+	elif label != "":
 		hint.text = key_for("interact") + "   " + label
 	else:
-		hint.text = tr("office.hint").format({"board":key_for("planning_board"),"book":key_for("journal")}) + "   ·   "+key_for("journal")+"  Practice"
+		hint.text = tr("office.hint").format({"board":key_for("planning_board"),"book":key_for("journal")})
 		if File.has_save():
 			hint.text += "   ·   " + tr("menu.continue")
 
@@ -305,6 +307,11 @@ func open_station(id: String) -> void:
 		column.add_child(UITheme.title_label(tr("office.title"),48))
 		if File.has_save():
 			column.add_child(UITheme.button("Continue Case",continue_case))
+		column.add_child(UITheme.button("Dispatch board",switch_station.bind("board")))
+		column.add_child(UITheme.button("Practice & field guide",switch_station.bind("practice")))
+		column.add_child(UITheme.button("Pointer walking   ·   "+("On" if Player.pointer_walk else "Off"),func():
+			Player.pointer_walk=not Player.pointer_walk
+			close_page()))
 		column.add_child(UITheme.button(tr("menu.archive"),switch_station.bind("archive")))
 		column.add_child(UITheme.button(tr("menu.settings"),switch_station.bind("settings")))
 		column.add_child(UITheme.button(tr("menu.credits"),switch_station.bind("credits")))

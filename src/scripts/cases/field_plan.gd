@@ -9,6 +9,11 @@ var street: Vector2
 var position_on_plan: Vector2
 var forward: Vector2
 var extent: Rect2
+var entrances: Array[Vector2] = []
+var linked := {}
+var route: Array = []
+var current := -1
+var destination := -1
 var ink := Color("#403d32")
 var paper := Color("#e1d4b6")
 var scale_m := 1.0
@@ -61,6 +66,45 @@ func survey(site, actor: Node3D) -> void:
 		for rec: Array in site._door_record: openings.append(xz(rec[0]))
 		street=xz(site.spawn.origin)
 
+	# A doorway links only the rooms on opposite sides of its threshold.
+	# Exclude exterior holes and corners which touch only one room.
+	current=room_at(position_on_plan)
+	for gap in openings:
+		for axis:Vector2 in [Vector2.RIGHT,Vector2.DOWN]:
+			var first:=room_at(gap-axis*.24)
+			var second:=room_at(gap+axis*.24)
+			if first<0 or second<0 or first==second:continue
+			if not linked.has(first):linked[first]={}
+			if not linked.has(second):linked[second]={}
+			linked[first][second]=gap
+			linked[second][first]=gap
+			break
+
+func room_at(point:Vector2)->int:
+	for i in rooms.size():
+		if rooms[i].has_point(point):return i
+	return -1
+
+func directions(end:int)->String:
+	route.clear()
+	destination=end
+	queue_redraw()
+	if current<0:return "Move inside a room and reopen the plan."
+	var path:={}
+	path[current]=[current]
+	var pending: Array=[current]
+	while pending.size()>0 and not path.has(end):
+		var room: int=pending.pop_front()
+		for neighbour: int in linked.get(room,{}):
+			if path.has(neighbour):continue
+			path[neighbour]=path[room]+[neighbour]
+			pending.append(neighbour)
+	if not path.has(end):return "No direct public passage shown on this plan."
+	route=path[end]
+	var sequence:=PackedStringArray()
+	for index: int in route:sequence.append(names[index])
+	return "Here  ·  "+names[current] if route.size()==1 else "  →  ".join(sequence)
+
 func screen(p:Vector2)->Vector2:
 	return offset + (p-extent.position)*scale_m
 
@@ -77,6 +121,10 @@ func _draw() -> void:
 	for point in openings:
 		draw_circle(screen(point),4.2,paper)
 	draw_rect(Rect2(screen(street)-Vector2(5,5),Vector2(10,10)),Color("#962c1f"))
+	for i in range(1,route.size()):
+		var gap: Vector2 = linked[route[i-1]][route[i]]
+		draw_circle(screen(gap),5.0,Color("#126153"),false,2.2,true)
+	if destination>=0:draw_rect(Rect2(screen(rooms[destination].position),rooms[destination].size*scale_m).grow(-2),Color("#126153"),false,2.0)
 	var here := screen(position_on_plan)
 	var cross := forward.orthogonal()*6
 	draw_colored_polygon(PackedVector2Array([here+forward*10,here-forward*6+cross,here-forward*6-cross]),Color("#145689"))

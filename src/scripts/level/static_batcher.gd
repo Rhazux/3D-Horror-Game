@@ -122,12 +122,44 @@ static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
 	root.set_meta("merged_boxes", boxes)
 	var created := 0
 	var done := {}
+	var instanced := 0
+	var allow_instances := not "--qa-no-repeat-batch" in OS.get_cmdline_user_args()
 	var batch_root := Node3D.new()
 	batch_root.name = "SloucenaGeometrie"
 	root.add_child(batch_root)
 	for k: Array in groups:
 		var g: Dictionary = groups[k]
 		var parts: Array = g["parts"]
+		# Within one room/material chunk replace repeated copies of the same
+		# opaque mesh with its original vertex buffer and instance transforms.
+		# Keep singletons, mirrored bases, multi-surface GLBs and animated objects
+		# on the original path. Do not split a batch into many draw calls.
+		if allow_instances and parts.size()>=8:
+			var source:Mesh=parts[0][0].mesh
+			var same:=source.get_surface_count()==1
+			if same:
+				for p:Array in parts:
+					if p[0].mesh!=source or p[0].global_basis.determinant()<=0:
+						same=false
+						break
+			if same:
+				var mm:=MultiMesh.new()
+				mm.transform_format=MultiMesh.TRANSFORM_3D
+				mm.mesh=source
+				mm.instance_count=parts.size()
+				for index in parts.size():
+					var item:MeshInstance3D=parts[index][0]
+					mm.set_instance_transform(index,inverse*item.global_transform)
+					done[item]=true
+				var repeated:=MultiMeshInstance3D.new()
+				repeated.multimesh=mm
+				repeated.material_override=g.mat
+				repeated.cast_shadow=g.shadow
+				repeated.name="Repeat_%d"%created
+				batch_root.add_child(repeated)
+				created+=1
+				instanced+=parts.size()
+				continue
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for p: Array in parts:
@@ -162,6 +194,6 @@ static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
 			parent=parent.get_parent()
 	_world_copies.clear()
 	print_verbose("Merged station mesh nodes released: ",removed)
-	return {"source": merged_nodes, "batches": created, "candidates": meshes.size()}
+	return {"source": merged_nodes, "batches": created, "candidates": meshes.size(), "instanced":instanced}
 
 

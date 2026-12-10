@@ -12,13 +12,13 @@ signal player_requested(id: String)
 const UI := "res://assets/ui/"
 const F := "res://assets/fonts/"
 const DESIGN := Vector2(1720, 1000)
-const INK := Color("#26211b")
-const INK_SOFT := Color("#494033")
+const INK := Color("#191612")
+const INK_SOFT := Color("#383126")
 const INK_BLUE := Color("#1f3550")
 const RED := Color("#a3241c")
 const PAPER := Color("#e8dfc8")
-const CRT := Color("#7dffb0")
-const CRT_DIM := Color("#3f9c6b")
+const CRT := Color("#b2ffd1")
+const CRT_DIM := Color("#9edbb9")
 const CRT_BG := Color("#04140c")
 const TABS := [["spis", "SPIS"], ["podezreli", "OSOBY"], ["dukazy", "DŮKAZY"], ["osa", "ČASOVÁ OSA"], ["souvislosti", "SOUVISLOSTI"], ["vyslech", "VÝSLECH"]]
 const TAB_COLORS := {"spis": Color("#b8432f"), "podezreli": Color("#c58a2c"), "dukazy": Color("#4f7a4a"), "osa": Color("#3f6385"), "souvislosti": Color("#7a4f7a"), "vyslech": Color("#5f5f52")}
@@ -42,7 +42,6 @@ var _timeline_source := ""
 var _hint_level := 0
 var _hint_text := ""
 var _status_text := ""
-var _acc := {"who": "", "place": "", "window": "", "dispute": "", "support": []}
 var _dirty := true
 var _drawn_page: Array = []
 var _drawn_tabs: Array = []
@@ -108,6 +107,8 @@ func setup(case_file) -> void:
 	_sel = view.get("selected","")
 	_opened = f.has(_sel) and view.get("opened",false)
 	_flip = view.get("reverse",false)
+	_report_step = clampi(int(view.get("report_step",0)),0,2)
+	_report_question = view.get("report_question","")
 	_trace = view.get("trace","")
 	_person = view.get("person","")
 	f.changed.connect(func() -> void: _dirty = true)
@@ -120,7 +121,7 @@ func _t(name: String) -> Texture2D:
 
 
 func _sz(n: int) -> int:
-	return n + (4 if GameState.text_large else 0)
+	return maxi(17, n) + (4 if GameState.text_large else 0)
 
 
 func _ready() -> void:
@@ -129,7 +130,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_f_title = load(F + "Anton-Regular.ttf")
-	_f_body = load(F + "CrimsonText-Regular.ttf")
+	_f_body = load(F + "CrimsonText-SemiBold.ttf")
 	_f_italic = load(F + "CrimsonText-Italic.ttf")
 	_f_semi = load(F + "CrimsonText-SemiBold.ttf")
 	_f_type = load(F + "texgyrecursor-bold.otf")
@@ -251,11 +252,12 @@ func _build_crt() -> void:
 	led.position = Vector2(1500, 912)
 	led.size = Vector2(14, 14)
 	_crt.add_child(led)
-	_crt_tabs.position = Vector2(230, 110)
-	_crt_tabs.add_theme_constant_override("separation", 18)
+	_crt_tabs.position = Vector2(230, 108)
+	_crt_tabs.add_theme_constant_override("separation", 28)
 	_crt.add_child(_crt_tabs)
 	var sc := ScrollContainer.new()
 	sc.position = Vector2(230, 170)
+	sc.follow_focus = true
 	sc.size = Vector2(1260, 690)
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	_crt.add_child(sc)
@@ -268,7 +270,7 @@ func _build_crt() -> void:
 	lines.size = screen.size - Vector2(28, 28)
 	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sh := Shader.new()
-	sh.code = "shader_type canvas_item;\nvoid fragment(){ float l = step(0.5, fract(UV.y * 260.0)); vec2 d = UV - 0.5; float v = smoothstep(0.75, 0.25, length(d * vec2(1.0, 1.2))); COLOR = vec4(0.0, 0.0, 0.0, 0.16 * l + 0.55 * (1.0 - v)); }"
+	sh.code = "shader_type canvas_item;\nvoid fragment(){ float l = step(0.5, fract(UV.y * 260.0)); vec2 d = UV - 0.5; float v = smoothstep(0.75, 0.25, length(d * vec2(1.0, 1.2))); COLOR = vec4(0.0, 0.0, 0.0, 0.055 * l + 0.12 * (1.0 - v)); }"
 	var sm := ShaderMaterial.new()
 	sm.shader = sh
 	lines.material = sm
@@ -404,13 +406,20 @@ func _redraw() -> void:
 				var plan := preload("res://scripts/cases/field_plan.gd").new()
 				plan.survey(field_level,field_actor)
 				_right.add_child(plan)
-				_right.add_child(_para("Blue pointer · you     Red square · street exit     Gaps · doorways",17,INK_BLUE))
+				_right.add_child(_para("North ↑     Blue · you     Red · street exit     Gaps · doorways",17,INK_BLUE))
+				var doors := _para("Select a room below to trace its doorways on the plan. A locked door still needs its key.",17,INK_BLUE)
+				_right.add_child(doors)
 				var key := GridContainer.new()
-				key.columns = 2
-				key.add_theme_constant_override("h_separation",14)
+				key.columns = 3
+				key.add_theme_constant_override("h_separation",5)
+				key.add_theme_constant_override("v_separation",2)
 				for n in plan.names.size():
-					var entry := _lbl("%02d   %s" % [n+1,plan.names[n]],17,INK,_f_semi)
-					entry.custom_minimum_size.x=286
+					var entry := _ink_button("%02d   %s" % [n+1,plan.names[n]]+("   •" if n==plan.current else ""),16)
+					entry.alignment=HORIZONTAL_ALIGNMENT_LEFT
+					entry.pressed.connect(func():doors.text=plan.directions(n))
+					entry.custom_minimum_size.x=191
+					entry.clip_text=true
+					entry.tooltip_text=plan.names[n]
 					key.add_child(entry)
 				_right.add_child(key)
 			_right.add_child(_para(ROUTE_NOTES.get(f.c.get("pavilion",""),"Return to the public entrance to submit your report."),23,INK))
@@ -1216,7 +1225,13 @@ func _draw_crt() -> void:
 		var b := Button.new()
 		b.text = t[1]
 		b.flat = true
-		b.add_theme_font_override("font", _f_mono)
+		var tab_style := StyleBoxFlat.new()
+		tab_style.bg_color = Color.TRANSPARENT
+		tab_style.set_content_margin_all(6)
+		tab_style.border_width_bottom = 3
+		tab_style.border_color = CRT if _tab == t[0] else Color.TRANSPARENT
+		b.add_theme_stylebox_override("normal",tab_style)
+		b.add_theme_font_override("font", preload("res://assets/fonts/LiberationSans-Bold.ttf"))
 		b.add_theme_font_size_override("font_size", _sz(26))
 		b.add_theme_color_override("font_color", CRT if _tab == t[0] else CRT_DIM)
 		b.add_theme_color_override("font_hover_color", Color.WHITE)
@@ -1247,7 +1262,7 @@ func _crt_text(t: String, size: int, col: Color = CRT) -> Label:
 	l.add_theme_font_size_override("font_size", _sz(size))
 	l.add_theme_color_override("font_color", col)
 	l.add_theme_color_override("font_shadow_color", Color(col.r, col.g, col.b, 0.35))
-	l.add_theme_constant_override("shadow_outline_size", 6)
+	l.add_theme_constant_override("shadow_outline_size", 1)
 	return l
 
 
@@ -1311,22 +1326,19 @@ func _crt_lab() -> void:
 		_crt_body.add_child(_crt_text("· " + Brief.Terms.Legacy.text(t), 17, CRT_DIM))
 
 
-var _progress_label:Label
-func _refresh_progress()->void:
-	if is_instance_valid(_progress_label):
-		_progress_label.text=tr("report.draft_progress").format({"answered":f.draft_filled(),"total":f.dims().size(),"attached":f.draft["support"].size()})
+var _report_step := 0
+var _report_question := ""
+var _report_focus := ""
+var _report_offsets := Vector2i.ZERO
 
 func _crt_verdict() -> void:
-	_acc = f.draft
-	_crt_body.add_child(_crt_text(tr("report.draft"), 18, CRT_DIM))
-	_crt_body.add_child(_crt_text(tr("report.submit"), 17, CRT_DIM))
 	var known: Array = f.known_persons()
 	var opts := {
 		"who": known.map(func(p: Dictionary) -> Array: return [p["id"], p["name"]]),
 		"place": (f.c["places"] as Array).map(func(r: String) -> Array: return [r, Brief.Terms.room(f.c, r)]),
 		"window": (f.c["windows"] as Array).map(func(w: String) -> Array: return [w, w.replace(" až ", "–").replace(".", ":")]),
 		"dispute": (f.c.get("disputes", []) as Array).map(func(d: Dictionary) -> Array: return [d.id, Brief.Terms.Legacy.text(d.text)]),
-		"item": (f.c.get("items_list", []) as Array).map(func(d: Dictionary) -> Array: return [d.id, tr("item." + String(d.id)) if f.is_new() else d.text]),
+		"item": (f.c.get("items_list", []) as Array).map(func(d: Dictionary) -> Array: return [d.id, preload("res://scripts/cases/result_text.gd").answer(f.c,"item",d.id) if f.is_new() else d.text]),
 		"sync": (f.c.get("sync_options", []) as Array).map(func(d: Dictionary) -> Array: return [d["id"], f.EvidenceText.sync_option(f.c, d.id) if f.c.has("sync_info") else d.text]),
 	}
 	var labels := {"who": tr("report.perp"), "place": tr("report.place"), "window": tr("report.window"), "dispute": tr("report.dispute"), "item": tr("report.item"), "sync": tr("report.sync")}
@@ -1334,79 +1346,26 @@ func _crt_verdict() -> void:
 	if f.is_new():
 		labels["who"] = tr("report.who")
 		order = ["who"] + (f.dims() as Array).filter(func(k: String) -> bool: return k != "who")
-		for k: String in f.c.get("known_facts", {}):
-			var kv := String(f.c["known_facts"][k])
-			_crt_body.add_child(_crt_text(tr("report.known").format({"question": labels.get(k, k), "value": Brief.Terms.room(f.c, kv) if k == "place" else kv.replace(" až ", "–").replace(".", ":")}), 19, CRT_DIM))
-	var grid := VBoxContainer.new()
-	grid.add_theme_constant_override("v_separation", 10)
-	for k: String in order:
-		grid.add_child(_crt_text(labels[k] + ("" if String(labels[k]).ends_with("?") else ":"), 30 if (f.is_new() and k == "who") else 22))
-		var ob := OptionButton.new()
-		ob.fit_to_longest_item = false
-		ob.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		ob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		ob.add_theme_font_override("font", _f_mono)
-		ob.add_theme_font_size_override("font_size", _sz(20))
-		ob.add_theme_color_override("font_color", CRT)
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.05, 0.18, 0.11)
-		sb.border_color = CRT_DIM
-		sb.set_border_width_all(2)
-		sb.set_content_margin_all(8)
-		for st: String in ["normal", "hover", "pressed", "focus"]:
-			var state:=sb.duplicate() as StyleBoxFlat
-			if st=="focus":
-				state.bg_color=Color.TRANSPARENT
-				state.border_color=Color("#f5d89a")
-			elif st=="hover":state.bg_color=Color("#195337")
-			ob.add_theme_stylebox_override(st,state)
-		ob.add_item(tr("report.none"))
-		ob.set_item_metadata(0, "")
-		var i := 1
-		for o: Array in opts[k]:
-			ob.add_item(o[1])
-			ob.set_item_metadata(i, o[0])
-			if o[0] == String(_acc.get(k, "")):
-				ob.select(i)
-			i += 1
-		ob.item_selected.connect(func(idx: int) -> void:
-			f.set_draft(k,String(ob.get_item_metadata(idx)))
-			edited.emit()
-			_refresh_progress())
-		grid.add_child(ob)
-	_crt_body.add_child(grid)
-	_crt_body.add_child(_crt_text("Attach the original records for each answer. Include the documents that rule out alternatives.",17,CRT_DIM))
-	_crt_body.add_child(_crt_text(tr("report.attachments"), 22))
-	var flow := HFlowContainer.new()
-	flow.add_theme_constant_override("h_separation", 10)
-	flow.add_theme_constant_override("v_separation", 6)
-	for e: Dictionary in f.display_evidence():
-		var b := _crt_button(("[X] " if e["id"] in _acc["support"] else "[ ] ") + e["title"])
-		b.pressed.connect(func() -> void:
-			f.toggle_support(e["id"])
-			_redraw())
-		flow.add_child(b)
-	_crt_body.add_child(flow)
-	if f.is_new() and not f.pins.is_empty():
-		var pa := _crt_button(tr("report.pins"))
-		pa.pressed.connect(func() -> void:
-			for x: Dictionary in f.pins.get(String(_acc.get("who", "")), []):
-				if not (x["ev"] in f.draft["support"]):
-					f.toggle_support(x["ev"])
-			_redraw())
-		_crt_body.add_child(pa)
-	_progress_label=_crt_text("",20,CRT)
-	_crt_body.add_child(_progress_label)
-	_refresh_progress()
-	# what is still missing before the report can be submitted at the exit
-	var missing := PackedStringArray()
-	for k: String in order:
-		if k in f.dims() and String(_acc.get(k, "")) == "":
-			missing.append(f.dim_name(k))
-	if (f.draft["support"] as Array).is_empty():
-		missing.append("supporting records")
-	_crt_body.add_child(_crt_text(("Still missing: " + ", ".join(missing)) if not missing.is_empty() else "Draft filled. Check your sources for every answer, then submit at the street exit.", 20, CRT if missing.is_empty() else CRT_DIM))
+	var report := preload("res://scripts/cases/report_desk.gd").new()
+	_crt_body.add_child(report)
+	report.build(f,_report_step,_report_question,opts,labels,order,_report_focus,_report_offsets)
+	_report_question = report.question
+	_report_focus = ""
+	report.inspect.connect(_read_source)
+	report.navigate.connect(_report_navigate.bind(report))
 
+func _report_navigate(step: int, question: String, target: String, report: Control) -> void:
+	if step == _report_step:
+		_report_offsets = Vector2i(report.scrolls[0].scroll_vertical, report.scrolls[1].scroll_vertical if question == _report_question else 0)
+	else:
+		_report_offsets = Vector2i.ZERO
+	_report_question = question
+	_report_step = step
+	_report_focus = target
+	f.terminal_view.report_step = step
+	f.terminal_view.report_question = question
+	edited.emit()
+	_redraw()
 
 # ------------------------------------------------------------ nové spisy: podezřelí
 const MARK_TXT := {"": "○ open", "check": "? checking", "out": "✕ ruled out", "sus": "? checking"}
@@ -1757,6 +1716,8 @@ func _crt_lab_new() -> void:
 	_crt_body.add_child(_crt_text(tr("journal.lab"), 18, CRT_DIM))
 	if traces.is_empty():
 		_crt_body.add_child(_crt_text(tr("journal.lab.empty"), 24))
+		_crt_body.add_child(_crt_text("Only physical samples appear here. Look for a blood stain or a fingerprint. Use 1 for the swab or 2 for the brush, then press E at the mark.",22,CRT_DIM))
+		_crt_body.add_child(_crt_text("Check Evidence for documents and recordings. Some cases can be solved without a sample.",21,CRT_DIM))
 		return
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
@@ -1900,7 +1861,7 @@ func _page_timeline_new() -> void:
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.add_child(v)
 	for r: Array in rows:
-		var t := "—" if int(r[0]) == NOTIME else NG.tstr(int(r[0]), String(r[3]).contains(tr("timeline.camera").format({"clock": ""}).strip_edges())).replace(".", ":")
+		var t := "—" if int(r[0]) == NOTIME else NG.tstr(int(r[0]), int(r[0])%60!=0 or String(r[3]).contains(tr("timeline.camera").format({"clock": ""}).strip_edges())).replace(".", ":")
 		var head := HBoxContainer.new()
 		var title := _para("%s   [%s · %s]" % [t,r[3],r[2]],16,RED if r[3]==tr("timeline.official") else INK_SOFT)
 		title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -2039,7 +2000,7 @@ func _typed(t: String, size: int) -> Label:
 	return l
 
 
-func _sheet(text: String, back: bool, size := 20) -> Control:
+func _sheet(text: String, back: bool, size := 22) -> Control:
 	var pc := PanelContainer.new()
 	var sb := StyleBoxTexture.new()
 	sb.texture = _t("sheet_back.png" if back else "sheet_typed.png")
@@ -2056,12 +2017,15 @@ func _sheet(text: String, back: bool, size := 20) -> Control:
 	var tape := TextureRect.new()
 	tape.texture = _t("tape.png")
 	tape.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tape.position = Vector2(220, -18)
-	tape.size = Vector2(150, 40)
 	tape.rotation = deg_to_rad(-3)
 	tape.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pc.add_child(tape)
-	tape.top_level = false
+	# PanelContainer stretches direct children over the text. Keep the tape on the margin.
+	var edge := Control.new()
+	edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pc.add_child(edge)
+	edge.add_child(tape)
+	tape.size = Vector2(138, 25)
+	tape.position = Vector2(195, -34)
 	return pc
 
 
@@ -2087,7 +2051,7 @@ func _ink_button(t: String, size: int) -> Button:
 	b.add_theme_color_override("font_color", INK)
 	b.add_theme_color_override("font_hover_color", RED)
 	b.add_theme_color_override("font_pressed_color", RED)
-	b.add_theme_color_override("font_disabled_color", Color(0.35, 0.32, 0.28, 0.45))
+	b.add_theme_color_override("font_disabled_color", Color(0.29, 0.25, 0.22, 0.72))
 	var n := StyleBoxFlat.new()
 	n.bg_color = Color(0.15, 0.12, 0.08, 0.06)
 	n.border_color = Color(0.15, 0.13, 0.1, 0.55)
@@ -2204,7 +2168,7 @@ func _outline_box(base: StyleBoxTexture, col: Color) -> StyleBoxTexture:
 
 func _paper_theme() -> Theme:
 	var t := Theme.new()
-	t.default_font = load(F + "CrimsonText-Regular.ttf")
+	t.default_font = load(F + "CrimsonText-SemiBold.ttf")
 	t.default_font_size = _sz(22)
 	t.set_color("font_color", "Label", INK)
 	var le := StyleBoxFlat.new()
@@ -2215,7 +2179,7 @@ func _paper_theme() -> Theme:
 	t.set_stylebox("normal", "LineEdit", le)
 	t.set_stylebox("focus", "LineEdit", le)
 	t.set_color("font_color", "LineEdit", INK_BLUE)
-	t.set_color("font_placeholder_color", "LineEdit", Color(0.3, 0.3, 0.3, 0.5))
+	t.set_color("font_placeholder_color", "LineEdit", Color(0.19, 0.18, 0.15, 0.85))
 	var ob := StyleBoxFlat.new()
 	ob.bg_color = Color(0.15, 0.12, 0.08, 0.08)
 	ob.border_color = Color(0.15, 0.13, 0.1, 0.6)
@@ -2235,7 +2199,7 @@ func _paper_theme() -> Theme:
 	t.set_stylebox("panel", "PopupMenu", pm)
 	t.set_color("font_color", "PopupMenu", INK)
 	t.set_color("font_hover_color", "PopupMenu", RED)
-	t.set_font("font", "PopupMenu", load(F + "CrimsonText-Regular.ttf"))
+	t.set_font("font", "PopupMenu", load(F + "CrimsonText-SemiBold.ttf"))
 	t.set_font_size("font_size", "PopupMenu", _sz(22))
 	var hov := StyleBoxFlat.new()
 	hov.bg_color = Color(0.64, 0.14, 0.11, 0.15)
@@ -2321,7 +2285,7 @@ func _people_row(pid: String, text: String, colour: Color, strike := false) -> C
 	b.text = text
 	b.flat = pid != _person
 	b.add_theme_color_override("font_color", Color("#fff9e8") if pid == _person else colour)
-	b.add_theme_color_override("font_hover_color", RED)
+	b.add_theme_color_override("font_hover_color", Color.WHITE if pid == _person else RED)
 	if pid == _person:
 		var fill := StyleBoxFlat.new()
 		fill.bg_color = Color("#453b32")

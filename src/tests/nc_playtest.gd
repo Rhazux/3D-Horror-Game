@@ -109,7 +109,9 @@ func _click_button(b: Button) -> void:
 
 func _close_all() -> void:
 	for i in 3:
-		if game._player_ui.visible or game.desk.visible:
+		if game._player_ui.visible:
+			await _click(game._player_ui, tr("deck.close"))
+		elif game.desk.visible:
 			await _press("ui_cancel")
 			await get_tree().create_timer(0.2).timeout
 
@@ -419,10 +421,11 @@ func _protocol_new(c: Dictionary, f) -> void:
 	await get_tree().process_frame
 	for k: String in f.dims():
 		var val: String = _sync_answer if k == "sync" else String(tup[NG.DIMS.find(k)])
-		f.set_draft(k, val)   # [přímo] výběr v rozbalovacím seznamu
+		f.set_draft(k, val)   # [přímo] uložení konceptu
 	desk._redraw()
+	await _click(desk,"Attach evidence")
 	for id: String in pub_min:
-		if not await _click(desk, "[ ] " + String(f.display_ev(id)["title"])):
+		if not await _click(desk, "Attach   /   " + String(f.display_ev(id)["title"])):
 			_fail("příloha „%s“ nejde přiložit kliknutím" % f.ev(id)["title"])
 	_say("  protokol: %d příloh přiloženo kliknutím na terminálu" % (f.draft["support"] as Array).size())
 	await _close_all()

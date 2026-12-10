@@ -37,7 +37,7 @@ func start(camera_3d: Camera3D,board: Node3D) -> void:
 	for i in records.size():
 		var obj=preload("res://scripts/cases/case_evidence.gd").new()
 		obj.configure(records[i])
-		obj.position = Vector3((i-1)*.41,.015,0)
+		obj.position = Vector3((i-1)*.384,.015,0)
 		obj.scale=Vector3.ONE*.85
 		tray.add_child(obj)
 		obj.collision_layer=0

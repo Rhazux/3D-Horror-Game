@@ -162,15 +162,45 @@ func window(parent:Node3D,at:Vector3,along:bool,side:float,id:String)->void:
 				Geo.box(n,Vector3(.076,h,.042),Vector3(s*(.85-i*.044),2.48-h*.5,.188+.028*sin(i*2.9)),oxblood,Vector3(0,i*17,0))
 	parent.window_positions.append(at+Vector3.UP*1.65)
 
+# The mouldings, hinges and rivets move as one rigid part of the leaf.
+# Cache a material-preserving local mesh per finish, not per world position.
+var _skins := {}
+
 func door(leaf:Node3D,id:String)->void:
 	if not is_instance_valid(leaf._body):return
 	var m:=oak if id=="hudba" else (iron if id=="zasobovani" else walnut)
 	leaf.hinge_material="metal" if id=="zasobovani" else "wood"
 	Props.remap_materials(leaf._body,{"metal_cream":m,"metal_white":m})
+	if "--qa-individual-trim" in OS.get_cmdline_user_args():
+		_build_trim(leaf._body,id)
+		return
+	if not _skins.has(id):
+		var source:=Node3D.new()
+		_build_trim(source,id)
+		var surfaces:={}
+		for face:Node3D in source.get_children():
+			for part:MeshInstance3D in face.get_children():
+				var material:=part.get_active_material(0)
+				if not surfaces.has(material):
+					var tool:=SurfaceTool.new()
+					tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+					tool.set_material(material)
+					surfaces[material]=tool
+				surfaces[material].append_from(part.mesh,0,face.transform*part.transform)
+		var combined:=ArrayMesh.new()
+		for tool:SurfaceTool in surfaces.values():tool.commit(combined)
+		source.free()
+		_skins[id]=combined
+	var trim:=MeshInstance3D.new()
+	trim.name="DoorTrim"
+	trim.mesh=_skins[id]
+	leaf._body.add_child(trim)
+
+func _build_trim(parent:Node3D,id:String)->void:
 	# The skin belongs to the moving body. Preserve the original pivot, seals,
 	# lever and collision. Stop short of all four edges and the latch spindle.
 	for side in [-1,1]:
-		var n:=Geo.node(leaf._body,Vector3(.548,0,side*.0253),0 if side>0 else 180)
+		var n:=Geo.node(parent,Vector3(.548,0,side*.0253),0 if side>0 else 180)
 		if id=="hudba":
 			Geo.box(n,Vector3(.796,1.944,.009),Vector3(0,1.118,.004),oak)
 			for x in [-.361,-.18,0,.18,.361]:

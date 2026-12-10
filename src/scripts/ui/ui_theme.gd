@@ -6,12 +6,12 @@ const FONT_REGULAR := "res://assets/fonts/LiberationSans-Regular.ttf"
 const FONT_BOLD := "res://assets/fonts/LiberationSans-Bold.ttf"
 const FONT_TITLE := "res://assets/fonts/Anton-Regular.ttf"
 const FONT_NOTE := "res://assets/fonts/LiberationMono-Regular.ttf"
-const TEXT := Color(0.8, 0.82, 0.78)
-const TEXT_DIM := Color(0.55, 0.58, 0.55)
+const TEXT := Color(0.96, 0.97, 0.93)
+const TEXT_DIM := Color(0.78, 0.83, 0.79)
 const ACCENT := Color(0.75, 0.16, 0.12)
 
-const INK := Color("#2b261f")
-const INK_DIM := Color("#5b5246")
+const INK := Color("#191612")
+const INK_DIM := Color("#3c342b")
 const PAPER := Color("#ece2c8")
 const SEAL := Color("#8e2a20")
 
@@ -57,7 +57,7 @@ static func paper_theme() -> Theme:
 		t.set_color("font_focus_color", type, Color.BLACK)
 		t.set_color("font_pressed_color", type, SEAL)
 		t.set_color("font_hover_pressed_color", type, SEAL)
-		t.set_color("font_disabled_color", type, Color(INK, .45))
+		t.set_color("font_disabled_color", type, Color(INK, .70))
 	t.set_color("checkbox_checked_color", "CheckBox", SEAL)
 	t.set_color("checkbox_unchecked_color", "CheckBox", INK)
 	t.set_color("font_color", "Label", INK)

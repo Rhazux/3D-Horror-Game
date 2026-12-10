@@ -80,6 +80,23 @@ func _colliders(root: Node) -> int:
 	var n := 0
 	var surfaces: Array[Node] = root.find_children("*", "MeshInstance3D", true, false)
 	surfaces.append_array(root.find_children("*", "CSGShape3D", true, false))
+	# Include all static repeated detail in the same ray tests as joined meshes.
+	for group:MultiMeshInstance3D in root.find_children("*","MultiMeshInstance3D",true,false):
+		if not group.is_visible_in_tree() or not group.multimesh or not group.multimesh.mesh:continue
+		var shape:=group.multimesh.mesh.create_trimesh_shape()
+		if not shape:continue
+		shape.backface_collision=true
+		var sb:=StaticBody3D.new()
+		sb.collision_layer=LAYER
+		sb.collision_mask=0
+		for index in group.multimesh.instance_count:
+			var cs:=CollisionShape3D.new()
+			cs.shape=shape
+			cs.transform=group.multimesh.get_instance_transform(index)
+			sb.add_child(cs)
+			n+=1
+		group.add_child(sb)
+		sb.set_meta("mesh",group)
 	for mi: GeometryInstance3D in surfaces:
 		if mi.material_override is ShaderMaterial and mi.material_override.shader == StormWindows.GLASS_SHADER: continue
 		if not mi.is_visible_in_tree() or mi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:

@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-10 · AP-2 a závěrečný protokol
+
+[[stav-0-14-3|X zavírá přehrávač, odpovědi a přílohy mají vlastní kroky]]. [Obrazová kontrola](../../docs/atlas-0.14.3/README.md) zachycuje export s velkým písmem.
+
 ## 2026-12-10 · 0.14.3-dev · od nálezu k odevzdání
 
 [[stav-0-14-3|Záznam změn, původní čtyři případy a oddělené testy]] · [Praktické zaučení](../../docs/atlas-0.14.3/README.md)

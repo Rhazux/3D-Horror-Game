@@ -64,6 +64,10 @@ static func statement(c: Dictionary, p: Dictionary, original: String) -> String:
 	return original
 
 static func sync_option(c: Dictionary, id: String) -> String:
+	# Current English files carry their own location and desk names.
+	if c.get("lang", "") == "en":
+		for entry: Dictionary in c.get("sync_options", []):
+			if entry.id == id and not String(entry.text).is_empty(): return entry.text
 	if id == "nelze":
 		return Brief.message("sync.unknown")
 	if id not in ["spravne", "obracene", "jednotlive"] or not c.has("sync_info"):
@@ -109,9 +113,23 @@ static func recording(c: Dictionary, e: Dictionary) -> Dictionary:
 	return rec
 
 static func view(c: Dictionary, e: Dictionary) -> Dictionary:
-	if e.has("field_location") and c.get("lang","") == "en":
-		var moved := e.duplicate()
-		moved.spot_label = Brief.message(e.field_location)
+	if c.get("lang","")=="en" and (e.has("field_location") or e.has("field_sector")):
+		# Describe the support used by the realised layout without changing the
+		# generator's title, facts or ID. This also covers old trolley placements.
+		var moved:=e.duplicate()
+		var room:=Terms.room(c,e.room)
+		var detail:=String(e.get("field_sector","centre"))
+		var model:=String(e.get("field_model","floor"))
+		var furniture:=String({"sideboard":"cabinet","table_low":"side table","desk":"desk","nightstand":"bedside cabinet","kitchen_counter":"worktop","instrument_trolley":"instrument trolley","table_dining":"table","workbench":"workbench","gurney":"trolley","reception_counter":"reception counter","floor":"floor"}.get(model,model.replace("_"," ")))
+		var actual:=furniture+" · "+detail
+		moved.spot_label=Brief.message(e.field_location) if e.has("field_location") else room+" · "+actual
+		var previous:=String(e.get("spot_label","")).get_slice(" · ",1)
+		if previous!="":
+			var replacement:=String(moved.spot_label) if e.has("field_location") else actual
+			moved.front=String(e.get("front","")).replace(previous,replacement)
+			moved.title=String(e.title).replace(previous,replacement)
+			if e.kind=="sample":
+				moved.front="Dried bloodstain on the floor of the %s (%s). A sample can be taken."%[room,detail]
 		return moved
 	if Terms.Legacy.supported(c):
 		return Terms.Legacy.evidence(e)

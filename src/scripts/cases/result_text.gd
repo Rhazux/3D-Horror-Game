@@ -28,6 +28,11 @@ static func view(result: Dictionary, c: Dictionary) -> Dictionary:
 	if c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2, 3] or not c.has("truth"):
 		return result
 	var out := result.duplicate(true)
+	# Old N attempts counted the automatically filed brief. Do not rewrite the archive.
+	if not result.get("evidence_counts", false) and c.evidence.any(func(e):return e.id == "uvod" and e.kind == "intro"):
+		out.found = maxi(0, int(result.get("found",0)) - 1)
+		out.total = maxi(0, int(result.get("total",0)) - 1)
+		out.evidence_counts = true
 	var evidence := {}
 	var by_title := {}
 	for e: Dictionary in c.evidence:
@@ -78,6 +83,18 @@ static func view(result: Dictionary, c: Dictionary) -> Dictionary:
 				record.title = ev.title
 				record.where = ev.get("spot_label", Brief.Terms.room(c, ev.room))
 				record.excerpt = ev.front
+		if k == "sync" and c.has("sync_info"):
+			var si: Dictionary = c.sync_info
+			d.why += " The same event appears at %s on the room camera and %s on the desk clock. %s." % [si.cam_common, si.rec_common, d.truth_text.trim_suffix(".")]
+		if STATES[d.state] == "weak":
+			var missing := PackedStringArray()
+			var omitted := PackedStringArray()
+			for record: Dictionary in d.get("decisive", []):
+				if record.status == "missed": missing.append(record.title)
+				elif record.status == "found": omitted.append(record.title)
+			if not missing.is_empty(): d.why += " You did not find " + ", ".join(missing) + "."
+			if not omitted.is_empty(): d.why += " You found these records but left them out of the report — " + ", ".join(omitted) + "."
+			if missing.is_empty() and omitted.is_empty() and k == "who": d.why += " Check for two independent sources. A copy of the same record adds no independent support."
 	var truth: Dictionary = c.truth
 	if c.get("lang", "") == "en":
 		out.story = c.story

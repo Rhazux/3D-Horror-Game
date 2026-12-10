@@ -218,7 +218,8 @@ func operate(n, aim:Vector3)->bool:
 
 func close_panels():
 	for i in 4:
-		if game._player_ui.visible or game.desk.visible:await key("ui_cancel")
+		if game._player_ui.visible:await button(game._player_ui,tr("deck.close"))
+		elif game.desk.visible:await key("ui_cancel")
 		else:break
 		await frames(14)
 

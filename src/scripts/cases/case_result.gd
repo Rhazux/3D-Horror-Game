@@ -56,7 +56,7 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 		var original := Text.Brief.Generator.from_code(meta.code)
 		if original.get("title", "") == meta.get("title", "") and original.has("truth"):
 			c = original
-	if c.get("gen") == "N" and int(c.get("gen_version", 0)) in [1, 2]:
+	if c.get("gen") == "N" and int(c.get("gen_version", 0)) in [1, 2, 3]:
 		var brief := Text.Brief.view(c)
 		meta = meta.duplicate()
 		meta.title = brief.title
@@ -93,13 +93,12 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 			_first_btn = b
 	_box.add_child(row)
 	show()
-	if _first_btn.is_inside_tree():
-		_first_btn.grab_focus()
+	_scroll.scroll_vertical = 0
 
 
 func _header(r: Dictionary, meta: Dictionary) -> void:
 	_box.add_child(P.lbl(tr("result.heading"), 18, P.RED, "type"))
-	_box.add_child(P.lbl(String(meta.get("title", "")).to_upper(), 50, P.INK, "title"))
+	_box.add_child(P.lbl(String(meta.get("title", "")).to_upper(), 50, P.INK, "title", true))
 	var sub := tr("result.case").format({"code": meta.get("code", "")})
 	if int(meta.get("attempt_no", 0)) > 0:
 		sub += tr("result.attempt").format({"number": int(meta.attempt_no)})
@@ -129,7 +128,7 @@ func _dim(d: Dictionary) -> void:
 	v.add_theme_constant_override("separation", 6)
 	pan.add_child(v)
 	var head := HBoxContainer.new()
-	head.add_child(P.lbl(String(d["name"]).to_upper(), 28, P.INK, "title"))
+	head.add_child(P.lbl(String(d["name"]).to_upper(), 28, P.INK, "title", true))
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(sp)
@@ -140,7 +139,7 @@ func _dim(d: Dictionary) -> void:
 		ans += "   ·   " + tr("result.correct").format({"answer": d.truth_text})
 	v.add_child(P.lbl(ans, 24, P.INK, "semi", true))
 	if String(d.get("proves", "")) != "" and st != "Bez odpovědi":
-		v.add_child(P.lbl(String(d["proves"]), 20, P.INK_SOFT, "italic", true))
+		v.add_child(P.lbl(String(d["proves"]), 22, P.INK_SOFT, "semi", true))
 	v.add_child(P.lbl(String(d["why"]), 22, P.INK_BLUE, "body", true))
 	var dec: Array = d.get("decisive", [])
 	if dec.is_empty():
@@ -155,7 +154,7 @@ func _dim(d: Dictionary) -> void:
 	for e: Dictionary in dec:
 		var s: Array = STATUS_TXT.get(e["status"], ["·", ""])
 		list.add_child(P.lbl("%s  „%s“ – %s · %s" % [s[0], e["title"], tr("result." + String(e.status)), e.get("where", String(e["room"]))], 21, P.INK, "semi", true))
-		list.add_child(P.lbl(String(e["excerpt"]), 19, P.INK_SOFT, "italic", true))
+		list.add_child(P.lbl(String(e["excerpt"]), 21, P.INK_SOFT, "semi", true))
 	tog.pressed.connect(func() -> void:
 		list.visible = not list.visible
 		tog.text = tr("result.decisive").format({"count": dec.size(), "arrow": "▾" if list.visible else "▸"}))

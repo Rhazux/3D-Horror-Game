@@ -1344,6 +1344,9 @@ func _case_evidence() -> void:
 				break
 	for e: Dictionary in case_data["evidence"]:
 		var role: String = e["room"]
+		# Old saves may retain the display annotation from a prior hall layout.
+		if e.id!=hall_record and String(e.get("field_location","")).begins_with("hall.record."):
+			e.erase("field_location")
 		var node := Evidence.new()
 		node.configure(preload("res://scripts/cases/evidence_text.gd").view(case_data, e))
 		match String(e["kind"]):
@@ -1391,9 +1394,17 @@ func _case_evidence() -> void:
 					s = take_surface(role)
 				node.position = s["pos"]
 				node.rotation_degrees.y = s["rot"]
+				e.field_model=s.get("model","floor")
 		if public_hall and e.id == hall_record:
 			node.position = public_hall.to_global(public_hall.file_point)
 			node.rotation.y = public_hall.rotation.y + PI * .5
+		if String(case_data.get("lang",""))=="en" and (e.has("spot_side") or e.has("floor_pos")):
+			var bounds:Rect2=room_rects[role]
+			var relative:Vector2=(Vector2(node.position.x,node.position.z)-bounds.position)/bounds.size
+			var ns: String = "north" if relative.y<.35 else ("south" if relative.y>.65 else "")
+			var ew: String = "west" if relative.x<.35 else ("east" if relative.x>.65 else "")
+			e.field_sector=ns+ew if ns+ew!="" else "centre"
+			node.data=preload("res://scripts/cases/evidence_text.gd").view(case_data,e)
 		add_child(node)
 		evidence_nodes[e["id"]] = node
 	# klíčové předměty dispozice

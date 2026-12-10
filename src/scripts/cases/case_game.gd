@@ -27,6 +27,7 @@ var _ready_done := false
 var _exit_dialog: CaseExitDialog
 var _result: CaseResult
 var _player_ui: CasePlayer
+var _return_to_tape_card := false
 var _intro: CaseIntro
 var held_model: Node3D
 var return_to_exit := false
@@ -168,6 +169,8 @@ func _ready() -> void:
 	desk.shelve_requested.connect(_shelve)
 	desk.finished_requested.connect(_finished)
 	desk.player_requested.connect(func(id: String) -> void:
+		_return_to_tape_card = true
+		desk.remember()
 		desk.hide()
 		open_player(id))
 	file.changed.connect(_on_case_changed)
@@ -445,7 +448,12 @@ func _exit_point() -> void:
 	_player_ui = CasePlayer.new()
 	_player_ui.setup(file, file.packed_deck)
 	cl.add_child(_player_ui)
-	_player_ui.closed.connect(_resume)
+	_player_ui.closed.connect(func() -> void:
+		if _return_to_tape_card:
+			_return_to_tape_card = false
+			_open("journal")
+		else:
+			_resume())
 	_intro = CaseIntro.new()
 	cl.add_child(_intro)
 	_intro.taken.connect(_on_intro_taken)

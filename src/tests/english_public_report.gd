@@ -40,18 +40,22 @@ func _ready() -> void:
 		var desk = game.desk
 		for answer: String in spec[1]:
 			var chosen := false
-			for ob: OptionButton in desk._crt_body.find_children("*","OptionButton",true,false):
-				for index in ob.item_count:
-					if ob.get_item_text(index).nocasecmp_to(answer)==0:
-						ob.select(index)
-						ob.item_selected.emit(index)
+			for dim in game.file.dims():
+				for field in desk._crt_body.find_children("*","Button",true,false):
+					if field.get_meta("question","")==dim:
+						await _click_button(field)
+						break
+				for option in desk._crt_body.find_children("*","Button",true,false):
+					if option.has_meta("answer") and option.text.nocasecmp_to(answer)==0:
+						await _click_button(option)
 						chosen=true
 						break
 				if chosen: break
 			if not chosen: _fail("choice "+answer)
 			await get_tree().process_frame
+		await _click(desk,"Attach evidence")
 		for title: String in spec[2]:
-			if not await _click(desk,"[ ] "+title): _fail("attachment "+title)
+			if not await _click(desk,"Attach   /   "+title): _fail("attachment "+title)
 		await _close_all()
 		await get_tree().create_timer(0.4).timeout
 		if not await _open_exit(): continue

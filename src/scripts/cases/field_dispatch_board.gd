@@ -2,8 +2,8 @@ extends "res://scripts/cases/case_menu.gd"
 ## Both faces share one off-screen canvas, addressed in board-local coordinates.
 signal face_requested(side: int)
 const STOCK := Color("#f0e5c9")
-const TYPE := Color("#302c24")
-const SEAL := Color("#813a2d")
+const TYPE := Color("#1c1913")
+const SEAL := Color("#6a271b")
 const FACE := preload("res://assets/fonts/Anton-Regular.ttf")
 const TYPEWRITER := preload("res://assets/fonts/texgyrecursor-bold.otf")
 const BODY := preload("res://assets/fonts/CrimsonText-SemiBold.ttf")

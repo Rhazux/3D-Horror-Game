@@ -12,6 +12,8 @@ const BASE_SENS := 0.0022
 const REACH := 2.3
 const HEAD_Y := 1.62
 
+static var pointer_walk := false
+var pointer_nav
 var controls_enabled := true
 var look_enabled := true
 var flashlight_on := true
@@ -41,6 +43,8 @@ var _roll := 0.0
 
 
 func _ready() -> void:
+	pointer_nav = load("res://scripts/cases/pointer_walk.gd").new()
+	add_child(pointer_nav)
 	add_to_group("player")
 	add_to_group("settings_listeners")
 	collision_layer = 1
@@ -230,6 +234,9 @@ func _physics_process(delta: float) -> void:
 	var input := Vector2.ZERO
 	if controls_enabled:
 		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+		if pointer_walk and is_instance_valid(pointer_nav):
+			if input.is_zero_approx():input.y=pointer_nav.walk_input()
+			else:pointer_nav.travel=0
 	var dir := (transform.basis * Vector3(input.x, 0, input.y))
 	dir.y = 0
 	dir = dir.normalized() * minf(input.length(), 1.0)

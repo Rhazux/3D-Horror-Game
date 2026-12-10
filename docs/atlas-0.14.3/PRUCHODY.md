@@ -23,3 +23,21 @@ Podle směny, přesunů a práce zůstala dvě jména. Agent odhadl rozdíl hodi
 Souvislý místní záznam má 28 min 16,75 s, 1602 × 932, H.264, 15 snímků/s a stereo AAC 44,1 kHz. Záznamové zařízení hlásilo nula přerušení zvuku. Soubor má 785 344 717 bajtů a SHA-256 `072f14e1a758d40c321992b2752f0c3e4cb1271266a38cf61743cddaaab81529`. Zůstává v původním znění včetně dob rozhodování. Starší ovládání AP-2, původní formulář, česká část výsledku a nesprávný údaj 13 místo 12 jsou součástí tohoto záznamu.
 
 Po první hře jsme upravili čitelnost a zavírání AP-2, vracení do deníku, popis hodin, formulář, překlad vyhodnocení a počty nálezů. Podmínky důkazní opory zůstaly stejné. Hráč nyní před odchodem dostane připomínku, že vyplněný formulář neznamená prokázané závěry.
+
+## Kino Greywick · N213-CLMUB-A · Beginner
+
+Windows K, `6f0b13a`. Samostatný testující agent dokončil první pokus s výsledkem **Supported accusation, 3/3 podloženo**. 12 ze 17 nalezených stop, 10 příloh, 145 XP. Po odevzdání u vchodu otevřel uzavřený spis znovu v archivu. Laboratoř navštívil, vlákna porovnal s příručkou. Rozbor vloženého vzorku při tomto hraní neproběhl. Místně existují dva oddělené úseky videa. Souvislý záznam celé hry zůstává u nemocnice.
+
+[Výjezd](kino-k/dispatch.jpg) · [První rozpis](kino-k/evidence.jpg) · [Páska](kino-k/tape.jpg) · [Odevzdání](kino-k/exit.jpg) · [Archiv](kino-k/archive.jpg)
+
+<details><summary>Jak rozhodl a co si pouze odvodil · rozuzlení</summary>
+
+Rozpis doložil přítomnost tří dalších lidí jinde, účtenka z kavárny čtvrtého. Oba zbývající lidé uváděli pokladnu. Na záznamu od pokladny byla Sophie Hughes. Aby se tam mohla nacházet v okamžiku zachyceném druhou kamerou, musely být hodiny kanceláře o tři minuty pozadu. Agent posun odvodil z časového okna a rozdílu začátků obou nahrávek. Přesnou sekundu dvojitého zabzučení samostatně nenašel. Podklady tvořily obě pásky a elektrický deník. Zbyl George Foster. Další odpověď opřel o shodu lékařského a majetkového záznamu.
+
+[Kontrola příloh](kino-k/attachments.jpg) · [Znovu otevřený výsledek](kino-k/archived_report.jpg)
+
+</details>
+
+### Nález při chůzi
+
+[Regál zakrýval část názvu Projection Booth](kino-k/obscured.jpg) při pohledu z kanceláře vedoucího. V témže kódu v K narazil jeden ze tří kontrolních paprsků před tabulkou do překážky. V P `267fc25` zvolila tabulka volnou stranu vedle zárubně a prošly všechny tři. Změna nehýbe nábytkem, dveřmi ani stopami. Všech 14 kontrolovaných cedulek na dané trase v P prošlo.

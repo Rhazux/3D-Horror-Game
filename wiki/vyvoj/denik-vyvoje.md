@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## Kino Greywick · první samostatný pokus
+
+[Průchod N213-CLMUB-A](../../docs/atlas-0.14.3/PRUCHODY.md) ve Windows K skončil 3/3 s podklady. V archivu se znovu zobrazilo 12 nálezů a 10 příloh. Opravu zakryté cedulky jsme porovnali ve stejném spisu v K a P. [[prejimka-v0-14-3-1|Windows ZIP 0.14.3.1-dev]]
+
 ## 2026-12-10 · 0.14.3.1-dev, zvuk za dveřmi
 
 [[zvuky-a-hudba|Původ nahrávek a měření]] · [Přímé srovnání](../../docs/atlas-0.14.3/zvuk/POSLECH.html). Nově hrají nahrané dopady, panty, kroky a šepot. Povrch běhounu v kině se liší od dřeva po stranách. Vedle dveří se po rozmístění nábytku kontroluje, zda se před tabulku nedostal vysoký regál.

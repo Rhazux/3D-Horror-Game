@@ -1,0 +1,11 @@
+version,code,doors,racks,rack_lane_overlaps,access_rays_blocked,label_rays_blocked,straight,blocked
+Q,N313-AAG6U-A,3,1,1,4,6,2,1
+Q,N313-K6DSZ-A,4,2,2,8,12,1,2
+Q,N323-AAG6V-A,4,1,0,0,0,4,0
+Q,N333-AAG6W-A,3,2,1,4,6,2,1
+Q,N343-AAG6X-A,4,2,1,4,6,3,1
+R,N313-AAG6U-A,3,1,0,0,0,2,0
+R,N313-K6DSZ-A,4,1,0,0,0,3,0
+R,N323-AAG6V-A,4,2,0,0,0,4,0
+R,N333-AAG6W-A,3,2,0,0,0,3,0
+R,N343-AAG6X-A,4,1,0,0,0,4,0

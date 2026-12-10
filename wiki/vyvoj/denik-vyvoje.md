@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-10 · průchod přes příjem zboží
+
+V N313-K6DSZ-A hráč obešel regál úzkou mezerou. Rozmístění nově chrání trasu od středu místnosti k prahu a ponechá místo před cedulkou. [Porovnání pěti spisů](../../docs/atlas-0.14.3/data/pruchody-regaly.csv) zaznamenává 18 přístupů, z toho v R 16 přímých a dva mírně ze strany. Přesun se týká regálů bez stop. Generátor důkazů ani uložené pozice jsme neupravovali.
+
 ## 2026-12-10 · 0.14.3.2-dev, bouřka a průchody
 
 [[zvuky-a-hudba|Déšť a vítr od konkrétních oken, hrom při čtení spisu, nahrané zářivky]]. [Poslech](../../docs/atlas-0.14.3/zvuk/POSLECH.html). V třídírně při samostatném hraní zůstávala přes malou tabulku Goods Reception starší směrovka. Původní šipka se na třech rozšířených adresách už nepřidává. Samostatné kontroly vstupních tabulek a načasování hromu prošly na čtyřech mapách.

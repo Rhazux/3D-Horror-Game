@@ -45,3 +45,19 @@ J ve služebně otevře příručku. Nácvik používá vlastní dočasná data.
 [Začátek](cviceni/handbook.jpg) · [Stůl](cviceni/tray.jpg) · [Dokument](cviceni/document.jpg) · [Srovnání](cviceni/compare.jpg) · [Přílohy](cviceni/report.jpg) · [Vysvětlení](cviceni/receipt.jpg)
 
 ![Praktický spis](cviceni/document.jpg)
+
+## Třídírna · volný přístup do skladu a k rampě
+
+[Pět měření před změnou a po ní](data/pruchody-regaly.csv) · [Kontrolní scénář](../../tools/latency/rack_143.gd)
+
+Při hraní šlo otevřít dveře přes regál, ale cesta ke klice vedla oklikou. V N313-K6DSZ-A stály dva vysoké regály v ose dveří. Nové rozmístění chrání trasu od středu příjmu ke každému prahu. Druhý stojan se v této místnosti nevešel mimo průchozí pás a předměty s důkazy. V jiném rozložení se podařilo osadit dva místo jednoho.
+
+| Kontrola z Goods Reception | Q · 0.14.3.2 | R · 0.14.3.3 |
+|---|---:|---:|
+| Testované dveře v pěti případech | 18 | 18 |
+| Regály zasahující do uličky | 5 | 0 |
+| Zakryté paprsky ke jmenovce při zavřených dveřích | 30 ze 162 | 0 ze 162 |
+| Přímý průchod kolizním tvarem hráče | 12 | 16 |
+| Bez průchodu po kterékoli ze sedmi zkoušených tras | 5 | 0 |
+
+V R ve dvou případech stačil začátek o 36 cm stranou. Zkouška pracuje se skutečným tvarem 60 × 175 cm ve dvou navazujících úsecích od 2,62 m před prahem po 71 cm za ním. Dveře při této kontrole otevře ovladač. Neprokazuje tím dostupnost klíčů ani vyřešení spisu. Zcela otevřené křídlo může z některého úhlu zakrýt boční štítek.

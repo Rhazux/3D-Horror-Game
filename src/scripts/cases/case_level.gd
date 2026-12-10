@@ -1568,7 +1568,7 @@ func _finish_pavilions() -> void:
 						pos = Vector3(rect.position.x+0.53 if side==2 else rect.end.x-0.53,0,rect.position.y + rect.size.y*fraction)
 					var size_2d := Vector2(1.60,0.69) if side < 2 else Vector2(0.69,1.60)
 					var footprint := Rect2(Vector2(pos.x,pos.z)-size_2d*0.5,size_2d)
-					if not _free(room,footprint) or _window_hit(room,footprint,2.4): continue
+					if not _rack_clear(room,footprint): continue
 					var rack := Geo.node(self,pos,turn)
 					Fittings.rack(rack)
 					Fittings.sorting_frames(rack)
@@ -1582,20 +1582,7 @@ func _finish_pavilions() -> void:
 		for room in ["V","R"]:
 			if not _active(room): continue
 			var rect: Rect2 = room_rects[room]
-			var installed := 0
-			for dx in [-2.4,2.4,-1.7,1.7]:
-				for dz in [-2.1,1.75,0.0]:
-					var centre := rect.get_center()+Vector2(dx,dz)
-					var fp := Rect2(centre-Vector2(0.38,0.81),Vector2(0.76,1.62))
-					if not _free(room,fp): continue
-					var stand := Geo.node(self,Vector3(centre.x,0,centre.y),90)
-					Fittings.rack(stand)
-					Geo.collider(stand,Vector3(1.49,2.34,0.59),Vector3(0,1.17,0))
-					_blocked[room].append(fp)
-					_placed[room].append([fp,stand,"shipping_rack"])
-					installed += 1
-					if installed == 2: break
-				if installed == 2: break
+			_free_standing_racks(room,rect)
 	elif pavilion == "prijem":
 		# Two short bench runs face the transaction windows across an open central aisle.
 		for x in [-2.30,2.30]:
@@ -1607,6 +1594,39 @@ func _finish_pavilions() -> void:
 	if pavilion in ["zasobovani","prijem","hudba","provoz"]:
 		_case_access()
 
+
+
+# Keep a continuous sightline and a trolley lane from the centre to every
+# service door. A 1.1 m swing clearance on its own allows racks across the aisle.
+func _rack_clear(room: String, fp: Rect2) -> bool:
+	if not _free(room,fp) or _window_hit(room,fp,2.4): return false
+	var center: Vector2 = room_rects[room].get_center()
+	for door: Vector3 in room_doors[room]:
+		var end := Vector2(door.x,door.z)
+		var approach := Rect2(center,Vector2.ZERO).expand(end).grow(.80)
+		if fp.intersects(approach): return false
+		if fp.intersects(Rect2(end,Vector2.ZERO).grow(1.32)): return false
+	return true
+
+
+func _free_standing_racks(room: String, rect: Rect2) -> void:
+	# Try the original bays first, followed by rotated end bays. Do not touch
+	# seeded clue positions, furniture supporting records or the game's RNG.
+	var installed := 0
+	for yaw in [90,0]:
+		var size := Vector2(.76,1.62) if yaw==90 else Vector2(1.62,.76)
+		for dx in [-2.4,2.4,-1.7,1.7,-2.98,2.98,-1.28,1.28]:
+			for dz in [-2.1,1.75,-2.72,2.72,-1.4,1.4,2.30,-1.9]:
+				var centre := rect.get_center()+Vector2(dx,dz)
+				var fp := Rect2(centre-size*.5,size)
+				if not _rack_clear(room,fp): continue
+				var stand := Geo.node(self,Vector3(centre.x,0,centre.y),yaw)
+				Fittings.rack(stand)
+				Geo.collider(stand,Vector3(1.49,2.34,.59),Vector3(0,1.17,0))
+				_blocked[room].append(fp)
+				_placed[room].append([fp,stand,"shipping_rack"])
+				installed += 1
+				if installed==2: return
 
 
 # The shelf layout is only known at the end of furnishing. Fit the whole

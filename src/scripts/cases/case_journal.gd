@@ -489,7 +489,7 @@ func _tab_button(id: String, text: String) -> Control:
 
 
 # ------------------------------------------------------------ stránka SPIS
-const FIELD_GUIDE_V3 := "1   Start with the first lead on the right. Use E to inspect a record and turn it over. Photograph marks, use the swab (1) for samples and the brush (2) for prints.\n\n2   In Evidence, compare each characteristic with its reference. Use it in People to see which profiles fit all selected traits. Remove a filter to test your theory.\n\n3   Check Statements against dated records. In Timeline, distinguish when something happened from when it was reported.\n\n4   Choose each answer in Final Report. Attach the record establishing it and anything that rules out another explanation. Submit at the exit."
+const FIELD_GUIDE_V3 := "1   Start with the first lead on the right. Use E to inspect a record and turn it over. Use 1 for blood, 2 for prints. For cord or fibres, press E to ready the tool, then E to collect.\n\n2   In Evidence, compare each characteristic with its reference. Use it in People to see which profiles fit all selected traits. Remove a filter to test your theory.\n\n3   Check Statements against dated records. In Timeline, distinguish when something happened from when it was reported.\n\n4   Choose each answer in Final Report. Attach the record establishing it and anything that rules out another explanation. Submit at the exit."
 
 func _guide_traits() -> void:
 	var sc := ScrollContainer.new()
@@ -1716,7 +1716,7 @@ func _crt_lab_new() -> void:
 	_crt_body.add_child(_crt_text(tr("journal.lab"), 18, CRT_DIM))
 	if traces.is_empty():
 		_crt_body.add_child(_crt_text(tr("journal.lab.empty"), 24))
-		_crt_body.add_child(_crt_text("Only physical samples appear here. Look for a blood stain or a fingerprint. Use 1 for the swab or 2 for the brush, then press E at the mark.",22,CRT_DIM))
+		_crt_body.add_child(_crt_text("This tray holds blood and fingerprints. Compare cord and fibres in the Field Guide. Use 1 for the swab or 2 for the brush, then press E at the mark.",22,CRT_DIM))
 		_crt_body.add_child(_crt_text("Check Evidence for documents and recordings. Some cases can be solved without a sample.",21,CRT_DIM))
 		return
 	var row := HFlowContainer.new()

@@ -4,6 +4,17 @@
 
 Oddělený testující agent pracoval s běžným Windows EXE, obrazovkou a vstupy hráče na izolovaném profilu. Projektem a testovacím řešičem se při rozhodování neřídil. Technické průchody, které používají geometrii mapy a řešič, jsou [v samostatné tabulce](data/matice.csv). Nezávislé lidské hraní v této sadě neproběhlo.
 
+## Výsledky prvního pokusu
+
+| Běžné Windows EXE | Správně | Podloženo | Nálezy | Přiloženo | XP | Otevřeno v archivu |
+|---|---:|---:|---:|---:|---:|---|
+| Nemocnice D | 3/3 | 1/3 | 12 | 9 | 45 | ano |
+| Kino K | 3/3 | 3/3 | 12/17 | 10 | 145 | ano |
+| Třídírna N | 3/3 | 3/3 | 13/17 | 11 | 145 | ano |
+| Kaple Q | 3/3 | 3/3 | 14/18 | 10 | 145 | ano |
+
+Všechny čtyři případy na Beginner skončily vlastním protokolem a otevřením výsledku v archivu. Celkem deset z dvanácti odpovědí mělo dostatečné přílohy. Při žádném z těchto čtyř průchodů nedošlo k plnému porovnání laboratorního vzorku. Technické zkoušky laboratoře a srovnávací snímky mají odlišnou metodu. Žádný z průchodů nepoužíval finální verzi se všemi následnými opravami.
+
 ## Nemocnice sv. Anny · N113-LHW3V-A · Beginner
 
 První pokus ve Windows D. Výběr na nástěnce, chůze, prozkoumání podkladů, dvě nahrávky, vlastní obvinění, fyzický odchod, vyhodnocení a otevření téhož výsledku v kartotéce. Odpovědi správně 3/3, doloženo 1/3. Hráč přiložil devět záznamů. Na konci bylo dvanáct nálezů a 45 XP. V laboratoři nebyl vložen žádný vzorek. Porovnání fotografie v příručce nenahrazuje laboratorní test.
@@ -67,3 +78,24 @@ Fotoaparát testovacího skriptu má pevné souřadnice. Tyto záběry se nezapo
 | Sklad nářadí | [Q](pristupy/rackviewsverifiedq-tool0.jpg) | [T](pristupy/rackviewst-tool0.jpg) · [Ze strany](pristupy/rackviewst-tool42.jpg) |
 
 Při výběru stěny pro nástěnku se předem rezervuje místo na obou možných stranách zárubně. V kině nestačila samotná rezervace. Při přímém nasvícení záře zesvětlovala písmo. Změna barvy písma ani rozptylu v mlze nepomohla. Zkouška sedmi úrovní baterky našla čitelný rozsah přibližně na polovině místního jasu. U tabulky se proto používá stávající paprsek automatického tlumení. Do 22 cm od středu činí násobek 0,48, ve vzdálenosti 60 cm od středu účinek mizí. S odstupem čtenáře mezi 3 a 4,6 m rovněž plynule mizí. Podlaha, zadní strana stěny a vzdálené cíle tuto korekci nedostávají. Globální nastavení záře i mlhy zůstávají stejná.
+
+## Kaple · N413-JN2GJ-A · Beginner
+
+Náhodný případ vybraný na nástěnce. Ve Windows Q (0.14.3.2-dev) testující agent našel knihu zvonění za dvěma stojany na noty. Kartu k zamčené sakristii nezískal. Protokol se dal odevzdat a ověřit na první pokus. V archivu byla všechna tři tvrzení podložena. Získal 145 XP se 14 z 18 nálezů a deseti přílohami. Souvislý místní záznam vlastního okna s původním zvukem trvá 59 minut a 48,8 sekundy včetně čtení a rozhodování.
+
+[Nástěnka](kaple-q/board.jpg) · [Loď kaple](kaple-q/nave.jpg) · [Pohled od stojanů](kaple-q/hidden.jpg) · [Kniha zvonění](kaple-q/bells.jpg) · [Výstup](kaple-q/exit.jpg)
+
+<details><summary>Co rozhodlo v kapli · obsahuje řešení</summary>
+
+Koncert, jednání farní rady a zvonění pokryly čtyři alibi. Časový posun 4 minuty 27 sekund agent odvodil ze začátků nahrávek a nabízených možností. V okamžiku odpovídajícím 22.05 na druhé pásce uviděl u stolu Thomase Fletchera. Bez potvrzeného alibi zůstala Hannah Dawson. Dvojitý výpadek agent samostatně na obou nahrávkách nedohledal. Přesné časy společné události potvrdilo až odůvodnění hry. Přiložil také záznam o seřízení hodin a elektrický deník. Pro spojení dvou zpráv použil shodné označení E31Q.
+
+[Kontrolní okamžik](kaple-q/matched_desk.jpg) · [Propojené listiny](kaple-q/connection.jpg) · [Protokol](kaple-q/report.jpg) · [Archiv](kaple-q/archived_report.jpg)
+</details>
+
+### Dvě nesrovnalosti v Q
+
+Na [kartě dispečerky](kaple-q/dossier.jpg) se objevil úkol z kina. V U se popisy vybírají podle identifikátoru budovy. Při zkoumání [šňůrky](kaple-q/wax.jpg) [výzva](kaple-q/fragment4.jpg) nesprávně nabízela tampon. V laboratoři nebyl žádný použitelný vzorek, protože rozpoznávací znaky se porovnávají s příručkou. Závěrečnou úpravu nástrojů ověřuje samostatný test.
+
+## Technická kontrola nástrojů ve Windows · N413-AAEDM-A
+
+[Automatický test](../../tools/latency/trace_kit_143.gd) volá interakce skutečných uzlů z místa vstupu. Neověřuje trasu k předmětu. V kontrolním případu postupně připravil [pinzetu](odber-v/tweezers.jpg) pro [šňůrku](odber-v/tweezers_entry.jpg) a [odběrovou pásku](odber-v/lift_tape.jpg) pro [vlákna](odber-v/lift_tape_entry.jpg). Po prvním použití zůstal počet stop stejný. Druhé použití se současným opakovaným stisknutím přidalo jen jeden nový nález. Obě pomůcky přežily převod do uložených dat a zpět. Příručka slouží k porovnání znaků, do laboratoře patří krev a otisky.

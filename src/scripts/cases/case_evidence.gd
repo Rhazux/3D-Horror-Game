@@ -195,7 +195,7 @@ func get_prompt() -> String:
 		"trait":
 			match String(data.get("method","")):
 				"photo": return "Photograph detail"
-				"sample": return "Take a fragment"
+				"sample": return "Lift fibres with tape" if data.get("trait") == "C" else "Take cord with tweezers"
 			return "Inspect trace"
 		"terminal": return ""
 	return "Read document"
@@ -207,20 +207,32 @@ func interact(_player: Node) -> void:
 	if kind == "trait" and not collected:
 		var method := String(data.get("method", ""))
 		if method == "sample":
+			var fibres: bool = data.get("trait") == "C"
+			var tool := "lift_tape" if fibres else "tweezers"
 			var scene := get_tree().current_scene
-			if scene and scene.has_method("_equip") and scene.file.held_tool != "sample":
-				scene._equip("sample")
-				GameState.show_message(tr("Swab kit ready. Interact again to take the fragment."), 3)
+			if scene and scene.has_method("_equip") and scene.file.held_tool != tool:
+				scene._equip(tool)
+				GameState.show_message(tr("Lifting tape ready. Interact again to lift the fibres.") if fibres else tr("Tweezers ready. Interact again to take a piece of cord."), 3)
 				return
 			_busy = true
-			GameState.play_3d("sample_seal", global_position, -8.0)
-			var tw := Geo.node(self, Vector3(0.05, 0.1, 0.05))
-			Geo.cyl(tw, 0.002, 0.11, Vector3.ZERO, Mats.chrome(), Vector3(50, 0, 0), 6)
-			var mt := create_tween()
-			mt.tween_property(tw, "position", Vector3(0.03, 0.05, 0.0), 0.3)
-			mt.tween_property(tw, "position", Vector3(0.06, 0.12, 0.05), 0.3)
-			await mt.finished
-			tw.queue_free()
+			var held: Node3D = scene.get("held_model") if scene and scene.has_method("_equip") else null
+			if is_instance_valid(held): held.hide()
+			var contact := Vector3(.073,.045,.023) if fibres else Vector3(.02,.048,0)
+			var tip := preload("res://scripts/cases/pavilion_fittings.gd").trace_tool(self,tool)
+			tip.rotation_degrees = Vector3(156,0,12)
+			tip.position = contact + Vector3(.025,.075,.04)
+			var motion := create_tween()
+			motion.tween_property(tip,"position",contact,.27).set_trans(Tween.TRANS_SINE)
+			if fibres:
+				motion.tween_interval(.12)
+			else:
+				motion.tween_property(tip.get_node("JawLeft"),"rotation:z",-.012,.12)
+				motion.parallel().tween_property(tip.get_node("JawRight"),"rotation:z",.012,.12)
+			motion.tween_callback(GameState.play_3d.bind("sample_seal",global_position,-9.0))
+			motion.tween_property(tip,"position",contact + Vector3(.05,.10,.07),.29).set_trans(Tween.TRANS_SINE)
+			await motion.finished
+			tip.queue_free()
+			if is_instance_valid(held) and held == scene.held_model: held.show()
 			_busy = false
 		elif method == "photo":
 			_busy = true

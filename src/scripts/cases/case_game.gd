@@ -651,7 +651,7 @@ func _equip(kind: String) -> void:
 		held_model.hide()
 		held_model.queue_free()
 		held_model=null
-	file.held_tool=kind if kind in ["sample","print"] else ""
+	file.held_tool=kind if kind in ["sample","print","tweezers","lift_tape"] else ""
 	if file.held_tool!="":
 		held_model=preload("res://scripts/cases/pavilion_fittings.gd").handheld(player.cam,file.held_tool)
 

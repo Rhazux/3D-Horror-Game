@@ -212,7 +212,9 @@ static func handheld(parent: Node3D, kind: String) -> Node3D:
 	for i in 4:
 		Geo.cyl(grip,.008,.040,Vector3(-.003,-.03-i*.014,-.01),glove,Vector3(0,0,81),10)
 	Geo.cyl(grip,.01,.049,Vector3(-.022,-.032,.006),glove,Vector3(-12,0,-34),12)
-	if kind=="sample":
+	if kind in ["tweezers","lift_tape"]:
+		trace_tool(grip, kind)
+	elif kind=="sample":
 		Geo.cyl(grip,.0033,.15,Vector3(0,.026,0),Mats.wood(),Vector3.ZERO,10)
 		Geo.cyl(grip,.0065,.024,Vector3(0,.109,0),Mats.sheet(),Vector3.ZERO,12,.0035)
 	else:
@@ -220,3 +222,30 @@ static func handheld(parent: Node3D, kind: String) -> Node3D:
 		Geo.cyl(grip,.011,.029,Vector3.UP*.062,Mats.chrome(),Vector3.ZERO,12)
 		Geo.cyl(grip,.021,.039,Vector3.UP*.095,Mats.solid(Color("#393432"),.99),Vector3.ZERO,16,.009)
 	return grip
+
+
+## The same tool is shown at the glove and at the trace. The working edge is
+## the origin, so the pickup can land exactly on the strand or fibre tuft.
+static func trace_tool(parent: Node3D, kind: String) -> Node3D:
+	var tip := Geo.node(parent, Vector3.UP * .102)
+	tip.name = "TraceTool"
+	if kind == "lift_tape":
+		var backing := Mats.solid(Color("#e3dfcc"),.68)
+		var film := Mats.solid(Color("#b9cfcb"),.26)
+		Geo.box(tip,Vector3(.032,.080,.001),Vector3(0,-.04,0),film)
+		Geo.box(tip,Vector3(.032,.039,.002),Vector3(0,-.099,0),backing)
+		Geo.box(tip,Vector3(.032,.006,.002),Vector3(0,-.081,0),Mats.solid(Color("#2a6964"),.6))
+		for i in 3:
+			Geo.box(tip,Vector3(.021,.0008,.0022),Vector3(0,-.09-i*.006,0),Mats.solid(Color("#545a56"),.7))
+	else:
+		var steel := Mats.solid(Color("#afb6b5"),.39,.84)
+		Geo.box(tip,Vector3(.009,.031,.006),Vector3(0,-.126,0),steel)
+		for side: float in [-1.,1.]:
+			var jaw := Geo.node(tip,Vector3(0,-.113,0))
+			jaw.name = "JawLeft" if side<0 else "JawRight"
+			jaw.rotation.z = side * .058
+			Geo.box(jaw,Vector3(.002,.085,.008),Vector3(0,.0425,0),steel)
+			Geo.box(jaw,Vector3(.0014,.028,.003),Vector3(0,.099,0),steel)
+			for i in 7:
+				Geo.box(jaw,Vector3(.0026,.001,.0082),Vector3(0,.023+i*.0034,0),steel)
+	return tip

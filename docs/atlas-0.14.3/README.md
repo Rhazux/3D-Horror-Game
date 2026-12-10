@@ -2,6 +2,10 @@
 
 [Atlas pro prohlížeč](ATLAS.html) · [Vyšetřování podle obrazovky](PRUCHODY.md) · [Výkon](VYKON.md) · [Technická přejímka](../../wiki/technika/prejimka-v0-14-3.md) · [Obsidian](../../wiki/vyvoj/stav-0-14-3.md) · [61 místností](../atlas-0.14.2/README.md)
 
+## Vyšetřování podle obrazovky
+
+[Čtyři výsledky z archivu](PRUCHODY.md#výsledky-prvního-pokusu) · [Kaple](PRUCHODY.md#kaple--n413-jn2gj-a--beginner) · [Odběr šňůrky a vláken](PRUCHODY.md#technická-kontrola-nástrojů-ve-windows--n413-aaedm-a)
+
 ## Důvody návštěvy v kartotéce
 
 Při zkoušce kaple měl dispečer vracet filmové kotouče. Oprava 0.14.3.6 přiřazuje důvody podle budovy, takže v kapli domlouvá odvoz starých lavic. [Porovnání případů](data/shoda-spisu.csv) obsahuje SHA-256 dat vygenerovaných v T a U po odebrání pole detail a nahrazení případné věty opakující právě tento údaj. U všech 17 kódů se zbývající obsah shoduje.

@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-10 · kaple a dvě pomůcky pro drobné stopy
+
+V kapli N413-JN2GJ-A (Q) testující agent podle obrazovky podložil všechny tři odpovědi. Celkem čtyři podané protokoly a čtyři ověření v archivu. Ve verzi 0.14.3.7 (V) se u šňůrky připraví pinzeta a u vláken lepicí páska. První export neprošel kontrolou typu v GDScriptu. Po explicitním určení typu prošla opravená kopie [kontrolou obou nástrojů](../../docs/atlas-0.14.3/PRUCHODY.md#technická-kontrola-nástrojů-ve-windows--n413-aaedm-a).
+
 ## 2026-12-10 · návštěvy v kapli a v kině
 
 Při čtení kartotéky v kapli se u dispečera objevil text o vracení filmových kotoučů. Pole důvodů návštěvy používalo jiné pořadí než výběr míst. Verze 0.14.3.6 používá stálý identifikátor budovy. Ověřeno 80 kombinací osob a budov. Změnilo se 38 popisů. [Kontrolní součty 17 spisů](../../docs/atlas-0.14.3/data/shoda-spisu.csv) před a po opravě se shodují po vynechání popisu návštěvy a jeho doslovného zopakování ve výpovědi. Zůstávají stejné osoby, stopy, alibi i vyhodnocení.

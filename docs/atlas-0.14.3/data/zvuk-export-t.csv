@@ -1,0 +1,11 @@
+event,caption_observed_ms,player_observed_ms,sample,distance_m,first_play_vs_caption_ms
+fall_far,1279,1279,foley_tray.wav,13.81,0
+fall_far,4145,4145,foley_trolley.wav,14.92,0
+metal,7177,7177,foley_clang_c.wav,13.27,0
+door,9280,9280,foley_swing_b.wav,8.13,0
+steps,11729,11729,foley_shoe4.wav,11.77,0
+whisper,13993,13993,foley_voice4.wav,11.82,0
+pipes,17377,17377,foley_pipe_b.wav,13.3,0
+creak,19328,19328,foley_frame_c.wav,14.92,0
+light,22894,22894,field_tube1.wav,1.65,0
+prop,25075,25076,foley_rod_a.wav,12.67,1

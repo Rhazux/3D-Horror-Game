@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-10 · ověření staženého sestavení a0204f4
+
+[[prejimka-v0-14-3-5|Windows 0.14.3.5-dev]]. V technické matici 47/47 podložených odpovědí. Dalších 19 kontrol po stažení. Opakovaný audit dveří a oken skončil bez závad. Špička prvního pádu za zdí −12,9 dBFS.
+
 ## 2026-12-10 · projekční kabina při přímém světle
 
 V R kontrola kolize neviděla tenkou nástěnku. Místní meziverze S (0.14.3.4) vyhradila místo pro oba směry montáže. V T (0.14.3.5) regulace světla reaguje i na vzdálenost od tabulky. [Srovnání v kině a na poště](../../docs/atlas-0.14.3/PRUCHODY.md#kontrola-ze-stejných-míst--samostatná-technická-zkouška). Kamera se při kontrole posunula také o 42 cm do strany.

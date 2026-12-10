@@ -2,19 +2,19 @@
 
 **Shelved Files** je anglický název hry Odložené spisy. V téhle detektivce z pohledu první osoby se vracíš k neuzavřeným případům. Co svědek opravdu viděl, komu patří nalezený předmět a která část výpovědi se dá doložit? Závěry i důkazy do protokolu vybíráš sám.
 
-## Windows · 0.14.3.5-dev
+## Windows · 0.14.3.7-dev
 
-[**Stáhnout pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/0bb4a2b160b59282d81c0ac1d867ffa38b00de1c/Odlozene-spisy-0.14.3.5-dev-Windows.zip) · [Zdrojový kód](https://github.com/Rhazux/3D-Horror-Game/tree/a0204f4d16746d2ae022c63f879e1024e3366ba2) · [Ověření staženého ZIPu](wiki/technika/prejimka-v0-14-3-5.md)
+[**Stáhnout pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/fd647069c8d1d5abae9aedcd0b33ee18b39377a2/Odlozene-spisy-0.14.3.7-dev-Windows.zip) · [Zdrojový kód](https://github.com/Rhazux/3D-Horror-Game/tree/b276e556d49dc523a0f6cf482dbd3e748a4b9f06) · [Ověření staženého ZIPu](wiki/technika/prejimka-v0-14-3-7.md)
 
-SHA-256 `49cdc89f30fc3ec0e2a53d06b8272857017bb00359ed9e7501b76bd9e125371f`
+SHA-256 `bb3f5a2edc259f3567499a54ae9ae04c42de717b458a06781b18856210fe85a8`
 
-[Poslech na čtyřech mapách](docs/atlas-0.14.3/README.md) · [Pád v nemocnici](docs/atlas-0.14.3/zvuk/nemocnice-po.wav) · [Bouřka na recepci](docs/atlas-0.14.3/zvuk/bourka.wav) · [Původ nahrávek](tools/SOUND-SOURCES.md) · [Předchozí sestavení](wiki/technika/prejimka-v0-14-3-3.md)
+[**Galerie a zvuk ke stažení**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/fdaf5e50fe7f442287c22395cf2cfce32bf429c4/Odlozene-spisy-0.14.3.7-Atlas-a-poslech.zip) · [Čtyři vyšetřování podle obrazovky](docs/atlas-0.14.3/PRUCHODY.md) · [Poslech na čtyřech mapách](docs/atlas-0.14.3/README.md) · [Pád v nemocnici](docs/atlas-0.14.3/zvuk/nemocnice-po.wav) · [Bouřka na recepci](docs/atlas-0.14.3/zvuk/bourka.wav) · [Původ nahrávek](tools/SOUND-SOURCES.md) · [Předchozí sestavení](wiki/technika/prejimka-v0-14-3-5.md)
 
 Rozbal celý ZIP a spusť `Odlozene-spisy.exe`. PCK nech vedle něj. Před hraním vývojové verze si ponech soukromou kopii uložených her.
 
 **Ve služebně** otevřeš přes J krátké cvičení, mezerníkem nástěnku. První výjezd vede do původní nemocnice sv. Anny. Z kostkované recepce vede cesta vpravo kolem pultu do chodby A.
 
-**Na místě** použij E u předmětu. J otevře deník, půdorys Field Guide i laboratoř. Přehrávač AP-2 zavřeš klávesou X. V protokolu Final Report vyber odpovědi, přilož záznamy a zkontroluj návrh. U východu ho odevzdej. Výsledek můžeš znovu otevřít v archivu služebny.
+**Na místě** použij E u předmětu. J otevře deník, půdorys Field Guide i laboratoř. U šňůrky nebo vláken stiskni E pro přípravu pinzety či pásky, dalším stiskem odeber stopu. Porovnej ji s příručkou. Do laboratoře patří krev a otisky. Přehrávač AP-2 zavřeš klávesou X. V protokolu Final Report vyber odpovědi, přilož záznamy a zkontroluj návrh. U východu ho odevzdej. Výsledek můžeš znovu otevřít v archivu služebny.
 
 [Obrazový atlas](docs/atlas-0.14.3/README.md) · [Průchody podle stop](docs/atlas-0.14.3/PRUCHODY.md) · [Měření výkonu](docs/atlas-0.14.3/VYKON.md) · [Technické zkoušky](wiki/technika/prejimka-v0-14-3.md) · [Obsidian](wiki/README.md)
 

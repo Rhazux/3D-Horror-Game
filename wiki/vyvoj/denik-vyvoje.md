@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-10 · stažený Windows 0.14.3.7-dev
+
+[[prejimka-v0-14-3-7|Ověření exportu b276e55]]. 17 technických vyšetřování, 19 kontrol po stažení, navíc samostatné testy obou pomůcek a důvodů návštěvy. Digitální stopa doložila deset zvukových událostí. [Osm průchodů](../../docs/atlas-0.14.3/VYKON.md) ukázalo zhoršení ve druhé sérii, cíl 120 FPS zůstává otevřený. Offline fotografie a zvuk mají vlastní archiv se 141 soubory.
+
 ## 2026-12-10 · kaple a dvě pomůcky pro drobné stopy
 
 V kapli N413-JN2GJ-A (Q) testující agent podle obrazovky podložil všechny tři odpovědi. Celkem čtyři podané protokoly a čtyři ověření v archivu. Ve verzi 0.14.3.7 (V) se u šňůrky připraví pinzeta a u vláken lepicí páska. První export neprošel kontrolou typu v GDScriptu. Po explicitním určení typu prošla opravená kopie [kontrolou obou nástrojů](../../docs/atlas-0.14.3/PRUCHODY.md#technická-kontrola-nástrojů-ve-windows--n413-aaedm-a).

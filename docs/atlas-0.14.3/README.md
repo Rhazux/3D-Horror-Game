@@ -1,4 +1,8 @@
-# Odložené spisy · 0.14.3-dev
+# Odložené spisy · 0.14.3.7-dev
+
+[**Hra pro Windows**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/fd647069c8d1d5abae9aedcd0b33ee18b39377a2/Odlozene-spisy-0.14.3.7-dev-Windows.zip) · [**Offline galerie a poslech**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/fdaf5e50fe7f442287c22395cf2cfce32bf429c4/Odlozene-spisy-0.14.3.7-Atlas-a-poslech.zip) · [Testy finálního ZIPu](../../wiki/technika/prejimka-v0-14-3-7.md) · [17 případů](data/matice-odbery.csv) · [Zvuk staženého sestavení](data/zvuk-export-v.csv)
+
+Snímky zahrnují postup vývoje. Popisek každé série upřesňuje, zda jde o hráčský průchod nebo technickou zkoušku. Po rozbalení galerie otevři `ATLAS.html`.
 
 [Atlas pro prohlížeč](ATLAS.html) · [Vyšetřování podle obrazovky](PRUCHODY.md) · [Výkon](VYKON.md) · [Technická přejímka](../../wiki/technika/prejimka-v0-14-3.md) · [Obsidian](../../wiki/vyvoj/stav-0-14-3.md) · [61 místností](../atlas-0.14.2/README.md)
 

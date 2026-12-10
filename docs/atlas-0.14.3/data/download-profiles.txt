@@ -1,0 +1,8 @@
+https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/500fa7aba4ddb2d94095044dd89a1a5547cf38bc/Odlozene-spisy-0.14.3.6-dev-Windows.zip
+Source 701f5bdc5eb5de77cc0d5384492bdbb9dd5444c3
+File Odlozene-spisy-0.14.3.6-dev-Windows.zip
+86552070 bytes
+SHA-256 2684b647a3dccb693b61840dee0d26390883ffd8ef58c15787815ba710538578
+16/16 CRC and byte comparisons passed
+PCK a0d597f3c16f4232517da1acefab92207431195ee2f52245a55f496ea5422f70
+EXE ac45a1eea1d8c22f13bf05b3d465cba9a960976b8367218aad33487d92ac837c

@@ -1,4 +1,23 @@
-# Měření na RTX 4060 Laptop · 0.14.3-dev
+# Měření na RTX 4060 Laptop · 0.14.3.7-dev
+
+[Stažený Windows export V](../../wiki/technika/prejimka-v0-14-3-7.md) · [Všech osm běhů](data/trasy-v.csv) · [142 oken kolem vstupů a událostí](data/akce-v.csv) · [Předchozí U](data/trasy-u.csv) · [Události U](data/akce-u.csv)
+
+Ryzen 9 7845HX, RTX 4060 Laptop, Vulkan Forward+, 1920 × 1080 High, škála 1,0, bez automatické změny rozlišení, limitu FPS a VSync. Každý výjezd používá nový proces a izolovaný profil. Po doběhnutí technických testů se na oddělené ploše Windows spouštěla vždy jedna grafická instance. Zvukový ovladač byl Dummy. Uživatelský profil ani nastavení na hlavní ploše se neměnily. Jde o přehrání vstupů v exportu. Předchozí výsledky při jiném provozním zatížení nelze přímo připsat změně jednoho efektu.
+
+Série A má pořadí nemocnice, kino, třídírna, kaple. Série B šla opačně. Čtení a návraty do J proběhly na všech trasách. Shoda vstupních souborů byla ověřena po bajtech. U každé mapy byl stejný případ i ušlá vzdálenost. Společné FPS vychází z celkového počtu snímků děleného časem obou běhů.
+
+| Mapa | FPS A | FPS B | FPS celkem | 1 % low A/B | 0,1 % low A/B | P99 ms A/B | Nejhorší ms | RAM / VRAM MiB max | Načtení s A/B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Nemocnice | 109.7 | 89.6 | 99.7 | 69.2 / 26.7 | 45.2 / 15.4 | 12.78 / 27.40 | 87.72 | 1840 / 1749 | 6.88 / 8.41 |
+| Kino | 105.7 | 83.6 | 94.7 | 71.5 / 33.8 | 48.7 / 19.4 | 12.69 / 23.51 | 77.95 | 1819 / 1236 | 8.47 / 9.16 |
+| Třídírna | 110.6 | 89.3 | 99.9 | 47.2 / 34.6 | 33.0 / 20.5 | 17.51 / 23.05 | 112.61 | 1821 / 1232 | 8.23 / 8.69 |
+| Kaple | 94.1 | 87.3 | 90.7 | 37.0 / 29.7 | 21.7 / 15.9 | 21.74 / 24.99 | 109.61 | 1818 / 1201 | 9.25 / 9.32 |
+
+**Stabilních 120 FPS nebylo dosaženo.** Druhý běh každé mapy byl pomalejší. Nejdelší snímek ve třídírně B trval 112,61 ms v průběhu práce s předmětem. V kapli B trval nejhorší snímek 109,61 ms při chůzi. Průměrné měřené časy GPU v obou sériích se pohybovaly kolem 8–9 ms. Samy nevysvětlují jednotlivé dlouhé prodlevy. Uvedené maximum GPU a délka snímku nemusí patřit ke stejnému vykreslovanému snímku. Z těchto běhů nelze určit jedinou příčinu. Na systémovém disku během testů zbýval přibližně 1 GB. RTX 5070 Ti nebyla k dispozici.
+
+V nemocnici bylo kolem prvního čtení nejdelší okno snímku 28,46 ms a 33,57 ms. V kině 34,74 ms a 43,27 ms. Při samostatném otevření J v kině šlo o 24,00 ms a 42,74 ms. Okna zahrnují jeden fyzikální krok před vstupem a 36 kroků po něm. Čísla nepředstavují dobu od stisku do prvního pixelu na monitoru. Vedle práce s předměty obsahují tabulky také oba záblesky, žádost o fyzickou událost a práci s baterkou.
+
+## Dřívější měření v J
 
 Měřená herní revize je J, `45f95c3`. Pozdější K upravuje v herních skriptech pouze rozvržení laboratoře. Ta na těchto trasách není otevřená.
 

@@ -7,13 +7,15 @@ extends Node
 ## rains (particles) and water runs down the glass (shader). Lightning is a brief
 ## directional light with shadows, so it only enters where a window lets it in and
 ## respects frames, walls and furniture; the ambient fill of the building is never
-## raised. Thunder follows after a delay that matches the distance of the strike.
+## raised. The flash is a short spot light just outside the windows near the player,
+## casting shadows, so it enters only through the glass and is cut by frames, blinds
+## and furniture. Thunder follows after a delay that matches the distance of the strike.
 
 const GLASS_SHADER := preload("res://assets/shaders/rain_glass.gdshader")
 
 var level: HospitalLevel
 var windows: Array[Dictionary] = []      # {centre, outward, width, height, basis}
-var _bolt: DirectionalLight3D
+var _bolts: Array[SpotLight3D] = []
 var _rng := RandomNumberGenerator.new()
 var _next := 0.0
 var _busy := false
@@ -29,14 +31,17 @@ func setup(l: HospitalLevel) -> void:
 	for w: Dictionary in windows:
 		if parts.rain: _rain_outside(w)
 		if parts.glass: _glass_rain(w)
-	_bolt = DirectionalLight3D.new()
-	_bolt.light_color = Color(0.74, 0.82, 1.0)
-	_bolt.shadow_enabled = true
-	_bolt.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	_bolt.directional_shadow_max_distance = 40.0
-	_bolt.light_volumetric_fog_energy = 3.0
-	_bolt.visible = false
-	level.add_child(_bolt)
+	for i in 3:
+		var b := SpotLight3D.new()
+		b.light_color = Color(0.74, 0.82, 1.0)
+		b.shadow_enabled = true
+		b.spot_range = 14.0
+		b.spot_angle = 48.0
+		b.spot_attenuation = 0.6
+		b.light_volumetric_fog_energy = 2.5
+		b.visible = false
+		level.add_child(b)
+		_bolts.append(b)
 	_base_bg = level.env.background_color if level.env else Color.BLACK
 	_next = _rng.randf_range(12.0, 40.0)
 
@@ -83,7 +88,7 @@ func _find_windows() -> void:
 			if (w.centre as Vector3).distance_to(c) < 0.3:
 				dup = true
 		if not dup:
-			windows.append({"centre": c, "outward": outward, "width": wide, "height": s.y,
+			windows.append({"centre": c, "outward": outward, "width": wide, "height": s.y, "bottom": box.position.y,
 				"basis": Basis.looking_at(outward, Vector3.UP)})
 
 
@@ -142,43 +147,64 @@ func _process(delta: float) -> void:
 
 
 ## One strike: a few short pulses through the windows, then thunder after a delay.
-func strike(strength := -1.0) -> void:
+func strike(strength := -1.0, at: Dictionary = {}) -> void:
 	if _busy:
 		return
 	_busy = true
 	flashes += 1
 	var k := strength if strength > 0.0 else _rng.randf_range(0.45, 1.0)
 	var calm := GameState.calm_motion
-	var yaw := _rng.randf_range(0.0, TAU)
-	_bolt.basis = Basis.looking_at(Vector3(cos(yaw), -_rng.randf_range(0.35, 0.7), sin(yaw)).normalized(), Vector3.UP)
-	_bolt.visible = true
+	# the strike is outside one side of the building: usually the side the player
+	# can see, so the flash comes in through those windows and nowhere else
+	var w: Dictionary = at if not at.is_empty() else (_window_near_camera() if _rng.randf() < 0.7 else windows[_rng.randi() % windows.size()])
+	_last_window = w
+	# the windows on the struck side near that one light up together
+	var lit: Array[Dictionary] = [w]
+	for x: Dictionary in windows:
+		if lit.size() >= _bolts.size(): break
+		if x != w and (x.outward as Vector3).dot(w.outward as Vector3) > 0.9 and (x.centre as Vector3).distance_to(w.centre as Vector3) < 12.0:
+			lit.append(x)
+	var tilt := _rng.randf_range(0.15, 0.35)
+	var swing := _rng.randf_range(-0.45, 0.45)
+	for i in _bolts.size():
+		var b := _bolts[i]
+		b.visible = i < lit.size()
+		if not b.visible: continue
+		var x: Dictionary = lit[i]
+		var out: Vector3 = x.outward
+		var inward := (-out).rotated(Vector3.UP, swing)
+		b.global_position = (x.centre as Vector3) - inward * 2.2 + Vector3.UP * (2.2 * tilt)
+		b.look_at(b.global_position + (inward + Vector3.DOWN * tilt).normalized(), Vector3.UP)
 	var pulses := 1 if calm else _rng.randi_range(2, 4)
 	for i in pulses:
-		var e := (2.2 if calm else 7.5) * k * (1.0 if i == 0 else 0.7)
-		_bolt.light_energy = e
+		var e := (3.0 if calm else 9.0) * k * (1.0 if i == 0 else 0.7)
+		for b in _bolts:
+			b.light_energy = e
 		if level.env:
 			level.env.background_color = _base_bg.lerp(Color(0.45, 0.5, 0.62), 0.6 * k)
 		await get_tree().create_timer(_rng.randf_range(0.05, 0.11) if not calm else 0.18).timeout
-		_bolt.light_energy = e * 0.12
+		for b in _bolts:
+			b.light_energy = e * 0.12
 		if level.env:
 			level.env.background_color = _base_bg.lerp(Color(0.45, 0.5, 0.62), 0.12 * k)
 		await get_tree().create_timer(_rng.randf_range(0.06, 0.2)).timeout
 	var tw := create_tween().set_parallel()
-	tw.tween_property(_bolt, "light_energy", 0.0, 0.35)
+	for b in _bolts:
+		tw.tween_property(b, "light_energy", 0.0, 0.35)
 	if level.env:
 		tw.tween_property(level.env, "background_color", _base_bg, 0.5)
 	await tw.finished
-	_bolt.visible = false
+	for b in _bolts:
+		b.visible = false
 	_thunder(k)
 	_busy = false
 
 
-func _thunder(k: float) -> void:
-	var delay := lerpf(5.5, 0.8, k) + _rng.randf_range(-0.4, 0.6)
-	await get_tree().create_timer(maxf(0.5, delay)).timeout
-	var n := _rng.randi_range(1, 3)
+var _last_window := {}
+
+func _window_near_camera() -> Dictionary:
 	var cam := get_viewport().get_camera_3d()
-	var w: Dictionary = windows[_rng.randi() % windows.size()]
+	var w: Dictionary = windows[0]
 	if cam:
 		var nearest := 1e9
 		for x: Dictionary in windows:
@@ -186,6 +212,14 @@ func _thunder(k: float) -> void:
 			if d < nearest:
 				nearest = d
 				w = x
+	return w
+
+
+func _thunder(k: float) -> void:
+	var delay := lerpf(5.5, 0.8, k) + _rng.randf_range(-0.4, 0.6)
+	await get_tree().create_timer(maxf(0.5, delay)).timeout
+	var n := _rng.randi_range(1, 3)
+	var w: Dictionary = _last_window if not _last_window.is_empty() else _window_near_camera()
 	# rumble from outside the nearest window: it reaches the room through the glass
 	var at: Vector3 = (w.centre as Vector3) + (w.outward as Vector3) * 6.0 + Vector3.UP * 2.0
 	var p := GameState.play_3d("thunder_%d" % n, at, linear_to_db(clampf(k, 0.35, 1.0)) - 2.0, _rng.randf_range(0.88, 1.04), 12.0, 80.0)

@@ -190,7 +190,7 @@ func _lights() -> void:
 
 func _apply_state(d: Dictionary, state: String, in_room: int) -> void:
 	# a room with several fittings shares its light; each one is weak on its own
-	var scale := clampf(0.78 - 0.07 * (in_room - 1), 0.42, 0.78)
+	var scale := clampf(0.5 - 0.05 * (in_room - 1), 0.3, 0.5)
 	d["state"] = state
 	d["base"] = float(d.base) * scale
 	if d.tube:
@@ -390,32 +390,42 @@ func _place_props() -> void:
 	var doors: Dictionary = level.get("room_doors") if "room_doors" in level else {}
 	var roles := rects.keys()
 	roles.shuffle()
+	var clutter := _mesh_boxes()
 	var bars := 0
+	# beside a door: the floor in front of doors is kept clear for walking, so the
+	# bar stands against the wall next to the frame and falls into an empty floor
 	for role: Variant in roles:
 		if bars >= 2:
 			break
 		var r: Rect2 = rects[role]
-		var corners := [r.position + Vector2(0.22, 0.22), Vector2(r.end.x - 0.22, r.position.y + 0.22), r.end - Vector2(0.22, 0.22), Vector2(r.position.x + 0.22, r.end.y - 0.22)]
-		corners.shuffle()
-		for c: Vector2 in corners:
-			var ok := true
-			for b: Variant in blocked.get(role, []):
-				if (b as Rect2).grow(0.15).has_point(c): ok = false
-			for dp: Variant in doors.get(role, []):
-				if Vector2((dp as Vector3).x, (dp as Vector3).z).distance_to(c) < 1.6: ok = false
-			for q: Vector3 in protect:
-				if Vector2(q.x, q.z).distance_to(c) < 1.5: ok = false
-			if ok:
-				var lean := (r.get_center() - c).normalized()
-				_props.append(_leaning_bar(Vector3(c.x, 0.0, c.y), Vector3(lean.x, 0, lean.y)))
-				bars += 1
+		for dp: Variant in doors.get(role, []):
+			var dv := Vector2((dp as Vector3).x, (dp as Vector3).z)
+			# which wall of the room holds this door
+			var dist := [absf(dv.x - r.position.x), absf(dv.x - r.end.x), absf(dv.y - r.position.y), absf(dv.y - r.end.y)]
+			var side: int = dist.find(dist.min())
+			var inward: Vector2 = [Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN, Vector2.UP][side]
+			var along := Vector2(-inward.y, inward.x)
+			for sgn in [1.0, -1.0]:
+				var c: Vector2 = dv + along * sgn * 0.95 + inward * 0.14
+				var ok := r.grow(-0.05).has_point(c)
+				for other: Variant in doors.get(role, []):
+					if other != dp and Vector2((other as Vector3).x, (other as Vector3).z).distance_to(c) < 1.3: ok = false
+				for q: Vector3 in protect:
+					if Vector2(q.x, q.z).distance_to(c) < 1.5: ok = false
+				for bl: Variant in blocked.get(role, []):
+					if (bl as Rect2).grow(0.1).has_point(c + inward * 0.5): ok = false
+				if ok:
+					_props.append(_leaning_bar(Vector3(c.x, 0.0, c.y), Vector3(inward.x, 0, inward.y)))
+					bars += 1
+					break
+			if bars >= 2 or (bars > 0 and _props.size() > bars):
 				break
 
 
-## An iron bar standing in a corner, its top resting against the walls.
+## An iron bar standing against a wall, its top resting on it.
 func _leaning_bar(foot: Vector3, away: Vector3) -> RigidBody3D:
 	var body := _prop("bar", foot, 0.0)
-	var tilt := Basis(away.cross(Vector3.UP).normalized(), deg_to_rad(9.0))
+	var tilt := Basis(away.cross(Vector3.UP).normalized(), deg_to_rad(8.0))
 	# standing: the bar's long axis is local X in _prop, so turn it upright first
 	body.global_transform = Transform3D(tilt * Basis(Vector3.BACK, deg_to_rad(90.0)), foot + Vector3.UP * 0.49 - away * 0.03)
 	body.set_meta("away", away)
@@ -437,15 +447,19 @@ func _prop(kind: String, top: Vector3, rot_deg: float) -> RigidBody3D:
 	var mesh := MeshInstance3D.new()
 	if kind == "bar":
 		var cs := CylinderShape3D.new()
-		cs.radius = 0.016
+		cs.radius = 0.022
 		cs.height = 0.95
 		shape.shape = cs
 		var cm := CylinderMesh.new()
-		cm.top_radius = 0.016
-		cm.bottom_radius = 0.016
+		cm.top_radius = 0.022
+		cm.bottom_radius = 0.022
 		cm.height = 0.95
 		mesh.mesh = cm
-		mesh.material_override = Mats.dark_metal()
+		var rust := StandardMaterial3D.new()
+		rust.albedo_color = Color("#6b4a36")
+		rust.metallic = 0.55
+		rust.roughness = 0.62
+		mesh.material_override = rust
 		body.mass = 2.4
 		shape.rotation_degrees.z = 90
 		mesh.rotation_degrees.z = 90
@@ -482,11 +496,11 @@ func _prop_hit(_other: Node, body: RigidBody3D) -> void:
 	if is_instance_valid(p): p.bus = bus
 
 
-func _drop_prop() -> bool:
-	var best: RigidBody3D = null
+func _drop_prop(only: RigidBody3D = null) -> bool:
+	var best: RigidBody3D = only
 	var best_d := 1e9
 	for b in _props:
-		if not is_instance_valid(b) or not b.freeze:
+		if only != null or not is_instance_valid(b) or not b.freeze:
 			continue
 		var d := b.global_position.distance_to(player.global_position)
 		if d >= 4.0 and d <= 14.0 and d < best_d:

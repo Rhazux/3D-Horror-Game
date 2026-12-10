@@ -13,31 +13,38 @@ Kód: `src/scripts/events/dread_atmosphere.gd`, připojený v `case_game.gd` ke 
 
 ## Světlo
 
-| Prvek | Hodnota | Proč |
-|---|---|---|
-| Všechna svítidla | 62 % původního výkonu | staré, unavené trubice |
-| Okolní výplň (`ambient_scale`) | 50 % | hluboké stíny mezi svítidly |
-| Měsíc | 60 % | okna nepřesvětlují interiér |
-| Adaptace oka | max. citlivost 380 | tma zůstane tmou, baterka má význam |
-| Vadná svítidla | ~30 %, podle kódu spisu | nepravidelné záblesky 0,4–2,6 s, mezi nimi 6 s + exponenciální čekání |
-| Mrtvá svítidla | ~12 % hlavních svítidel | nikdy do 3,5 m od záznamu ani u příchodu |
+Světlo se vyvažuje **po místnostech**, ne plošným zesvětlením mapy. Pro každou místnost se svítidla rozdělí na funkční, polofunkční (nepravidelné poblikávání s elektrickým praskáním a bzučením) a mrtvá. Každá místnost má aspoň jedno funkční nebo polofunkční svítidlo, žádné svítidlo do 3,5 m od záznamu není mrtvé. Výkon jednoho svítidla je 30–50 % původního (čím víc svítidel v místnosti, tím slabší každé). Okolní výplň 45 %, adaptace oka omezená, baterka odhaluje detaily. Výběr stavů je pro tentýž kód spisu stejný.
 
-Vadná svítidla u záznamů neklesnou pod polovinu, aby šlo důkazy číst. Výběr je pro tentýž kód spisu stejný, takže pokračování spisu vypadá stejně.
+Každé světlo svítí ze skutečného svítidla: zářivky (`CeilingLight`) mění světlo i svítící difuzor najednou; světlo bez viditelného modelu dostane kovové stínidlo se žárovkou, jejíž svit sleduje stav světla. Měsíční kužele u oken nejsou svítidla.
+
+Omezené blikání (`calm_motion`): pomalejší změny, nikdy úplná tma, blesk jedním slabším pulzem.
+
+## Bouřka za okny (`storm.gd`)
+
+- Okna se hledají podle skleněných tabulí: okno je tabule, která má na jedné straně budovu a na druhé venek (prosklené vnitřní dveře se nepočítají).
+- Za každým oknem prší (částice), po skle stéká voda (shader `rain_glass.gdshader`).
+- Blesk: krátké bodové světlo se stíny těsně za okny na zasažené straně u hráče. Do místnosti pronikne jen sklem, rámy, žaluzie i nábytek vrhají stíny; okolní světlo budovy se nemění. Obloha za okny se rozsvítí.
+- Hrom zazní opožděně podle vzdálenosti úderu (0,8–5,5 s) z venku za oknem.
+- Intervaly jsou nepravidelné: obvykle dlouhé (30 s + exponenciální čekání), někdy druhý úder brzy po prvním.
 
 ## Zvuk
 
-Události běží jen při volném pohybu (ne v J, v Esc ani při čtení). Střídají se fáze **klid** (70–160 s, události po 32–85 s) a **napětí** (35–80 s, po 9–26 s). Po výrazné události (dveře, kroky, šepot) následuje 22–45 s ticha. Stejný druh se nehraje dvakrát za sebou a varianta se neopakuje hned po sobě. Nastavení `horror = 0` ponechá jen potrubí, praskání konstrukce a světel.
+Události běží jen při volném pohybu. Střídají se fáze klidu a napětí, jen jedna událost naráz (nepřekrývají se), po výrazné následuje 28–55 s ticha, blízké události mají vlastní dlouhý odstup. Všechny zdroje jsou 3D (`OccludedAudio`: útlum zdí a zavřených dveří) na sběrnici `Dread` s dozvukem podle budovy (kaple velký prostor, třídírna kovová hala, kino tlumené, nemocnice střední).
 
-| Druh | Varianty | Odkud |
-|---|---|---|
-| Potrubí | `pipe_knock_1–3`, `distant_metal` | střed místnosti 5–22 m daleko, výška 2,7 m |
-| Konstrukce | `creak_1–3`, `lamp_creak` | strop místnosti do 14 m |
-| Vadná zářivka | `light_crackle_1–2`, `light_pop` | skutečné vadné svítidlo do 14 m; zároveň zabliká |
-| Dveře | `door_creak_1–2`, `hinge_wood`, `hinge_metal` | skutečné dveře 4–16 m |
-| Kroky | 8 jednotlivých kroků | jiná místnost 7–18 m, 1–3 kroky a ticho |
-| Šepot | `whisper`, `whisper_2–4` | za dveřmi 4–12 m, odstup min. ~150 s |
+| Druh | Odkud |
+|---|---|
+| Potrubí, konstrukce | místnosti 5–26 m, strop |
+| Kovové rány, vzdálený pád | vzdálené místnosti 12–40 m |
+| Vadná zářivka | skutečné vadné svítidlo do 14 m, současně zabliká |
+| Vrzání dveří | skutečné dveře 4–16 m |
+| Kroky | za dveřmi, 1–3 kroky podél dveří a ticho |
+| Šepot | z chodby za dveřmi 5–16 m |
+| Padající tyč, plechovka | skutečné fyzikální těleso, viz níže |
+| Leknutí | dveře 2–5 m od hráče, vzácně (5–9 min) |
 
-Všechny zdroje jsou `OccludedAudio`: zeď nebo zavřené dveře mezi hráčem a zdrojem zvuk ztiší a ztlumí výšky. Nové varianty vytváří deterministicky `tools/make_dread_sounds.py` (seed 1995) ze stávajících nahrávek a syntézy.
+## Skutečné události
+
+Železné tyče stojí opřené ve volných rozích místností (mimo dveře, nábytek a záznamy), plechovka na volné desce. Při události se tyč skutečně převrhne (fyzika), dopadne a odrazí se; každý náraz přehraje vlastní zvuk podle rychlosti dopadu (`bar_hit_1–4`, `can_hit_1–2`). Po dopadu zůstane ležet, hráč jí projde.
 
 ## Ozvěny příběhu
 
@@ -45,6 +52,6 @@ Až tři za spis, jen ve fázi napětí, ze středu místnosti, kde bylo tělo *
 
 ## Ověření
 
-`tests/dread_test.tscn` (všechny čtyři mapy): každý druh zvuku najde věrohodný zdroj, vadná svítidla existují, při pauze se nic nespustí. Snímky ze vstupu do budov: [atmosfera-0-14](../grafika-a-zvuk/media-014/atmosfera-0-14.png).
+`tests/dread_test.tscn` (všechny čtyři mapy): každý druh zvuku najde věrohodný zdroj, vadná svítidla existují, při pauze se nic nespustí. Snímky ze vstupu do budov: [atmosfera-0-14](../grafika-a-zvuk/media-014/atmosfera-0-14.png). Video z Windows buildu s původním zvukem: viz [Snímky 0.14](../grafika-a-zvuk/snimky-v0-14.md).
 
 Related: [Napětí a strašidelné situace](napeti.md), [Zvuky a hudba](../grafika-a-zvuk/zvuky-a-hudba.md), [Osvětlení a materiály](../grafika-a-zvuk/osvetleni-a-materialy.md)

@@ -42,9 +42,15 @@ func _run() -> void:
 		game = get_tree().current_scene
 		if game and game.get("_ready_done"):
 			break
-	if game._intro.visible: game._intro.hide()
-	game.file.intro_seen = true
-	game._resume()
+	# take the case file the way a player does, once the folder is open
+	for i in 600:
+		if game._intro.visible and not game._intro.get("_locked"):
+			break
+		await get_tree().process_frame
+	await _wait(1.2)
+	if game._intro.visible:
+		game._intro._take()
+	await _wait(1.0)
 	d = game.dread
 	d._next_event = 1e9                     # the route below decides what happens
 	d.storm._next = 1e9
@@ -58,21 +64,33 @@ func _run() -> void:
 		break
 	if not f.is_empty():
 		var lp: Vector3 = (f.node as Node3D).global_position
-		await _stand(lp + Vector3(2.6, 0, 1.4), lp)
+		var room: Rect2 = rects.get(f.key, Rect2(lp.x - 2, lp.z - 2, 4, 4))
+		var spot := Vector3(room.get_center().x, 0, room.get_center().y)
+		if spot.distance_to(Vector3(lp.x, 0, lp.z)) < 1.5: spot += Vector3(1.8, 0, 0)
+		await _stand(spot, lp)
 		await _wait(1.5)
 		f.burst = 2.4
 		f.crackle_rest = 0.0
 		d._play("light")
 		await _wait(4.5)
 	# 2. lightning through a window, thunder after the delay
-	if not d.storm.windows.is_empty():
-		var w: Dictionary = d.storm.windows[0]
-		var c: Vector3 = w.centre
-		await _stand(c - (w.outward as Vector3) * 2.8, c)
+	var win := {}
+	for w: Dictionary in d.storm.windows:
+		if float(w.bottom) > 0.5 and d.storm._inside((w.centre as Vector3) - (w.outward as Vector3) * 2.4):
+			win = w
+			break
+	if not win.is_empty():
+		var c: Vector3 = win.centre
+		var o: Vector3 = win.outward
+		var side := o.cross(Vector3.UP)
+		# beside the window, looking into the room where the flash will fall
+		await _stand(c - o * 0.9 + side * 1.1, c - o * 5.0 - side * 0.6 + Vector3.DOWN * 0.6)
 		game.player.set_flashlight(false)
-		await _wait(2.0)
-		d.storm.strike(1.0)
-		await _wait(6.5)
+		await _wait(2.5)
+		d.storm.strike(1.0, win)
+		await _wait(4.0)
+		d.storm.strike(0.7, win)
+		await _wait(5.0)
 		game.player.set_flashlight(true)
 	# 3. an iron bar topples and rings on the floor
 	var bar: RigidBody3D = null
@@ -83,7 +101,7 @@ func _run() -> void:
 		var away: Vector3 = bar.get_meta("away", Vector3.RIGHT)
 		await _stand(bp + away * 4.2, bp + Vector3.DOWN * 0.2)
 		await _wait(1.5)
-		d._drop_prop()
+		d._drop_prop(bar)
 		await _wait(4.5)
 	# 4. footsteps behind a door, then a whisper further down
 	var doors: Array = game.level.doors.values()

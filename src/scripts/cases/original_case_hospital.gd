@@ -90,6 +90,12 @@ func build_async(progress: Callable, _preview: bool = false) -> void:
 			var fixture:CeilingLight=lights[key]
 			if not fixture.broken:fixture.power_on()
 	progress.call(1.0,"Nemocnice sv. Anny")
+	# the original hospital was the only address not merged: ~1400 draw calls.
+	# Same merge as the other buildings, chunked per hospital room for culling.
+	if not ("--no-batch" in OS.get_cmdline_user_args()):
+		batch_stats = StaticBatcher.merge(self, func(p: Vector3) -> String:
+			var room := _room_at(p.x, p.z)
+			return ("h%d" % room) if room >= 0 else "venku")
 
 
 func _spot_surface(e:Dictionary) -> Dictionary:

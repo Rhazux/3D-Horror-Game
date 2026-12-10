@@ -104,6 +104,16 @@ static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
 				groups[k] = {"mat": mats[s], "shadow": shadow, "chunk": chunk, "parts": []}
 			groups[k]["parts"].append([mi, s])
 		merged_nodes += 1
+	# keep where the merged pieces were, so later code can still ask "is there a
+	# fitting at this point" after the small meshes have gone into big batches
+	var boxes: Array = root.get_meta("merged_boxes", [])
+	for g0: String in groups:
+		for p0: Array in groups[g0]["parts"]:
+			var mi0: MeshInstance3D = p0[0]
+			var a0: AABB = mi0.global_transform * mi0.get_aabb()
+			if a0.size.length() < 4.0:
+				boxes.append(a0)
+	root.set_meta("merged_boxes", boxes)
 	var created := 0
 	var done := {}
 	var batch_root := Node3D.new()

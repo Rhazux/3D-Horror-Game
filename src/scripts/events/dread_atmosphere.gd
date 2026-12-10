@@ -227,6 +227,8 @@ func _mesh_boxes() -> Array[AABB]:
 			var a: AABB = mi.global_transform * mi.get_aabb()
 			if a.size.length() < 4.0:
 				out.append(a)
+	for a: Variant in level.get_meta("merged_boxes", []):
+		out.append(a)
 	return out
 
 

@@ -292,7 +292,13 @@ func dress(index: int, rect: Rect2, use: String) -> void:
 						var panel := Geo.cyl(rail,.044,height,Vector3(xh+(fold-3)*.043,1.68-height*.5-edge*.04,.136+.025*cos(fold*PI)),fabric,Vector3(0,0,(fold-3)*1.5),8,.058)
 						panel.scale.z=.64
 			if use=="coat":
-				Props.spawn(self,"desk",Vector3(rect.end.x-.85,0,centre.y),90)
+				Props.spawn(self,"desk",Vector3(rect.end.x-.85,0,centre.y),-90)
+				preload("res://scripts/cases/period_stations.gd").new().install(self,Vector3(centre.x,0,rect.end.y-.56),180,"bench",hash(use))
+				# Claim checks are fastened to the rail, not loose pickups.
+				for i in [0,2,3]:
+					var tag:=Vector3((i-2)*.44,1.777,.163)
+					Geo.box(rail,Vector3(.072,.091,.004),tag,Mats.sheet())
+					Geo.label(rail,str(21+i),tag+Vector3.BACK*.003,Vector3.ZERO,24,.0014)
 			else:
 				Props.spawn(self,"sideboard",Vector3(rect.end.x-1.42,0,rect.end.y-.55),180)
 		"register","claims","ushers":
@@ -338,6 +344,10 @@ func dress(index: int, rect: Rect2, use: String) -> void:
 			for i in 3:
 				Props.spawn(self,"cardboard_box",Vector3(rect.end.x-1.08-(i%2)*.69,(i/2)*.46,rect.end.y-.87),11*i)
 		"cans":
+			# The 5 x 4 m store is too shallow for the general wall slots.
+			# Mount the film stacks on the west wall, away from both exits.
+			reel_library(Vector3(rect.position.x+2.88,1.31,rect.position.y+.235),timber,iron)
+			preload("res://scripts/cases/period_stations.gd").new().install(self,Vector3(rect.position.x+.52,0,rect.end.y-1.06),90,"films",hash(use))
 			Props.spawn(self,"workbench",p+Vector3(.33,0,0),0)
 			for i in 6:
 				Geo.cyl(self,.188,.052,p+Vector3(.24+(i%2)*.42,.96+(i/2)*.058,0),iron,Vector3.ZERO,32)

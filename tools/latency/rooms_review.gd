@@ -53,10 +53,20 @@ func room(prefix: String, title: String, origin: Node3D, r: Rect2, detail: Vecto
 		print("STATION ",prefix," ",station.get_meta("station")," ",station.global_position)
 		n+=1
 		var suffix:="" if n==1 else str(n)
-		await shot(prefix+"-station"+suffix,subject+station.global_basis.z*1.85+station.global_basis.x*.51+Vector3.UP*.38,subject)
+		var eye:Vector3=subject+station.global_basis.z*1.85+station.global_basis.x*.51+Vector3.UP*.38
+		if prefix in ["2-V","2-R"]: eye=subject+station.global_basis.z*1.12-station.global_basis.x*.22+Vector3.UP*.31
+		await shot(prefix+"-station"+suffix,eye,subject)
 	var dir := (middle-target).slide(Vector3.UP).normalized()
 	if dir.is_zero_approx(): dir = origin.global_basis.z
-	await shot(prefix+"-detail",target+dir*minf(1.75,minf(r.size.x,r.size.y)*.34)+Vector3.UP*.48,target)
+	if prefix=="3-V":
+		await shot(prefix+"-detail",Vector3(10.04754,1.3905,30.62911),Vector3(8.650001,.9105,31.68238))
+	else:
+		await shot(prefix+"-detail",target+dir*minf(1.75,minf(r.size.x,r.size.y)*.34)+Vector3.UP*.48,target)
+	if prefix=="0-r104":await shot("0-r104-bed",Vector3(1.2,1.65,-.6),Vector3(-1.81,.93,-1.62))
+	if prefix=="0-r103":await shot("0-r103-bed",Vector3(.9,1.63,-11),Vector3(-1.61,.8,-9))
+	if prefix=="0-or":await shot("0-or-theatre",Vector3(26.2,1.64,5.2),Vector3(23.95,1.12,3.18))
+	if prefix=="1-coat":await shot("1-coat-tags",origin.to_global(Vector3(10.6,1.62,4.32)),origin.to_global(Vector3(10.3,1.55,2.44)))
+	if prefix.ends_with("-hall"):await shot(prefix+"-aisle",origin.to_global(Vector3(.08,1.6,r.end.y-2.55)),origin.to_global(Vector3(-.55,1.55,3.6)))
 
 func run() -> void:
 	await frames(5)

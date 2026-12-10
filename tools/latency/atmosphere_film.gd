@@ -110,7 +110,9 @@ func run() -> void:
 		p.set_flashlight(true)
 		await frames(11)
 		print("LIGHTNING ",centre)
-	for b in d._props.duplicate():
+	var props:Array=d._props.duplicate()
+	props.reverse()
+	for b in props:
 		if not b.has_meta("away"):continue
 		var pos:Vector3=b.global_position
 		var away:Vector3=b.get_meta("away")
@@ -120,7 +122,7 @@ func run() -> void:
 		d._drop_prop(b)
 		await frames(12)
 		await shot("fall")
-		await frames(58)
+		await frames(137)
 		await shot("settled")
 		print("IMPACT ",b.get_meta("impacts",0)," at ",b.global_position)
 		await frames(27)

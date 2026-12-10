@@ -467,19 +467,33 @@ func geometry_check(office:bool)->bool:
 			if page._left.size.x>sc.size.x+1:return false
 			print("LAYOUT ARCHIVE ",resolution," entries ",load("res://scripts/cases/case_session.gd").archive().size()," column ",page._left.size," scroll ",sc.size)
 		else:
-			game.desk.open_desk("journal")
-			game.desk._tab="podezreli"
-			game.desk._redraw()
+			# J remembers the current page. Leave the CRT via Case file before
+			# selecting People, just like a player returning from the report.
+			if game.desk.mode=="terminal" and not await button(game.desk._crt_tabs,"Case file"):return false
+			if not await button_prefix(game.desk._tabbar,tr("journal.tab.podezreli")):return false
 			await frames(5)
 			var longest:Dictionary=game.file.c.persons[0]
 			for person:Dictionary in game.file.c.persons:
 				if str(person.name).length()>str(longest.name).length():longest=person
-			var row:Button=game.desk._people_controls[longest.id]
+			# V3 builds a fresh filtered list. _people_controls belongs to legacy pages.
+			var row:Button
+			var visible_people:=0
+			for b:Button in game.desk._left.find_children("*","Button",true,false):
+				if not b.is_visible_in_tree():continue
+				for person:Dictionary in game.file.c.persons:
+					if b.text.contains(person.name):
+						visible_people+=1
+						if person.id==longest.id:row=b
+						break
+			if visible_people!=game.file.c.persons.size():
+				print("VISIBLE PEOPLE ",visible_people)
+				return false
+			if row==null or not row.is_visible_in_tree():return false
 			row.grab_focus()
 			await key("ui_accept")
 			await frames(4)
 			if game.desk._person!=longest.id:return false
-			game.desk.open_desk("protocol")
+			if not await button(game.desk._tabbar,"Final Report"):return false
 			await frames(8)
 			var container:ScrollContainer=game.desk._crt_body.get_parent()
 			for menu:OptionButton in game.desk._crt_body.find_children("*","OptionButton",true,false):

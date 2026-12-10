@@ -157,7 +157,12 @@ func side_wall(side: int, height: float, wall: Material, chapel: bool, cinema: b
 		Geo.box(self,Vector3(.45,3.9,.38),Vector3(side*(offset-.14),1.95,z),wall)
 	Geo.box(self,Vector3(12,.15,depth-.50),Vector3(side*9.5,-.09,depth/2),Mats.outside_wall())
 	# Dim overcast night beyond the roofline. Glass retains reflections of the hand lamp.
-	Geo.box(self,Vector3(.24,16,depth+35),Vector3(side*20,7.9,depth/2),Mats.emissive(Color("#53677c"),.42))
+	# The yard begins at the public hall. Extending the sky backwards by
+	# 17.5 m used to put a blue plane THROUGH the sorting office loading bay.
+	var sky:=Geo.box(self,Vector3(.24,16,depth+17.4),Vector3(side*20,7.9,depth/2+8.8),Mats.emissive(Color("#53677c"),.42))
+	sky.name="CourtyardBackdrop"
+	sky.set_meta("sky_extent",true)
+	sky.set_meta("bounds",sky.get_aabb())
 
 func gable(z: float, mat: Material) -> void:
 	# A solid gable closes both faces of the roof; the triangular masonry has real depth.

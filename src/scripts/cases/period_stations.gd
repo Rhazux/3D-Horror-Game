@@ -37,7 +37,9 @@ func install(parent: Node3D, at: Vector3, yaw: float, style: String, seed_value:
 	match style:
 		"projector": projector(n)
 		"splicer": splicer(n); h = 1.19
-		"films","mail","parish","records","hymns": storage(n,style)
+		"films","mail","parish","records","hymns":
+			storage(n,style)
+			h=1.19 if style=="hymns" else 1.915
 		"sacks": sacks(n); h = .92
 		"cage": cage(n); h = 1.6
 		"wrap": packing(n); h = 1.22
@@ -187,6 +189,10 @@ func storage(n: Node3D, kind: String) -> void:
 							Geo.box(n,Vector3(.252,.035,.189),slot+Vector3(rng.randf_range(-.019,.019),.0175+.035*k,.08),old_page if k%2 else vellum,Vector3(0,rng.randf_range(-6,6),0))
 						Geo.box(n,Vector3(.014,.035*count+.002,.204),slot+Vector3(0,.0175*count,.08),felt)
 					tag(n,slot+Vector3(0,.267,-.229),.171,brass)
+					Geo.box(n,Vector3(.158,.039,.009),slot+Vector3(0,.004,.26),brass)
+					Geo.box(n,Vector3(.144,.031,.004),slot+Vector3(0,.004,.267),vellum)
+					var route: String=["QUAY","WHARF","PIER","DOCK"][j]
+					Geo.label(n,"%s %02d" % [route,row+1],slot+Vector3(0,.004,.270),Vector3.ZERO,20,.00069,ink.albedo_color)
 			else:
 				var count:=rng.randi_range(2,5)
 				for k in count:

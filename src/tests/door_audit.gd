@@ -35,6 +35,14 @@ func _ready() -> void:
 		game.dread.set_process(false)
 		lines.append("")
 		lines.append("=== MAP %d %s %s" % [map, c.code, c.get("pavilion", "")])
+		for mi in game.level.find_children("*","MeshInstance3D",true,false):
+			if not mi.has_meta("sky_extent"):continue
+			var bounds:AABB=mi.global_transform*mi.get_meta("bounds")
+			var courtyard:=Rect2(bounds.position.x,bounds.position.z,bounds.size.x,bounds.size.z)
+			for key in game.level.room_rects:
+				if courtyard.intersects(game.level.room_rects[key]):
+					problems+=1
+					lines.append("Exterior backdrop inside "+key)
 		var n := _colliders(game.level)
 		for i in 3: await get_tree().physics_frame
 		space = game.level.get_world_3d().direct_space_state

@@ -4,6 +4,8 @@
 
 ## Poslech před a po · 0.14.3.1-dev
 
+[Windows a výsledky po stažení](../../wiki/technika/prejimka-v0-14-3-1.md) · [Technická matice](data/matice-audio.csv) · [Tabulky u dveří](data/cedule.csv)
+
 [Zvuková galerie pro prohlížeč](zvuk/POSLECH.html) · [Měření](zvuk/mereni.csv) · [Metoda a omezení](../../wiki/grafika-a-zvuk/zvuky-a-hudba.md) · [Původ nahrávek](../../tools/SOUND-SOURCES.md)
 
 V nemocnici je pád za stejnou stěnou na stejném místě. Na zbývajících mapách je stejná pozice hráče, ale změnil se výběr místnosti se zdrojem. Ukázky obsahují celý stereo mix hry při stejné hlasitosti bez dodatečné normalizace. Pro přehrání offline rozbal celý atlas a otevři `ATLAS.html`.

@@ -2,25 +2,28 @@
 
 **Shelved Files** je anglický název hry Odložené spisy. V téhle detektivce z pohledu první osoby se vracíš k neuzavřeným případům. Co svědek opravdu viděl, komu patří nalezený předmět a která část výpovědi se dá doložit? Závěry i důkazy do protokolu vybíráš sám.
 
-## Windows · 0.14.1-dev
+## Windows · 0.14.2-dev
 
-[**Stáhnout pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/5d3879151ffe210a662bb763b09d36601f1e60f8/Odlozene-spisy-0.14.1-dev-Windows.zip) · [Zdrojový kód](https://github.com/Rhazux/3D-Horror-Game/tree/22e21f775cddc2940248d0bd9420ad50d1c40632)
+[**Stáhnout pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/2975274267797ca0ffeb995f7f32f7d0164d9aaa/Odlozene-spisy-0.14.2-dev-Windows.zip) · [Zdrojový kód](https://github.com/Rhazux/3D-Horror-Game/tree/80dc0b64b75d205606bd4476cf1dafe5208504d0)
 
-SHA-256 `e8307b6c3d87edbd118cc9e6963081a7b7be565557e414e5065caa7b53e42e03`
+SHA-256 `c579782cb96bb9e58e5e011eebae4cf6a5935afe3c89293c740115b8b26afd4e`
 
 Rozbal celý ZIP a spusť `Odlozene-spisy.exe`. Soubor PCK nech vedle něj. Před zkouškou vývojové verze si ponech soukromou kopii uložených her.
 
 **Ve služebně** otevři mezerníkem nástěnku, potvrď adresu a obtížnost a vyraž. První adresa vede na původní kostkovanou recepci nemocnice sv. Anny. Pult obejdi zprava do chodby A. **Na místě** prozkoumávej stopy klávesou E. Pod J najdeš v přenosném počítači deník, laboratoř a protokol. Vyber odpovědi, přilož podklady a u východu odevzdej spis. Ve služebně si můžeš otevřít vysvětlení v archivu.
 
-[Obrazový atlas a čtyři videa](docs/atlas-0.14.1/README.md) · [Technické průchody](docs/atlas-0.14.1/PRUCHODY.md) · [Měření výkonu](docs/atlas-0.14.1/VYKON.md) · [Stav a známé chyby](wiki/vyvoj/stav-0-14-1.md) · [Obsidian](wiki/README.md)
+[Obrazový atlas a čtyři videa](docs/atlas-0.14.2/README.md) · [Technické průchody](docs/atlas-0.14.2/PRUCHODY.md) · [Měření výkonu](docs/atlas-0.14.2/VYKON.md) · [Stav a známé chyby](wiki/vyvoj/stav-0-14-2.md) · [Obsidian](wiki/README.md)
 
-| [Nemocnice sv. Anny](wiki/grafika-a-zvuk/nemocnice-0-14-1.md) | [Blackthorn Chapel](wiki/grafika-a-zvuk/kaple-0-14-1.md) |
+| [Nemocnice sv. Anny](wiki/grafika-a-zvuk/nemocnice-0-14-2.md) | [Blackthorn Chapel](wiki/grafika-a-zvuk/kaple-0-14-2.md) |
 |---|---|
-| ![Nemocnice](docs/atlas-0.14.1/mapy/nemocnice.jpg) | ![Kaple](docs/atlas-0.14.1/mapy/kaple.jpg) |
-| [North Quay Sorting Office](wiki/grafika-a-zvuk/tridirna-0-14-1.md) | [Greywick Picture House](wiki/grafika-a-zvuk/kino-0-14-1.md) |
-| ![Třídírna](docs/atlas-0.14.1/mapy/tridirna.jpg) | ![Kino](docs/atlas-0.14.1/mapy/kino.jpg) |
+| ![Nemocnice](docs/atlas-0.14.2/mapy/pavilon_prijem.jpg) | ![Kaple](docs/atlas-0.14.2/mapy/pavilon_hudba.jpg) |
+| [North Quay Sorting Office](wiki/grafika-a-zvuk/tridirna-0-14-2.md) | [Greywick Picture House](wiki/grafika-a-zvuk/kino-0-14-2.md) |
+| ![Třídírna](docs/atlas-0.14.2/mapy/pavilon_zasobovani.jpg) | ![Kino](docs/atlas-0.14.2/mapy/pavilon_provoz.jpg) |
 
-V testu exportu prošlo všech 16 kombinací a dalších pět kontrolních spisů. Průchody řídil skript se znalostí poloh stop. Na RTX 4060 Laptop při 1080p High dosáhly krátké trasy 106 až 130 FPS v průměru. Zůstávají jednotlivé delší snímky a hlášení o prostředcích při ukončení.
+
+**Ověření 0.14.2-dev**　V rozbaleném Windows balíčku prošlo automaticky všech 16 kombinací a kontrolní případ kina včetně archivu. Při hledání podle obrazovky jsem rozehrál všechny čtyři adresy. Bez řešiče jsem zatím žádnou neodevzdal. [Rozpis po mapách](docs/atlas-0.14.2/PRUCHODY.md) · [Čtyři videa se zvukem](docs/atlas-0.14.2/ZVUK.md) · [Ověření po stažení](docs/atlas-0.14.2/data/download.txt)
+
+Předchozí ověřené vydání [0.14.1-dev](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/5d3879151ffe210a662bb763b09d36601f1e60f8/Odlozene-spisy-0.14.1-dev-Windows.zip) a [jeho atlas](docs/atlas-0.14.1/README.md) zůstávají přístupné.
 
 <details>
 <summary>Předchozí sestavení a původní dokumentace k vývoji</summary>

@@ -1,0 +1,1955 @@
+[
+  {
+    "eye": "(10.43, 1.61, 11.9)",
+    "file": "0-lobby-a.jpg",
+    "fov": 75.0,
+    "target": "(5.5, 1.15, 9.0)",
+    "torch": true
+  },
+  {
+    "eye": "(0.57, 1.61, 6.1)",
+    "file": "0-lobby-b.jpg",
+    "fov": 75.0,
+    "target": "(5.5, 1.15, 9.0)",
+    "torch": true
+  },
+  {
+    "eye": "(1.59, 1.4, 6.453)",
+    "file": "0-lobby-station.jpg",
+    "fov": 75.0,
+    "target": "(1.08, 1.02, 4.603)",
+    "torch": true
+  },
+  {
+    "eye": "(-0.684336, 1.53, 6.011436)",
+    "file": "0-lobby-detail.jpg",
+    "fov": 75.0,
+    "target": "(-2.26, 1.05, 5.25)",
+    "torch": true
+  },
+  {
+    "eye": "(6.87, 1.61, -2.299999)",
+    "file": "0-corrA-a.jpg",
+    "fov": 75.0,
+    "target": "(6.0, 1.15, -11.0)",
+    "torch": true
+  },
+  {
+    "eye": "(5.13, 1.61, -19.7)",
+    "file": "0-corrA-b.jpg",
+    "fov": 75.0,
+    "target": "(6.0, 1.15, -11.0)",
+    "torch": true
+  },
+  {
+    "eye": "(5.296292, 1.53, -23.73155)",
+    "file": "0-corrA-detail.jpg",
+    "fov": 75.0,
+    "target": "(5.24, 1.05, -24.75)",
+    "torch": true
+  },
+  {
+    "eye": "(2.925, 1.61, 1.69)",
+    "file": "0-r104-a.jpg",
+    "fov": 75.0,
+    "target": "(0.75, 1.15, -1.5)",
+    "torch": true
+  },
+  {
+    "eye": "(-1.425, 1.61, -4.690001)",
+    "file": "0-r104-b.jpg",
+    "fov": 75.0,
+    "target": "(0.75, 1.15, -1.5)",
+    "torch": true
+  },
+  {
+    "eye": "(2.047, 1.4, -3.85)",
+    "file": "0-r104-station.jpg",
+    "fov": 75.0,
+    "target": "(3.897, 1.02, -4.36)",
+    "torch": true
+  },
+  {
+    "eye": "(-1.248563, 1.53, -4.321891)",
+    "file": "0-r104-detail.jpg",
+    "fov": 75.0,
+    "target": "(-2.26, 1.05, -5.75)",
+    "torch": true
+  },
+  {
+    "eye": "(1.2, 1.65, -0.6)",
+    "file": "0-r104-bed.jpg",
+    "fov": 75.0,
+    "target": "(-1.81, 0.93, -1.62)",
+    "torch": true
+  },
+  {
+    "eye": "(2.925, 1.61, -9.1)",
+    "file": "0-r103-a.jpg",
+    "fov": 75.0,
+    "target": "(0.75, 1.15, -12.0)",
+    "torch": true
+  },
+  {
+    "eye": "(-1.425, 1.61, -14.9)",
+    "file": "0-r103-b.jpg",
+    "fov": 75.0,
+    "target": "(0.75, 1.15, -12.0)",
+    "torch": true
+  },
+  {
+    "eye": "(-1.164566, 1.53, -14.38526)",
+    "file": "0-r103-detail.jpg",
+    "fov": 75.0,
+    "target": "(-2.26, 1.05, -15.75)",
+    "torch": true
+  },
+  {
+    "eye": "(0.9, 1.63, -11.0)",
+    "file": "0-r103-bed.jpg",
+    "fov": 75.0,
+    "target": "(-1.61, 0.8, -9.0)",
+    "torch": true
+  },
+  {
+    "eye": "(2.925, 1.61, -18.89)",
+    "file": "0-staff-a.jpg",
+    "fov": 75.0,
+    "target": "(0.75, 1.15, -21.5)",
+    "torch": true
+  },
+  {
+    "eye": "(-1.425, 1.61, -24.11)",
+    "file": "0-staff-b.jpg",
+    "fov": 75.0,
+    "target": "(0.75, 1.15, -21.5)",
+    "torch": true
+  },
+  {
+    "eye": "(-1.070878, 1.53, -23.46606)",
+    "file": "0-staff-detail.jpg",
+    "fov": 75.0,
+    "target": "(-2.26, 1.05, -24.75)",
+    "torch": true
+  },
+  {
+    "eye": "(12.635, 1.61, 2.11)",
+    "file": "0-nurse-a.jpg",
+    "fov": 75.0,
+    "target": "(10.75, 1.15, -0.5)",
+    "torch": true
+  },
+  {
+    "eye": "(8.865, 1.61, -3.11)",
+    "file": "0-nurse-b.jpg",
+    "fov": 75.0,
+    "target": "(10.75, 1.15, -0.5)",
+    "torch": true
+  },
+  {
+    "eye": "(9.953, 1.4, 1.33)",
+    "file": "0-nurse-station.jpg",
+    "fov": 75.0,
+    "target": "(8.103, 1.02, 1.84)",
+    "torch": true
+  },
+  {
+    "eye": "(9.309669, 1.53, -2.36497)",
+    "file": "0-nurse-detail.jpg",
+    "fov": 75.0,
+    "target": "(8.24, 1.05, -3.75)",
+    "torch": true
+  },
+  {
+    "eye": "(12.635, 1.61, -6.47)",
+    "file": "0-exam-a.jpg",
+    "fov": 75.0,
+    "target": "(10.75, 1.15, -8.5)",
+    "torch": true
+  },
+  {
+    "eye": "(8.865, 1.61, -10.53)",
+    "file": "0-exam-b.jpg",
+    "fov": 75.0,
+    "target": "(10.75, 1.15, -8.5)",
+    "torch": true
+  },
+  {
+    "eye": "(9.543085, 1.53, -9.581896)",
+    "file": "0-exam-detail.jpg",
+    "fov": 75.0,
+    "target": "(8.24, 1.05, -10.75)",
+    "torch": true
+  },
+  {
+    "eye": "(9.87, 1.61, -13.05)",
+    "file": "0-janitor-a.jpg",
+    "fov": 75.0,
+    "target": "(9.0, 1.15, -14.5)",
+    "torch": true
+  },
+  {
+    "eye": "(8.13, 1.61, -15.95)",
+    "file": "0-janitor-b.jpg",
+    "fov": 75.0,
+    "target": "(9.0, 1.15, -14.5)",
+    "torch": true
+  },
+  {
+    "eye": "(8.769903, 1.53, -14.87845)",
+    "file": "0-janitor-detail.jpg",
+    "fov": 75.0,
+    "target": "(8.24, 1.05, -15.75)",
+    "torch": true
+  },
+  {
+    "eye": "(12.635, 1.61, -18.89)",
+    "file": "0-office-a.jpg",
+    "fov": 75.0,
+    "target": "(10.75, 1.15, -21.5)",
+    "torch": true
+  },
+  {
+    "eye": "(8.865, 1.61, -24.11)",
+    "file": "0-office-b.jpg",
+    "fov": 75.0,
+    "target": "(10.75, 1.15, -21.5)",
+    "torch": true
+  },
+  {
+    "eye": "(9.309669, 1.53, -23.36497)",
+    "file": "0-office-detail.jpg",
+    "fov": 75.0,
+    "target": "(8.24, 1.05, -24.75)",
+    "torch": true
+  },
+  {
+    "eye": "(29.8, 1.61, 10.87)",
+    "file": "0-corrB-a.jpg",
+    "fov": 75.0,
+    "target": "(24.0, 1.15, 10.0)",
+    "torch": true
+  },
+  {
+    "eye": "(18.2, 1.61, 9.13)",
+    "file": "0-corrB-b.jpg",
+    "fov": 75.0,
+    "target": "(24.0, 1.15, 10.0)",
+    "torch": true
+  },
+  {
+    "eye": "(15.75963, 1.53, 9.777528)",
+    "file": "0-corrB-detail.jpg",
+    "fov": 75.0,
+    "target": "(14.74, 1.05, 9.75)",
+    "torch": true
+  },
+  {
+    "eye": "(18.74, 1.61, 7.03)",
+    "file": "0-records-a.jpg",
+    "fov": 75.0,
+    "target": "(17.0, 1.15, 5.0)",
+    "torch": true
+  },
+  {
+    "eye": "(15.26, 1.61, 2.97)",
+    "file": "0-records-b.jpg",
+    "fov": 75.0,
+    "target": "(17.0, 1.15, 5.0)",
+    "torch": true
+  },
+  {
+    "eye": "(17.547, 1.4, 5.51)",
+    "file": "0-records-station.jpg",
+    "fov": 75.0,
+    "target": "(19.397, 1.02, 5.0)",
+    "torch": true
+  },
+  {
+    "eye": "(15.98018, 1.53, 3.98469)",
+    "file": "0-records-detail.jpg",
+    "fov": 75.0,
+    "target": "(14.74, 1.05, 2.75)",
+    "torch": true
+  },
+  {
+    "eye": "(26.32, 1.61, 6.505)",
+    "file": "0-or-a.jpg",
+    "fov": 75.0,
+    "target": "(24.0, 1.15, 3.75)",
+    "torch": true
+  },
+  {
+    "eye": "(21.68, 1.61, 0.995)",
+    "file": "0-or-b.jpg",
+    "fov": 75.0,
+    "target": "(24.0, 1.15, 3.75)",
+    "torch": true
+  },
+  {
+    "eye": "(21.93275, 1.53, 1.530563)",
+    "file": "0-or-detail.jpg",
+    "fov": 75.0,
+    "target": "(20.74, 1.05, 0.25)",
+    "torch": true
+  },
+  {
+    "eye": "(26.2, 1.64, 5.2)",
+    "file": "0-or-theatre.jpg",
+    "fov": 75.0,
+    "target": "(23.95, 1.12, 3.18)",
+    "torch": true
+  },
+  {
+    "eye": "(32.74, 1.61, 7.135)",
+    "file": "0-tech-a.jpg",
+    "fov": 75.0,
+    "target": "(31.0, 1.15, 5.25)",
+    "torch": true
+  },
+  {
+    "eye": "(29.26, 1.61, 3.365)",
+    "file": "0-tech-b.jpg",
+    "fov": 75.0,
+    "target": "(31.0, 1.15, 5.25)",
+    "torch": true
+  },
+  {
+    "eye": "(30.05052, 1.53, 4.409754)",
+    "file": "0-tech-detail.jpg",
+    "fov": 75.0,
+    "target": "(28.74, 1.05, 3.25)",
+    "torch": true
+  },
+  {
+    "eye": "(19.53, 1.61, 16.635)",
+    "file": "0-storage-a.jpg",
+    "fov": 75.0,
+    "target": "(17.5, 1.15, 14.75)",
+    "torch": true
+  },
+  {
+    "eye": "(15.47, 1.61, 12.865)",
+    "file": "0-storage-b.jpg",
+    "fov": 75.0,
+    "target": "(17.5, 1.15, 14.75)",
+    "torch": true
+  },
+  {
+    "eye": "(18.547, 1.4, 15.26)",
+    "file": "0-storage-station.jpg",
+    "fov": 75.0,
+    "target": "(20.397, 1.02, 14.75)",
+    "torch": true
+  },
+  {
+    "eye": "(16.15706, 1.53, 13.77686)",
+    "file": "0-storage-detail.jpg",
+    "fov": 75.0,
+    "target": "(14.74, 1.05, 12.75)",
+    "torch": true
+  },
+  {
+    "eye": "(31.27, 1.61, 16.635)",
+    "file": "0-morgue-a.jpg",
+    "fov": 75.0,
+    "target": "(27.5, 1.15, 14.75)",
+    "torch": true
+  },
+  {
+    "eye": "(23.73, 1.61, 12.865)",
+    "file": "0-morgue-b.jpg",
+    "fov": 75.0,
+    "target": "(27.5, 1.15, 14.75)",
+    "torch": true
+  },
+  {
+    "eye": "(23.39318, 1.53, 13.32402)",
+    "file": "0-morgue-detail.jpg",
+    "fov": 75.0,
+    "target": "(21.74, 1.05, 12.75)",
+    "torch": true
+  },
+  {
+    "eye": "(-0.051, 1.61, -15.642)",
+    "file": "1-hall-a.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, -9.9)",
+    "torch": true
+  },
+  {
+    "eye": "(8.301001, 1.61, -4.158)",
+    "file": "1-hall-b.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, -9.9)",
+    "torch": true
+  },
+  {
+    "eye": "(6.318746, 1.53, -4.664057)",
+    "file": "1-hall-detail.jpg",
+    "fov": 75.0,
+    "target": "(6.995, 1.05, -3.05)",
+    "torch": true
+  },
+  {
+    "eye": "(4.045, 1.6, -17.25)",
+    "file": "1-hall-aisle.jpg",
+    "fov": 75.0,
+    "target": "(4.675, 1.55, -3.6)",
+    "torch": true
+  },
+  {
+    "eye": "(-2.8, 1.61, -26.12)",
+    "file": "1-foyer-a.jpg",
+    "fov": 75.0,
+    "target": "(-0.625, 1.15, -23.8)",
+    "torch": true
+  },
+  {
+    "eye": "(1.55, 1.61, -21.48)",
+    "file": "1-foyer-b.jpg",
+    "fov": 75.0,
+    "target": "(-0.625, 1.15, -23.8)",
+    "torch": true
+  },
+  {
+    "eye": "(-1.95, 1.4, -22.39)",
+    "file": "1-foyer-station.jpg",
+    "fov": 75.0,
+    "target": "(-3.8, 1.02, -21.88)",
+    "torch": true
+  },
+  {
+    "eye": "(0.7, 1.4, -25.21)",
+    "file": "1-foyer-station2.jpg",
+    "fov": 75.0,
+    "target": "(2.55, 1.02, -25.72)",
+    "torch": true
+  },
+  {
+    "eye": "(0.908826, 1.56, -21.94783)",
+    "file": "1-foyer-detail.jpg",
+    "fov": 75.0,
+    "target": "(2.025, 1.08, -20.6)",
+    "torch": true
+  },
+  {
+    "eye": "(-8.167, 1.61, -26.54)",
+    "file": "1-coat-a.jpg",
+    "fov": 75.0,
+    "target": "(-6.775, 1.15, -24.8)",
+    "torch": true
+  },
+  {
+    "eye": "(-5.382999, 1.61, -23.06)",
+    "file": "1-coat-b.jpg",
+    "fov": 75.0,
+    "target": "(-6.775, 1.15, -24.8)",
+    "torch": true
+  },
+  {
+    "eye": "(-6.264999, 1.4, -25.39)",
+    "file": "1-coat-station.jpg",
+    "fov": 75.0,
+    "target": "(-6.775, 1.02, -27.24)",
+    "torch": true
+  },
+  {
+    "eye": "(-6.305246, 1.56, -24.00503)",
+    "file": "1-coat-detail.jpg",
+    "fov": 75.0,
+    "target": "(-5.475, 1.08, -22.6)",
+    "torch": true
+  },
+  {
+    "eye": "(-6.475, 1.62, -24.12)",
+    "file": "1-coat-tags.jpg",
+    "fov": 75.0,
+    "target": "(-6.175, 1.55, -22.24)",
+    "torch": true
+  },
+  {
+    "eye": "(-2.8, 1.61, -31.592)",
+    "file": "1-ticket-a.jpg",
+    "fov": 75.0,
+    "target": "(-0.625, 1.15, -30.2)",
+    "torch": true
+  },
+  {
+    "eye": "(1.55, 1.61, -28.808)",
+    "file": "1-ticket-b.jpg",
+    "fov": 75.0,
+    "target": "(-0.625, 1.15, -30.2)",
+    "torch": true
+  },
+  {
+    "eye": "(-1.95, 1.4, -29.558)",
+    "file": "1-ticket-station.jpg",
+    "fov": 75.0,
+    "target": "(-3.8, 1.02, -29.048)",
+    "torch": true
+  },
+  {
+    "eye": "(0.627903, 1.56, -29.44353)",
+    "file": "1-ticket-detail.jpg",
+    "fov": 75.0,
+    "target": "(2.025, 1.08, -28.6)",
+    "torch": true
+  },
+  {
+    "eye": "(4.595, 1.61, -26.12)",
+    "file": "1-lounge-a.jpg",
+    "fov": 75.0,
+    "target": "(6.625, 1.15, -23.8)",
+    "torch": true
+  },
+  {
+    "eye": "(8.655001, 1.61, -21.48)",
+    "file": "1-lounge-b.jpg",
+    "fov": 75.0,
+    "target": "(6.625, 1.15, -23.8)",
+    "torch": true
+  },
+  {
+    "eye": "(7.7, 1.4, -25.21)",
+    "file": "1-lounge-station.jpg",
+    "fov": 75.0,
+    "target": "(9.55, 1.02, -25.72)",
+    "torch": true
+  },
+  {
+    "eye": "(5.135, 1.4, -22.225)",
+    "file": "1-lounge-station2.jpg",
+    "fov": 75.0,
+    "target": "(5.645, 1.02, -20.375)",
+    "torch": true
+  },
+  {
+    "eye": "(7.975, 1.56, -22.0)",
+    "file": "1-lounge-detail.jpg",
+    "fov": 75.0,
+    "target": "(9.025, 1.08, -20.6)",
+    "torch": true
+  },
+  {
+    "eye": "(11.175, 1.61, -22.96)",
+    "file": "1-cans-a.jpg",
+    "fov": 75.0,
+    "target": "(12.625, 1.15, -21.8)",
+    "torch": true
+  },
+  {
+    "eye": "(14.075, 1.61, -20.64)",
+    "file": "1-cans-b.jpg",
+    "fov": 75.0,
+    "target": "(12.625, 1.15, -21.8)",
+    "torch": true
+  },
+  {
+    "eye": "(12.755, 1.4, -22.23)",
+    "file": "1-cans-station.jpg",
+    "fov": 75.0,
+    "target": "(14.605, 1.02, -22.74)",
+    "torch": true
+  },
+  {
+    "eye": "(12.99241, 1.56, -21.48507)",
+    "file": "1-cans-detail.jpg",
+    "fov": 75.0,
+    "target": "(14.025, 1.08, -20.6)",
+    "torch": true
+  },
+  {
+    "eye": "(11.175, 1.61, -26.96)",
+    "file": "1-rewind-a.jpg",
+    "fov": 75.0,
+    "target": "(12.625, 1.15, -25.8)",
+    "torch": true
+  },
+  {
+    "eye": "(14.075, 1.61, -24.64)",
+    "file": "1-rewind-b.jpg",
+    "fov": 75.0,
+    "target": "(12.625, 1.15, -25.8)",
+    "torch": true
+  },
+  {
+    "eye": "(12.55, 1.4, -25.35)",
+    "file": "1-rewind-station.jpg",
+    "fov": 75.0,
+    "target": "(10.7, 1.02, -24.84)",
+    "torch": true
+  },
+  {
+    "eye": "(14.335, 1.4, -25.375)",
+    "file": "1-rewind-station2.jpg",
+    "fov": 75.0,
+    "target": "(13.825, 1.02, -27.225)",
+    "torch": true
+  },
+  {
+    "eye": "(12.99241, 1.56, -25.48507)",
+    "file": "1-rewind-detail.jpg",
+    "fov": 75.0,
+    "target": "(14.025, 1.08, -24.6)",
+    "torch": true
+  },
+  {
+    "eye": "(4.595, 1.61, -31.592)",
+    "file": "1-ushers-a.jpg",
+    "fov": 75.0,
+    "target": "(6.625, 1.15, -30.2)",
+    "torch": true
+  },
+  {
+    "eye": "(8.655001, 1.61, -28.808)",
+    "file": "1-ushers-b.jpg",
+    "fov": 75.0,
+    "target": "(6.625, 1.15, -30.2)",
+    "torch": true
+  },
+  {
+    "eye": "(5.55, 1.4, -29.558)",
+    "file": "1-ushers-station.jpg",
+    "fov": 75.0,
+    "target": "(3.7, 1.02, -29.048)",
+    "torch": true
+  },
+  {
+    "eye": "(7.7, 1.4, -30.842)",
+    "file": "1-ushers-station2.jpg",
+    "fov": 75.0,
+    "target": "(9.55, 1.02, -31.352)",
+    "torch": true
+  },
+  {
+    "eye": "(7.667094, 1.56, -29.50527)",
+    "file": "1-ushers-detail.jpg",
+    "fov": 75.0,
+    "target": "(9.025, 1.08, -28.6)",
+    "torch": true
+  },
+  {
+    "eye": "(6.5175, 1.61, 6.5175)",
+    "file": "1-V-a.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(1.7325, 1.61, 1.7325)",
+    "file": "1-V-b.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(5.797, 1.4, 4.635)",
+    "file": "1-V-station.jpg",
+    "fov": 75.0,
+    "target": "(7.647, 1.02, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(2.453, 1.4, 5.76)",
+    "file": "1-V-station2.jpg",
+    "fov": 75.0,
+    "target": "(0.603, 1.02, 6.27)",
+    "torch": true
+  },
+  {
+    "eye": "(2.3, 1.62, 4.125)",
+    "file": "1-V-detail.jpg",
+    "fov": 75.0,
+    "target": "(0.55, 1.14, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(6.5175, 1.61, 14.7675)",
+    "file": "1-R-a.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(1.7325, 1.61, 9.9825)",
+    "file": "1-R-b.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(2.453, 1.4, 14.01)",
+    "file": "1-R-station.jpg",
+    "fov": 75.0,
+    "target": "(0.603, 1.02, 14.52)",
+    "torch": true
+  },
+  {
+    "eye": "(5.797, 1.4, 10.74)",
+    "file": "1-R-station2.jpg",
+    "fov": 75.0,
+    "target": "(7.647, 1.02, 10.23)",
+    "torch": true
+  },
+  {
+    "eye": "(2.874871, 1.228, 10.14199)",
+    "file": "1-R-detail.jpg",
+    "fov": 75.0,
+    "target": "(2.02, 0.748, 8.615)",
+    "torch": true
+  },
+  {
+    "eye": "(23.0175, 1.61, 14.7675)",
+    "file": "1-S-a.jpg",
+    "fov": 75.0,
+    "target": "(20.625, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(18.2325, 1.61, 9.9825)",
+    "file": "1-S-b.jpg",
+    "fov": 75.0,
+    "target": "(20.625, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(18.99, 1.4, 10.703)",
+    "file": "1-S-station.jpg",
+    "fov": 75.0,
+    "target": "(18.48, 1.02, 8.853)",
+    "torch": true
+  },
+  {
+    "eye": "(22.297, 1.4, 10.74)",
+    "file": "1-S-station2.jpg",
+    "fov": 75.0,
+    "target": "(24.147, 1.02, 10.23)",
+    "torch": true
+  },
+  {
+    "eye": "(23.28, 1.4, 10.703)",
+    "file": "1-S-station3.jpg",
+    "fov": 75.0,
+    "target": "(22.77, 1.02, 8.853)",
+    "torch": true
+  },
+  {
+    "eye": "(18.43923, 1.3905, 13.55737)",
+    "file": "1-S-detail.jpg",
+    "fov": 75.0,
+    "target": "(16.9, 0.9105, 14.39)",
+    "torch": true
+  },
+  {
+    "eye": "(14.7675, 1.61, 14.7675)",
+    "file": "1-O-a.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(9.9825, 1.61, 9.9825)",
+    "file": "1-O-b.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(14.01, 1.4, 14.047)",
+    "file": "1-O-station.jpg",
+    "fov": 75.0,
+    "target": "(14.52, 1.02, 15.897)",
+    "torch": true
+  },
+  {
+    "eye": "(10.703, 1.4, 14.01)",
+    "file": "1-O-station2.jpg",
+    "fov": 75.0,
+    "target": "(8.853, 1.02, 14.52)",
+    "torch": true
+  },
+  {
+    "eye": "(14.49291, 0.9205, 13.30586)",
+    "file": "1-O-detail.jpg",
+    "fov": 75.0,
+    "target": "(16.095, 0.4405, 14.01)",
+    "torch": true
+  },
+  {
+    "eye": "(31.2675, 1.61, 14.7675)",
+    "file": "1-L-a.jpg",
+    "fov": 75.0,
+    "target": "(28.875, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(26.4825, 1.61, 9.9825)",
+    "file": "1-L-b.jpg",
+    "fov": 75.0,
+    "target": "(28.875, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(26.22, 1.4, 14.047)",
+    "file": "1-L-station.jpg",
+    "fov": 75.0,
+    "target": "(26.73, 1.02, 15.897)",
+    "torch": true
+  },
+  {
+    "eye": "(27.203, 1.4, 9.719999)",
+    "file": "1-L-station2.jpg",
+    "fov": 75.0,
+    "target": "(25.353, 1.02, 10.23)",
+    "torch": true
+  },
+  {
+    "eye": "(31.11188, 1.4465, 13.55402)",
+    "file": "1-L-detail.jpg",
+    "fov": 75.0,
+    "target": "(32.66, 0.9665, 14.37)",
+    "torch": true
+  },
+  {
+    "eye": "(14.7675, 1.61, 6.5175)",
+    "file": "1-A-a.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(9.9825, 1.61, 1.7325)",
+    "file": "1-A-b.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(10.703, 1.4, 3.615)",
+    "file": "1-A-station.jpg",
+    "fov": 75.0,
+    "target": "(8.853, 1.02, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(14.01, 1.4, 5.797)",
+    "file": "1-A-station2.jpg",
+    "fov": 75.0,
+    "target": "(14.52, 1.02, 7.647)",
+    "torch": true
+  },
+  {
+    "eye": "(14.30114, 1.2405, 2.734376)",
+    "file": "1-A-detail.jpg",
+    "fov": 75.0,
+    "target": "(15.72, 0.7605, 1.71)",
+    "torch": true
+  },
+  {
+    "eye": "(6.5175, 1.61, 23.0175)",
+    "file": "1-T-a.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 20.625)",
+    "torch": true
+  },
+  {
+    "eye": "(1.7325, 1.61, 18.2325)",
+    "file": "1-T-b.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 20.625)",
+    "torch": true
+  },
+  {
+    "eye": "(2.49, 1.4, 18.953)",
+    "file": "1-T-station.jpg",
+    "fov": 75.0,
+    "target": "(1.98, 1.02, 17.103)",
+    "torch": true
+  },
+  {
+    "eye": "(2.453, 1.4, 22.26)",
+    "file": "1-T-station2.jpg",
+    "fov": 75.0,
+    "target": "(0.603, 1.02, 22.77)",
+    "torch": true
+  },
+  {
+    "eye": "(2.676565, 1.3855, 22.81115)",
+    "file": "1-T-detail.jpg",
+    "fov": 75.0,
+    "target": "(1.71, 0.9055, 24.27)",
+    "torch": true
+  },
+  {
+    "eye": "(31.2675, 1.61, 6.5175)",
+    "file": "1-X-a.jpg",
+    "fov": 75.0,
+    "target": "(28.875, 1.15, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(26.4825, 1.61, 1.7325)",
+    "file": "1-X-b.jpg",
+    "fov": 75.0,
+    "target": "(28.875, 1.15, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(30.51, 1.4, 5.797)",
+    "file": "1-X-station.jpg",
+    "fov": 75.0,
+    "target": "(31.02, 1.02, 7.647)",
+    "torch": true
+  },
+  {
+    "eye": "(27.203, 1.4, 5.76)",
+    "file": "1-X-station2.jpg",
+    "fov": 75.0,
+    "target": "(25.353, 1.02, 6.27)",
+    "torch": true
+  },
+  {
+    "eye": "(28.04549, 1.2405, 5.886728)",
+    "file": "1-X-detail.jpg",
+    "fov": 75.0,
+    "target": "(27.3, 0.7605, 7.47)",
+    "torch": true
+  },
+  {
+    "eye": "(8.243, 1.61, 38.654)",
+    "file": "2-hall-a.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 33.55)",
+    "torch": true
+  },
+  {
+    "eye": "(0.007, 1.61, 28.446)",
+    "file": "2-hall-b.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 33.55)",
+    "torch": true
+  },
+  {
+    "eye": "(2.036534, 1.53, 29.36579)",
+    "file": "2-hall-detail.jpg",
+    "fov": 75.0,
+    "target": "(1.255, 1.05, 27.8)",
+    "torch": true
+  },
+  {
+    "eye": "(4.205, 1.6, 39.8)",
+    "file": "2-hall-aisle.jpg",
+    "fov": 75.0,
+    "target": "(3.575, 1.55, 28.35)",
+    "torch": true
+  },
+  {
+    "eye": "(8.025, 1.61, 47.88)",
+    "file": "2-counter-a.jpg",
+    "fov": 75.0,
+    "target": "(5.125, 1.15, 45.85)",
+    "torch": true
+  },
+  {
+    "eye": "(2.225, 1.61, 43.82)",
+    "file": "2-counter-b.jpg",
+    "fov": 75.0,
+    "target": "(5.125, 1.15, 45.85)",
+    "torch": true
+  },
+  {
+    "eye": "(4.615, 1.4, 46.925)",
+    "file": "2-counter-station.jpg",
+    "fov": 75.0,
+    "target": "(5.125, 1.02, 48.775)",
+    "torch": true
+  },
+  {
+    "eye": "(5.635, 1.4, 44.775)",
+    "file": "2-counter-station2.jpg",
+    "fov": 75.0,
+    "target": "(5.125, 1.02, 42.925)",
+    "torch": true
+  },
+  {
+    "eye": "(2.663836, 1.56, 44.14611)",
+    "file": "2-counter-detail.jpg",
+    "fov": 75.0,
+    "target": "(1.225, 1.08, 43.15)",
+    "torch": true
+  },
+  {
+    "eye": "(-1.345, 1.61, 48.3)",
+    "file": "2-pigeon-a.jpg",
+    "fov": 75.0,
+    "target": "(-3.375, 1.15, 46.85)",
+    "torch": true
+  },
+  {
+    "eye": "(-5.405001, 1.61, 45.4)",
+    "file": "2-pigeon-b.jpg",
+    "fov": 75.0,
+    "target": "(-3.375, 1.15, 46.85)",
+    "torch": true
+  },
+  {
+    "eye": "(-4.45, 1.4, 47.54)",
+    "file": "2-pigeon-station.jpg",
+    "fov": 75.0,
+    "target": "(-6.3, 1.02, 48.05)",
+    "torch": true
+  },
+  {
+    "eye": "(-1.185, 1.4, 46.775)",
+    "file": "2-pigeon-station2.jpg",
+    "fov": 75.0,
+    "target": "(-1.695, 1.02, 44.925)",
+    "torch": true
+  },
+  {
+    "eye": "(-4.387758, 1.56, 46.13263)",
+    "file": "2-pigeon-detail.jpg",
+    "fov": 75.0,
+    "target": "(-5.775, 1.08, 45.15)",
+    "torch": true
+  },
+  {
+    "eye": "(-1.345, 1.61, 53.3)",
+    "file": "2-claims-a.jpg",
+    "fov": 75.0,
+    "target": "(-3.375, 1.15, 51.85)",
+    "torch": true
+  },
+  {
+    "eye": "(-5.405001, 1.61, 50.4)",
+    "file": "2-claims-b.jpg",
+    "fov": 75.0,
+    "target": "(-3.375, 1.15, 51.85)",
+    "torch": true
+  },
+  {
+    "eye": "(-4.45, 1.4, 52.54)",
+    "file": "2-claims-station.jpg",
+    "fov": 75.0,
+    "target": "(-6.3, 1.02, 53.05)",
+    "torch": true
+  },
+  {
+    "eye": "(-4.865, 1.4, 51.925)",
+    "file": "2-claims-station2.jpg",
+    "fov": 75.0,
+    "target": "(-4.355, 1.02, 53.775)",
+    "torch": true
+  },
+  {
+    "eye": "(-4.387758, 1.56, 51.13263)",
+    "file": "2-claims-detail.jpg",
+    "fov": 75.0,
+    "target": "(-5.775, 1.08, 50.15)",
+    "torch": true
+  },
+  {
+    "eye": "(4.865, 1.61, 53.3)",
+    "file": "2-cage-a.jpg",
+    "fov": 75.0,
+    "target": "(3.125, 1.15, 51.85)",
+    "torch": true
+  },
+  {
+    "eye": "(1.385, 1.61, 50.4)",
+    "file": "2-cage-b.jpg",
+    "fov": 75.0,
+    "target": "(3.125, 1.15, 51.85)",
+    "torch": true
+  },
+  {
+    "eye": "(3.7, 1.4, 51.16)",
+    "file": "2-cage-station.jpg",
+    "fov": 75.0,
+    "target": "(5.55, 1.02, 50.65)",
+    "torch": true
+  },
+  {
+    "eye": "(2.49191, 1.56, 51.28355)",
+    "file": "2-cage-detail.jpg",
+    "fov": 75.0,
+    "target": "(1.225, 1.08, 50.15)",
+    "torch": true
+  },
+  {
+    "eye": "(16.445, 1.61, 47.88)",
+    "file": "2-pallet-a.jpg",
+    "fov": 75.0,
+    "target": "(14.125, 1.15, 45.85)",
+    "torch": true
+  },
+  {
+    "eye": "(11.805, 1.61, 43.82)",
+    "file": "2-pallet-b.jpg",
+    "fov": 75.0,
+    "target": "(14.125, 1.15, 45.85)",
+    "torch": true
+  },
+  {
+    "eye": "(15.7, 1.4, 46.36)",
+    "file": "2-pallet-station.jpg",
+    "fov": 75.0,
+    "target": "(17.55, 1.02, 45.85)",
+    "torch": true
+  },
+  {
+    "eye": "(13.615, 1.4, 46.925)",
+    "file": "2-pallet-station2.jpg",
+    "fov": 75.0,
+    "target": "(14.125, 1.02, 48.775)",
+    "torch": true
+  },
+  {
+    "eye": "(12.50581, 1.56, 44.34248)",
+    "file": "2-pallet-detail.jpg",
+    "fov": 75.0,
+    "target": "(11.225, 1.08, 43.15)",
+    "torch": true
+  },
+  {
+    "eye": "(11.655, 1.61, 53.3)",
+    "file": "2-lockers-a.jpg",
+    "fov": 75.0,
+    "target": "(9.625, 1.15, 51.85)",
+    "torch": true
+  },
+  {
+    "eye": "(7.595, 1.61, 50.4)",
+    "file": "2-lockers-b.jpg",
+    "fov": 75.0,
+    "target": "(9.625, 1.15, 51.85)",
+    "torch": true
+  },
+  {
+    "eye": "(8.55, 1.4, 52.54)",
+    "file": "2-lockers-station.jpg",
+    "fov": 75.0,
+    "target": "(6.7, 1.02, 53.05)",
+    "torch": true
+  },
+  {
+    "eye": "(8.612242, 1.56, 51.13263)",
+    "file": "2-lockers-detail.jpg",
+    "fov": 75.0,
+    "target": "(7.225, 1.08, 50.15)",
+    "torch": true
+  },
+  {
+    "eye": "(6.5175, 1.61, 23.0175)",
+    "file": "2-V-a.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 20.625)",
+    "torch": true
+  },
+  {
+    "eye": "(1.7325, 1.61, 18.2325)",
+    "file": "2-V-b.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 20.625)",
+    "torch": true
+  },
+  {
+    "eye": "(1.723, 1.33, 20.845)",
+    "file": "2-V-station.jpg",
+    "fov": 75.0,
+    "target": "(0.603, 1.02, 20.625)",
+    "torch": true
+  },
+  {
+    "eye": "(1.723, 1.33, 18.7)",
+    "file": "2-V-station2.jpg",
+    "fov": 75.0,
+    "target": "(0.603, 1.02, 18.48)",
+    "torch": true
+  },
+  {
+    "eye": "(1.883613, 0.9205, 22.04394)",
+    "file": "2-V-detail.jpg",
+    "fov": 75.0,
+    "target": "(0.405, 0.4405, 22.98)",
+    "torch": true
+  },
+  {
+    "eye": "(6.5175, 1.61, 14.7675)",
+    "file": "2-R-a.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(1.7325, 1.61, 9.9825)",
+    "file": "2-R-b.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(6.527, 1.33, 14.3)",
+    "file": "2-R-station.jpg",
+    "fov": 75.0,
+    "target": "(7.647, 1.02, 14.52)",
+    "torch": true
+  },
+  {
+    "eye": "(5.30737, 1.3905, 14.56077)",
+    "file": "2-R-detail.jpg",
+    "fov": 75.0,
+    "target": "(6.14, 0.9105, 16.1)",
+    "torch": true
+  },
+  {
+    "eye": "(6.5175, 1.61, 6.5175)",
+    "file": "2-S-a.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(1.7325, 1.61, 1.7325)",
+    "file": "2-S-b.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(2.453, 1.4, 5.76)",
+    "file": "2-S-station.jpg",
+    "fov": 75.0,
+    "target": "(0.603, 1.02, 6.27)",
+    "torch": true
+  },
+  {
+    "eye": "(5.797, 1.4, 2.49)",
+    "file": "2-S-station2.jpg",
+    "fov": 75.0,
+    "target": "(7.647, 1.02, 1.98)",
+    "torch": true
+  },
+  {
+    "eye": "(4.886914, 1.2305, 2.125318)",
+    "file": "2-S-detail.jpg",
+    "fov": 75.0,
+    "target": "(5.51, 0.7505, 0.49)",
+    "torch": true
+  },
+  {
+    "eye": "(14.7675, 1.61, 14.7675)",
+    "file": "2-O-a.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(9.9825, 1.61, 9.9825)",
+    "file": "2-O-b.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(10.74, 1.4, 10.703)",
+    "file": "2-O-station.jpg",
+    "fov": 75.0,
+    "target": "(10.23, 1.02, 8.853)",
+    "torch": true
+  },
+  {
+    "eye": "(14.047, 1.4, 10.74)",
+    "file": "2-O-station2.jpg",
+    "fov": 75.0,
+    "target": "(15.897, 1.02, 10.23)",
+    "torch": true
+  },
+  {
+    "eye": "(10.703, 1.4, 9.719999)",
+    "file": "2-O-station3.jpg",
+    "fov": 75.0,
+    "target": "(8.853, 1.02, 10.23)",
+    "torch": true
+  },
+  {
+    "eye": "(10.13361, 0.9205, 13.79394)",
+    "file": "2-O-detail.jpg",
+    "fov": 75.0,
+    "target": "(8.655, 0.4405, 14.73)",
+    "torch": true
+  },
+  {
+    "eye": "(14.7675, 1.61, 6.5175)",
+    "file": "2-L-a.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(9.9825, 1.61, 1.7325)",
+    "file": "2-L-b.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(14.047, 1.4, 2.49)",
+    "file": "2-L-station.jpg",
+    "fov": 75.0,
+    "target": "(15.897, 1.02, 1.98)",
+    "torch": true
+  },
+  {
+    "eye": "(10.703, 1.4, 1.47)",
+    "file": "2-L-station2.jpg",
+    "fov": 75.0,
+    "target": "(8.853, 1.02, 1.98)",
+    "torch": true
+  },
+  {
+    "eye": "(13.96061, 1.2305, 6.337554)",
+    "file": "2-L-detail.jpg",
+    "fov": 75.0,
+    "target": "(14.98, 0.7505, 7.76)",
+    "torch": true
+  },
+  {
+    "eye": "(23.0175, 1.61, 6.5175)",
+    "file": "2-A-a.jpg",
+    "fov": 75.0,
+    "target": "(20.625, 1.15, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(18.2325, 1.61, 1.7325)",
+    "file": "2-A-b.jpg",
+    "fov": 75.0,
+    "target": "(20.625, 1.15, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(18.953, 1.4, 5.76)",
+    "file": "2-A-station.jpg",
+    "fov": 75.0,
+    "target": "(17.103, 1.02, 6.27)",
+    "torch": true
+  },
+  {
+    "eye": "(22.297, 1.4, 2.49)",
+    "file": "2-A-station2.jpg",
+    "fov": 75.0,
+    "target": "(24.147, 1.02, 1.98)",
+    "torch": true
+  },
+  {
+    "eye": "(22.01563, 1.2405, 6.051144)",
+    "file": "2-A-detail.jpg",
+    "fov": 75.0,
+    "target": "(23.04, 0.7605, 7.47)",
+    "torch": true
+  },
+  {
+    "eye": "(23.0175, 1.61, 14.7675)",
+    "file": "2-T-a.jpg",
+    "fov": 75.0,
+    "target": "(20.625, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(18.2325, 1.61, 9.9825)",
+    "file": "2-T-b.jpg",
+    "fov": 75.0,
+    "target": "(20.625, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(18.953, 1.4, 14.01)",
+    "file": "2-T-station.jpg",
+    "fov": 75.0,
+    "target": "(17.103, 1.02, 14.52)",
+    "torch": true
+  },
+  {
+    "eye": "(17.97, 1.4, 14.047)",
+    "file": "2-T-station2.jpg",
+    "fov": 75.0,
+    "target": "(18.48, 1.02, 15.897)",
+    "torch": true
+  },
+  {
+    "eye": "(22.04394, 0.9205, 14.61639)",
+    "file": "2-T-detail.jpg",
+    "fov": 75.0,
+    "target": "(22.98, 0.4405, 16.095)",
+    "torch": true
+  },
+  {
+    "eye": "(23.0175, 1.61, 23.0175)",
+    "file": "2-X-a.jpg",
+    "fov": 75.0,
+    "target": "(20.625, 1.15, 20.625)",
+    "torch": true
+  },
+  {
+    "eye": "(18.2325, 1.61, 18.2325)",
+    "file": "2-X-b.jpg",
+    "fov": 75.0,
+    "target": "(20.625, 1.15, 20.625)",
+    "torch": true
+  },
+  {
+    "eye": "(22.297, 1.4, 18.99)",
+    "file": "2-X-station.jpg",
+    "fov": 75.0,
+    "target": "(24.147, 1.02, 18.48)",
+    "torch": true
+  },
+  {
+    "eye": "(18.953, 1.4, 17.97)",
+    "file": "2-X-station2.jpg",
+    "fov": 75.0,
+    "target": "(17.103, 1.02, 18.48)",
+    "torch": true
+  },
+  {
+    "eye": "(22.297, 1.4, 23.28)",
+    "file": "2-X-station3.jpg",
+    "fov": 75.0,
+    "target": "(24.147, 1.02, 22.77)",
+    "torch": true
+  },
+  {
+    "eye": "(19.03938, 1.2305, 18.41245)",
+    "file": "2-X-detail.jpg",
+    "fov": 75.0,
+    "target": "(18.02, 0.7505, 16.99)",
+    "torch": true
+  },
+  {
+    "eye": "(15.971, 1.61, 48.405)",
+    "file": "3-hall-a.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 42.75)",
+    "torch": true
+  },
+  {
+    "eye": "(8.778999, 1.61, 37.095)",
+    "file": "3-hall-b.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 42.75)",
+    "torch": true
+  },
+  {
+    "eye": "(10.19407, 1.53, 37.65863)",
+    "file": "3-hall-detail.jpg",
+    "fov": 75.0,
+    "target": "(9.505, 1.05, 36.05)",
+    "torch": true
+  },
+  {
+    "eye": "(12.455, 1.6, 49.95)",
+    "file": "3-hall-aisle.jpg",
+    "fov": 75.0,
+    "target": "(11.825, 1.55, 36.6)",
+    "torch": true
+  },
+  {
+    "eye": "(15.971, 1.61, 56.45)",
+    "file": "3-porch-a.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 55.0)",
+    "torch": true
+  },
+  {
+    "eye": "(8.778999, 1.61, 53.55)",
+    "file": "3-porch-b.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 55.0)",
+    "torch": true
+  },
+  {
+    "eye": "(8.889, 1.4, 55.075)",
+    "file": "3-porch-station.jpg",
+    "fov": 75.0,
+    "target": "(9.399, 1.02, 56.925)",
+    "torch": true
+  },
+  {
+    "eye": "(15.861, 1.4, 54.925)",
+    "file": "3-porch-station2.jpg",
+    "fov": 75.0,
+    "target": "(15.351, 1.02, 53.075)",
+    "torch": true
+  },
+  {
+    "eye": "(8.887762, 1.56, 53.83759)",
+    "file": "3-porch-detail.jpg",
+    "fov": 75.0,
+    "target": "(7.275, 1.08, 53.3)",
+    "torch": true
+  },
+  {
+    "eye": "(4.999, 1.61, 56.45)",
+    "file": "3-font-a.jpg",
+    "fov": 75.0,
+    "target": "(3.375, 1.15, 55.0)",
+    "torch": true
+  },
+  {
+    "eye": "(1.750999, 1.61, 53.55)",
+    "file": "3-font-b.jpg",
+    "fov": 75.0,
+    "target": "(3.375, 1.15, 55.0)",
+    "torch": true
+  },
+  {
+    "eye": "(3.0, 1.4, 55.69)",
+    "file": "3-font-station.jpg",
+    "fov": 75.0,
+    "target": "(1.15, 1.02, 56.2)",
+    "torch": true
+  },
+  {
+    "eye": "(2.877081, 1.56, 54.50208)",
+    "file": "3-font-detail.jpg",
+    "fov": 75.0,
+    "target": "(1.675, 1.08, 53.3)",
+    "torch": true
+  },
+  {
+    "eye": "(25.053, 1.61, 56.45)",
+    "file": "3-choir-a.jpg",
+    "fov": 75.0,
+    "target": "(22.675, 1.15, 55.0)",
+    "torch": true
+  },
+  {
+    "eye": "(20.297, 1.61, 53.55)",
+    "file": "3-choir-b.jpg",
+    "fov": 75.0,
+    "target": "(22.675, 1.15, 55.0)",
+    "torch": true
+  },
+  {
+    "eye": "(22.165, 1.4, 55.075)",
+    "file": "3-choir-station.jpg",
+    "fov": 75.0,
+    "target": "(22.675, 1.02, 56.925)",
+    "torch": true
+  },
+  {
+    "eye": "(24.35, 1.4, 54.31)",
+    "file": "3-choir-station2.jpg",
+    "fov": 75.0,
+    "target": "(26.2, 1.02, 53.8)",
+    "torch": true
+  },
+  {
+    "eye": "(21.15404, 1.56, 54.13812)",
+    "file": "3-choir-detail.jpg",
+    "fov": 75.0,
+    "target": "(19.675, 1.08, 53.3)",
+    "torch": true
+  },
+  {
+    "eye": "(6.737, 1.61, 62.24)",
+    "file": "3-register-a.jpg",
+    "fov": 75.0,
+    "target": "(4.475, 1.15, 60.5)",
+    "torch": true
+  },
+  {
+    "eye": "(2.212999, 1.61, 58.76)",
+    "file": "3-register-b.jpg",
+    "fov": 75.0,
+    "target": "(4.475, 1.15, 60.5)",
+    "torch": true
+  },
+  {
+    "eye": "(3.965, 1.4, 61.075)",
+    "file": "3-register-station.jpg",
+    "fov": 75.0,
+    "target": "(4.475, 1.02, 62.925)",
+    "torch": true
+  },
+  {
+    "eye": "(3.0, 1.4, 61.43)",
+    "file": "3-register-station2.jpg",
+    "fov": 75.0,
+    "target": "(1.15, 1.02, 61.94)",
+    "torch": true
+  },
+  {
+    "eye": "(3.051057, 1.56, 59.38119)",
+    "file": "3-register-detail.jpg",
+    "fov": 75.0,
+    "target": "(1.675, 1.08, 58.3)",
+    "torch": true
+  },
+  {
+    "eye": "(13.905, 1.61, 62.24)",
+    "file": "3-entry-a.jpg",
+    "fov": 75.0,
+    "target": "(11.875, 1.15, 60.5)",
+    "torch": true
+  },
+  {
+    "eye": "(9.844999, 1.61, 58.76)",
+    "file": "3-entry-b.jpg",
+    "fov": 75.0,
+    "target": "(11.875, 1.15, 60.5)",
+    "torch": true
+  },
+  {
+    "eye": "(12.95, 1.4, 61.01)",
+    "file": "3-entry-station.jpg",
+    "fov": 75.0,
+    "target": "(14.8, 1.02, 60.5)",
+    "torch": true
+  },
+  {
+    "eye": "(9.684999, 1.4, 61.075)",
+    "file": "3-entry-station2.jpg",
+    "fov": 75.0,
+    "target": "(10.195, 1.02, 62.925)",
+    "torch": true
+  },
+  {
+    "eye": "(10.76502, 1.56, 59.48252)",
+    "file": "3-entry-detail.jpg",
+    "fov": 75.0,
+    "target": "(9.475, 1.08, 58.3)",
+    "torch": true
+  },
+  {
+    "eye": "(20.905, 1.61, 62.24)",
+    "file": "3-robes-a.jpg",
+    "fov": 75.0,
+    "target": "(18.875, 1.15, 60.5)",
+    "torch": true
+  },
+  {
+    "eye": "(16.845, 1.61, 58.76)",
+    "file": "3-robes-b.jpg",
+    "fov": 75.0,
+    "target": "(18.875, 1.15, 60.5)",
+    "torch": true
+  },
+  {
+    "eye": "(19.95, 1.4, 61.01)",
+    "file": "3-robes-station.jpg",
+    "fov": 75.0,
+    "target": "(21.8, 1.02, 60.5)",
+    "torch": true
+  },
+  {
+    "eye": "(17.8, 1.4, 61.43)",
+    "file": "3-robes-station2.jpg",
+    "fov": 75.0,
+    "target": "(15.95, 1.02, 61.94)",
+    "torch": true
+  },
+  {
+    "eye": "(17.76502, 1.56, 59.48252)",
+    "file": "3-robes-detail.jpg",
+    "fov": 75.0,
+    "target": "(16.475, 1.08, 58.3)",
+    "torch": true
+  },
+  {
+    "eye": "(14.7675, 1.61, 31.2675)",
+    "file": "3-V-a.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 28.875)",
+    "torch": true
+  },
+  {
+    "eye": "(9.9825, 1.61, 26.4825)",
+    "file": "3-V-b.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 28.875)",
+    "torch": true
+  },
+  {
+    "eye": "(10.703, 1.4, 30.51)",
+    "file": "3-V-station.jpg",
+    "fov": 75.0,
+    "target": "(8.853, 1.02, 31.02)",
+    "torch": true
+  },
+  {
+    "eye": "(10.703, 1.4, 26.22)",
+    "file": "3-V-station2.jpg",
+    "fov": 75.0,
+    "target": "(8.853, 1.02, 26.73)",
+    "torch": true
+  },
+  {
+    "eye": "(10.04754, 1.3905, 30.62911)",
+    "file": "3-V-detail.jpg",
+    "fov": 75.0,
+    "target": "(8.650001, 0.9105, 31.68238)",
+    "torch": true
+  },
+  {
+    "eye": "(14.7675, 1.61, 23.0175)",
+    "file": "3-R-a.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 20.625)",
+    "torch": true
+  },
+  {
+    "eye": "(9.9825, 1.61, 18.2325)",
+    "file": "3-R-b.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 20.625)",
+    "torch": true
+  },
+  {
+    "eye": "(12.885, 1.4, 18.953)",
+    "file": "3-R-station.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.02, 17.103)",
+    "torch": true
+  },
+  {
+    "eye": "(14.01, 1.4, 22.297)",
+    "file": "3-R-station2.jpg",
+    "fov": 75.0,
+    "target": "(14.52, 1.02, 24.147)",
+    "torch": true
+  },
+  {
+    "eye": "(11.27429, 1.228, 22.82059)",
+    "file": "3-R-detail.jpg",
+    "fov": 75.0,
+    "target": "(10.49, 0.748, 24.385)",
+    "torch": true
+  },
+  {
+    "eye": "(6.5175, 1.61, 23.0175)",
+    "file": "3-S-a.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 20.625)",
+    "torch": true
+  },
+  {
+    "eye": "(1.7325, 1.61, 18.2325)",
+    "file": "3-S-b.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 20.625)",
+    "torch": true
+  },
+  {
+    "eye": "(2.49, 1.4, 18.953)",
+    "file": "3-S-station.jpg",
+    "fov": 75.0,
+    "target": "(1.98, 1.02, 17.103)",
+    "torch": true
+  },
+  {
+    "eye": "(2.453, 1.4, 22.26)",
+    "file": "3-S-station2.jpg",
+    "fov": 75.0,
+    "target": "(0.603, 1.02, 22.77)",
+    "torch": true
+  },
+  {
+    "eye": "(6.242913, 0.9205, 21.55586)",
+    "file": "3-S-detail.jpg",
+    "fov": 75.0,
+    "target": "(7.845, 0.4405, 22.26)",
+    "torch": true
+  },
+  {
+    "eye": "(14.7675, 1.61, 14.7675)",
+    "file": "3-O-a.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(9.9825, 1.61, 9.9825)",
+    "file": "3-O-b.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(10.74, 1.4, 10.703)",
+    "file": "3-O-station.jpg",
+    "fov": 75.0,
+    "target": "(10.23, 1.02, 8.853)",
+    "torch": true
+  },
+  {
+    "eye": "(14.01, 1.4, 14.047)",
+    "file": "3-O-station2.jpg",
+    "fov": 75.0,
+    "target": "(14.52, 1.02, 15.897)",
+    "torch": true
+  },
+  {
+    "eye": "(10.18923, 1.3905, 13.55737)",
+    "file": "3-O-detail.jpg",
+    "fov": 75.0,
+    "target": "(8.650001, 0.9105, 14.39)",
+    "torch": true
+  },
+  {
+    "eye": "(23.0175, 1.61, 14.7675)",
+    "file": "3-L-a.jpg",
+    "fov": 75.0,
+    "target": "(20.625, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(18.2325, 1.61, 9.9825)",
+    "file": "3-L-b.jpg",
+    "fov": 75.0,
+    "target": "(20.625, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(22.297, 1.4, 10.74)",
+    "file": "3-L-station.jpg",
+    "fov": 75.0,
+    "target": "(24.147, 1.02, 10.23)",
+    "torch": true
+  },
+  {
+    "eye": "(17.97, 1.4, 14.047)",
+    "file": "3-L-station2.jpg",
+    "fov": 75.0,
+    "target": "(18.48, 1.02, 15.897)",
+    "torch": true
+  },
+  {
+    "eye": "(18.44225, 1.4465, 13.33374)",
+    "file": "3-L-detail.jpg",
+    "fov": 75.0,
+    "target": "(16.84, 0.9665, 14.0375)",
+    "torch": true
+  },
+  {
+    "eye": "(6.5175, 1.61, 14.7675)",
+    "file": "3-A-a.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(1.7325, 1.61, 9.9825)",
+    "file": "3-A-b.jpg",
+    "fov": 75.0,
+    "target": "(4.125, 1.15, 12.375)",
+    "torch": true
+  },
+  {
+    "eye": "(5.76, 1.4, 14.047)",
+    "file": "3-A-station.jpg",
+    "fov": 75.0,
+    "target": "(6.27, 1.02, 15.897)",
+    "torch": true
+  },
+  {
+    "eye": "(2.453, 1.4, 14.01)",
+    "file": "3-A-station2.jpg",
+    "fov": 75.0,
+    "target": "(0.603, 1.02, 14.52)",
+    "torch": true
+  },
+  {
+    "eye": "(6.124682, 1.2305, 13.13692)",
+    "file": "3-A-detail.jpg",
+    "fov": 75.0,
+    "target": "(7.76, 0.7505, 13.76)",
+    "torch": true
+  },
+  {
+    "eye": "(14.7675, 1.61, 6.5175)",
+    "file": "3-T-a.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(9.9825, 1.61, 1.7325)",
+    "file": "3-T-b.jpg",
+    "fov": 75.0,
+    "target": "(12.375, 1.15, 4.125)",
+    "torch": true
+  },
+  {
+    "eye": "(10.74, 1.4, 2.453)",
+    "file": "3-T-station.jpg",
+    "fov": 75.0,
+    "target": "(10.23, 1.02, 0.603)",
+    "torch": true
+  },
+  {
+    "eye": "(14.01, 1.4, 5.797)",
+    "file": "3-T-station2.jpg",
+    "fov": 75.0,
+    "target": "(14.52, 1.02, 7.647)",
+    "torch": true
+  },
+  {
+    "eye": "(13.30586, 0.9205, 2.007087)",
+    "file": "3-T-detail.jpg",
+    "fov": 75.0,
+    "target": "(14.01, 0.4405, 0.405)",
+    "torch": true
+  },
+  {
+    "eye": "(23.0175, 1.61, 23.0175)",
+    "file": "3-X-a.jpg",
+    "fov": 75.0,
+    "target": "(20.625, 1.15, 20.625)",
+    "torch": true
+  },
+  {
+    "eye": "(18.2325, 1.61, 18.2325)",
+    "file": "3-X-b.jpg",
+    "fov": 75.0,
+    "target": "(20.625, 1.15, 20.625)",
+    "torch": true
+  },
+  {
+    "eye": "(18.99, 1.4, 18.953)",
+    "file": "3-X-station.jpg",
+    "fov": 75.0,
+    "target": "(18.48, 1.02, 17.103)",
+    "torch": true
+  },
+  {
+    "eye": "(22.297, 1.4, 18.99)",
+    "file": "3-X-station2.jpg",
+    "fov": 75.0,
+    "target": "(24.147, 1.02, 18.48)",
+    "torch": true
+  },
+  {
+    "eye": "(22.21062, 1.2305, 22.83755)",
+    "file": "3-X-detail.jpg",
+    "fov": 75.0,
+    "target": "(23.23, 0.7505, 24.26)",
+    "torch": true
+  },
+  {
+    "eye": "(8.925, 1.61, 41.1)",
+    "file": "3-lancet.jpg",
+    "fov": 75.0,
+    "target": "(6.175, 2.15, 42.85)",
+    "torch": true
+  },
+  {
+    "eye": "(8.925, 1.61, 41.1)",
+    "file": "3-dark.jpg",
+    "fov": 75.0,
+    "target": "(6.175, 2.15, 42.85)",
+    "torch": false
+  }
+]

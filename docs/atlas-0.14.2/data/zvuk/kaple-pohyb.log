@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Movie Maker mode enabled, recording movie in 1600×900 @ 30 FPS...
+READY N413-AED43-A 14601.545 (1600.0, 900.0) scale 1.0 preset 2
+START 19662 1
+RATE 144
+INPUT 2083 StaticBody3D 28.5042686228553
+DESK 2083 true 2
+DESK 2735 false 2
+INPUT 3420 Node3D 36.089343593776
+INPUT 4331 Node3D 45.855846692808
+INPUT 5053 Node3D 52.2579727272241
+INPUT 5759 StaticBody3D 58.1690006593562
+INPUT 6571 StaticBody3D 63.4474346209754
+DESK 6571 true 3
+DESK 7223 false 3
+DESK 7490 true 3
+DESK 7943 false 3
+FINISH N413-AED43-A 11748 118.970080401348 m, panels 3 found 3 pause false time 114923.484
+--------------------------------------------------------------------------------
+Done recording movie at path: [capture]\walk.avi
+2615 frames at 30 FPS (movie length: 00:01:27:05), recorded in 00:02:14 (64% of real-time speed).
+CPU render time: 8.54 seconds (average: 3.27 ms/frame)
+GPU render time: 34.23 seconds (average: 13.09 ms/frame)
+Encoding time: 48.31 seconds (average: 18.47 ms/frame)
+--------------------------------------------------------------------------------

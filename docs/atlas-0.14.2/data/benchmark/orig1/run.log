@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+READY N213-AD4CK-A 6731.352 (1920.0, 1080.0) scale 1.0 preset 2
+START 10736 1
+RATE 144
+INPUT 983 Node3D 11.8791354693312
+INPUT 2808 StaticBody3D 34.0973844687105
+DESK 2808 true 2
+DESK 3462 false 2
+INPUT 4218 Node3D 41.9021166815655
+INPUT 5126 Node3D 51.5802263828409
+INPUT 5481 StaticBody3D 52.5860828455952
+DESK 5481 true 3
+DESK 6135 false 3
+DESK 6400 true 3
+DESK 6854 false 3
+FINISH N213-AD4CK-A 10053 98.813730481701 m, panels 3 found 3 pause false time 69816.135
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

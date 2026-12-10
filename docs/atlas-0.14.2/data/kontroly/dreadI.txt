@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+   BODY bar y 0.01201367937028 hit 1 frozen true
+   BODY bar y 0.49000000953674 hit 0 frozen true
+   prop fell: 1
+MAP 0 N113-AAFA8-A  lights { "work": 16, "faulty": 19, "dead": 2, "rooms": 14, "dark_rooms": 0 }  windows 13  props left 1  kinds ["pipes", "creak", "light", "metal", "fall_far", "door", "steps", "whisper", "prop", "scare", "echo"]  echoes ["name"]
+   BODY bar y 0.49000000953674 hit 0 frozen true
+   BODY bar y 0.01200223248452 hit 1 frozen true
+   prop fell: 1
+MAP 1 N223-AAFA9-A  lights { "work": 9, "faulty": 20, "dead": 2, "rooms": 16, "dark_rooms": 0 }  windows 14  props left 1  kinds ["pipes", "creak", "light", "metal", "fall_far", "door", "steps", "whisper", "prop", "scare", "echo"]  echoes ["knock"]
+   BODY bar y 0.49000000953674 hit 0 frozen true
+   BODY bar y 0.01200093049556 hit 1 frozen true
+   prop fell: 1
+MAP 2 N333-AAFBA-A  lights { "work": 6, "faulty": 18, "dead": 2, "rooms": 15, "dark_rooms": 0 }  windows 14  props left 1  kinds ["pipes", "creak", "light", "metal", "fall_far", "door", "steps", "whisper", "prop", "scare", "echo"]  echoes ["clock"]
+   BODY bar y 0.49000000953674 hit 0 frozen true
+   BODY bar y 0.01200223248452 hit 1 frozen true
+   prop fell: 1
+MAP 3 N443-AAFBB-A  lights { "work": 6, "faulty": 19, "dead": 3, "rooms": 15, "dark_rooms": 0 }  windows 20  props left 1  kinds ["pipes", "creak", "light", "metal", "fall_far", "door", "steps", "whisper", "prop", "scare", "echo"]  echoes ["name"]
+ERRORS: none
+PASS

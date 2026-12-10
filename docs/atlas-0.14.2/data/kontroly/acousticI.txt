@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+COVERAGE 0.0 volume -12.0 cutoff 12000.0
+COVERAGE 0.26 volume -14.6000003814697 cutoff 6119.23583984375
+COVERAGE 0.78 volume -19.7999992370605 cutoff 1591.21557617188
+COVERAGE 1.0 volume -22.0 cutoff 900.0
+OCCLUSION PASS

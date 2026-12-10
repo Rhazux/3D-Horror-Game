@@ -7,6 +7,10 @@ aliases: [Wiki, Rozcestník wiki]
 
 # Odložené spisy – wiki projektu
 
+## 0.14.2-dev · 10. prosince 2026
+
+[[stav-0-14-2|Změny a známá omezení]] · [[prejimka-v0-14-2|Přejímka Windows]] · [Atlas](../docs/atlas-0.14.2/README.md) · [Výkon](../docs/atlas-0.14.2/VYKON.md) · [Zvuk](../docs/atlas-0.14.2/ZVUK.md)
+
 ## 0.14.1-dev · 10. prosince 2026
 
 [Windows, novinky a otevřené body](vyvoj/stav-0-14-1.md) · [Přejímka](technika/prejimka-v0-14-1.md) · [Obrazový atlas](../docs/atlas-0.14.1/README.md) · [Výkon](../docs/atlas-0.14.1/VYKON.md) · [Deník](vyvoj/denik-vyvoje.md)

@@ -1,0 +1,117 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'docs\atlas-0.14.2\video\kaple.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.100
+  Duration: 00:01:27.17, start: 0.000000, bitrate: 7524 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1600x900 [SAR 1:1 DAR 16:9], 7324 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.100 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 190 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+[Parsed_volumedetect_0 @ 000001b7e913a3c0] n_samples: 0
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+  Stream #0:1 -> #0:1 (aac (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.100
+  Stream #0:0(und): Video: wrapped_avframe, yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1600x900 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.100 wrapped_avframe
+  Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.100 pcm_s16le
+frame=  714 fps=0.0 q=-0.0 size=N/A time=00:00:23.80 bitrate=N/A speed=  47x    
+frame= 1300 fps=1273 q=-0.0 size=N/A time=00:00:43.33 bitrate=N/A speed=42.4x    
+frame= 2018 fps=1314 q=-0.0 size=N/A time=00:01:07.26 bitrate=N/A speed=43.8x    
+[Parsed_volumedetect_0 @ 000001b7e9f94a80] n_samples: 8368128
+[Parsed_volumedetect_0 @ 000001b7e9f94a80] mean_volume: -26.8 dB
+[Parsed_volumedetect_0 @ 000001b7e9f94a80] max_volume: -9.9 dB
+[Parsed_volumedetect_0 @ 000001b7e9f94a80] histogram_9db: 11
+[Parsed_volumedetect_0 @ 000001b7e9f94a80] histogram_10db: 402
+[Parsed_volumedetect_0 @ 000001b7e9f94a80] histogram_11db: 1318
+[Parsed_volumedetect_0 @ 000001b7e9f94a80] histogram_12db: 3527
+[Parsed_volumedetect_0 @ 000001b7e9f94a80] histogram_13db: 7077
+[Parsed_astats_1 @ 000001b7e9f94480] Channel: 1
+[Parsed_astats_1 @ 000001b7e9f94480] DC offset: 0.000016
+[Parsed_astats_1 @ 000001b7e9f94480] Min level: -10266.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Max level: 9828.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Min difference: 0.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Max difference: 4295.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Mean difference: 49.537972
+[Parsed_astats_1 @ 000001b7e9f94480] RMS difference: 105.406347
+[Parsed_astats_1 @ 000001b7e9f94480] Peak level dB: -10.080708
+[Parsed_astats_1 @ 000001b7e9f94480] RMS level dB: -26.931469
+[Parsed_astats_1 @ 000001b7e9f94480] RMS peak dB: -18.044588
+[Parsed_astats_1 @ 000001b7e9f94480] RMS trough dB: -270.238735
+[Parsed_astats_1 @ 000001b7e9f94480] Crest factor: 6.958859
+[Parsed_astats_1 @ 000001b7e9f94480] Flat factor: 0.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Peak count: 2
+[Parsed_astats_1 @ 000001b7e9f94480] Abs Peak count: 1
+[Parsed_astats_1 @ 000001b7e9f94480] Noise floor dB: -inf
+[Parsed_astats_1 @ 000001b7e9f94480] Noise floor count: 235140
+[Parsed_astats_1 @ 000001b7e9f94480] Entropy: 0.698007
+[Parsed_astats_1 @ 000001b7e9f94480] Bit depth: 14/16/16/16
+[Parsed_astats_1 @ 000001b7e9f94480] Dynamic range: 86.248625
+[Parsed_astats_1 @ 000001b7e9f94480] Zero crossings: 83361
+[Parsed_astats_1 @ 000001b7e9f94480] Zero crossings rate: 0.019923
+[Parsed_astats_1 @ 000001b7e9f94480] Channel: 2
+[Parsed_astats_1 @ 000001b7e9f94480] DC offset: 0.000003
+[Parsed_astats_1 @ 000001b7e9f94480] Min level: -10531.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Max level: 10477.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Min difference: 0.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Max difference: 4290.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Mean difference: 52.164304
+[Parsed_astats_1 @ 000001b7e9f94480] RMS difference: 110.610672
+[Parsed_astats_1 @ 000001b7e9f94480] Peak level dB: -9.859341
+[Parsed_astats_1 @ 000001b7e9f94480] RMS level dB: -26.637936
+[Parsed_astats_1 @ 000001b7e9f94480] RMS peak dB: -17.188743
+[Parsed_astats_1 @ 000001b7e9f94480] RMS trough dB: -269.634003
+[Parsed_astats_1 @ 000001b7e9f94480] Crest factor: 6.901282
+[Parsed_astats_1 @ 000001b7e9f94480] Flat factor: 0.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Peak count: 2
+[Parsed_astats_1 @ 000001b7e9f94480] Abs Peak count: 1
+[Parsed_astats_1 @ 000001b7e9f94480] Noise floor dB: -inf
+[Parsed_astats_1 @ 000001b7e9f94480] Noise floor count: 243169
+[Parsed_astats_1 @ 000001b7e9f94480] Entropy: 0.699919
+[Parsed_astats_1 @ 000001b7e9f94480] Bit depth: 14/16/16/16
+[Parsed_astats_1 @ 000001b7e9f94480] Dynamic range: 86.469992
+[Parsed_astats_1 @ 000001b7e9f94480] Zero crossings: 84648
+[Parsed_astats_1 @ 000001b7e9f94480] Zero crossings rate: 0.020231
+[Parsed_astats_1 @ 000001b7e9f94480] Overall
+[Parsed_astats_1 @ 000001b7e9f94480] DC offset: 0.000016
+[Parsed_astats_1 @ 000001b7e9f94480] Min level: -10531.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Max level: 10477.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Min difference: 0.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Max difference: 4295.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Mean difference: 50.851138
+[Parsed_astats_1 @ 000001b7e9f94480] RMS difference: 108.039851
+[Parsed_astats_1 @ 000001b7e9f94480] Peak level dB: -9.859341
+[Parsed_astats_1 @ 000001b7e9f94480] RMS level dB: -26.782223
+[Parsed_astats_1 @ 000001b7e9f94480] RMS peak dB: -17.188743
+[Parsed_astats_1 @ 000001b7e9f94480] RMS trough dB: -270.238735
+[Parsed_astats_1 @ 000001b7e9f94480] Flat factor: 0.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Peak count: 2.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Abs Peak count: 1.000000
+[Parsed_astats_1 @ 000001b7e9f94480] Noise floor dB: -inf
+[Parsed_astats_1 @ 000001b7e9f94480] Noise floor count: 239154.500000
+[Parsed_astats_1 @ 000001b7e9f94480] Entropy: 0.698963
+[Parsed_astats_1 @ 000001b7e9f94480] Bit depth: 14/16/16/16
+[Parsed_astats_1 @ 000001b7e9f94480] Number of samples: 4184064
+frame= 2593 fps=1265 q=-0.0 size=N/A time=00:01:26.43 bitrate=N/A speed=42.2x    
+[out#0/null @ 000001b7e917a280] video:1124KiB audio:16344KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame= 2615 fps=1271 q=-0.0 Lsize=N/A time=00:01:27.16 bitrate=N/A speed=42.4x    

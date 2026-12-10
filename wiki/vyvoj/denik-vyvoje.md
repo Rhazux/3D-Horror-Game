@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-10 · Windows 0.14.2-dev
+
+Hra 80dc0b6, distribuce 2975274. [Ověření a otevřené body](../technika/prejimka-v0-14-2.md). U všech 61 místností jsou oba směry kamery i celkové nasvícení. Dlouhé trasy a původní stereo zvuk jsou v [atlasu](../../docs/atlas-0.14.2/README.md).
+
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
 

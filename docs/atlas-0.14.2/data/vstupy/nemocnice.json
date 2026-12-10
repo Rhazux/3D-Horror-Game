@@ -1,0 +1,1237 @@
+[
+ {
+  "step": "0000",
+  "commands": [
+   [
+    "wait",
+    3
+   ],
+   [
+    "text"
+   ]
+  ],
+  "visible": [
+   [
+    "Space  Dispatch Board     ·     J  Field Guide     ·     Esc  Office menu",
+    "COLD CASE UNIT   /   FIELD ADDRESSES",
+    "St. Anne’s Hospital",
+    "SELECTED",
+    "St. Anne’s Hospital",
+    "Blackthorn Chapel",
+    "Blackthorn Chapel",
+    "North Quay Sorting Office",
+    "North Quay Sorting Office",
+    "Greywick Picture House",
+    "Greywick Picture House",
+    "Prepare departure  →"
+   ]
+  ]
+ },
+ {
+  "step": "0001",
+  "commands": [
+   [
+    "key",
+    "Space",
+    0.1
+   ],
+   [
+    "wait",
+    0.85
+   ],
+   [
+    "view",
+    "board"
+   ],
+   [
+    "press",
+    "Prepare departure"
+   ],
+   [
+    "wait",
+    0.9
+   ],
+   [
+    "text"
+   ]
+  ],
+  "visible": [
+   true,
+   [
+    "COLD CASE UNIT   /   FIELD ADDRESSES",
+    "St. Anne’s Hospital",
+    "SELECTED",
+    "St. Anne’s Hospital",
+    "Blackthorn Chapel",
+    "Blackthorn Chapel",
+    "North Quay Sorting Office",
+    "North Quay Sorting Office",
+    "Greywick Picture House",
+    "Greywick Picture House",
+    "Prepare departure  →"
+   ]
+  ]
+ },
+ {
+  "step": "0002",
+  "commands": [
+   [
+    "click",
+    0.705,
+    0.881
+   ],
+   [
+    "wait",
+    1
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0003",
+  "commands": [
+   [
+    "click",
+    0.777,
+    0.848
+   ],
+   [
+    "wait",
+    8
+   ],
+   [
+    "text"
+   ]
+  ],
+  "visible": [
+   [
+    "Cold Case Unit · File N113-HQHN6-A · St. Anne’s Hospital, 17 March 1997",
+    "THE MISSING PATIENT PROPERTY · DOROTHY ASHWORTH",
+    "St. Anne’s Hospital, 17 March 1997. At 23:09 the night staff found Dorothy Ashworth, ward porter, dead in Room 104. Dorothy Ashworth had found that a patient’s valuables had left the property safe without a signature. Dorothy was last reliably seen by Victoria Lawson at 22:05.",
+    "Suspicion fell on Emma Wilson, who had been seen near the property safe earlier that evening.",
+    "Facts on file",
+    "Time of discovery: 23:09. Time of the attack is on record: 22:36–22:46 (the victim’s call was cut off). The attack happened where the body was found: Room 104. The building was locked for the night with 6 people inside (attendance list at Corridor A).",
+    "Your first question",
+    "Who among the 6 people inside St. Anne’s Hospital was with Dorothy at the decisive moment?",
+    "On duty (6) · Hannah Dawson, Sophie Hughes, Victoria Lawson, Charlotte Mason, Grace Turner, Emma Wilson",
+    "Take Case File",
+    "Press J for your field computer and duty register.",
+    "[J]  Case N113-HQHN6-A   /   Evidence  0"
+   ]
+  ]
+ },
+ {
+  "step": "0004",
+  "commands": [
+   [
+    "click",
+    0.39,
+    0.793
+   ],
+   [
+    "wait",
+    0.6
+   ],
+   [
+    "key",
+    "F",
+    0.1
+   ],
+   [
+    "wait",
+    0.3
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0005",
+  "commands": [
+   [
+    "walk",
+    0,
+    2.9
+   ],
+   [
+    "point",
+    0,
+    11
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0006",
+  "commands": [
+   [
+    "walk",
+    -11,
+    0.79
+   ],
+   [
+    "point",
+    -38,
+    28
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0007",
+  "commands": [
+   [
+    "point",
+    -26,
+    26
+   ],
+   [
+    "scan",
+    -20,
+    26,
+    5,
+    [
+     18,
+     27,
+     35,
+     44
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    -23,
+    24
+   ]
+  ],
+  "visible": [
+   {}
+  ]
+ },
+ {
+  "step": "0008",
+  "commands": [
+   [
+    "walk",
+    -20,
+    0.28
+   ],
+   [
+    "point",
+    -25,
+    36
+   ],
+   [
+    "key",
+    "E",
+    0.09
+   ],
+   [
+    "wait",
+    0.4
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0009",
+  "commands": [
+   [
+    "key",
+    "J",
+    0.08
+   ],
+   [
+    "wait",
+    0.8
+   ],
+   [
+    "text"
+   ]
+  ],
+  "visible": [
+   [
+    "CASE N113-HQHN6-A",
+    "BEGINNER",
+    "THE MISSING PATIENT PROPERTY · DOROTHY ASHWORTH",
+    "New case  ·  Glazed waiting room",
+    "Victim",
+    "Dorothy Ashworth",
+    "ward porter",
+    "St. Anne’s Hospital, 17 March 1997. At 23:09 the night staff found Dorothy Ashworth, ward porter, dead in Room 104. Dorothy Ashworth had found that a patient’s valuables had left the property safe without a signature. Dorothy was last reliably seen by Victoria Lawson at 22:05.",
+    "Suspicion fell on Emma Wilson, who had been seen near the property safe earlier that evening.",
+    "Open Question",
+    "Who among the 6 people inside St. Anne’s Hospital was with Dorothy at the decisive moment?",
+    "A watch listed in the patient’s property book turned up in an auction catalogue.",
+    "TO ESTABLISH",
+    "○ Who did it   ·   ○ With what",
+    "CURRENT LEAD",
+    "→ Start where the body was found, in Room 104, and with the attendance list at Corridor A.",
+    "Field Guide lists the public rooms and the route back to the exit. Review collected records in Evidence. Prepare traces in Laboratory. Attach your findings in Final Report, then submit at the building exit.",
+    "Hints",
+    "Question",
+    "Location",
+    "Comparison",
+    "Overview",
+    "Evidence",
+    "0 / 20",
+    "Unread",
+    "0",
+    "Samples to Compare",
+    "0",
+    "Reception",
+    "○",
+    "Corridor A",
+    "○○○○",
+    "Case Overview",
+    "People",
+    "Evidence",
+    "Timeline",
+    "Connections",
+    "Statements",
+    "Laboratory",
+    "Final Report",
+    "Field Guide"
+   ]
+  ]
+ },
+ {
+  "step": "0010",
+  "commands": [
+   [
+    "key",
+    "J",
+    0.1
+   ],
+   [
+    "wait",
+    0.45
+   ],
+   [
+    "walk",
+    39,
+    0.4
+   ],
+   [
+    "walk",
+    0,
+    1.47
+   ],
+   [
+    "point",
+    17,
+    15
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0011",
+  "commands": [
+   [
+    "key",
+    "F",
+    0.08
+   ],
+   [
+    "walk",
+    10,
+    1.06
+   ],
+   [
+    "point",
+    25,
+    27
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0012",
+  "commands": [
+   [
+    "walk",
+    -1,
+    0.45
+   ],
+   [
+    "point",
+    9,
+    34
+   ],
+   [
+    "scan",
+    -26,
+    30,
+    4,
+    [
+     23,
+     31,
+     39,
+     47
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    -42,
+    25
+   ]
+  ],
+  "visible": [
+   [
+    "Inspect Fingerprint cards · folder 1",
+    [
+     "Evidence",
+     "All",
+     "Room · Corridor A",
+     "Fingerprint cards · folder 1",
+     "Corridor A",
+     "FINGERPRINT CARDS · FOLDER 1",
+     "Corridor A · Source: Fingerprint cards · folder 1",
+     "Reference cards: Hannah Dawson: arch · 15 ridges · no scar; Emma Wilson: loop · 17 ridges · scar near the core; Grace Turner: whorl · 8 ridges · no scar.",
+     "Found at: Corridor A · desk by the left wall · collected in minute 4 of your investigation",
+     "Turn Over",
+     "My note",
+     "Case Overview",
+     "People",
+     "Evidence",
+     "Timeline",
+     "Connections",
+     "Statements",
+     "Laboratory",
+     "Final Report",
+     "Field Guide"
+    ]
+   ],
+   [
+    "Inspect Fingerprint cards · folder 1 · reverse",
+    [
+     "Evidence",
+     "All",
+     "Room · Corridor A",
+     "Fingerprint cards · folder 1",
+     "Corridor A",
+     "FINGERPRINT CARDS · FOLDER 1",
+     "Corridor A · Source: Fingerprint cards · folder 1",
+     "Reverse",
+     "These cards are for laboratory comparison only.",
+     "Found at: Corridor A · desk by the left wall · collected in minute 4 of your investigation",
+     "Show Front",
+     "My note",
+     "Case Overview",
+     "People",
+     "Evidence",
+     "Timeline",
+     "Connections",
+     "Statements",
+     "Laboratory",
+     "Final Report",
+     "Field Guide"
+    ]
+   ],
+   {
+    "Inspect Fingerprint cards · folder 1": [
+     11,
+     23
+    ],
+    "Open entry in case file": [
+     39,
+     23
+    ]
+   }
+  ]
+ },
+ {
+  "step": "0013",
+  "commands": [
+   [
+    "point",
+    0,
+    27
+   ],
+   [
+    "walk",
+    -6,
+    0.57
+   ],
+   [
+    "point",
+    -6,
+    31
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0014",
+  "commands": [
+   [
+    "walk",
+    22,
+    0.43
+   ],
+   [
+    "point",
+    5,
+    36
+   ],
+   [
+    "scan",
+    -38,
+    44,
+    4,
+    [
+     26,
+     32,
+     38,
+     44,
+     52
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    33,
+    33
+   ]
+  ],
+  "visible": [
+   [
+    "Inspect Attendance list",
+    [
+     "Evidence",
+     "All",
+     "Room · Corridor A",
+     "Fingerprint cards · folder 1",
+     "Corridor A",
+     "Attendance list",
+     "Corridor A",
+     "ATTENDANCE LIST",
+     "Corridor A · Source: Attendance list",
+     "The night porter recorded everyone inside when St. Anne’s Hospital was closed for the night (6 people): Charlotte Mason, Hannah Dawson, Sophie Hughes, Grace Turner, Emma Wilson, Victoria Lawson.",
+     "Found at: Corridor A · drawer cabinet by the left wall · collected in minute 5 of your investigation",
+     "Turn Over",
+     "My note",
+     "Case Overview",
+     "People",
+     "Evidence",
+     "Timeline",
+     "Connections",
+     "Statements",
+     "Laboratory",
+     "Final Report",
+     "Field Guide"
+    ]
+   ],
+   [
+    "Inspect Attendance list · reverse",
+    [
+     "Evidence",
+     "All",
+     "Room · Corridor A",
+     "Fingerprint cards · folder 1",
+     "Corridor A",
+     "Attendance list",
+     "Corridor A",
+     "ATTENDANCE LIST",
+     "Corridor A · Source: Attendance list",
+     "Reverse",
+     "“Nobody came in or went out after 22:06. I could see the only door the whole time.” Signed: Ivy Sutcliffe.",
+     "Found at: Corridor A · drawer cabinet by the left wall · collected in minute 5 of your investigation",
+     "Show Front",
+     "My note",
+     "Case Overview",
+     "People",
+     "Evidence",
+     "Timeline",
+     "Connections",
+     "Statements",
+     "Laboratory",
+     "Final Report",
+     "Field Guide"
+    ]
+   ],
+   [
+    "Inspect Visitors’ book",
+    [
+     "Evidence",
+     "All",
+     "Room · Corridor A",
+     "Fingerprint cards · folder 1",
+     "Corridor A",
+     "Attendance list",
+     "Corridor A",
+     "Visitors’ book",
+     "Corridor A",
+     "VISITORS’ BOOK",
+     "Corridor A · Source: Visitors’ book",
+     "Entries up to 22:21: Sophie Hughes, Charlotte Mason. The page for the rest of the evening has been torn out.",
+     "Found at: Corridor A · desk by the right wall · collected in minute 5 of your investigation",
+     "Turn Over",
+     "My note",
+     "Case Overview",
+     "People",
+     "Evidence",
+     "Timeline",
+     "Connections",
+     "Statements",
+     "Laboratory",
+     "Final Report",
+     "Field Guide"
+    ]
+   ],
+   [
+    "Inspect Visitors’ book · reverse",
+    [
+     "Evidence",
+     "All",
+     "Room · Corridor A",
+     "Fingerprint cards · folder 1",
+     "Corridor A",
+     "Attendance list",
+     "Corridor A",
+     "Visitors’ book",
+     "Corridor A",
+     "VISITORS’ BOOK",
+     "Corridor A · Source: Visitors’ book",
+     "Reverse",
+     "A missing entry does not show that nobody was there. Later movements cannot be traced from this book.",
+     "Found at: Corridor A · desk by the right wall · collected in minute 5 of your investigation",
+     "Show Front",
+     "My note",
+     "Case Overview",
+     "People",
+     "Evidence",
+     "Timeline",
+     "Connections",
+     "Statements",
+     "Laboratory",
+     "Final Report",
+     "Field Guide"
+    ]
+   ],
+   {
+    "Inspect Attendance list": [
+     3,
+     26
+    ],
+    "Inspect Visitors’ book": [
+     23,
+     32
+    ],
+    "Open entry in case file": [
+     31,
+     26
+    ],
+    "Pick up laboratory access card": [
+     39,
+     26
+    ],
+    "Pick up photograph": [
+     43,
+     38
+    ]
+   }
+  ]
+ },
+ {
+  "step": "0015",
+  "commands": [
+   [
+    "point",
+    39,
+    26
+   ],
+   [
+    "key",
+    "E",
+    0.08
+   ],
+   [
+    "wait",
+    0.35
+   ],
+   [
+    "point",
+    43,
+    38
+   ],
+   [
+    "key",
+    "E",
+    0.09
+   ],
+   [
+    "wait",
+    0.38
+   ],
+   [
+    "text"
+   ]
+  ],
+  "visible": [
+   [
+    "Evidence",
+    "All",
+    "Room · Corridor A",
+    "Fingerprint cards · folder 1",
+    "Corridor A",
+    "Attendance list",
+    "Corridor A",
+    "Visitors’ book",
+    "Corridor A",
+    "Scene photographs, 17 March 1997",
+    "Corridor A",
+    "SCENE PHOTOGRAPHS, 17 MARCH 1997",
+    "Corridor A · Source: Scene photographs, 17 March 1997",
+    "Period photographs taken in Room 104 the same night. Frames 4–9 show the fibres at the time of the attack and the cord at the time of the attack, already there when the police arrived.",
+    "Found at: Corridor A · desk by the bottom wall · collected in minute 6 of your investigation",
+    "Turn Over",
+    "My note",
+    "Case Overview",
+    "People",
+    "Evidence",
+    "Timeline",
+    "Connections",
+    "Statements",
+    "Laboratory",
+    "Final Report",
+    "Field Guide"
+   ]
+  ]
+ },
+ {
+  "step": "0016",
+  "commands": [
+   [
+    "press",
+    "Turn Over"
+   ],
+   [
+    "text"
+   ],
+   [
+    "view",
+    "reverse"
+   ],
+   [
+    "key",
+    "Escape",
+    0.1
+   ],
+   [
+    "wait",
+    0.7
+   ],
+   [
+    "point",
+    89,
+    4
+   ]
+  ],
+  "visible": [
+   true,
+   [
+    "Evidence",
+    "All",
+    "Room · Corridor A",
+    "Fingerprint cards · folder 1",
+    "Corridor A",
+    "Attendance list",
+    "Corridor A",
+    "Visitors’ book",
+    "Corridor A",
+    "Scene photographs, 17 March 1997",
+    "Corridor A",
+    "SCENE PHOTOGRAPHS, 17 MARCH 1997",
+    "Corridor A · Source: Scene photographs, 17 March 1997",
+    "Reverse",
+    "Photographer’s note: “Nothing was moved before these frames.” The photographs connect these traces to the attack, not to a person.",
+    "Found at: Corridor A · desk by the bottom wall · collected in minute 6 of your investigation",
+    "Show Front",
+    "My note",
+    "Case Overview",
+    "People",
+    "Evidence",
+    "Timeline",
+    "Connections",
+    "Statements",
+    "Laboratory",
+    "Final Report",
+    "Field Guide"
+   ]
+  ]
+ },
+ {
+  "step": "0017",
+  "commands": [
+   [
+    "walk",
+    98,
+    0.64
+   ],
+   [
+    "point",
+    56,
+    5
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0018",
+  "commands": [
+   [
+    "walk",
+    93,
+    1.05
+   ],
+   [
+    "point",
+    146,
+    8
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0019",
+  "commands": [
+   [
+    "walk",
+    -53,
+    0.86
+   ],
+   [
+    "walk",
+    -92,
+    2.43
+   ],
+   [
+    "point",
+    -65,
+    7
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0020",
+  "commands": [
+   [
+    "walk",
+    -112,
+    0.48
+   ],
+   [
+    "walk",
+    -85,
+    2.35
+   ],
+   [
+    "point",
+    -42,
+    5
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0021",
+  "commands": [
+   [
+    "walk",
+    -176,
+    0.42
+   ],
+   [
+    "point",
+    -132,
+    9
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0022",
+  "commands": [
+   [
+    "walk",
+    -106,
+    1.24
+   ],
+   [
+    "point",
+    -62,
+    4
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0023",
+  "commands": [
+   [
+    "walk",
+    -75,
+    1.06
+   ],
+   [
+    "point",
+    -39,
+    4
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0024",
+  "commands": [
+   [
+    "walk",
+    -169,
+    0.4
+   ],
+   [
+    "point",
+    -83,
+    8
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0025",
+  "commands": [
+   [
+    "walk",
+    -69,
+    0.49
+   ],
+   [
+    "point",
+    -38,
+    7
+   ],
+   [
+    "key",
+    "E",
+    0.06
+   ],
+   [
+    "wait",
+    0.84
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0026",
+  "commands": [
+   [
+    "point",
+    -60,
+    9
+   ],
+   [
+    "wait",
+    0.14
+   ],
+   [
+    "key",
+    "E",
+    0.08
+   ],
+   [
+    "wait",
+    0.9
+   ],
+   [
+    "point",
+    -65,
+    9
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0027",
+  "commands": [
+   [
+    "key",
+    "E",
+    0.12
+   ],
+   [
+    "wait",
+    1.2
+   ],
+   [
+    "walk",
+    -70,
+    0.42
+   ],
+   [
+    "point",
+    -12,
+    10
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0028",
+  "commands": [
+   [
+    "walk",
+    -106,
+    0.28
+   ],
+   [
+    "walk",
+    -16,
+    0.81
+   ],
+   [
+    "point",
+    -8,
+    18
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0029",
+  "commands": [
+   [
+    "walk",
+    -9,
+    0.78
+   ],
+   [
+    "point",
+    -27,
+    25
+   ],
+   [
+    "scan",
+    -94,
+    96,
+    6,
+    [
+     16,
+     26,
+     36,
+     45
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    74,
+    20
+   ]
+  ],
+  "visible": [
+   {}
+  ]
+ },
+ {
+  "step": "0030",
+  "commands": [
+   [
+    "walk",
+    116,
+    0.88
+   ],
+   [
+    "point",
+    126,
+    27
+   ],
+   [
+    "scan",
+    -42,
+    46,
+    5,
+    [
+     17,
+     24,
+     33,
+     40,
+     51
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    130,
+    25
+   ]
+  ],
+  "visible": [
+   {}
+  ]
+ },
+ {
+  "step": "0031",
+  "commands": [
+   [
+    "walk",
+    67,
+    0.27
+   ],
+   [
+    "point",
+    144,
+    37
+   ],
+   [
+    "scan",
+    -30,
+    45,
+    4,
+    [
+     23,
+     31,
+     39,
+     44,
+     51
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    -39,
+    19
+   ]
+  ],
+  "visible": [
+   {}
+  ]
+ },
+ {
+  "step": "0032",
+  "commands": [
+   [
+    "walk",
+    -5,
+    0.76
+   ],
+   [
+    "point",
+    31,
+    27
+   ],
+   [
+    "scan",
+    -58,
+    66,
+    5,
+    [
+     15,
+     23,
+     31,
+     40,
+     49
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    32,
+    24
+   ]
+  ],
+  "visible": [
+   {}
+  ]
+ },
+ {
+  "step": "0033",
+  "commands": [
+   [
+    "walk",
+    -56,
+    0.36
+   ],
+   [
+    "walk",
+    34,
+    0.72
+   ],
+   [
+    "point",
+    64,
+    37
+   ],
+   [
+    "scan",
+    -60,
+    72,
+    6,
+    [
+     19,
+     28,
+     37,
+     46,
+     54
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    90,
+    36
+   ]
+  ],
+  "visible": [
+   {}
+  ]
+ },
+ {
+  "step": "0034",
+  "commands": [
+   [
+    "key",
+    "J",
+    0.09
+   ],
+   [
+    "wait",
+    0.9
+   ],
+   [
+    "press",
+    "Laboratory"
+   ],
+   [
+    "wait",
+    0.35
+   ],
+   [
+    "text"
+   ]
+  ],
+  "visible": [
+   true,
+   [
+    "Field Investigations · Portable Workstation LS-3",
+    "Laboratory",
+    "Final Report",
+    "Case file",
+    "Laboratory · Compare traces with reference cards",
+    "No samples in the tray.\nPress E at a bloodstain or fingerprint to collect it, then return here."
+   ]
+  ]
+ },
+ {
+  "step": "0035",
+  "commands": [
+   [
+    "end"
+   ]
+  ],
+  "visible": []
+ }
+]

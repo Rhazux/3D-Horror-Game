@@ -1,0 +1,1321 @@
+[
+ {
+  "step": "0000",
+  "commands": [
+   [
+    "wait",
+    3.4
+   ],
+   [
+    "key",
+    "Space",
+    0.12
+   ],
+   [
+    "wait",
+    1
+   ],
+   [
+    "click",
+    0.7,
+    0.66
+   ],
+   [
+    "wait",
+    0.6
+   ],
+   [
+    "view",
+    "address"
+   ],
+   [
+    "click",
+    0.706,
+    0.886
+   ],
+   [
+    "wait",
+    1
+   ],
+   [
+    "view",
+    "order"
+   ],
+   [
+    "click",
+    0.77,
+    0.846
+   ],
+   [
+    "wait",
+    14
+   ],
+   [
+    "text"
+   ]
+  ],
+  "visible": [
+   [
+    "Cold Case Unit · File N213-PNHWS-A · Greywick Picture House, 11 January 1999",
+    "THE FORGED SAFETY CHECK · WALTER PEMBERTON",
+    "Greywick Picture House, 11 January 1999. At 21:55 the night staff found Walter Pemberton, duty manager, dead in the Manager’s office. Walter Pemberton refused to sign a safety check on the projector that had never been carried out. Walter was last reliably seen by Hannah Dawson at 21:02.",
+    "The licensing file named Edward Price, whose signature is on the inspection sheet.",
+    "Facts on file",
+    "Time of discovery: 21:55. Time of the attack is on record: 21:32–21:42 (the victim’s call was cut off). The attack happened where the body was found: the Manager’s office. The building was locked for the night with 6 people inside (attendance list at the Box office).",
+    "Your first question",
+    "Who among the 6 people inside the Greywick Picture House was with Walter at the decisive moment?",
+    "On duty (6) · Hannah Dawson, Oliver Hayes, Charlotte Mason, Lucy Morgan, Edward Price, Emma Wilson",
+    "Take Case File",
+    "Press J for your field computer and duty register.",
+    "[J]  Case N213-PNHWS-A   /   Evidence  0"
+   ]
+  ]
+ },
+ {
+  "step": "0001",
+  "commands": [
+   [
+    "press",
+    "Take Case File"
+   ],
+   [
+    "wait",
+    1.45
+   ],
+   [
+    "view",
+    "arrival"
+   ],
+   [
+    "wait",
+    3.4
+   ],
+   [
+    "key",
+    "J",
+    0.09
+   ],
+   [
+    "wait",
+    0.75
+   ],
+   [
+    "press",
+    "Field Guide"
+   ],
+   [
+    "wait",
+    0.55
+   ],
+   [
+    "text"
+   ]
+  ],
+  "visible": [
+   true,
+   true,
+   [
+    "Field Guide",
+    "Read the case → Find evidence → Compare and connect → Prepare your report → Submit at the exit",
+    "1   Start with the first lead on the right. Use E to inspect a record and turn it over. Photograph marks, use the swab (1) for samples and the brush (2) for prints.\n\n2   In Evidence, compare each characteristic with its reference. Use it in People to see which profiles fit all selected traits. Remove a filter to test your theory.\n\n3   Check Statements against dated records. In Timeline, distinguish when something happened from when it was reported.\n\n4   Choose each answer in Final Report. Attach the record establishing it and anything that rules out another explanation. Submit at the exit.",
+    "REFERENCE PATTERNS · GENERAL, NOT FROM THIS CASE",
+    "A · Twin-Notch Tool Mark",
+    "What it is: Two parallel notches pressed into a lock, latch or edge by the same flat tool.",
+    "Valid match: Both notches, the same spacing between them and the same angled shoulder on each notch.",
+    "Looks similar: A single scratch, a screwdriver slip or a worn keyhole can look like a notch. One notch alone is not a match.",
+    "How: Photograph the mark under raking light, then compare the photograph with the reference relief.",
+    "Finding your way",
+    "From the service rooms cross the auditorium into the foyer. The film inspection bench stands near the stage. From the foyer, go through the ticket lobby to reach the street door. The interval lounge connects the foyer to the film store.",
+    "Blood and prints",
+    "In Laboratory, prepare the trace. Choose a reference of the same type from a record you collected. An inconclusive comparison leaves the person in play.",
+    "First lead",
+    "Start where the body was found, in the Manager’s office, and with the attendance list at the Box office.",
+    "Case Overview",
+    "People",
+    "Evidence",
+    "Timeline",
+    "Connections",
+    "Statements",
+    "Laboratory",
+    "Final Report",
+    "Field Guide"
+   ]
+  ]
+ },
+ {
+  "step": "0002",
+  "commands": [
+   [
+    "key",
+    "J",
+    0.13
+   ],
+   [
+    "wait",
+    0.6
+   ],
+   [
+    "walk",
+    0,
+    1.65
+   ],
+   [
+    "point",
+    0,
+    7
+   ],
+   [
+    "pan"
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0003",
+  "commands": [
+   [
+    "walk",
+    -7,
+    1.48
+   ],
+   [
+    "point",
+    -8,
+    11
+   ],
+   [
+    "wait",
+    0.2
+   ],
+   [
+    "key",
+    "E",
+    0.1
+   ],
+   [
+    "wait",
+    1
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0004",
+  "commands": [
+   [
+    "walk",
+    -12,
+    0.49
+   ],
+   [
+    "point",
+    -9,
+    9
+   ],
+   [
+    "wait",
+    0.3
+   ],
+   [
+    "key",
+    "E",
+    0.09
+   ],
+   [
+    "wait",
+    1
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0005",
+  "commands": [
+   [
+    "walk",
+    -10,
+    0.47
+   ],
+   [
+    "point",
+    -12,
+    12
+   ],
+   [
+    "wait",
+    0.25
+   ],
+   [
+    "key",
+    "E",
+    0.09
+   ],
+   [
+    "wait",
+    1.1
+   ],
+   [
+    "walk",
+    -10,
+    0.72
+   ],
+   [
+    "point",
+    -10,
+    16
+   ],
+   [
+    "pan"
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0006",
+  "commands": [
+   [
+    "walk",
+    163,
+    1.78
+   ],
+   [
+    "point",
+    182,
+    24
+   ],
+   [
+    "scan",
+    -28,
+    50,
+    6,
+    [
+     12,
+     20,
+     32,
+     40
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    174,
+    18
+   ]
+  ],
+  "visible": [
+   {}
+  ]
+ },
+ {
+  "step": "0007",
+  "commands": [
+   [
+    "walk",
+    153,
+    0.55
+   ],
+   [
+    "point",
+    144,
+    37
+   ],
+   [
+    "scan",
+    -56,
+    52,
+    5,
+    [
+     26,
+     35,
+     42,
+     50,
+     58
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    145,
+    40
+   ]
+  ],
+  "visible": [
+   {}
+  ]
+ },
+ {
+  "step": "0008",
+  "commands": [
+   [
+    "walk",
+    158,
+    0.25
+   ],
+   [
+    "point",
+    167,
+    38
+   ],
+   [
+    "scan",
+    -58,
+    49,
+    4,
+    [
+     26,
+     32,
+     38,
+     45,
+     52,
+     58
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    165,
+    41
+   ]
+  ],
+  "visible": [
+   {}
+  ]
+ },
+ {
+  "step": "0009",
+  "commands": [
+   [
+    "point",
+    69,
+    7
+   ],
+   [
+    "walk",
+    74,
+    0.89
+   ],
+   [
+    "point",
+    82,
+    7
+   ],
+   [
+    "pan"
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0010",
+  "commands": [
+   [
+    "walk",
+    264,
+    1.48
+   ],
+   [
+    "point",
+    269,
+    21
+   ],
+   [
+    "scan",
+    -54,
+    50,
+    5,
+    [
+     17,
+     22,
+     29,
+     36,
+     44
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    265,
+    19
+   ]
+  ],
+  "visible": [
+   {}
+  ]
+ },
+ {
+  "step": "0011",
+  "commands": [
+   [
+    "walk",
+    256,
+    0.63
+   ],
+   [
+    "point",
+    259,
+    27
+   ],
+   [
+    "scan",
+    -62,
+    46,
+    4,
+    [
+     15,
+     24,
+     31,
+     39,
+     47,
+     54
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    258,
+    33
+   ]
+  ],
+  "visible": [
+   {}
+  ]
+ },
+ {
+  "step": "0012",
+  "commands": [
+   [
+    "walk",
+    347,
+    0.98
+   ],
+   [
+    "point",
+    343,
+    11
+   ],
+   [
+    "wait",
+    0.4
+   ],
+   [
+    "pan"
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0013",
+  "commands": [
+   [
+    "point",
+    310,
+    8
+   ],
+   [
+    "walk",
+    293,
+    0.55
+   ],
+   [
+    "point",
+    259,
+    8
+   ],
+   [
+    "wait",
+    0.18
+   ],
+   [
+    "key",
+    "E",
+    0.08
+   ],
+   [
+    "wait",
+    1.1
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0014",
+  "commands": [
+   [
+    "walk",
+    265,
+    1.63
+   ],
+   [
+    "point",
+    273,
+    8
+   ],
+   [
+    "wait",
+    0.85
+   ],
+   [
+    "key",
+    "E",
+    0.1
+   ],
+   [
+    "wait",
+    0.92
+   ],
+   [
+    "pan"
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0015",
+  "commands": [
+   [
+    "walk",
+    288,
+    0.83
+   ],
+   [
+    "point",
+    290,
+    12
+   ],
+   [
+    "wait",
+    0.4
+   ],
+   [
+    "key",
+    "E",
+    0.08
+   ],
+   [
+    "wait",
+    1
+   ],
+   [
+    "point",
+    286,
+    7
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0016",
+  "commands": [
+   [
+    "walk",
+    285,
+    1.08
+   ],
+   [
+    "point",
+    286,
+    19
+   ],
+   [
+    "pan"
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0017",
+  "commands": [
+   [
+    "walk",
+    246,
+    1.16
+   ],
+   [
+    "point",
+    195,
+    11
+   ],
+   [
+    "wait",
+    0.57
+   ],
+   [
+    "key",
+    "E",
+    0.1
+   ],
+   [
+    "wait",
+    1.1
+   ],
+   [
+    "pan"
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0018",
+  "commands": [
+   [
+    "walk",
+    43,
+    0.85
+   ],
+   [
+    "point",
+    155,
+    7
+   ],
+   [
+    "wait",
+    0.35
+   ],
+   [
+    "pan"
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0019",
+  "commands": [
+   [
+    "walk",
+    177,
+    0.77
+   ],
+   [
+    "point",
+    179,
+    8
+   ],
+   [
+    "wait",
+    0.3
+   ],
+   [
+    "key",
+    "E",
+    0.1
+   ],
+   [
+    "wait",
+    1.2
+   ],
+   [
+    "walk",
+    178,
+    0.6
+   ],
+   [
+    "point",
+    180,
+    12
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0020",
+  "commands": [
+   [
+    "point",
+    237,
+    8
+   ],
+   [
+    "pan"
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0021",
+  "commands": [
+   [
+    "point",
+    145,
+    22
+   ],
+   [
+    "wait",
+    0.7
+   ],
+   [
+    "view",
+    "glint"
+   ],
+   [
+    "scan",
+    -85,
+    85,
+    5,
+    [
+     14,
+     23,
+     32,
+     40,
+     51
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    131,
+    23
+   ]
+  ],
+  "visible": [
+   {}
+  ]
+ },
+ {
+  "step": "0022",
+  "commands": [
+   [
+    "walk",
+    163,
+    0.42
+   ],
+   [
+    "point",
+    168,
+    31
+   ],
+   [
+    "scan",
+    -63,
+    59,
+    5,
+    [
+     17,
+     23,
+     30,
+     39,
+     47,
+     56
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    165,
+    28
+   ]
+  ],
+  "visible": [
+   {}
+  ]
+ },
+ {
+  "step": "0023",
+  "commands": [
+   [
+    "point",
+    266,
+    13
+   ],
+   [
+    "wait",
+    0.65
+   ],
+   [
+    "pan"
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0024",
+  "commands": [
+   [
+    "point",
+    99,
+    13
+   ],
+   [
+    "wait",
+    0.62
+   ],
+   [
+    "walk",
+    87,
+    1.05
+   ],
+   [
+    "point",
+    103,
+    24
+   ],
+   [
+    "wait",
+    0.53
+   ],
+   [
+    "scan",
+    -68,
+    66,
+    6,
+    [
+     15,
+     22,
+     30,
+     37,
+     46
+    ],
+    "collect"
+   ],
+   [
+    "point",
+    113,
+    24
+   ]
+  ],
+  "visible": [
+   {}
+  ]
+ },
+ {
+  "step": "0025",
+  "commands": [
+   [
+    "point",
+    -21,
+    13
+   ],
+   [
+    "walk",
+    -16,
+    1.5
+   ],
+   [
+    "point",
+    -57,
+    12
+   ],
+   [
+    "wait",
+    0.67
+   ],
+   [
+    "view",
+    "door"
+   ],
+   [
+    "pan"
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0026",
+  "commands": [
+   [
+    "point",
+    -158,
+    11
+   ],
+   [
+    "wait",
+    0.7
+   ],
+   [
+    "walk",
+    -157,
+    1.21
+   ],
+   [
+    "point",
+    -160,
+    14
+   ],
+   [
+    "wait",
+    0.44
+   ],
+   [
+    "key",
+    "E",
+    0.1
+   ],
+   [
+    "wait",
+    1.05
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0027",
+  "commands": [
+   [
+    "walk",
+    22,
+    0.69
+   ],
+   [
+    "point",
+    -65,
+    8
+   ],
+   [
+    "wait",
+    0.4
+   ],
+   [
+    "pan"
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0028",
+  "commands": [
+   [
+    "walk",
+    -89,
+    0.89
+   ],
+   [
+    "point",
+    -118,
+    12
+   ],
+   [
+    "wait",
+    0.56
+   ],
+   [
+    "pan"
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0029",
+  "commands": [
+   [
+    "walk",
+    81,
+    0.72
+   ],
+   [
+    "point",
+    -35,
+    11
+   ],
+   [
+    "wait",
+    0.68
+   ],
+   [
+    "view",
+    "hall"
+   ],
+   [
+    "walk",
+    -43,
+    1.19
+   ],
+   [
+    "point",
+    -38,
+    9
+   ],
+   [
+    "wait",
+    0.35
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0030",
+  "commands": [
+   [
+    "point",
+    -133,
+    11
+   ],
+   [
+    "wait",
+    0.65
+   ],
+   [
+    "view",
+    "facing"
+   ],
+   [
+    "walk",
+    -132,
+    1.32
+   ],
+   [
+    "point",
+    -125,
+    9
+   ],
+   [
+    "wait",
+    0.63
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0031",
+  "commands": [
+   [
+    "walk",
+    61,
+    0.81
+   ],
+   [
+    "point",
+    130,
+    11
+   ],
+   [
+    "wait",
+    0.51
+   ],
+   [
+    "pan"
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0032",
+  "commands": [
+   [
+    "walk",
+    214,
+    0.96
+   ],
+   [
+    "point",
+    218,
+    10
+   ],
+   [
+    "wait",
+    0.58
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0033",
+  "commands": [
+   [
+    "walk",
+    119,
+    0.45
+   ],
+   [
+    "walk",
+    219,
+    1.1
+   ],
+   [
+    "point",
+    232,
+    11
+   ],
+   [
+    "wait",
+    0.5
+   ]
+  ],
+  "visible": []
+ },
+ {
+  "step": "0034",
+  "commands": [
+   [
+    "key",
+    "J",
+    0.12
+   ],
+   [
+    "wait",
+    0.72
+   ],
+   [
+    "press",
+    "Evidence"
+   ],
+   [
+    "wait",
+    0.4
+   ],
+   [
+    "view",
+    "empty"
+   ],
+   [
+    "press",
+    "Case Overview"
+   ],
+   [
+    "wait",
+    0.4
+   ],
+   [
+    "press",
+    "Question"
+   ],
+   [
+    "wait",
+    0.4
+   ],
+   [
+    "text"
+   ]
+  ],
+  "visible": [
+   true,
+   true,
+   true,
+   [
+    "CASE N213-PNHWS-A",
+    "BEGINNER",
+    "THE FORGED SAFETY CHECK · WALTER PEMBERTON",
+    "New case  ·  Box office wing",
+    "Victim",
+    "Walter Pemberton",
+    "duty manager",
+    "Greywick Picture House, 11 January 1999. At 21:55 the night staff found Walter Pemberton, duty manager, dead in the Manager’s office. Walter Pemberton refused to sign a safety check on the projector that had never been carried out. Walter was last reliably seen by Hannah Dawson at 21:02.",
+    "The licensing file named Edward Price, whose signature is on the inspection sheet.",
+    "From the opening file: Time of discovery: 21:55. Time of the attack is on record: 21:32–21:42 (the victim’s call was cut off). The attack happened where the body was found: the Manager’s office. The building was locked for the night with 6 people inside (attendance list at the Box office).",
+    "Open Question",
+    "Who among the 6 people inside the Greywick Picture House was with Walter at the decisive moment?",
+    "The licensing authority found the same inspection signed twice in two different hands.",
+    "TO ESTABLISH",
+    "○ Who did it   ·   ○ With what",
+    "CURRENT LEAD",
+    "→ Start where the body was found, in the Manager’s office, and with the attendance list at the Box office.",
+    "Field Guide lists the public rooms and the route back to the exit. Review collected records in Evidence. Prepare traces in Laboratory. Attach your findings in Final Report, then submit at the building exit.",
+    "Hints",
+    "Question",
+    "Location",
+    "Comparison",
+    "Start where the body was found, in the Manager’s office, and with the attendance list at the Box office.",
+    "Case Overview",
+    "People",
+    "Evidence",
+    "Timeline",
+    "Connections",
+    "Statements",
+    "Laboratory",
+    "Final Report",
+    "Field Guide"
+   ]
+  ]
+ },
+ {
+  "step": "0035",
+  "commands": [
+   [
+    "press",
+    "Location"
+   ],
+   [
+    "wait",
+    0.48
+   ],
+   [
+    "text"
+   ],
+   [
+    "view",
+    "location"
+   ],
+   [
+    "press",
+    "People"
+   ],
+   [
+    "wait",
+    0.35
+   ],
+   [
+    "view",
+    "people"
+   ]
+  ],
+  "visible": [
+   true,
+   [
+    "CASE N213-PNHWS-A",
+    "BEGINNER",
+    "THE FORGED SAFETY CHECK · WALTER PEMBERTON",
+    "New case  ·  Box office wing",
+    "Victim",
+    "Walter Pemberton",
+    "duty manager",
+    "Greywick Picture House, 11 January 1999. At 21:55 the night staff found Walter Pemberton, duty manager, dead in the Manager’s office. Walter Pemberton refused to sign a safety check on the projector that had never been carried out. Walter was last reliably seen by Hannah Dawson at 21:02.",
+    "The licensing file named Edward Price, whose signature is on the inspection sheet.",
+    "From the opening file: Time of discovery: 21:55. Time of the attack is on record: 21:32–21:42 (the victim’s call was cut off). The attack happened where the body was found: the Manager’s office. The building was locked for the night with 6 people inside (attendance list at the Box office).",
+    "Open Question",
+    "Who among the 6 people inside the Greywick Picture House was with Walter at the decisive moment?",
+    "The licensing authority found the same inspection signed twice in two different hands.",
+    "TO ESTABLISH",
+    "○ Who did it   ·   ○ With what",
+    "CURRENT LEAD",
+    "→ Start where the body was found, in the Manager’s office, and with the attendance list at the Box office.",
+    "Field Guide lists the public rooms and the route back to the exit. Review collected records in Evidence. Prepare traces in Laboratory. Attach your findings in Final Report, then submit at the building exit.",
+    "Hints",
+    "Question",
+    "Location",
+    "Comparison",
+    "Start where the body was found, in the Manager’s office, and with the attendance list at the Box office.",
+    "Case Overview",
+    "People",
+    "Evidence",
+    "Timeline",
+    "Connections",
+    "Statements",
+    "Laboratory",
+    "Final Report",
+    "Field Guide"
+   ],
+   true
+  ]
+ },
+ {
+  "step": "0036",
+  "commands": [
+   [
+    "press",
+    "Timeline"
+   ],
+   [
+    "wait",
+    0.3
+   ],
+   [
+    "view",
+    "timeline"
+   ],
+   [
+    "press",
+    "Final Report"
+   ],
+   [
+    "wait",
+    0.43
+   ],
+   [
+    "view",
+    "report"
+   ],
+   [
+    "end"
+   ]
+  ],
+  "visible": []
+ }
+]

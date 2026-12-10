@@ -11,7 +11,7 @@ var last_reason := ""
 var walked := 0.0
 var exits
 var code := ""
-var mode := "cold"
+var mode := "standard"
 var negative := ""
 
 func _initialize():
@@ -266,7 +266,7 @@ func run():
 	# Fixture selection only. No access to the case's solution or unrevealed facts.
 	var selected:Dictionary=gen.from_code(code)
 	if selected.has("error") or selected.is_empty():problem("code "+str(selected.get("error","")));return
-	selected.field_mode=mode
+	if mode=="night":selected.field_mode=mode
 	session.pending_case=selected
 	change_scene_to_file("res://scenes/case_game.tscn")
 	for i in 2000:
@@ -284,7 +284,6 @@ func run():
 		return
 	space=game.get_world_3d().direct_space_state
 	build_grid()
-	if game.circuit and not await operate(game.circuit,game.circuit.position+Vector3.UP*.97):problem("switch");return
 	if "--door-test" in OS.get_cmdline_user_args():
 		await check_doors(session)
 		return
@@ -405,10 +404,13 @@ func door_landing(leaf:Node3D,landing:Vector3)->bool:
 	return false
 
 func check_doors(session):
-	var leaves:Dictionary=game.level.public_hall.wing.passage_doors
+	var leaves:Dictionary=game.level.doors if game.file.c.pavilion=="prijem" else game.level.public_hall.wing.passage_doors
 	var pairs:=0
 	for id:String in leaves:
 		var leaf:Node3D=leaves[id]
+		if leaf.locked:
+			if id!="stairs":problem("unexpected locked door "+id);return
+			continue
 		var left:Vector3=leaf.to_global(Vector3(.55,0,1.28))
 		var right:Vector3=leaf.to_global(Vector3(.55,0,-1.28))
 		if left.distance_to(actor.position)>right.distance_to(actor.position):

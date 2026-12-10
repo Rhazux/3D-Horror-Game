@@ -258,7 +258,10 @@ func lancet(bay: Node3D, stone: Material) -> void:
 	# Positive local Z faces the nave on both walls. The reveal ends at the
 	# same two faces as the wall. Only the sill projects into the room.
 	var lead := Mats.dark_metal()
-	var glass := Mats.glass()
+	# Both arches share one weather source. Build the visible pane and
+	# its wet exterior from the same outline, including the pointed heads.
+	var panes := SurfaceTool.new()
+	panes.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var half_opening := .645
 	var crown := 2.64
 	var spring := 2.15
@@ -285,12 +288,35 @@ func lancet(bay: Node3D, stone: Material) -> void:
 		window_section(bay,spandrel,.10,.20,stone)
 		var pane := PackedVector2Array([Vector2(left,sill),Vector2(right,sill)])
 		for j in range(arc.size()-1,-1,-1):pane.append(arc[j])
-		window_section(bay,pane,-.034,.008,glass)
+		# A lead came grips the glass edges in the stone rebate.
+		for i in pane.size():
+			var a := pane[i]
+			var b := pane[(i+1)%pane.size()]
+			beam(bay, Vector3(a.x,a.y,-.036),Vector3(b.x,b.y,-.036),.022,.025,lead)
+		var indices := Geometry2D.triangulate_polygon(pane)
+		indices.reverse()
+		for index in indices:
+			var point := pane[index]
+			panes.set_normal(Vector3.BACK)
+			panes.set_uv(Vector2(point.x + half_opening, crown - point.y) / Vector2(2.0 * half_opening, crown))
+			# The glass extends into the groove behind the came.
+			var rebate := Vector2(signf(point.x-centre)*.004, -.004 if point.y == sill else .004)
+			panes.add_vertex(Vector3(point.x + rebate.x, point.y + rebate.y, 0))
 		# The lead is attached to the glazing, below the springing line.
 		for j in 5:
 			var y := .12+j*.405
 			beam(bay,Vector3(left,y,-.031),Vector3(right,y+.39,-.031),.012,.008,lead)
 			beam(bay,Vector3(right,y,-.031),Vector3(left,y+.39,-.031),.012,.008,lead)
+
+	var glazing := MeshInstance3D.new()
+	glazing.name = "LancetGlass"
+	glazing.mesh = panes.commit()
+	glazing.material_override = Mats.glass()
+	glazing.position.z = -.038
+	glazing.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	glazing.set_meta("weather_pane", true)
+	bay.add_child(glazing)
+
 
 func sorting_floor() -> void:
 	var steel := Finish.surface("rusty_painted_metal",2.65,Color("#a9aea0"),.30)

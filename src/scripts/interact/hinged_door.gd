@@ -158,6 +158,17 @@ func _stop_motion() -> void:
 		_motion.queue_free()
 	_motion=null
 
+func restore_closed() -> void:
+	_stop_motion()
+	if _tween:
+		_tween.kill()
+	is_open = false
+	_busy = false
+	swing = 0.0
+	_pivot.rotation.y = 0.0
+	_set_axis(0.0)
+
+
 func restore_open(angle := 0.0) -> void:
 	_stop_motion()
 	if _tween:

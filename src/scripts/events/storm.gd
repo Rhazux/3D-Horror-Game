@@ -4,17 +4,14 @@ extends Node
 ##
 ## Windows are found from their glass panes: a pane counts as a window when one side
 ## of it is inside the building and the other is outside. Outside each window it
-## rains (particles) and water runs down the glass (shader). Lightning is a brief
-## directional light with shadows, so it only enters where a window lets it in and
-## respects frames, walls and furniture; the ambient fill of the building is never
-## raised. The flash is a short spot light just outside the windows near the player,
-## casting shadows, so it enters only through the glass and is cut by frames, blinds
-## and furniture. Thunder follows after a delay that matches the distance of the strike.
+## rains and water runs down the glass. Spotlights outside the nearest windows
+## cast the shadows of frames and blinds. Thunder follows after the flash.
 
 const GLASS_SHADER := preload("res://assets/shaders/rain_glass.gdshader")
 
 var level: HospitalLevel
 var windows: Array[Dictionary] = []      # {centre, outward, width, height, basis}
+var _wet_glass := ShaderMaterial.new()
 var _bolts: Array[SpotLight3D] = []
 var _rng := RandomNumberGenerator.new()
 var _next := 0.0
@@ -27,6 +24,7 @@ static var parts := {"rain": true, "glass": true, "bolt": true}   # diagnostics
 func setup(l: HospitalLevel) -> void:
 	level = l
 	_rng.randomize()
+	_wet_glass.shader = GLASS_SHADER
 	_find_windows()
 	for w: Dictionary in windows:
 		if parts.rain: _rain_outside(w)
@@ -73,13 +71,19 @@ func _find_windows() -> void:
 		var in_leaf := false
 		var up: Node = mi.get_parent()
 		while up != null and up != level:
-			if up is HingedDoor:
+			if up is HingedDoor or up.has_meta("door_glazing"):
 				in_leaf = true
 				break
 			up = up.get_parent()
 		if in_leaf:
 			continue                          # a vision panel in a door leaf is not a window
 		var box: AABB = mi.global_transform * mi.get_aabb()
+		if mi.has_meta("weather_pane"):
+			var outside := -mi.global_basis.z.normalized()
+			windows.append({"centre": box.get_center(), "outward": outside, "width": mi.get_aabb().size.x,
+				"height": box.size.y, "bottom": box.position.y, "basis": mi.global_basis,
+				"glazing": mi.mesh, "pane_transform": mi.global_transform})
+			continue
 		var s := box.size
 		var thin := 0 if s.x < s.z else 2
 		if minf(s.x, s.z) > 0.25 or maxf(s.x, s.z) < 0.4 or s.y < 0.4:
@@ -134,23 +138,26 @@ func _rain_outside(w: Dictionary) -> void:
 	p.interpolate = true
 	level.add_child(p)
 	var c: Vector3 = w.centre
+	p.global_basis = w.basis
 	p.global_position = c + (w.outward as Vector3) * 1.1 + Vector3.UP * (float(w.height) * 0.5 + 1.6)
 
 
 func _glass_rain(w: Dictionary) -> void:
 	var sheet := MeshInstance3D.new()
-	var q := QuadMesh.new()
-	q.size = Vector2(float(w.width) - 0.06, float(w.height) - 0.06)
-	sheet.mesh = q
-	var m := ShaderMaterial.new()
-	m.shader = GLASS_SHADER
-	sheet.material_override = m
+	if w.has("glazing"):
+		sheet.mesh = w.glazing
+	else:
+		var q := QuadMesh.new()
+		q.size = Vector2(float(w.width) - 0.06, float(w.height) - 0.06)
+		sheet.mesh = q
+	sheet.material_override = _wet_glass
 	sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sheet.visibility_range_end = 18.0
 	sheet.visibility_range_end_margin = 2.0
 	level.add_child(sheet)
 	# just outside the pane, facing into the room
-	sheet.global_transform = Transform3D(Basis.looking_at(w.outward as Vector3, Vector3.UP), (w.centre as Vector3) + (w.outward as Vector3) * 0.03)
+	sheet.global_transform = w.get("pane_transform", Transform3D(w.basis, w.centre))
+	sheet.global_position += (w.outward as Vector3) * (0.004 if w.has("glazing") else 0.03)
 
 
 func _process(delta: float) -> void:

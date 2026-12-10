@@ -43,6 +43,7 @@ var played := []                    # [time, kind] for tests and tuning
 var bus := "Ambient"
 
 const KINDS := {
+	"echo": {"strong": true}, # The story chooses its own sound and caption.
 	"pipes": {"clips": ["pipe_knock_1", "pipe_knock_2", "pipe_knock_3", "distant_metal"], "strong": false, "caption": "Pipes knock inside the wall."},
 	"creak": {"clips": ["creak_1", "creak_2", "creak_3", "lamp_creak"], "strong": false, "caption": "The old structure creaks."},
 	"light": {"clips": ["light_crackle_1", "light_crackle_2", "light_pop"], "strong": false, "caption": "A failing tube crackles."},

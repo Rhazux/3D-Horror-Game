@@ -100,6 +100,13 @@ func _ready() -> void:
 		for dn: String in file.opened_doors:
 			if level.doors.has(dn):
 				level.doors[dn].locked = false
+		# The pair at Ward B starts open on a new visit. A saved list of
+		# open doors is authoritative, including when both leaves were closed.
+		if save.has("door_open"):
+			for dn: String in level.doors:
+				var leaf: HingedDoor = level.doors[dn]
+				if leaf.is_open and not file.door_open.has(dn):
+					leaf.restore_closed()
 		for dn: String in file.door_open:
 			if level.doors.has(dn) and not level.doors[dn].locked:
 				var ang: Variant = file.door_open[dn]

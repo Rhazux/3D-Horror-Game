@@ -70,10 +70,22 @@ func _save() -> void:
 
 func _colliders(root: Node) -> int:
 	var n := 0
-	for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
-		if mi.mesh == null or not mi.is_visible_in_tree(): continue
-		if mi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY: continue
-		var shape := mi.mesh.create_trimesh_shape()
+	var surfaces: Array[Node] = root.find_children("*", "MeshInstance3D", true, false)
+	surfaces.append_array(root.find_children("*", "CSGShape3D", true, false))
+	for mi: GeometryInstance3D in surfaces:
+		if mi.material_override is ShaderMaterial and mi.material_override.shader == StormWindows.GLASS_SHADER: continue
+		if not mi.is_visible_in_tree() or mi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:
+			continue
+		var geometry: Mesh
+		if mi is CSGShape3D:
+			if not mi.is_root_shape(): continue
+			var baked: Array = mi.get_meshes()
+			if baked.size() < 2: continue
+			geometry = baked[1]
+		else:
+			geometry = mi.mesh
+		if geometry == null: continue
+		var shape := geometry.create_trimesh_shape()
 		if shape == null: continue
 		shape.backface_collision = true
 		var sb := StaticBody3D.new()

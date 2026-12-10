@@ -62,6 +62,9 @@ func _ready() -> void:
 		print("MAP %d %s  lights %s  windows %d  props left %d  kinds %s  echoes %s" % [map, c.code, d.light_states(), d.storm.windows.size(), d._props.size(), kinds.keys(), d._echoes_done.keys()])
 		if d.light_states().dark_rooms > 0: errors.append("map %d: a room without any working light" % map)
 		if d.storm.windows.is_empty(): errors.append("map %d: no windows for the storm" % map)
+		if c.pavilion == "hudba":
+			var arches := d.storm.windows.filter(func(win): return win.has("glazing"))
+			if arches.size() != 10: errors.append("chapel: expected 10 paired lancets, got %d" % arches.size())
 		d.storm.strike(1.0)
 		await get_tree().create_timer(0.08).timeout
 		await _shot("map%d_lightning" % map)

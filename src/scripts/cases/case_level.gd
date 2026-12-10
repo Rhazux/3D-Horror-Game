@@ -297,6 +297,7 @@ func _case_doors() -> void:
 	var tan := Vector3(-to_r.z, 0, to_r.x)
 	var leaf := Props.spawn(self, "door_leaf_wide", back - tan * 0.65, rad_to_deg(atan2(-tan.z, tan.x)), false)
 	leaf.name = "VchodZvenku"
+	leaf.set_meta("door_glazing", true)
 	if public_hall:
 		# the leaf sits in the wall line of the street opening, its inner face towards the hall
 		var hx: Vector3 = public_hall.global_basis.x.normalized()

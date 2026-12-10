@@ -36,6 +36,8 @@ func area() -> float:
 	for r: Array in ROOMS[address]:sum += float(r[1][2])*float(r[1][3])
 	return sum
 
+var joinery=preload("res://scripts/cases/premise_detail.gd").new()
+
 func build(id: String, wall_mat: Material) -> void:
 	address = id
 	wall = wall_mat
@@ -46,7 +48,8 @@ func build(id: String, wall_mat: Material) -> void:
 		var r := Rect2(a[0],a[1],a[2],a[3])
 		var mid := r.get_center()
 		Geo.solid_box(self,Vector3(r.size.x,.14,r.size.y),Vector3(mid.x,-.07,mid.y),flooring)
-		Geo.box(self,Vector3(r.size.x,.16,r.size.y),Vector3(mid.x,3.54,mid.y),Finish.surface("plastered_wall_02",2.4,Color("#d3ccbd")))
+		Geo.box(self,Vector3(r.size.x,.16,r.size.y),Vector3(mid.x,3.54,mid.y),joinery.ceiling(id))
+		joinery.overhead(self,r,3.46,id,ROOMS[id][index][2])
 		for axis in [0,1]:
 			for far in [false,true]:
 				var span := r.size.x if axis==0 else r.size.y
@@ -151,6 +154,7 @@ func fit_door(frame: Node3D, opening: float, top: float, key: String, infill: Ma
 		"provoz":paint=Finish.surface("oak_wood_planks",1.55,Color("#795849"))
 		_:paint=Mats.metal_green()
 	Props.remap_materials(leaf,{"metal_cream":paint})
+	joinery.door(leaf,address)
 	passage_doors[key]=leaf
 
 func segment(axis: int, line: float, a: float, b: float, bottom: float, top: float, far: bool) -> void:
@@ -284,16 +288,12 @@ func dress(index: int, rect: Rect2, use: String) -> void:
 					Geo.box(rail,Vector3(.21,.024,.038),Vector3(xh+side*.09,1.69,.13),timber,Vector3(0,0,-side*18))
 				if use=="coat":
 					Geo.label(rail,str(21+i),Vector3(xh,1.84,.041),Vector3.ZERO,24,.0008)
-				if i in [0,3]:
-					var fabric := Mats.fabric_double(Color("#584757") if use=="robes" else Color("#4b5553"))
-					for fold in 7:
-						var edge := absf(fold-3.0)/3.0
-						var height := 1.01-.18*edge if use=="robes" else .70-.10*edge
-						var panel := Geo.cyl(rail,.044,height,Vector3(xh+(fold-3)*.043,1.68-height*.5-edge*.04,.136+.025*cos(fold*PI)),fabric,Vector3(0,0,(fold-3)*1.5),8,.058)
-						panel.scale.z=.64
+				if i in [0,2,3,4]:
+					var cloth:Material=[Mats.fabric_double(Color("#434f50")),Mats.fabric_double(Color("#413632")),joinery.oxblood,joinery.baize,joinery.walnut][i]
+					preload("res://scripts/cases/period_stations.gd").new().habit(rail,Vector3(xh,1.676,.13),.374,1.23 if use=="robes" else .86+.097*(i%3),cloth,use=="robes")
 			if use=="coat":
 				Props.spawn(self,"desk",Vector3(rect.end.x-.85,0,centre.y),-90)
-				preload("res://scripts/cases/period_stations.gd").new().install(self,Vector3(centre.x,0,rect.end.y-.56),180,"bench",hash(use))
+				# A single collision-checked bench is installed by the wing planner.
 				# Claim checks are fastened to the rail, not loose pickups.
 				for i in [0,2,3]:
 					var tag:=Vector3((i-2)*.44,1.777,.163)

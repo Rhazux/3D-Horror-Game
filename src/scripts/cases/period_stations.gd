@@ -3,17 +3,17 @@ extends RefCounted
 const Finish = preload("res://scripts/cases/address_finishes.gd")
 const Fit = preload("res://scripts/cases/pavilion_fittings.gd")
 const WING = {
-	"porch":["hymns","votive"], "font":["votive","linen"], "choir":["harmonium","hymns"],
-	"register":["parish","hymns"], "entry":["hymns","votive"], "robes":["linen","parish"],
-	"counter":["mail","roller"], "pigeon":["mail","sacks"], "claims":["wrap","mail"],
-	"cage":["cage","wrap"], "pallet":["roller","sacks"], "lockers":["sacks","bench"],
-	"foyer":["poster","tickets"], "coat":["bench","poster"], "ticket":["tickets","poster"],
-	"lounge":["poster","bench"], "cans":["films","films"], "rewind":["films","splicer"], "ushers":["tickets","films"]
+	"porch":["hymns","votive"], "font":["votive","linen"], "choir":["harmonium","hymns","score"],
+	"register":["parish","hymns"], "entry":["hymns","votive"], "robes":["vestments","linen","parish"],
+	"counter":["weighing","mail","roller"], "pigeon":["mail","sacks"], "claims":["weighing","mail","wrap"],
+	"cage":["cage","wrap"], "pallet":["freight","roller","sacks"], "lockers":["sacks","bench"],
+	"foyer":["poster","tickets"], "coat":["cloakroom","bench","poster"], "ticket":["tickets","poster"],
+	"lounge":["poster","bench"], "cans":["films","films"], "rewind":["splicer","films","rectifier"], "ushers":["tickets","films"]
 }
 const SERVICE = {
-	"hudba":{"V":["hymns","votive"],"R":["linen","parish"],"S":["harmonium","hymns"],"O":["votive","hymns"],"L":["linen","votive"],"A":["parish","parish"],"T":["harmonium","hymns"],"X":["votive","hymns"]},
-	"provoz":{"V":["poster","bench"],"R":["tickets","poster"],"S":["projector","films","splicer"],"O":["poster","tickets"],"L":["splicer","films"],"A":["films","films"],"T":["splicer","films"],"X":["poster","bench"]},
-	"zasobovani":{"V":["bench","sacks"],"R":["roller","mail"],"S":["mail","wrap"],"O":["mail","roller","sacks"],"L":["cage","mail"],"A":["mail","wrap"],"T":["wrap","cage"],"X":["roller","sacks","cage"]},
+	"hudba":{"V":["hymns","votive"],"R":["vestments","linen","parish","votive"],"S":["harmonium","score","hymns","score"],"O":["votive","hymns"],"L":["vestments","linen","votive","parish"],"A":["parish","parish"],"T":["score","harmonium","hymns"],"X":["votive","hymns"]},
+	"provoz":{"V":["poster","bench"],"R":["tickets","poster"],"S":["projector","splicer","rectifier","films","projector"],"O":["poster","tickets"],"L":["splicer","films"],"A":["films","films"],"T":["rectifier","splicer","films","rectifier"],"X":["poster","bench"]},
+	"zasobovani":{"V":["bench","sacks"],"R":["roller","mail"],"S":["dispatch","mail","weighing","wrap"],"O":["mail","roller","sacks","weighing"],"L":["cage","mail"],"A":["mail","wrap"],"T":["controls","wrap","cage"],"X":["freight","roller","sacks","cage","freight"]},
 	"prijem":{"V":["records"],"S":["medical"],"O":["medical"],"X":["medical"],"A":["records"],"T":["medical"]}
 }
 var timber := Finish.surface("oak_wood_planks",1.32,Color("#936847"))
@@ -35,6 +35,12 @@ func install(parent: Node3D, at: Vector3, yaw: float, style: String, seed_value:
 	n.set_meta("station",style)
 	var h := 1.95
 	match style:
+		"cloakroom","vestments":rail_store(n,style=="vestments");h=2.11
+		"score":score(n);h=1.42
+		"freight":freight(n);h=1.025
+		"controls","rectifier":technical(n,style=="controls");h=1.89
+		"weighing":weighing(n);h=1.61
+		"dispatch":dispatch_board(n)
 		"projector": projector(n)
 		"splicer": splicer(n); h = 1.19
 		"films","mail","parish","records","hymns":
@@ -178,8 +184,13 @@ func storage(n: Node3D, kind: String) -> void:
 			elif kind in ["mail","records"]:
 				if j<3:Geo.box(n,Vector3(.016,.321,.49),slot+Vector3(.177,.1605,-.01),boards)
 				if kind=="records":
-					var pull:=.077 if j==1 and row==3 else 0.0
-					Geo.box(n,Vector3(.326,.297,.462),slot+Vector3(0,.155,pull),enamel)
+					var pull:=.108 if j==1 and row==3 else 0.0
+					if pull>0:
+						Geo.box(n,Vector3(.326,.019,.457),slot+Vector3(0,.011,pull),enamel)
+						Geo.box(n,Vector3(.326,.235,.018),slot+Vector3(0,.125,pull+.221),enamel)
+						for s in [-1,1]:Geo.box(n,Vector3(.012,.206,.443),slot+Vector3(s*.154,.119,pull),tin)
+						for k in 9:Geo.box(n,Vector3(.279,.259+.012*sin(k),.029),slot+Vector3(0,.151,pull-.16+k*.043),old_page if k%3 else canvas,Vector3(4,0,0))
+					else:Geo.box(n,Vector3(.326,.297,.462),slot+Vector3(0,.155,pull),enamel)
 					tag(n,slot+Vector3(0,.205,.234+pull),.157,black)
 					pipe(n,slot+Vector3(-.06,.109,.248+pull),slot+Vector3(.06,.109,.248+pull),.011,tin)
 				else:
@@ -397,7 +408,7 @@ func service(level: Node3D) -> void:
 					var pos:=Vector3(centre.x,0,centre.y)-inward*(depth*.5-.603)+axis.x*span*(float(t)-.5)
 					var half:=Vector2(.814,.424) if absf(inward.z)>.5 else Vector2(.424,.814)
 					var fp:=Rect2(Vector2(pos.x,pos.z)-half,half*2)
-					if not level._free(role,fp) or level._window_hit(role,fp,2.08):continue
+					if not level._free(role,fp) or level._window_hit(role,fp,2.11):continue
 					level._blocked[role].append(fp)
 					if not level._unreachable(role).is_empty():
 						level._blocked[role].pop_back()
@@ -442,3 +453,164 @@ func wing(rooms: Node3D, index: int, rect: Rect2, use: String) -> void:
 				installed=true
 				break
 			if installed:break
+
+# Workshop furniture. The placement planner reserves the footprint and the
+# operating side before anything is built. +Z is the side used by staff.
+func habit(parent:Node3D,at:Vector3,w:float,height:float,cloth:Material,vestment:bool)->void:
+	var n:=Geo.node(parent,at)
+	# A closed pleated cut with shaped shoulders. The hem curls and hangs unevenly.
+	var st:=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rings:Array=[]
+	for k in 12:
+		var t:=k/11.0
+		var ring:=PackedVector3Array()
+		var width:=w*(.28 if k==0 else (.48 if k==1 else .38+.115*t))
+		for j in 40:
+			var a:=TAU*j/40
+			var pleat:=cos(10*a+.35*t)*.019*(.3+t)
+			ring.append(Vector3((width+pleat)*cos(a),-height*t+.018*sin(a*3)*t,.056*sin(a)+pleat*signf(sin(a))+.022*t*t))
+		rings.append(ring)
+	for k in 11:
+		for j in 40:
+			var b:=(j+1)%40
+			for p:Vector3 in [rings[k][j],rings[k+1][j],rings[k+1][b],rings[k][j],rings[k+1][b],rings[k][b]]:
+				st.set_uv(Vector2(p.x/w+.5,-p.y/height))
+				st.add_vertex(p)
+	st.generate_normals()
+	st.index()
+	Geo.mesh(n,st.commit(),cloth,Vector3.ZERO)
+	for side in [-1,1]:
+		pipe(n,Vector3(0,.056,0),Vector3(side*w*.45,-.084,0),.012,timber)
+		pipe(n,Vector3(.012*side,-.18,.079),Vector3(side*w*.214,-.028,.061),.013,old_page if vestment else black)
+	pipe(n,Vector3(0,.054,0),Vector3(0,.115,0),.007,tin)
+	Geo.torus(n,.026,.033,Vector3(0,.135,0),tin,Vector3(0,0,90))
+	if vestment:
+		Geo.box(n,Vector3(.044,height*.77,.008),Vector3(0,-height*.53,.083),brass)
+		Geo.box(n,Vector3(.147,.024,.008),Vector3(0,-height*.29,.087),brass)
+	else:
+		for i in 4:Geo.cyl(n,.012,.018,Vector3(.014,-.22-i*.107,.081),brass,Vector3(90,0,0),10)
+
+func rail_store(n:Node3D,sacred:bool)->void:
+	for s in [-1,1]:
+		Geo.box(n,Vector3(.074,2.046,.54),Vector3(.691*s,1.023,0),timber)
+		Geo.box(n,Vector3(.09,.142,.58),Vector3(.691*s,.071,0),black)
+	Geo.box(n,Vector3(1.316,1.937,.031),Vector3(0,1.034,-.251),timber)
+	Geo.box(n,Vector3(1.50,.062,.57),Vector3(0,2.073,0),timber)
+	Geo.box(n,Vector3(1.35,.053,.54),Vector3(0,.234,0),timber)
+	pipe(n,Vector3(-.68,1.913,.027),Vector3(.68,1.913,.027),.021,brass)
+	for i in 3:
+		var x:float=(i-1)*.414
+		var cloth:Material=[felt,Mats.fabric_double(Color("#405147")),canvas][i]
+		if i!=1 or sacred:habit(n,Vector3(x,1.775,.028),.36,1.30 if sacred else 1.08,cloth,sacred)
+		if not sacred:
+			tag(n,Vector3(x,2.074,.287),.11,brass)
+			Geo.label(n,str(38+i),Vector3(x,2.074,.295),Vector3.ZERO,18,.0014)
+	for i in 3:rounded(n,Vector3(.43,.064,.329),Vector3(-.312,.293+i*.064,.041),canvas if sacred else felt)
+	if not sacred:
+		Geo.cyl(n,.178,.019,Vector3(.344,.27,0),black)
+		Geo.cyl(n,.122,.117,Vector3(.344,.331,0),ink,Vector3.ZERO,24,.137)
+
+func score(n:Node3D)->void:
+	for i in 2:
+		var m:=Geo.node(n,Vector3((i-.5)*.69,0,0),-9 if i else 14)
+		for k in 3:
+			var a:=k*TAU/3
+			pipe(m,Vector3(0,.235,0),Vector3(.22*sin(a),.012,.22*cos(a)),.012,black)
+		pipe(m,Vector3(0,.071,0),Vector3(0,1.17,0),.015,black)
+		Geo.cyl(m,.029,.047,Vector3.UP*.81,brass)
+		var face:=Geo.node(m,Vector3(0,1.245,0))
+		face.rotation_degrees.x=-24
+		Geo.box(face,Vector3(.52,.35,.022),Vector3.ZERO,black)
+		Geo.box(face,Vector3(.524,.023,.079),Vector3(0,-.17,.035),timber)
+		for j in 2:
+			var sheet:=Geo.node(face,Vector3((j-.5)*.209,-.001,.019),0)
+			Geo.box(sheet,Vector3(.208,.315,.005),Vector3.ZERO,old_page)
+			for row in 5:
+				var y:=.096-row*.05
+				for u in 5:Geo.box(sheet,Vector3(.163,.001,.001),Vector3(0,y-u*.004,.003),ink)
+				for v in 5:
+					var x:float=-.067+v*.031
+					var pitch:=y-rng.randi_range(0,4)*.004
+					Geo.box(sheet,Vector3(.006,.004,.001),Vector3(x,pitch,.004),ink)
+					Geo.box(sheet,Vector3(.001,.015,.001),Vector3(x+.003,pitch+.007,.004),ink)
+
+func torn_box(n:Node3D,at:Vector3)->void:
+	var b:=Geo.node(n,at,-4)
+	var card:=Mats.fabric_double(Color("#976943"))
+	for s in [-1,1]:
+		Geo.box(b,Vector3(.46,.313,.009),Vector3(0,.156,s*.171),card)
+		Geo.box(b,Vector3(.009,.313,.339),Vector3(s*.225,.156,0),card)
+		Geo.box(b,Vector3(.17,.009,.337),Vector3(s*.258,.391,0),card,Vector3(0,0,67*s))
+		Geo.box(b,Vector3(.443,.009,.115),Vector3(0,.356,s*.205),card,Vector3(-s*55,0,0))
+	for i in 7:
+		Geo.box(b,Vector3(.042,.275+rng.randf_range(.0,.085),.226),Vector3((i-3)*.05,.168,.01),old_page if i%3 else vellum,Vector3(0,0,3))
+	tag(b,Vector3(.022,.208,.181),.217,old_page)
+
+func freight(n:Node3D)->void:
+	for i in 3:
+		Geo.box(n,Vector3(.091,.107,.612),Vector3((i-1)*.604,.0535,0),timber)
+	for i in 6:
+		Geo.box(n,Vector3(1.445,.029,.086),Vector3(0,.1215,(i-2.5)*.106),timber)
+	var y:=.136
+	for i in 3:
+		var h:=.297 if i!=1 else .271
+		parcel(n,Vector3(-.354,y,.003),Vector3(.634-i*.034,h,.483),rng.randf_range(-4,4))
+		y+=h
+	parcel(n,Vector3(.338,.136,0),Vector3(.643,.33,.537),-2)
+	torn_box(n,Vector3(.337,.466,0))
+	Geo.box(n,Vector3(.021,y-.136,.015),Vector3(-.272,(y+.136)*.5,.257),ink)
+	Geo.box(n,Vector3(.021,.004,.502),Vector3(-.272,y+.003,.009),ink)
+
+func technical(n:Node3D,postal:bool)->void:
+	table(n,timber)
+	Geo.box(n,Vector3(1.425,.922,.048),Vector3(0,1.34,-.289),rail)
+	for x in [-.61,.61]:Geo.box(n,Vector3(.054,1.078,.071),Vector3(x,1.352,-.265),black)
+	for i in 2:
+		var x:=(-.35 if i==0 else .324)
+		Geo.box(n,Vector3(.53,.41,.127),Vector3(x,1.514,-.207),ink)
+		Geo.box(n,Vector3(.48,.358,.029),Vector3(x,1.514,-.131),rail)
+		for j in 3:
+			var pos:=Vector3(x+(j-1)*.145,1.566,-.105)
+			Geo.cyl(n,.061,.032,pos,black,Vector3(90,0,0),24)
+			Geo.cyl(n,.05,.005,pos+Vector3.BACK*.018,old_page,Vector3(90,0,0),24)
+			Geo.box(n,Vector3(.003,.047,.004),pos+Vector3(0,.005,.022),ink,Vector3(0,0,rng.randf_range(-67,67)))
+			Geo.cyl(n,.022,.03,pos+Vector3(0,-.129,0),brass,Vector3(90,0,0),12)
+		cable(n,Vector3(x,1.316,-.193),Vector3(x+.163,1.317,-.218),.278)
+	Geo.label(n,"CONVEYOR   /   ISOLATION" if postal else "RECTIFIER   ·   LAMPHOUSE",Vector3(0,1.754,-.257),Vector3.ZERO,26,.0019,old_page.albedo_color)
+	if not postal:reel(n,Vector3(.39,1.094,.103),.212,.14)
+	else:parcel(n,Vector3(.39,.88,.057),Vector3(.355,.272,.327))
+	Geo.paper(n,Vector3(-.338,.881,.074),-9,"paper_a.png",.221)
+	for k in 3:
+		Geo.cyl(n,.03,.25,Vector3(-.09+k*.067,.911,.07),brass if k==1 else tin,Vector3(90,0,0),12)
+	Geo.box(n,Vector3(.447,.19,.346),Vector3(-.296,.095,.005),rail)
+
+func weighing(n:Node3D)->void:
+	table(n,rail)
+	rounded(n,Vector3(.51,.111,.422),Vector3(-.314,.935,0),ink)
+	Geo.box(n,Vector3(.49,.035,.405),Vector3(-.314,1.009,0),tin)
+	pipe(n,Vector3(-.314,.974,-.227),Vector3(-.314,1.429,-.227),.035,rail)
+	var f:=Geo.node(n,Vector3(-.314,1.413,-.218))
+	Geo.cyl(f,.181,.084,Vector3.ZERO,ink,Vector3(90,0,0),32)
+	Geo.cyl(f,.159,.01,Vector3.BACK*.047,old_page,Vector3(90,0,0),32)
+	for i in 23:
+		var a:=deg_to_rad(-135+i*270.0/22)
+		Geo.box(f,Vector3(.005,.022,.003),Vector3(.134*sin(a),.134*cos(a),.054),black,Vector3(0,0,-rad_to_deg(a)))
+	pipe(f,Vector3.BACK*.057,Vector3(.064,.117,.057),.004,felt)
+	parcel(n,Vector3(-.319,1.027,.033),Vector3(.343,.182,.284),-4)
+	torn_box(n,Vector3(.363,.88,0))
+
+func dispatch_board(n:Node3D)->void:
+	table(n,timber)
+	Geo.box(n,Vector3(1.426,1.076,.053),Vector3(0,1.404,-.277),timber)
+	Geo.box(n,Vector3(1.347,.984,.018),Vector3(0,1.405,-.243),ink)
+	Geo.label(n,"NORTH  QUAY     /     OUTBOUND",Vector3(0,1.801,-.227),Vector3.ZERO,27,.0023,old_page.albedo_color)
+	for i in 5:
+		Geo.box(n,Vector3(1.271,.008,.008),Vector3(0,1.067+.151*i,-.228),tin)
+		if i==4:break
+		var line:String=["EAST PIER       07.10       14","STATION         08.25       22","WHARF           10.50       09","LAKESIDE        12.15       17"][i]
+		Geo.label(n,line,Vector3(0,1.598-i*.151,-.219),Vector3.ZERO,25,.00217,old_page.albedo_color)
+	for i in 3:
+		Geo.paper(n,Vector3(-.365+i*.312,.881,.03),-5+i*6,"paper_b.png",.215)
+	Geo.cyl(n,.051,.123,Vector3(.56,.941,-.094),enamel)
+	for j in 4:Geo.cyl(n,.005,.221,Vector3(.541+j*.012,1.012,-.101),timber,Vector3(0,0,5-j*3),6)

@@ -10,6 +10,10 @@ aliases: [Changelog, Historie verzí]
 Nejnovější nahoře. Podrobná tabulka verzí je i v [docs/06-implementace.md](../../docs/06-implementace.md).
 
 
+## 2026-12-10 · 0.14.2-dev · interiéry a měření
+
+[Stav vývoje](stav-0-14-2.md) zachycuje změny architektury vedlejších prostor, původní audit, opakování technických tras a omezení měření.
+
 ## 2026-12-10 · 0.14.1-dev · návrat do budov
 
 - Z ověřeného předání Opuse vznikla větev `development/astra-0.14.1`. Starší export a historii lze stále otevřít. Zdroje současné hry jsou na `22e21f7`. [Windows a stav](stav-0-14-1.md).

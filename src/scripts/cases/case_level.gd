@@ -9,6 +9,7 @@ const Lib := preload("res://scripts/cases/case_library.gd")
 const Fittings := preload("res://scripts/cases/pavilion_fittings.gd")
 const AddressHall = preload("res://scripts/cases/address_hall.gd")
 var public_hall: AddressHall
+var joinery=preload("res://scripts/cases/premise_detail.gd").new()
 var hall_record := ""
 
 const Evidence := preload("res://scripts/cases/case_evidence.gd")
@@ -109,11 +110,11 @@ func _link(a: String, b: String) -> Array:
 
 func _room_wall_mat(role: String) -> Material:
 	if role != "" and case_data.pavilion in AddressHall.WORKBENCHES:
-		if case_data.pavilion=="zasobovani" and role in ["T","R","L","X","O"]:
+		if case_data.pavilion=="zasobovani" and role in ["T","R","L","X","O","S","V"]:
 			return AddressHall.Finish.surface("brick_wall_005",2.7)
-		if case_data.pavilion=="hudba" and role in ["V","O","X","T"]:
+		if case_data.pavilion=="hudba" and role in ["V","O","X","T","R","L","S"]:
 			return AddressHall.Finish.surface("plaster_stone_wall_02",2.85,Color("#c8bba6"))
-		if case_data.pavilion=="provoz" and role in ["X","R","V"]:
+		if case_data.pavilion=="provoz" and role in ["X","R","V","S","A","T","O","L"]:
 			return AddressHall.Finish.surface("plastered_wall_02",2.65,Color("#be9278"))
 		return AddressHall.Finish.surface("plastered_wall_02",2.25,Color("#c1c2b2") if role in ["S","L"] else Color("#cec4ac"))
 	match role:
@@ -130,8 +131,8 @@ func _room_wall_mat(role: String) -> Material:
 
 func _floor_mat(role: String) -> Material:
 	if case_data.pavilion in AddressHall.WORKBENCHES:
-		if role in ["T","L"] or case_data.pavilion=="zasobovani":return AddressHall.Finish.surface("worn_concrete_floor",3.2)
-		if case_data.pavilion=="hudba" and role in ["V","R"]:return AddressHall.Finish.surface("monastery_stone_floor",2.8)
+		if (case_data.pavilion=="provoz" and role in ["T","L"]) or case_data.pavilion=="zasobovani":return AddressHall.Finish.surface("worn_concrete_floor",3.2)
+		if case_data.pavilion=="hudba" and role in ["V","R","L","X"]:return AddressHall.Finish.surface("monastery_stone_floor",2.8)
 		if case_data.pavilion=="provoz" and role in ["O","X"]:return AddressHall.Finish.surface("dirty_carpet",2.65)
 		return AddressHall.Finish.surface("oak_wood_planks",2.65)
 	match role:
@@ -160,7 +161,7 @@ func _case_shell() -> void:
 		var center := Vector3(rect.get_center().x, 0, rect.get_center().y)
 		var f := Geo.solid_box(self, Vector3(C, 0.1, C), center + Vector3(0, -0.05, 0), _floor_mat(r))
 		f.get_child(0).set_meta("surface", "tile" if r in ["R", "V", "L"] else "lino")
-		Geo.box(self, Vector3(C + 0.2, 0.2, C + 0.2), center + Vector3(0, H + 0.1, 0), Mats.ceiling()).add_to_group("ceiling")
+		Geo.box(self, Vector3(C + 0.2, 0.2, C + 0.2), center + Vector3(0, H + 0.1, 0), joinery.ceiling(case_data.pavilion) if case_data.pavilion in AddressHall.WORKBENCHES else Mats.ceiling()).add_to_group("ceiling")
 	# hrany mřížky: každá hrana jednou
 	var done := {}
 	for r: String in case_data["roles"]:
@@ -279,6 +280,7 @@ func _case_doors() -> void:
 			hd = _door(dname, dp + Vector3(-0.548, 0, 0), 0, DOOR_SWING if i % 2 == 0 else -DOOR_SWING, locked, need, msg)
 		else:
 			hd = _door(dname, dp + Vector3(0, 0, -0.548), -90, -DOOR_SWING if i % 2 == 0 else DOOR_SWING, locked, need, msg)
+		if public_hall:joinery.door(hd,case_data.pavilion)
 		hd.consume_key = false
 		hd.swing_away = true
 		if locked:
@@ -322,7 +324,12 @@ func _case_windows() -> void:
 		var c: Vector3 = w[0]
 		var d: Vector2i = w[3]
 		var inward := -1.0 if (d.x > 0 or d.y > 0) else 1.0
-		_window(c, w[1], 1.6, 0.95, 2.35, inward)
+		if public_hall:joinery.window(self,c,w[1],inward,case_data.pavilion)
+		else:_window(c, w[1], 1.6, 0.95, 2.35, inward)
+	if public_hall:
+		for key:String in room_rects:
+			joinery.overhead(self,room_rects[key],H,case_data.pavilion,key)
+			joinery.wall_bays(self,key,room_rects[key],case_data.pavilion)
 
 
 func _case_lights() -> void:
@@ -419,6 +426,9 @@ func _against_wall(role: String, model: String, side: int, t: float, surface := 
 		return null
 	_blocked[role].append(fp)
 	var n := Props.spawn(self, model, pos, rot)
+	if public_hall and case_data.pavilion!="zasobovani":
+		var wood:Material=joinery.oak if case_data.pavilion=="hudba" else joinery.walnut
+		Props.remap_materials(n,{"metal_cream":wood,"metal_white":wood,"metal_green":wood})
 	_placed[role].append([fp, n, model])
 	if surface:
 		_add_surface(role, model, pos, rot, n)
@@ -494,6 +504,9 @@ func _center(role: String, model: String, offset: Vector2, rot: float, surface :
 	_blocked[role].append(fp)
 	_pad_extra[fp] = 0.23
 	var n := Props.spawn(self, model, pos, rot)
+	if public_hall and case_data.pavilion!="zasobovani":
+		var wood:Material=joinery.oak if case_data.pavilion=="hudba" else joinery.walnut
+		Props.remap_materials(n,{"metal_cream":wood,"metal_white":wood,"metal_green":wood})
 	_placed[role].append([fp, n, model])
 	if surface:
 		_add_surface(role, model, pos, rot, n)
@@ -596,7 +609,7 @@ func _case_furnish() -> void:
 				_against_wall(r, "chair_row", 2 if _rng.randf() < 0.5 else 3, 0.5)
 				_against_wall(r, "trash_bin", 0, 0.15)
 				_against_wall(r, "plant_dead", 1, 0.85)
-				_against_wall(r, "vending_machine", 3, 0.2)
+				_against_wall(r, "sideboard" if case_data.pavilion=="hudba" else "vending_machine", 3, 0.2)
 			"R":
 				_center(r, "reception_counter", Vector2(0, -1.2), 0.0, true)
 				_against_wall(r, "filing_cabinet", 0, 0.1)
@@ -615,11 +628,11 @@ func _case_furnish() -> void:
 				_against_wall(r, "sideboard", 3, 0.3, true)
 			"L":
 				var venue:String=case_data.pavilion
-				_against_wall(r, "records_shelf" if venue=="zasobovani" else "locker_bank", 0, 0.15)
-				_against_wall(r, "sink_mirror" if venue=="hudba" else "filing_cabinet", 0, 0.85)
-				_against_wall(r, "kitchen_counter", 1, 0.3, true)
+				if venue!="hudba":_against_wall(r, "records_shelf" if venue=="zasobovani" else "locker_bank", 0, 0.15)
+				if venue!="hudba":_against_wall(r,"filing_cabinet",0,.85)
+				_against_wall(r, "sideboard" if venue=="hudba" else "kitchen_counter", 1, 0.3, true)
 				_against_wall(r, "sideboard" if venue=="hudba" else "cardboard_box", 1, 0.9)
-				_against_wall(r, "instrument_trolley", 2, 0.75, true)
+				_against_wall(r, "instrument_trolley" if venue=="prijem" else "sideboard", 2, 0.75, true)
 				_center(r, "workbench" if venue=="provoz" else "table_dining", Vector2(1.3, 0.0), 90.0)
 			"A":
 				for t in [0.15, 0.5, 0.85]:
@@ -637,6 +650,7 @@ func _case_furnish() -> void:
 			"X":
 				_center(r, "table_dining", Vector2(-0.65, 0), 90.0, true)
 				_center(r, "table_dining", Vector2(0.65, 0), 90.0, true)
+				if case_data.pavilion=="zasobovani":continue
 				for z in [-1.0, 0.0, 1.0]:
 					_center(r, "chair", Vector2(-1.6, z), 90.0)
 					_center(r, "chair", Vector2(1.6, z), -90.0)
@@ -663,6 +677,9 @@ func _case_dress() -> void:
 	for r: String in case_data["roles"]:
 		var list: Array = DRESS.get(r, [])
 		for model: String in list:
+			if case_data.pavilion=="hudba" and model in ["locker_bank","fridge","filing_cabinet","scale_weight","office_chair","bio_bin","trash_bin"]:continue
+			if case_data.pavilion=="provoz" and model in ["fridge","locker_bank","plant_dead"]:continue
+			if case_data.pavilion=="zasobovani" and r=="X" and model in ["chair_row","plant_dead","table_low"]:continue
 			if model in ["bio_bin","wheelchair","iv_stand","scale_weight"] and case_data.pavilion!="prijem":
 				continue
 			for tries in 10:
@@ -891,25 +908,27 @@ func _unreachable(r: String) -> Array:
 	var nz := int(inner.size.y / g) + 1
 	var free := PackedByteArray()
 	free.resize(nx * nz)
-	for zi in nz:
-		for xi in nx:
-			var pt := inner.position + Vector2(xi * g, zi * g)
-			var ok := 1
-			for b: Rect2 in blockers:
-				if b.has_point(pt):
-					ok = 0
-					break
-			free[zi * nx + xi] = ok
-	var seen := PackedByteArray()
-	seen.resize(nx * nz)
-	var queue: Array[int] = []
-	for dp: Vector3 in room_doors[r]:
-		for zi in nz:
-			for xi in nx:
-				var pt := inner.position + Vector2(xi * g, zi * g)
-				if free[zi * nx + xi] == 1 and pt.distance_to(Vector2(dp.x, dp.z)) < 0.75:
-					seen[zi * nx + xi] = 1
-					queue.append(zi * nx + xi)
+	# Rasterise obstacles only within their own row spans. Keep Rect2.has_point
+	# at the edges so half-open bounds agree even on a float32 grid line.
+	free.fill(1)
+	for b:Rect2 in blockers:
+		var lo:=Vector2i(((b.position-inner.position)/g).floor())-Vector2i.ONE
+		var hi:=Vector2i(((b.end-inner.position)/g).ceil())+Vector2i.ONE
+		for zi in range(maxi(lo.y,0),mini(hi.y,nz)):
+			for xi in range(maxi(lo.x,0),mini(hi.x,nx)):
+				if b.has_point(inner.position+Vector2(xi*g,zi*g)):free[zi*nx+xi]=0
+	var seen:=PackedByteArray()
+	seen.resize(nx*nz)
+	var queue:Array[int]=[]
+	for dp:Vector3 in room_doors[r]:
+		var centre:=Vector2(dp.x,dp.z)
+		var cell:=Vector2i((centre-inner.position)/g)
+		for zi in range(maxi(cell.y-5,0),mini(cell.y+6,nz)):
+			for xi in range(maxi(cell.x-5,0),mini(cell.x+6,nx)):
+				var k:=zi*nx+xi
+				if free[k] and not seen[k] and (inner.position+Vector2(xi*g,zi*g)).distance_to(centre)<.75:
+					seen[k]=1
+					queue.append(k)
 	if r == "V":
 		var sp := Vector2(spawn.origin.x, spawn.origin.z)
 		var si := Vector2i(roundi((sp.x - inner.position.x) / g), roundi((sp.y - inner.position.y) / g))

@@ -139,7 +139,7 @@ static func _person_dict(pid: String, c: Dictionary, key: Array) -> Dictionary:
 	var p: Dictionary = person(pid)
 	var map: int = int(c["map"])
 	var role: String = p["role"]
-	var presence: String = D.PRESENCE[role][map]
+	var presence: String = D.PRESENCE[role][D.MAPS[map]["id"]]
 	var group: String = _group(role)
 	return {"id": pid, "person_id": pid, "name": p["name"], "gender": p["g"], "role": role, "dept": group, "shift": "that evening",
 		"group": group, "detail": presence, "short": surname(p["name"]), "sig": (p["sig"] as Array).duplicate(), "bio": p["bio"],

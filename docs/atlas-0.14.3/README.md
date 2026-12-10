@@ -2,6 +2,10 @@
 
 [Atlas pro prohlížeč](ATLAS.html) · [Vyšetřování podle obrazovky](PRUCHODY.md) · [Výkon](VYKON.md) · [Technická přejímka](../../wiki/technika/prejimka-v0-14-3.md) · [Obsidian](../../wiki/vyvoj/stav-0-14-3.md) · [61 místností](../atlas-0.14.2/README.md)
 
+## Důvody návštěvy v kartotéce
+
+Při zkoušce kaple měl dispečer vracet filmové kotouče. Oprava 0.14.3.6 přiřazuje důvody podle budovy, takže v kapli domlouvá odvoz starých lavic. [Porovnání případů](data/shoda-spisu.csv) obsahuje SHA-256 dat vygenerovaných v T a U po odebrání pole detail a nahrazení případné věty opakující právě tento údaj. U všech 17 kódů se zbývající obsah shoduje.
+
 ## Ověřený Windows export 0.14.3.5-dev
 
 [Stáhnout ZIP](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/0bb4a2b160b59282d81c0ac1d867ffa38b00de1c/Odlozene-spisy-0.14.3.5-dev-Windows.zip) · [Přejímka](../../wiki/technika/prejimka-v0-14-3-5.md) · [17 technických případů](data/matice-final.csv) · [Časy zvuků a titulků](data/zvuk-export-t.csv)

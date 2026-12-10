@@ -45,6 +45,8 @@ func _init() -> void:
 	var premises := {}
 	var structures := {}
 	var counts := {0: 6, 1: 8, 2: 12, 3: 20}
+	var visits := {}
+	var dispatcher := {"prijem": "delivery of supplies", "provoz": "film reels", "zasobovani": "night dispatch desk", "hudba": "old pews"}
 	var stable := {}   # person_id -> [name, sig, blood, print]
 	var n := 0
 	for map in 4:
@@ -64,6 +66,11 @@ func _init() -> void:
 				check(c.truth.person in c.active_ids, "%s: culprit active" % c.code)
 				check(c.gen_version == 3 and c.catalog_version == 1, "%s: versions stored" % c.code)
 				for p: Dictionary in c.persons:
+					var visit_id: String = c.pavilion + "/" + p.role
+					visits[visit_id] = true
+					check(p.detail == D.PRESENCE[p.role][c.pavilion], visit_id)
+					if p.role == "Dispatcher":
+						check(p.detail.contains(dispatcher[c.pavilion]), "Dispatcher visit in " + c.pavilion)
 					var row := [p.name, p.sig, p.blood, p.print]
 					if stable.has(p.id):
 						check(stable[p.id] == row, "%s keeps name and profiles in %s" % [p.id, c.code])
@@ -83,6 +90,7 @@ func _init() -> void:
 				for e: Dictionary in c.evidence:
 					if e.get("ambient", false):
 						check(not e.trait in V3.signature(c.truth.person), "%s: ambient trait belongs to the culprit" % c.code)
+	check(visits.size() == 80, "all 80 visits use the correct address")
 	check(culprits.size() == 20, "all twenty people appear as culprits: %d" % culprits.size())
 	check(premises.size() == 16, "sixteen premises used: %d" % premises.size())
 	check(structures.size() >= 6, "at least six structures: %s" % str(structures.keys()))

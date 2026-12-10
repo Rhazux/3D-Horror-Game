@@ -69,29 +69,128 @@ const PEOPLE := [
 	{"id": "person_20", "name": "Victoria Lawson", "g": "f", "sig": ["D", "E", "F"], "role": "Property manager", "bio": "Property manager who handles leases, inspections and keys for the district."},
 ]
 
-## Why each occupation was in each building that night (map index → text).
-## {b} = building name. The reason changes with the building; the person does not.
+## Keyed by pavilion so the order of the dispatch photographs cannot change a visit.
 const PRESENCE := {
-	"Locksmith": ["refitting the drug cabinet locks in the ward", "replacing the lock on the vestry safe", "servicing the registered-mail cage", "changing the box-office cash drawer lock"],
-	"Electrician": ["tracing a fault on the ward emergency lights", "repairing the chancel lighting circuit", "rewiring the sorting-frame lamps", "checking the projector supply"],
-	"Insurance assessor": ["assessing water damage in the records room", "valuing the silver after an earlier theft", "assessing a claim for lost registered mail", "inspecting fire damage in the projection booth"],
-	"Removals foreman": ["moving filing cabinets out of the old wing", "moving pews for the floor repair", "clearing old sorting frames from the loading bay", "removing seats from the back stalls"],
-	"Security patrolman": ["on the agency’s night round", "on the agency’s night round", "on the agency’s night round", "on the agency’s night round"],
-	"Council auditor": ["auditing the drug register", "auditing the collection accounts", "auditing the registered-mail ledger", "auditing the box-office takings"],
-	"Courier": ["collecting sealed pathology samples", "delivering the diocesan post", "bringing late registered bags from the station", "delivering the reels for the last programme"],
-	"Heating engineer": ["bleeding the radiators on the ward", "lighting the chapel boiler", "repairing the heating in the sorting hall", "repairing the auditorium radiators"],
-	"Building inspector": ["inspecting the old wing before its closure", "inspecting the tower repairs", "inspecting the loading bay roof", "inspecting the fire exits"],
-	"Solicitor’s clerk": ["collecting a signed statement from the ward office", "collecting papers about a disputed bequest", "serving papers on the office manager", "collecting the lease papers from the manager"],
-	"Cleaning supervisor": ["supervising the evening cleaning crew", "cleaning after the evening service", "supervising the cleaning crew in the sorting hall", "cleaning the auditorium after the last showing"],
-	"Bookkeeper": ["balancing the ward petty cash", "balancing the parish accounts", "checking the postage accounts", "balancing the week’s takings"],
-	"Photographer": ["photographing the old wing for the closure report", "photographing the stained glass for the restoration fund", "photographing storm damage at the loading bay", "photographing the auditorium for the sale brochure"],
-	"Telephone engineer": ["repairing the ward switchboard", "fitting a telephone in the vestry", "repairing the sorting-office switchboard", "repairing the box-office telephone"],
-	"Dispatcher": ["checking a disputed delivery of supplies", "booking the collection of the old pews", "covering the night dispatch desk", "booking the return of the film reels"],
-	"Archivist": ["collecting old ward registers for the record office", "collecting the parish registers for safekeeping", "collecting old delivery ledgers", "collecting the old programme books"],
-	"Catering supervisor": ["running the night canteen", "serving refreshments after the evening service", "running the night canteen", "running the refreshment counter"],
-	"Upholsterer": ["repairing the curtains in the ward", "repairing the kneelers and altar hangings", "repairing the canvas sack trolleys", "repairing the auditorium seats"],
-	"First-aid volunteer": ["covering the late shift in the waiting room", "covering the evening concert", "covering the night shift first-aid post", "covering the late showing"],
-	"Property manager": ["showing the old wing to a prospective tenant", "inspecting the vestry flat", "inspecting the empty upper floor", "inspecting the building for the new lease"],
+	"Locksmith": {
+		"prijem": "refitting the drug cabinet locks in the ward",
+		"provoz": "changing the box-office cash drawer lock",
+		"zasobovani": "servicing the registered-mail cage",
+		"hudba": "replacing the lock on the vestry safe",
+	},
+	"Electrician": {
+		"prijem": "tracing a fault on the ward emergency lights",
+		"provoz": "checking the projector supply",
+		"zasobovani": "rewiring the sorting-frame lamps",
+		"hudba": "repairing the chancel lighting circuit",
+	},
+	"Insurance assessor": {
+		"prijem": "assessing water damage in the records room",
+		"provoz": "inspecting fire damage in the projection booth",
+		"zasobovani": "assessing a claim for lost registered mail",
+		"hudba": "valuing the silver after an earlier theft",
+	},
+	"Removals foreman": {
+		"prijem": "moving filing cabinets out of the old wing",
+		"provoz": "removing seats from the back stalls",
+		"zasobovani": "clearing old sorting frames from the loading bay",
+		"hudba": "moving pews for the floor repair",
+	},
+	"Security patrolman": {
+		"prijem": "on the agency’s night round",
+		"provoz": "on the agency’s night round",
+		"zasobovani": "on the agency’s night round",
+		"hudba": "on the agency’s night round",
+	},
+	"Council auditor": {
+		"prijem": "auditing the drug register",
+		"provoz": "auditing the box-office takings",
+		"zasobovani": "auditing the registered-mail ledger",
+		"hudba": "auditing the collection accounts",
+	},
+	"Courier": {
+		"prijem": "collecting sealed pathology samples",
+		"provoz": "delivering the reels for the last programme",
+		"zasobovani": "bringing late registered bags from the station",
+		"hudba": "delivering the diocesan post",
+	},
+	"Heating engineer": {
+		"prijem": "bleeding the radiators on the ward",
+		"provoz": "repairing the auditorium radiators",
+		"zasobovani": "repairing the heating in the sorting hall",
+		"hudba": "lighting the chapel boiler",
+	},
+	"Building inspector": {
+		"prijem": "inspecting the old wing before its closure",
+		"provoz": "inspecting the fire exits",
+		"zasobovani": "inspecting the loading bay roof",
+		"hudba": "inspecting the tower repairs",
+	},
+	"Solicitor’s clerk": {
+		"prijem": "collecting a signed statement from the ward office",
+		"provoz": "collecting the lease papers from the manager",
+		"zasobovani": "serving papers on the office manager",
+		"hudba": "collecting papers about a disputed bequest",
+	},
+	"Cleaning supervisor": {
+		"prijem": "supervising the evening cleaning crew",
+		"provoz": "cleaning the auditorium after the last showing",
+		"zasobovani": "supervising the cleaning crew in the sorting hall",
+		"hudba": "cleaning after the evening service",
+	},
+	"Bookkeeper": {
+		"prijem": "balancing the ward petty cash",
+		"provoz": "balancing the week’s takings",
+		"zasobovani": "checking the postage accounts",
+		"hudba": "balancing the parish accounts",
+	},
+	"Photographer": {
+		"prijem": "photographing the old wing for the closure report",
+		"provoz": "photographing the auditorium for the sale brochure",
+		"zasobovani": "photographing storm damage at the loading bay",
+		"hudba": "photographing the stained glass for the restoration fund",
+	},
+	"Telephone engineer": {
+		"prijem": "repairing the ward switchboard",
+		"provoz": "repairing the box-office telephone",
+		"zasobovani": "repairing the sorting-office switchboard",
+		"hudba": "fitting a telephone in the vestry",
+	},
+	"Dispatcher": {
+		"prijem": "checking a disputed delivery of supplies",
+		"provoz": "booking the return of the film reels",
+		"zasobovani": "covering the night dispatch desk",
+		"hudba": "booking the collection of the old pews",
+	},
+	"Archivist": {
+		"prijem": "collecting old ward registers for the record office",
+		"provoz": "collecting the old programme books",
+		"zasobovani": "collecting old delivery ledgers",
+		"hudba": "collecting the parish registers for safekeeping",
+	},
+	"Catering supervisor": {
+		"prijem": "running the night canteen",
+		"provoz": "running the refreshment counter",
+		"zasobovani": "running the night canteen",
+		"hudba": "serving refreshments after the evening service",
+	},
+	"Upholsterer": {
+		"prijem": "repairing the curtains in the ward",
+		"provoz": "repairing the auditorium seats",
+		"zasobovani": "repairing the canvas sack trolleys",
+		"hudba": "repairing the kneelers and altar hangings",
+	},
+	"First-aid volunteer": {
+		"prijem": "covering the late shift in the waiting room",
+		"provoz": "covering the late showing",
+		"zasobovani": "covering the night shift first-aid post",
+		"hudba": "covering the evening concert",
+	},
+	"Property manager": {
+		"prijem": "showing the old wing to a prospective tenant",
+		"provoz": "inspecting the building for the new lease",
+		"zasobovani": "inspecting the empty upper floor",
+		"hudba": "inspecting the vestry flat",
+	},
 }
 
 ## Victims: a separate registry. Never part of the suspect catalogue.

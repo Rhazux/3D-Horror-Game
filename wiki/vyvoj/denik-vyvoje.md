@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-10 · návštěvy v kapli a v kině
+
+Při čtení kartotéky v kapli se u dispečera objevil text o vracení filmových kotoučů. Pole důvodů návštěvy používalo jiné pořadí než výběr míst. Verze 0.14.3.6 používá stálý identifikátor budovy. Ověřeno 80 kombinací osob a budov. Změnilo se 38 popisů. [Kontrolní součty 17 spisů](../../docs/atlas-0.14.3/data/shoda-spisu.csv) před a po opravě se shodují po vynechání popisu návštěvy a jeho doslovného zopakování ve výpovědi. Zůstávají stejné osoby, stopy, alibi i vyhodnocení.
+
 ## 2026-12-10 · ověření staženého sestavení a0204f4
 
 [[prejimka-v0-14-3-5|Windows 0.14.3.5-dev]]. V technické matici 47/47 podložených odpovědí. Dalších 19 kontrol po stažení. Opakovaný audit dveří a oken skončil bez závad. Špička prvního pádu za zdí −12,9 dBFS.

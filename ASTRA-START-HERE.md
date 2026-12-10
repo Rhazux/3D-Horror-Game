@@ -1,0 +1,47 @@
+# ASTRA – START HERE · Odložené spisy · předání 10. 12. 2026
+
+**Odložené spisy a Shelved Files jsou jedna a tatáž hra.** Nevytváříme novou hru. Původní nemocnice sv. Anny (St. Anne's Hospital) zůstává první mapou.
+
+## Kde je skutečný projekt
+
+- GitHub: https://github.com/Rhazux/3D-Horror-Game
+  - předávací větev `handoff/astra-2026-12-10`, značka `checkpoint-astra-2026-12-10` (rozpracovaný stav, ne vydání)
+  - pracovní větev `development/opus-2026-12-09` (stejný commit)
+- Předávací ZIP s celým projektem: na PC `D:\Codex\Predani-Astra-2026-12-10\` (SHA-256 vedle ZIPu)
+- Verze 0.14.0-dev, Godot 4.7.2. Otevři `src/project.godot`.
+- Obsidian: otevři kořen repozitáře jako vault, začni [wiki/vyvoj/PREDANI-PRO-ASTRU.md](wiki/vyvoj/PREDANI-PRO-ASTRU.md).
+- Starší pracovní kopie `D:\Codex\Odlozene-spisy-0.13.4\projekt` **není aktuální** – nejdřív si v ní stáhni větev výše.
+
+## Co jsem právě dokončil
+
+Audit a opravu všech dveří, zárubní a otvorů na čtyřech mapách. Křídla teď sedí v zárubních se spárou 3 mm, mají doraz a panty na ose a otevírají se bez průniku. Venkovní dveře adres stojí ve skutečném otvoru a za zamčenými dveřmi chodby A je zatopené schodiště. Kód je hotový a ověřený v Linuxu (fyzikální audit + snímky). Ve Windows buildu ověřený **není**.
+
+## Kde jsem skončil
+
+Po regresních testech (PASS) jsem pouštěl průchod `tests/v3_acceptance.gd`. Ten padá na startu, protože test ještě volá odstraněný `game.circuit`. Chyba je v testu, ne ve hře. Zastaveno na pokyn k předání.
+
+## Co udělat jako první
+
+1. Stáhnout větev `handoff/astra-2026-12-10` a ověřit SHA (viz konec souboru).
+2. `python tools/graphify/refresh.py` na PC (Graphify se v mém prostředí nedal nainstalovat), commitnout `graphify-out/graph.json`.
+3. Opravit `game.circuit` v `tests/v3_acceptance.gd` a projít `N113-AAA8T-A`, `N213-AD4CK-A`, `N313-AD885-A`, `N413-AED43-A` (i s `--door-test`), vždy s `--data-dir` v izolované složce.
+4. Exportovat Windows build a projít dveře na všech mapách z obou stran.
+
+## Co ještě zbývá splnit
+
+- Ověření dveří ve Windows, lancetová okna kaple (bouřka je nevidí).
+- Optimalizace podle A/B měření (světla a GI; hra je omezená GPU).
+- Matice 32 kombinací ve Windows, kino `N223-AD5JS-A`, lidský poslech atmosféry.
+
+Podrobně (hotovo / rozpracováno / nezačato): [PREDANI-PRO-ASTRU.md](wiki/vyvoj/PREDANI-PRO-ASTRU.md), kap. 3 a 9.
+
+## Spuštění, testy, export
+
+- Hra: Godot 4.7.2 → `src/project.godot` → F5.
+- Testy: `godot --headless --path src res://tests/regression_test.tscn`, `english_case_test.tscn`, `dread_test.tscn`, `door_audit.tscn -- --out=DIR`. Snímkové testy přes xvfb a lavapipe (příkazy v předání, kap. 10).
+- Export: `cd src && godot --headless --export-release "Windows Desktop" ../builds/X/Odlozene-spisy.exe`.
+- Poslední Windows build: `D:\Codex\Opus-0.14\build\` (stav `2161ceb`, bez oprav dveří). Předchozí ověřený ZIP: `D:\Codex\Opus-0.14\Odlozene-spisy-0.14.0-dev-windows.zip`.
+
+## Pravidla od uživatele (stále platí)
+
+Nemazat ani neměnit `profile.json`, `.bak`, archiv, historii ani rozehraný slot. Testovat jen s odděleným `--data-dir`. Nepřepisovat historii a nemazat větve, značky ani vydání. Do repozitáře nedávat tokeny, hesla ani osobní data.

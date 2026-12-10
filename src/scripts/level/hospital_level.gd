@@ -377,6 +377,7 @@ func _shell() -> void:
 	add_child(instance)
 	get_viewport().use_occlusion_culling = true
 	_doors()
+	_fit_frames()
 
 
 ## Jeden souvislý úsek zdi na čáře `line` (axis "x": zeď podél X na z=line).
@@ -494,13 +495,114 @@ func _rail(a: Vector2, dir: Vector2, along_x: bool, s: float, e: float, rails: A
 func _door_frame(a: Vector2, dir: Vector2, along_x: bool, s: float, e: float, top: float) -> void:
 	var fm := Mats.metal_white()
 	var d := T + 0.06
+	var nodes: Array[Node] = []
 	for edge in [s, e]:
 		var p := a + dir * float(edge)
 		var size := Vector3(0.07, top, d) if along_x else Vector3(d, top, 0.07)
-		Geo.box(self, size, Vector3(p.x, top * 0.5, p.y), fm)
+		nodes.append(Geo.box(self, size, Vector3(p.x, top * 0.5, p.y), fm))
 	var mid := a + dir * ((s + e) * 0.5)
 	var ts := Vector3(e - s + 0.07, 0.08, d) if along_x else Vector3(d, 0.08, e - s + 0.07)
-	Geo.box(self, ts, Vector3(mid.x, top + 0.04, mid.y), fm)
+	nodes.append(Geo.box(self, ts, Vector3(mid.x, top + 0.04, mid.y), fm))
+	_frames.append({"a": a, "dir": dir, "s": s, "e": e, "top": top, "nodes": nodes})
+
+
+var _frames: Array[Dictionary] = []
+
+## Zárubně s dveřmi se přestaví na míru křídlu: křídlo je uprostřed otvoru, kolem má 3 mm
+## spáru a u jednosměrných dveří dosedá na polodrážku (doraz), takže skrz zavřené dveře
+## není nikde vidět. Průchody bez dveří si ponechají obyčejné ostění.
+func _fit_frames() -> void:
+	var fm := Mats.metal_white()
+	var depth := T + 0.06
+	for f: Dictionary in _frames:
+		if f.get("fitted", false):
+			continue
+		var a: Vector2 = f.a
+		var dir: Vector2 = f.dir
+		var nrm := Vector2(-dir.y, dir.x)
+		var s: float = f.s
+		var e: float = f.e
+		var leaves: Array[HingedDoor] = []
+		var foreign := false
+		for c: Node in find_children("*", "HingedDoor", true, false):
+			var hd := c as HingedDoor
+			if hd == null or not SLAB_OK(hd):
+				continue
+			var mid3: Vector3 = global_transform.affine_inverse() * (hd.global_transform * Vector3(hd.slab().x * 0.5, 0, 0))
+			var rel := Vector2(mid3.x, mid3.z) - a
+			if absf(rel.dot(nrm)) < 0.12 and rel.dot(dir) > s and rel.dot(dir) < e:
+				if hd.get_parent() == self:
+					leaves.append(hd)
+				else:
+					foreign = true
+		if foreign:
+			# a door fitted by another builder (public hall) brings its own lining
+			f["fitted"] = true
+			for n: Node in f.nodes:
+				n.queue_free()
+			continue
+		if leaves.is_empty():
+			continue
+		f["fitted"] = true
+		# span of the closed leaves along the wall, then centre them in the opening
+		var u0 := INF
+		var u1 := -INF
+		var leaf_top := 0.0
+		for hd in leaves:
+			var p0 := Vector2(hd.position.x, hd.position.z) - a
+			var p1v: Vector3 = hd.transform * Vector3(hd.slab().x, 0, 0)
+			var p1 := Vector2(p1v.x, p1v.z) - a
+			u0 = minf(u0, minf(p0.dot(dir), p1.dot(dir)))
+			u1 = maxf(u1, maxf(p0.dot(dir), p1.dot(dir)))
+			leaf_top = maxf(leaf_top, hd.slab().y)
+		var shift := (s + e) * 0.5 - (u0 + u1) * 0.5
+		if absf(shift) < 0.06:
+			for hd in leaves:
+				hd.position += Vector3(dir.x, 0, dir.y) * shift
+			u0 += shift
+			u1 += shift
+		for n: Node in f.nodes:
+			n.queue_free()
+		var gap := 0.003
+		var head_y := leaf_top + gap
+		var top: float = maxf(f.top, head_y + 0.04)
+		var along_x := absf(dir.x) > 0.5
+		var box := func(u_from: float, u_to: float, y0: float, y1: float, z_from: float, z_to: float) -> void:
+			var c2 := a + dir * ((u_from + u_to) * 0.5) + nrm * ((z_from + z_to) * 0.5)
+			var size := Vector3(u_to - u_from, y1 - y0, z_to - z_from) if along_x else Vector3(z_to - z_from, y1 - y0, u_to - u_from)
+			Geo.box(self, size, Vector3(c2.x, (y0 + y1) * 0.5, c2.y), fm)
+		# jambs from the wall cut to the leaf edges, head from the leaf top to the wall above
+		box.call(s - 0.035, u0 - gap, 0.0, top + 0.08, -depth * 0.5, depth * 0.5)
+		box.call(u1 + gap, e + 0.035, 0.0, top + 0.08, -depth * 0.5, depth * 0.5)
+		box.call(u0 - gap, u1 + gap, head_y, top + 0.08, -depth * 0.5, depth * 0.5)
+		# stops on the side the leaves close against (single-swing doors only)
+		for hd in leaves:
+			if hd.swing_away:
+				continue
+			var swing_n: Vector3 = hd.transform.basis * Vector3(0, 0, -signf(hd.open_angle))
+			var side := signf(Vector2(swing_n.x, swing_n.z).dot(nrm))   # +1: opens towards +nrm
+			var z0 := -side * HingedDoor.HALF_THICK
+			var z1 := z0 - side * 0.016
+			var zf := minf(z0, z1)
+			var zt := maxf(z0, z1)
+			var p0 := (Vector2(hd.position.x, hd.position.z) - a).dot(dir)
+			var p1v: Vector3 = hd.transform * Vector3(hd.slab().x, 0, 0)
+			var p1 := (Vector2(p1v.x, p1v.z) - a).dot(dir)
+			var lo := minf(p0, p1)
+			var hi := maxf(p0, p1)
+			# hinge knuckles sit on the turning axis, on the face the leaf opens to
+			var axis: Vector3 = hd.transform * Vector3(-0.0015, 0, -HingedDoor.HALF_THICK * signf(hd.open_angle))
+			for k in [0.13, 0.5, 0.87]:
+				Geo.cyl(self, 0.0105, 0.105, axis + Vector3(0, hd.slab().y * k, 0), Mats.dark_metal(), Vector3.ZERO, 10)
+			if lo - u0 < 0.01:
+				box.call(lo - gap, lo + 0.014, 0.0, head_y, zf, zt)
+			if u1 - hi < 0.01:
+				box.call(hi - 0.014, hi + gap, 0.0, head_y, zf, zt)
+			box.call(lo - gap, hi + gap, head_y - 0.014, head_y, zf, zt)
+
+
+static func SLAB_OK(hd: HingedDoor) -> bool:
+	return HingedDoor.SLAB.has(hd.model)
 
 
 # ================================================================ dveře
@@ -1100,6 +1202,43 @@ func _outside() -> void:
 	for x in [2.0, 4.0, 8.0, 10.0]:
 		Geo.cyl(self, 0.09, 0.8, Vector3(x, 0.4, 16.5), Mats.solid(Color(0.4, 0.4, 0.38), 0.8))
 	Geo.box(self, Vector3(60, 3.0, 0.4), Vector3(10.0, 1.5, 40.0), Mats.outside_wall())
+	_stairwell()
+
+
+## Zatopené schodiště za zamčenými dveřmi na konci chodby A. Skrz průhled ve křídle je vidět
+## podesta, první stupně mizející pod černou vodou a zábradlí – ne déšť venku.
+func _stairwell() -> void:
+	var conc := Mats.pbr("concrete", 0.45, true, Color(0.62, 0.62, 0.6))
+	var x0 := 4.5
+	var x1 := 7.5
+	var z_back := -30.0
+	var low := -1.7
+	# shell: two side walls, the far wall, floor slab under the landing, roof slab
+	for x in [x0, x1]:
+		Geo.box(self, Vector3(T, H - low, -26.0 - z_back), Vector3(x, (H + low) * 0.5, (-26.0 + z_back) * 0.5), conc)
+	Geo.box(self, Vector3(x1 - x0 + T, H - low, T), Vector3((x0 + x1) * 0.5, (H + low) * 0.5, z_back), conc)
+	Geo.box(self, Vector3(x1 - x0, 0.2, 1.3), Vector3((x0 + x1) * 0.5, -0.1, -26.75), conc)
+	Geo.box(self, Vector3(x1 - x0 + T, 0.2, -26.0 - z_back), Vector3((x0 + x1) * 0.5, H + 0.1, (-26.0 + z_back) * 0.5), conc)
+	Geo.box(self, Vector3(x1 - x0, 0.1, -27.4 - z_back), Vector3((x0 + x1) * 0.5, low, (-27.4 + z_back) * 0.5), conc)
+	# flight going down away from the door
+	for i in 9:
+		var top := -0.17 * (i + 1)
+		var z := -27.4 - 0.28 * i
+		Geo.box(self, Vector3(1.4, top - low, 0.28), Vector3(6.6, (top + low) * 0.5, z - 0.14), conc)
+	# steel handrail on the open side of the flight
+	var rail := Mats.dark_metal()
+	for i in 4:
+		var z := -27.45 - 0.7 * i
+		var step_top := -0.17 * (floori((-27.4 - z) / 0.28) + 1)
+		Geo.cyl(self, 0.02, 0.95, Vector3(5.92, step_top + 0.475, z), rail)
+	var a := Vector3(5.92, 0.9 - 0.17, -27.4)
+	var b := Vector3(5.92, 0.9 - 0.17 * 9, -27.4 - 0.28 * 9)
+	var mid := (a + b) * 0.5
+	var rail_len := a.distance_to(b)
+	Geo.cyl(self, 0.025, rail_len, mid, rail, Vector3(rad_to_deg(atan2(a.z - b.z, a.y - b.y)), 0, 0))
+	# the flood: still, black, reflecting the flashlight
+	Geo.box(self, Vector3(x1 - x0 - T, 0.02, -27.55 - z_back - T * 0.5), Vector3((x0 + x1) * 0.5, -0.62, (-27.55 + z_back + T * 0.5) * 0.5), Mats.solid(Color(0.015, 0.02, 0.022), 0.04, 0.0))
+	Geo.decal(self, "decal_puddle.png", Vector3(6.0, 0.0, -26.7), Vector3(1.6, 0.3, 1.0), Vector3.ZERO)
 
 
 func _decals() -> void:

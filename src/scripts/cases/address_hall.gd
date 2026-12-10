@@ -6,6 +6,7 @@ var wing := Wing.new()
 var width := 0.0
 var depth := 0.0
 var exit_point := Vector3.ZERO
+var door_point := Vector3.ZERO     # street door in the wall line (exit_point is 17 cm inside)
 const PASSAGE_X := 2.64
 const WORK_POINT := Vector3(-2.87, 0, 3.05)
 const Fittings = preload("res://scripts/cases/pavilion_fittings.gd")
@@ -59,16 +60,23 @@ func build(address: String) -> void:
 	add_child(wing)
 	wing.position.z = depth
 	wing.build(address,wall)
-	wing.fit_door(Geo.node(self,Vector3(PASSAGE_X,0,0)),1.45,2.35,"service_hall")
+	# the hall finish is cut 1.54 m wide here; the timber case closes it right up to that edge
+	wing.fit_door(Geo.node(self,Vector3(PASSAGE_X,0,0)),1.54,2.35,"service_hall")
 	var street:Vector2=Wing.STREET[address]
 	exit_point = Vector3(street.x,0,depth+street.y-.17)
+	door_point = Vector3(street.x,0,depth+street.y)
 	if not chapel:
 		Geo.box(self,Vector3(width+.18,.18,depth+.20),Vector3(0,height+.09,depth/2),
 			Mats.pbr("concrete",.54,true,Color("#64605b")) if cinema else Mats.metal_cream())
 	# The exit is on the outside wall. Its two cheeks and lintel are flush with the door lining.
-	for x in [-.73,.73]:
-		Geo.box(self,Vector3(.09,2.32,.19),exit_point+Vector3(x,1.16,0),Mats.wood())
-	Geo.box(self,Vector3(1.55,.10,.19),exit_point+Vector3(0,2.31,0),Mats.wood())
+	# The street door stands in a real opening of the outer wall. Its 1.296 x 2.281 m leaf
+	# closes on a timber case (cheeks, lintel, sill) with a 3 mm joint; outside is a step.
+	for x in [-.696,.696]:
+		Geo.solid_box(self,Vector3(.09,2.384,.26),door_point+Vector3(x,1.192,0),Mats.wood())
+	Geo.solid_box(self,Vector3(1.482,.10,.26),door_point+Vector3(0,2.334,0),Mats.wood())
+	Geo.box(self,Vector3(1.482,.02,.30),door_point+Vector3(0,.0,.0),Mats.solid(Color("#6d6258"),.8))
+	Geo.box(self,Vector3(2.6,.14,1.4),door_point+Vector3(0,-.07,.85),Mats.pbr("concrete",.5,true,Color(.55,.55,.55)))
+	Geo.box(self,Vector3(9.0,.1,6.0),door_point+Vector3(0,-.19,4.5),Mats.pbr("concrete",.3,true,Color(.42,.42,.43)))
 	match address:
 		"hudba": chapel_interior()
 		"zasobovani": sorting_floor()
@@ -407,7 +415,8 @@ func auditorium() -> void:
 	Geo.box(frame,Vector3(4.68,2.60,.028),Vector3(0,2.55,.17),Mats.solid(Color("#d4d0c3"),.96))
 	for side in [-1,1]:
 		for fold in 8:
-			var x: float = side*(2.49+fold*.076)
+			# gathered clear of the service door casing to the right of the screen
+			var x: float = side*(2.0+fold*.06)
 			Geo.cyl(frame,.062,3.98,Vector3(x,2.40,.23+sin(fold*1.4)*.058),velvet,Vector3.ZERO,12)
 		Geo.box(frame,Vector3(.12,.10,.52),Vector3(side*2.85,4.46,.20),iron)
 	Geo.cyl(frame,.043,6.37,Vector3(0,4.45,.29),iron,Vector3(0,0,90))

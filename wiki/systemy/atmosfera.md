@@ -44,7 +44,7 @@ Události běží jen při volném pohybu. Střídají se fáze klidu a napětí
 
 ## Skutečné události
 
-Železné tyče stojí opřené ve volných rozích místností (mimo dveře, nábytek a záznamy), plechovka na volné desce. Při události se tyč skutečně převrhne (fyzika), dopadne a odrazí se; každý náraz přehraje vlastní zvuk podle rychlosti dopadu (`bar_hit_1–4`, `can_hit_1–2`). Po dopadu zůstane ležet, hráč jí projde.
+Až dvě železné tyče stojí opřené o zeď vedle dveří (mimo nábytek, jiné dveře a záznamy), plechovka na volné desce. Při události se tyč skutečně převrhne (fyzika), dopadne a odrazí se; každý náraz přehraje vlastní zvuk podle rychlosti dopadu (`bar_hit_1–4`, `can_hit_1–2`). Po dopadu zůstane ležet, hráč jí projde.
 
 ## Ozvěny příběhu
 

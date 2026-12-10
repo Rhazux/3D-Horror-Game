@@ -106,6 +106,7 @@ func _run() -> void:
 			var along := Vector3(1, 0, 0) if r.size.x > r.size.y else Vector3(0, 0, 1)
 			poses.append(Transform3D(Basis.looking_at(along), c - along * (maxf(r.size.x, r.size.y) * 0.35)))
 		lines.append("")
+		print("COST map ", code)
 		lines.append("%s %s · draw calls %d" % [code, nc.get("pav_name", ""), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)])
 		var base := 0.0
 		var results := {}
@@ -119,6 +120,7 @@ func _run() -> void:
 				var setter: Callable = var_def[1]
 				var warm: int = var_def[2]
 				if not results.has(name): results[name] = []
+				print("COST %s pose %s" % [name, pose.origin])
 				var nm := 3 if quick else 40
 				var wm := 2 if quick else warm
 				for r in ROUNDS:

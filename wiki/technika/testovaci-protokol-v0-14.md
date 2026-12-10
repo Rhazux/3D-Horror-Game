@@ -20,7 +20,10 @@ Programové testy ověřují technickou funkčnost. Ovládání UI se ověřuje 
 | `tests/office_board_shots.tscn` | PASS: šipky, mezerník vybere kartu a tabuli nezavře, Esc o úroveň zpět, jediný Depart, Esc menu a Nastavení |
 | `tests/j_click_test.tscn` | PASS: skutečná událost myši přes okno přepne záložku J |
 | `tests/dread_test.tscn` | PASS na 4 mapách |
-| `tests/v3_acceptance.gd` | nemocnice N113-AAA8T-A 3/3; kaple, třídírna, kino dříve doloženy |
+| `tests/v3_acceptance.gd` | nemocnice N113-AAA8T-A 3/3; kaple, třídírna, kino dříve doloženy. **10. 12.: test padá na odstraněném `game.circuit`, nutná oprava testu** |
+| `tests/door_audit.tscn` (10. 12.) | 104 nálezů → 14, zbytek vysvětlen; [report](mereni-0-14/door_audit_report.txt) |
+| `tests/door_shots.tscn` (10. 12.) | vizuální listy všech dveří, vstupů a oken na 4 mapách |
+| `regression_test`, `english_case_test`, `dread_test` po opravě dveří (10. 12.) | PASS, PASS (0), PASS na 4 mapách |
 
 ## Windows export (RTX 4060 Laptop, okno 1600×900 a maximalizované)
 
@@ -33,6 +36,10 @@ Programové testy ověřují technickou funkčnost. Ovládání UI se ověřuje 
 | Esc → Save & Return to Office | OK, na tabuli *Continue Case · N413-YHNNV-A* |
 | Quit to Desktop → nové spuštění → Continue Case | OK, stejný spis |
 | Změna velikosti okna (maximalizace) s otevřeným J | OK, J se přepočítá |
+
+## Windows měření (10. 12.)
+
+Benchmark 4 map a A/B cena efektů: [mereni-0-14](mereni-0-14/), shrnutí v [předání Astře](../vyvoj/PREDANI-PRO-ASTRU.md#57-optimalizace-a-měření). Video s herním zvukem: Movie Maker v exportu, 47 s.
 
 ## Neověřeno
 

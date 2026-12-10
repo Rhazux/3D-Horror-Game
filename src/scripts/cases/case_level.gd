@@ -271,9 +271,9 @@ func _case_doors() -> void:
 		var dname := "%s_%s" % [lk[0], lk[1]]
 		var hd: HingedDoor
 		if along_x:
-			hd = _door(dname, dp + Vector3(-0.535, 0, 0), 0, DOOR_SWING if i % 2 == 0 else -DOOR_SWING, locked, need, msg)
+			hd = _door(dname, dp + Vector3(-0.548, 0, 0), 0, DOOR_SWING if i % 2 == 0 else -DOOR_SWING, locked, need, msg)
 		else:
-			hd = _door(dname, dp + Vector3(0, 0, -0.535), -90, -DOOR_SWING if i % 2 == 0 else DOOR_SWING, locked, need, msg)
+			hd = _door(dname, dp + Vector3(0, 0, -0.548), -90, -DOOR_SWING if i % 2 == 0 else DOOR_SWING, locked, need, msg)
 		hd.consume_key = false
 		hd.swing_away = true
 		if locked:
@@ -283,6 +283,7 @@ func _case_doors() -> void:
 				Geo.box(self, Vector3(0.09, 0.14, 0.03) if along_x else Vector3(0.03, 0.14, 0.09), dp + off, Mats.solid(Color(0.15, 0.16, 0.15), 0.4, 0.3))
 				Geo.box(self, Vector3(0.03, 0.02, 0.035) if along_x else Vector3(0.035, 0.02, 0.03), dp + off + Vector3(0, 0.04, 0), Mats.emissive(Color(0.9, 0.2, 0.15), 1.5))
 		i += 1
+	_fit_frames()
 	# vstup do vestibulu (venkovní dveře – zavřené, zpět do auta) a orientační cedule
 	var vr: Rect2 = room_rects["V"]
 	var rr: Rect2 = room_rects["R"]
@@ -297,8 +298,11 @@ func _case_doors() -> void:
 	var leaf := Props.spawn(self, "door_leaf_wide", back - tan * 0.65, rad_to_deg(atan2(-tan.z, tan.x)), false)
 	leaf.name = "VchodZvenku"
 	if public_hall:
-		var entrance := public_hall.to_global(public_hall.exit_point)
-		leaf.position = entrance - tan*.65
+		# the leaf sits in the wall line of the street opening, its inner face towards the hall
+		var hx: Vector3 = public_hall.global_basis.x.normalized()
+		leaf.basis = public_hall.global_basis * Basis(Vector3.UP, PI)
+		leaf.position = public_hall.to_global(public_hall.door_point) + hx*.648
+		Geo.collider(leaf,Vector3(1.296,2.28,.05),Vector3(.648,1.14,0))
 		spawn = Transform3D(public_hall.global_basis,public_hall.to_global(public_hall.exit_point+Vector3(.03,.02,-1.30)))
 		spawn_look = spawn.origin + public_hall.global_basis*Vector3(0,1.49,-4)
 	# místo před venkovními dveřmi zůstane volné (nábytek by se prolnul s křídlem)

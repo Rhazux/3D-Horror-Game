@@ -1,0 +1,5 @@
+GPU NVIDIA GeForce RTX 4060 Laptop GPU · (1920, 1061) · 4.7.2-stable (official)
+N113-AAA8T-A St. Anne’s Hospital: frames 2331 · frame avg 6.83 ms (147 fps) p95 8.80 p99 9.36 · GPU avg 6.36 p95 8.05 · CPU process p95 16.63 · draw calls 1390 · objects 2231
+N213-AD4CK-A Greywick Picture House: frames 2521 · frame avg 6.32 ms (158 fps) p95 7.52 p99 8.70 · GPU avg 5.86 p95 7.03 · CPU process p95 18.97 · draw calls 209 · objects 552
+N313-AD885-A North Quay Sorting Office: frames 2255 · frame avg 7.07 ms (142 fps) p95 8.09 p99 8.62 · GPU avg 6.60 p95 7.58 · CPU process p95 19.65 · draw calls 536 · objects 890
+N413-AED43-A Blackthorn Chapel: frames 2364 · frame avg 6.74 ms (148 fps) p95 7.85 p99 9.16 · GPU avg 6.29 p95 7.40 · CPU process p95 20.87 · draw calls 205 · objects 540

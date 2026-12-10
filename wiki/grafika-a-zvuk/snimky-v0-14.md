@@ -26,6 +26,26 @@ Render Godot 4.7.2 (Linux, 1600×900) z commitu `7397b3c`. 1280×720 s velkým p
 
 ## Atmosféra
 
+Blesk vstupuje do chodby jen oknem, žaluzie a rámy vrhají stíny: ![blesk](media-014/blesk-nemocnice.jpg)
+
+Video z Windows buildu s původním herním zvukem (47 s, vadná zářivka, blesk, pád železné tyče, kroky za dveřmi, šepot, leknutí): `odlozene-spisy-atmosfera-windows.mp4` v předávacím ZIPu (`media/`), na PC `D:\Codex\Opus-0.14\video\showcase7.avi` (MJPEG originál).
+
+## Dveře a zárubně po auditu (10. 12. 2026)
+
+Každý list: obě strany zavřené, zblízka šikmo u nadpraží, otevřené z obou stran.
+
+- Nemocnice, pokoj 104: ![r104](media-014/dvere-nemocnice-r104.jpg)
+- Nemocnice, dvoukřídlé dveře oddělení B: ![B](media-014/dvere-nemocnice-oddeleni-b.jpg)
+- Třídírna, dveře v cihlové zdi křídla: ![třídírna](media-014/dvere-tridirna-kridlo.jpg)
+- Kaple, služební dveře: ![kaple](media-014/dvere-kaple-sluzebni.jpg)
+- Kino, služební dveře a stažená opona: ![kino](media-014/dvere-kino-sluzebni-opona.jpg)
+- Kaple, venkovní dveře ve skutečném otvoru: ![ulice](media-014/dvere-kaple-ulice.jpg)
+- Zatopené schodiště za zamčenými dveřmi chodby A: ![schodiště](media-014/schodiste-zatopene.jpg)
+
+Všechny listy (57 dveří, vstupy, okna) jsou v předávacím ZIPu v `media/door-audit/`.
+
+## Atmosféra – vstup
+
 Vstup do čtyř budov se sdílenou temnou atmosférou: ![atmosféra](media-014/atmosfera-0-14.png)
 
 Related: [Jednotná hororová atmosféra](../systemy/atmosfera.md), [Testovací protokol 0.14](../technika/testovaci-protokol-v0-14.md)

@@ -7,6 +7,9 @@ aliases: [Průběžný stav 0.14, Status Opus]
 
 # Stav práce 0.14.0-dev
 
+> [!NOTE]
+> 10. 12. 2026 předáno Astře: [Předání pro Astru](PREDANI-PRO-ASTRU.md).
+
 Navazuje na [předání od Astry](PREDANI-PRO-OPUS.md) (větev `handoff/opus-terminal-2026-12-09`, checkpoint `1b8d597`, herní revize `5e2090d`). Pracovní větev `development/opus-2026-12-09`. Zadání: `ZACNI-ZDE.md` ze ZIPu *Odlozene-spisy-Opus-kompletni-zadani*.
 
 Stav: **hotovo** = implementováno a ověřeno uvedenou metodou · **rozpracováno** · **neověřeno**.
@@ -30,9 +33,10 @@ Stav: **hotovo** = implementováno a ověřeno uvedenou metodou · **rozpracová
 | Výpovědi z J (Statements) s doplňujícími otázkami | hotovo | snímek, kód |
 | Legacy Case označení | hotovo | úvodní desky, Case Overview |
 | Průchod hrou ze spisu po archiv | rozpracováno | nemocnice N113-AAA8T-A 3/3, kaple N413-AED43-A doloženo, třídírna, kino viz [protokol](../technika/testovaci-protokol-v0-14.md) |
-| Prostorový audit dveří, oken, svítidel | neověřeno | |
-| Zvukový audit | rozpracováno | prostorové události s okluzí; poslech člověkem neproveden |
-| Windows export a měření | rozpracováno | |
+| Prostorový audit dveří, zárubní, oken | hotovo v kódu (Linux) | `tests/door_audit` 104 → 14 vysvětlených nálezů, `tests/door_shots`; Windows neověřeno, viz [předání Astře](PREDANI-PRO-ASTRU.md) |
+| Zvukový audit | rozpracováno | prostorové události s okluzí a dozvukem, video z Windows s herním zvukem; poslech člověkem neproveden |
+| Windows export a měření | rozpracováno | benchmark 4 map, A/B cena efektů (`wiki/technika/mereni-0-14`); build bez oprav dveří |
+| Průchod `v3_acceptance.gd` po změně dveří | neověřeno | test padá na odstraněném `game.circuit` (oprava testu) |
 | Lidské hraní a poslech | neověřeno | není k dispozici; neblokuje ostatní práci |
 
 ## Rozhodnutí

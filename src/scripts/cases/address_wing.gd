@@ -12,6 +12,8 @@ const LINKS := {
 	"zasobovani":[[-1,0,-1.7,0],[0,1,-4,4.9],[1,2,-7.2,7],[2,3,-4,9.8],[0,3,-1.4,7],[0,4,6,2.0],[0,5,4.35,7]],
 	"provoz":[[-1,0,4.25,0],[0,1,8.5,5.6],[0,2,5.35,8],[0,3,1,2.2],[3,4,-6,1.9],[4,5,-8.55,4],[3,6,-3.15,8]]
 }
+const STREET_HALF := .741      # half width of the street door case (1.296 leaf + joints + cheeks)
+const STREET_HEAD := 2.384     # top of its lintel
 const STREET := {"hudba":Vector2(.6,11),"zasobovani":Vector2(5.5,12),"provoz":Vector2(5.4,12.8)}
 # Passage types follow the same room pairs as LINKS; the postal handling lanes stay cart-width.
 const OPEN_LINKS := {"hudba":[[-1,0],[0,1],[0,4]], "zasobovani":[[-1,0],[0,4]], "provoz":[[0,2],[0,3]]}
@@ -47,17 +49,24 @@ func build(id: String, wall_mat: Material) -> void:
 				var span := r.size.x if axis==0 else r.size.y
 				var begin := r.position.x if axis==0 else r.position.y
 				var line := (r.end.y if far else r.position.y) if axis==0 else (r.end.x if far else r.position.x)
-				var holes: Array[float] = []
+				# [centre, half width, head] of every opening on this wall line
+				var holes: Array = []
 				for link: Array in LINKS[id]:
 					if index!=link[0] and index!=link[1]:continue
 					if absf(float(link[3 if axis==0 else 2])-line)<.01:
-						holes.append(float(link[2 if axis==0 else 3]))
-				holes.sort()
+						holes.append([float(link[2 if axis==0 else 3]),.87,2.41])
+				# the street door is a real opening, cut exactly to its timber case
+				var street: Vector2 = STREET[id]
+				if axis==0 and far and absf(street.y-line)<.01 and street.x>begin and street.x<begin+span:
+					holes.append([street.x,STREET_HALF,STREET_HEAD])
+				holes.sort_custom(func(p: Array, q: Array) -> bool: return p[0]<q[0])
 				var cursor := begin
-				for at: float in holes:
-					segment(axis,line,cursor,at-.87,0,3.47,far)
-					segment(axis,line,at-.87,at+.87,2.41,3.47,far)
-					cursor=at+.87
+				for h: Array in holes:
+					var at: float = h[0]
+					var half: float = h[1]
+					segment(axis,line,cursor,at-half,0,3.47,far)
+					segment(axis,line,at-half,at+half,h[2],3.47,far)
+					cursor=at+half
 				segment(axis,line,cursor,begin+span,0,3.47,far)
 		dress(index,r,ROOMS[id][index][2])
 
@@ -74,19 +83,46 @@ func build(id: String, wall_mat: Material) -> void:
 				Geo.box(frame,Vector3(.09,2.41,.31),Vector3(side*.84,1.205,0),casing)
 			Geo.box(frame,Vector3(1.75,.10,.31),Vector3(0,2.37,0),casing)
 		else:
-			fit_door(frame,1.74,2.41,"wing_%s_%s" % pair)
+			fit_door(frame,1.74,2.41,"wing_%s_%s" % pair,wall)
 
-func fit_door(frame: Node3D, opening: float, top: float, key: String) -> void:
+## infill: wall finish that closes the rest of a wide structural opening (both sides
+## share it inside the wing); without it the timber/steel case itself fills the opening.
+func fit_door(frame: Node3D, opening: float, top: float, key: String, infill: Material = null) -> void:
 	var casing := Mats.metal_green() if address=="zasobovani" else Mats.wood()
-	var half_clear := .56
+	# The leaf (1.096 x 2.191 m slab) sits centred with a 3 mm joint on every side; the lining
+	# runs from the wall cut to that joint, so a closed door leaves no daylight anywhere.
+	var slab := Vector2(HingedDoor.SLAB.door_leaf)
+	var half_clear := slab.x*.5+.003
+	var head := slab.y+.003
 	var jamb := opening*.5-half_clear
+	if infill == null:
+		for side in [-1,1]:
+			Geo.solid_box(frame,Vector3(jamb,top,.24),Vector3(side*(half_clear+jamb*.5),top*.5,0),casing)
+		Geo.solid_box(frame,Vector3(half_clear*2,top-head,.24),Vector3(0,(top+head)*.5,0),casing)
+	else:
+		# walled-in reveal: plaster/brick/stone flush with both wall faces, skirting carried on
+		var thick := .209
+		for side in [-1,1]:
+			var w := jamb-.02
+			var cx: float = side*(half_clear+.02+w*.5)
+			Geo.solid_box(frame,Vector3(w,top,thick),Vector3(cx,top*.5,0),infill)
+			# skirting carried from the wall up to the architrave
+			var sk0 := half_clear+.065
+			var sk1 := opening*.5
+			for face in [-1,1]:
+				Geo.box(frame,Vector3(sk1-sk0,.165,.103),Vector3(side*(sk0+sk1)*.5,.084,face*.117),Finish.surface("oak_wood_planks",1.25,Color("#735944")))
+		Geo.solid_box(frame,Vector3(half_clear*2+.04,top-head-.02,thick),Vector3(0,(top+head+.02)*.5,0),infill)
+		# the lining itself: a 2 cm board round the leaf, through the full wall
+		for side in [-1,1]:
+			Geo.solid_box(frame,Vector3(.02,head+.02,.24),Vector3(side*(half_clear+.01),(head+.02)*.5,0),casing)
+		Geo.solid_box(frame,Vector3(half_clear*2+.04,.02,.24),Vector3(0,head+.01,0),casing)
 	for side in [-1,1]:
-		Geo.solid_box(frame,Vector3(jamb,top,.24),Vector3(side*(half_clear+jamb*.5),top*.5,0),casing)
-		Geo.box(frame,Vector3(.065,2.24,.30),Vector3(side*.591,1.12,0),casing)
-	Geo.solid_box(frame,Vector3(1.12,top-2.21,.24),Vector3(0,(top+2.21)*.5,0),casing)
+		# planted architrave, 3 cm proud of the wall face on both sides
+		Geo.box(frame,Vector3(.065,head+.065,.30),Vector3(side*(half_clear+.0325),(head+.065)*.5,0),casing)
+	Geo.box(frame,Vector3(half_clear*2+.13,.065,.30),Vector3(0,head+.0325,0),casing)
 	var leaf := HingedDoor.new()
 	leaf.name=key
-	leaf.position.x=-.55
+	leaf.position.x=-slab.x*.5
 	leaf.swing_away=true
 	leaf.hinge_material="metal" if address=="zasobovani" else "wood"
 	frame.add_child(leaf)
@@ -97,8 +133,6 @@ func fit_door(frame: Node3D, opening: float, top: float, key: String) -> void:
 		_:paint=Mats.metal_green()
 	Props.remap_materials(leaf,{"metal_cream":paint})
 	passage_doors[key]=leaf
-	for y in [.29,1.11,1.91]:
-		Geo.cyl(frame,.019,.10,Vector3(-.551,y,.039),Mats.dark_metal())
 
 func segment(axis: int, line: float, a: float, b: float, bottom: float, top: float, far: bool) -> void:
 	if b-a<.015:return

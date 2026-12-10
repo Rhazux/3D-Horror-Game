@@ -17,6 +17,11 @@ signal unlocked
 @export var model := "door_leaf"
 ## Klíč se po odemčení spotřebuje (příběh). Služební karta v samostatných případech ne.
 @export var consume_key := true
+## Skutečné rozměry křídla v modelu (šířka, výška); kování přesahuje do pantů a klik.
+const SLAB := {"door_leaf": Vector2(1.096, 2.191), "door_leaf_wide": Vector2(1.296, 2.281), "or_door_leaf": Vector2(0.885, 2.28), "ward_door_leaf": Vector2(1.035, 2.38)}
+const HALF_THICK := 0.025
+## Osa otáčení leží v hraně líce křídla na straně, kam se otevírá (jako u skutečného pantu),
+## takže otevřené křídlo nikdy nezajede do zárubně.
 ## Pokud je nastaveno, volá se místo běžné interakce (např. dveře s řetězem).
 var interact_override: Callable
 var prompt_override := ""
@@ -31,6 +36,20 @@ var _tween: Tween
 var _busy := false
 var hinge_material := "wood"
 var _motion: AudioStreamPlayer3D
+
+
+func slab() -> Vector2:
+	var v: Vector2 = SLAB.get(model, Vector2(width - 0.02, height))
+	return Vector2(minf(v.x, width), minf(v.y, height))
+
+
+## Přesune osu na líc křídla podle směru otevírání (jen u zavřeného křídla – bez skoku).
+func _set_axis(angle_deg: float) -> void:
+	if not is_instance_valid(_pivot) or absf(_pivot.rotation.y) > 0.001 or not SLAB.has(model):
+		return
+	var z := -HALF_THICK * signf(angle_deg) if angle_deg != 0.0 else 0.0
+	_pivot.position.z = z
+	_body.position.z = -z
 
 
 func _ready() -> void:
@@ -119,6 +138,8 @@ func set_open(v: bool, speed: float = 1.0, sound: bool = true) -> void:
 	_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	if v and swing == 0.0:
 		swing = open_angle
+	if v:
+		_set_axis(swing)
 	_tween.tween_property(_pivot, "rotation:y", deg_to_rad(swing if v else 0.0), 1.2 / speed)
 	_tween.tween_callback(func() -> void:
 		_busy=false
@@ -144,6 +165,8 @@ func restore_open(angle := 0.0) -> void:
 	is_open = true
 	_busy = false
 	swing = angle if angle != 0.0 else open_angle
+	_pivot.rotation.y = 0.0
+	_set_axis(swing)
 	_pivot.rotation.y = deg_to_rad(swing)
 
 
@@ -159,4 +182,4 @@ func creak_shut() -> void:
 
 
 func handle_pos() -> Vector3:
-	return _pivot.global_transform * Vector3(width - 0.1, 1.05, 0)
+	return _body.global_transform * Vector3(width - 0.1, 1.05, 0)

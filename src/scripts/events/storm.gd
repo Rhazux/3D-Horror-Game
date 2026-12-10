@@ -70,6 +70,15 @@ func _find_windows() -> void:
 					hit = true
 		if not hit:
 			continue
+		var in_leaf := false
+		var up: Node = mi.get_parent()
+		while up != null and up != level:
+			if up is HingedDoor:
+				in_leaf = true
+				break
+			up = up.get_parent()
+		if in_leaf:
+			continue                          # a vision panel in a door leaf is not a window
 		var box: AABB = mi.global_transform * mi.get_aabb()
 		var s := box.size
 		var thin := 0 if s.x < s.z else 2

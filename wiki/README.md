@@ -14,6 +14,8 @@ Pracovní znalostní báze ke hře **Odložené spisy**: jak hra funguje, z čeh
 
 ## Vývojová verze 0.14
 
+- **[Předání pro Astru (10. 12. 2026)](vyvoj/PREDANI-PRO-ASTRU.md)** – aktuální stav, co je hotové a co dál.
+
 - [Stav práce 0.14.0-dev](vyvoj/stav-0-14.md): co je hotové, rozpracované a neověřené.
 - [Předání 0.14.0-dev](vyvoj/predani-0-14.md): sestavení, změny, omezení.
 - [Registr dvaceti osob a charakteristiky A–F](systemy/registr-osob-a-charakteristiky.md)

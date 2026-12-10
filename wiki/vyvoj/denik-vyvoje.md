@@ -136,6 +136,14 @@ Vývoj pokračuje z české větve 0.13-beta, revize `cfc6bdb`. Shelved Files je
 - **Modely bez děr**: 40 modelů mělo díly naruby a byly z jedné strany průhledné. Opraveno orientací podle objemu.
 - Založena tato **wiki** (Obsidian vault).
 
+## 2026-12-09 a 10 – 0.14.0-dev (Opus)
+
+- Výjezdový rozkaz, Continue Case, Esc, J; odstranění Cold Case / Night Shift; jedna temná atmosféra.
+- Světla po místnostech ze skutečných svítidel, bouřka za okny (blesk bodovými světly za sklem), prostorové zvuky s okluzí a dozvukem, padající železná tyč, vzácné leknutí, fokus karet obtížnosti.
+- Optimalizace bez ztráty kvality, benchmark a A/B cena efektů ve Windows, video s herním zvukem.
+- Audit dveří a zárubní na 4 mapách: křídla v zárubních bez průhledných spár, doraz, panty na ose, otevírání bez průniku, venkovní dveře adres ve skutečném otvoru, zatopené schodiště, opona v kině.
+- Předáno Astře: [Předání pro Astru](PREDANI-PRO-ASTRU.md).
+
 ## 2026-12-05 – v0.9-beta „Odložené spisy“
 
 - Hra jen o případech, nový název, vlastní složka uložených her s přenosem.

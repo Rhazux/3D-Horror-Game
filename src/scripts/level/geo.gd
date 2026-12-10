@@ -192,6 +192,12 @@ static func omni(parent: Node, pos: Vector3, color: Color, energy: float, rng: f
 	l.omni_attenuation = 1.2
 	l.shadow_enabled = shadow
 	l.light_volumetric_fog_energy = 0.6
+	# interiors: a lamp further than this is behind walls anyway; fading it keeps
+	# the light count per cluster low without a visible change
+	l.distance_fade_enabled = true
+	l.distance_fade_begin = 24.0
+	l.distance_fade_length = 6.0
+	l.distance_fade_shadow = 14.0
 	parent.add_child(l)
 	return l
 

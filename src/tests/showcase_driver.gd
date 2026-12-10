@@ -102,7 +102,9 @@ func _run() -> void:
 		await _stand(bp + away * 4.2, bp + Vector3.DOWN * 0.2)
 		await _wait(1.5)
 		d._drop_prop(bar)
-		await _wait(4.5)
+		await _wait(1.5)
+		print("BAR after fall: ", bar.global_position)
+		await _wait(3.5)
 	# 4. footsteps behind a door, then a whisper further down
 	var doors: Array = game.level.doors.values()
 	if not doors.is_empty():

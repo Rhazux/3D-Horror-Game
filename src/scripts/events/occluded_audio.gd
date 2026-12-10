@@ -25,7 +25,13 @@ func _physics_process(delta: float) -> void:
 		return
 	_timer -= delta
 	if _timer <= 0.0:
-		_timer = 0.12
+		# far or inaudible sources need no ray every frame: check them less often
+		var cam := get_viewport().get_camera_3d()
+		var dist := cam.global_position.distance_to(global_position) if cam else 0.0
+		if max_distance > 0.0 and dist > max_distance:
+			_timer = 0.5
+			return
+		_timer = 0.12 if dist < 8.0 else 0.25
 		_target = 1.0 if _is_occluded() else 0.0
 	_occ = move_toward(_occ, _target, delta * 4.0)
 	volume_db = base_volume_db - 10.0 * _occ

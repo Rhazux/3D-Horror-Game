@@ -308,8 +308,18 @@ func _set_light(d: Dictionary, v: float) -> void:
 		_glow(d, v)
 
 
+var _near_t := 0.0
+
 func _flicker(delta: float) -> void:
 	var calm := GameState.calm_motion
+	# buzzing tubes out of earshot do not mix at all
+	_near_t -= delta
+	if _near_t <= 0.0 and is_instance_valid(player):
+		_near_t = 0.5
+		for d: Dictionary in _faulty:
+			var b: Variant = d.get("buzz")
+			if b is AudioStreamPlayer3D and is_instance_valid(b):
+				(b as AudioStreamPlayer3D).stream_paused = (d.node as Node3D).global_position.distance_to(player.global_position) > 10.0
 	for d: Dictionary in _faulty:
 		d.crackle_rest -= delta
 		if d.burst > 0.0:
@@ -510,9 +520,11 @@ func _drop_prop(only: RigidBody3D = null) -> bool:
 		return false
 	best.freeze = false
 	var push: Vector3 = best.get_meta("away") if best.has_meta("away") else Vector3(_rng.randf_range(-1, 1), 0, _rng.randf_range(-1, 1)).normalized()
+	best.can_sleep = false
 	if best.has_meta("away"):
-		# topple from the top: the foot stays, the bar falls into the room
-		best.apply_impulse(push * best.mass * 0.9, best.global_transform.basis.x * 0.45)
+		# topple: the bar turns about its foot and falls into the room
+		best.angular_velocity = Vector3.UP.cross(push).normalized() * 3.0
+		best.linear_velocity = push * 0.6
 	else:
 		best.apply_central_impulse(push * best.mass * 1.6 + Vector3.UP * best.mass * 0.4)
 	best.apply_torque_impulse(Vector3(_rng.randf_range(-1, 1), _rng.randf_range(-1, 1), _rng.randf_range(-1, 1)) * best.mass * 0.08)
@@ -522,7 +534,18 @@ func _drop_prop(only: RigidBody3D = null) -> bool:
 
 
 func _settle(b: RigidBody3D) -> void:
-	await get_tree().create_timer(6.0).timeout
+	# a bar caught on a frame or skirting gets another shove until it lies down
+	for i in 3:
+		await get_tree().create_timer(1.0).timeout
+		if not is_instance_valid(b) or b.global_position.y < 0.2 or not b.has_meta("away"):
+			break
+		var away: Vector3 = b.get_meta("away")
+		var side := away.rotated(Vector3.UP, (PI / 2.0) * (1.0 if i % 2 == 0 else -1.0))
+		b.angular_velocity = Vector3.UP.cross(away + side * 0.6).normalized() * 3.2
+	await get_tree().create_timer(1.5).timeout
+	if is_instance_valid(b):
+		b.can_sleep = true
+	await get_tree().create_timer(3.0).timeout
 	if is_instance_valid(b):
 		b.freeze = true                   # lies where it fell; cannot be knocked again
 		_props.erase(b)

@@ -117,6 +117,12 @@ func _rain_outside(w: Dictionary) -> void:
 	quad.material = mat
 	p.draw_pass_1 = quad
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# rain only where a window can be seen through: beyond 24 m it fades out and costs nothing
+	p.visibility_range_end = 24.0
+	p.visibility_range_end_margin = 3.0
+	p.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	p.fixed_fps = 30
+	p.interpolate = true
 	level.add_child(p)
 	var c: Vector3 = w.centre
 	p.global_position = c + (w.outward as Vector3) * 1.1 + Vector3.UP * (float(w.height) * 0.5 + 1.6)
@@ -131,6 +137,8 @@ func _glass_rain(w: Dictionary) -> void:
 	m.shader = GLASS_SHADER
 	sheet.material_override = m
 	sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	sheet.visibility_range_end = 18.0
+	sheet.visibility_range_end_margin = 2.0
 	level.add_child(sheet)
 	# just outside the pane, facing into the room
 	sheet.global_transform = Transform3D(Basis.looking_at(w.outward as Vector3, Vector3.UP), (w.centre as Vector3) + (w.outward as Vector3) * 0.03)

@@ -952,17 +952,20 @@ func _unreachable(r: String) -> Array:
 	while qi < queue.size():
 		var c := queue[qi]
 		qi += 1
-		var cx := c % nx
-		var cz := c / nx
-		for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-			var x := cx + d.x
-			var z := cz + d.y
-			if x < 0 or z < 0 or x >= nx or z >= nz:
-				continue
-			var k := z * nx + x
-			if free[k] == 1 and seen[k] == 0:
-				seen[k] = 1
-				queue.append(k)
+		# Queue flattened neighbours directly. No four-element Array allocation per cell.
+		var col:=c % nx
+		if col>0 and free[c-1] and not seen[c-1]:
+			seen[c-1]=1
+			queue.append(c-1)
+		if col+1<nx and free[c+1] and not seen[c+1]:
+			seen[c+1]=1
+			queue.append(c+1)
+		if c>=nx and free[c-nx] and not seen[c-nx]:
+			seen[c-nx]=1
+			queue.append(c-nx)
+		if c+nx<free.size() and free[c+nx] and not seen[c+nx]:
+			seen[c+nx]=1
+			queue.append(c+nx)
 	if _raster_dump:
 		var txt := ""
 		for zi in nz:

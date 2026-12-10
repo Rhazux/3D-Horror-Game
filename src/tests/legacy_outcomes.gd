@@ -17,6 +17,7 @@ func _ready() -> void:
 	var comparisons := 0
 	for c: Dictionary in archive.values():
 		var f = F.new(c)
+		if f.is_v3(): problems.append("historical archive confused with an N case")
 		for level in [1,2,3]:
 			english(f.hint(level),"hint/start")
 			hints += 1

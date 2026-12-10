@@ -82,6 +82,8 @@ static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
 	var meshes := []
 	_collect(root, meshes)
 	var groups := {}
+	var materials := {}
+	var boxes: Array = root.get_meta("merged_boxes", [])
 	var merged_nodes := 0
 	for mi: MeshInstance3D in meshes:
 		var surfaces := mi.mesh.get_surface_count()
@@ -92,38 +94,38 @@ static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
 			var prim := Mesh.PRIMITIVE_TRIANGLES
 			if mi.mesh is ArrayMesh:
 				prim = (mi.mesh as ArrayMesh).surface_get_primitive_type(s)
-			if not _material_ok(m) or prim != Mesh.PRIMITIVE_TRIANGLES:
+			if m==null or prim!=Mesh.PRIMITIVE_TRIANGLES:
+				ok=false
+				break
+			if not materials.has(m):
+				materials[m]=_batch_material(m) if _material_ok(m) else null
+			if materials[m]==null:
 				ok = false
 				break
-			mats.append(_batch_material(m))
+			mats.append(materials[m])
 		if not ok:
 			continue
-		var center := mi.global_transform * mi.get_aabb().get_center()
+		var tx:=mi.global_transform
+		var bounds:=mi.get_aabb()
+		var center := tx * bounds.get_center()
+		# One fixture test per mesh, even when it has several materials.
+		var world:=tx*bounds
+		if world.size.length_squared()<16.0: boxes.append(world)
 		var chunk: String = chunk_of.call(center)
 		var shadow := mi.cast_shadow
 		for s in surfaces:
-			var key := [chunk, mats[s].get_instance_id(), shadow]
-			var k := str(key)
+			var k := [chunk, mats[s].get_instance_id(), shadow]
 			if not groups.has(k):
 				groups[k] = {"mat": mats[s], "shadow": shadow, "chunk": chunk, "parts": []}
 			groups[k]["parts"].append([mi, s])
 		merged_nodes += 1
-	# keep where the merged pieces were, so later code can still ask "is there a
-	# fitting at this point" after the small meshes have gone into big batches
-	var boxes: Array = root.get_meta("merged_boxes", [])
-	for g0: String in groups:
-		for p0: Array in groups[g0]["parts"]:
-			var mi0: MeshInstance3D = p0[0]
-			var a0: AABB = mi0.global_transform * mi0.get_aabb()
-			if a0.size.length() < 4.0:
-				boxes.append(a0)
 	root.set_meta("merged_boxes", boxes)
 	var created := 0
 	var done := {}
 	var batch_root := Node3D.new()
 	batch_root.name = "SloucenaGeometrie"
 	root.add_child(batch_root)
-	for k: String in groups:
+	for k: Array in groups:
 		var g: Dictionary = groups[k]
 		var parts: Array = g["parts"]
 		var st := SurfaceTool.new()
@@ -153,7 +155,8 @@ static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
 		var parent:=mi.get_parent()
 		while parent!=null and parent!=root:
 			if parent.has_meta("station"):
-				mi.free()
+				# Never invalidate a key during iteration over the merged set.
+				mi.queue_free()
 				removed+=1
 				break
 			parent=parent.get_parent()

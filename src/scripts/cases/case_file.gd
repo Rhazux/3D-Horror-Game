@@ -602,7 +602,8 @@ func _without_traits(e: Dictionary) -> Dictionary:
 
 # ------------------------------------------------------------ v3: stálé charakteristiky
 func is_v3() -> bool:
-	return int(c.get("gen_version", 0)) == 3
+	# Historical S cases also used local generation number 3.
+	return is_new() and int(c.get("gen_version", 0)) == 3
 
 ## Characteristic code of a found trace ("" for other records).
 func trait_code(id: String) -> String:

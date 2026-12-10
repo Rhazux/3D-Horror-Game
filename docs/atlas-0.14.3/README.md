@@ -4,7 +4,7 @@
 
 ## Poslech před a po · 0.14.3.2-dev
 
-[Windows a výsledky po stažení](../../wiki/technika/prejimka-v0-14-3-1.md) · [Technická matice](data/matice-audio.csv) · [Tabulky u dveří](data/cedule.csv)
+[Windows a výsledky po stažení](../../wiki/technika/prejimka-v0-14-3-2.md) · [Technická matice](data/matice-weather.csv) · [Tabulky u dveří v P](data/cedule.csv)
 
 [Zvuková galerie pro prohlížeč](zvuk/POSLECH.html) · [Měření](zvuk/mereni.csv) · [Metoda a omezení](../../wiki/grafika-a-zvuk/zvuky-a-hudba.md) · [Původ nahrávek](../../tools/SOUND-SOURCES.md)
 

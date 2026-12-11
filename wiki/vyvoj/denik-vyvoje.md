@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-11 · 0.14.4.1-dev
+
+[[stav-0-14-4-1|Úchop, terminál a kontrola průchodů]] · [Osm dvojic snímků](../../docs/atlas-0.14.4.1/README.md). V nemocnici mají sudy i květináč víc prostoru.
+
 ## 2026-12-11 · návrat do knihy ve verzi 0.14.4-dev
 
 [[stav-0-14-4|Ovládání, cvičení a ověření]] · [Snímky Windows](../../docs/atlas-0.14.4/README.md). Laboratoř i protokol mají vlastní návrat do knihy. AP-2 umožňuje zastavit změnu obrazu a zapsat časy z obou pásek.

@@ -28,7 +28,7 @@ signal closed
 signal shelve_failed
 
 var _level := 0
-var handbook_shell: SubViewportContainer
+var handbook_shell: TextureRect
 var _root := Control.new()
 var _left := VBoxContainer.new()
 var _right := VBoxContainer.new()
@@ -166,11 +166,9 @@ func _fit() -> void:
 	var vp := get_viewport_rect().size
 	var s := minf(vp.x / DESIGN.x, vp.y / (DESIGN.y + 30)) * 0.97
 	if is_instance_valid(handbook_shell) and handbook_shell.visible:
-		var frame: Vector2 = handbook_shell.FRAME
-		var fit := minf(vp.x/frame.x,vp.y/frame.y)
-		handbook_shell.set_resolution(Vector2i(frame*fit))
-		handbook_shell.position = (vp-handbook_shell.size)*.5
-		s = fit * 1.063
+		handbook_shell.fit_to(vp,_root,false)
+		var fit := minf(vp.x / 1920.0,vp.y / 1080.0)
+		s = fit * minf(1330.0 / DESIGN.x, 775.0 / DESIGN.y)
 	_root.scale = Vector2(s, s)
 	_root.position = (vp - DESIGN * s) * 0.5
 

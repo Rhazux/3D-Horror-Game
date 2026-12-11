@@ -159,12 +159,7 @@ func _ready() -> void:
 
 
 func _fit() -> void:
-	var vp := get_viewport_rect().size
-	var s := minf(vp.x / shell.FRAME.x, vp.y / shell.FRAME.y)
-	_root.scale = Vector2(s, s)
-	_root.position = (vp - DESIGN * s) * 0.5
-	shell.set_resolution(Vector2i(shell.FRAME*s))
-	shell.position = (vp-shell.size)*.5
+	shell.fit_to(get_viewport_rect().size, _root, mode == "terminal")
 
 
 # ------------------------------------------------------------ kostra deníku
@@ -226,36 +221,19 @@ func _build_crt() -> void:
 	_crt.size = DESIGN
 	_crt.visible = false
 	_root.add_child(_crt)
-	var case_ := Panel.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color("#cfc6ad")
-	sb.set_corner_radius_all(34)
-	sb.border_color = Color("#8f876f")
-	sb.set_border_width_all(6)
-	sb.shadow_color = Color(0, 0, 0, 0.6)
-	sb.shadow_size = 30
-	case_.add_theme_stylebox_override("panel", sb)
-	case_.position = Vector2(110, 20)
-	case_.size = Vector2(1500, 960)
-	_crt.add_child(case_)
 	var screen := Panel.new()
 	var ss := StyleBoxFlat.new()
 	ss.bg_color = CRT_BG
 	ss.set_corner_radius_all(40)
 	ss.border_color = Color("#141410")
-	ss.set_border_width_all(14)
+	ss.set_border_width_all(5)
 	screen.add_theme_stylebox_override("panel", ss)
 	screen.position = Vector2(170, 70)
 	screen.size = Vector2(1380, 820)
 	_crt.add_child(screen)
 	var brand := _lbl(tr("phone.workstation"), 18, Color("#5c5546"), _f_title)
-	brand.position = Vector2(180, 905)
+	brand.position = Vector2(190, 914)
 	_crt.add_child(brand)
-	var led := ColorRect.new()
-	led.color = Color("#69ff8f")
-	led.position = Vector2(1500, 912)
-	led.size = Vector2(14, 14)
-	_crt.add_child(led)
 	_crt_tabs.position = Vector2(230, 108)
 	_crt_tabs.add_theme_constant_override("separation", 28)
 	_crt.add_child(_crt_tabs)
@@ -399,6 +377,7 @@ func _redraw() -> void:
 		redraw_times.clear()
 		_stamp_usec = Time.get_ticks_usec()
 	var terminal := mode == "terminal"
+	_fit()
 	_book.visible = not terminal
 	_crt.visible = terminal
 	if terminal:

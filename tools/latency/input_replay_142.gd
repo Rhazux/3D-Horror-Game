@@ -99,6 +99,9 @@ func _physics_process(_dt:float):
 		return
 	var row:Array=tape[i]
 	phase=row[4]
+	if "--qa-grips" in OS.get_cmdline_user_args():
+		phase=["lift_tape","tweezers","print","sample"][i/576%4]
+		if i%576==0:game._equip(phase)
 	var yaw:=float(row[0])
 	var pitch:=float(row[1])
 	# Rotate continuously while retaining the recorded movement vector in world space.

@@ -7,6 +7,12 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-11 · 0.14.4.3-dev
+
+[[stav-0-14-4-3|Skutečné 3D ruce]] · [Srovnání a video](../../docs/atlas-0.14.4.3/README.md)
+
+Každý prst se při zvednutí a použití nástroje ohýbá ve třech kloubech. Obě ruce terminálu se sevřou kolem bočních držadel. Záznam ověřil pohyb jednotlivých článků i jediný zápis za odběr. Na kontrolní trase kleslo průměrné FPS přibližně o 2,4 %.
+
 ## 2026-12-11 · 0.14.4.2-dev
 
 [[stav-0-14-4-2|Odběry, dosednutí nábytku a spáry oken]] · [Galerie, šest videí a zvuk nemocnice](../../docs/atlas-0.14.4.2/README.md)

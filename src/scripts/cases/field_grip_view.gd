@@ -1,9 +1,9 @@
 extends Node3D
-## One registered right hand. Pivot is the working end, not the wrist.
-const SHEET:=preload("res://assets/ui/field_grips.png")
-const CELLS:={"lift_tape":0,"print":1,"sample":2,"tweezers":3}
-const TIPS:=[Vector2(.113,.046),Vector2(.098,.030),Vector2(.091,.033),Vector2(.074,.029)]
-var art:=Sprite2D.new()
+## One transparent depth buffer for a real skinned hand, instrument and cuff.
+const HAND:=preload("res://scripts/cases/field_hand_rig.gd")
+var art:=Node2D.new()
+var view:=SubViewport.new()
+var rig:=HAND.new()
 var camera:Camera3D
 var tool:String
 var target:Node3D
@@ -17,19 +17,17 @@ var phase:=0.
 var last_contact:=Vector2.ZERO
 var switch_time:=0.
 var stowed:=false
+var clock:=0.
+var panel:=SubViewportContainer.new()
 
 func change_tool(kind:String)->void:
 	if tool==kind:return
 	tool=kind
 	switch_time=.135 if elapsed>.15 else .001
 	stowed=kind==""
-	# A single Sprite2D retracts, changes cell below the frame and comes back.
 
-func _select_cell(kind:String)->void:
-	var cell:int=CELLS[kind]
-	var side:=SHEET.get_size()*.5
-	art.region_rect=Rect2(Vector2(cell%2,cell/2)*side+Vector2.ONE*2.,side-Vector2.ONE*4.)
-	art.offset=-TIPS[cell]*art.region_rect.size
+func _seat_instrument(kind:String)->void:
+	rig.equip(kind)
 	art.name="TraceTool" if kind in ["tweezers","lift_tape"] else "SamplingTool"
 
 func setup(cam:Camera3D,kind:String,person:Player=null)->void:
@@ -37,13 +35,20 @@ func setup(cam:Camera3D,kind:String,person:Player=null)->void:
 	actor=person
 	tool=kind
 	name="FieldGrip"
-	art.texture=SHEET
-	art.region_enabled=true
-	_select_cell(kind)
-	art.region_filter_clip_enabled=true
-	art.centered=false
-	art.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(art)
+	panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	panel.position=Vector2.ZERO
+	art.add_child(panel)
+	view.size=Vector2i(770,850)
+	view.transparent_bg=true
+	view.own_world_3d=true
+	view.msaa_3d=Viewport.MSAA_2X
+	view.positional_shadow_atlas_size=0
+	panel.add_child(view)
+	view.add_child(rig)
+	rig.build()
+	panel.position=-rig.camera.unproject_position(Vector3.ZERO)
+	_seat_instrument(kind)
 	visibility_changed.connect(_sync_visibility)
 	previous=camera.global_basis.z
 	_sync_visibility()
@@ -54,11 +59,12 @@ func _sync_visibility()->void:
 
 func follow_tip(point:Node3D)->void:
 	if switch_time>0. and not stowed:
-		_select_cell(tool)
+		_seat_instrument(tool)
 		switch_time=0.
 		elapsed=0.
 	target=point
-	# Retain the physical probe for world coordinates and the jaw animation.
+	rig.jaw_pressure=0.
+	# The real pickup anchor is the working end of the rendered instrument.
 	point.hide()
 
 func _process(delta:float)->void:
@@ -66,14 +72,16 @@ func _process(delta:float)->void:
 	if switch_time>0.:
 		switch_time=maxf(0.,switch_time-delta)
 		if switch_time==0.:
-			if not stowed:_select_cell(tool)
+			if not stowed:_seat_instrument(tool)
 			elapsed=0.
 	if stowed and switch_time==0.:
 		art.hide()
+		view.render_target_update_mode=SubViewport.UPDATE_DISABLED
 		return
 	var visible_now:=is_visible_in_tree() and camera.current
 	if actor:visible_now=visible_now and actor.controls_enabled
 	art.visible=visible_now
+	view.render_target_update_mode=SubViewport.UPDATE_ALWAYS if visible_now else SubViewport.UPDATE_DISABLED
 	if not visible_now:return
 	var screen:=get_viewport().get_visible_rect().size
 	var h:=screen.y
@@ -90,7 +98,7 @@ func _process(delta:float)->void:
 	previous=camera.global_basis.z
 	var inertia:=Vector2(-drift.x,drift.y).limit_length(.04)
 	sway=sway.lerp(inertia,1.-exp(-delta*10.))
-	var rest:=Vector2(screen.x*.611,h*.453)+h*(sway+Vector2(.008*speed*sin(phase),(.003+.009*speed)*cos(phase)))
+	var rest:=Vector2(screen.x*.611,h*.445)+h*(sway+Vector2(.008*speed*sin(phase),(.003+.009*speed)*cos(phase)))
 	var tracking:=is_instance_valid(target) and not target.is_queued_for_deletion() and not camera.is_position_behind(target.global_position)
 	if tracking:
 		var tip:=camera.unproject_position(target.global_position)
@@ -108,7 +116,13 @@ func _process(delta:float)->void:
 	var sweep:=sin(PI*lift)
 	point+=Vector2(.112*lift-.023*sweep,.65*lift)*h
 	art.position=point
-	var pitch:float={"sample":.15,"print":.105,"lift_tape":.125,"tweezers":.085}.get(tool,.12)
-	art.rotation=pitch+.04*blend+.29*lift+sway.x*.62+.009*speed*sin(phase)
-	var edge:=clampf((h-point.y)*1.23,.68*h,.84*h)
-	art.scale=Vector2.ONE*(edge/art.region_rect.size.y)
+	clock+=delta
+	var closed:=smoothstep(.015,.315,elapsed)
+	if switch_time>0.:closed=smoothstep(0.,.135,switch_time)
+	art.scale=Vector2.ONE*(h/776.)*(1.+blend*.065)
+	if not is_instance_valid(target) or target.is_queued_for_deletion():
+		rig.jaw_pressure=move_toward(rig.jaw_pressure,0.,delta*6.)
+	rig.pose(closed,blend,clock,sway,exposure)
+
+func press_jaws(amount:float)->void:
+	rig.jaw_pressure=amount

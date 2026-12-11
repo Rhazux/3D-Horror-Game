@@ -219,7 +219,7 @@ func interact(_player: Node) -> void:
 			_busy = true
 			var held: Node3D = scene.get("held_model") if scene and scene.has_method("_equip") else get_meta("practice_grip",null) if has_meta("practice_grip") else null
 			var contact := Vector3(.073,.045,.023) if fibres else Vector3(.02,.048,0)
-			var tip := preload("res://scripts/cases/pavilion_fittings.gd").working_tool(self,tool)
+			var tip:=_contact_anchor(tool,held)
 			tip.rotation_degrees = Vector3(156,0,12)
 			tip.position = contact + Vector3(.025,.075,.04)
 			if is_instance_valid(held):held.follow_tip(tip)
@@ -227,6 +227,8 @@ func interact(_player: Node) -> void:
 			motion.tween_property(tip,"position",contact,.27).set_trans(Tween.TRANS_SINE)
 			if fibres:
 				motion.tween_interval(.12)
+			elif is_instance_valid(held):
+				motion.tween_method(held.press_jaws,0.,1.,.12).set_trans(Tween.TRANS_SINE)
 			else:
 				motion.tween_property(tip.get_meta("JawLeft"),"rotation:z",-.012,.12)
 				motion.parallel().tween_property(tip.get_meta("JawRight"),"rotation:z",.012,.12)
@@ -287,10 +289,18 @@ func interact(_player: Node) -> void:
 		if scene and scene.has_method("_equip") and (scene.file.held_tool!=kind or not scene._can_act()):return
 	used.emit(evidence_id)
 
+func _contact_anchor(id:String,held:Node3D)->Node3D:
+	if not is_instance_valid(held):
+		return preload("res://scripts/cases/pavilion_fittings.gd").working_tool(self,id)
+	# The hand has its own depth buffer. Only track the actual 3D contact point here.
+	var point:=Node3D.new()
+	add_child(point)
+	return point
+
 func _place_tool(start: Vector3) -> Node3D:
 	var scene:=get_tree().current_scene
 	var held:Node3D=scene.get("held_model") if scene and scene.has_method("_equip") else get_meta("practice_grip",null) if has_meta("practice_grip") else null
-	var tool:=preload("res://scripts/cases/pavilion_fittings.gd").working_tool(self,kind)
+	var tool:=_contact_anchor(kind,held)
 	tool.rotation_degrees=Vector3(156,0,12)
 	tool.position=start
 	if is_instance_valid(held):held.follow_tip(tool)

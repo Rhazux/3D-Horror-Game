@@ -20,3 +20,11 @@ https://polyhaven.com/a/dirty_carpet
 https://polyhaven.com/a/rusty_painted_metal
 https://polyhaven.com/a/quatrefoil_jacquard_fabric
 https://polyhaven.com/a/plaster_stone_wall_02
+
+First-person investigator hands (0.14.4.3)
+MakeHuman base mesh, default rig and weights. CC0 1.0. Data Collection AB, Joel Palmius and Jonas Hauquier.
+https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482
+Aksel skin by Mindfront, MakeHuman Community natural male skin collection (CC0). Only hand and wrist texture regions are used.
+https://static.makehumancommunity.org/assets/assetpacks/skins02.html
+https://creativecommons.org/publicdomain/zero/1.0/
+Adaptations include mesh selection, subdivision, binding, local skeleton, procedural animation, material response and cuff.

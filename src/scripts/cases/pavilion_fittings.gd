@@ -263,9 +263,9 @@ static func tool_body(grip:Node3D,kind:String)->Node3D:
 		for y:float in [.053,.057,.079]:
 			Geo.cyl(grip,.0114 if y>.07 else .0093,.0014,Vector3.UP*y,band,Vector3.ZERO,32)
 		Geo.cyl(grip,.019,.035,Vector3.UP*.098,Mats.solid(Color("#3e342e"),.98),Vector3.ZERO,32,.009)
-		for i in 24:
-			var angle:=TAU*i/24.0
-			var tuft:=Geo.cyl(grip,.0023,.036+.002*sin(7.0*i),Vector3(sin(angle)*.0135,.098,cos(angle)*.0135),Mats.solid(Color("#55463a") if i%3 else Color("#71604e"),.97),Vector3.ZERO,7,.0014)
+		for i in 52:
+			var angle:=TAU*i/52.0
+			var tuft:=Geo.cyl(grip,.00125,.035+.003*sin(7.0*i),Vector3(sin(angle)*.0135,.098,cos(angle)*.0135),Mats.solid(Color("#55463a") if i%3 else Color("#71604e"),.97),Vector3.ZERO,7,.00083)
 			tuft.quaternion=Quaternion(Vector3.UP,Vector3(sin(angle)*.28,1,cos(angle)*.28).normalized())
 	return grip
 
@@ -277,12 +277,8 @@ static func trace_tool(parent: Node3D, kind: String) -> Node3D:
 	if kind == "lift_tape":
 		# A single thin sheet bent across both axes. The free edge curls away
 		# from the backing. Only this sheet blends, the paper tab stays opaque.
-		var film:=StandardMaterial3D.new()
-		film.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
-		film.cull_mode=BaseMaterial3D.CULL_DISABLED
-		film.albedo_color=Color(.63,.78,.76,.21)
-		film.roughness=.21
-		film.metallic_specular=.65
+		var film:=ShaderMaterial.new()
+		film.shader=preload("res://assets/shaders/field_film.gdshader")
 		var sheet:=SurfaceTool.new()
 		sheet.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for i in 21:
@@ -303,7 +299,8 @@ static func trace_tool(parent: Node3D, kind: String) -> Node3D:
 		var label:=_lift_stock()
 		Geo.box(tip,Vector3(.032,.054,.00072),Vector3(0,-.102,0),label,Vector3.ZERO,false)
 	else:
-		var steel := Mats.solid(Color("#afb6b5"),.39,.84)
+		var steel:=ShaderMaterial.new()
+		steel.shader=preload("res://assets/shaders/field_steel.gdshader")
 		Geo.box(tip,Vector3(.009,.031,.006),Vector3(0,-.126,0),steel)
 		for side: float in [-1.,1.]:
 			var jaw := Geo.node(tip,Vector3(0,-.113,0))

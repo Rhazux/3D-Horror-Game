@@ -1,0 +1,37 @@
+
+=== MAP 2 N333-AAHE8-A zasobovani
+colliders from 6610 meshes
+door Door_L_A               at (16.5, 0.0, 3.58) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map2_Door_L_A.png]
+door Door_O_L               at (11.83, 0.0, 8.25) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map2_Door_O_L.png]
+door Door_O_T               at (16.5, 0.0, 11.83) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map2_Door_O_T.png]
+door Door_R_O               at (8.25, 0.0, 11.83) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map2_Door_R_O.png]
+door Door_R_S               at (3.58, 0.0, 8.25) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map2_Door_R_S.png]
+door Door_S_L               at (8.25, 0.0, 3.58) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map2_Door_S_L.png]
+door Door_T_A               at (20.08, 0.0, 8.25) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map2_Door_T_A.png]
+door Door_T_X               at (20.08, 0.0, 16.5) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map2_Door_T_X.png]
+door Door_V_R               at (3.58, 0.0, 16.5) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map2_Door_V_R.png]
+door ReturnsLocker          at (12.36, 0.0, 50.51) w0.460 h1.560  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map2_ReturnsLocker.png]
+door service_hall           at (6.22, 0.0, 24.75) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map2_service_hall.png]
+door wing_0_1               at (0.13, 0.0, 47.8) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map2_wing_0_1.png]
+door wing_0_3               at (2.18, 0.0, 49.35) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map2_wing_0_3.png]
+door wing_0_5               at (7.93, 0.0, 49.35) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map2_wing_0_5.png]
+door wing_1_2               at (-3.62, 0.0, 49.35) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map2_wing_1_2.png]
+door wing_2_3               at (0.13, 0.0, 52.7) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map2_wing_2_3.png]
+window at (11.16, 2.53, 29.35) 2.10x1.69  see-through cm² 0 -> OK
+window at (11.16, 2.53, 32.75) 2.10x1.69  see-through cm² 0 -> OK
+window at (11.16, 2.53, 36.15) 2.10x1.69  see-through cm² 0 -> OK
+window at (0.0, 1.65, 12.38) 1.53x1.33  see-through cm² 0 -> OK
+window at (0.0, 1.65, 4.13) 1.53x1.33  see-through cm² 0 -> OK
+window at (4.13, 1.65, 0.0) 1.53x1.33  see-through cm² 0 -> OK
+window at (12.38, 1.65, 16.5) 1.53x1.33  see-through cm² 0 -> OK
+window at (12.38, 1.65, 0.0) 1.53x1.33  see-through cm² 0 -> OK
+window at (24.75, 1.65, 4.13) 1.53x1.33  see-through cm² 0 -> OK
+window at (20.63, 1.65, 0.0) 1.53x1.33  see-through cm² 0 -> OK
+window at (24.75, 1.65, 12.38) 1.53x1.33  see-through cm² 0 -> OK
+window at (24.75, 1.65, 20.63) 1.53x1.33  see-through cm² 0 -> OK
+window at (16.5, 1.65, 20.63) 1.53x1.33  see-through cm² 0 -> OK
+window at (20.63, 1.65, 24.75) 1.53x1.33  see-through cm² 0 -> OK
+wall doorway  Parcel acceptance  at (2.43, 1.18, 42.35)  1.60 x 2.28 m from y 0.06 (2280 cells)
+wall doorway  Parcel acceptance  at (10.13, 1.18, 44.35)  1.56 x 2.28 m from y 0.06 (2223 cells)
+
+PROBLEMS 0

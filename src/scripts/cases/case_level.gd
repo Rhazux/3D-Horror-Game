@@ -409,7 +409,7 @@ func _free_wall(role: String, rect: Rect2) -> bool:
 
 
 ## Modely, jejichž skutečný půdorys je větší než kolizní krabice (pult do L).
-const FOOT_OVERRIDE := {"reception_counter": [Vector3(3.7, 1.1, 2.35), Vector3(0, 0, -0.8)],
+const FOOT_OVERRIDE := {"radiator":[Vector3(1.145,.635,.10),Vector3(.0525,.4225,.05)],"filing_cabinet":[Vector3(.50,1.35,.88),Vector3(0,.675,.13)],"cardboard_box":[Vector3(.50,.37,.500),Vector3(0,.185,.07)],"reception_counter": [Vector3(3.7, 1.1, 2.35), Vector3(0, 0, -0.8)],
 	"iv_stand": [Vector3(0.7, 1.9, 0.7), Vector3.ZERO], "wheelchair": [Vector3(0.7, 1.0, 1.1), Vector3.ZERO]}
 
 

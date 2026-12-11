@@ -69,6 +69,17 @@ func build_async(progress: Callable, _preview: bool = false) -> void:
 	# Original furniture contributes its collision footprint to the normal
 	# placement solver; reserve the centre aisle for passage to the north.
 	await get_tree().physics_frame
+	# Visible drawer fronts, valve heads and open box flaps extend beyond the physics hull.
+	for prop:Node3D in find_children("*","Node3D",true,false):
+		if not prop.has_meta("prop_root") or not prop.is_visible_in_tree():continue
+		var model:String=prop.get_meta("prop_root")
+		if model not in ["radiator","cardboard_box","filing_cabinet"]:continue
+		for mesh:MeshInstance3D in prop.find_children("*","MeshInstance3D",true,false):
+			if not mesh.mesh:continue
+			var b:AABB=mesh.global_transform*mesh.get_aabb()
+			var rect:=Rect2(b.position.x,b.position.z,b.size.x,b.size.z).grow(.025)
+			for role:String in room_rects:
+				if room_rects[role].intersects(rect):_blocked[role].append(rect)
 	for shape:CollisionShape3D in find_children("*","CollisionShape3D",true,false):
 		if not shape.shape is BoxShape3D or not shape.get_parent() is PhysicsBody3D:continue
 		var bounds:AABB=shape.global_transform*AABB(-shape.shape.size/2,shape.shape.size)

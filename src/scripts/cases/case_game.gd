@@ -29,6 +29,9 @@ var _result: CaseResult
 var _player_ui: CasePlayer
 var _return_to_tape_card := false
 var _intro: CaseIntro
+var lifted_carrier:Node3D
+var item_transition:=false
+var field_camera:=false
 var held_model: Node3D
 var return_to_exit := false
 var terminal_save := Timer.new()
@@ -96,6 +99,10 @@ func _ready() -> void:
 		n.used.connect(_on_used)
 		if file.has(id):
 			n.collected = true
+	for pickup in level.pickup_nodes.values():
+		if pickup is Pickup and pickup.model=="key":pickup.picked.connect(_key_turn.bind(false))
+	for door in level.doors.values():
+		if door is HingedDoor and door.consume_key and not door.key_item.is_empty():door.unlocked.connect(_key_turn)
 	# předměty už sebrané v uloženém stavu
 	if not save.is_empty():
 		GameState.inventory.clear()
@@ -554,7 +561,7 @@ func _on_result_action(act: String) -> void:
 
 # ------------------------------------------------------------ interakce se stopami
 func _can_act() -> bool:
-	return _ready_done and player.controls_enabled and not get_tree().paused and not _seated and not _taking_sample()
+	return not item_transition and _ready_done and player.controls_enabled and not get_tree().paused and not _seated and not _taking_sample()
 
 
 func _taking_sample()->bool:
@@ -567,6 +574,25 @@ func _on_used(id: String) -> void:
 		return
 	var e: Dictionary = file.display_ev(id)
 	var node = level.evidence_nodes[id]
+	# Inspect the actual carrier before its record opens. Interruption gives
+	# control back without collecting evidence or changing the saved tool slot.
+	var carrier:String={"doc":"folio","overlay":"folio","photo":"photo","tape":"cassette","phone":"handset"}.get(str(e.kind),"")
+	if e.has("recording"):carrier="cassette"
+	if not carrier.is_empty() and is_instance_valid(held_model):
+		item_transition=true
+		var restore:String=held_model.tool
+		held_model.rig.inscription=String(e.get("title",""))
+		held_model.rig.abstract=String(e.get("front","")).strip_edges()
+		lifted_carrier=node.receiver if carrier=="handset" else node
+		if is_instance_valid(lifted_carrier):lifted_carrier.hide()
+		held_model.change_tool(carrier)
+		await get_tree().create_timer(.69,true).timeout
+		if not is_inside_tree() or not is_instance_valid(held_model):return
+		held_model.change_tool(restore)
+		item_transition=false
+		if not _can_act():
+			_return_carrier()
+			return
 	match String(e["kind"]):
 		"terminal":
 			GameState.play_2d("keypad_beep", -15.0)
@@ -640,13 +666,19 @@ func _desk_closed() -> void:
 
 
 func _pause_for_ui() -> void:
+	if is_instance_valid(held_model):held_model.hide()
 	player.set_controls(false)
 	GameState.reading_case = true
 	get_tree().paused = true
 	GameState.free_cursor()
 
 
+func _return_carrier()->void:
+	if is_instance_valid(lifted_carrier):lifted_carrier.show()
+	lifted_carrier=null
+
 func _resume() -> void:
+	_return_carrier()
 	hud.show()
 	if is_instance_valid(held_model): held_model.show()
 	GameState.reading_case = false
@@ -662,15 +694,46 @@ func _resume() -> void:
 
 func _equip(kind: String) -> void:
 	if _taking_sample():return
+	field_camera=kind=="camera"
 	file.held_tool=kind if kind in ["sample","print","tweezers","lift_tape"] else ""
+	var visual:String=("camera" if field_camera else "torch") if file.held_tool.is_empty() else file.held_tool
 	if is_instance_valid(held_model):
-		held_model.change_tool(file.held_tool)
-	elif file.held_tool!="":
-		held_model=preload("res://scripts/cases/pavilion_fittings.gd").handheld(player.cam,file.held_tool)
+		held_model.change_tool(visual)
+	else:
+		held_model=preload("res://scripts/cases/pavilion_fittings.gd").handheld(player.cam,visual)
+
+func _field_exposure()->void:
+	if DisplayServer.get_name()=="headless":return
+	item_transition=true
+	held_model.shutter=1.
+	GameState.play_2d("flashlight_click",-15.)
+	await RenderingServer.frame_post_draw
+	var folder:="user://field_photos"
+	var err:=DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
+	if err==OK:
+		var photo:=get_viewport().get_texture().get_image()
+		err=photo.save_jpg(folder.path_join("%s-%d-%d.jpg"%[file.c.code,int(Time.get_unix_time_from_system()),Time.get_ticks_msec()]),.94)
+	GameState.show_message(tr("Field photograph saved") if err==OK else tr("Unable to save photograph"),2.)
+	item_transition=false
+
+func _key_turn(unlock:=true)->void:
+	if not is_instance_valid(held_model) or not _can_act():return
+	var previous:String=held_model.tool
+	item_transition=true
+	held_model.rig.turning_key=unlock
+	held_model.change_tool("key")
+	await get_tree().create_timer(.62,true).timeout
+	if is_instance_valid(held_model):held_model.change_tool(previous)
+	item_transition=false
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and _can_act() and event.physical_keycode in [KEY_1,KEY_2,KEY_3]:
-		_equip({KEY_1:"sample",KEY_2:"print",KEY_3:""}[event.physical_keycode])
+	if field_camera and _can_act() and event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
+		get_viewport().set_input_as_handled()
+		_field_exposure()
+		return
+	if event is InputEventKey and event.pressed and not event.echo and _can_act() and event.physical_keycode in [KEY_1,KEY_2,KEY_3,KEY_4]:
+		_equip({KEY_1:"sample",KEY_2:"print",KEY_3:"",KEY_4:"camera"}[event.physical_keycode])
+		if field_camera:GameState.show_message(tr("Field camera · Left click to take a photograph"),3.)
 		_autosave()
 		get_viewport().set_input_as_handled()
 		return

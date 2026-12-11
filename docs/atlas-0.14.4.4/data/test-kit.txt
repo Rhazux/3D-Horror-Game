@@ -1,0 +1,5 @@
+PCK 7ee77037c9ebe956d2e6040e1ddb896c229d565379f190ab6cc3fb28b3410c11
+PICKUP CODE N413-AAEDM-A
+PICKUP B tweezers Take cord with tweezers 2
+PICKUP C lift_tape Lift fibres with tape 3
+PICKUP FINISH 0

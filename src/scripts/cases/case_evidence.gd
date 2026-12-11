@@ -17,6 +17,7 @@ var collected := false:
 			ticket.text = "✓  FILED" if value else "◆  RECORD"
 			ticket.modulate = Color("#344039") if value else Color("#761e15")
 var _busy := false
+var receiver:Node3D
 
 
 func configure(e: Dictionary) -> void:
@@ -36,7 +37,10 @@ func _ready() -> void:
 		"phone":
 			# nástěnný služební telefon se seznamem linek
 			Geo.box(self, Vector3(0.2, 0.28, 0.08), Vector3(0, 0, 0.04), Mats.solid(Color(0.52, 0.5, 0.42), 0.5))
-			Geo.box(self, Vector3(0.05, 0.22, 0.06), Vector3(-0.06, 0.0, 0.11), Mats.solid(Color(0.12, 0.12, 0.11), 0.35))
+			receiver=preload("res://assets/models/field_equipment/handset.glb").instantiate()
+			add_child(receiver)
+			receiver.position=Vector3(-.06,.0,.109)
+			Geo.box(self,Vector3(.034,.009,.025),Vector3(-.06,.055,.093),Mats.chrome(),Vector3.ZERO,false)
 			Geo.cyl(self, 0.035, 0.012, Vector3(0.04, 0.02, 0.085), Mats.chrome(), Vector3(90, 0, 0), 12)
 			Geo.box(self, Vector3(0.32, 0.2, 0.004), Vector3(0, 0.3, 0.003), Mats.sheet())
 			Geo.label(self, tr("sign.phone"), Vector3(0, 0.3, 0.007), Vector3.ZERO, 32, 0.0011, Color(0.15, 0.15, 0.15))
@@ -241,7 +245,22 @@ func interact(_player: Node) -> void:
 			_busy = false
 		elif method == "photo":
 			_busy = true
-			GameState.play_3d("keypad_beep", global_position, -10.0, 0.5)
+			var scene:=get_tree().current_scene
+			var grip:Node3D=scene.get("held_model") if scene and scene.has_method("_equip") else null
+			var restore:=""
+			if is_instance_valid(grip):
+				restore=grip.tool
+				scene.item_transition=true
+				grip.change_tool("camera")
+				await get_tree().create_timer(.47,true).timeout
+				if not is_inside_tree() or not is_instance_valid(grip):return
+				if not scene.player.controls_enabled or get_tree().paused:
+					grip.change_tool(restore)
+					scene.item_transition=false
+					_busy=false
+					return
+				grip.shutter=1.
+			GameState.play_3d("flashlight_click", global_position, -10.0, 0.5)
 			var flash := OmniLight3D.new()
 			flash.light_energy = 6.0
 			flash.omni_range = 1.6
@@ -251,6 +270,9 @@ func interact(_player: Node) -> void:
 			ft.tween_property(flash, "light_energy", 0.0, 0.18)
 			await ft.finished
 			flash.queue_free()
+			if is_instance_valid(grip):
+				grip.change_tool(restore)
+				scene.item_transition=false
 			_busy = false
 		used.emit(evidence_id)
 		return

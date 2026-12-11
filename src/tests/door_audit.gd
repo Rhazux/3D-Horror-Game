@@ -18,15 +18,17 @@ var problems := 0
 func _ready() -> void:
 	var maps := [0, 1, 2, 3]
 	var walls := true
+	var base_seed:=5150
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out = a.substr(6)
 		if a.begins_with("--maps="): maps = Array(a.substr(7).split(",")).map(func(x): return int(x))
+		if a.begins_with("--seed="):base_seed=int(a.substr(7))
 		if a == "--no-walls": walls = false
 	DirAccess.make_dir_recursive_absolute(out)
 	GameState.calibrated = true
 	await get_tree().process_frame
 	for map in maps:
-		var c: Dictionary = V3.generate_new(map, [0, 1, 2, 3][map], 5150 + map)
+		var c: Dictionary = V3.generate_new(map, [0, 1, 2, 3][map], base_seed + map)
 		CaseSession.pending_case = c
 		var game: Node = load("res://scenes/case_game.tscn").instantiate()
 		get_tree().root.add_child(game)

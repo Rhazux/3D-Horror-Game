@@ -1,0 +1,14 @@
+{
+  "before": {
+    "lift_tape": 46.485,
+    "tweezers": 46.428,
+    "sample": 45.77,
+    "print": 48.521
+  },
+  "after": {
+    "lift_tape": 46.746,
+    "tweezers": 44.951,
+    "sample": 43.287,
+    "print": 43.883
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "doc": {
+    "frames": 108,
+    "file": "use-doc.mp4",
+    "events": [
+      "TAKE doc N433-AAFRA-B visible { \"torch\": true, \"folio\": true, \"desk\": true } duplicate false"
+    ]
+  },
+  "phone": {
+    "frames": 108,
+    "file": "use-phone.mp4",
+    "events": [
+      "TAKE phone S24-AAFRA-A visible { \"torch\": true, \"handset\": true, \"desk\": true } duplicate false"
+    ]
+  },
+  "camera": {
+    "frames": 108,
+    "file": "use-camera.mp4",
+    "events": [
+      "TAKE camera N433-AAFRA-B visible { \"torch\": true, \"camera\": true, \"desk\": true } duplicate false"
+    ]
+  },
+  "ap2": {
+    "frames": 108,
+    "file": "use-ap2.mp4",
+    "events": [
+      "TAKE ap2 N413-AAFRB-A visible { \"torch\": true, \"cassette\": true, \"AP-2\": true } duplicate false"
+    ]
+  },
+  "photo": {
+    "frames": 108,
+    "file": "use-photo.mp4",
+    "events": [
+      "TAKE photo N433-AAFRA-B visible { \"torch\": true, \"photo\": true, \"desk\": true } duplicate false"
+    ]
+  },
+  "key": {
+    "frames": 108,
+    "file": "use-key.mp4",
+    "events": [
+      "TAKE key N433-AAFRA-B visible { \"torch\": true, \"key\": true } duplicate false"
+    ]
+  },
+  "torch": {
+    "frames": 108,
+    "file": "use-torch.mp4",
+    "events": [
+      "TAKE torch N433-AAFRA-B visible { \"torch\": true } duplicate false"
+    ]
+  },
+  "terminal": {
+    "frames": 108,
+    "file": "use-terminal.mp4",
+    "events": [
+      "TAKE terminal N433-AAFRA-B visible { \"torch\": true, \"desk\": true } duplicate false"
+    ]
+  },
+  "lift_tape": {
+    "frames": 162,
+    "file": "use-lift_tape.mp4",
+    "events": [
+      "CASE lift_tape N413-AED43-A",
+      "READY lift_tape Lift fibres with tape",
+      "TAKEN lift_tape true 1",
+      "COMPLETE lift_tape 162 errors 0"
+    ]
+  },
+  "tweezers": {
+    "frames": 162,
+    "file": "use-tweezers.mp4",
+    "events": [
+      "CASE tweezers N413-AED43-A",
+      "READY tweezers Take cord with tweezers",
+      "TAKEN tweezers true 1",
+      "COMPLETE tweezers 162 errors 0"
+    ]
+  },
+  "print": {
+    "frames": 162,
+    "file": "use-print.mp4",
+    "events": [
+      "CASE print N433-AAFRA-B",
+      "READY print Examine fingerprint",
+      "TAKEN print true 1",
+      "COMPLETE print 162 errors 0"
+    ]
+  },
+  "sample": {
+    "frames": 162,
+    "file": "use-sample.mp4",
+    "events": [
+      "CASE sample N433-AAFRD-A",
+      "READY sample Collect blood sample",
+      "TAKEN sample true 1",
+      "COMPLETE sample 162 errors 0"
+    ]
+  },
+  "walk": {
+    "frames": 480,
+    "file": "use-walk.mp4",
+    "events": [
+      "CASE walk N413-AED43-A",
+      "WALK 8.08280720701441",
+      "COMPLETE walk 480 errors 0"
+    ]
+  },
+  "turn": {
+    "frames": 162,
+    "file": "use-turn.mp4",
+    "events": [
+      "CASE lift_tape N413-AED43-A",
+      "READY lift_tape Lift fibres with tape",
+      "TAKEN lift_tape true 1",
+      "COMPLETE lift_tape 162 errors 0"
+    ]
+  }
+}

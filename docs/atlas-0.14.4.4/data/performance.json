@@ -1,0 +1,746 @@
+[
+  {
+    "build": "old",
+    "map": 0,
+    "case": "N113-AAA8T-A",
+    "ticks": 6590,
+    "metres": 42.6913035409962,
+    "journal_openings": 1,
+    "full_route": {
+      "frames": 3692,
+      "fps": 80.69,
+      "low1_fps": 50.28,
+      "p99_ms": 17.658,
+      "worst_ms": 46.408,
+      "gpu_ms": 11.32,
+      "draw_calls": 900.85,
+      "triangles": 1633772.49,
+      "video_memory_bytes": 1820348386.98
+    },
+    "turn": {
+      "frames": 31,
+      "fps": 70.29,
+      "low1_fps": 51.81,
+      "p99_ms": 19.303,
+      "worst_ms": 19.303,
+      "gpu_ms": 13.1,
+      "draw_calls": 988.97,
+      "triangles": 1599699.1,
+      "video_memory_bytes": 1820068522.32
+    },
+    "room_entry": {
+      "frames": 36,
+      "fps": 71.46,
+      "low1_fps": 55.41,
+      "p99_ms": 18.046,
+      "worst_ms": 18.046,
+      "gpu_ms": 12.87,
+      "draw_calls": 709.97,
+      "triangles": 1241548.22,
+      "video_memory_bytes": 1820535704.0
+    },
+    "journal_open": {
+      "frames": 21,
+      "fps": 82.6,
+      "low1_fps": 21.55,
+      "p99_ms": 46.408,
+      "worst_ms": 46.408,
+      "gpu_ms": 9.58,
+      "draw_calls": 445.33,
+      "triangles": 1084852.0,
+      "video_memory_bytes": 1820605245.71
+    },
+    "phases": {
+      "walk": 1466,
+      "rapid_turn": 31,
+      "use": 399,
+      "reading": 318,
+      "door": 137,
+      "torch": 167,
+      "journal": 297,
+      "return": 877
+    },
+    "pickup_log": "PICKUP N123-AAFRC-A print count 1 phase 3 resolution (1920.0, 1080.0)",
+    "pickup_phases": {
+      "draw": {
+        "frames": 90,
+        "fps": 76.27,
+        "low1_fps": 29.12,
+        "p99_ms": 34.338,
+        "worst_ms": 34.338
+      },
+      "collect": {
+        "frames": 76,
+        "fps": 76.19,
+        "low1_fps": 60.46,
+        "p99_ms": 16.541,
+        "worst_ms": 16.541
+      },
+      "journal": {
+        "frames": 70,
+        "fps": 75.46,
+        "low1_fps": 24.16,
+        "p99_ms": 41.396,
+        "worst_ms": 41.396
+      },
+      "return": {
+        "frames": 146,
+        "fps": 76.76,
+        "low1_fps": 62.03,
+        "p99_ms": 15.231,
+        "worst_ms": 17.014
+      }
+    }
+  },
+  {
+    "build": "new",
+    "map": 0,
+    "case": "N113-AAA8T-A",
+    "ticks": 6590,
+    "metres": 42.6926743661897,
+    "journal_openings": 1,
+    "full_route": {
+      "frames": 3627,
+      "fps": 79.26,
+      "low1_fps": 51.59,
+      "p99_ms": 17.473,
+      "worst_ms": 38.336,
+      "gpu_ms": 11.54,
+      "draw_calls": 895.46,
+      "triangles": 1636306.41,
+      "video_memory_bytes": 1928365808.2
+    },
+    "turn": {
+      "frames": 32,
+      "fps": 72.44,
+      "low1_fps": 57.23,
+      "p99_ms": 17.473,
+      "worst_ms": 17.473,
+      "gpu_ms": 12.79,
+      "draw_calls": 1016.97,
+      "triangles": 1735751.88,
+      "video_memory_bytes": 1927985561.0
+    },
+    "room_entry": {
+      "frames": 36,
+      "fps": 70.15,
+      "low1_fps": 50.47,
+      "p99_ms": 19.812,
+      "worst_ms": 19.812,
+      "gpu_ms": 13.26,
+      "draw_calls": 722.0,
+      "triangles": 1246856.89,
+      "video_memory_bytes": 1928578808.0
+    },
+    "journal_open": {
+      "frames": 20,
+      "fps": 75.48,
+      "low1_fps": 26.09,
+      "p99_ms": 38.336,
+      "worst_ms": 38.336,
+      "gpu_ms": 9.85,
+      "draw_calls": 436.1,
+      "triangles": 1111191.9,
+      "video_memory_bytes": 1928518495.2
+    },
+    "phases": {
+      "walk": 1444,
+      "rapid_turn": 32,
+      "use": 401,
+      "reading": 311,
+      "door": 134,
+      "torch": 162,
+      "journal": 289,
+      "return": 854
+    },
+    "pickup_log": "PICKUP N123-AAFRC-A print count 1 phase 3 resolution (1920.0, 1080.0)",
+    "pickup_phases": {
+      "draw": {
+        "frames": 92,
+        "fps": 77.93,
+        "low1_fps": 53.09,
+        "p99_ms": 18.835,
+        "worst_ms": 18.835
+      },
+      "collect": {
+        "frames": 77,
+        "fps": 77.85,
+        "low1_fps": 63.41,
+        "p99_ms": 15.771,
+        "worst_ms": 15.771
+      },
+      "journal": {
+        "frames": 69,
+        "fps": 73.89,
+        "low1_fps": 15.41,
+        "p99_ms": 64.906,
+        "worst_ms": 64.906
+      },
+      "return": {
+        "frames": 150,
+        "fps": 78.6,
+        "low1_fps": 47.25,
+        "p99_ms": 15.323,
+        "worst_ms": 27.002
+      }
+    }
+  },
+  {
+    "build": "old",
+    "map": 1,
+    "case": "N213-AD4CK-A",
+    "ticks": 10008,
+    "metres": 56.3583710976695,
+    "journal_openings": 1,
+    "full_route": {
+      "frames": 6789,
+      "fps": 97.55,
+      "low1_fps": 47.24,
+      "p99_ms": 14.801,
+      "worst_ms": 99.658,
+      "gpu_ms": 9.14,
+      "draw_calls": 713.41,
+      "triangles": 1026105.4,
+      "video_memory_bytes": 1276376485.31
+    },
+    "turn": {
+      "frames": 45,
+      "fps": 99.56,
+      "low1_fps": 59.28,
+      "p99_ms": 16.868,
+      "worst_ms": 16.868,
+      "gpu_ms": 9.02,
+      "draw_calls": 785.27,
+      "triangles": 858155.91,
+      "video_memory_bytes": 1275993020.09
+    },
+    "room_entry": {
+      "frames": 92,
+      "fps": 89.91,
+      "low1_fps": 56.54,
+      "p99_ms": 17.686,
+      "worst_ms": 17.686,
+      "gpu_ms": 10.03,
+      "draw_calls": 836.12,
+      "triangles": 1223649.39,
+      "video_memory_bytes": 1276361968.17
+    },
+    "journal_open": {
+      "frames": 21,
+      "fps": 82.43,
+      "low1_fps": 23.52,
+      "p99_ms": 42.52,
+      "worst_ms": 42.52,
+      "gpu_ms": 9.82,
+      "draw_calls": 717.81,
+      "triangles": 1361417.52,
+      "video_memory_bytes": 1276540145.52
+    },
+    "phases": {
+      "walk": 2576,
+      "rapid_turn": 45,
+      "door": 385,
+      "use": 455,
+      "reading": 360,
+      "torch": 168,
+      "journal": 297,
+      "return": 2503
+    },
+    "pickup_log": "PICKUP N223-AAFRB-A print count 1 phase 3 resolution (1920.0, 1080.0)",
+    "pickup_phases": {
+      "draw": {
+        "frames": 122,
+        "fps": 103.2,
+        "low1_fps": 54.38,
+        "p99_ms": 18.091,
+        "worst_ms": 18.685
+      },
+      "collect": {
+        "frames": 99,
+        "fps": 99.79,
+        "low1_fps": 84.45,
+        "p99_ms": 11.842,
+        "worst_ms": 11.842
+      },
+      "journal": {
+        "frames": 95,
+        "fps": 102.12,
+        "low1_fps": 20.95,
+        "p99_ms": 47.726,
+        "worst_ms": 47.726
+      },
+      "return": {
+        "frames": 192,
+        "fps": 101.03,
+        "low1_fps": 80.12,
+        "p99_ms": 11.463,
+        "worst_ms": 13.499
+      }
+    }
+  },
+  {
+    "build": "new",
+    "map": 1,
+    "case": "N213-AD4CK-A",
+    "ticks": 10008,
+    "metres": 56.3822053281933,
+    "journal_openings": 1,
+    "full_route": {
+      "frames": 6864,
+      "fps": 98.77,
+      "low1_fps": 60.3,
+      "p99_ms": 14.543,
+      "worst_ms": 52.771,
+      "gpu_ms": 9.06,
+      "draw_calls": 704.77,
+      "triangles": 1018740.41,
+      "video_memory_bytes": 1377271379.65
+    },
+    "turn": {
+      "frames": 44,
+      "fps": 97.14,
+      "low1_fps": 52.48,
+      "p99_ms": 19.054,
+      "worst_ms": 19.054,
+      "gpu_ms": 9.1,
+      "draw_calls": 811.18,
+      "triangles": 924218.27,
+      "video_memory_bytes": 1376812158.55
+    },
+    "room_entry": {
+      "frames": 90,
+      "fps": 88.8,
+      "low1_fps": 60.2,
+      "p99_ms": 16.611,
+      "worst_ms": 16.611,
+      "gpu_ms": 10.19,
+      "draw_calls": 838.47,
+      "triangles": 1241514.87,
+      "video_memory_bytes": 1377181103.82
+    },
+    "journal_open": {
+      "frames": 19,
+      "fps": 75.28,
+      "low1_fps": 22.7,
+      "p99_ms": 44.057,
+      "worst_ms": 44.057,
+      "gpu_ms": 10.08,
+      "draw_calls": 699.47,
+      "triangles": 1365610.84,
+      "video_memory_bytes": 1377365141.89
+    },
+    "phases": {
+      "walk": 2568,
+      "rapid_turn": 44,
+      "door": 388,
+      "use": 459,
+      "reading": 361,
+      "torch": 167,
+      "journal": 294,
+      "return": 2583
+    },
+    "pickup_log": "PICKUP N223-AAFRB-A print count 1 phase 3 resolution (1920.0, 1080.0)",
+    "pickup_phases": {
+      "draw": {
+        "frames": 117,
+        "fps": 98.87,
+        "low1_fps": 61.44,
+        "p99_ms": 12.01,
+        "worst_ms": 20.544
+      },
+      "collect": {
+        "frames": 98,
+        "fps": 98.43,
+        "low1_fps": 81.25,
+        "p99_ms": 12.308,
+        "worst_ms": 12.308
+      },
+      "journal": {
+        "frames": 89,
+        "fps": 95.62,
+        "low1_fps": 24.26,
+        "p99_ms": 41.226,
+        "worst_ms": 41.226
+      },
+      "return": {
+        "frames": 187,
+        "fps": 98.51,
+        "low1_fps": 65.13,
+        "p99_ms": 12.055,
+        "worst_ms": 18.654
+      }
+    }
+  },
+  {
+    "build": "old",
+    "map": 2,
+    "case": "N313-AD885-A",
+    "ticks": 15147,
+    "metres": 111.444362581461,
+    "journal_openings": 1,
+    "full_route": {
+      "frames": 10086,
+      "fps": 95.89,
+      "low1_fps": 63.55,
+      "p99_ms": 14.824,
+      "worst_ms": 25.643,
+      "gpu_ms": 9.43,
+      "draw_calls": 722.11,
+      "triangles": 602545.82,
+      "video_memory_bytes": 1281191073.4
+    },
+    "turn": {
+      "frames": 48,
+      "fps": 106.05,
+      "low1_fps": 61.21,
+      "p99_ms": 16.337,
+      "worst_ms": 16.337,
+      "gpu_ms": 8.37,
+      "draw_calls": 597.38,
+      "triangles": 501508.0,
+      "video_memory_bytes": 1268266990.67
+    },
+    "room_entry": {
+      "frames": 61,
+      "fps": 80.13,
+      "low1_fps": 60.28,
+      "p99_ms": 16.588,
+      "worst_ms": 16.588,
+      "gpu_ms": 11.47,
+      "draw_calls": 1055.38,
+      "triangles": 859650.23,
+      "video_memory_bytes": 1280714565.51
+    },
+    "journal_open": {
+      "frames": 26,
+      "fps": 101.62,
+      "low1_fps": 39.0,
+      "p99_ms": 25.643,
+      "worst_ms": 25.643,
+      "gpu_ms": 8.29,
+      "draw_calls": 247.38,
+      "triangles": 327494.23,
+      "video_memory_bytes": 1281600555.69
+    },
+    "phases": {
+      "walk": 3763,
+      "rapid_turn": 48,
+      "door": 862,
+      "use": 898,
+      "reading": 386,
+      "torch": 195,
+      "journal": 349,
+      "return": 3585
+    },
+    "pickup_log": "PICKUP N323-AAFRD-A sample count 1 phase 3 resolution (1920.0, 1080.0)",
+    "pickup_phases": {
+      "draw": {
+        "frames": 126,
+        "fps": 106.08,
+        "low1_fps": 68.49,
+        "p99_ms": 11.869,
+        "worst_ms": 17.332
+      },
+      "collect": {
+        "frames": 80,
+        "fps": 105.56,
+        "low1_fps": 86.04,
+        "p99_ms": 11.622,
+        "worst_ms": 11.622
+      },
+      "journal": {
+        "frames": 126,
+        "fps": 108.52,
+        "low1_fps": 47.15,
+        "p99_ms": 10.674,
+        "worst_ms": 31.742
+      },
+      "return": {
+        "frames": 204,
+        "fps": 107.41,
+        "low1_fps": 86.97,
+        "p99_ms": 11.036,
+        "worst_ms": 11.866
+      }
+    }
+  },
+  {
+    "build": "new",
+    "map": 2,
+    "case": "N313-AD885-A",
+    "ticks": 15147,
+    "metres": 111.444362581461,
+    "journal_openings": 1,
+    "full_route": {
+      "frames": 10010,
+      "fps": 95.16,
+      "low1_fps": 63.68,
+      "p99_ms": 14.926,
+      "worst_ms": 26.517,
+      "gpu_ms": 9.51,
+      "draw_calls": 724.07,
+      "triangles": 602538.68,
+      "video_memory_bytes": 1372425929.22
+    },
+    "turn": {
+      "frames": 47,
+      "fps": 106.26,
+      "low1_fps": 57.71,
+      "p99_ms": 17.327,
+      "worst_ms": 17.327,
+      "gpu_ms": 8.26,
+      "draw_calls": 575.0,
+      "triangles": 476112.04,
+      "video_memory_bytes": 1359453410.04
+    },
+    "room_entry": {
+      "frames": 62,
+      "fps": 80.02,
+      "low1_fps": 62.86,
+      "p99_ms": 15.909,
+      "worst_ms": 15.909,
+      "gpu_ms": 11.51,
+      "draw_calls": 1057.35,
+      "triangles": 863723.32,
+      "video_memory_bytes": 1371927500.65
+    },
+    "journal_open": {
+      "frames": 24,
+      "fps": 91.5,
+      "low1_fps": 37.71,
+      "p99_ms": 26.517,
+      "worst_ms": 26.517,
+      "gpu_ms": 8.35,
+      "draw_calls": 244.29,
+      "triangles": 359229.67,
+      "video_memory_bytes": 1372824311.33
+    },
+    "phases": {
+      "walk": 3750,
+      "rapid_turn": 47,
+      "door": 863,
+      "use": 894,
+      "reading": 384,
+      "torch": 195,
+      "journal": 342,
+      "return": 3535
+    },
+    "pickup_log": "PICKUP N323-AAFRD-A sample count 1 phase 3 resolution (1920.0, 1080.0)",
+    "pickup_phases": {
+      "draw": {
+        "frames": 125,
+        "fps": 105.35,
+        "low1_fps": 68.04,
+        "p99_ms": 11.571,
+        "worst_ms": 17.823
+      },
+      "collect": {
+        "frames": 82,
+        "fps": 108.12,
+        "low1_fps": 89.92,
+        "p99_ms": 11.121,
+        "worst_ms": 11.121
+      },
+      "journal": {
+        "frames": 121,
+        "fps": 104.47,
+        "low1_fps": 49.97,
+        "p99_ms": 11.727,
+        "worst_ms": 28.298
+      },
+      "return": {
+        "frames": 202,
+        "fps": 106.02,
+        "low1_fps": 86.95,
+        "p99_ms": 11.245,
+        "worst_ms": 11.944
+      }
+    }
+  },
+  {
+    "build": "old",
+    "map": 3,
+    "case": "N413-AED43-A",
+    "ticks": 11748,
+    "metres": 95.1370762507868,
+    "journal_openings": 1,
+    "full_route": {
+      "frames": 7019,
+      "fps": 86.03,
+      "low1_fps": 59.01,
+      "p99_ms": 15.94,
+      "worst_ms": 32.639,
+      "gpu_ms": 10.63,
+      "draw_calls": 756.49,
+      "triangles": 684022.78,
+      "video_memory_bytes": 1248610441.91
+    },
+    "turn": {
+      "frames": 44,
+      "fps": 100.41,
+      "low1_fps": 67.28,
+      "p99_ms": 14.863,
+      "worst_ms": 14.863,
+      "gpu_ms": 9.01,
+      "draw_calls": 671.95,
+      "triangles": 547531.55,
+      "video_memory_bytes": 1246654849.45
+    },
+    "room_entry": {
+      "frames": 63,
+      "fps": 81.31,
+      "low1_fps": 63.15,
+      "p99_ms": 15.835,
+      "worst_ms": 15.835,
+      "gpu_ms": 11.24,
+      "draw_calls": 1069.52,
+      "triangles": 955442.44,
+      "video_memory_bytes": 1247915685.33
+    },
+    "journal_open": {
+      "frames": 24,
+      "fps": 92.33,
+      "low1_fps": 30.64,
+      "p99_ms": 32.639,
+      "worst_ms": 32.639,
+      "gpu_ms": 9.18,
+      "draw_calls": 148.5,
+      "triangles": 277157.0,
+      "video_memory_bytes": 1248824263.33
+    },
+    "phases": {
+      "walk": 2791,
+      "rapid_turn": 44,
+      "use": 682,
+      "reading": 360,
+      "door": 385,
+      "torch": 178,
+      "journal": 321,
+      "return": 2258
+    },
+    "pickup_log": "PICKUP N423-AAFRB-A print count 1 phase 3 resolution (1920.0, 1080.0)",
+    "pickup_phases": {
+      "draw": {
+        "frames": 103,
+        "fps": 86.66,
+        "low1_fps": 59.79,
+        "p99_ms": 16.242,
+        "worst_ms": 17.208
+      },
+      "collect": {
+        "frames": 86,
+        "fps": 86.27,
+        "low1_fps": 74.69,
+        "p99_ms": 13.388,
+        "worst_ms": 13.388
+      },
+      "journal": {
+        "frames": 81,
+        "fps": 88.16,
+        "low1_fps": 34.7,
+        "p99_ms": 28.819,
+        "worst_ms": 28.819
+      },
+      "return": {
+        "frames": 166,
+        "fps": 87.49,
+        "low1_fps": 73.39,
+        "p99_ms": 13.468,
+        "worst_ms": 13.785
+      }
+    }
+  },
+  {
+    "build": "new",
+    "map": 3,
+    "case": "N413-AED43-A",
+    "ticks": 11748,
+    "metres": 95.1326222847711,
+    "journal_openings": 1,
+    "full_route": {
+      "frames": 7059,
+      "fps": 86.52,
+      "low1_fps": 59.56,
+      "p99_ms": 15.978,
+      "worst_ms": 29.974,
+      "gpu_ms": 10.56,
+      "draw_calls": 752.52,
+      "triangles": 705346.76,
+      "video_memory_bytes": 1349540072.6
+    },
+    "turn": {
+      "frames": 45,
+      "fps": 101.05,
+      "low1_fps": 65.9,
+      "p99_ms": 15.175,
+      "worst_ms": 15.175,
+      "gpu_ms": 8.89,
+      "draw_calls": 676.91,
+      "triangles": 578256.22,
+      "video_memory_bytes": 1347565099.38
+    },
+    "room_entry": {
+      "frames": 64,
+      "fps": 83.24,
+      "low1_fps": 60.86,
+      "p99_ms": 16.432,
+      "worst_ms": 16.432,
+      "gpu_ms": 10.99,
+      "draw_calls": 1054.27,
+      "triangles": 982759.06,
+      "video_memory_bytes": 1348842265.75
+    },
+    "journal_open": {
+      "frames": 21,
+      "fps": 84.48,
+      "low1_fps": 33.36,
+      "p99_ms": 29.974,
+      "worst_ms": 29.974,
+      "gpu_ms": 9.09,
+      "draw_calls": 144.52,
+      "triangles": 308186.19,
+      "video_memory_bytes": 1349739841.52
+    },
+    "phases": {
+      "walk": 2799,
+      "rapid_turn": 45,
+      "use": 689,
+      "reading": 361,
+      "door": 383,
+      "torch": 180,
+      "journal": 323,
+      "return": 2279
+    },
+    "pickup_log": "PICKUP N423-AAFRB-A print count 1 phase 3 resolution (1920.0, 1080.0)",
+    "pickup_phases": {
+      "draw": {
+        "frames": 102,
+        "fps": 85.99,
+        "low1_fps": 58.76,
+        "p99_ms": 16.073,
+        "worst_ms": 17.965
+      },
+      "collect": {
+        "frames": 86,
+        "fps": 86.24,
+        "low1_fps": 74.12,
+        "p99_ms": 13.491,
+        "worst_ms": 13.491
+      },
+      "journal": {
+        "frames": 78,
+        "fps": 84.75,
+        "low1_fps": 34.93,
+        "p99_ms": 28.63,
+        "worst_ms": 28.63
+      },
+      "return": {
+        "frames": 165,
+        "fps": 86.61,
+        "low1_fps": 72.65,
+        "p99_ms": 13.193,
+        "worst_ms": 14.336
+      }
+    }
+  }
+]

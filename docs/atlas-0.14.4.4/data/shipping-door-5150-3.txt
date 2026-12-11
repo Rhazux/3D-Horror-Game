@@ -1,0 +1,40 @@
+
+=== MAP 3 N443-AAFBB-A hudba
+colliders from 9771 meshes
+door Door_O_A               at (11.83, 0.0, 16.5) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map3_Door_O_A.png]
+door Door_O_X               at (8.25, 0.0, 11.83) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map3_Door_O_X.png]
+door Door_R_S               at (16.5, 0.0, 3.58) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map3_Door_R_S.png]
+door Door_S_T               at (20.08, 0.0, 8.25) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map3_Door_S_T.png]
+door Door_T_L               at (20.08, 0.0, 16.5) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map3_Door_T_L.png]
+door Door_T_O               at (16.5, 0.0, 11.83) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map3_Door_T_O.png]
+door Door_V_R               at (8.25, 0.0, 3.58) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map3_Door_V_R.png]
+door service_hall           at (0.0, 0.0, 6.22) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map3_service_hall.png]
+door wing_0_2               at (-22.8, 0.0, 10.32) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map3_wing_0_2.png]
+door wing_1_3               at (-24.5, 0.0, -5.12) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map3_wing_1_3.png]
+door wing_2_5               at (-24.5, 0.0, 11.58) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map3_wing_2_5.png]
+door wing_3_4               at (-28.15, 0.0, 0.13) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map3_wing_3_4.png]
+window at (-3.0, 2.21, -2.11) 1.14x2.55  see-through cm² 0 -> OK
+window at (-6.45, 2.21, -2.11) 1.14x2.55  see-through cm² 0 -> OK
+window at (-9.849999, 2.21, -2.11) 1.14x2.55  see-through cm² 0 -> OK
+window at (-13.2, 2.21, -2.11) 1.14x2.55  see-through cm² 0 -> OK
+window at (-16.75, 2.21, -2.11) 1.14x2.55  see-through cm² 0 -> OK
+window at (-3.0, 2.21, 10.36) 1.14x2.55  see-through cm² 0 -> OK
+window at (-6.45, 2.21, 10.36) 1.14x2.55  see-through cm² 0 -> OK
+window at (-9.849999, 2.21, 10.36) 1.14x2.55  see-through cm² 0 -> OK
+window at (-13.2, 2.21, 10.36) 1.14x2.55  see-through cm² 0 -> OK
+window at (-16.75, 2.21, 10.36) 1.14x2.55  see-through cm² 0 -> OK
+window at (12.38, 1.65, 0.0) 1.53x1.33  see-through cm² 0 -> OK
+window at (24.75, 1.65, 4.13) 1.53x1.33  see-through cm² 0 -> OK
+window at (20.63, 1.65, 0.0) 1.53x1.33  see-through cm² 0 -> OK
+window at (24.75, 1.65, 20.63) 1.53x1.33  see-through cm² 0 -> OK
+window at (20.63, 1.65, 24.75) 1.53x1.33  see-through cm² 0 -> OK
+window at (8.25, 1.65, 20.63) 1.53x1.33  see-through cm² 0 -> OK
+window at (12.38, 1.65, 24.75) 1.53x1.33  see-through cm² 0 -> OK
+window at (24.75, 1.65, 12.38) 1.53x1.33  see-through cm² 0 -> OK
+window at (0.0, 1.65, 12.38) 1.53x1.33  see-through cm² 0 -> OK
+window at (4.13, 1.65, 16.5) 1.53x1.33  see-through cm² 0 -> OK
+wall doorway  Narthex            at (-19.5, 1.18, 4.13)  1.56 x 2.28 m from y 0.06 (2223 cells)
+wall doorway  Narthex            at (-24.5, 1.18, 4.32)  1.56 x 2.28 m from y 0.06 (2223 cells)
+wall doorway  Narthex            at (-21.9, 1.18, -2.07)  1.56 x 2.28 m from y 0.06 (2223 cells)
+
+PROBLEMS 0

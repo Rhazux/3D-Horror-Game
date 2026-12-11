@@ -18,6 +18,11 @@ var last_contact:=Vector2.ZERO
 var switch_time:=0.
 var stowed:=false
 var clock:=0.
+var shutter:=0.
+var last_switch:=true
+var switch_pulse:=0.
+var near_wall:=0.
+var running:=0.
 var panel:=SubViewportContainer.new()
 
 func change_tool(kind:String)->void:
@@ -39,7 +44,7 @@ func setup(cam:Camera3D,kind:String,person:Player=null)->void:
 	panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	panel.position=Vector2.ZERO
 	art.add_child(panel)
-	view.size=Vector2i(770,850)
+	view.size=Vector2i(708,850)
 	view.transparent_bg=true
 	view.own_world_3d=true
 	view.msaa_3d=Viewport.MSAA_2X
@@ -91,6 +96,9 @@ func _process(delta:float)->void:
 	if actor:
 		speed=clampf(Vector2(actor.velocity.x,actor.velocity.z).length()/2.5,0.,1.5)
 		lit=actor.flashlight.visible
+		if actor.flashlight_on!=last_switch:
+			last_switch=actor.flashlight_on
+			switch_pulse=1.
 	exposure=lerpf(exposure,.77 if lit else .38,1.-exp(-delta*10.))
 	art.modulate=Color(exposure,exposure*.98,exposure*.94)
 	phase+=delta*(1.5+speed*7.8)
@@ -98,7 +106,15 @@ func _process(delta:float)->void:
 	previous=camera.global_basis.z
 	var inertia:=Vector2(-drift.x,drift.y).limit_length(.04)
 	sway=sway.lerp(inertia,1.-exp(-delta*10.))
+	var distance:=2.0
+	if actor and actor.ray.is_colliding():distance=actor.ray.global_position.distance_to(actor.ray.get_collision_point())
+	var active:=is_instance_valid(target) and not target.is_queued_for_deletion()
+	near_wall=lerpf(near_wall,0. if active else 1.-smoothstep(.22,.68,distance),1.-exp(-delta*12.))
+	running=lerpf(running,1. if actor and actor.is_sprinting() and not active else 0.,1.-exp(-delta*9.))
+	rig.wall=near_wall
+	rig.sprint=running
 	var rest:=Vector2(screen.x*.611,h*.445)+h*(sway+Vector2(.008*speed*sin(phase),(.003+.009*speed)*cos(phase)))
+	rest+=h*Vector2(.035*near_wall+.018*running,.13*near_wall+.056*running)
 	var tracking:=is_instance_valid(target) and not target.is_queued_for_deletion() and not camera.is_position_behind(target.global_position)
 	if tracking:
 		var tip:=camera.unproject_position(target.global_position)
@@ -122,7 +138,18 @@ func _process(delta:float)->void:
 	art.scale=Vector2.ONE*(h/776.)*(1.+blend*.065)
 	if not is_instance_valid(target) or target.is_queued_for_deletion():
 		rig.jaw_pressure=move_toward(rig.jaw_pressure,0.,delta*6.)
-	rig.pose(closed,blend,clock,sway,exposure)
+	shutter=move_toward(shutter,0.,delta*5.)
+	rig.action_age=elapsed
+	switch_pulse=move_toward(switch_pulse,0.,delta*5.5)
+	rig.thumb_switch=sin(PI*switch_pulse)
+	rig.pose(closed,maxf(blend,shutter),clock,sway,exposure)
+	if actor:
+		var emitter:=Vector3(.18,-.20,-.10)
+		if rig.kind=="torch" and camera.current:
+			var lens3:Vector3=rig.hand.transform*rig.handle.transform*Vector3(0,.084,0)
+			var lens2:=art.position+(panel.position+rig.camera.unproject_position(lens3))*art.scale
+			emitter=camera.to_local(camera.project_position(lens2,.31))
+		actor.field_lens=actor.field_lens.lerp(emitter,1.-exp(-delta*22.))
 
 func press_jaws(amount:float)->void:
 	rig.jaw_pressure=amount

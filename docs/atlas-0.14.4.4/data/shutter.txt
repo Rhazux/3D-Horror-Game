@@ -1,0 +1,2 @@
+SHUTTER 1 actual photographs
+TAKE camera N433-AAFRA-B visible { "torch": true, "camera": true } duplicate false

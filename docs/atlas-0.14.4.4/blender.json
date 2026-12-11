@@ -1,0 +1,18 @@
+{
+  "Field equipment.blend": {
+    "mesh_objects": 358,
+    "editable_modifiers": 714,
+    "packed_images": 4,
+    "uv_meshes": 358
+  },
+  "Hand and sampling instruments.blend": {
+    "mesh_objects": 100,
+    "editable_modifiers": 2,
+    "packed_images": 11,
+    "uv_meshes": 99,
+    "armature_bones": 16,
+    "grip_actions": 12,
+    "weighted_vertices": 1709,
+    "weight_groups": 16
+  }
+}

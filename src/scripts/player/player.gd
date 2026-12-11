@@ -23,6 +23,7 @@ var cam: Camera3D
 var flashlight: SpotLight3D
 var bounce: OmniLight3D
 var ray: RayCast3D
+var field_lens:=Vector3(.18,-.2,-.1)
 var _flash_pivot: Node3D
 var _bob_t := 0.0
 var _last_step := 0
@@ -369,7 +370,7 @@ func _sign_exposure(point: Vector3, normal: Vector3, distance: float) -> float:
 func _process(delta: float) -> void:
 	_sync_cam()
 	var target_t := cam.global_transform
-	target_t.origin += cam.global_transform.basis * Vector3(0.18, -0.2, -0.1)
+	target_t.origin += cam.global_transform.basis * field_lens
 	var cur := _flash_pivot.global_transform
 	var q := cur.basis.get_rotation_quaternion().slerp(target_t.basis.get_rotation_quaternion(), clampf(delta * 14.0, 0.0, 1.0))
 	_flash_pivot.global_transform = Transform3D(Basis(q), target_t.origin)

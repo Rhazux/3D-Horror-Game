@@ -7,6 +7,10 @@ aliases: [Wiki, Rozcestník wiki]
 
 # Odložené spisy – wiki projektu
 
+## 0.14.4.4-dev · 11. prosince 2026
+
+[[stav-0-14-4-4|Výbava, prostorové opravy a výkon]] · [Snímky, herní záznamy a měření](../docs/atlas-0.14.4.4/README.md)
+
 ## 0.14.4.3-dev · 11. prosince 2026
 
 [[stav-0-14-4-3|3D ruce a pohyb prstů]] · [Sedm videí a šest dvojic snímků](../docs/atlas-0.14.4.3/README.md)

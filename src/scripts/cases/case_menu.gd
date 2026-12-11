@@ -92,6 +92,7 @@ func _process(_delta: float) -> void:
 	set_process(not _photo_slots.is_empty())
 
 func open_board() -> void:
+	GameState.prepare_case_scene()
 	show()
 	if _language_page != show_maps or board_locale != TranslationServer.get_locale() or board_large != GameState.text_large:
 		show_maps()

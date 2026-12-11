@@ -1,0 +1,124 @@
+[
+  {
+    "case": "N113-AAA8T-A",
+    "final_objects": 164,
+    "broad_candidates": 5,
+    "overlapping_pairs": 0,
+    "before_pairs": [
+      [
+        "table_low",
+        "radiator",
+        35
+      ]
+    ],
+    "tested_pck": "0926467970f65beaa3ed1ad04fc4852d6e00dd634082cdf9a0ff1915258755c5"
+  },
+  {
+    "case": "N113-AAG6L-A",
+    "final_objects": 162,
+    "broad_candidates": 5,
+    "overlapping_pairs": 0,
+    "before_pairs": [
+      [
+        "table_low",
+        "cardboard_box",
+        52
+      ]
+    ],
+    "tested_pck": "0926467970f65beaa3ed1ad04fc4852d6e00dd634082cdf9a0ff1915258755c5"
+  },
+  {
+    "case": "N133-AAG6N-A",
+    "final_objects": 165,
+    "broad_candidates": 6,
+    "overlapping_pairs": 0,
+    "before_pairs": [],
+    "tested_pck": "0926467970f65beaa3ed1ad04fc4852d6e00dd634082cdf9a0ff1915258755c5"
+  },
+  {
+    "case": "N213-AAG6Q-A",
+    "final_objects": 120,
+    "broad_candidates": 0,
+    "overlapping_pairs": 0,
+    "before_pairs": [
+      [
+        "radiator",
+        "filing_cabinet",
+        32
+      ]
+    ],
+    "tested_pck": "0926467970f65beaa3ed1ad04fc4852d6e00dd634082cdf9a0ff1915258755c5"
+  },
+  {
+    "case": "N213-AD4CK-A",
+    "final_objects": 122,
+    "broad_candidates": 1,
+    "overlapping_pairs": 0,
+    "before_pairs": [],
+    "tested_pck": "0926467970f65beaa3ed1ad04fc4852d6e00dd634082cdf9a0ff1915258755c5"
+  },
+  {
+    "case": "N223-AD5JS-A",
+    "final_objects": 122,
+    "broad_candidates": 1,
+    "overlapping_pairs": 0,
+    "before_pairs": [],
+    "tested_pck": "0926467970f65beaa3ed1ad04fc4852d6e00dd634082cdf9a0ff1915258755c5"
+  },
+  {
+    "case": "N243-AAG6T-A",
+    "final_objects": 118,
+    "broad_candidates": 1,
+    "overlapping_pairs": 0,
+    "before_pairs": [],
+    "tested_pck": "0926467970f65beaa3ed1ad04fc4852d6e00dd634082cdf9a0ff1915258755c5"
+  },
+  {
+    "case": "N313-AD885-A",
+    "final_objects": 133,
+    "broad_candidates": 4,
+    "overlapping_pairs": 0,
+    "before_pairs": [],
+    "tested_pck": "0926467970f65beaa3ed1ad04fc4852d6e00dd634082cdf9a0ff1915258755c5"
+  },
+  {
+    "case": "N323-AAG6V-A",
+    "final_objects": 133,
+    "broad_candidates": 2,
+    "overlapping_pairs": 0,
+    "before_pairs": [],
+    "tested_pck": "0926467970f65beaa3ed1ad04fc4852d6e00dd634082cdf9a0ff1915258755c5"
+  },
+  {
+    "case": "N343-AAG6X-A",
+    "final_objects": 140,
+    "broad_candidates": 1,
+    "overlapping_pairs": 0,
+    "before_pairs": [],
+    "tested_pck": "0926467970f65beaa3ed1ad04fc4852d6e00dd634082cdf9a0ff1915258755c5"
+  },
+  {
+    "case": "N413-AED43-A",
+    "final_objects": 123,
+    "broad_candidates": 1,
+    "overlapping_pairs": 0,
+    "before_pairs": [],
+    "tested_pck": "0926467970f65beaa3ed1ad04fc4852d6e00dd634082cdf9a0ff1915258755c5"
+  },
+  {
+    "case": "N423-AAG6Z-A",
+    "final_objects": 121,
+    "broad_candidates": 1,
+    "overlapping_pairs": 0,
+    "before_pairs": [],
+    "tested_pck": "0926467970f65beaa3ed1ad04fc4852d6e00dd634082cdf9a0ff1915258755c5"
+  },
+  {
+    "case": "N443-AAG63-A",
+    "final_objects": 115,
+    "broad_candidates": 1,
+    "overlapping_pairs": 0,
+    "before_pairs": [],
+    "tested_pck": "0926467970f65beaa3ed1ad04fc4852d6e00dd634082cdf9a0ff1915258755c5"
+  }
+]

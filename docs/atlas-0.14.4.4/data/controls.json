@@ -1,0 +1,47 @@
+{
+  "current-a": {
+    "frames": 1308,
+    "fps": 72.67,
+    "one_percent_low": 50.53,
+    "p99_ms": 18.039,
+    "max_ms": 25.305,
+    "mean_gpu_ms": 12.81,
+    "mean_draws": 1292.04
+  },
+  "larger-buffer": {
+    "frames": 1299,
+    "fps": 72.18,
+    "one_percent_low": 47.31,
+    "p99_ms": 18.588,
+    "max_ms": 35.879,
+    "mean_gpu_ms": 12.81,
+    "mean_draws": 1330.65
+  },
+  "without-prefetch": {
+    "frames": 1302,
+    "fps": 72.33,
+    "one_percent_low": 52.78,
+    "p99_ms": 17.806,
+    "max_ms": 21.947,
+    "mean_gpu_ms": 12.85,
+    "mean_draws": 1267.7
+  },
+  "without-door-occlusion": {
+    "frames": 1303,
+    "fps": 72.4,
+    "one_percent_low": 51.97,
+    "p99_ms": 18.623,
+    "max_ms": 20.869,
+    "mean_gpu_ms": 12.82,
+    "mean_draws": 1263.97
+  },
+  "current-b": {
+    "frames": 1289,
+    "fps": 71.64,
+    "one_percent_low": 49.01,
+    "p99_ms": 18.947,
+    "max_ms": 22.858,
+    "mean_gpu_ms": 12.98,
+    "mean_draws": 1298.62
+  }
+}

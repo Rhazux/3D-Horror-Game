@@ -17,6 +17,11 @@ var _decks: Array = []      # [{id, t, playing, speed, a, b, loop, ui:{...}}]
 var _list: VBoxContainer
 var _decks_box: HBoxContainer
 var _show_sound := true
+var _shell
+var _layout:MarginContainer
+
+func _fit_shell()->void:
+	if is_instance_valid(_shell) and is_instance_valid(_layout):_shell.fit_to(size,_layout,true)
 
 
 func setup(case_file, is_upgraded: bool) -> void:
@@ -28,6 +33,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	resized.connect(_fit_shell)
 	hide()
 
 
@@ -48,6 +54,7 @@ func open_player(focus := "") -> void:
 
 func _build() -> void:
 	for ch in get_children():
+		if ch==_shell:continue
 		remove_child(ch)
 		ch.queue_free()
 	_decks.clear()
@@ -55,10 +62,16 @@ func _build() -> void:
 	shade.color = Color(0.02, 0.02, 0.02, 0.92)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
+	move_child(shade,0)
+	if not is_instance_valid(_shell):
+		_shell=preload("res://scripts/cases/field_terminal_shell.gd").new()
+		_shell.recorder=true
+		_shell.dual_deck=upgraded
+		add_child(_shell)
 	var m := MarginContainer.new()
-	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_layout=m
 	for side: String in ["left", "right", "top", "bottom"]:
-		m.add_theme_constant_override("margin_" + side, 50)
+		m.add_theme_constant_override("margin_" + side, 9)
 	add_child(m)
 	var pan := P.panel(Color("#2a2620"), Color("#5a5040"), 18)
 	m.add_child(pan)
@@ -113,6 +126,7 @@ func _build() -> void:
 	_decks_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_decks_box.add_theme_constant_override("separation", 14)
 	body.add_child(_decks_box)
+	_fit_shell()
 
 
 func _btn(t: String) -> Button:

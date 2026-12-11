@@ -1,0 +1,172 @@
+[
+  {
+    "stage": "Render Opaque Pass",
+    "median_ms": 5.84,
+    "intervals": 17
+  },
+  {
+    "stage": "Render GI + Render Directional/SpotLight Shadows (Parallel)",
+    "median_ms": 1.31,
+    "intervals": 17
+  },
+  {
+    "stage": "GI + Render Depth Pre-Pass (Parallel)",
+    "median_ms": 1.28,
+    "intervals": 17
+  },
+  {
+    "stage": "Process SSR",
+    "median_ms": 0.71,
+    "intervals": 17
+  },
+  {
+    "stage": "Render CanvasItems",
+    "median_ms": 0.55,
+    "intervals": 17
+  },
+  {
+    "stage": "Resolve",
+    "median_ms": 0.37,
+    "intervals": 17
+  },
+  {
+    "stage": "Render Fog",
+    "median_ms": 0.27,
+    "intervals": 17
+  },
+  {
+    "stage": "Glow",
+    "median_ms": 0.27,
+    "intervals": 17
+  },
+  {
+    "stage": "Tonemap",
+    "median_ms": 0.23,
+    "intervals": 17
+  },
+  {
+    "stage": "Process SSAO",
+    "median_ms": 0.23,
+    "intervals": 17
+  },
+  {
+    "stage": "Render SDFGI",
+    "median_ms": 0.17,
+    "intervals": 17
+  },
+  {
+    "stage": "Render 3D Transparent Pass",
+    "median_ms": 0.17,
+    "intervals": 17
+  },
+  {
+    "stage": "Resolve Depth Pre-Pass (MSAA)",
+    "median_ms": 0.14,
+    "intervals": 17
+  },
+  {
+    "stage": "Auto exposure",
+    "median_ms": 0.14,
+    "intervals": 17
+  },
+  {
+    "stage": "Average SDFGI Probes",
+    "median_ms": 0.13,
+    "intervals": 17
+  },
+  {
+    "stage": "Copy Final Framebuffer (SSIL/SSR)",
+    "median_ms": 0.08,
+    "intervals": 17
+  },
+  {
+    "stage": "Render Sky",
+    "median_ms": 0.07,
+    "intervals": 13
+  },
+  {
+    "stage": "Filter Fog",
+    "median_ms": 0.05,
+    "intervals": 17
+  },
+  {
+    "stage": "Update GPUParticles",
+    "median_ms": 0.04,
+    "intervals": 17
+  },
+  {
+    "stage": "Render OmniLight Shadows",
+    "median_ms": 0.04,
+    "intervals": 6
+  },
+  {
+    "stage": "Render 3D Cluster Elements",
+    "median_ms": 0.04,
+    "intervals": 17
+  },
+  {
+    "stage": "SDFGI Occlusion",
+    "median_ms": 0.03,
+    "intervals": 9
+  },
+  {
+    "stage": "SDFGI Jump Flood Optimized (Half-Size)",
+    "median_ms": 0.03,
+    "intervals": 11
+  },
+  {
+    "stage": "Render Depth Pre-Pass",
+    "median_ms": 0.03,
+    "intervals": 17
+  },
+  {
+    "stage": "Setup Shadows",
+    "median_ms": 0.02,
+    "intervals": 17
+  },
+  {
+    "stage": "SDFGI Store",
+    "median_ms": 0.02,
+    "intervals": 6
+  },
+  {
+    "stage": "SDFGI Scroll SDF",
+    "median_ms": 0.02,
+    "intervals": 11
+  },
+  {
+    "stage": "Render FogVolumes",
+    "median_ms": 0.02,
+    "intervals": 2
+  },
+  {
+    "stage": "Render Directional/SpotLight Shadows",
+    "median_ms": 0.02,
+    "intervals": 17
+  },
+  {
+    "stage": "Pre Opaque Render",
+    "median_ms": 0.02,
+    "intervals": 3
+  },
+  {
+    "stage": "Pack 3D Cluster Elements",
+    "median_ms": 0.02,
+    "intervals": 17
+  },
+  {
+    "stage": "Integrate Fog",
+    "median_ms": 0.02,
+    "intervals": 17
+  },
+  {
+    "stage": "SDFGI Jump Flood (Half-Size)",
+    "median_ms": 0.01,
+    "intervals": 2
+  },
+  {
+    "stage": "Prepare Depth for SSAO/SSIL",
+    "median_ms": 0.01,
+    "intervals": 12
+  }
+]

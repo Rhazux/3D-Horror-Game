@@ -36,6 +36,7 @@ var _tween: Tween
 var _busy := false
 var hinge_material := "wood"
 var _motion: AudioStreamPlayer3D
+var _occlusion:OccluderInstance3D
 
 
 func slab() -> Vector2:
@@ -73,6 +74,16 @@ func _ready() -> void:
 	else:
 		Geo.box(_body, Vector3(width - 0.02, height, 0.05), Vector3(width * 0.5, height * 0.5, 0), Mats.metal_cream())
 
+
+	# Only the opaque kick panel contributes. The glazing and its complete
+	# sight line remain open; the occluder is disabled throughout every swing.
+	if SLAB.has(model) and not "--qa-no-door-occlusion" in OS.get_cmdline_user_args():
+		_occlusion=OccluderInstance3D.new()
+		var box:=BoxOccluder3D.new()
+		box.size=Vector3(slab().x-.09,1.10,.012)
+		_occlusion.occluder=box
+		_occlusion.position=Vector3(slab().x*.5,.60,0)
+		_body.add_child(_occlusion)
 
 func get_prompt() -> String:
 	if _busy:
@@ -124,6 +135,7 @@ func set_open(v: bool, speed: float = 1.0, sound: bool = true) -> void:
 	if _tween:
 		_tween.kill()
 	is_open = v
+	if _occlusion:_occlusion.hide()
 	_busy = true
 	_stop_motion()
 	if sound:
@@ -147,6 +159,7 @@ func set_open(v: bool, speed: float = 1.0, sound: bool = true) -> void:
 	_tween.tween_property(_pivot, "rotation:y", deg_to_rad(swing if v else 0.0), 1.2 / speed)
 	_tween.tween_callback(func() -> void:
 		_busy=false
+		if _occlusion:_occlusion.show()
 		_stop_motion()
 		if sound and not v:GameState.play_3d("latch_close",handle_pos(),-8,randf_range(.94,1.05),1.8,14))
 	if v:
@@ -163,6 +176,7 @@ func _stop_motion() -> void:
 	_motion=null
 
 func restore_closed() -> void:
+	if _occlusion:_occlusion.show()
 	_stop_motion()
 	if _tween:
 		_tween.kill()
@@ -174,6 +188,7 @@ func restore_closed() -> void:
 
 
 func restore_open(angle := 0.0) -> void:
+	if _occlusion:_occlusion.show()
 	_stop_motion()
 	if _tween:
 		_tween.kill()

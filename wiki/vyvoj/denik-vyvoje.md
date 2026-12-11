@@ -7,6 +7,12 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-11 · 0.14.4.4-dev
+
+Terminál i přehrávač mají prostorové tělo a obě ruce při práci drží boční úchyty. Baterka, dokumenty, klíč, fotoaparát i telefon sdílejí kůži a rukáv s odběrovými nástroji. Upravili jsme umístění nábytku ve třech doložených případech. Všech 17 automatických průchodů finálního balíčku získalo plný počet bodů. Výkon závisí na mapě a nesplnil cílových stabilních 120 FPS.
+
+[[stav-0-14-4-4|Celé ověření a výkon podle mapy]] · [Galerie](../../docs/atlas-0.14.4.4/README.md)
+
 ## 2026-12-11 · 0.14.4.3-dev
 
 [[stav-0-14-4-3|Skutečné 3D ruce]] · [Srovnání a video](../../docs/atlas-0.14.4.3/README.md)

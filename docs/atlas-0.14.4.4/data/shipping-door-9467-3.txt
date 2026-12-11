@@ -1,0 +1,42 @@
+
+=== MAP 3 N443-AAKH8-A hudba
+colliders from 9746 meshes
+door Door_A_O               at (8.25, 0.0, 11.83) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map3_Door_A_O.png]
+door Door_L_O               at (16.5, 0.0, 11.83) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map3_Door_L_O.png]
+door Door_O_T               at (11.83, 0.0, 8.25) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map3_Door_O_T.png]
+door Door_R_S               at (8.25, 0.0, 20.08) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map3_Door_R_S.png]
+door Door_R_X               at (16.5, 0.0, 20.08) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map3_Door_R_X.png]
+door Door_S_A               at (3.58, 0.0, 16.5) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map3_Door_S_A.png]
+door Door_V_R               at (11.83, 0.0, 24.75) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map3_Door_V_R.png]
+door Door_X_L               at (20.08, 0.0, 16.5) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map3_Door_X_L.png]
+door service_hall           at (14.47, 0.0, 33.0) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map3_service_hall.png]
+door wing_0_2               at (18.58, 0.0, 55.8) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map3_wing_0_2.png]
+door wing_1_3               at (3.13, 0.0, 57.5) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map3_wing_1_3.png]
+door wing_2_5               at (19.83, 0.0, 57.5) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map3_wing_2_5.png]
+door wing_3_4               at (8.38, 0.0, 61.15) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 1, "around": 0 }  top rows 0  swing clear  -> OK  [map3_wing_3_4.png]
+window at (6.14, 2.21, 36.0) 1.14x2.55  see-through cm² 0 -> OK
+window at (6.14, 2.21, 39.45) 1.14x2.55  see-through cm² 0 -> OK
+window at (6.14, 2.21, 42.85) 1.14x2.55  see-through cm² 0 -> OK
+window at (6.14, 2.21, 46.2) 1.14x2.55  see-through cm² 0 -> OK
+window at (6.14, 2.21, 49.75) 1.14x2.55  see-through cm² 0 -> OK
+window at (18.61, 2.21, 36.0) 1.14x2.55  see-through cm² 0 -> OK
+window at (18.61, 2.21, 39.45) 1.14x2.55  see-through cm² 0 -> OK
+window at (18.61, 2.21, 42.85) 1.14x2.55  see-through cm² 0 -> OK
+window at (18.61, 2.21, 46.2) 1.14x2.55  see-through cm² 0 -> OK
+window at (18.61, 2.21, 49.75) 1.14x2.55  see-through cm² 0 -> OK
+window at (0.0, 1.65, 20.63) 1.53x1.33  see-through cm² 0 -> OK
+window at (4.13, 1.65, 24.75) 1.53x1.33  see-through cm² 0 -> OK
+window at (24.75, 1.65, 12.38) 1.53x1.33  see-through cm² 0 -> OK
+window at (20.63, 1.65, 8.25) 1.53x1.33  see-through cm² 0 -> OK
+window at (0.0, 1.65, 12.38) 1.53x1.33  see-through cm² 0 -> OK
+window at (4.13, 1.65, 8.25) 1.53x1.33  see-through cm² 0 -> OK
+window at (16.5, 1.65, 4.13) 1.53x1.33  see-through cm² 0 -> OK
+window at (8.25, 1.65, 4.13) 1.53x1.33  see-through cm² 0 -> OK
+window at (12.38, 1.65, 0.0) 1.53x1.33  see-through cm² 0 -> OK
+window at (24.75, 1.65, 20.63) 1.53x1.33  see-through cm² 0 -> OK
+window at (20.63, 1.65, 24.75) 1.53x1.33  see-through cm² 0 -> OK
+wall doorway  Narthex            at (12.38, 1.18, 52.5)  1.56 x 2.28 m from y 0.06 (2223 cells)
+wall doorway  Narthex            at (12.58, 1.18, 57.5)  1.56 x 2.28 m from y 0.06 (2223 cells)
+wall doorway  Narthex            at (6.18, 1.18, 54.9)  1.56 x 2.28 m from y 0.06 (2223 cells)
+
+PROBLEMS 0

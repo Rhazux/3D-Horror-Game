@@ -3,6 +3,24 @@ extends Node3D
 ## Z out of the palm. All bones use their unbent mesh axes at rest.
 const MESH:=preload("res://assets/models/field_hand.res")
 const TOOLS:=preload("res://scripts/cases/pavilion_fittings.gd")
+const SOLIDS:={"handset":preload("res://assets/models/field_equipment/handset.glb"),"photo":preload("res://assets/models/field_equipment/photo.glb"),"torch":preload("res://assets/models/field_equipment/torch.glb"),"camera":preload("res://assets/models/field_equipment/camera.glb"),"cassette":preload("res://assets/models/field_equipment/cassette.glb"),"folio":preload("res://assets/models/field_equipment/folio.glb"),"key":preload("res://assets/models/field_equipment/key.glb")}
+const THUMB:={"lift_tape":Vector3(-6.47,8.,-4.),"tweezers":Vector3(-10.,5.,-2.),"sample":Vector3(-8.0,5.,-2.),"print":Vector3(-6.48,5.,-2.)}
+const INDEX:={"lift_tape":Vector3(4.38,1.,-.5),"tweezers":Vector3(8.2,4.,0.),"sample":Vector3(5.75,2.,0.),"print":Vector3(5.4,4.,1.)}
+const RESPONSE:={"lift_tape":1.,"print":.65,"sample":.70,"tweezers":1.15}
+const LINK_BLEND:=[.22,.42,.55]
+const FLEX_WORK:=[1.25,-.72,-.64]
+const CLOSED_RANGES:=[[51.,76.,49.],[55.,78.,49.],[62.,78.,49.]]
+const RADIUS:={"sample":2.4,"tweezers":3.8,"print":7.8,"lift_tape":.48}
+var warm:Dictionary={}
+var inscription:=""
+var abstract:=""
+var action_age:=0.
+var thumb_switch:=0.
+var turning_key:=false
+const CARRY_RADIUS:={"key":1.5,"cassette":5.5,"folio":1.8,"photo":.65}
+const SUPPORT:={"key":Vector3(9,8,7),"photo":Vector3(-8,-5,-3),"folio":Vector3(-13,-12,-6),"cassette":Vector3(-6,-3,1)}
+var wall:=0.
+var sprint:=0.
 var skeleton:=Skeleton3D.new()
 var joints:Array[Vector3]=[]
 var rest:Array[Vector3]=[]
@@ -20,26 +38,27 @@ var grip_radius:=0.
 var camera:Camera3D
 var jaw_pressure:=0.
 
-func build()->void:
-	var env:=WorldEnvironment.new()
-	env.environment=Environment.new()
-	env.environment.background_mode=Environment.BG_COLOR
-	env.environment.background_color=Color(0,0,0,0)
-	env.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
-	env.environment.ambient_light_color=Color(.77,.82,.90)
-	env.environment.ambient_light_energy=.235
-	env.environment.tonemap_mode=Environment.TONE_MAPPER_FILMIC
-	add_child(env)
-	camera=Camera3D.new()
-	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
-	camera.size=.365
-	camera.near=.025
-	camera.far=1.2
-	camera.position=Vector3(.065,-.1225,.56)
-	add_child(camera)
-	camera.current=true
-	key_light=_light(Vector3(.36,-.63,-.71),1.32,Color(1.,.9,.80),true)
-	fill_light=_light(Vector3(-.9,-.2,.45),1.54,Color(.76,.86,1.),false)
+func build(lighting:=true)->void:
+	if lighting:
+		var env:=WorldEnvironment.new()
+		env.environment=Environment.new()
+		env.environment.background_mode=Environment.BG_COLOR
+		env.environment.background_color=Color(0,0,0,0)
+		env.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
+		env.environment.ambient_light_color=Color(.77,.82,.90)
+		env.environment.ambient_light_energy=.235
+		env.environment.tonemap_mode=Environment.TONE_MAPPER_FILMIC
+		add_child(env)
+		camera=Camera3D.new()
+		camera.projection=Camera3D.PROJECTION_ORTHOGONAL
+		camera.size=.365
+		camera.near=.025
+		camera.far=1.2
+		camera.position=Vector3(.065,-.1225,.56)
+		add_child(camera)
+		camera.current=true
+		key_light=_light(Vector3(.36,-.63,-.71),1.32,Color(1.,.9,.80),true)
+		fill_light=_light(Vector3(-.9,-.2,.45),1.54,Color(.76,.86,1.),false)
 	add_child(hand)
 	hand.add_child(skeleton)
 	skeleton.name="HandSkeleton"
@@ -110,17 +129,62 @@ func _sleeve()->void:
 
 func equip(value:String)->void:
 	if kind==value:return
-	if is_instance_valid(tool_root):
-		handle.remove_child(tool_root)
-		tool_root.queue_free()
+	if is_instance_valid(tool_root):tool_root.hide()
 	jaw_l=null
 	jaw_r=null
 	kind=value
 	if kind.is_empty():return
-	grip_radius={"sample":2.4,"tweezers":3.8,"print":7.8,"lift_tape":.48}[kind]
-	tool_root=Node3D.new()
-	handle.add_child(tool_root)
-	var body:=TOOLS.tool_body(tool_root,kind)
+	grip_radius=RADIUS.get(kind,CARRY_RADIUS.get(kind,.5))
+	if not warm.has(kind):
+		var root:=Node3D.new()
+		handle.add_child(root)
+		var assembly:Node3D
+		if SOLIDS.has(kind):
+			assembly=SOLIDS[kind].instantiate()
+			root.add_child(assembly)
+		else:
+			assembly=TOOLS.tool_body(root,kind)
+		warm[kind]=[root,assembly]
+	tool_root=warm[kind][0]
+	tool_root.show()
+	var body:Node3D=warm[kind][1]
+	if kind in ["folio","photo","cassette"]:
+		var ink:=body.get_node_or_null("Inscription") as Label3D
+		if not ink:
+			ink=Label3D.new()
+			ink.name="Inscription"
+			ink.font=preload("res://assets/fonts/LiberationSans-Bold.ttf")
+			ink.font_size=35
+			ink.pixel_size=.000067
+			ink.width=1270
+			ink.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+			ink.modulate=Color(.10,.09,.07)
+			ink.shaded=true
+			body.add_child(ink)
+			if kind=="photo":
+				ink.position=Vector3(-.038,.037,-.00095)
+				ink.rotation.y=PI
+			else:ink.position=Vector3(0,.039,.0064 if kind=="cassette" else .0032)
+		ink.text=inscription
+		if kind=="folio":
+			ink.font_size=47
+			ink.pixel_size=.000082
+			ink.position=Vector3(0,.098,.00338)
+			var typed:=body.get_node_or_null("Excerpt") as Label3D
+			if not typed:
+				typed=Label3D.new()
+				typed.name="Excerpt"
+				typed.font=preload("res://assets/fonts/LiberationSans-Bold.ttf")
+				typed.font_size=33
+				typed.pixel_size=.000077
+				typed.width=1420
+				typed.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+				typed.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
+				typed.vertical_alignment=VERTICAL_ALIGNMENT_TOP
+				typed.position=Vector3(-.0545,.077,.00338)
+				typed.modulate=Color(.13,.12,.10)
+				body.add_child(typed)
+			typed.text=abstract.left(350)
 	if kind=="tweezers":
 		jaw_l=body.get_node("JawLeft")
 		jaw_r=body.get_node("JawRight")
@@ -133,6 +197,9 @@ func equip(value:String)->void:
 	handle.position=Vector3(.033,.099,.049)
 	if kind=="print":handle.position-=axis*.014
 	if kind=="sample":handle.position-=axis*.009
+	if kind in ["folio","cassette","photo"]:handle.position-=handle.basis*Vector3(.034,.009,0)
+	if kind=="key":handle.position+=axis*.01
+	if kind=="photo":handle.basis=handle.basis.rotated(axis,PI)
 	tip=handle.transform*Vector3(0,TOOLS.working_length(kind),0)
 	if kind=="lift_tape":tip+=handle.basis*Vector3(.003,0,-.012)
 
@@ -142,8 +209,36 @@ func _segment(i:int,delta:Quaternion)->void:
 
 func pose(closed:float,use:float,clock:float,sway:Vector2,light:float)->void:
 	if kind.is_empty():return
+	if SOLIDS.has(kind) and kind not in ["key","folio","cassette","photo"]:
+		grip_terminal(closed)
+		# Wrap the three supporting fingers to the thickness and surface of each grip.
+		var support:=Vector3(-4.,-5.,-6.) if kind=="handset" else (Vector3(2.,2.,3.) if kind=="torch" else Vector3(-3.,-4.,-2.))
+		for f in 3:
+			for seg in 2:
+				var joint:=7+3*f+seg
+				_segment(joint,skeleton.get_bone_pose_rotation(joint)*Quaternion(Vector3.RIGHT,deg_to_rad(support[f])*(.55 if seg==0 else .8)))
+		if kind=="torch":
+			_segment(2,skeleton.get_bone_pose_rotation(2)*Quaternion(Vector3.UP,.055+.13*thumb_switch))
+			_segment(3,skeleton.get_bone_pose_rotation(3)*Quaternion(Vector3.RIGHT,-.17*thumb_switch))
+		elif kind=="handset":
+			_segment(1,skeleton.get_bone_pose_rotation(1)*Quaternion(Vector3.BACK,.065*closed))
+		var relative:=hand.transform
+		var aim:=Basis(Vector3.RIGHT,-1.02 if kind=="torch" else -.12)
+		aim=aim.rotated(Vector3.BACK,-.24+.17*wall).rotated(Vector3.UP,sway.x*2.7+.12)
+		if kind=="camera":
+			aim=aim.rotated(Vector3.UP,-.22)
+			var press:=skeleton.get_bone_pose_rotation(5)*Quaternion(Vector3.RIGHT,use*.18)
+			_segment(5,press)
+		if kind=="handset":aim=aim.rotated(Vector3.BACK,-.24*closed).rotated(Vector3.UP,-.22*smoothstep(.15,.55,action_age))
+		aim=aim.rotated(Vector3.RIGHT,.32*wall+.13*sprint+.03*use)
+		handle.transform=relative.affine_inverse()
+		hand.transform=Transform3D(aim,Vector3(0,-.028,0))*relative
+		key_light.light_energy=light*.93
+		fill_light.light_energy=light*.77
+		return
 	var squeeze:=use*use*(3.-2.*use)
 	var work:=squeeze*(.72+.28*sin(clock*24.)) if kind=="print" else (jaw_pressure if kind=="tweezers" else squeeze)
+	var precision:=kind if RADIUS.has(kind) else "lift_tape"
 	var curl:=clampf(closed,0.,1.)
 	var r:=grip_radius
 	if kind=="tweezers":
@@ -164,25 +259,25 @@ func pose(closed:float,use:float,clock:float,sway:Vector2,light:float)->void:
 			else:dir.x+=work*.075-r*.14
 			var correction:Vector3
 			if f==0:
-				correction={"lift_tape":Vector3(-6.47,8.,-4.),"tweezers":Vector3(-10.,5.,-2.),"sample":Vector3(-8.0,5.,-2.),"print":Vector3(-6.48,5.,-2.)}[kind]
+				correction=THUMB[precision]
 			else:
-				correction={"lift_tape":Vector3(4.38,1.,-.5),"tweezers":Vector3(8.2,4.,0.),"sample":Vector3(5.75,2.,0.),"print":Vector3(5.4,4.,1.)}[kind]
-			dir+=correction*[.22,.42,.55][seg]
+				correction=INDEX[precision]
+			dir+=correction*LINK_BLEND[seg]
 			# Curl at contact without letting the fingertips slide down the instrument.
-			var response:float={"lift_tape":1.,"print":.65,"sample":.70,"tweezers":1.15}[kind]
-			dir.z+=work*response*[1.25,-.72,-.64][seg]
+			var response:float=RESPONSE[precision]
+			dir.z+=work*response*FLEX_WORK[seg]
 			var q:=Quaternion(rest[i].normalized(),dir.normalized())
 			var factor:=smoothstep(0.,1.,clampf(curl*1.17-.055*seg-.036*(1-f),0.,1.))
 			_segment(i,Quaternion.IDENTITY.slerp(prev.inverse()*q,.74+.26*factor))
 			prev=q
-	var ranges:=[[51.,76.,49.],[55.,78.,49.],[62.,78.,49.]]
 	for f in 3:
 		for seg in 3:
 			var i:=7+f*3+seg
 			var phase:=smoothstep(0.,1.,clampf(curl*1.32-.09*(2-f)-.046*seg,0.,1.))
-			var bend:float=ranges[f][seg]*(.57+.43*phase)+work*(4.9-.66*f)+sin(clock*2.3+f)*.55
+			var bend:float=CLOSED_RANGES[f][seg]*(.57+.43*phase)+work*(4.9-.66*f)+sin(clock*2.3+f)*.55
 			if kind=="print":bend-=3.5-f
 			if kind=="sample":bend+=1.5
+			if SUPPORT.has(kind):bend+=SUPPORT[kind][f]*phase
 			var roll:=float(f+1)*-.101 if seg==0 else .0
 			_segment(i,Quaternion(Vector3.RIGHT,deg_to_rad(bend))*Quaternion(Vector3.BACK,roll))
 	var x:=Vector3(.17,.37,.91).normalized()
@@ -191,7 +286,14 @@ func pose(closed:float,use:float,clock:float,sway:Vector2,light:float)->void:
 	rot=rot.rotated(Vector3.UP,.14*sin(clock*1.5)*.12+sway.x*2.2+.14*work)
 	rot=rot.rotated(Vector3.RIGHT,-.08+work*.19+sway.y*2.5)
 	rot=rot.rotated(Vector3.BACK,.035*sin(clock*2.1)+.28*(1.-curl)+(.085*sin(clock*23.) if kind=="print" else -.06)*work)
-	rot=rot.rotated(Vector3.UP,.12)
+	rot=rot.rotated(Vector3.UP,.12).rotated(Vector3.RIGHT,wall*.35+sprint*.09)
+	match kind:
+		"key":
+			var turn:=smoothstep(.10,.30,action_age)*(1.-smoothstep(.32,.54,action_age)) if turning_key else .19*smoothstep(.05,.34,action_age)
+			rot=rot.rotated(Vector3.FORWARD,.59*turn)
+		"photo":rot=rot.rotated(Vector3.UP,-.16*(1.-smoothstep(.04,.40,action_age)))
+		"folio":rot=rot.rotated(Vector3.RIGHT,.12*(1.-smoothstep(.08,.38,action_age)))
+		"cassette":rot=rot.rotated(Vector3.BACK,-.15*smoothstep(.09,.40,action_age))
 	hand.transform=Transform3D(rot,-(rot*tip))
 	key_light.light_energy=light*.93
 	fill_light.light_energy=light*.77

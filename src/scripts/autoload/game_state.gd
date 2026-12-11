@@ -104,6 +104,7 @@ func _notification(what: int) -> void:
 
 
 func _process(delta: float) -> void:
+	if not _kit_requests.is_empty():_poll_kit()
 	if timing and (not get_tree().paused or reading_case):
 		play_time += delta
 
@@ -449,16 +450,37 @@ var _scene_change_pending := false
 var _scene_change_sequence := 0
 
 
+const CASE_SCENE:="res://scenes/case_game.tscn"
+var _kit_requests:Array[String]=[]
+var _kit_cache:Array[Resource]=[]
+var _kit_ready:=false
+
+func prepare_case_scene()->void:
+	if _kit_ready:return
+	_kit_ready=true
+	for n in ["ls3","ap2","torch","camera","folio","key","handset","cassette","photo"]:
+		var path:="res://assets/models/field_equipment/"+str(n)+".glb"
+		if not ResourceLoader.has_cached(path) and ResourceLoader.load_threaded_request(path)==OK:_kit_requests.append(path)
+
+func _poll_kit()->void:
+	for i in range(_kit_requests.size()-1,-1,-1):
+		var path:=_kit_requests[i]
+		var status:=ResourceLoader.load_threaded_get_status(path)
+		if status==ResourceLoader.THREAD_LOAD_IN_PROGRESS:continue
+		if status==ResourceLoader.THREAD_LOAD_LOADED:_kit_cache.append(ResourceLoader.load_threaded_get(path))
+		_kit_requests.remove_at(i)
+
 func change_scene(path: String) -> void:
 	if _scene_change_pending:
 		return
 	_scene_change_pending = true
+	if path==CASE_SCENE:prepare_case_scene()
 	_scene_change_sequence += 1
 	var sequence := _scene_change_sequence
 	var tree := get_tree()
 	await fade_to(1.0, 0.7).finished
 	tree.paused = false
-	var error := tree.change_scene_to_file(path)
+	var error:=tree.change_scene_to_file(path)
 	# The incoming scene may request its own transition during _ready().
 	_scene_change_pending = false
 	if error != OK:
@@ -466,6 +488,10 @@ func change_scene(path: String) -> void:
 		fade_to(0.0, 0.3)
 		return
 	await tree.scene_changed
+	if path==CASE_SCENE:
+		_poll_kit()
+		_kit_cache.clear()
+		_kit_ready=false
 	if sequence == _scene_change_sequence:
 		fade_to(0.0, 1.2)
 

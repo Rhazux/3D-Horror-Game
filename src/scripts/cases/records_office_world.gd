@@ -337,18 +337,29 @@ func issue_counter() -> void:
 	Geo.cyl(torch,.054,.064,Vector3(0,0,-.113),Mats.dark_metal(),Vector3(90,0,0))
 	Geo.cyl(torch,.045,.009,Vector3(0,0,-.15),Mats.glass(),Vector3(90,0,0))
 	Geo.box(torch,Vector3(.021,.012,.029),Vector3(0,.035,.033),Mats.rubber())
-	for id in ["print","sample"]:
-		var tool:=Geo.node(kit,Vector3(-.07 if id=="print" else .18,.097,0))
-		case_tools[id]=tool
-		if id=="print":
-			Geo.cyl(tool,.014,.15,Vector3.ZERO,Mats.wood(),Vector3(90,0,0))
-			Geo.cyl(tool,.022,.038,Vector3(0,0,-.09),Mats.chrome(),Vector3(90,0,0))
-			for j in 9:
-				var a:=TAU*j/9
-				Geo.cyl(tool,.006,.052,Vector3(.014*cos(a),.014*sin(a),-.13),Mats.rubber(),Vector3(90,0,0))
-		else:
-			Geo.cyl(tool,.022,.16,Vector3.ZERO,Mats.metal_cream(),Vector3(90,0,0))
-			Geo.cyl(tool,.024,.039,Vector3(0,0,-.083),Mats.metal_green(),Vector3(90,0,0))
+	# Anodised body, reflector, dust seals, grip rings and a recessed switch.
+	for i in 8:
+		Geo.cyl(torch,.033,.003,Vector3(0,0,.024+i*.010),Mats.rubber(),Vector3(90,0,0),32)
+	for z in [-.143,-.133,-.083,.107]:
+		Geo.cyl(torch,.055 if z<0 else .034,.004,Vector3(0,0,z),Mats.dark_metal(),Vector3(90,0,0),40)
+	Geo.torus(torch,.039,.047,Vector3(0,0,-.154),Mats.chrome(),Vector3(90,0,0))
+	Geo.cyl(torch,.010,.005,Vector3(0,.043,.033),Mats.metal_green(),Vector3.ZERO,20)
+	Geo.box(kit,Vector3(.066,.018,.15),Vector3(-.30,.068,.033),Mats.rubber())
+	for id in ["print","sample","lift_tape","tweezers"]:
+		var x:float={"print":-.102,"sample":.124,"lift_tape":.35,"tweezers":.225}[id]
+		var y:float={"print":.080,"sample":.069,"lift_tape":.064,"tweezers":.067}[id]
+		var tool:=Geo.node(kit,Vector3(x,y,.038))
+		tool.rotation_degrees.x=-90
+		tool.set_meta("rest",y)
+		if id in ["print","sample"]:case_tools[id]=tool
+		preload("res://scripts/cases/pavilion_fittings.gd").tool_body(tool,id)
+		for z in [-.002,.062]:
+			var h:float=y-.059-(.007 if id=="print" else .003)
+			Geo.box(kit,Vector3(.039,h,.01),Vector3(x,.059+h*.5,z),Mats.rubber())
+		var tag:=Vector3(x,.060,.159)
+		Geo.box(kit,Vector3(.081,.001,.022),tag,Mats.sheet())
+		var title:String={"print":"PRINT","sample":"SWAB","lift_tape":"LIFT","tweezers":"FORCEPS"}[id]
+		Geo.label(kit,title,tag+Vector3.UP*.0013,Vector3(-90,0,0),24,.00048,Color("#29322e"))
 	kit_player=prop("case_recorder",at+Vector3(.76,.899,.02),-14,.85)
 	for i in 3:
 		prop("tin_box",at+Vector3(-.87,.90+i*.055,-.03),i*3,.37)
@@ -402,5 +413,5 @@ func departure() -> void:
 
 func display_loadout(tool: String, upgraded: bool) -> void:
 	for id: String in case_tools:
-		case_tools[id].position.y=.127 if tool==id else .097
+		case_tools[id].position.y=case_tools[id].get_meta("rest")+(.008 if tool==id else 0.)
 	kit_player.scale=Vector3.ONE*(.93 if upgraded else .85)

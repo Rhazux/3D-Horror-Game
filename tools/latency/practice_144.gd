@@ -46,9 +46,13 @@ func run():
 	await click(drill,"Turn over")
 	await click(drill,"Put the sheet")
 	await key(KEY_1)
+	await snap("swab")
 	await action("interact")
+	await get_tree().create_timer(.90).timeout
 	await key(KEY_2)
+	await snap("brush")
 	await action("interact")
+	await get_tree().create_timer(1.15).timeout
 	await action("journal")
 	await click(drill,"Prepare Blood")
 	await click(drill,"Compare   ·   Casey")

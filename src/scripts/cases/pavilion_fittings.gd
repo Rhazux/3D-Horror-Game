@@ -204,91 +204,46 @@ static func reel_guides(bench:Node3D) -> void:
 	Geo.box(bench,Vector3(.075,.013,.012),Vector3(.453,1.183,-.05),iron)
 	Geo.cyl(bench,.011,.043,Vector3(.488,1.183,-.025),Mats.wood(),Vector3(90,0,0))
 
-# Swept oval sections in millimetres. One indexed mesh for palm, cuff and digits.
-static var grip_meshes := {}
-static func _loft(v: Array, path: Array, shade: Color, oval := 1.0) -> void:
-	var edge := Vector3.FORWARD
-	var start: int=v[0].size()
-	var sides:=16
-	var rings: Array[Vector4]=[]
-	for i in range(path.size()-1):
-		var a:Vector4=path[maxi(0,i-1)]
-		var b:Vector4=path[i]
-		var c:Vector4=path[i+1]
-		var d:Vector4=path[mini(i+2,path.size()-1)]
-		for k in 3:
-			var t:=float(k)/3.0
-			rings.append((b*2.0+(c-a)*t+(a*2.0-b*5.0+c*4.0-d)*t*t+(-a+b*3.0-c*3.0+d)*t*t*t)*.5)
-	rings.append(path.back())
-	for i in rings.size():
-		var r:=rings[i]
-		var dif:=rings[mini(i+1,rings.size()-1)]-rings[maxi(i-1,0)]
-		var axis:=Vector3(dif.x,dif.y,dif.z).normalized()
-		if absf(edge.dot(axis))>.994:edge=Vector3.UP
-		edge=(edge-axis*edge.dot(axis)).normalized()
-		var cross:=axis.cross(edge)
-		for j in sides:
-			var rad:=TAU*float(j)/sides
-			var off:=edge*cos(rad)*oval+cross*sin(rad)
-			v[0].append((Vector3(r.x,r.y,r.z)+off*maxf(.1,r.w))*.001)
-			var slope:=dif.w/maxf(.01,Vector3(dif.x,dif.y,dif.z).length())
-			v[1].append((edge*cos(rad)/oval+cross*sin(rad)-axis*slope).normalized())
-			v[2].append(shade)
-			if i==0:continue
-			var u:=start+i*sides+j
-			var z:=start+i*sides+(j+1)%sides
-			v[3].append_array([u-sides,u,z,z,z-sides,u-sides])
-
+# Voxel-welded at authoring time in assets-raw/blender/glove_bake.py.
+const GRIPS := {
+	"print":preload("res://assets/models/grip_print.res"),
+	"sample":preload("res://assets/models/grip_sample.res"),
+	"lift_tape":preload("res://assets/models/grip_lift_tape.res"),
+	"tweezers":preload("res://assets/models/grip_tweezers.res")
+}
+static var nitrile:ShaderMaterial
 static func _glove(grip:Node3D,kind:String)->void:
-	var gap:float={"print":8.2,"sample":3.5,"tweezers":4.2,"lift_tape":1.6}.get(kind,5.0)
-	if not grip_meshes.has(kind):
-		var buffers:=[[],[],[],[]]
-		var nitrile:=Color("#698987")
-		var fold:=Color("#557471")
-		_loft(buffers,[Vector4(137,-195,92,51),Vector4(97,-146,63,48),Vector4(72,-111,39,42),Vector4(60,-96,28,38),Vector4(53,-88,23,39)],Color("#242b2e"),.79)
-		_loft(buffers,[Vector4(68,-105,36,40),Vector4(63,-98,31,43),Vector4(57,-91,26,40),Vector4(54,-87,23,36)],Color("#343e42"),.82)
-		_loft(buffers,[Vector4(62,-102,30,31),Vector4(53,-90,23,33),Vector4(45,-77,16,31),Vector4(38,-55,8,36),Vector4(33,-37,2,34),Vector4(32,-24,-1,27),Vector4(31,-17,-2,16),Vector4(31,-15,-2,.3)],nitrile,.59)
-		for seam in 3:
-			var pt:=Vector3(53,-88,23)+Vector3(-1.7,2.4,-1.25)*seam
-			var line: Array=[]
-			for j in 3:
-				var pos:=pt+Vector3(-.65,1,-.45)*j
-				line.append(Vector4(pos.x,pos.y,pos.z,33.8+float(j%2)*1.45))
-			_loft(buffers,line,fold,.64)
-		# Index and thumb meet on opposite faces. The other digits flex into the palm.
-		_loft(buffers,[Vector4(42,-28,-6,12),Vector4(31,-19,-13,11),Vector4(17,-15,-gap-11,9.5),Vector4(8,-14,-gap-9,9.3),Vector4(-1,-16,-gap-8,8.2),Vector4(-7,-18,-gap-7,6),Vector4(-10,-19,-gap-7,.4)],nitrile,.93)
-		for j in 3:
-			var y:float=-37-j*16.5
-			var r:float=9.3-j*.68
-			var x:float=j*4.2
-			_loft(buffers,[Vector4(42,y,-7,r+2),Vector4(24+x,y+2,-18,r+1),Vector4(6+x,y,-17,r),Vector4(-3+x,y-2,-9,r-.5),Vector4(-4+x,y-4,1,r-1),Vector4(4+x,y-6,8,r-1.3),Vector4(11+x,y-6,8,.25)],fold.lightened(.025*j),.95)
-		_loft(buffers,[Vector4(44,-63,16,18),Vector4(32,-46,21,16),Vector4(18,-34,18,13),Vector4(9,-28,gap+11,11),Vector4(1,-23,gap+10,10),Vector4(-5,-20,gap+9,8),Vector4(-9,-18,gap+9,.25)],nitrile,.88)
-		var arrays:=[]
-		arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX]=PackedVector3Array(buffers[0])
-		arrays[Mesh.ARRAY_NORMAL]=PackedVector3Array(buffers[1])
-		arrays[Mesh.ARRAY_COLOR]=PackedColorArray(buffers[2])
-		arrays[Mesh.ARRAY_INDEX]=PackedInt32Array(buffers[3])
-		var mesh:=ArrayMesh.new()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
-		var mat:=StandardMaterial3D.new()
-		mat.vertex_color_use_as_albedo=true
-		mat.vertex_color_is_srgb=true
-		mat.roughness=.56
-		mat.cull_mode=BaseMaterial3D.CULL_DISABLED
-		mesh.surface_set_material(0,mat)
-		grip_meshes[kind]=mesh
-	var hand:=MeshInstance3D.new()
+	if not nitrile:
+		nitrile=ShaderMaterial.new()
+		nitrile.shader=preload("res://assets/shaders/field_nitrile.gdshader")
+	var hand:=Geo.mesh(grip,GRIPS[kind],nitrile,Vector3.ZERO,Vector3.ZERO,false)
 	hand.name="RightGlove"
-	hand.mesh=grip_meshes[kind]
-	grip.add_child(hand)
 
 static func handheld(parent: Node3D, kind: String) -> Node3D:
-	var grip:=Geo.node(parent,Vector3(.119,-.092,-.238))
-	grip.rotation_degrees=Vector3(-18,-12,16)
-	_glove(grip,kind)
+	var view:=preload("res://scripts/cases/field_grip_view.gd").new()
+	parent.add_child(view)
+	var player:=parent.get_parent()
+	while player and not player is Player:player=player.get_parent()
+	view.setup(parent,kind,player)
+	return view
+
+static func working_length(kind:String)->float:
+	return .1185 if kind=="sample" else (.116 if kind=="print" else .102)
+
+# Keep the contact surface at the origin regardless of the tool length.
+static func working_tool(parent:Node3D,kind:String)->Node3D:
+	var anchor:=Geo.node(parent)
+	var handle:=Geo.node(anchor,Vector3.DOWN*working_length(kind))
+	_glove(handle,kind)
+	var body:=tool_body(handle,kind)
+	if kind in ["lift_tape","tweezers"]:
+		for name_ in ["JawLeft","JawRight"]:
+			if body.has_node(name_):anchor.set_meta(name_,body.get_node(name_))
+	return anchor
+
+static func tool_body(grip:Node3D,kind:String)->Node3D:
 	if kind in ["tweezers","lift_tape"]:
-		trace_tool(grip,kind)
+		return trace_tool(grip,kind)
 	elif kind=="sample":
 		Geo.cyl(grip,.0023,.148,Vector3(0,.025,0),Mats.solid(Color("#d2be95"),.8),Vector3.ZERO,18)
 		Geo.cyl(grip,.0034,.041,Vector3(0,-.016,0),Mats.solid(Color("#c6d7cd"),.52),Vector3.ZERO,20)
@@ -312,12 +267,7 @@ static func handheld(parent: Node3D, kind: String) -> Node3D:
 			var angle:=TAU*i/24.0
 			var tuft:=Geo.cyl(grip,.0023,.036+.002*sin(7.0*i),Vector3(sin(angle)*.0135,.098,cos(angle)*.0135),Mats.solid(Color("#55463a") if i%3 else Color("#71604e"),.97),Vector3.ZERO,7,.0014)
 			tuft.quaternion=Quaternion(Vector3.UP,Vector3(sin(angle)*.28,1,cos(angle)*.28).normalized())
-	for n in grip.find_children("*","MeshInstance3D",true,false):n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# Camera-space projection keeps the tip inside the character capsule.
-	grip.position*=.64
-	grip.scale=Vector3.ONE*.64
 	return grip
-
 
 ## The same tool is shown at the glove and at the trace. The working edge is
 ## the origin, so the pickup can land exactly on the strand or fibre tuft.
@@ -325,17 +275,33 @@ static func trace_tool(parent: Node3D, kind: String) -> Node3D:
 	var tip := Geo.node(parent, Vector3.UP * .102)
 	tip.name = "TraceTool"
 	if kind == "lift_tape":
-		var backing := Mats.solid(Color("#e3dfcc"),.68)
-		var film := Mats.solid(Color("#b9cfcb"),.26)
-		Geo.box(tip,Vector3(.032,.080,.001),Vector3(0,-.04,0),film)
-		Geo.box(tip,Vector3(.032,.039,.002),Vector3(0,-.099,0),backing)
-		Geo.box(tip,Vector3(.032,.006,.0026),Vector3(0,-.081,0),Mats.solid(Color("#2a6964"),.6))
-		for edge:float in [-1.,1.]:
-			Geo.box(tip,Vector3(.0011,.076,.0014),Vector3(.015*edge,-.04,0),backing)
-		for j in 9:
-			Geo.box(tip,Vector3(.0007 if j%2 else .0013,.006,.0026),Vector3(-.009+j*.002,-.111,0),Mats.solid(Color("#404c4c")))
-		for i in 3:
-			Geo.box(tip,Vector3(.021,.0008,.0022),Vector3(0,-.09-i*.006,0),Mats.solid(Color("#545a56"),.7))
+		# A single thin sheet bent across both axes. The free edge curls away
+		# from the backing. Only this sheet blends, the paper tab stays opaque.
+		var film:=StandardMaterial3D.new()
+		film.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+		film.cull_mode=BaseMaterial3D.CULL_DISABLED
+		film.albedo_color=Color(.63,.78,.76,.21)
+		film.roughness=.21
+		film.metallic_specular=.65
+		var sheet:=SurfaceTool.new()
+		sheet.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in 21:
+			var t:=float(i)/20.
+			var y:=.075*(t-1.)
+			var z:float=-.012*t*t*t+.0017*sin(t*PI)
+			var x:float=.003*t*t
+			for k in 9:
+				var u:=float(k)/4.-1.
+				var trim:=.0016 if i==20 and absf(u)>.99 else 0.
+				sheet.add_vertex(Vector3(x+u*.016,y-trim,z+u*u*.0013*t+u*.0014*t))
+				if i and k:
+					var idx:=i*9+k
+					for j in [idx-10,idx-1,idx,idx-10,idx,idx-9]:sheet.add_index(j)
+		sheet.generate_normals()
+		Geo.mesh(tip,sheet.commit(),film,Vector3.ZERO,Vector3.ZERO,false)
+		# Frosted seal and disposable tab, the unprinted end is the pinch area.
+		var label:=_lift_stock()
+		Geo.box(tip,Vector3(.032,.054,.00072),Vector3(0,-.102,0),label,Vector3.ZERO,false)
 	else:
 		var steel := Mats.solid(Color("#afb6b5"),.39,.84)
 		Geo.box(tip,Vector3(.009,.031,.006),Vector3(0,-.126,0),steel)
@@ -349,3 +315,38 @@ static func trace_tool(parent: Node3D, kind: String) -> Node3D:
 			for i in 9:
 				Geo.box(jaw,Vector3(.0026,.001,.0082),Vector3(0,.023+i*.0034,0),steel)
 	return tip
+
+static var stock:StandardMaterial3D
+static func _lift_stock()->StandardMaterial3D:
+	if stock:return stock
+	# One physical backing with its ink baked into a single mipmapped surface.
+	var paper:=Image.create(320,540,false,Image.FORMAT_RGB8)
+	paper.fill(Color("#e3ddcd"))
+	var ink:=Color("#184446")
+	paper.fill_rect(Rect2i(0,0,320,48),ink)
+	var letters:={
+		"F":[31,16,16,30,16,16,16],"I":[31,4,4,4,4,4,31],"B":[30,17,17,30,17,17,30],
+		"R":[30,17,17,30,20,18,17],"E":[31,16,16,30,16,16,31],"L":[16,16,16,16,16,16,31],
+		"T":[31,4,4,4,4,4,4],"O":[14,17,17,17,17,17,14],"9":[14,17,17,15,1,2,12],
+		"3":[30,1,1,14,1,1,30],"0":[14,17,19,21,25,17,14],"6":[6,8,16,30,17,17,14],
+		"/":[1,1,2,4,8,16,16]}
+	for line in ["FIBRE LIFT","LOT 93/06"]:
+		var sz:=4 if line=="FIBRE LIFT" else 3
+		var y:=74 if sz==4 else 213
+		for col in line.length():
+			if not letters.has(line[col]):continue
+			for row in 7:
+				for bit in 5:
+					if int(letters[line[col]][row]) & (16>>bit):
+						paper.fill_rect(Rect2i(22+(col*7+bit)*sz,y+row*sz,sz,sz),ink)
+	for i in 2:paper.fill_rect(Rect2i(22,149+41*i,276,3),ink)
+	for j in 39:
+		paper.fill_rect(Rect2i(23+j*7,258,2+(j*13%5),44),ink)
+	paper.generate_mipmaps()
+	stock=StandardMaterial3D.new()
+	stock.albedo_texture=ImageTexture.create_from_image(paper)
+	# BoxMesh unwraps each face into one cell of a 3 x 2 atlas.
+	stock.uv1_scale=Vector3(3.,2.,1.)
+	stock.roughness=.81
+	stock.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	return stock

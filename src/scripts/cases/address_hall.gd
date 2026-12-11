@@ -307,6 +307,8 @@ func lancet(bay: Node3D, stone: Material) -> void:
 	var radius := .52
 	var sill := .055
 	Geo.box(bay,Vector3(1.34,.075,.25),Vector3(0,sill-.0375,.017),stone)
+	# One uninterrupted mullion between the two glazed arches.
+	Geo.box(bay,Vector3(.09,crown,.20),Vector3(0,crown*.5,0),stone)
 	for side: int in [-1,1]:
 		var centre := side * .305
 		var left := centre - radius * .5
@@ -314,7 +316,7 @@ func lancet(bay: Node3D, stone: Material) -> void:
 		var frame_left := -half_opening if side<0 else 0.0
 		var frame_right := 0.0 if side<0 else half_opening
 		# The two uprights meet the sides of each lancet, including the centre mullion.
-		for interval: Vector2 in [Vector2(frame_left,left),Vector2(right,frame_right)]:
+		for interval: Vector2 in [Vector2(frame_left,left) if side<0 else Vector2(right,frame_right)]:
 			Geo.box(bay,Vector3(interval.y-interval.x,crown,.20),Vector3((interval.x+interval.y)*.5,crown*.5,0),stone)
 		var arc := PackedVector2Array()
 		for j in 17:

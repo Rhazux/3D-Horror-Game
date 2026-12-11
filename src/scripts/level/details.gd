@@ -314,8 +314,7 @@ func _decal_free(side: Dictionary, t: float, y: float, w: float, h: float) -> bo
 func _wall_decal(file: String, side: Dictionary, t: float, y: float, w: float, h: float, mod: Color) -> void:
 	var p: Vector3 = side["a"] + side["dir"] * t
 	p.y = y
-	var d := Geo.wall_decal(level, file, p, side["n"], w, h, mod)
-	d.size.y = 0.16
+	Geo.wall_decal(level,file,p,side["n"],w,h,mod,.16)
 
 
 # ------------------------------------------------------------------ strop
@@ -365,9 +364,7 @@ func _ceiling(id: String, r: Array, corridor: bool) -> void:
 			var p := Vector3(rng.randf_range(x0, x1), H, rng.randf_range(z0, z1))
 			var s := rng.randf_range(0.8, 1.8)
 			if _free(AABB(p - Vector3(s * 0.5, 0.12, s * 0.5), Vector3(s, 0.12, s))):
-				var d := Geo.decal(level, "decal_ceiling_stain.png", p, Vector3(s, 0.2, s), Vector3(180, rng.randf_range(0, 360), 0), Color(1, 1, 1, 0.85))
-				d.upper_fade = 0.1
-				d.lower_fade = 0.1
+				Geo.decal(level, "decal_ceiling_stain.png", p, Vector3(s, 0.2, s), Vector3(180, rng.randf_range(0, 360), 0), Color(1, 1, 1, 0.85),.1)
 
 
 func _try_ceiling(model: String, p: Vector3, size: float, depth: float, vent := false) -> bool:
@@ -399,14 +396,14 @@ func _floor_clutter() -> void:
 		var cp: Vector3 = c[0]
 		var cb := AABB(cp - Vector3(0.55, 0.28, 0.55) + Vector3(0, 0.002, 0), Vector3(1.1, 0.5, 1.1))
 		if _free(cb):
-			Props.spawn(level, "chair", cp, c[1], true, {}, Vector3(-90, 0, 0))
+			Props.spawn(level, "chair", cp-Vector3.UP*.0048, c[1], true, {}, Vector3(-90, 0, 0))
 			_reserve(cb)
 			placed += 1
 	for s: Array in spots:
 		var p: Vector3 = s[1]
 		var box := AABB(p - Vector3(0.45, 0.0, 0.45) + Vector3(0, 0.001, 0), Vector3(0.9, 0.1, 0.9))
 		if _free(box):
-			Props.spawn(level, s[0], p, rng.randf_range(0, 360), false)
+			Props.spawn(level, s[0], p+(Vector3.UP*.0138 if s[0]=="debris_pile" else Vector3.ZERO), rng.randf_range(0, 360), false)
 			_reserve(box)
 			placed += 1
 		else:

@@ -76,13 +76,28 @@ func start(camera_3d: Camera3D,board: Node3D) -> void:
 	_world()
 
 func _exit_tree() -> void:
-	for item in [instruction,lamp,tray,training_deck]:
+	for item in [instruction,lamp,tray,training_deck,tool_prop]:
 		if is_instance_valid(item):item.queue_free()
 
 func _world() -> void:
 	hide()
 	instruction.show()
 	instruction.text="PRACTICE FILE   /   THE RETURNED KEY     ·     Esc  Leave practice\n"+DIRECTIONS[step]+("    ✓ Tool ready" if held!="" else "")
+
+func _take_tool(obj:Node3D)->void:
+	if is_instance_valid(tool_prop):
+		tool_prop.hide()
+		tool_prop.queue_free()
+	tool_prop=preload("res://scripts/cases/field_grip_view.gd").new()
+	desk_camera.add_child(tool_prop)
+	tool_prop.setup(desk_camera,held)
+	obj.set_meta("practice_grip",tool_prop)
+
+func _release_tool(obj:Node3D)->void:
+	if obj.has_meta("practice_grip"):obj.remove_meta("practice_grip")
+	if is_instance_valid(tool_prop):
+		tool_prop.hide()
+		tool_prop.queue_free()
 
 func _kit_start() -> void:
 	for id in objects: objects[id].visible=id in ["cord","fibres","image"]
@@ -100,15 +115,13 @@ func _kit_use() -> void:
 	var obj=objects[id]
 	if step<9 and held=="":
 		held="tweezers" if step==7 else "lift_tape"
-		tool_prop=preload("res://scripts/cases/pavilion_fittings.gd").trace_tool(obj,held)
-		tool_prop.rotation_degrees=Vector3(156,0,12)
-		tool_prop.position=Vector3(.05,.12,.045)
+		_take_tool(obj)
 		instruction.text="E   Close the tweezers on the cord." if step==7 else "E   Press the tape onto the fibres."
 		return
-	if is_instance_valid(tool_prop):tool_prop.queue_free()
 	doing=true
 	await obj.interact(null)
 	if not is_inside_tree():return
+	_release_tool(obj)
 	obj.collected=true
 	f.collect(id,"office",0)
 	held=""
@@ -134,7 +147,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		closed.emit()
 		return
-	if visible: return
+	if visible or doing:return
 	if step>=7:
 		get_viewport().set_input_as_handled()
 		if event.is_action_pressed("interact"):_kit_use()
@@ -150,6 +163,7 @@ func _input(event: InputEvent) -> void:
 		return
 	elif event is InputEventKey and event.pressed and ((step==3 and event.physical_keycode==KEY_1) or (step==4 and event.physical_keycode==KEY_2)):
 		held="sample" if step==3 else "print"
+		_take_tool(objects["blood" if step==3 else "key"])
 		GameState.play_2d("paper",-12)
 	elif event.is_action_pressed("interact"):
 		if step==6:
@@ -161,9 +175,15 @@ func _input(event: InputEvent) -> void:
 			return
 		if step==1 or (step in [3,4] and held!=""):
 			var id: String = {1:"card",3:"blood",4:"key"}[step]
+			if step in [3,4]:
+				doing=true
+				await objects[id].interact(null)
+				if not is_inside_tree():return
+				_release_tool(objects[id])
+				doing=false
 			f.collect(id,"office",0)
 			objects[id].collected=true
-			GameState.play_2d("sample_seal" if step==3 else "paper",-10)
+			if step==1:GameState.play_2d("paper",-10)
 			held=""
 			step+=1
 	else:return

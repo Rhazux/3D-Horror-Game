@@ -2,7 +2,17 @@
 
 **Shelved Files** je anglický název hry Odložené spisy. V téhle detektivce z pohledu první osoby se vracíš k neuzavřeným případům. Co svědek opravdu viděl, komu patří nalezený předmět a která část výpovědi se dá doložit? Závěry i důkazy do protokolu vybíráš sám.
 
-## Windows · 0.14.3.7-dev
+## Windows · 0.14.4.2-dev
+
+[**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/412bf4546332a838790bec26def4bc4cbf32b756/Odlozene-spisy-0.14.4.2-dev-Windows.zip) · [Galerie před a po](docs/atlas-0.14.4.2/README.md) · [Ověření a výkon](wiki/vyvoj/stav-0-14-4-2.md)
+
+Rozbal celý ZIP a spusť `Odlozene-spisy.exe`. Na služebně otevřeš tabuli mezerníkem. V terénu tě **J** přenese ke spisu. Z laboratoře a protokolu se do knihy vrátíš klávesou **Backspace**. Přehrávač AP‑2 zavře **X**.
+
+![Páska v ruce na původní recepci sv. Anny](docs/atlas-0.14.4.2/after-lift_tape.jpg)
+
+Kontrolní součet stažené kopie SHA-256 je `a3cba525055643ed34ef7d7818c085a5d1bcc4dbc26ef4d9533de35017742f9d`.
+
+## Předchozí Windows · 0.14.3.7-dev
 
 [**Stáhnout pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/fd647069c8d1d5abae9aedcd0b33ee18b39377a2/Odlozene-spisy-0.14.3.7-dev-Windows.zip) · [Zdrojový kód](https://github.com/Rhazux/3D-Horror-Game/tree/b276e556d49dc523a0f6cf482dbd3e748a4b9f06) · [Ověření staženého ZIPu](wiki/technika/prejimka-v0-14-3-7.md)
 

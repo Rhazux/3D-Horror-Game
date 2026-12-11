@@ -91,6 +91,19 @@ func run():
 				if other==window.player:continue
 				var k=str(body.get_meta("prop")," ",body.global_position.snapped(Vector3.ONE*.01)," / ",other.get_meta("prop",other.get_parent().name)," ",other.global_position.snapped(Vector3.ONE*.01))
 				pairs[k]=true
+	for obj in level.find_children("*","Node3D",true,false):
+		if not obj.has_meta("prop_root"):continue
+		var root=obj.get_meta("prop_root")
+		var low=INF
+		for part in obj.find_children("*","MeshInstance3D",true,false):
+			if not part.mesh or not part.is_visible_in_tree():continue
+			var tr=part.global_transform
+			for surf in part.mesh.get_surface_count():
+				var vertices=part.mesh.surface_get_arrays(surf)[Mesh.ARRAY_VERTEX]
+				for point in vertices:
+					low=minf(low,(tr*point).y)
+		if low!=INF and (absf(obj.rotation.x)+absf(obj.rotation.z)>.1 or low<-.008 or (absf(obj.rotation.x)+absf(obj.rotation.z)>.1 and low>.008)):
+			print("GROUND ",root," ",obj.global_position," bottom ",snappedf(low,.0001))
 	for id in level.doors:
 		var door=level.doors[id]
 		if not is_instance_valid(door) or not door.get("_pivot"):continue

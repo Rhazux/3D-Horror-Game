@@ -7,7 +7,7 @@ static var _meshes := {}
 
 
 static func box_mesh(size: Vector3) -> BoxMesh:
-	var k := "b|%.3f|%.3f|%.3f" % [size.x, size.y, size.z]
+	var k := "b|%.6f|%.6f|%.6f" % [size.x, size.y, size.z]
 	if not _meshes.has(k):
 		var m := BoxMesh.new()
 		m.size = size
@@ -16,7 +16,7 @@ static func box_mesh(size: Vector3) -> BoxMesh:
 
 
 static func cyl_mesh(r_top: float, r_bot: float, h: float, sides: int = 14) -> CylinderMesh:
-	var k := "c|%.3f|%.3f|%.3f|%d" % [r_top, r_bot, h, sides]
+	var k := "c|%.6f|%.6f|%.6f|%d" % [r_top, r_bot, h, sides]
 	if not _meshes.has(k):
 		var m := CylinderMesh.new()
 		m.top_radius = r_top
@@ -29,7 +29,7 @@ static func cyl_mesh(r_top: float, r_bot: float, h: float, sides: int = 14) -> C
 
 
 static func torus_mesh(inner: float, outer: float) -> TorusMesh:
-	var k := "t|%.3f|%.3f" % [inner, outer]
+	var k := "t|%.6f|%.6f" % [inner, outer]
 	if not _meshes.has(k):
 		var m := TorusMesh.new()
 		m.inner_radius = inner
@@ -153,7 +153,10 @@ static func fit_pixel(text: String, font_size: int, max_w: float, max_h: float, 
 	return px
 
 
-static func decal(parent: Node, file: String, pos: Vector3, size: Vector3, rot: Vector3 = Vector3.ZERO, modulate: Color = Color.WHITE) -> Decal:
+static func decal(parent: Node, file: String, pos: Vector3, size: Vector3, rot: Vector3 = Vector3.ZERO, modulate: Color = Color.WHITE, fade:=.3) -> Decal:
+	if parent.has_meta("detail_cells"):
+		parent.get_meta("detail_cells").plan(file,Transform3D(Basis.from_euler(rot*PI/180.),pos),size,modulate,fade)
+		return null
 	var d := Decal.new()
 	d.texture_albedo = Mats.tex(file)
 	d.size = size
@@ -161,8 +164,8 @@ static func decal(parent: Node, file: String, pos: Vector3, size: Vector3, rot: 
 	d.rotation_degrees = rot
 	d.modulate = modulate
 	d.albedo_mix = 1.0
-	d.upper_fade = 0.3
-	d.lower_fade = 0.3
+	d.upper_fade = fade
+	d.lower_fade = fade
 	d.cull_mask = 1
 	d.distance_fade_enabled = true
 	d.distance_fade_begin = 16.0
@@ -172,14 +175,18 @@ static func decal(parent: Node, file: String, pos: Vector3, size: Vector3, rot: 
 
 
 ## Decal na stěnu: normal = směr ze zdi do místnosti.
-static func wall_decal(parent: Node, file: String, pos: Vector3, normal: Vector3, w: float, h: float, modulate: Color = Color.WHITE) -> Decal:
-	var d := decal(parent, file, pos, Vector3(w, 0.3, h), Vector3.ZERO, modulate)
+static func wall_decal(parent: Node, file: String, pos: Vector3, normal: Vector3, w: float, h: float, modulate: Color = Color.WHITE, thickness:=.3) -> Decal:
 	# Decal promítá podél své lokální -Y. Natočíme ho tak, aby +Y mířilo ze zdi.
 	var up := normal.normalized()
 	var fwd := Vector3.UP
 	var right := up.cross(fwd).normalized()
 	fwd = right.cross(up).normalized()
-	d.basis = Basis(right, up, fwd)
+	var basis:=Basis(right,up,fwd)
+	if parent.has_meta("detail_cells"):
+		parent.get_meta("detail_cells").plan(file,Transform3D(basis,pos),Vector3(w,thickness,h),modulate,.3)
+		return null
+	var d:=decal(parent,file,pos,Vector3(w,thickness,h),Vector3.ZERO,modulate)
+	d.basis=basis
 	return d
 
 

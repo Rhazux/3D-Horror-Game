@@ -71,6 +71,10 @@ func build(id: String, wall_mat: Material) -> void:
 				for h: Array in holes:
 					var at: float = h[0]
 					var half: float = h[1]
+					# Continuous backing at the two full-height construction joints.
+					for edge:float in [at-half,at+half]:
+						var core:=Vector3(edge,1.735,line) if axis==0 else Vector3(line,1.735,edge)
+						Geo.box(self,Vector3(.018,3.47,.032) if axis==0 else Vector3(.032,3.47,.018),core,wall,Vector3.ZERO,false)
 					segment(axis,line,cursor,at-half,0,3.47,far)
 					segment(axis,line,at-half,at+half,h[2],3.47,far)
 					cursor=at+half

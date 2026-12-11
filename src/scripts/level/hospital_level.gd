@@ -694,6 +694,10 @@ func _window(c: Vector3, along_x: bool, w: float, bottom: float, top: float, inw
 	var fm := Mats.metal_white()
 	var h := top - bottom
 	var cy := (bottom + top) * 0.5
+	# Continuous insulated reveal behind the stop. Bridge the masonry joint
+	# above and below the frame without adding a coplanar face to the glass.
+	for side in [-1.,1.]:
+		Geo.box(n,Vector3(.024,h+.28,.066),Vector3(side*w*.5,cy,0),fm,Vector3.ZERO,false)
 	Geo.box(n, Vector3(w, 0.06, 0.12), Vector3(0, bottom + 0.03, 0), fm)
 	Geo.box(n, Vector3(w, 0.06, 0.12), Vector3(0, top - 0.03, 0), fm)
 	Geo.box(n, Vector3(0.06, h, 0.12), Vector3(-w * 0.5 + 0.03, cy, 0), fm)
@@ -912,7 +916,7 @@ func _patient_rooms() -> void:
 	_bed_set(bx, 2.2, "bed", 1.0)
 	Props.spawn(self, "iv_stand", Vector3(-0.1, 0, -6.4), 0)
 	Props.spawn(self, "chair", Vector3(-0.3, 0, -0.5), -70)
-	Props.spawn(self, "chair", Vector3(1.6, 0.24, 2.4), 30, true, {}, Vector3(90, 0, 0))
+	Props.spawn(self, "chair", Vector3(1.6, 0.22, 2.4), 30, true, {}, Vector3(90, 0, 0))
 	Props.spawn(self, "tv_wall", Vector3(4.4, 2.25, -4.6), -90, false)
 	Props.spawn(self, "sink_mirror", Vector3(2.9, 0, 4.0 - 0.1), 180)
 	Props.spawn(self, "locker_bank", Vector3(3.6, 0, -7.0 + WB + 0.25), 0)
@@ -1010,7 +1014,7 @@ func _nurse_station() -> void:
 	Props.spawn(self, "shelf_binders", Vector3(14.0 - WB - 0.19, 0, 0.5), -90)
 	Props.spawn(self, "trash_bin", Vector3(8.05, 0, 3.45), 0)
 	Props.spawn(self, "cardboard_box", Vector3(13.35, 0, -3.6), -20)
-	Props.spawn(self, "chair", Vector3(9.2, 0.24, 0.2), 120, true, {}, Vector3(90, 0, 0))
+	Props.spawn(self, "chair", Vector3(9.2, 0.22, 0.2), 120, true, {}, Vector3(90, 0, 0))
 	Props.spawn(self, "wall_clock", Vector3(7.61, 2.35, -3.0), 90, false)
 	Props.spawn(self, "whiteboard", Vector3(7.61, 1.55, 1.9), 90, false)
 	Props.spawn(self, "radiator", Vector3(13.88, 0, 2.5), -90)
@@ -1098,7 +1102,7 @@ func _wing_b() -> void:
 	_room_plate("PATOLOGIE", Vector2(27.54, 11.394), 180)
 	Props.spawn(self, "linen_cart", Vector3(20.5, 0, 11.5 - WB - 0.34), 0)
 	Props.spawn(self, "iv_stand", Vector3(27.4, 0, 9.0), 0)
-	Props.spawn(self, "wheelchair", Vector3(28.8, 0.3, 10.5), 20, true, {}, Vector3(0, 0, 78))
+	Props.spawn(self, "wheelchair", Vector3(28.8, 0.287, 10.5), 20, true, {}, Vector3(0, 0, 78))
 	Props.spawn(self, "ceiling_tile_fallen", Vector3(22.5, 0.022, 9.6), 30, false)
 	Props.spawn(self, "rubble", Vector3(33.0, 0, 10.0), 90)
 	Props.spawn(self, "gurney", Vector3(19.4, 0, 8.5 + WB + 0.34), 90)

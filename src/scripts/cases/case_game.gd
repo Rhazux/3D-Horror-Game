@@ -82,6 +82,12 @@ func _ready() -> void:
 	level = OriginalHospital.new() if file.c.get("pavilion","prijem")=="prijem" else CaseLevel.new()
 	level.name = "CaseHospital"
 	level.setup_case(file.c)
+	var stream=null
+	if DisplayServer.get_name()!="headless" and not "--qa-eager" in OS.get_cmdline_user_args():
+		stream=preload("res://scripts/cases/detail_cells.gd").new()
+		stream.name="DetailCells"
+		level.add_child(stream)
+		level.set_meta("detail_cells",stream)
 	add_child(level)
 	await level.build_async(func(p: float, t: String) -> void: loading.set_progress(0.05 + p * 0.85, "Stavím mapu: " + t))
 	loading.set_progress(0.92, "Připravuji dveře a stopy")
@@ -201,6 +207,11 @@ func _ready() -> void:
 	_ambience.setup(level, player, dread.storm.windows)
 	loading.set_progress(0.97, "Hotovo")
 	await _prewarm()
+	if stream:
+		level.remove_meta("detail_cells")
+		stream.arm(level.to_local(player.global_position))
+		if "--qa-stream" in OS.get_cmdline_user_args():
+			print("DETAILS ",stream.created,"/",stream.total," ready at spawn, max cell us ",stream.max_us)
 	GameState.finish_door_sounds()
 	loading.set_progress(1.0, "Hotovo")
 	await get_tree().create_timer(0.3).timeout
@@ -543,8 +554,11 @@ func _on_result_action(act: String) -> void:
 
 # ------------------------------------------------------------ interakce se stopami
 func _can_act() -> bool:
-	return _ready_done and player.controls_enabled and not get_tree().paused and not _seated
+	return _ready_done and player.controls_enabled and not get_tree().paused and not _seated and not _taking_sample()
 
+
+func _taking_sample()->bool:
+	return is_instance_valid(held_model) and is_instance_valid(held_model.target) and not held_model.target.is_queued_for_deletion()
 
 func _on_used(id: String) -> void:
 	if not _can_act():
@@ -647,12 +661,11 @@ func _resume() -> void:
 
 
 func _equip(kind: String) -> void:
-	if is_instance_valid(held_model):
-		held_model.hide()
-		held_model.queue_free()
-		held_model=null
+	if _taking_sample():return
 	file.held_tool=kind if kind in ["sample","print","tweezers","lift_tape"] else ""
-	if file.held_tool!="":
+	if is_instance_valid(held_model):
+		held_model.change_tool(file.held_tool)
+	elif file.held_tool!="":
 		held_model=preload("res://scripts/cases/pavilion_fittings.gd").handheld(player.cam,file.held_tool)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -669,26 +682,29 @@ func _unhandled_input(event: InputEvent) -> void:
 		_stand_up()
 
 
-## Zahřátí za načítací obrazovkou: kamera se rozhlédne v každé místnosti (sestaví se
-## shadery, stíny a globální osvětlení) a deník vykreslí všechny záložky (rasterizace písem).
-## Bez toho by se první pohled do nové místnosti nebo první otevření deníku zaseklo.
+## Předem vykresli deník a vstup do mapy. Úplný průlet zůstává pro srovnávací měření.
 func _prewarm() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	# The first physical sheet otherwise loads its paper texture on the input frame.
 	desk._t("sheet_typed.png")
 	desk._t("sheet_back.png")
-	var cam := Camera3D.new()
-	cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	cam.fov = GameState.fov
-	cam.far = 90.0
-	add_child(cam)
-	cam.current = true
-	for r: String in level.room_rects:
-		var rc: Rect2 = level.room_rects[r]
-		for k in 4:
-			cam.global_transform = Transform3D(Basis(Vector3.UP, k * PI * 0.5), Vector3(rc.get_center().x, 1.6, rc.get_center().y))
-			await get_tree().process_frame
+	# The player camera warms the arrival view. Do not render four hidden
+	# viewpoints per room while the loading screen covers the whole scene.
+	if "--qa-eager" in OS.get_cmdline_user_args():
+		var cam:=Camera3D.new()
+		cam.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
+		cam.fov=GameState.fov
+		cam.far=90.
+		add_child(cam)
+		cam.current=true
+		for r:String in level.room_rects:
+			var rc:Rect2=level.room_rects[r]
+			for k in 4:
+				cam.global_transform=Transform3D(Basis(Vector3.UP,k*PI*.5),Vector3(rc.get_center().x,1.6,rc.get_center().y))
+				await get_tree().process_frame
+		cam.queue_free()
+		player.cam.current=true
 	var keep: String = desk._tab
 	var keep_mode: String = desk.mode
 	desk.mode = "journal"
@@ -711,7 +727,6 @@ func _prewarm() -> void:
 	await get_tree().process_frame
 	_exit_dialog.hide()
 	# The actual report is evaluated only when the player confirms submission.
-	cam.queue_free()
 	player.cam.current = true
 
 

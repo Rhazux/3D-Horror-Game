@@ -1,0 +1,58 @@
+{
+  "liveBwalk": {
+    "frames": 480,
+    "tested_triplets": 402,
+    "largest_median_spike": 5.75,
+    "spikes": [],
+    "double_hands": 0,
+    "max_scale": 1.002
+  },
+  "liveBlift_tape": {
+    "frames": 162,
+    "tested_triplets": 92,
+    "largest_median_spike": 3.5,
+    "spikes": [],
+    "double_hands": 0,
+    "max_scale": 1.064
+  },
+  "liveBtweezers": {
+    "frames": 162,
+    "tested_triplets": 92,
+    "largest_median_spike": 3.0,
+    "spikes": [],
+    "double_hands": 0,
+    "max_scale": 1.0412
+  },
+  "liveBsample": {
+    "frames": 162,
+    "tested_triplets": 97,
+    "largest_median_spike": 4.0,
+    "spikes": [],
+    "double_hands": 0,
+    "max_scale": 0.9823
+  },
+  "brush42": {
+    "frames": 162,
+    "tested_triplets": 112,
+    "largest_median_spike": 2.5,
+    "spikes": [],
+    "double_hands": 0,
+    "max_scale": 0.9827
+  },
+  "deliberateTurn": {
+    "frames": 162,
+    "tested_triplets": 92,
+    "largest_median_spike": 4.5,
+    "spikes": [],
+    "double_hands": 0,
+    "max_scale": 1.043
+  },
+  "liveBprint": {
+    "frames": 162,
+    "tested_triplets": 112,
+    "largest_median_spike": 3.0,
+    "spikes": [],
+    "double_hands": 0,
+    "max_scale": 0.9992
+  }
+}

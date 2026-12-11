@@ -130,6 +130,8 @@ func _process(_delta:float):
 	last=now
 
 func end():
+	var cells=game.level.get_node_or_null("DetailCells")
+	if cells:print("STREAM END ",cells.created,"/",cells.total," max us ",cells.max_us)
 	var f:=FileAccess.open(out.path_join("samples.csv"),FileAccess.WRITE)
 	f.store_string("\n".join(sample)+"\n")
 	f.close()

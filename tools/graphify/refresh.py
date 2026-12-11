@@ -20,7 +20,7 @@ CLASS = re.compile(r'^class_name\s+(\w+)', re.M)
 MARKDOWN_LINK = re.compile(r'\]\((?:<([^>]+)>|([^\s)]+))\)')
 ASSET_GROUPS = {".jpg": "image", ".jpeg": "image", ".png": "image", ".svg": "image",
                 ".webp": "image", ".wav": "audio", ".ogg": "audio", ".mp3": "audio",
-                ".mp4": "video", ".glb": "model", ".blend": "model", ".ttf": "font"}
+                ".mp4": "video", ".glb": "model", ".res": "model", ".blend": "model", ".ttf": "font"}
 
 
 def indexed_files():

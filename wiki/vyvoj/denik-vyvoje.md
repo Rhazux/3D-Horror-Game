@@ -7,6 +7,12 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-11 · 0.14.4.2-dev
+
+[[stav-0-14-4-2|Odběry, dosednutí nábytku a spáry oken]] · [Galerie, šest videí a zvuk nemocnice](../../docs/atlas-0.14.4.2/README.md)
+
+Na čtyřech mapách prošlo všech 16 kombinací a další případ v kině. Odběry chrání společný zámek proti druhému stisku. U průchodů jsme ověřili dráhu dveří a zopakovali měření po sloučení geometrie. Nově se odkládá tvorba části povrchových detailů. Výsledky dvou tras jsou v zápisu včetně pomalejších běhů.
+
 ## 2026-12-11 · 0.14.4.1-dev
 
 [[stav-0-14-4-1|Úchop, terminál a kontrola průchodů]] · [Osm dvojic snímků](../../docs/atlas-0.14.4.1/README.md). V nemocnici mají sudy i květináč víc prostoru.

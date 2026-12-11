@@ -68,7 +68,8 @@ func run():
 		require_pass(prompt.contains("tweezers" if mark=="B" else "tape"),"specific prompt")
 		active.interact(game.player)
 		require_pass(game.file.held_tool==key and game.file.found.size()==before,"ready only")
-		require_pass(game.held_model.has_node("TraceTool"),"visible tool")
+		await get_tree().create_timer(.55).timeout
+		require_pass(game.held_model.has_node("TraceTool") and game.held_model.art.is_visible_in_tree() and game.held_model.tool==key,"visible tool")
 		var restored=load("res://scripts/cases/case_file.gd").from_dict(game.file.to_dict())
 		require_pass(restored.held_tool==key,"restored tool")
 		await picture(key)
@@ -83,8 +84,10 @@ func run():
 		game.desk.close_desk()
 		await get_tree().process_frame
 	game._equip("sample")
-	require_pass(game.file.held_tool=="sample" and not game.held_model.has_node("TraceTool"),"blood swab")
+	await get_tree().create_timer(.55).timeout
+	require_pass(game.file.held_tool=="sample" and game.held_model.has_node("SamplingTool") and game.held_model.art.is_visible_in_tree() and game.held_model.tool=="sample","blood swab")
 	game._equip("print")
-	require_pass(game.file.held_tool=="print" and not game.held_model.has_node("TraceTool"),"brush")
+	await get_tree().create_timer(.55).timeout
+	require_pass(game.file.held_tool=="print" and game.held_model.has_node("SamplingTool") and game.held_model.art.is_visible_in_tree() and game.held_model.tool=="print","brush")
 	print("PICKUP FINISH ",fails)
 	gs.quit_game()

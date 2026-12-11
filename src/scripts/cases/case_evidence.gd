@@ -204,6 +204,8 @@ func get_prompt() -> String:
 func interact(_player: Node) -> void:
 	if _busy:
 		return
+	var owner_scene:=get_tree().current_scene
+	if owner_scene and owner_scene.has_method("_taking_sample") and owner_scene._taking_sample():return
 	if kind == "trait" and not collected:
 		var method := String(data.get("method", ""))
 		if method == "sample":
@@ -215,24 +217,25 @@ func interact(_player: Node) -> void:
 				GameState.show_message(tr("Lifting tape ready. Interact again to lift the fibres.") if fibres else tr("Tweezers ready. Interact again to take a piece of cord."), 3)
 				return
 			_busy = true
-			var held: Node3D = scene.get("held_model") if scene and scene.has_method("_equip") else null
-			if is_instance_valid(held): held.hide()
+			var held: Node3D = scene.get("held_model") if scene and scene.has_method("_equip") else get_meta("practice_grip",null) if has_meta("practice_grip") else null
 			var contact := Vector3(.073,.045,.023) if fibres else Vector3(.02,.048,0)
-			var tip := preload("res://scripts/cases/pavilion_fittings.gd").trace_tool(self,tool)
+			var tip := preload("res://scripts/cases/pavilion_fittings.gd").working_tool(self,tool)
 			tip.rotation_degrees = Vector3(156,0,12)
 			tip.position = contact + Vector3(.025,.075,.04)
+			if is_instance_valid(held):held.follow_tip(tip)
 			var motion := create_tween()
 			motion.tween_property(tip,"position",contact,.27).set_trans(Tween.TRANS_SINE)
 			if fibres:
 				motion.tween_interval(.12)
 			else:
-				motion.tween_property(tip.get_node("JawLeft"),"rotation:z",-.012,.12)
-				motion.parallel().tween_property(tip.get_node("JawRight"),"rotation:z",.012,.12)
+				motion.tween_property(tip.get_meta("JawLeft"),"rotation:z",-.012,.12)
+				motion.parallel().tween_property(tip.get_meta("JawRight"),"rotation:z",.012,.12)
 			motion.tween_callback(GameState.play_3d.bind("sample_seal",global_position,-9.0))
 			motion.tween_property(tip,"position",contact + Vector3(.05,.10,.07),.29).set_trans(Tween.TRANS_SINE)
 			await motion.finished
+			tip.hide()
 			tip.queue_free()
-			if is_instance_valid(held) and held == scene.held_model: held.show()
+			if is_instance_valid(held) and scene.has_method("_equip") and held == scene.held_model and scene._can_act():held.show()
 			_busy = false
 		elif method == "photo":
 			_busy = true
@@ -259,31 +262,43 @@ func interact(_player: Node) -> void:
 	if kind == "print" and not collected:
 		_busy = true
 		GameState.play_3d("paper", global_position, -10.0, 1.4)
-		var brush := Geo.node(self, Vector3(0.0, 0.12, 0.0))
-		Geo.cyl(brush, 0.004, 0.14, Vector3.ZERO, Mats.wood(), Vector3(30, 0, 0), 8)
-		Geo.cyl(brush, 0.014, 0.04, Vector3(0, -0.08, 0.03), Mats.solid(Color(0.15, 0.15, 0.15)), Vector3(30, 0, 0), 8)
+		var brush := _place_tool(Vector3(-.034,.105,.029))
 		var mo := create_tween().set_trans(Tween.TRANS_SINE)
+		mo.tween_property(brush,"position",Vector3(-.034,.031,0),.19)
 		for k in 3:
-			mo.tween_property(brush, "position:x", 0.04, 0.16)
-			mo.tween_property(brush, "position:x", -0.04, 0.16)
+			mo.tween_property(brush, "position:x", 0.04, 0.135)
+			mo.tween_property(brush, "position:x", -0.04, 0.135)
 		await mo.finished
-		brush.queue_free()
+		_withdraw_tool(brush)
 		_busy = false
 	if kind == "sample" and not collected:
 		_busy = true
 		GameState.play_3d("sample_seal", global_position, -6.0)
-		var swab := Geo.node(self, Vector3(0.08, 0.12, 0.08))
-		swab.rotation_degrees = Vector3(60, 15, -12)
-		Geo.cyl(swab, 0.0025, 0.12, Vector3.ZERO, Mats.wood(), Vector3.ZERO, 8)
-		Geo.cyl(swab, 0.006, 0.024, Vector3(0, -0.067, 0), Mats.sheet(), Vector3.ZERO, 8)
+		var swab := _place_tool(Vector3(.08,.12,.08))
 		var motion := create_tween().set_trans(Tween.TRANS_SINE)
-		motion.tween_property(swab, "position", Vector3(0.02, 0.04, 0.0), 0.28)
+		motion.tween_property(swab, "position", Vector3(0.02, 0.006, 0.0), 0.28)
 		motion.tween_property(swab, "position:x", -0.05, 0.24)
 		motion.tween_property(swab, "position:x", 0.05, 0.24)
 		await motion.finished
-		swab.queue_free()
+		_withdraw_tool(swab)
 		_busy = false
 	if kind in ["print","sample"] and not collected:
 		var scene:=get_tree().current_scene
 		if scene and scene.has_method("_equip") and (scene.file.held_tool!=kind or not scene._can_act()):return
 	used.emit(evidence_id)
+
+func _place_tool(start: Vector3) -> Node3D:
+	var scene:=get_tree().current_scene
+	var held:Node3D=scene.get("held_model") if scene and scene.has_method("_equip") else get_meta("practice_grip",null) if has_meta("practice_grip") else null
+	var tool:=preload("res://scripts/cases/pavilion_fittings.gd").working_tool(self,kind)
+	tool.rotation_degrees=Vector3(156,0,12)
+	tool.position=start
+	if is_instance_valid(held):held.follow_tip(tool)
+	return tool
+
+func _withdraw_tool(tool:Node3D)->void:
+	tool.hide()
+	tool.queue_free()
+	var scene:=get_tree().current_scene
+	if scene and scene.has_method("_equip") and is_instance_valid(scene.held_model) and scene._can_act():
+		scene.held_model.show()

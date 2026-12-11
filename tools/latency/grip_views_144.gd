@@ -72,6 +72,7 @@ func run():
 	await wait_ticks(6)
 	for tool in ["print","sample","tweezers","lift_tape"]:
 		window._equip(tool)
+		await get_tree().create_timer(.52).timeout
 		await shot(tool)
 	window._equip("")
 	window._open("terminal")
@@ -93,7 +94,7 @@ func run():
 	light.light_energy=2.5
 	light.spot_range=6
 	light.spot_angle=42
-	for pair in [["drums",Vector3(31.0,1.57,4.45),Vector3(32.92,.53,2.67)],["plant",Vector3(11.1,1.53,12.05),Vector3(13.48,1.0,13.18)]]:
+	for pair in [["chair",Vector3(2.95,.21,2.52),Vector3(1.82,.13,2.8)],["wheelchair",Vector3(27,.22,10.45),Vector3(28.36,.19,10.6)],["drums",Vector3(31.0,1.57,4.45),Vector3(32.92,.53,2.67)],["plant",Vector3(11.1,1.53,12.05),Vector3(13.48,1.0,13.18)]]:
 		cam.global_position=pair[1]
 		cam.look_at(pair[2])
 		await shot(pair[0])

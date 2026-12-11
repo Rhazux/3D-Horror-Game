@@ -1516,9 +1516,9 @@ func _case_clutter() -> void:
 						Geo.collider(cl,Vector3(.46,.33,.34),Vector3.UP*.165)
 					else:cl = Props.spawn(self, "cardboard_box", p, _rng.randf_range(0, 360))
 				1:
-					cl = Props.spawn(self, "chair", p + Vector3(0, 0.28, 0), _rng.randf_range(0, 360), true, {}, Vector3(-90, 0, 0))
+					cl = Props.spawn(self, "chair", p + Vector3(0, 0.2752, 0), _rng.randf_range(0, 360), true, {}, Vector3(-90, 0, 0))
 				2:
-					Props.spawn(self, "debris_pile", p, _rng.randf_range(0, 360), false)
+					Props.spawn(self, "debris_pile", p + Vector3.UP * 0.0138, _rng.randf_range(0, 360), false)
 				3:
 					Props.spawn(self, "broken_glass", p, _rng.randf_range(0, 360), false)
 				4:

@@ -124,6 +124,35 @@ func _btn(t: String) -> Button:
 	return b
 
 
+# Playback boundaries are not clock evidence. Offset only the empty lead-in.
+# Always keep the absolute timestamp of every event and timeline note.
+func _playback_copy(id: String, recording: Dictionary) -> Dictionary:
+	if not f.is_v3() or id not in ["zaznam_mista", "zaznam_recepce"]: return recording
+	var rec := recording.duplicate(true)
+	var leader := (81 if id == "zaznam_mista" else 14) + absi(hash(str(f.c.get("code", "")) + id)) % 53
+	rec.start = int(rec.start) - leader
+	rec.length = int(rec.length) + leader
+	for event: Dictionary in rec.events: event.t = int(event.t) + leader
+	return rec
+
+func _next_change(d: Dictionary) -> void:
+	var target := INF
+	var first := INF
+	for event: Dictionary in d.rec.events:
+		var t := float(event.t)
+		first = minf(first, t)
+		if t > float(d.t) + .1: target = minf(target, t)
+	if first == INF: return
+	if target == INF: target = first
+	_cancel_cues(d)
+	d.playing = false
+	d.t = target
+	if upgraded and d.loop:
+		d.loop = false
+		d.ui.repeat_button.set_pressed_no_signal(false)
+	_cross(d, target, target, true)
+	_refresh(d)
+
 func _load_deck(i: int, id: String) -> void:
 	if i == 1 and not upgraded:
 		return
@@ -131,7 +160,7 @@ func _load_deck(i: int, id: String) -> void:
 		_decks.append({})
 	var e: Dictionary = f.display_ev(id)
 	f.mark_read(id)
-	var d := {"id": id, "t": 0.0, "playing": false, "speed": 1.0, "a": -1.0, "b": -1.0, "loop": false, "rec": e["recording"], "title": e["title"],
+	var d := {"id": id, "t": 0.0, "playing": false, "speed": 1.0, "a": -1.0, "b": -1.0, "loop": false, "rec": _playback_copy(id, e["recording"]), "title": e["title"],
 		"flash": 0.0, "cue_epoch": 0, "dark": 0}
 	if not _decks[i].is_empty() and _decks[i].has("ui"):
 		(_decks[i]["ui"]["root"] as Control).queue_free()
@@ -222,9 +251,15 @@ func _deck_ui(i: int, d: Dictionary) -> Dictionary:
 	row2.add_theme_constant_override("h_separation", 6)
 	var note := _btn(tr("deck.log"))
 	note.pressed.connect(func() -> void:
-		f.timeline_notes.append({"recording_id": d.id, "t": _clock_val(d), "text": "%s: %s (odečteno z přehrávače)" % [d["title"], _clock(d)], "source": "pozorování", "precision": "hodiny záznamu, posun neověřen"})
+		if not f.timeline_notes.any(func(entry: Dictionary) -> bool: return entry.get("recording_id","") == d.id and int(entry.get("t",-1)) == _clock_val(d)):
+			f.timeline_notes.append({"recording_id": d.id, "t": _clock_val(d), "text": "%s · %s" % [d.title, _clock(d)], "source": "Observation", "precision": "Recorder clock, offset unverified"})
 		f.changed.emit()
-		(ui["sound"] as Label).text = tr("deck.added") + _clock(d))
+		(ui["sound"] as Label).text = tr("deck.added") + _clock(d)
+		_refresh_notes())
+	var next := _btn("Next change")
+	next.tooltip_text = "Pause at the next change in sound or picture. Compare the same event on both tapes."
+	next.pressed.connect(_next_change.bind(d))
+	row2.add_child(next)
 	row2.add_child(note)
 	if upgraded:
 		var ba := _btn(tr("deck.start"))
@@ -236,6 +271,7 @@ func _deck_ui(i: int, d: Dictionary) -> Dictionary:
 			d["b"] = float(d["t"])
 			_refresh(d))
 		var bl := _btn(tr("deck.repeat"))
+		ui["repeat_button"] = bl
 		bl.toggle_mode = true
 		bl.toggled.connect(func(v: bool) -> void:
 			_cancel_cues(d)
@@ -252,7 +288,24 @@ func _deck_ui(i: int, d: Dictionary) -> Dictionary:
 	var ab := P.lbl("", 18, Color("#e0d6bd"), "type")
 	col.add_child(ab)
 	ui["ab"] = ab
+	var marked := P.lbl(_marked_times(),17,Color("#e8dfc8"),"semi",true)
+	col.add_child(marked)
+	ui["marked"] = marked
 	return ui
+
+func _marked_times() -> String:
+	var latest := {}
+	for entry: Dictionary in f.timeline_notes:
+		if entry.has("recording_id") and entry.has("t"): latest[entry.recording_id] = int(entry.t)
+	var lines := PackedStringArray()
+	for id: String in latest:
+		if f.has(id): lines.append("%s   %s" % [NG.tstr(latest[id],true).replace(".",":"),f.display_ev(id).title])
+	if lines.is_empty(): return "Tape starts are unrelated. Find the same event on both tapes and log each clock."
+	return "Last time logged per tape  /  Check that the events match.\n" + "\n".join(lines)
+
+func _refresh_notes() -> void:
+	for deck: Dictionary in _decks:
+		if deck.has("ui"): deck.ui.marked.text = _marked_times()
 
 
 func _clock_val(d: Dictionary) -> int:

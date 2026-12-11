@@ -323,7 +323,8 @@ func _flicker(delta: float) -> void:
 		for d: Dictionary in _faulty:
 			var b: Variant = d.get("buzz")
 			if b is AudioStreamPlayer3D and is_instance_valid(b):
-				(b as AudioStreamPlayer3D).stream_paused = (d.node as Node3D).global_position.distance_to(player.global_position) > 10.0
+				var beyond := (d.node as Node3D).global_position.distance_squared_to(player.global_position) > 100.0
+				if b.stream_paused != beyond: b.stream_paused = beyond
 	for d: Dictionary in _faulty:
 		d.crackle_rest -= delta
 		if d.burst > 0.0:
@@ -777,7 +778,7 @@ func _play(kind: String) -> bool:
 			var pts := _fall_points()
 			if not pts.is_empty():
 				var at: Vector3 = pts[_rng.randi() % pts.size()]
-				p = _sound(_variant(kind), at, -1.0, 15.0, 65.0)
+				p = _sound(_variant(kind), at, -4.0, 11.0, 65.0)
 				if is_instance_valid(p): _caption(KINDS[kind].caption, at)
 		"light":
 			var f := burst_near(player.global_position, 14.0)

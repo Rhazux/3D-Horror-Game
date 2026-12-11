@@ -40,4 +40,4 @@ func _ready() -> void:
 	for d: Dictionary in player._decks:
 		ok = ok and not d.playing and d.ui.sound.text == ""
 	print("RECORDER A-B ", "PASS" if ok else "FAIL", " paired tracks ",common.size())
-	get_tree().quit(0 if ok else 1)
+	GameState.quit_game(0 if ok else 1)

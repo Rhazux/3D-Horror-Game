@@ -26,6 +26,7 @@ const TAB_COLORS := {"spis": Color("#b8432f"), "podezreli": Color("#c58a2c"), "d
 var f
 var mode := "journal"
 var _tab := "spis"
+var _book_tab := "spis"
 var _sel := ""
 var _flip := false
 var _person := ""
@@ -103,7 +104,10 @@ func setup(case_file) -> void:
 	var view: Dictionary = f.terminal_view
 	_turned = view.get("turned",{}).duplicate()
 	_tab = view.get("tab","spis")
-	mode = "terminal" if _tab in ["lab","zaver"] else "journal"
+	_book_tab = view.get("book_tab", _tab)
+	if not TAB_COLORS.has(_book_tab) and _book_tab != "help": _book_tab = "spis"
+	if _tab in ["lab","zaver"]: _tab = _book_tab
+	mode = "journal"
 	_sel = view.get("selected","")
 	_opened = f.has(_sel) and view.get("opened",false)
 	_flip = view.get("reverse",false)
@@ -282,6 +286,8 @@ func open_desk(m: String, focus := "") -> void:
 	var opening := not visible
 	if motion: motion.kill()
 	stowing = false
+	if mode == "journal" and _tab not in ["lab", "zaver"]:
+		_book_tab = _tab
 	if m == "protocol":
 		mode = "terminal"
 		_tab = "zaver"
@@ -298,6 +304,10 @@ func open_desk(m: String, focus := "") -> void:
 		_reset_filters()
 		_sel = focus
 		_opened = true
+	elif m == "journal" and (mode != "journal" or _tab in ["lab", "zaver"]):
+		mode = "journal"
+		_tab = _book_tab
+		_status_text = ""
 	show()
 	if _tab=="help" or _dirty or _drawn_page != _page_key():
 		_redraw()
@@ -320,7 +330,7 @@ func _page_key() -> Array:
 
 
 func remember() -> void:
-	f.terminal_view.merge({"turned":_turned.duplicate(),"tab":_tab,"selected":_sel,"opened":_opened,"reverse":_flip,"trace":_trace,"person":_person},true)
+	f.terminal_view.merge({"book_tab":_book_tab if mode == "terminal" else _tab,"turned":_turned.duplicate(),"tab":_tab,"selected":_sel,"opened":_opened,"reverse":_flip,"trace":_trace,"person":_person},true)
 
 func close_desk() -> void:
 	remember()
@@ -329,7 +339,26 @@ func close_desk() -> void:
 	closed.emit()
 
 
+func _return_to_book(page := "") -> void:
+	if stowing: return
+	mode = "journal"
+	_tab = _book_tab if page.is_empty() else page
+	_status_text = ""
+	GameState.play_2d("paper", -12.0)
+	_redraw()
+	remember()
+	for button in _tabbar.get_children():
+		if button.get_meta("book_id", "") == _tab:
+			button.grab_focus.call_deferred()
+			break
+
 func _unhandled_input(event: InputEvent) -> void:
+	if visible and mode == "terminal" and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_BACKSPACE:
+		var owner := get_viewport().gui_get_focus_owner()
+		if owner is LineEdit or owner is TextEdit: return
+		get_viewport().set_input_as_handled()
+		_return_to_book()
+		return
 	if visible and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or event.is_action_pressed("journal")):
 		var focus := get_viewport().gui_get_focus_owner()
 		if event.is_action_pressed("journal") and (focus is LineEdit or focus is TextEdit): return
@@ -439,6 +468,7 @@ func _redraw() -> void:
 
 func _tab_button(id: String, text: String) -> Control:
 	var b := Button.new()
+	b.set_meta("book_id", id)
 	var active := _tab == id
 	var col: Color = TAB_COLORS.get(id,Color("#3c6567"))
 	var sb := StyleBoxFlat.new()
@@ -475,6 +505,7 @@ func _tab_button(id: String, text: String) -> Control:
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_pressed_color", Color.WHITE)
 	b.pressed.connect(func() -> void:
+		if mode == "journal": _book_tab = _tab
 		mode = "terminal" if id in ["lab","zaver"] else "journal"
 		_tab = id
 		_status_text = ""
@@ -1221,7 +1252,21 @@ func _page_interview() -> void:
 # ------------------------------------------------------------ TERMINÁL
 func _draw_crt() -> void:
 	_clear(_crt_tabs)
-	for t: Array in [["lab", tr("report.lab")], ["zaver", "Final Report"], ["spis","Case file"]]:
+	var back := _crt_button("‹  Back to journal    [Backspace]")
+	back.name = "BackToJournal"
+	back.add_theme_font_override("font",preload("res://assets/fonts/LiberationSans-Bold.ttf"))
+	back.add_theme_font_size_override("font_size", _sz(23))
+	var panel := StyleBoxFlat.new()
+	panel.bg_color = CRT
+	panel.set_corner_radius_all(5)
+	panel.set_content_margin_all(10)
+	back.add_theme_stylebox_override("normal",panel)
+	back.add_theme_color_override("font_color",CRT_BG)
+	back.add_theme_color_override("font_focus_color",CRT_BG)
+	back.add_theme_color_override("font_hover_color",Color.WHITE)
+	back.pressed.connect(_return_to_book)
+	_crt_tabs.add_child(back)
+	for t: Array in [["lab", tr("report.lab")], ["zaver", "Final Report"]]:
 		var b := Button.new()
 		b.text = t[1]
 		b.flat = true
@@ -1236,12 +1281,15 @@ func _draw_crt() -> void:
 		b.add_theme_color_override("font_color", CRT if _tab == t[0] else CRT_DIM)
 		b.add_theme_color_override("font_hover_color", Color.WHITE)
 		b.pressed.connect(func() -> void:
-			mode = "journal" if t[0] == "spis" else "terminal"
+			mode = "terminal"
 			_tab = t[0]
 			_status_text = ""
 			GameState.play_2d("keypad_beep", -18.0)
 			_redraw())
 		_crt_tabs.add_child(b)
+	var close := _crt_button("Close  [%s]" % Brief.key_name("journal"))
+	close.pressed.connect(stow)
+	_crt_tabs.add_child(close)
 	_clear(_crt_body)
 	if _tab == "zaver":
 		_crt_verdict()
@@ -1658,6 +1706,7 @@ func _evidence_new_extra(e: Dictionary) -> void:
 		if res.is_empty():
 			var open_lab:=_ink_button("Open Laboratory  ·  "+("Compare a reference" if f.processed.has(_sel) else "Prepare this trace"),18)
 			open_lab.pressed.connect(func()->void:
+				_book_tab = _tab
 				_trace=e.id
 				mode="terminal"
 				_tab="lab"
@@ -1712,16 +1761,26 @@ func _ref_doc(pid: String, kind: String) -> String:
 
 
 func _crt_lab_new() -> void:
-	var traces: Array = f.display_evidence().filter(func(e: Dictionary) -> bool: return e["kind"] in ["sample", "print"])
+	var traces: Array = []
+	for id: String in f.found:
+		if f.ev(id).get("kind","") in ["sample","print"]: traces.append(f.display_ev(id))
 	_crt_body.add_child(_crt_text(tr("journal.lab"), 18, CRT_DIM))
 	if traces.is_empty():
-		_crt_body.add_child(_crt_text(tr("journal.lab.empty"), 24))
-		_crt_body.add_child(_crt_text("This tray holds blood and fingerprints. Compare cord and fibres in the Field Guide. Use 1 for the swab or 2 for the brush, then press E at the mark.",22,CRT_DIM))
-		_crt_body.add_child(_crt_text("Check Evidence for documents and recordings. Some cases can be solved without a sample.",21,CRT_DIM))
+		_crt_body.add_child(_crt_text("No samples in the tray", 30))
+		_crt_body.add_child(_crt_text("At the scene, use 1 for a blood swab or 2 for a print brush. Aim at the mark and press %s to collect it." % Brief.key_name("interact"),22))
+		_crt_body.add_child(_crt_text("Prepare the sample here. Compare it with a reference card of the same type from your records.",22,CRT_DIM))
+		_crt_body.add_child(_crt_text("For cord and fibres, use the Field Guide. Some cases need no lab work.",21,CRT_DIM))
+		var routes := HBoxContainer.new()
+		routes.add_theme_constant_override("separation", 18)
+		_crt_body.add_child(routes)
+		for route: Array in [["dukazy", "Review evidence"], ["help", "Open field guide"]]:
+			var go := _crt_button(route[1])
+			go.pressed.connect(_return_to_book.bind(route[0]))
+			routes.add_child(go)
 		return
 	var row := HFlowContainer.new()
 	row.add_theme_constant_override("h_separation", 10)
-	if _trace == "" or not f.has(_trace):
+	if not traces.any(func(record: Dictionary) -> bool: return record.id == _trace):
 		_trace = traces[0]["id"]
 	for e: Dictionary in traces:
 		var b := _crt_button((">  " if e["id"] == _trace else "") + String(e.get("code", "?")))
@@ -1748,15 +1807,18 @@ func _crt_lab_new() -> void:
 	while shown.size() < 3:
 		shown.append("?")
 	_crt_body.add_child(_crt_text(tr("lab.readable").format({"marks": " | ".join(shown)}), 30))
+	var refs: Dictionary = f.references(kind)
 	var res: Array = f.lab_results.filter(func(r: Dictionary) -> bool: return r["trace"] == _trace)
 	if not res.is_empty():
 		var latest: Dictionary=res.back()
-		var key: Array=f.references(kind).get(latest.pid,[])
+		var key: Array=refs.get(latest.pid,[])
+		var who_name: String = f.c.victim.name if latest.pid == "victim" else f.person(latest.pid).get("name",latest.pid)
+		_crt_body.add_child(_crt_text("Last comparison   /   " + who_name,21))
 		var compare := PackedStringArray()
 		for k in 3:
 			compare.append("%d  %s" % [k+1,"UNKNOWN" if k>=marks.size() or k>=key.size() else ("MATCH" if marks[k]==key[k] else "DIFFERENT")])
 		_crt_body.add_child(_crt_text("    |    ".join(compare),19,Color("#f7d898")))
-		_crt_body.add_child(_crt_text("Contact does not establish when it happened. Check the timeline.",19,CRT_DIM))
+		_crt_body.add_child(_crt_text("A match can show contact, not when it happened. A difference excludes this source only.",19,CRT_DIM))
 	for r: Dictionary in res.slice(maxi(0, res.size() - 3)):
 		var rr := HBoxContainer.new()
 		rr.add_theme_constant_override("separation", 14)
@@ -1775,13 +1837,23 @@ func _crt_lab_new() -> void:
 			_pair = [_trace, ref_doc] if ref_doc != "" else []
 			_redraw())
 		rr.add_child(ob)
+		var cite := _crt_button("Cite pair")
+		var source := _ref_doc(r.pid,kind)
+		cite.disabled = source.is_empty() or (_trace in f.draft.support and source in f.draft.support)
+		if not source.is_empty() and cite.disabled: cite.text = "Cited"
+		cite.tooltip_text = "Attach the sample and original reference card to your report."
+		cite.pressed.connect(func() -> void:
+			for evidence_id: String in [_trace,source]:
+				if f.has(evidence_id) and evidence_id not in f.draft.support: f.toggle_support(evidence_id)
+			edited.emit()
+			_redraw())
+		rr.add_child(cite)
 		var rl := _crt_text(f.display_comparison(r), 19, CRT_DIM)
 		rl.custom_minimum_size.x = 0
 		rl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		rl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		rr.add_child(rl)
 		_crt_body.add_child(rr)
-	var refs: Dictionary = f.references(kind)
 	if refs.is_empty():
 		_crt_body.add_child(_crt_text(tr("journal.no_cards"), 20, CRT_DIM))
 	var grid := VBoxContainer.new()

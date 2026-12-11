@@ -36,6 +36,7 @@ func _physics_process(delta: float) -> void:
 			return
 		_timer = 0.12 if dist < 8.0 else 0.25
 		_target = _coverage(cam)
+	if _occ == _target: return  # No repeated server calls while the filter is stationary.
 	_occ = move_toward(_occ, _target, delta * 5.0)
 	_apply_filter()
 

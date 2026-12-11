@@ -832,6 +832,7 @@ func _caption_show(source: String, text: String) -> void:
 
 
 func _autosave() -> bool:
+	if not terminal_save.is_stopped(): terminal_save.stop()
 	if file == null or player == null or not file.result.is_empty():
 		return true   # odevzdaný spis se už neukládá (pozice se po zápisu do archivu maže)
 	if desk and desk.visible: desk.remember()
@@ -843,7 +844,9 @@ func _autosave() -> bool:
 	for dn: String in level.doors:
 		if level.doors[dn].is_open:
 			file.door_open[dn] = level.doors[dn].swing
-	return file.save()
+	var saved: bool = file.save()
+	if saved: _save_t = 0.0
+	return saved
 
 
 func _shelve() -> void:

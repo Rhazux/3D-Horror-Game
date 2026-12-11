@@ -5,6 +5,10 @@ var step := 0
 var feedback := ""
 var held := ""
 var done := false
+var training_deck: CasePlayer
+var tool_prop: Node3D
+var doing := false
+var verified_kit := false
 var lamp: SpotLight3D
 var objects := {}
 var desk_camera: Camera3D
@@ -18,7 +22,11 @@ const DIRECTIONS := [
 	"1   Select the swab.   E   Collect the stain in the centre.",
 	"2   Select the brush.   E   Lift the print on the right.",
 	"J   Open your field computer and compare both samples.",
-	"E   Hand the report to the desk officer. In the field use the street exit."
+	"E   Hand the report to the desk officer. In the field use the street exit.",
+	"E   Take out tweezers for the cord on the left.",
+	"E   Take out lifting tape for the navy fibres in the centre.",
+	"E   Photograph the marks on the right.",
+	"E   Open the practice tape. Log the double click on the timeline, then press X."
 ]
 func start(camera_3d: Camera3D,board: Node3D) -> void:
 	desk_camera=camera_3d
@@ -33,15 +41,31 @@ func start(camera_3d: Camera3D,board: Node3D) -> void:
 		{"id":"card","kind":"doc","title":"Duty sheet","front":"21:08    Rowan signed the key out. At 21:14 the key was sealed in its return envelope.","back":"The duty nurse dressed Casey’s cut at 20:45. The stain was already on the tray before the key was issued.","facts":[{"t":"profiles","kind":"krev","map":{"casey":["A","Rh+","K"],"rowan":["B","Rh+","K"]}},{"t":"profiles","kind":"otisk","map":{"casey":["Arch","9","Scar"],"rowan":["Loop","9","Scar"]}}]},
 		{"id":"blood","kind":"sample","code":"B1","marks":["A","Rh+","K"]},
 		{"id":"key","kind":"print","code":"P1","marks":["Loop","9"]}]
-	f=SampleFile.new({"persons":[{"id":"casey","name":"Casey"},{"id":"rowan","name":"Rowan"}],"victim":{"name":"Training"},"evidence":records})
+	var second := [
+		{"id":"cord","kind":"trait","trait":"B","method":"sample","title":"Waxed cord"},
+		{"id":"fibres","kind":"trait","trait":"C","method":"sample","title":"Navy fibres"},
+		{"id":"image","kind":"trait","trait":"A","method":"photo","title":"Parallel grooves"},
+		{"id":"lesson","kind":"tape","title":"Practice tape","recording":{"device":"office camera","clock":"training clock","start":480,"length":16,"audio":true,"events":[
+			{"t":3,"text":"A single click.","sound":"rele1","flicker":1},
+			{"t":9,"text":"A double click. The desk lamp dims twice.","sound":"rele2","common":true,"flicker":2}]}}]
+	for record in second: records.append(record)
+	for record in records:
+		record.room="office"
+		if not record.has("title"):record.title=record.id.capitalize()
+	f=SampleFile.new({"lang":"en","room_names":{"office":"Practice desk"},"persons":[{"id":"casey","name":"Casey"},{"id":"rowan","name":"Rowan"}],"victim":{"name":"Training"},"evidence":records})
 	for i in records.size():
 		var obj=preload("res://scripts/cases/case_evidence.gd").new()
 		obj.configure(records[i])
-		obj.position = Vector3((i-1)*.384,.015,0)
+		obj.position = Vector3(((i%3)-1)*.384,.015,0)
+		obj.visible=i<3
 		obj.scale=Vector3.ONE*.85
 		tray.add_child(obj)
 		obj.collision_layer=0
 		objects[records[i].id]=obj
+	training_deck=CasePlayer.new()
+	training_deck.setup(f,false)
+	get_parent().add_child(training_deck)
+	training_deck.closed.connect(_after_tape)
 	get_parent().add_child(instruction)
 	instruction.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	instruction.offset_top=-115
@@ -52,7 +76,7 @@ func start(camera_3d: Camera3D,board: Node3D) -> void:
 	_world()
 
 func _exit_tree() -> void:
-	for item in [instruction,lamp,tray]:
+	for item in [instruction,lamp,tray,training_deck]:
 		if is_instance_valid(item):item.queue_free()
 
 func _world() -> void:
@@ -60,13 +84,61 @@ func _world() -> void:
 	instruction.show()
 	instruction.text="PRACTICE FILE   /   THE RETURNED KEY     ·     Esc  Leave practice\n"+DIRECTIONS[step]+("    ✓ Tool ready" if held!="" else "")
 
+func _kit_start() -> void:
+	for id in objects: objects[id].visible=id in ["cord","fibres","image"]
+	step=7
+	_world()
+
+func _kit_use() -> void:
+	if doing:return
+	if step==10:
+		instruction.hide()
+		f.collect("lesson","office",0)
+		training_deck.open_player("lesson")
+		return
+	var id: String = ["cord","fibres","image"][step-7]
+	var obj=objects[id]
+	if step<9 and held=="":
+		held="tweezers" if step==7 else "lift_tape"
+		tool_prop=preload("res://scripts/cases/pavilion_fittings.gd").trace_tool(obj,held)
+		tool_prop.rotation_degrees=Vector3(156,0,12)
+		tool_prop.position=Vector3(.05,.12,.045)
+		instruction.text="E   Close the tweezers on the cord." if step==7 else "E   Press the tape onto the fibres."
+		return
+	if is_instance_valid(tool_prop):tool_prop.queue_free()
+	doing=true
+	await obj.interact(null)
+	if not is_inside_tree():return
+	obj.collected=true
+	f.collect(id,"office",0)
+	held=""
+	step+=1
+	doing=false
+	if step==10:
+		for key in objects:objects[key].visible=key=="lesson"
+		objects.lesson.position.x=0
+	_world()
+
+func _after_tape() -> void:
+	if not f.timeline_notes.any(func(note):return note.get("recording_id")=="lesson" and int(note.t)==489):
+		_world()
+		instruction.text="E   Try again. Use Next change until you hear two clicks. Add Time to Timeline, then X."
+		return
+	step=5
+	show()
+	_redraw()
+
 func _input(event: InputEvent) -> void:
-	if not is_instance_valid(lamp) or (event is InputEventKey and event.echo):return
+	if not is_instance_valid(lamp) or training_deck.visible or (event is InputEventKey and event.echo):return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		closed.emit()
 		return
 	if visible: return
+	if step>=7:
+		get_viewport().set_input_as_handled()
+		if event.is_action_pressed("interact"):_kit_use()
+		return
 	if event.is_action_pressed("flashlight"):
 		lamp.visible=not lamp.visible
 		if step==0:step=1
@@ -99,6 +171,7 @@ func _input(event: InputEvent) -> void:
 	_world()
 
 func _unhandled_input(event:InputEvent) -> void:
+	if training_deck.visible:return
 	if event.is_action_pressed("journal"):
 		get_viewport().set_input_as_handled()
 		if visible and not done:_world()
@@ -149,10 +222,23 @@ func _redraw() -> void:
 					if f.lab_results.size()>5:f.lab_results.pop_front()
 					_redraw())
 			return
+	if not f.has("cord"):
+		_action("Practise tweezers, tape, camera and recorder",_kit_start)
+		return
+	if not verified_kit:
+		_right.add_child(_para("Field Guide   /   A · parallel grooves     B · waxed cord     C · navy fibres",21,INK_BLUE))
+		_right.add_child(_para("Which marks did you photograph? The other two samples came from the tweezers and lifting tape.",22,INK))
+		for choice: String in ["Waxed cord","Parallel grooves","Navy fibres"]:
+			_action(choice,func():
+				verified_kit=choice=="Parallel grooves"
+				feedback="" if verified_kit else "That fragment was collected physically. Look for the tool marks."
+				_redraw())
+		_right.add_child(_para(feedback,18,RED))
+		return
 	if f.marks.is_empty():
 		for pid: String in ["casey","rowan"]:
 			_action("People   /   Check "+f.person(pid).name,func(): f.set_mark(pid,"check");_redraw())
-	elif f.timeline_notes.is_empty():
+	elif not f.timeline_notes.any(func(note):return note.get("source_id")=="card"):
 		_action("Timeline   /   Add 21:08 · Duty sheet",func():f.timeline_notes.append({"t":480,"source_id":"card"});_redraw())
 	else:
 		_right.add_child(_para("Final Report   /   Who signed out the key?",21,INK))

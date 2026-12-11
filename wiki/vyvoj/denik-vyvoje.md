@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-11 · návrat do knihy ve verzi 0.14.4-dev
+
+[[stav-0-14-4|Ovládání, cvičení a ověření]] · [Snímky Windows](../../docs/atlas-0.14.4/README.md). Laboratoř i protokol mají vlastní návrat do knihy. AP-2 umožňuje zastavit změnu obrazu a zapsat časy z obou pásek.
+
 ## 2026-12-10 · stažený Windows 0.14.3.7-dev
 
 [[prejimka-v0-14-3-7|Ověření exportu b276e55]]. 17 technických vyšetřování, 19 kontrol po stažení, navíc samostatné testy obou pomůcek a důvodů návštěvy. Digitální stopa doložila deset zvukových událostí. [Osm průchodů](../../docs/atlas-0.14.3/VYKON.md) ukázalo zhoršení ve druhé sérii, cíl 120 FPS zůstává otevřený. Offline fotografie a zvuk mají vlastní archiv se 141 soubory.

@@ -40,6 +40,7 @@ var _f_semi: Font
 var _f_type: Font
 static var issued_tool := ""
 static var _tex := {}
+static var _pending_photos := {}
 # The paper and frame are required by the menu shell. The four larger photographs
 # are requested on arrival and assigned to their own card only when ready.
 const BOARD_PHOTOS := ["pavilon_prijem.jpg", "pavilon_provoz.jpg", "pavilon_zasobovani.jpg", "pavilon_hudba.jpg"]
@@ -51,20 +52,21 @@ var board_large := false
 static func warm_board_art() -> void:
 	for art in BOARD_PHOTOS:
 		var path := UI + str(art)
-		if not _tex.has(art) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		if not _tex.has(art) and not _pending_photos.has(art):
 			# RendererDummy texture allocation can race between the four worker loads.
 			# Load the same art serially there. Keep async loading for graphical play.
 			if DisplayServer.get_name() == "headless":
 				_tex[art] = load(path)
-			else:
-				ResourceLoader.load_threaded_request(path)
+			elif ResourceLoader.load_threaded_request(path) == OK:
+				_pending_photos[art] = true
 
 static func collect_art(wait:bool=false)->void:
-	for key:String in BOARD_PHOTOS:
+	for key:String in _pending_photos.keys():
 		var path:=UI+key
 		var status:=ResourceLoader.load_threaded_get_status(path)
-		if status==ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:continue
 		if status==ResourceLoader.THREAD_LOAD_IN_PROGRESS and not wait:continue
+		_pending_photos.erase(key)
+		if status==ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:continue
 		var texture:=ResourceLoader.load_threaded_get(path)
 		if texture is Texture2D:_tex[key]=texture
 
@@ -84,15 +86,9 @@ func _process(_delta: float) -> void:
 			slot.texture=_tex[key]
 			_photo_slots.erase(key)
 			continue
-		var path := UI + key
-		match ResourceLoader.load_threaded_get_status(path):
-			ResourceLoader.THREAD_LOAD_LOADED:
-				_tex[key] = ResourceLoader.load_threaded_get(path)
-				slot.texture = _tex[key]
-				_photo_slots.erase(key)
-			ResourceLoader.THREAD_LOAD_FAILED, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-				push_error("Could not load address photograph: " + path)
-				_photo_slots.erase(key)
+		if not _pending_photos.has(key):
+			push_error("Could not load address photograph: " + UI + key)
+			_photo_slots.erase(key)
 	set_process(not _photo_slots.is_empty())
 
 func open_board() -> void:

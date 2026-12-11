@@ -24,4 +24,4 @@ func _ready() -> void:
 		print("MAP %d glass meshes %d  windows listed %d  sample %s" % [map, n, game.level.window_positions.size(), sizes])
 		game.queue_free()
 		await get_tree().create_timer(0.3).timeout
-	get_tree().quit()
+	GameState.quit_game()

@@ -328,9 +328,7 @@ func run():
 	# Characteristics: open each trace in Evidence and compare it with the Field Guide
 	# reference through the page buttons. Selecting the card is a technical assist.
 	if game.desk.mode=="terminal":
-		game.desk.mode="journal"
-		game.desk._redraw()
-		await frames(4)
+		if not await button_prefix(game.desk._crt_tabs,"‹  Back to journal"):problem("return from lab");return
 	if not await button_prefix(game.desk._tabbar,tr("journal.tab.dukazy")):problem("evidence tab "+game.desk.mode+" "+str(game.desk._tabbar.get_children().map(func(b):return b.text)));return
 	for e in f.display_evidence():
 		if str(e.get("trait",""))=="" or f.recognised(e.id):continue
@@ -488,9 +486,9 @@ func geometry_check(office:bool)->bool:
 			if page._left.size.x>sc.size.x+1:return false
 			print("LAYOUT ARCHIVE ",resolution," entries ",load("res://scripts/cases/case_session.gd").archive().size()," column ",page._left.size," scroll ",sc.size)
 		else:
-			# J remembers the current page. Leave the CRT via Case file before
+			# Leave the CRT via the return button before
 			# selecting People, just like a player returning from the report.
-			if game.desk.mode=="terminal" and not await button(game.desk._crt_tabs,"Case file"):return false
+			if game.desk.mode=="terminal" and not await button_prefix(game.desk._crt_tabs,"‹  Back to journal"):return false
 			if not await button_prefix(game.desk._tabbar,tr("journal.tab.podezreli")):return false
 			await frames(5)
 			var longest:Dictionary=game.file.c.persons[0]

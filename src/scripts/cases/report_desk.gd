@@ -200,7 +200,10 @@ func exhibits(left: VBoxContainer, right: VBoxContainer) -> void:
 	line(left,"YOUR ANSWERS",19,MINT,Mono)
 	for k: String in order:
 		action(left,"question/"+k,TITLES[k]+"   /   "+value_for(k),go.bind(0,k,"question/"+k),false,21)
-	line(left, "Evidence is shared across the report. One record can support several answers.",22,MUTED)
+	line(left, "Cite the original records. A relevant clue may narrow the field without ruling out the last alternative.",22,MUTED)
+	if "sync" in order:
+		line(left,"Clocks   /   Cite both recordings and an independent record that shows the shared event happened only once. Tape starts are unrelated.",20,GOLD)
+	line(left,"Traces   /   Cite the sample and the matching type of reference card. A match alone cannot date contact.",20,MUTED)
 	var pins: Array = f.pins.get(str(f.draft.get("who","")),[]) if f.is_new() else []
 	if not pins.is_empty(): action(left,"pins",tr("report.pins"),attach_pins.bind(pins))
 	line(right, "Which records support your account?",28,WHITE,Bold)
@@ -235,9 +238,15 @@ func review(left: VBoxContainer, right: VBoxContainer) -> void:
 	if selected.is_empty(): line(left,"No evidence attached.",24,GOLD,Bold)
 	if missing.is_empty() and not selected.is_empty():
 		line(left,"All fields filled",29,MINT,Bold)
-		line(left,"This checks the form only. Can two independent sources support the accusation? A copy of the same record counts once.",22,MUTED)
+		line(left,"Form complete. Proof is assessed at the exit. Which record rules out the other plausible account?",22,MUTED)
 	if "sync" in order:
 		line(left,"For the clocks, include both recordings and a record showing why the event was unique.",21,GOLD)
+	for id in selected:
+		var record: Dictionary = f.display_ev(id)
+		if record.get("kind","") not in ["sample","print"] or not f.is_new(): continue
+		var compared: bool = f.lab_results.any(func(row: Dictionary) -> bool: return row.trace == id)
+		if not compared:
+			line(left, "%s   /   %s" % [record.title,"Prepared, no comparison yet." if f.processed.has(id) else "Unprepared. Open Laboratory to examine it."],20,GOLD)
 	if not f.unread.is_empty():
 		line(left,"%d collected records still unopened." % f.unread.size(),21,GOLD)
 	line(right,"Press J to close. Walk to the street exit and choose Submit Report.",23,GOLD,Bold)

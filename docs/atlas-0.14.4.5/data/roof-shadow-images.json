@@ -1,0 +1,18 @@
+{
+  "reception": {
+    "all_casters": 0.999627,
+    "repeat": 0.999819
+  },
+  "corridor": {
+    "all_casters": 0.997321,
+    "repeat": 0.996726
+  },
+  "ward": {
+    "all_casters": 0.999751,
+    "repeat": 0.999736
+  },
+  "desk": {
+    "all_casters": 0.999606,
+    "repeat": 0.999542
+  }
+}

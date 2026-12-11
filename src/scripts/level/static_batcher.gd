@@ -74,7 +74,7 @@ static func _collect(n: Node, out: Array) -> void:
 
 
 ## chunk_of(world_pos) -> String: klíč oblasti (místnost), aby fungovalo zakrývání.
-static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
+static func merge(root: Node3D, chunk_of: Callable, roof_cover: Callable = Callable()) -> Dictionary:
 	# Bound the cache of material variants to a single merge. The committed
 	# surfaces retain the materials they need after the level is unloaded.
 	_world_copies.clear()
@@ -83,6 +83,12 @@ static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
 	_collect(root, meshes)
 	var groups := {}
 	var materials := {}
+	var shadow_rooms := {}
+	var palette := preload("res://scripts/level/solid_batch_palette.gd").new()
+	var use_palette := RenderingServer.get_current_rendering_method() == "forward_plus"
+	var planar_variants := {}
+	var planar_count := 0
+	var bake_axes := root.global_transform.is_equal_approx(Transform3D.IDENTITY)
 	var boxes: Array = root.get_meta("merged_boxes", [])
 	var merged_nodes := 0
 	for mi: MeshInstance3D in meshes:
@@ -113,13 +119,17 @@ static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
 		if world.size.length_squared()<16.0: boxes.append(world)
 		var chunk: String = chunk_of.call(center)
 		var shadow := mi.cast_shadow
+		var under_roof := roof_cover.is_valid() and shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON and bool(roof_cover.call(world))
 		for s in surfaces:
-			var k := [chunk, mats[s].get_instance_id(), shadow]
+			var slot := palette.slot(mats[s]) if use_palette else -1
+			var batch_mat: Material = palette.material if slot >= 0 else mats[s]
+			var k := [chunk, batch_mat.get_instance_id(), shadow, under_roof]
 			if not groups.has(k):
-				groups[k] = {"mat": mats[s], "shadow": shadow, "chunk": chunk, "parts": []}
-			groups[k]["parts"].append([mi, s])
+				groups[k] = {"mat": batch_mat, "palette": slot >= 0, "under_roof": under_roof, "shadow": shadow, "chunk": chunk, "parts": []}
+			groups[k]["parts"].append([mi, s, slot])
 		merged_nodes += 1
 	root.set_meta("merged_boxes", boxes)
+	palette.apply()
 	var created := 0
 	var done := {}
 	var instanced := 0
@@ -134,7 +144,7 @@ static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
 		# opaque mesh with its original vertex buffer and instance transforms.
 		# Keep singletons, mirrored bases, multi-surface GLBs and animated objects
 		# on the original path. Do not split a batch into many draw calls.
-		if allow_instances and parts.size()>=8:
+		if allow_instances and not g.palette and parts.size()>=8:
 			var source:Mesh=parts[0][0].mesh
 			var same:=source.get_surface_count()==1
 			if same:
@@ -164,20 +174,39 @@ static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for p: Array in parts:
 			var mi: MeshInstance3D = p[0]
-			st.append_from(mi.mesh, p[1], inverse * mi.global_transform)
+			if g.palette:
+				st.append_from(palette.indexed_surface(mi.mesh, p[1], p[2]), 0, inverse * mi.global_transform)
+			else:
+				st.append_from(mi.mesh, p[1], inverse * mi.global_transform)
+		st.index()
+		st.optimize_indices_for_cache()
 		var am := st.commit()
 		if am.get_surface_count() == 0:
 			continue
 		am.surface_set_material(0, g["mat"])
+		if bake_axes:
+			var projected := preload("res://scripts/level/planar_batch.gd").bake(am, g.mat, planar_variants)
+			if projected != am:
+				planar_count += 1
+				am = projected
 		var out := MeshInstance3D.new()
 		out.mesh = am
 		out.cast_shadow = g["shadow"]
 		out.name = "Batch_%s_%d" % [g["chunk"], created]
 		batch_root.add_child(out)
+		if (g.palette and out.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON) or (not g.palette and preload("res://scripts/level/room_shadow_batch.gd").accepts(out, g.mat)):
+			var caster_group := [g.chunk, g.under_roof]
+			if not shadow_rooms.has(caster_group):
+				shadow_rooms[caster_group] = []
+			shadow_rooms[caster_group].append(out)
 		created += 1
 		for p: Array in parts:
 			done[p[0]] = true
 	# zdrojové sítě odebrat (uzly zůstávají – mohou nést děti, skripty nebo metadata)
+	var shadow_draws_saved := 0
+	for key: Array in shadow_rooms:
+		var layers := preload("res://scripts/level/hospital_roof_shadows.gd").UNDER_ROOF_LAYER if key[1] else 1
+		shadow_draws_saved += preload("res://scripts/level/room_shadow_batch.gd").build(batch_root, shadow_rooms[key], layers)
 	var removed:=0
 	for mi: MeshInstance3D in done:
 		mi.mesh = null
@@ -194,6 +223,6 @@ static func merge(root: Node3D, chunk_of: Callable) -> Dictionary:
 			parent=parent.get_parent()
 	_world_copies.clear()
 	print_verbose("Merged station mesh nodes released: ",removed)
-	return {"source": merged_nodes, "batches": created, "candidates": meshes.size(), "instanced":instanced}
+	return {"source": merged_nodes, "batches": created, "candidates": meshes.size(), "instanced":instanced, "planar":planar_count, "shadow_batches_saved":shadow_draws_saved, "solid_palette":palette.indices.size()}
 
 

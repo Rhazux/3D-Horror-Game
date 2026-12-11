@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-11 · 0.14.4.5-dev
+
+Při náběhu mapy se sdružují neprůhledné statické plochy se stejnou odezvou na světlo. Rovné, osově orientované texturované plochy používají původní textury s předpočítanými souřadnicemi. Sdílená síť pro stíny uchovává vrcholy siluety. Godot při sestavení přeuspořádá indexy pro opakované využití vrcholů na grafice. V nemocnici se navíc pro pevné měsíční světlo vynechají zastíněné předměty, jejichž celý průmět bezpečně zakrývá pevná střecha. Baterka a místní světla dál používají jejich stíny. Výkon a 1% low jsou změřené na všech čtyřech mapách v exportu pro Windows. [[stav-0-14-4-5|Výsledky a kontrola vzhledu]]
+
 ## 2026-12-11 · 0.14.4.4-dev
 
 Terminál i přehrávač mají prostorové tělo a obě ruce při práci drží boční úchyty. Baterka, dokumenty, klíč, fotoaparát i telefon sdílejí kůži a rukáv s odběrovými nástroji. Upravili jsme umístění nábytku ve třech doložených případech. Všech 17 automatických průchodů finálního balíčku získalo plný počet bodů. Výkon závisí na mapě a nesplnil cílových stabilních 120 FPS.

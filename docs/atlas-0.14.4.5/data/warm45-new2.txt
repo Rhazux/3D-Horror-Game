@@ -1,0 +1,10 @@
+READY N313-AD885-A 7585.356 (1920.0, 1080.0) scale 1.0 preset 2
+START 12111 1
+RATE 144
+ENTER 0 Street entrance
+ENTER 731 Parcel acceptance
+ENTER 2134 Public sorting floor
+DESK 9250 true 1
+DESK 9705 false 1
+ENTER 14404 Parcel acceptance
+FINISH N313-AD885-A 15147 111.444362581461 m, panels 1 found 1 pause false time 105211.079

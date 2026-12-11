@@ -6,6 +6,11 @@ extends RefCounted
 
 const TEX := "res://assets/textures/"
 static var _cache := {}
+static var _plain_solids := {}
+
+
+static func is_plain_solid(material: Material) -> bool:
+	return _plain_solids.has(material)
 
 
 static func tex(file: String) -> Texture2D:
@@ -28,6 +33,7 @@ static func pbr(tname: String, scale: float = 0.5, world: bool = true, tint: Col
 	m.uv1_triplanar = true
 	m.uv1_world_triplanar = world
 	m.uv1_triplanar_sharpness = 6.0
+	m.set_meta("axis_projection", true)
 	m.uv1_scale = Vector3(scale, scale, scale)
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	_cache[key] = m
@@ -42,6 +48,7 @@ static func solid(c: Color, rough: float = 0.7, metal: float = 0.0) -> StandardM
 	m.albedo_color = c
 	m.roughness = rough
 	m.metallic = metal
+	_plain_solids[m] = true
 	_cache[key] = m
 	return m
 

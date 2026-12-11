@@ -105,9 +105,13 @@ func build_async(progress: Callable, _preview: bool = false) -> void:
 	# the original hospital was the only address not merged: ~1400 draw calls.
 	# Same merge as the other buildings, chunked per hospital room for culling.
 	if not ("--no-batch" in OS.get_cmdline_user_args()):
-		batch_stats = StaticBatcher.merge(self, func(p: Vector3) -> String:
-			var room := _room_at(p.x, p.z)
-			return ("h%d" % room) if room >= 0 else "venku")
+		var roof := preload("res://scripts/level/hospital_roof_shadows.gd").new(ROOMS, H, moon)
+		moon.shadow_caster_mask &= ~roof.UNDER_ROOF_LAYER
+		batch_stats = StaticBatcher.merge(self, _batch_region, roof.covered)
+
+func _batch_region(point: Vector3) -> String:
+	var room := _room_at(point.x, point.z)
+	return ("h%d" % room) if room >= 0 else "venku"
 
 
 func _spot_surface(e:Dictionary) -> Dictionary:

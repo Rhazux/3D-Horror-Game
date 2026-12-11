@@ -10,6 +10,10 @@ var phase:=""
 var last:=0
 var start:=0
 var sample:=PackedStringArray(["tick,phase,frame_ms,process_ms,gpu_ms,draws,triangles,vram,metres"])
+var frametimes_only := false
+var frame_ticks := PackedInt32Array()
+var frame_intervals := PackedInt32Array()
+var frame_count := 0
 var vp:RID
 var old:Vector3
 var metres:=0.0
@@ -32,6 +36,7 @@ func _ready():
 		if a.begins_with("--out="):out=a.substr(6)
 		if a.begins_with("--solve="):code=a.substr(8)
 		if a=="--film":film=true
+		if a=="--frametimes-only":frametimes_only=true
 	if out!="" and code!="":run.call_deferred()
 
 func run():
@@ -55,7 +60,7 @@ func run():
 	await get_tree().create_timer(.45).timeout
 	get_window().size=size
 	vp=get_viewport().get_viewport_rid()
-	RenderingServer.viewport_set_measure_render_time(vp,true)
+	RenderingServer.viewport_set_measure_render_time(vp,not frametimes_only)
 	get_viewport().scaling_3d_scale=1.0
 	Engine.physics_ticks_per_second=144
 	var t:=Time.get_ticks_usec()
@@ -75,6 +80,12 @@ func run():
 	eyes=actor.rotation.y
 	neck=actor.head.rotation.x
 	game.desk.visibility_changed.connect(desk_event)
+	if frametimes_only:
+		# Reserve space outside the timed interval. Avoid renderer queries and CSV formatting during play.
+		frame_ticks.resize(tape.size() * 4)
+		frame_intervals.resize(frame_ticks.size())
+		game.dread._rng.seed = 14450001
+		game.dread.storm._rng.seed = 14450002
 	print("START ",Time.get_ticks_msec()," ",game.file.found.size())
 	last=Time.get_ticks_usec()
 	start=last
@@ -141,6 +152,15 @@ func _physics_process(_dt:float):
 func _process(_delta:float):
 	if not live:return
 	var now:=Time.get_ticks_usec()
+	if frametimes_only:
+		if frame_count == frame_ticks.size():
+			frame_ticks.resize(frame_ticks.size() * 2)
+			frame_intervals.resize(frame_ticks.size())
+		frame_ticks[frame_count] = i
+		frame_intervals[frame_count] = now-last
+		frame_count += 1
+		last = now
+		return
 	sample.append("%d,%s,%.3f,%.3f,%.3f,%d,%d,%d,%.3f"%[i,phase,(now-last)*.001,Performance.get_monitor(Performance.TIME_PROCESS)*1000,RenderingServer.viewport_get_measured_render_time_gpu(vp),RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME),RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED),metres])
 	last=now
 
@@ -148,7 +168,12 @@ func end():
 	var cells=game.level.get_node_or_null("DetailCells")
 	if cells:print("STREAM END ",cells.created,"/",cells.total," max us ",cells.max_us)
 	var f:=FileAccess.open(out.path_join("samples.csv"),FileAccess.WRITE)
-	f.store_string("\n".join(sample)+"\n")
+	if frametimes_only:
+		f.store_line("tick,frame_us")
+		for index in frame_count:
+			f.store_csv_line(PackedStringArray([str(frame_ticks[index]), str(frame_intervals[index])]))
+	else:
+		f.store_string("\n".join(sample)+"\n")
 	f.close()
 	print("FINISH ",code," ",i," ",metres," m, panels ",seen," found ",game.file.found.size()," pause ",game.pause.is_open," time ",(Time.get_ticks_usec()-start)*.001)
 	get_node("/root/GameState").quit_game()

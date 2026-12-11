@@ -1,0 +1,266 @@
+{
+  "old0": {
+    "case": "N113-AAA8T-A",
+    "ticks": 6590,
+    "metres": 42.69,
+    "panels": 1,
+    "all": {
+      "frames": 4939,
+      "fps": 107.93,
+      "low1": 73.21,
+      "p99": 12.792,
+      "max_ms": 21.893
+    },
+    "turn": {
+      "frames": 42,
+      "fps": 93.17,
+      "low1": 74.61,
+      "p99": 13.403,
+      "max_ms": 13.403
+    },
+    "journal": {
+      "frames": 26,
+      "fps": 106.18,
+      "low1": 45.68,
+      "p99": 21.893,
+      "max_ms": 21.893
+    },
+    "pck": "7ee77037c9ebe956d2e6040e1ddb896c229d565379f190ab6cc3fb28b3410c11",
+    "instrumentation": "timestamps",
+    "other_game_3d_engine_percent": 0,
+    "other_game_process_exists_at_end": true,
+    "other_3d_engine_median_percent": 0.3,
+    "samples_of_other_gpu_use": 23
+  },
+  "new0": {
+    "case": "N113-AAA8T-A",
+    "ticks": 6590,
+    "metres": 42.69,
+    "panels": 1,
+    "all": {
+      "frames": 5140,
+      "fps": 112.33,
+      "low1": 76.94,
+      "p99": 12.09,
+      "max_ms": 22.864
+    },
+    "turn": {
+      "frames": 44,
+      "fps": 98.41,
+      "low1": 80.23,
+      "p99": 12.464,
+      "max_ms": 12.464
+    },
+    "journal": {
+      "frames": 28,
+      "fps": 110.79,
+      "low1": 43.74,
+      "p99": 22.864,
+      "max_ms": 22.864
+    },
+    "pck": "831ff6da833ee4eb5330e8d522e01a6b853477d44bb615e8bcefb0379f806b99",
+    "instrumentation": "timestamps",
+    "other_game_3d_engine_percent": 0,
+    "other_game_process_exists_at_end": true,
+    "other_3d_engine_median_percent": 0.3,
+    "samples_of_other_gpu_use": 23
+  },
+  "new1": {
+    "case": "N213-AD4CK-A",
+    "ticks": 10008,
+    "metres": 56.41,
+    "panels": 1,
+    "all": {
+      "frames": 9089,
+      "fps": 130.78,
+      "low1": 87.31,
+      "p99": 10.467,
+      "max_ms": 25.945
+    },
+    "turn": {
+      "frames": 61,
+      "fps": 133.88,
+      "low1": 85.19,
+      "p99": 11.739,
+      "max_ms": 11.739
+    },
+    "journal": {
+      "frames": 26,
+      "fps": 104.65,
+      "low1": 38.54,
+      "p99": 25.945,
+      "max_ms": 25.945
+    },
+    "pck": "831ff6da833ee4eb5330e8d522e01a6b853477d44bb615e8bcefb0379f806b99",
+    "instrumentation": "timestamps",
+    "other_game_3d_engine_percent": 0,
+    "other_game_process_exists_at_end": true,
+    "other_3d_engine_median_percent": 0.27,
+    "samples_of_other_gpu_use": 35
+  },
+  "old1": {
+    "case": "N213-AD4CK-A",
+    "ticks": 10008,
+    "metres": 56.4,
+    "panels": 1,
+    "all": {
+      "frames": 9123,
+      "fps": 131.27,
+      "low1": 87.0,
+      "p99": 10.456,
+      "max_ms": 26.323
+    },
+    "turn": {
+      "frames": 60,
+      "fps": 135.09,
+      "low1": 92.0,
+      "p99": 10.869,
+      "max_ms": 10.869
+    },
+    "journal": {
+      "frames": 26,
+      "fps": 103.63,
+      "low1": 37.99,
+      "p99": 26.323,
+      "max_ms": 26.323
+    },
+    "pck": "7ee77037c9ebe956d2e6040e1ddb896c229d565379f190ab6cc3fb28b3410c11",
+    "instrumentation": "timestamps",
+    "other_game_3d_engine_percent": 0,
+    "other_game_process_exists_at_end": true,
+    "other_3d_engine_median_percent": 0.25,
+    "samples_of_other_gpu_use": 35
+  },
+  "old2": {
+    "case": "N313-AD885-A",
+    "ticks": 15147,
+    "metres": 111.44,
+    "panels": 1,
+    "all": {
+      "frames": 12983,
+      "fps": 123.38,
+      "low1": 71.48,
+      "p99": 11.388,
+      "max_ms": 88.299
+    },
+    "turn": {
+      "frames": 60,
+      "fps": 133.9,
+      "low1": 75.24,
+      "p99": 13.291,
+      "max_ms": 13.291
+    },
+    "journal": {
+      "frames": 29,
+      "fps": 117.69,
+      "low1": 44.96,
+      "p99": 22.242,
+      "max_ms": 22.242
+    },
+    "pck": "7ee77037c9ebe956d2e6040e1ddb896c229d565379f190ab6cc3fb28b3410c11",
+    "instrumentation": "timestamps",
+    "other_game_3d_engine_percent": 0,
+    "other_game_process_exists_at_end": true,
+    "other_3d_engine_median_percent": 0.29,
+    "samples_of_other_gpu_use": 52
+  },
+  "new2": {
+    "case": "N313-AD885-A",
+    "ticks": 15147,
+    "metres": 111.44,
+    "panels": 1,
+    "all": {
+      "frames": 12869,
+      "fps": 122.34,
+      "low1": 83.43,
+      "p99": 11.345,
+      "max_ms": 22.348
+    },
+    "turn": {
+      "frames": 63,
+      "fps": 139.5,
+      "low1": 79.09,
+      "p99": 12.644,
+      "max_ms": 12.644
+    },
+    "journal": {
+      "frames": 29,
+      "fps": 115.43,
+      "low1": 44.75,
+      "p99": 22.348,
+      "max_ms": 22.348
+    },
+    "pck": "831ff6da833ee4eb5330e8d522e01a6b853477d44bb615e8bcefb0379f806b99",
+    "instrumentation": "timestamps",
+    "other_game_3d_engine_percent": 0,
+    "other_game_process_exists_at_end": true,
+    "other_3d_engine_median_percent": 0.25,
+    "samples_of_other_gpu_use": 53
+  },
+  "new3": {
+    "case": "N413-AED43-A",
+    "ticks": 11748,
+    "metres": 95.14,
+    "panels": 1,
+    "all": {
+      "frames": 9107,
+      "fps": 111.63,
+      "low1": 78.22,
+      "p99": 12.183,
+      "max_ms": 23.136
+    },
+    "turn": {
+      "frames": 59,
+      "fps": 131.95,
+      "low1": 88.1,
+      "p99": 11.351,
+      "max_ms": 11.351
+    },
+    "journal": {
+      "frames": 28,
+      "fps": 111.63,
+      "low1": 43.22,
+      "p99": 23.136,
+      "max_ms": 23.136
+    },
+    "pck": "831ff6da833ee4eb5330e8d522e01a6b853477d44bb615e8bcefb0379f806b99",
+    "instrumentation": "timestamps",
+    "other_game_3d_engine_percent": 0,
+    "other_game_process_exists_at_end": true,
+    "other_3d_engine_median_percent": 0.23,
+    "samples_of_other_gpu_use": 40
+  },
+  "old3": {
+    "case": "N413-AED43-A",
+    "ticks": 11748,
+    "metres": 95.14,
+    "panels": 1,
+    "all": {
+      "frames": 9021,
+      "fps": 110.57,
+      "low1": 77.31,
+      "p99": 12.232,
+      "max_ms": 29.736
+    },
+    "turn": {
+      "frames": 60,
+      "fps": 131.97,
+      "low1": 87.12,
+      "p99": 11.479,
+      "max_ms": 11.479
+    },
+    "journal": {
+      "frames": 27,
+      "fps": 106.88,
+      "low1": 33.63,
+      "p99": 29.736,
+      "max_ms": 29.736
+    },
+    "pck": "7ee77037c9ebe956d2e6040e1ddb896c229d565379f190ab6cc3fb28b3410c11",
+    "instrumentation": "timestamps",
+    "other_game_3d_engine_percent": 0,
+    "other_game_process_exists_at_end": true,
+    "other_3d_engine_median_percent": 0.25,
+    "samples_of_other_gpu_use": 41
+  }
+}

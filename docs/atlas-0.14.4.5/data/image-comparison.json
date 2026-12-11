@@ -1,0 +1,14 @@
+{
+  "repeat": {
+    "reception": 0.999815,
+    "corridor": 0.997137,
+    "ward": 0.997914,
+    "desk": 0.999993
+  },
+  "weld": {
+    "reception": 0.997923,
+    "corridor": 0.99666,
+    "ward": 0.997998,
+    "desk": 0.999549
+  }
+}

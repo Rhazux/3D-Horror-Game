@@ -2,6 +2,12 @@
 
 **Shelved Files** je anglický název hry Odložené spisy. V téhle detektivce z pohledu první osoby se vracíš k neuzavřeným případům. Co svědek opravdu viděl, komu patří nalezený předmět a která část výpovědi se dá doložit? Závěry i důkazy do protokolu vybíráš sám.
 
+## Windows · 0.14.4.5-dev
+
+[**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/39e477481b114f8fd97ebdd515cf777839d072ec/Odlozene-spisy-0.14.4.5-dev-Windows.zip) · [Výsledky čtyř map](wiki/vyvoj/stav-0-14-4-5.md) · [Snímky původní nemocnice](docs/atlas-0.14.4.5/README.md)
+
+Export obsahuje úpravy vykreslování statického vybavení a stínů. Rozbal celý ZIP a spusť `Odlozene-spisy.exe`.
+
 ## Windows · 0.14.4.4-dev
 
 [**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/35abcd9d8b55cfe41298b9433e15b189daafccc0/Odlozene-spisy-0.14.4.4-dev-Windows.zip) · [Galerie výbavy a oprav map](docs/atlas-0.14.4.4/README.md) · [Výsledky měření a testů](wiki/vyvoj/stav-0-14-4-4.md)

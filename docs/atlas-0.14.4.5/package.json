@@ -1,0 +1,26 @@
+{
+  "archive": "Odlozene-spisy-0.14.4.5-dev-Windows.zip",
+  "url": "https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/39e477481b114f8fd97ebdd515cf777839d072ec/Odlozene-spisy-0.14.4.5-dev-Windows.zip",
+  "bytes": 95591054,
+  "sha256": "cf510f97b00eb6cb6446177df50f7708d840376e1fca666c0719edc1638672fc",
+  "distribution": "39e477481b114f8fd97ebdd515cf777839d072ec",
+  "pck": "831ff6da833ee4eb5330e8d522e01a6b853477d44bb615e8bcefb0379f806b99",
+  "files": {
+    "Licence/Anton-OFL.txt": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4",
+    "Licence/CrimsonText-OFL.txt": "3431590a5cab4ff02bdcc7f73d76f389f6433d4ebc209c40bbfb1e5b89adce6a",
+    "Licence/Godot-components.txt": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d",
+    "Licence/Godot-COPYRIGHT.txt": "7ae231c4b877ac30c39c2a95d0f3ad7548dfaa917c79ad8e4f43c151ebe2312a",
+    "Licence/Godot-MIT.txt": "0cc27400b8da8c06bb35350422c14715647cd2632c138921fd49caa6610a1ef6",
+    "Licence/Godot-runtime.txt": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80",
+    "Licence/GPL-2.0.txt": "c61d71705fb0603807a75a9f0f0558d4f7f6dde1e778983b03073ca2d8643d81",
+    "Licence/Liberation-1-LICENSE.txt": "eacdc0da8bcae8c12eb48adb5107f5ce2140bb571783bbff66eae79d0f7b8208",
+    "Licence/Liberation-2-OFL.txt": "1cfc9eab5a504c8d3496a2dd8f3efc7c5367e0910a038d9e678659473953c76a",
+    "Licence/reflection-atlas.patch": "60a2794576a0c70ff0f2de0c107daf2dd4858213198e55b8262ca9d2980eb5f6",
+    "Licence/TeXGyreCursor-GUST.txt": "8f74cd02b30bfbe11953b5b4f48f1b90d54aceef5b93abc3898b82652e5858e1",
+    "LICENSE.txt": "1020cd8c706eeb3d332517efa8a25c0f698e51f0d6f7d8adcb47b4e71fc036d5",
+    "Odlozene-spisy.exe": "ac45a1eea1d8c22f13bf05b3d465cba9a960976b8367218aad33487d92ac837c",
+    "Odlozene-spisy.pck": "831ff6da833ee4eb5330e8d522e01a6b853477d44bb615e8bcefb0379f806b99",
+    "START_HERE.txt": "8d6acc337444d0ba9d2875d3540a9a7e379ec74467d4cae422fb1e27786873c2",
+    "THIRD_PARTY.txt": "3e692a876e38295acb72fd87ddf9fe6b00635ae18ded9ecc1810a61f5bce6c36"
+  }
+}

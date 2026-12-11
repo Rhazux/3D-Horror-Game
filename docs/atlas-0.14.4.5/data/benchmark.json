@@ -1,0 +1,302 @@
+{
+  "Nemocnice sv. Anny": {
+    "old": {
+      "case": "N113-AAA8T-A",
+      "ticks": 6590,
+      "metres": 42.69,
+      "panels": 1,
+      "all": {
+        "frames": 3401,
+        "fps": 74.16,
+        "low1": 29.89,
+        "p99": 19.75,
+        "max_ms": 89.583
+      },
+      "turn": {
+        "frames": 28,
+        "fps": 60.97,
+        "low1": 52.87,
+        "p99": 18.916,
+        "max_ms": 18.916
+      },
+      "journal": {
+        "frames": 18,
+        "fps": 72.22,
+        "low1": 33.46,
+        "p99": 29.89,
+        "max_ms": 29.89
+      },
+      "pck": "7ee77037c9ebe956d2e6040e1ddb896c229d565379f190ab6cc3fb28b3410c11",
+      "instrumentation": "timestamps",
+      "competing_3d_engine_median_percent": 22.0
+    },
+    "new": {
+      "case": "N113-AAA8T-A",
+      "ticks": 6590,
+      "metres": 42.69,
+      "panels": 1,
+      "all": {
+        "frames": 3558,
+        "fps": 77.65,
+        "low1": 36.09,
+        "p99": 18.45,
+        "max_ms": 93.184
+      },
+      "turn": {
+        "frames": 30,
+        "fps": 68.09,
+        "low1": 54.8,
+        "p99": 18.249,
+        "max_ms": 18.249
+      },
+      "journal": {
+        "frames": 18,
+        "fps": 74.34,
+        "low1": 32.49,
+        "p99": 30.781,
+        "max_ms": 30.781
+      },
+      "pck": "831ff6da833ee4eb5330e8d522e01a6b853477d44bb615e8bcefb0379f806b99",
+      "instrumentation": "timestamps",
+      "competing_3d_engine_median_percent": 21.4
+    },
+    "diagnostic": {
+      "old": {
+        "mean_draws": 997,
+        "mean_triangles": 1878303,
+        "mean_gpu_ms": 12.351
+      },
+      "new": {
+        "mean_draws": 504,
+        "mean_triangles": 1346446,
+        "mean_gpu_ms": 11.862
+      }
+    },
+    "input_sha256": "9cd944dbca325973cde511f121dd319bdfae799c75e5cf55f23f9247c9c47595"
+  },
+  "Kino": {
+    "old": {
+      "case": "N213-AD4CK-A",
+      "ticks": 10008,
+      "metres": 56.39,
+      "panels": 1,
+      "all": {
+        "frames": 6359,
+        "fps": 91.38,
+        "low1": 46.24,
+        "p99": 15.771,
+        "max_ms": 109.0
+      },
+      "turn": {
+        "frames": 43,
+        "fps": 94.33,
+        "low1": 61.29,
+        "p99": 16.317,
+        "max_ms": 16.317
+      },
+      "journal": {
+        "frames": 18,
+        "fps": 72.28,
+        "low1": 30.05,
+        "p99": 33.278,
+        "max_ms": 33.278
+      },
+      "pck": "7ee77037c9ebe956d2e6040e1ddb896c229d565379f190ab6cc3fb28b3410c11",
+      "instrumentation": "timestamps",
+      "competing_3d_engine_median_percent": 22.0
+    },
+    "new": {
+      "case": "N213-AD4CK-A",
+      "ticks": 10008,
+      "metres": 56.41,
+      "panels": 1,
+      "all": {
+        "frames": 6321,
+        "fps": 90.89,
+        "low1": 48.71,
+        "p99": 15.938,
+        "max_ms": 94.898
+      },
+      "turn": {
+        "frames": 43,
+        "fps": 95.67,
+        "low1": 62.29,
+        "p99": 16.054,
+        "max_ms": 16.054
+      },
+      "journal": {
+        "frames": 17,
+        "fps": 71.08,
+        "low1": 25.13,
+        "p99": 39.797,
+        "max_ms": 39.797
+      },
+      "pck": "831ff6da833ee4eb5330e8d522e01a6b853477d44bb615e8bcefb0379f806b99",
+      "instrumentation": "timestamps",
+      "competing_3d_engine_median_percent": 22.9
+    },
+    "diagnostic": {
+      "old": {
+        "mean_draws": 708,
+        "mean_triangles": 1023915,
+        "mean_gpu_ms": 6.833
+      },
+      "new": {
+        "mean_draws": 348,
+        "mean_triangles": 1161132,
+        "mean_gpu_ms": 9.982
+      }
+    },
+    "input_sha256": "32c379fa6ba43f1062559c8ad5a9fa09d98d59b3637d8077a944e94803952239"
+  },
+  "Třídírna": {
+    "old": {
+      "case": "N313-AD885-A",
+      "ticks": 15147,
+      "metres": 111.55,
+      "panels": 1,
+      "all": {
+        "frames": 9209,
+        "fps": 87.38,
+        "low1": 36.27,
+        "p99": 16.602,
+        "max_ms": 107.249
+      },
+      "turn": {
+        "frames": 45,
+        "fps": 101.78,
+        "low1": 60.26,
+        "p99": 16.594,
+        "max_ms": 16.594
+      },
+      "journal": {
+        "frames": 20,
+        "fps": 79.77,
+        "low1": 31.65,
+        "p99": 31.592,
+        "max_ms": 31.592
+      },
+      "pck": "7ee77037c9ebe956d2e6040e1ddb896c229d565379f190ab6cc3fb28b3410c11",
+      "instrumentation": "timestamps",
+      "competing_3d_engine_median_percent": 21.1
+    },
+    "new": {
+      "case": "N313-AD885-A",
+      "ticks": 15147,
+      "metres": 111.46,
+      "panels": 1,
+      "all": {
+        "frames": 9127,
+        "fps": 86.67,
+        "low1": 43.13,
+        "p99": 16.887,
+        "max_ms": 104.481
+      },
+      "turn": {
+        "frames": 44,
+        "fps": 96.96,
+        "low1": 50.6,
+        "p99": 19.761,
+        "max_ms": 19.761
+      },
+      "journal": {
+        "frames": 21,
+        "fps": 85.93,
+        "low1": 27.53,
+        "p99": 36.325,
+        "max_ms": 36.325
+      },
+      "pck": "831ff6da833ee4eb5330e8d522e01a6b853477d44bb615e8bcefb0379f806b99",
+      "instrumentation": "timestamps",
+      "competing_3d_engine_median_percent": 22.3
+    },
+    "diagnostic": {
+      "old": {
+        "mean_draws": 729,
+        "mean_triangles": 610700,
+        "mean_gpu_ms": 7.612
+      },
+      "new": {
+        "mean_draws": 358,
+        "mean_triangles": 731142,
+        "mean_gpu_ms": 10.594
+      }
+    },
+    "input_sha256": "7e12fdb1364098306ae04ed87d3da275a32fb8591f0a252ef50dcff0c64665cd"
+  },
+  "Kaple Blackthorn": {
+    "old": {
+      "case": "N413-AED43-A",
+      "ticks": 11748,
+      "metres": 95.14,
+      "panels": 1,
+      "all": {
+        "frames": 6307,
+        "fps": 77.27,
+        "low1": 44.02,
+        "p99": 17.891,
+        "max_ms": 84.188
+      },
+      "turn": {
+        "frames": 44,
+        "fps": 96.5,
+        "low1": 58.88,
+        "p99": 16.983,
+        "max_ms": 16.983
+      },
+      "journal": {
+        "frames": 19,
+        "fps": 74.45,
+        "low1": 29.42,
+        "p99": 33.987,
+        "max_ms": 33.987
+      },
+      "pck": "7ee77037c9ebe956d2e6040e1ddb896c229d565379f190ab6cc3fb28b3410c11",
+      "instrumentation": "timestamps",
+      "competing_3d_engine_median_percent": 23.1
+    },
+    "new": {
+      "case": "N413-AED43-A",
+      "ticks": 11748,
+      "metres": 95.14,
+      "panels": 1,
+      "all": {
+        "frames": 6395,
+        "fps": 78.32,
+        "low1": 44.66,
+        "p99": 18.06,
+        "max_ms": 100.341
+      },
+      "turn": {
+        "frames": 42,
+        "fps": 93.68,
+        "low1": 58.68,
+        "p99": 17.043,
+        "max_ms": 17.043
+      },
+      "journal": {
+        "frames": 19,
+        "fps": 77.7,
+        "low1": 32.22,
+        "p99": 31.032,
+        "max_ms": 31.032
+      },
+      "pck": "831ff6da833ee4eb5330e8d522e01a6b853477d44bb615e8bcefb0379f806b99",
+      "instrumentation": "timestamps",
+      "competing_3d_engine_median_percent": 22.6
+    },
+    "diagnostic": {
+      "old": {
+        "mean_draws": 767,
+        "mean_triangles": 709347,
+        "mean_gpu_ms": 11.251
+      },
+      "new": {
+        "mean_draws": 398,
+        "mean_triangles": 804595,
+        "mean_gpu_ms": 11.881
+      }
+    },
+    "input_sha256": "e23b898819a750114df4ac123ec14785fb7e070088fcc876ef702dae09b927e5"
+  }
+}

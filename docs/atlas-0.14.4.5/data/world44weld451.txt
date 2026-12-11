@@ -1,0 +1,11 @@
+READY N213-AD4CK-A 11185.342 (1920.0, 1080.0) scale 1.0 preset 2
+START 16214 1
+RATE 144
+ENTER 0 Ticket lobby
+ENTER 476 Foyer
+ENTER 2734 Interval lounge
+ENTER 3503 Foyer
+DESK 6387 true 1
+DESK 6841 false 1
+ENTER 7527 Ticket lobby
+FINISH N213-AD4CK-A 10008 56.4072439831384 m, panels 1 found 1 pause false time 69563.598

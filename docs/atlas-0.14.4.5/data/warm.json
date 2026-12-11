@@ -1,0 +1,152 @@
+{
+  "warm45-new0": {
+    "case": "N113-AAA8T-A",
+    "ticks": 6590,
+    "metres": 42.69,
+    "panels": 1,
+    "all": {
+      "frames": 5430,
+      "fps": 118.57,
+      "low1": 74.45,
+      "p99": 10.876,
+      "max_ms": 88.035
+    },
+    "turn": {
+      "frames": 51,
+      "fps": 111.5,
+      "low1": 90.63,
+      "p99": 11.034,
+      "max_ms": 11.034
+    },
+    "journal": {
+      "frames": 25,
+      "fps": 101.86,
+      "low1": 44.7,
+      "p99": 22.372,
+      "max_ms": 22.372
+    },
+    "pck": "831ff6da833ee4eb5330e8d522e01a6b853477d44bb615e8bcefb0379f806b99",
+    "instrumentation": "timestamps",
+    "competing_3d_engine_median_percent": 0.0
+  },
+  "warm45-old0": {
+    "case": "N113-AAA8T-A",
+    "ticks": 6590,
+    "metres": 42.69,
+    "panels": 1,
+    "all": {
+      "frames": 4997,
+      "fps": 109.21,
+      "low1": 73.64,
+      "p99": 12.547,
+      "max_ms": 23.295
+    },
+    "turn": {
+      "frames": 42,
+      "fps": 93.83,
+      "low1": 74.19,
+      "p99": 13.478,
+      "max_ms": 13.478
+    },
+    "journal": {
+      "frames": 26,
+      "fps": 106.85,
+      "low1": 42.93,
+      "p99": 23.295,
+      "max_ms": 23.295
+    },
+    "pck": "7ee77037c9ebe956d2e6040e1ddb896c229d565379f190ab6cc3fb28b3410c11",
+    "instrumentation": "timestamps",
+    "competing_3d_engine_median_percent": 0.0
+  },
+  "warm45-new1": {
+    "case": "N213-AD4CK-A",
+    "ticks": 10008,
+    "metres": 56.34,
+    "panels": 1,
+    "all": {
+      "frames": 9198,
+      "fps": 132.35,
+      "low1": 88.07,
+      "p99": 10.307,
+      "max_ms": 23.727
+    },
+    "turn": {
+      "frames": 61,
+      "fps": 135.93,
+      "low1": 90.55,
+      "p99": 11.044,
+      "max_ms": 11.044
+    },
+    "journal": {
+      "frames": 26,
+      "fps": 105.28,
+      "low1": 42.15,
+      "p99": 23.727,
+      "max_ms": 23.727
+    },
+    "pck": "831ff6da833ee4eb5330e8d522e01a6b853477d44bb615e8bcefb0379f806b99",
+    "instrumentation": "timestamps",
+    "competing_3d_engine_median_percent": 0.0
+  },
+  "warm45-new2": {
+    "case": "N313-AD885-A",
+    "ticks": 15147,
+    "metres": 111.44,
+    "panels": 1,
+    "all": {
+      "frames": 12967,
+      "fps": 123.27,
+      "low1": 83.8,
+      "p99": 11.193,
+      "max_ms": 22.875
+    },
+    "turn": {
+      "frames": 64,
+      "fps": 142.95,
+      "low1": 93.52,
+      "p99": 10.693,
+      "max_ms": 10.693
+    },
+    "journal": {
+      "frames": 29,
+      "fps": 116.26,
+      "low1": 43.72,
+      "p99": 22.875,
+      "max_ms": 22.875
+    },
+    "pck": "831ff6da833ee4eb5330e8d522e01a6b853477d44bb615e8bcefb0379f806b99",
+    "instrumentation": "timestamps",
+    "competing_3d_engine_median_percent": 0.0
+  },
+  "warm45-new3": {
+    "case": "N413-AED43-A",
+    "ticks": 11748,
+    "metres": 95.14,
+    "panels": 1,
+    "all": {
+      "frames": 9119,
+      "fps": 111.78,
+      "low1": 78.42,
+      "p99": 12.131,
+      "max_ms": 23.131
+    },
+    "turn": {
+      "frames": 60,
+      "fps": 133.33,
+      "low1": 86.24,
+      "p99": 11.595,
+      "max_ms": 11.595
+    },
+    "journal": {
+      "frames": 28,
+      "fps": 110.72,
+      "low1": 43.23,
+      "p99": 23.131,
+      "max_ms": 23.131
+    },
+    "pck": "831ff6da833ee4eb5330e8d522e01a6b853477d44bb615e8bcefb0379f806b99",
+    "instrumentation": "timestamps",
+    "competing_3d_engine_median_percent": 0.0
+  }
+}

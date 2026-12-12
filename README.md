@@ -2,6 +2,16 @@
 
 **Shelved Files** je anglický název hry Odložené spisy. V téhle detektivce z pohledu první osoby se vracíš k neuzavřeným případům. Co svědek opravdu viděl, komu patří nalezený předmět a která část výpovědi se dá doložit? Závěry i důkazy do protokolu vybíráš sám.
 
+## Windows · 0.15.3-dev
+
+[**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/f464bd2fd01b4ad6c84a96dfdff81843b0426497/Odlozene-spisy-0.15.3-dev-Windows.zip) · [12 úchopů před a po](docs/atlas-0.15.3/README.md) · [38 sekund v nemocnici](docs/atlas-0.15.3/prace-v-nemocnici.mp4) · [Výkon](docs/atlas-0.15.3/vykon.md) · [Deník](wiki/vyvoj/stav-0-15-3.md)
+
+Rozbal celý ZIP a spusť `Odlozene-spisy.exe`. Baterku vybereš klávesou **1**, světlo přepneš přes **F**, deník otevřeš přes **J**. Zaměř stopu a stiskni **E**. Postava se podle výšky nálezu sama skloní a po odběru se narovná. Pokud vidíš *Move closer*, přistup blíž a zkontroluj, že mezi tebou a stopou nic nestojí.
+
+[![Vyšetřovatel míří baterkou do chodby A](docs/atlas-0.15.3/images/after-torch.jpg)](docs/atlas-0.15.3/README.md)
+
+SHA-256 ZIPu `4a59957ead27f333ed8feb465ab90e0f37a4275528792bfa85ad092bff097ba6`
+
 ## Windows · 0.15.2-dev
 
 [**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/3a7b21c4eeaac222968a75595245ad23b9409922/Odlozene-spisy-0.15.2-dev-Windows.zip) · [12 dvojic snímků](docs/atlas-0.15.2/README.md) · [Video z nemocnice](docs/atlas-0.15.2/prace-v-nemocnici.mp4) · [Výkon](docs/atlas-0.15.2/vykon.md) · [Deník](wiki/vyvoj/stav-0-15-2.md)

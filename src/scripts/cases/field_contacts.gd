@@ -1,19 +1,33 @@
 extends RefCounted
 ## Offline skin/contact solve. See assets-raw/blender/fit_grips.py.
 static var poses := {
-	"torch": [Transform3D(Basis(Quaternion(-0.3042234,-0.4734338,0.4006463,0.723043).normalized()), Vector3(0.0536122,-0.0651455,0.0579209)), [
-		Quaternion(-0.0504283,-0.1965229,-0.106859,0.9733534).normalized(), Quaternion(-0.0774079,0.0115636,0.0649937,0.9948116).normalized(), Quaternion(-0.025063,0.0030529,0.084704,0.9960862).normalized(),
-		Quaternion(0.1816805,0.0361804,0.1919277,0.9637671).normalized(), Quaternion(0.3370745,0.0,0.0,0.941478).normalized(), Quaternion(0.3493479,0.0,0.0,0.9369931).normalized(),
-		Quaternion(0.3037079,-0.0232339,-0.0726535,0.9497069).normalized(), Quaternion(0.5598138,0.0,0.0,0.8286184).normalized(), Quaternion(0.3917431,0.0,0.0,0.9200746).normalized(),
-		Quaternion(0.3880237,-0.0396238,-0.0935426,0.9160335).normalized(), Quaternion(0.5517995,0.0,0.0,0.8339768).normalized(), Quaternion(0.3442452,0.0,0.0,0.9388798).normalized(),
-		Quaternion(0.4411195,-0.0563741,-0.1135419,0.8884502).normalized(), Quaternion(0.4751355,0.0,0.0,0.8799127).normalized(), Quaternion(0.2695156,0.0,0.0,0.962996).normalized(),
+	"torch": [Transform3D(Basis(Quaternion(-0.0460241,-0.0973734,0.5226236,0.8457333).normalized()), Vector3(0.0753118,-0.0199867,-0.0153678)), [
+		Quaternion(-0.0222583,-0.1518055,-0.2124697,0.9650473).normalized(), Quaternion(0.1513221,-0.1790498,0.303742,0.9234628).normalized(), Quaternion(0.0498278,-0.092495,0.3815983,0.9183379).normalized(),
+		Quaternion(0.290757,-0.1727497,0.0874865,0.9369973).normalized(), Quaternion(0.373774,0.0,0.0,0.9275198).normalized(), Quaternion(0.3792399,0.0,0.0,0.9252984).normalized(),
+		Quaternion(0.4247801,0.0419297,-0.0720727,0.9014484).normalized(), Quaternion(0.4741211,0.0,0.0,0.8804596).normalized(), Quaternion(0.4048221,0.0,0.0,0.9143955).normalized(),
+		Quaternion(0.4379917,0.1115647,-0.1575535,0.8780054).normalized(), Quaternion(0.427602,0.0,0.0,0.9039671).normalized(), Quaternion(0.3727168,0.0,0.0,0.9279451).normalized(),
+		Quaternion(0.4260904,0.0730337,-0.2412941,0.8688442).normalized(), Quaternion(0.341239,0.0,0.0,0.9399766).normalized(), Quaternion(0.3139888,0.0,0.0,0.9494267).normalized(),
 	]],
-	"camera": [Transform3D(Basis(Quaternion(-0.348518,-0.4948209,0.5217851,0.6011887).normalized()), Vector3(0.0763445,0.002229,0.0567623)), [
-		Quaternion(0.2772596,-0.2362336,0.029468,0.9308343).normalized(), Quaternion(0.1366604,-0.1912772,0.1310529,0.9631003).normalized(), Quaternion(0.0554145,-0.0460379,0.3224002,0.943858).normalized(),
-		Quaternion(0.3945579,-0.0195232,-0.045401,0.9175411).normalized(), Quaternion(0.4859481,0.0,0.0,0.8739877).normalized(), Quaternion(0.2213736,0.0,0.0,0.9751891).normalized(),
-		Quaternion(0.3404562,-0.0317118,-0.0871536,0.9356753).normalized(), Quaternion(0.7660444,0.0,0.0,0.6427876).normalized(), Quaternion(0.5591929,0.0,0.0,0.8290376).normalized(),
-		Quaternion(0.4466743,-0.0634724,-0.1255547,0.8835663).normalized(), Quaternion(0.697457,0.0,0.0,0.7166267).normalized(), Quaternion(0.4346599,0.0,0.0,0.9005947).normalized(),
-		Quaternion(0.4843339,-0.0702198,-0.1251251,0.8630374).normalized(), Quaternion(0.5111524,0.0,0.0,0.8594901).normalized(), Quaternion(0.3444714,0.0,0.0,0.9387968).normalized(),
+	"torch_forward": [Transform3D(Basis(Quaternion(0.01065,-0.0478458,0.4409161,0.8962089).normalized()), Vector3(0.0646915,-0.0339801,-0.0284585)), [
+		Quaternion(0.012196,-0.2310651,-0.1320555,0.9638576).normalized(), Quaternion(0.0466449,-0.1138476,0.249037,0.9606475).normalized(), Quaternion(0.028393,-0.071433,0.3055905,0.9490551).normalized(),
+		Quaternion(0.1991448,-0.1563581,0.1968674,0.947173).normalized(), Quaternion(0.3920651,0.0,0.0,0.9199375).normalized(), Quaternion(0.3849825,0.0,0.0,0.9229239).normalized(),
+		Quaternion(0.3696757,0.047945,-0.0299434,0.9274398).normalized(), Quaternion(0.5000317,0.0,0.0,0.8660071).normalized(), Quaternion(0.4205918,0.0,0.0,0.90725).normalized(),
+		Quaternion(0.4260585,0.1202363,-0.167975,0.8807961).normalized(), Quaternion(0.4433333,0.0,0.0,0.8963568).normalized(), Quaternion(0.3880495,0.0,0.0,0.9216385).normalized(),
+		Quaternion(0.4522376,0.0982865,-0.284808,0.8394673).normalized(), Quaternion(0.3855979,0.0,0.0,0.9226669).normalized(), Quaternion(0.3356369,0.0,0.0,0.9419915).normalized(),
+	]],
+	"torch_low": [Transform3D(Basis(Quaternion(-0.0495661,-0.0858542,0.5451421,0.8324616).normalized()), Vector3(0.0768261,-0.0155471,-0.0157415)), [
+		Quaternion(-0.0148397,-0.1212828,-0.1842471,0.9752555).normalized(), Quaternion(0.1665756,-0.1740018,0.3066623,0.9208334).normalized(), Quaternion(0.0188673,-0.1052958,0.3782663,0.9194952).normalized(),
+		Quaternion(0.3037623,-0.1771384,0.0723379,0.9333369).normalized(), Quaternion(0.3744888,0.0,0.0,0.9272314).normalized(), Quaternion(0.3739185,0.0,0.0,0.9274616).normalized(),
+		Quaternion(0.4329011,0.0328131,-0.0818362,0.8971192).normalized(), Quaternion(0.4714175,0.0,0.0,0.8819102).normalized(), Quaternion(0.4018333,0.0,0.0,0.9157128).normalized(),
+		Quaternion(0.4360707,0.1011757,-0.160641,0.8796592).normalized(), Quaternion(0.4288249,0.0,0.0,0.9033876).normalized(), Quaternion(0.3750848,0.0,0.0,0.9269905).normalized(),
+		Quaternion(0.4110407,0.0550894,-0.2430439,0.8768924).normalized(), Quaternion(0.3439937,0.0,0.0,0.9389719).normalized(), Quaternion(0.3203644,0.0,0.0,0.9472944).normalized(),
+	]],
+	"camera": [Transform3D(Basis(Quaternion(-0.3317102,-0.4926057,0.3687427,0.7150781).normalized()), Vector3(0.0612565,-0.041736,0.0613843)), [
+		Quaternion(0.0135326,-0.1153492,-0.0661285,0.991029).normalized(), Quaternion(0.2236978,-0.1644381,0.2660455,0.9231139).normalized(), Quaternion(0.158825,-0.0446648,0.2694784,0.9487682).normalized(),
+		Quaternion(0.1100822,-0.0043325,-0.0390871,0.9931442).normalized(), Quaternion(0.506521,0.0,0.0,0.8622276).normalized(), Quaternion(0.3220195,0.0,0.0,0.946733).normalized(),
+		Quaternion(0.2760446,-0.0160083,-0.0556372,0.9593996).normalized(), Quaternion(0.3202861,0.0,0.0,0.9473209).normalized(), Quaternion(0.2895506,0.0,0.0,0.9571627).normalized(),
+		Quaternion(0.3506971,-0.093969,-0.2411579,0.9000135).normalized(), Quaternion(0.7660444,0.0,0.0,0.6427876).normalized(), Quaternion(0.5251429,0.0,0.0,0.8510141).normalized(),
+		Quaternion(0.4231877,-0.0673547,-0.1420194,0.8923038).normalized(), Quaternion(0.5245843,0.0,0.0,0.8513585).normalized(), Quaternion(0.336444,0.0,0.0,0.9417035).normalized(),
 	]],
 	"handset": [Transform3D(Basis(Quaternion(-0.1971809,-0.4315576,0.4215601,0.7727644).normalized()), Vector3(0.0654596,-0.0533404,0.0355777)), [
 		Quaternion(-0.0636936,-0.1545213,-0.0960936,0.9812402).normalized(), Quaternion(0.0301731,-0.0887267,0.1557459,0.9833414).normalized(), Quaternion(0.0744769,-0.0109091,0.2024844,0.9763884).normalized(),
@@ -22,12 +36,12 @@ static var poses := {
 		Quaternion(0.5000697,-0.0490048,-0.0843231,0.8604757).normalized(), Quaternion(0.6513766,0.0,0.0,0.7587546).normalized(), Quaternion(0.420892,0.0,0.0,0.9071108).normalized(),
 		Quaternion(0.5387801,-0.100453,-0.1533077,0.8222664).normalized(), Quaternion(0.6516167,0.0,0.0,0.7585484).normalized(), Quaternion(0.3812234,0.0,0.0,0.924483).normalized(),
 	]],
-	"terminal": [Transform3D(Basis(Quaternion(-0.3527438,-0.5243187,0.3497076,0.6916403).normalized()), Vector3(0.0430537,-0.0536162,0.0594851)), [
-		Quaternion(-0.0647933,-0.0620003,-0.175278,0.9804262).normalized(), Quaternion(0.1372655,-0.1685378,0.1958446,0.9562417).normalized(), Quaternion(0.1124435,-0.0304932,0.2369476,0.9645115).normalized(),
-		Quaternion(0.2367696,0.0248489,0.1013756,0.9659429).normalized(), Quaternion(0.3271893,0.0,0.0,0.9449588).normalized(), Quaternion(0.2548661,0.0,0.0,0.9669763).normalized(),
-		Quaternion(0.3279639,-0.0335663,-0.0961234,0.9391876).normalized(), Quaternion(0.5778615,0.0,0.0,0.8161348).normalized(), Quaternion(0.364707,0.0,0.0,0.9311223).normalized(),
-		Quaternion(0.4786609,-0.0725821,-0.1311809,0.8651053).normalized(), Quaternion(0.5554871,0.0,0.0,0.8315251).normalized(), Quaternion(0.3308967,0.0,0.0,0.943667).normalized(),
-		Quaternion(0.5683282,-0.0724283,-0.1036136,0.8130323).normalized(), Quaternion(0.5732159,0.0,0.0,0.8194044).normalized(), Quaternion(0.3401313,0.0,0.0,0.940378).normalized(),
+	"terminal": [Transform3D(Basis(Quaternion(-0.3024655,-0.5228406,0.4219197,0.6761184).normalized()), Vector3(0.0475037,-0.0447608,0.062623)), [
+		Quaternion(-0.1322446,-0.0868089,-0.2381119,0.9582684).normalized(), Quaternion(0.1232066,-0.1906528,0.2548448,0.9399605).normalized(), Quaternion(0.0715644,-0.0406478,0.2880535,0.954071).normalized(),
+		Quaternion(0.0433876,0.0059352,0.1354024,0.9898225).normalized(), Quaternion(0.544795,0.0,0.0,0.8385693).normalized(), Quaternion(0.2810127,0.0,0.0,0.959704).normalized(),
+		Quaternion(0.1868962,-0.0214023,-0.1117395,0.9757695).normalized(), Quaternion(0.6735497,0.0,0.0,0.7391419).normalized(), Quaternion(0.4197993,0.0,0.0,0.907617).normalized(),
+		Quaternion(0.5530227,-0.148182,-0.2122013,0.7919461).normalized(), Quaternion(0.4198257,0.0,0.0,0.9076047).normalized(), Quaternion(0.4294981,0.0,0.0,0.9030678).normalized(),
+		Quaternion(0.6564684,-0.1209698,-0.1349366,0.732262).normalized(), Quaternion(0.694142,0.0,0.0,0.7198381).normalized(), Quaternion(0.3448843,0.0,0.0,0.9386452).normalized(),
 	]],
 	"sample": [Transform3D(Basis(Quaternion(-0.1368753,-0.1531155,0.3281604,0.9220258).normalized()), Vector3(0.0534306,-0.1026545,-0.0167836)), [
 		Quaternion(0.0078285,-0.2297698,0.0541935,0.9717035).normalized(), Quaternion(0.0174211,-0.0307231,0.0185376,0.9992042).normalized(), Quaternion(0.0670387,0.0206827,0.1043715,0.9920608).normalized(),
@@ -71,25 +85,25 @@ static var poses := {
 		Quaternion(0.3958271,-0.0323429,-0.0747405,0.9147069).normalized(), Quaternion(0.4790347,0.0,0.0,0.877796).normalized(), Quaternion(0.2734415,0.0,0.0,0.9618886).normalized(),
 		Quaternion(0.352735,-0.055398,-0.1449238,0.9227709).normalized(), Quaternion(0.4222454,0.0,0.0,0.9064815).normalized(), Quaternion(0.242427,0.0,0.0,0.9701697).normalized(),
 	]],
-	"photo": [Transform3D(Basis(Quaternion(-0.4286017,-0.1698568,0.20312,0.8638238).normalized()), Vector3(0.0258636,-0.0861582,0.0441033)), [
-		Quaternion(0.0129803,-0.1362661,0.0406006,0.9897548).normalized(), Quaternion(0.0553302,-0.0418347,0.0607046,0.9957426).normalized(), Quaternion(0.1249521,0.022012,0.1093954,0.9858677).normalized(),
-		Quaternion(0.2499624,0.0170827,0.0660073,0.965852).normalized(), Quaternion(0.4669362,0.0,0.0,0.884291).normalized(), Quaternion(0.3332997,0.0,0.0,0.9428209).normalized(),
-		Quaternion(0.3197641,-0.0342867,-0.1009501,0.9414799).normalized(), Quaternion(0.4736088,0.0,0.0,0.8807353).normalized(), Quaternion(0.2725513,0.0,0.0,0.9621413).normalized(),
-		Quaternion(0.3485591,-0.069544,-0.1828861,0.9166367).normalized(), Quaternion(0.3777592,0.0,0.0,0.9259039).normalized(), Quaternion(0.3214461,0.0,0.0,0.9469279).normalized(),
-		Quaternion(0.277477,-0.0706289,-0.2363463,0.9285249).normalized(), Quaternion(0.3742123,0.0,0.0,0.9273431).normalized(), Quaternion(0.2603495,0.0,0.0,0.9655144).normalized(),
+	"photo": [Transform3D(Basis(Quaternion(-0.4040056,-0.1701074,0.2067104,0.8747078).normalized()), Vector3(0.0273983,-0.0877865,0.0401186)), [
+		Quaternion(-0.0169021,-0.1453452,0.0359215,0.9885842).normalized(), Quaternion(0.0637232,-0.0501707,0.0592323,0.9949441).normalized(), Quaternion(0.1643348,0.010672,0.0956672,0.9816965).normalized(),
+		Quaternion(0.2210986,0.015977,0.0702808,0.9725846).normalized(), Quaternion(0.4835704,0.0,0.0,0.8753055).normalized(), Quaternion(0.3533338,0.0,0.0,0.9354973).normalized(),
+		Quaternion(0.3119698,-0.0418584,-0.1262232,0.9407393).normalized(), Quaternion(0.4577134,0.0,0.0,0.8890998).normalized(), Quaternion(0.2460563,0.0,0.0,0.9692555).normalized(),
+		Quaternion(0.3607911,-0.0728617,-0.1840563,0.9113969).normalized(), Quaternion(0.3957399,0.0,0.0,0.9183627).normalized(), Quaternion(0.3204954,0.0,0.0,0.9472501).normalized(),
+		Quaternion(0.2955763,-0.0756174,-0.2360312,0.9226082).normalized(), Quaternion(0.4088353,0.0,0.0,0.9126082).normalized(), Quaternion(0.2781804,0.0,0.0,0.9605288).normalized(),
 	]],
-	"folio": [Transform3D(Basis(Quaternion(-0.3926158,-0.1782412,0.2469206,0.8678209).normalized()), Vector3(0.0777256,-0.1067922,0.0361329)), [
-		Quaternion(0.0099766,-0.1322058,0.0295729,0.9907308).normalized(), Quaternion(0.0897252,-0.0713329,0.0711819,0.9908553).normalized(), Quaternion(0.1676102,0.0011666,0.1248279,0.9779179).normalized(),
-		Quaternion(0.273769,0.0205329,0.0719171,0.9588831).normalized(), Quaternion(0.4236724,0.0,0.0,0.9058155).normalized(), Quaternion(0.2772768,0.0,0.0,0.9607901).normalized(),
-		Quaternion(0.2842281,-0.035799,-0.1197269,0.9505779).normalized(), Quaternion(0.5555958,0.0,0.0,0.8314525).normalized(), Quaternion(0.3254396,0.0,0.0,0.9455628).normalized(),
-		Quaternion(0.3346988,-0.0557329,-0.1545106,0.9278993).normalized(), Quaternion(0.4611936,0.0,0.0,0.8872995).normalized(), Quaternion(0.3091131,0.0,0.0,0.9510253).normalized(),
-		Quaternion(0.3126486,-0.0738437,-0.2176792,0.9216365).normalized(), Quaternion(0.4237589,0.0,0.0,0.905775).normalized(), Quaternion(0.2894265,0.0,0.0,0.9572002).normalized(),
+	"folio": [Transform3D(Basis(Quaternion(-0.3969971,-0.1720581,0.2529153,0.8653457).normalized()), Vector3(0.0788005,-0.1060345,0.0378543)), [
+		Quaternion(0.006782,-0.1284443,0.0331256,0.9911401).normalized(), Quaternion(0.09032,-0.0720616,0.0745794,0.9904985).normalized(), Quaternion(0.1730676,-0.0001878,0.1275279,0.9766188).normalized(),
+		Quaternion(0.2646341,0.0199182,0.0723633,0.9614237).normalized(), Quaternion(0.429926,0.0,0.0,0.9028641).normalized(), Quaternion(0.282449,0.0,0.0,0.9592823).normalized(),
+		Quaternion(0.2736344,-0.030953,-0.1080552,0.9552435).normalized(), Quaternion(0.542713,0.0,0.0,0.8399182).normalized(), Quaternion(0.3240595,0.0,0.0,0.9460367).normalized(),
+		Quaternion(0.327407,-0.0570217,-0.1618265,0.9291746).normalized(), Quaternion(0.4573859,0.0,0.0,0.8892683).normalized(), Quaternion(0.3066864,0.0,0.0,0.9518106).normalized(),
+		Quaternion(0.3049684,-0.0728381,-0.2205899,0.9235957).normalized(), Quaternion(0.4162739,0.0,0.0,0.9092393).normalized(), Quaternion(0.2846352,0.0,0.0,0.9586359).normalized(),
 	]],
-	"cassette": [Transform3D(Basis(Quaternion(-0.3808015,-0.2474393,0.2258855,0.8618235).normalized()), Vector3(0.0608657,-0.0911353,0.0337807)), [
-		Quaternion(0.021709,-0.1413084,-0.0331858,0.989171).normalized(), Quaternion(0.080337,-0.0866548,0.0829012,0.9895273).normalized(), Quaternion(0.0865666,0.000343,0.1754251,0.9806794).normalized(),
-		Quaternion(0.235645,0.0183494,0.0754342,0.9687334).normalized(), Quaternion(0.4360393,0.0,0.0,0.8999276).normalized(), Quaternion(0.2570216,0.0,0.0,0.9664056).normalized(),
-		Quaternion(0.332666,-0.0447498,-0.1255831,0.9335736).normalized(), Quaternion(0.4649742,0.0,0.0,0.8853242).normalized(), Quaternion(0.3024887,0.0,0.0,0.953153).normalized(),
-		Quaternion(0.3185412,-0.0604451,-0.1763583,0.9293953).normalized(), Quaternion(0.4364701,0.0,0.0,0.8997188).normalized(), Quaternion(0.3332237,0.0,0.0,0.9428478).normalized(),
-		Quaternion(0.3130406,-0.0798264,-0.2338463,0.9170329).normalized(), Quaternion(0.4312124,0.0,0.0,0.9022504).normalized(), Quaternion(0.2924837,0.0,0.0,0.9562705).normalized(),
+	"cassette": [Transform3D(Basis(Quaternion(-0.4146979,-0.2040743,0.200879,0.8637286).normalized()), Vector3(0.0521073,-0.0910158,0.0397069)), [
+		Quaternion(0.0224574,-0.1433021,-0.0423708,0.9885165).normalized(), Quaternion(0.0833844,-0.0969374,0.0906688,0.9876383).normalized(), Quaternion(0.0783901,-0.0033595,0.1860011,0.9794117).normalized(),
+		Quaternion(0.2376062,0.0189421,0.0771777,0.9681054).normalized(), Quaternion(0.4373522,0.0,0.0,0.8992903).normalized(), Quaternion(0.2581485,0.0,0.0,0.9661052).normalized(),
+		Quaternion(0.3172617,-0.0530787,-0.1562391,0.933872).normalized(), Quaternion(0.448419,0.0,0.0,0.8938235).normalized(), Quaternion(0.2907292,0.0,0.0,0.9568054).normalized(),
+		Quaternion(0.3170601,-0.0519682,-0.1531724,0.9345108).normalized(), Quaternion(0.4285294,0.0,0.0,0.9035278).normalized(), Quaternion(0.2969551,0.0,0.0,0.9548915).normalized(),
+		Quaternion(0.3003151,-0.077795,-0.2383951,0.9202861).normalized(), Quaternion(0.4133486,0.0,0.0,0.9105728).normalized(), Quaternion(0.2801588,0.0,0.0,0.9599537).normalized(),
 	]],
 }

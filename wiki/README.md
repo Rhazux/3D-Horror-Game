@@ -7,6 +7,10 @@ aliases: [Wiki, Rozcestník wiki]
 
 # Odložené spisy – wiki projektu
 
+## 0.15.3-dev · 12. prosince 2026
+
+[[stav-0-15-3|Ruka, dosah a kontrola případu]] · [Galerie a video](../docs/atlas-0.15.3/README.md) · [Časy snímků](../docs/atlas-0.15.3/vykon.md)
+
 ## 0.15.2-dev · 12. prosince 2026
 
 [[stav-0-15-2|Předloktí, úchopy a odběr stop]] · [Srovnání v nemocnici](../docs/atlas-0.15.2/README.md) · [Měření čtyř lokací](../docs/atlas-0.15.2/vykon.md)

@@ -221,6 +221,9 @@ func interact(_player: Node) -> void:
 		return
 	var owner_scene:=get_tree().current_scene
 	if owner_scene and owner_scene.has_method("_taking_sample") and owner_scene._taking_sample():return
+	var working:bool=not collected and (kind in ["sample","print"] or (kind=="trait" and data.get("method","")=="sample"))
+	var arm=owner_scene.get("held_model") if working and owner_scene and owner_scene.has_method("_equip") else null
+	if is_instance_valid(arm) and arm.actor==null:arm=null
 	if kind == "trait" and not collected:
 		var method := String(data.get("method", ""))
 		if method == "sample":
@@ -232,6 +235,7 @@ func interact(_player: Node) -> void:
 				if scene.file.c.get("diff",scene.file.c.get("level",0))!=0 or not GameState.assist_tools:
 					GameState.show_message(tr("Lifting tape ready. Interact again to lift the fibres.") if fibres else tr("Tweezers ready. Interact again to take a piece of cord."), 3)
 					return
+			if arm and not arm.plan(self):return
 			_busy = true
 			var held: Node3D = scene.get("held_model") if scene and scene.has_method("_equip") else get_meta("practice_grip",null) if has_meta("practice_grip") else null
 			var contact := Vector3(.073,.045,.023) if fibres else Vector3(.02,.048,0)
@@ -239,6 +243,12 @@ func interact(_player: Node) -> void:
 			tip.rotation_degrees = Vector3(156,0,12)
 			tip.position = contact + Vector3(.025,.075,.04)
 			if is_instance_valid(held):held.follow_tip(tip)
+			if arm:await arm.begin_stroke()
+			if arm and arm.interrupted:
+				await arm.finish_stroke()
+				tip.queue_free()
+				_busy=false
+				return
 			var motion := create_tween()
 			motion.tween_property(tip,"position",contact,.27).set_trans(Tween.TRANS_SINE)
 			if fibres:
@@ -251,6 +261,10 @@ func interact(_player: Node) -> void:
 			motion.tween_callback(GameState.play_3d.bind("sample_seal",global_position,-9.0))
 			motion.tween_property(tip,"position",contact + Vector3(.05,.10,.07),.29).set_trans(Tween.TRANS_SINE)
 			await motion.finished
+			if arm and not await arm.finish_stroke():
+				tip.queue_free()
+				_busy=false
+				return
 			tip.hide()
 			tip.queue_free()
 			if is_instance_valid(held) and scene.has_method("_equip") and held == scene.held_model and scene._can_act():held.show()
@@ -299,26 +313,48 @@ func interact(_player: Node) -> void:
 				scene._autosave()
 				return
 	if kind == "print" and not collected:
+		if arm and not arm.plan(self):return
 		_busy = true
 		GameState.play_3d("paper", global_position, -10.0, 1.4)
 		var brush := _place_tool(Vector3(-.034,.105,.029))
+		if arm:await arm.begin_stroke()
+		if arm and arm.interrupted:
+			await arm.finish_stroke()
+			brush.queue_free()
+			_busy=false
+			return
 		var mo := create_tween().set_trans(Tween.TRANS_SINE)
 		mo.tween_property(brush,"position",Vector3(-.034,.031,0),.19)
 		for k in 3:
 			mo.tween_property(brush, "position:x", 0.04, 0.135)
 			mo.tween_property(brush, "position:x", -0.04, 0.135)
 		await mo.finished
+		if arm and not await arm.finish_stroke():
+			brush.queue_free()
+			_busy=false
+			return
 		_withdraw_tool(brush)
 		_busy = false
 	if kind == "sample" and not collected:
+		if arm and not arm.plan(self):return
 		_busy = true
 		GameState.play_3d("sample_seal", global_position, -6.0)
 		var swab := _place_tool(Vector3(.08,.12,.08))
+		if arm:await arm.begin_stroke()
+		if arm and arm.interrupted:
+			await arm.finish_stroke()
+			swab.queue_free()
+			_busy=false
+			return
 		var motion := create_tween().set_trans(Tween.TRANS_SINE)
 		motion.tween_property(swab, "position", Vector3(0.02, 0.006, 0.0), 0.28)
 		motion.tween_property(swab, "position:x", -0.05, 0.24)
 		motion.tween_property(swab, "position:x", 0.05, 0.24)
 		await motion.finished
+		if arm and not await arm.finish_stroke():
+			swab.queue_free()
+			_busy=false
+			return
 		_withdraw_tool(swab)
 		_busy = false
 	if kind in ["print","sample"] and not collected:

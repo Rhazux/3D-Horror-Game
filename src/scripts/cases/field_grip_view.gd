@@ -9,6 +9,7 @@ var tool:String
 var target:Node3D
 var reach:=0.
 var elapsed:=0.
+var lock_lean:=Vector3.ZERO
 var sway:=Vector2.ZERO
 var previous:=Vector3.ZERO
 var exposure:=.69
@@ -92,7 +93,9 @@ func setup(cam:Camera3D,kind:String,person:Player=null)->void:
 	panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	panel.position=Vector2.ZERO
 	art.add_child(panel)
-	view.size=Vector2i(708,850)
+	# The upper 144 scanlines of the first-person buffer contain no equipment.
+	# Preserve the original pixels per degree and shift the projection centre.
+	view.size=Vector2i(708,706 if actor else 850)
 	view.transparent_bg=true
 	view.own_world_3d=true
 	view.msaa_3d=Viewport.MSAA_2X
@@ -103,6 +106,7 @@ func setup(cam:Camera3D,kind:String,person:Player=null)->void:
 	panel.add_child(view)
 	view.add_child(rig)
 	rig.build()
+	rig.field_chain=person!=null
 	panel.position=-rig.camera.unproject_position(Vector3.ZERO)
 	_seat_instrument(kind)
 	visibility_changed.connect(_sync_visibility)
@@ -114,39 +118,136 @@ func _sync_visibility()->void:
 	art.visible=is_visible_in_tree() and not stowed
 
 var contact_depth := .47
-var shoulder_lean:=.0
+# A pickup is a transaction. The tween runs only after a clear approach.
+var posture:="stand"
+var offset:=Vector3.ZERO
+var stance:=Vector3.ZERO
+var gaze:=Vector3.FORWARD
+var facing:=Vector3.FORWARD
+var progress:=0.
+var interrupted:=false
+var returning:=false
+var moving:=false
+var point_owner:Node3D
+var duration:=.0
+var probe:=SphereShape3D.new()
+
+func clearance(from:Vector3,motion:Vector3)->bool:
+	if motion.length_squared()<.00001:return true
+	probe.radius=.11
+	var q:=PhysicsShapeQueryParameters3D.new()
+	q.shape=probe
+	q.transform=Transform3D(Basis.IDENTITY,from)
+	q.collision_mask=1
+	q.exclude=[actor.get_rid()]
+	q.motion=motion
+	var sweep:=actor.get_world_3d().direct_space_state.cast_motion(q)
+	return sweep.size()==2 and sweep[0]>.999
+
+func plan(mark:Node3D)->bool:
+	if not actor:return true
+	if moving:return false
+	var eye:=actor.head.global_position
+	var goal:=mark.global_position
+	var line:=goal-eye
+	var level:=goal.y-actor.global_position.y
+	var flat:=Vector2(line.x,line.z).length()
+	var direction:=line.normalized()
+	var normal:=mark.global_basis.y
+	var wall:=absf(normal.y)<.55
+	if wall and normal.dot(direction)>0.:normal=-normal
+	var distance:=.616 if not GameState.calm_motion else .665
+	var destination:=goal-direction*minf(line.length(),distance)
+	if wall:destination=destination.lerp(goal+normal*distance,.12)
+	var travel:=destination-eye
+	if flat>1.17 or line.length()>2.07 or travel.y< -1.18 or travel.y>.24 or Vector2(travel.x,travel.z).length()>.82 or not clearance(eye,travel):
+		GameState.show_message(tr("Move closer"),1.8)
+		return false
+	var sight:=PhysicsRayQueryParameters3D.create(destination,goal-direction*.058,1,[actor.get_rid()])
+	if not actor.get_world_3d().direct_space_state.intersect_ray(sight).is_empty():
+		GameState.show_message(tr("Move closer"),1.8)
+		return false
+	posture="wall" if wall else ("kneel" if level<.28 else ("crouch" if level<.66 else "lean"))
+	offset=travel
+	stance=actor.global_position
+	gaze=-camera.global_basis.z
+	facing=-actor.global_basis.z
+	progress=0.
+	moving=true
+	interrupted=false
+	returning=false
+	point_owner=mark
+	duration=.19+travel.length()*(.40 if GameState.calm_motion else .28)
+	return true
+
+func begin_stroke()->void:
+	if not moving:return
+	while progress<1. and not interrupted:
+		await get_tree().process_frame
+
+func finish_stroke()->bool:
+	if not moving:return true
+	returning=true
+	while progress>0.:
+		await get_tree().process_frame
+	moving=false
+	returning=false
+	point_owner=null
+	posture="stand"
+	actor.field_offset=Vector3.ZERO
+	return not interrupted
+
+func update_stance(delta:float)->void:
+	if not moving:return
+	if not returning and (not actor.controls_enabled or not is_instance_valid(point_owner) or actor.global_position.distance_to(stance)>.14 or gaze.dot(-camera.global_basis.z)<.975 or facing.dot(-actor.global_basis.z)<.94 or not is_instance_valid(target) or tool!=rig.kind and switch_time==0.):
+		interrupted=true
+	var back:=returning or interrupted
+	if not back and not clearance(actor.head.global_position,offset):
+		interrupted=true
+		back=true
+	progress=move_toward(progress,0. if back else 1.,delta/(duration*(.73 if back else 1.)))
+	var t:=smoothstep(0.,1.,progress)
+	actor.field_offset=offset*t
+	if not GameState.calm_motion:
+		# Hips drop before the final lean. Both ends are stationary.
+		actor.field_offset.y-=.036*sin(PI*t)*clampf(-offset.y,0.,1.)
 
 func follow_tip(point:Node3D)->void:
-	# The old tool finishes lowering before the new tip approaches the find.
 	target=point
-	shoulder_lean=0.
-	if actor and not GameState.calm_motion and actor.ray.is_colliding():
-		var clear:=actor.ray.global_position.distance_to(actor.ray.get_collision_point())
-		shoulder_lean=clampf(minf(clear-.4,-camera.to_local(point.global_position).z-.80),0.,.235)
 	rig.jaw_pressure=0.
-	# The real pickup anchor is the working end of the rendered instrument.
 	point.hide()
 	if actor and not RenderingServer.frame_pre_draw.is_connected(_seat_after_tween):
 		RenderingServer.frame_pre_draw.connect(_seat_after_tween)
 
 func _seat_after_tween()->void:
-	# Godot advances the evidence tween after Node._process. Use its final
-	# transform for this draw, without replaying the animation or the physics.
 	if not is_instance_valid(target) or target.is_queued_for_deletion():
 		RenderingServer.frame_pre_draw.disconnect(_seat_after_tween)
 		return
 	if reach<.999 or switch_time>0. or not art.visible or not is_instance_valid(camera):return
 	var point:=camera.to_local(target.global_position)
 	if point.z>=-.18:return
-	# Past normal leaning distance, project along the sight line instead
-	# of stretching the wrist or moving the player's collision body.
-	point*=minf(1.,.945/-point.z)
 	rig.hand.position=point-rig.hand.basis*rig.tip
+	rig.solve_arm(1.,true)
 	last_contact=camera.unproject_position(target.global_position)
 	contact_depth=-point.z
 
 func _process(delta:float)->void:
 	if not is_instance_valid(camera) or not is_instance_valid(art):return
+	update_stance(delta)
+	# Move the shoulder with the eye, before the key turns. Do not extend
+	# the two arm segments to make up the distance to the escutcheon.
+	if actor and not moving:
+		if rig.kind=="key" and rig.turning_key and switch_time==0. and actor.controls_enabled:
+			var line:=lock_point-actor.head.global_position
+			var amount:=clampf(line.length()-.69,0.,.56)
+			var bend:=smoothstep(.0,.14,elapsed)*(1.-smoothstep(.32,.49,elapsed))
+			var lean:=line.normalized()*amount*bend
+			if not GameState.calm_motion and line.length()<1.29 and clearance(actor.head.global_position,lean):
+				lock_lean=lean
+			else:lock_lean=Vector3.ZERO
+		elif not lock_lean.is_zero_approx():lock_lean=lock_lean.move_toward(Vector3.ZERO,delta*3.5)
+		actor.field_offset=lock_lean
+	else:lock_lean=Vector3.ZERO
 	if switch_time>0.:
 		switch_time=maxf(0.,switch_time-delta)
 		if switch_time==0.:
@@ -156,7 +257,7 @@ func _process(delta:float)->void:
 	if stowed and switch_time==0.:
 		art.hide()
 		if actor:
-			actor.field_lean=0.
+			actor.field_offset=Vector3.ZERO
 			actor.clear_field_torch()
 		view.render_target_update_mode=SubViewport.UPDATE_DISABLED
 		return
@@ -167,7 +268,7 @@ func _process(delta:float)->void:
 	if view.render_target_update_mode!=update:view.render_target_update_mode = update
 	if not visible_now:
 		if actor:
-			actor.field_lean=0.
+			actor.field_offset=Vector3.ZERO
 			actor.clear_field_torch()
 		return
 	var screen:=get_viewport().get_visible_rect().size
@@ -181,7 +282,11 @@ func _process(delta:float)->void:
 		if actor.flashlight_on!=last_switch:
 			last_switch=actor.flashlight_on
 			switch_pulse=1.
-	exposure=lerpf(exposure,.77 if lit else .38,1.-exp(-delta*10.))
+	var brightness:=.38
+	if actor and lit:
+		brightness+=.29*sqrt(clampf(actor.flashlight.light_energy/maxf(.01,actor._flash_energy),0.,1.))+.11*clampf(actor.bounce.light_energy*12.,0.,1.)
+	elif actor==null:brightness=.77
+	exposure=lerpf(exposure,brightness,1.-exp(-delta*10.))
 	art.modulate=Color(exposure,exposure*.98,exposure*.94)
 	var mass:float=MASS.get(rig.kind,1.)
 	stride_weight=lerpf(stride_weight,speed,1.-exp(-delta*9.))
@@ -215,11 +320,11 @@ func _process(delta:float)->void:
 			elif normal.dot(toward)>0.:normal=-normal
 			reach_axis=(toward*.78-normal*.22).normalized()
 			last_contact=last_contact.move_toward(tip,delta*h*2.5)
-	reach=move_toward(reach,1. if tracking else 0.,delta*(6. if tracking else 5.))
+	if moving:
+		reach=smoothstep(.22,.96,progress) if tracking else move_toward(reach,0.,delta*5.)
+	else:
+		reach=move_toward(reach,1. if tracking else 0.,delta*(6. if tracking else 5.))
 	var blend:=smoothstep(0.,1.,reach)
-	if actor:
-		var advance:=shoulder_lean if active and not unlocking else 0.
-		actor.field_lean=lerpf(actor.field_lean,advance,1.-exp(-delta*15.))
 	rig.incidence=rig.incidence.slerp(reach_axis,1.-exp(-delta*21.))
 	var draw_time:=.19+.078*mass
 	var lift:=1.-smoothstep(0.,draw_time,elapsed)
@@ -256,7 +361,7 @@ func _process(delta:float)->void:
 	if in_field:
 		# Use an off-centre crop of the eye camera. It includes the working end,
 		# wrist and coat while leaving the rest of the transparent buffer unallocated.
-		crop_shift=.541 if show_torch else .354
+		crop_shift=lerpf(.50,.37,smoothstep(78.,100.,camera.fov)) if show_torch else .339
 		if blend>0.:
 			# Keep the entire stroke in the buffer, including the elbow side.
 			crop_shift=lerpf(crop_shift,(last_contact.x-screen.x*.5)/h+.305,blend)
@@ -265,14 +370,14 @@ func _process(delta:float)->void:
 			projection_fov=camera.fov
 			var near_plane:=.012
 			var height_at_near:=2.0*near_plane*tan(deg_to_rad(camera.fov*.5))
-			rig.camera.set_frustum(height_at_near,Vector2(crop_shift*height_at_near,0),near_plane,2.1)
-		art.position=screen*.5+Vector2(h*crop_shift,0)
-		art.scale=Vector2.ONE*h/view.size.y
+			rig.camera.set_frustum(height_at_near*706./850.,Vector2(crop_shift,-72./850.)*height_at_near,near_plane,2.1)
+		art.position=screen*.5+Vector2(crop_shift,72./850.)*h
+		art.scale=Vector2.ONE*h/850.
 		var stride := smoothstep(.0,1.5,stride_weight)
 		var bob:=Vector3(.0036*stride*sin(phase),.0011*sin(breath)+stride*(.0028*cos(phase*2.-.42)+.00085*sin(phase)),.0016*stride*sin(phase*2.)+.0006*cos(breath))
 		var carry_motion:=bob+Vector3(sway.x,-sway.y,0)*.13
 		carry_motion+=Vector3(-.034*near_wall+.008*running+.046*lift,-.081*near_wall-.038*running-.44*lift,.029*near_wall+.024*lift)
-		rig.torch_origin=Vector3(.165,-.095,-.36)+carry_motion
+		rig.torch_origin=Vector3(.174,-.137,-.404)+carry_motion
 		var action:=blend
 		if unlocking:action=smoothstep(.15,.295,elapsed)*(1.-smoothstep(.32,.44,elapsed))
 		if rig.kind=="camera":action=press
@@ -289,10 +394,12 @@ func _process(delta:float)->void:
 			wrist+=carry_motion
 			rig.hand.position=wrist-rig.hand.basis*Vector3(0,0,.009)
 			if blend>0.0:
-				if tracking: contact_depth=clampf(-camera.to_local(goal).z,.18,.945)
+				if tracking:contact_depth=clampf(-camera.to_local(goal).z,.18,.945) if unlocking else -camera.to_local(goal).z
 				var work_depth:=contact_depth
 				var contact:=camera.to_local(camera.project_position(last_contact,work_depth))
-				contact.y+=sin(PI*blend)*.009
+				contact.y+=sin(PI*blend)*.032
+				contact.x+=sin(PI*blend)*.051
+				if moving:contact.z=lerpf(-.45,contact.z,blend*blend)
 				var tip_here:Vector3=rig.hand.transform*rig.tip
 				rig.hand.position+=(contact-tip_here)*blend
 	else:
@@ -302,6 +409,7 @@ func _process(delta:float)->void:
 		var margin:=clampf(.7673/tan(deg_to_rad(camera.fov*.5)),.86,1.34)
 		rig.hand.position.z-=.32*(margin-1.)*(1.-blend)
 	if actor:
+		rig.solve_arm(blend,blend>.001)
 		if show_torch and camera.current:
 			var grip:Transform3D=rig.hand.transform*rig.handle.transform
 			actor.set_field_torch(grip*HAND.TORCH_LENS,grip.basis.y.normalized())
@@ -311,7 +419,7 @@ func _process(delta:float)->void:
 func _exit_tree() -> void:
 	if RenderingServer.frame_pre_draw.is_connected(_seat_after_tween):RenderingServer.frame_pre_draw.disconnect(_seat_after_tween)
 	if is_instance_valid(actor):
-		actor.field_lean=0.
+		actor.field_offset=Vector3.ZERO
 		actor.clear_field_torch()
 
 func press_jaws(amount:float)->void:

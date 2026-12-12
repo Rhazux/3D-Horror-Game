@@ -1,0 +1,140 @@
+{
+  "N113-AAA8T-A": {
+    "before": {
+      "ticks": [
+        1,
+        3138
+      ],
+      "frames": 5813,
+      "end_m": 66.04,
+      "fps": 111.17,
+      "low1": 66.71,
+      "median_hand_ms": 0.251,
+      "median_world_ms": 7.826,
+      "worst_ms": 30.115
+    },
+    "after": {
+      "ticks": [
+        1,
+        3138
+      ],
+      "frames": 5715,
+      "end_m": 66.04,
+      "fps": 109.28,
+      "low1": 68.38,
+      "median_hand_ms": 0.242,
+      "median_world_ms": 8.048,
+      "worst_ms": 38.253
+    },
+    "corridor_before": {
+      "ticks": [
+        2407,
+        2804
+      ],
+      "frames": 590,
+      "end_m": 60.66,
+      "fps": 88.85,
+      "low1": 64.62,
+      "median_hand_ms": 0.251,
+      "median_world_ms": 10.327,
+      "worst_ms": 15.769
+    },
+    "corridor_after": {
+      "ticks": [
+        2407,
+        2804
+      ],
+      "frames": 592,
+      "end_m": 60.66,
+      "fps": 89.24,
+      "low1": 68.85,
+      "median_hand_ms": 0.241,
+      "median_world_ms": 10.255,
+      "worst_ms": 15.21
+    }
+  },
+  "N213-AD4CK-A": {
+    "before": {
+      "ticks": [
+        1,
+        4602
+      ],
+      "frames": 8166,
+      "end_m": 103.66,
+      "fps": 106.47,
+      "low1": 72.68,
+      "median_hand_ms": 0.257,
+      "median_world_ms": 8.576,
+      "worst_ms": 31.294
+    },
+    "after": {
+      "ticks": [
+        1,
+        4602
+      ],
+      "frames": 8251,
+      "end_m": 103.66,
+      "fps": 107.59,
+      "low1": 72.49,
+      "median_hand_ms": 0.246,
+      "median_world_ms": 8.509,
+      "worst_ms": 33.687
+    }
+  },
+  "N313-AD885-A": {
+    "before": {
+      "ticks": [
+        1,
+        3341
+      ],
+      "frames": 6419,
+      "end_m": 80.22,
+      "fps": 115.29,
+      "low1": 77.3,
+      "median_hand_ms": 0.258,
+      "median_world_ms": 7.789,
+      "worst_ms": 27.892
+    },
+    "after": {
+      "ticks": [
+        1,
+        3341
+      ],
+      "frames": 6500,
+      "end_m": 80.22,
+      "fps": 116.73,
+      "low1": 78.46,
+      "median_hand_ms": 0.243,
+      "median_world_ms": 7.677,
+      "worst_ms": 30.17
+    }
+  },
+  "N413-AED43-A": {
+    "before": {
+      "ticks": [
+        1,
+        2472
+      ],
+      "frames": 4195,
+      "end_m": 59.35,
+      "fps": 101.84,
+      "low1": 70.87,
+      "median_hand_ms": 0.259,
+      "median_world_ms": 8.947,
+      "worst_ms": 27.402
+    },
+    "after": {
+      "ticks": [
+        1,
+        2472
+      ],
+      "frames": 4262,
+      "end_m": 59.35,
+      "fps": 103.46,
+      "low1": 72.13,
+      "median_hand_ms": 0.248,
+      "median_world_ms": 8.804,
+      "worst_ms": 27.064
+    }
+  }
+}

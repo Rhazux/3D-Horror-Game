@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+READY 13245 (1920.0, 1080.0) scale 1.0 preset 2
+SETTINGS native (1920.0, 1080.0) ratio 1.0 FOV 75.0 vsync false cap 0 MSAA 2 fog true SSR true SDFGI true
+CAMERA_START true /root/CaseGame/Player/@Node3D@10600/@Camera3D@10601
+BEGIN_UNIX 1797107052.894
+ROOM 1 Ticket lobby
+ROOM 101 Foyer
+ROOM 481 Main auditorium
+ROOM 1770 Staff entrance
+ROOM 1796 Main auditorium
+ROOM 1804 Staff entrance
+ROOM 2255 Box office
+ROOM 2782 Manager’s office
+ROOM 3507 Projection booth
+ROOM 3531 Manager’s office
+ROOM 3547 Projection booth
+ROOM 3886 Rewind room
+ROOM 4333 Auditorium
+ROOM 4345 Rewind room
+ROOM 4361 Auditorium
+LAYOUT_END [9638,0,0,4999,0,0]
+CAMERA_END 0 0
+FOUND ["uvod", "alibi0", "karty_otisk1", "trait_E"]
+END 7801 rendered_count 14637 m 114.663360689519 events 34 collected 4

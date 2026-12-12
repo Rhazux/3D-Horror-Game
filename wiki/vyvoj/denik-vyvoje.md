@@ -7,6 +7,12 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-12 · 0.15.3-dev
+
+V [[stav-0-15-3|0.15.3]] jsme změnili způsob, jakým hráč dosáhne na stopu. U krve na podlaze dříve stačilo, že špička na obraze překrývá stopu, i když prostorově chybělo 59,3 cm. Teď se nejdřív sníží pohled a vpřed se posune rameno. Při otočení během přiblížení se nález předčasně nezapíše. Změnu ukazuje [film z vyšetřovny](../../docs/atlas-0.15.3/prace-v-nemocnici.mp4).
+
+Pracovní Windows export jsem prošel podle viditelných stop a po návratu otevřel uzavřený případ v archivu. Finální ZIP prošel 17 technickými případy. Při jednom dřívějším ukončení testu deníku zůstala v paměti zvuková smyčka kaple. Při posledním opakování se hlášení neobjevilo. [Kontroly a jejich omezení](../../docs/atlas-0.15.3/README.md)
+
 ## 2026-12-12 · 0.15.2-dev
 
 V [[stav-0-15-2|0.15.2]] jsme opravili směr rukávu podle předloktí na 3D modelu. Po první změně úchopů zůstávalo zápěstí zalomené, protože se manžeta stáčela zvlášť. Teď se při míření nejdřív otočí ruka společně s předmětem. Baterka si přitom drží směr kuželu. Při čtení spisu, zvednutí telefonu a stisku pinzety má každý prst svou polohu. [Porovnání s předchozí verzí](../../docs/atlas-0.15.2/README.md) ukazuje stejnou recepci a stejné nástroje.

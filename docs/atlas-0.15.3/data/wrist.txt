@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+BEND torch samples 366 max_deg 11.6000142108507 max_frame_deg 2.4992018623574
+BEND camera samples 366 max_deg 11.6000150646244 max_frame_deg 1.58362653006141
+BEND handset samples 366 max_deg 11.5999954278305 max_frame_deg 2.39097388642055
+BEND sample samples 366 max_deg 11.6000133570771 max_frame_deg 1.85414108133823
+BEND print samples 366 max_deg 11.6000193334926 max_frame_deg 4.19441959619165
+BEND lift_tape samples 366 max_deg 11.6000201872662 max_frame_deg 3.99625531780207
+BEND tweezers samples 366 max_deg 11.600015918398 max_frame_deg 2.58664258444213
+BEND key samples 366 max_deg 11.6000133570771 max_frame_deg 4.79681325268281
+BEND photo samples 366 max_deg 11.6000227485872 max_frame_deg 1.40555634804489
+BEND folio samples 366 max_deg 11.600015918398 max_frame_deg 2.75093446063374
+BEND cassette samples 366 max_deg 11.6000244561345 max_frame_deg 1.63326695756689
+BEND terminal samples 366 max_deg 11.5999962816041 max_frame_deg 0.0
+ARM TEST 4392 errors 0

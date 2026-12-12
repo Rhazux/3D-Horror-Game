@@ -1,0 +1,16 @@
+{
+  "frames": [
+    146,
+    1290
+  ],
+  "duration": 38.13333333333333,
+  "ffmpeg": [
+    "  Duration: 00:00:38.13, start: 0.000000, bitrate: 14985 kb/s",
+    "  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1600x900 [SAR 1:1 DAR 16:9], 14818 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+    "  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 157 kb/s (default)",
+    "[Parsed_volumedetect_0 @ 000001bc4837a3c0] mean_volume: -33.1 dB",
+    "[Parsed_volumedetect_0 @ 000001bc4837a3c0] max_volume: -9.3 dB"
+  ],
+  "sha256": "2bb42b1ed069b8afa4668e7f511a81d2f7e2293bc915582babc87459c83acae6",
+  "size": 71431439
+}

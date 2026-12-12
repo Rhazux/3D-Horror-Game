@@ -53,14 +53,16 @@ void fragment(){
 	vec2 cell=floor(p*2.7);
 	float pore=(grain(cell)-.5)*.054;
 	float fade=1.-smoothstep(.48,1.65,length(fwidth(p)));
-	skin*=vec3(.82,.685,.637);
+	skin*=vec3(.78,.667,.625);
 	skin=mix(skin,mix(skin,vec3(.55,.292,.207),.47),nail_mask);
 	ALBEDO=skin*(1.-.22*cuticle+pore*fade);
 	vec3 n=texture(map_NRM,UV).xyz;
+	float crease=clamp(length(n.xy-.5)*3.,0.,1.);
+	ALBEDO*=1.-.095*crease*fade;
 	n.xy+=vec2(pore,grain(cell+.91)*.052-.026)*fade*(1.-nail_mask);
 	NORMAL_MAP=n;
-	NORMAL_MAP_DEPTH=.95;
-	ROUGHNESS=mix(.63-spec*.14,.38,nail_mask);
-	SPECULAR=mix(.24,.31,nail_mask);
+	NORMAL_MAP_DEPTH=1.09;
+	ROUGHNESS=mix(.67-spec*.21+.048*crease,.44,nail_mask);
+	SPECULAR=mix(.215,.32,nail_mask);
 	BACKLIGHT=vec3(.075,.021,.009);
 }

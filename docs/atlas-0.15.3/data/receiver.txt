@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+LOCK mm 0.00008429369558 bend 11.6000048193406 open true returned torch
+CARRIERS PRESENT ["ohledani", "predmet", "alibi0", "krev_utocnika", "karty_krev1", "karty_krev2", "alibi_krev", "neuplna", "soupis", "terminal", "linka"]
+PHONE true UI true returned torch
+CARRIERS true

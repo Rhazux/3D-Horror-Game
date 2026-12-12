@@ -45,10 +45,12 @@ def tube(x, rad):
 def poses(t):
     # Spread about the dorsal axis before bending. Each PIP/DIP is a hinge.
     a = t[6:15].reshape(3, 3)
-    f = t[15:].reshape(4, 4)
+    f = t[15:31].reshape(4, 4)
     rotations = np.zeros((16, 3))
     rotations[1:4] = a
     rotations[4::3, 0] = f[:, 0]
+    if len(t)>31:
+        rotations[4::3, 1] = t[31:35]
     rotations[4:, 2] = f[:, 1:].ravel()
     local = R.from_euler("ZYX", rotations, degrees=True)
     m = local.as_matrix()
@@ -76,12 +78,15 @@ items = [
     "photo",
     "folio",
     "cassette",
+    "torch_low",
+    "torch_forward",
 ]
 
 
 def fit(name):
-    k = name.removesuffix("_press")
-    press = k != name
+    torch = name in ("torch", "torch_forward", "torch_low")
+    k = "torch" if torch else name.removesuffix("_press")
+    press = name.endswith("_press")
     power = k in items[:4]
     off = np.array([0.0, 0.0, 0.0])
     if power:
@@ -90,7 +95,21 @@ def fit(name):
         thumb = [0, -32, 7, 0, -4, 4, 10, 0, 9]
         angles = [10, 48, 70, 44, -6, 51, 78, 48, -15, 54, 76, 45, -18, 53, 71, 41]
         if k == "torch":
-            thumb = [-3, -31, 10, 2, -2, 3, 5, 0, 3]
+            # A full palm wrap, a forward index and a low cradle.
+            center, slope, reach = {
+                "torch": ([2, 67, 33], .38, -.46),
+                "torch_forward": ([6, 74, 34], .72, -.71),
+                "torch_low": ([1, 68, 34], .2, -.36),
+            }[name]
+            basis = frame([1, slope, -.08], [0, -1, .06])
+            thumb = [-7, -34, 0, 6, 1, -3, 11, 0, 4]
+            angles = [5, 46, 77, 42, -5, 54, 80, 46, -12, 57, 78, 42, -17, 56, 71, 37]
+            if name == "torch_forward":
+                angles[:4] = [13, 30, 60, 34]
+                off[1] = -5
+            if name == "torch_low":
+                thumb[1] = -22
+                off[1] = 3
         if k == "camera":
             off = [12, 10, 1]
             center = [0, 76, 40]
@@ -133,6 +152,11 @@ def fit(name):
         [140.0] * 6 + [32, 30, 40, 34, 25, 40, 45, 20, 45] + [26, 84, 100, 68] * 4
     )
 
+    if torch:
+        start=np.r_[start,[-4,2,7,10]]
+        scale=np.r_[scale,[10]*4]
+        lo=np.r_[lo,[-22]*4]
+        hi=np.r_[hi,[25]*4]
     def evaluate(t, show=False):
         local, mat = poses(t)
         orient = R.from_rotvec(t[3:6], degrees=True).as_matrix() @ basis
@@ -143,9 +167,9 @@ def fit(name):
         ] @ orient.T + pos
         pads = ends[3::3] * 0.73 + ends[2::3] * 0.27
         if k in ("torch", "terminal"):
-            dist = tube(verts, 14.8 if k == "torch" else 14.4)
+            dist = tube(verts, 17.1 if k == "torch" else 14.4)
             if k == "torch":
-                dist = np.minimum(dist, box(verts, [0, 36, 14], [6, 6, 2], 1))
+                dist = np.minimum(dist, box(verts, [0, 36, 16], [6, 6, 2], 1))
         elif k == "handset":
             dist = np.minimum(
                 box(verts, [0, 7, 0], [15, 62, 11.5], 7),
@@ -193,22 +217,39 @@ def fit(name):
         # centreline of the actual forearm loops from 0 to -65 mm.
         if k in ["sample","print","tweezers","lift_tape","key","torch"]:
             rear = orient @ unit([.05,-1.,.18])
-            axial = -.53 if k == "torch" else -.73
-            res.append(np.array([(rear[1]-axial)*27.0]))
+            axial = reach if k == "torch" else -.73
+            res.append(np.array([(rear[1]-axial)*(62. if torch else 27.)]))
         if power:
             if k == "torch":
                 res += [
-                    (t[15:] - start[15:]) / 9,
+                    (t[15:] - start[15:]) / 7,
+                    # Seat the barrel inside the palm, loading all three phalanges.
+                    (t[[16,20,24,28]] + t[[17,21,25,29]] + t[[18,22,26,30]] - ([154,186,192,185] if name=="torch_forward" else [171,186,184,179]))*.26,
+                    (t[[18,22,26,30]] - t[[17,21,25,29]]*.62)*.28,
+                    (t[[15,19,23,27]] - start[[15,19,23,27]])*.28,
+                    (np.diff(t[15:31].reshape(4,4)[:,1:],axis=0)).ravel()*.32,
+                    gap[[4,7,10,13]] * .97,
+                    (ends[[6,9,12,15],1]-[35,14,-6,-25])*1.15,
+                    (ends[[6,9,12,15],0]-[-13,-7,-9,-14])*.45,
+                    (ends[[6,9,12,15],2]-[21,22,22,19])*.49,
+                    (np.diff(ends[[6,9,12,15],1])+18.)*.68,
+                    (np.diff(ends[[5,8,11,14],1])+18.)*.52,
+                    (np.diff(ends[[4,7,10,13],1])+18.)*.48,
+                    (np.diff(ends[[6,9,12,15],2]))*.35,
+                    (np.minimum(ends[[6,9,12,15],2]-17,0))*.55,
+                    gap[[5,8,11,14]] * .78,
+                    np.maximum(0, np.abs(verts[groups>=4,1])-54)*.28,
+                    (t[:3]-start[:3])/2.3,
                     (t[3:6]) / 6,
                     (t[6:15] - start[6:15]) / 7,
                     (np.diff(ends[[6, 9, 12, 15]], axis=0) - [-1, -20, 0]).ravel()
-                    * 0.21,
+                    * 0.26,
                 ]
             res += [gap[[0, 3, 6, 9, 12, 15]] * 0.8, gap[[5, 8, 11, 14]] * 0.26]
             if k == "torch":
-                res += [(pads[0] - [0, 35, 24]) * 0.72, (ends[3] - [0, 37, 21]) * 0.62]
+                res += [(pads[0] - [0, 35, 24]) * 0.72, (ends[3] - [0, 36, 22]) * 1.35]
             if k == "camera":
-                res += [
+                res += [gap[[7,10,13]]*.62,
                     (pads[1] - [6, 48, 0]) * 0.65,
                     (ends[6] - [5, 45, 0]) * 0.66,
                     (pads[0] - [4, 14, 29]) * 0.25,
@@ -216,10 +257,11 @@ def fit(name):
             if k in ["terminal", "handset"]:
                 res += [(pads[0] - [-4, 27, 22]) * 0.31]
             if k == "terminal":
-                res += [np.maximum(verts[groups >= 4, 2] + 8, 0) * 0.46, (t[3:6]) / 6]
+                res += [gap[[4,7,10,13]]*.65,np.maximum(verts[groups >= 4, 2] + 8, 0) * 0.46, (t[3:6]) / 6]
             if k == "torch":
                 res += [
-                    (ends[[6, 9, 12, 15], 2] - 5.0) * 0.17,
+                    (ends[[6,9,12,15],2]-12.0)*.26,
+                    (t[[16,20,24,28]]-start[[16,20,24,28]])*.24,
                     (pads[0] - [0, 36, 21]) * 0.5,
                 ]
         else:
@@ -240,7 +282,7 @@ def fit(name):
                 gap[[3, 6]] * 1.6,
             ]
             if k in ["folio", "cassette", "photo"]:
-                res += [gap[[9, 12]] * 0.7, (pads[2:, 2] + r + 7).clip(min=0) * 0.62]
+                res += [gap[[9, 12]] * 1.15, (pads[2:, 2] + r + 7).clip(min=0) * 0.62]
             elif k == "lift_tape":
                 res += [gap[[9]] * 0.45]
             elif k in ("sample", "print", "tweezers"):
@@ -282,7 +324,8 @@ def fit(name):
     if press:
         start = np.asarray(starts[k])
         scale = scale * 0.24
-    best = least_squares(evaluate, start, bounds=(lo, hi), max_nfev=42, ftol=1.0e-5)
+    torch = k == "torch"
+    best = least_squares(evaluate, start, bounds=(lo, hi), max_nfev=74 if torch else 42, ftol=1.0e-5)
     starts[k] = best.x
     Path(sys.argv[2], name + ".json").write_text(json.dumps(evaluate(best.x, True)))
 
@@ -299,7 +342,7 @@ def emit(directory):
         return "Quaternion(" + ",".join(str(round(x, 7)) for x in q) + ").normalized()"
 
     data = "extends RefCounted\n## Offline skin/contact solve. See assets-raw/blender/fit_grips.py.\nstatic var poses := {\n"
-    for k in "torch camera handset terminal sample print tweezers tweezers_press lift_tape key photo folio cassette".split():
+    for k in "torch torch_forward torch_low camera handset terminal sample print tweezers tweezers_press lift_tape key photo folio cassette".split():
         a, q, r = json.loads(read(w / (k + ".json")))
         data += (
             '\t"'

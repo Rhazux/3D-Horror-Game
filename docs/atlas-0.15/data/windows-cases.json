@@ -1,0 +1,138 @@
+[
+  {
+    "case": "N113-AAG6L-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 568.7
+  },
+  {
+    "case": "N123-AAG6M-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 411.8
+  },
+  {
+    "case": "N133-AAG6N-A",
+    "score": [
+      3,
+      3
+    ],
+    "metres": 520.5
+  },
+  {
+    "case": "N143-AAG6P-A",
+    "score": [
+      3,
+      3
+    ],
+    "metres": 513.2
+  },
+  {
+    "case": "N213-AAG6Q-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 352.4
+  },
+  {
+    "case": "N223-AAG6R-A",
+    "score": [
+      3,
+      3
+    ],
+    "metres": 337.6
+  },
+  {
+    "case": "N223-AD5JS-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 402.2
+  },
+  {
+    "case": "N233-AAG6S-A",
+    "score": [
+      3,
+      3
+    ],
+    "metres": 355.2
+  },
+  {
+    "case": "N243-AAG6T-A",
+    "score": [
+      4,
+      4
+    ],
+    "metres": 341.6
+  },
+  {
+    "case": "N313-AAG6U-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 420.7
+  },
+  {
+    "case": "N323-AAG6V-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 357.2
+  },
+  {
+    "case": "N333-AAG6W-A",
+    "score": [
+      4,
+      4
+    ],
+    "metres": 404.1
+  },
+  {
+    "case": "N343-AAG6X-A",
+    "score": [
+      3,
+      3
+    ],
+    "metres": 445.2
+  },
+  {
+    "case": "N413-AAG6Y-A",
+    "score": [
+      3,
+      3
+    ],
+    "metres": 305.3
+  },
+  {
+    "case": "N423-AAG6Z-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 352.4
+  },
+  {
+    "case": "N433-AAG62-A",
+    "score": [
+      4,
+      4
+    ],
+    "metres": 506.3
+  },
+  {
+    "case": "N443-AAG63-A",
+    "score": [
+      3,
+      3
+    ],
+    "metres": 405.4
+  }
+]

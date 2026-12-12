@@ -1,0 +1,226 @@
+{
+  "counter": {
+    "flashlight_shadow": {
+      "before_ms": 21.217,
+      "disabled_ms": 20.813,
+      "after_ms": 21.487,
+      "delta_ms": 0.539
+    },
+    "wood_albedo.png": {
+      "before_ms": 23.574,
+      "disabled_ms": 21.955,
+      "after_ms": 22.453,
+      "delta_ms": 1.058
+    },
+    "ceiling_albedo.png": {
+      "before_ms": 22.617,
+      "disabled_ms": 22.443,
+      "after_ms": 23.514,
+      "delta_ms": 0.623
+    },
+    "OmniLight3D_6.0_2.5_7.0": {
+      "before_ms": 20.954,
+      "disabled_ms": 18.615,
+      "after_ms": 20.595,
+      "delta_ms": 2.16
+    },
+    "OmniLight3D_10.8_2.5_-2.0": {
+      "before_ms": 21.1,
+      "disabled_ms": 20.161,
+      "after_ms": 21.463,
+      "delta_ms": 1.121
+    },
+    "OmniLight3D_6.0_2.5_1.5": {
+      "before_ms": 21.085,
+      "disabled_ms": 18.922,
+      "after_ms": 20.88,
+      "delta_ms": 2.061
+    },
+    "sheet_albedo.png": {
+      "before_ms": 22.648,
+      "disabled_ms": 22.913,
+      "after_ms": 22.883,
+      "delta_ms": -0.148
+    },
+    "metal_cream_albedo.png": {
+      "before_ms": 22.82,
+      "disabled_ms": 21.787,
+      "after_ms": 22.672,
+      "delta_ms": 0.959
+    },
+    "metal_white_albedo.png": {
+      "before_ms": 22.791,
+      "disabled_ms": 22.822,
+      "after_ms": 23.952,
+      "delta_ms": 0.55
+    }
+  },
+  "ward": {
+    "flashlight_shadow": {
+      "before_ms": 22.688,
+      "disabled_ms": 22.741,
+      "after_ms": 23.023,
+      "delta_ms": 0.114
+    },
+    "wood_albedo.png": {
+      "before_ms": 21.215,
+      "disabled_ms": 20.837,
+      "after_ms": 21.25,
+      "delta_ms": 0.395
+    },
+    "ceiling_albedo.png": {
+      "before_ms": 21.512,
+      "disabled_ms": 21.907,
+      "after_ms": 21.439,
+      "delta_ms": -0.432
+    },
+    "OmniLight3D_6.0_2.5_7.0": {
+      "before_ms": 22.363,
+      "disabled_ms": 21.845,
+      "after_ms": 22.608,
+      "delta_ms": 0.641
+    },
+    "OmniLight3D_6.0_2.5_1.5": {
+      "before_ms": 22.452,
+      "disabled_ms": 20.208,
+      "after_ms": 22.316,
+      "delta_ms": 2.176
+    },
+    "sheet_albedo.png": {
+      "before_ms": 20.349,
+      "disabled_ms": 44.663,
+      "after_ms": 47.156,
+      "delta_ms": -10.911
+    },
+    "OmniLight3D_0.8_2.5_-4.5": {
+      "before_ms": 22.052,
+      "disabled_ms": 18.346,
+      "after_ms": 19.644,
+      "delta_ms": 2.502
+    },
+    "metal_cream_albedo.png": {
+      "before_ms": 21.484,
+      "disabled_ms": 20.969,
+      "after_ms": 21.576,
+      "delta_ms": 0.561
+    },
+    "metal_white_albedo.png": {
+      "before_ms": 49.27,
+      "disabled_ms": 32.63,
+      "after_ms": 27.929,
+      "delta_ms": 5.969
+    }
+  },
+  "entry": {
+    "flashlight_shadow": {
+      "before_ms": 7.142,
+      "disabled_ms": 7.165,
+      "after_ms": 7.229,
+      "delta_ms": 0.02
+    },
+    "plaster_stone_wall_02_color.jpg": {
+      "before_ms": 7.604,
+      "disabled_ms": 7.526,
+      "after_ms": 7.598,
+      "delta_ms": 0.075
+    },
+    "OmniLight3D_12.4_3.0_55.0": {
+      "before_ms": 7.2,
+      "disabled_ms": 6.506,
+      "after_ms": 7.439,
+      "delta_ms": 0.813
+    },
+    "OmniLight3D_6.8_2.8_42.8": {
+      "before_ms": 7.214,
+      "disabled_ms": 7.353,
+      "after_ms": 7.476,
+      "delta_ms": -0.008
+    },
+    "sheet_albedo.png": {
+      "before_ms": 7.608,
+      "disabled_ms": 7.413,
+      "after_ms": 7.689,
+      "delta_ms": 0.236
+    },
+    "oak_wood_planks_color.jpg": {
+      "before_ms": 7.543,
+      "disabled_ms": 7.128,
+      "after_ms": 7.538,
+      "delta_ms": 0.413
+    },
+    "OmniLight3D_6.8_2.8_36.0": {
+      "before_ms": 7.513,
+      "disabled_ms": 7.483,
+      "after_ms": 7.673,
+      "delta_ms": 0.11
+    },
+    "monastery_stone_floor_color.jpg": {
+      "before_ms": 7.668,
+      "disabled_ms": 7.391,
+      "after_ms": 7.565,
+      "delta_ms": 0.226
+    },
+    "metal_white_albedo.png": {
+      "before_ms": 7.564,
+      "disabled_ms": 7.623,
+      "after_ms": 7.537,
+      "delta_ms": -0.073
+    }
+  },
+  "nave": {
+    "flashlight_shadow": {
+      "before_ms": 7.143,
+      "disabled_ms": 7.992,
+      "after_ms": 7.922,
+      "delta_ms": -0.459
+    },
+    "plaster_stone_wall_02_color.jpg": {
+      "before_ms": 8.208,
+      "disabled_ms": 7.995,
+      "after_ms": 8.204,
+      "delta_ms": 0.21
+    },
+    "OmniLight3D_12.4_3.0_55.0": {
+      "before_ms": 7.974,
+      "disabled_ms": 7.018,
+      "after_ms": 7.957,
+      "delta_ms": 0.948
+    },
+    "OmniLight3D_6.8_2.8_42.8": {
+      "before_ms": 7.948,
+      "disabled_ms": 7.992,
+      "after_ms": 7.984,
+      "delta_ms": -0.025
+    },
+    "sheet_albedo.png": {
+      "before_ms": 8.058,
+      "disabled_ms": 8.104,
+      "after_ms": 7.962,
+      "delta_ms": -0.094
+    },
+    "oak_wood_planks_color.jpg": {
+      "before_ms": 8.186,
+      "disabled_ms": 7.939,
+      "after_ms": 8.184,
+      "delta_ms": 0.246
+    },
+    "OmniLight3D_6.8_2.8_36.0": {
+      "before_ms": 7.965,
+      "disabled_ms": 7.992,
+      "after_ms": 7.96,
+      "delta_ms": -0.03
+    },
+    "monastery_stone_floor_color.jpg": {
+      "before_ms": 8.196,
+      "disabled_ms": 8.012,
+      "after_ms": 8.18,
+      "delta_ms": 0.175
+    },
+    "metal_white_albedo.png": {
+      "before_ms": 8.224,
+      "disabled_ms": 8.043,
+      "after_ms": 7.937,
+      "delta_ms": 0.037
+    }
+  }
+}

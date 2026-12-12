@@ -1,0 +1,34 @@
+READY 9893 (1920.0, 1080.0) scale 1.0 preset 2
+SETTINGS native (1920.0, 1080.0) ratio 1.0 FOV 75.0 vsync false cap 0 MSAA 2 fog true SSR true SDFGI true
+CAMERA_START true /root/CaseGame/Player/@Node3D@9142/@Camera3D@9143
+BEGIN_UNIX 1797085432.633
+ROOM 1 Street entrance
+DOOR 90 wing_0_5
+ROOM 242 Parcel acceptance
+ROOM 540 Public sorting floor
+DOOR 1304 service_hall
+ROOM 1455 Staff entrance
+DOOR 1707 Door_V_R
+ROOM 1857 Goods reception
+DOOR 2067 Door_R_O
+ROOM 2221 Sorting hall
+DOOR 2394 Door_O_T
+ROOM 2539 Tool store
+DOOR 2824 Door_T_X
+ROOM 2990 Loading bay
+ROOM 3831 Tool store
+ROOM 4090 Sorting hall
+ROOM 4340 Goods reception
+ROOM 4592 Staff entrance
+ROOM 5643 Goods reception
+ROOM 5859 Sorting hall
+ROOM 5874 Goods reception
+ROOM 5893 Sorting hall
+ROOM 6096 Tool store
+ROOM 6409 Loading bay
+ROOM 7407 Tool store
+ROOM 7733 Sorting hall
+LAYOUT_END [13369,0,0,1748,0,0]
+CAMERA_END 0 0
+FOUND ["uvod", "alibi1", "pouzdro", "trait_D", "ambient_B", "predmet", "ohledani"]
+END 7800 rendered_count 15117 m 192.72219316195 events 0 collected 7 inspections 6 missed 0 J 8

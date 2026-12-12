@@ -1,0 +1,10 @@
+{
+  "final_source": "613c789e2583efccfc81ee08ffc330d034d559cf",
+  "final_pck": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+  "final_exe": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+  "superseded_composition_commit": "9b56e92ff0d8dab05eb8e277c3369b35fd0491ed",
+  "superseded_composition_pck": "7bad6c2fb2ee4144a9136db36bf031942a7b715aa7d20976a72ff95b13ddfaed",
+  "four_map_routes_measured_on_superseded_composition_build": false,
+  "preceding_layout_control_pck": "ebfe2cd11113efb56053b1e35101bd9cef67c72651350b75e8d709f42de0c1a6",
+  "candidate": "winning-15d"
+}

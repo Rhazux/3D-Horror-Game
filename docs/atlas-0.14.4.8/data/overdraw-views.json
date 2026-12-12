@@ -1,0 +1,52 @@
+{
+  "chapel": {
+    "green_median_srgb": 205.0,
+    "green_p95_srgb": 232,
+    "mean_abs_difference_from_real_scene": 142.53,
+    "top_bright_tiles_5x3": [
+      "5,2",
+      "1,2",
+      "5,3"
+    ]
+  },
+  "corridor": {
+    "green_median_srgb": 174.0,
+    "green_p95_srgb": 226,
+    "mean_abs_difference_from_real_scene": 81.32,
+    "top_bright_tiles_5x3": [
+      "4,2",
+      "2,2",
+      "5,2"
+    ]
+  },
+  "counter": {
+    "green_median_srgb": 176.0,
+    "green_p95_srgb": 234,
+    "mean_abs_difference_from_real_scene": 113.28,
+    "top_bright_tiles_5x3": [
+      "4,2",
+      "5,2",
+      "3,2"
+    ]
+  },
+  "nave": {
+    "green_median_srgb": 193.0,
+    "green_p95_srgb": 227,
+    "mean_abs_difference_from_real_scene": 144.74,
+    "top_bright_tiles_5x3": [
+      "4,2",
+      "1,2",
+      "3,1"
+    ]
+  },
+  "ward": {
+    "green_median_srgb": 95.0,
+    "green_p95_srgb": 216,
+    "mean_abs_difference_from_real_scene": 78.42,
+    "top_bright_tiles_5x3": [
+      "5,2",
+      "4,2",
+      "3,2"
+    ]
+  }
+}

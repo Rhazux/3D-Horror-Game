@@ -1,0 +1,728 @@
+{
+  "run": "layout-cinema",
+  "runtime_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+  "pck_sha256": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+  "duration_s": 131.537,
+  "load_ms": 11786,
+  "rooms": [
+    "Ticket lobby",
+    "Foyer",
+    "Main auditorium",
+    "Staff entrance",
+    "Box office",
+    "Manager\u2019s office",
+    "Projection booth",
+    "Rewind room",
+    "Auditorium"
+  ],
+  "doors": [
+    "wing_-1_0",
+    "service_hall",
+    "Door_V_R",
+    "Door_R_O",
+    "Door_O_S",
+    "Door_S_L",
+    "Door_L_X"
+  ],
+  "result": "END 7800 rendered_count 13782 m 192.841764949422 events 0 collected 8 inspections 7 missed 0 J 10",
+  "acquired": "[\"uvod\", \"alibi0\", \"karty_otisk1\", \"trait_E\", \"pouzdro\", \"absent\", \"neuplna\", \"predmet\"]",
+  "metrics": {
+    "original": {
+      "frames": 13782,
+      "mean_fps": 104.78,
+      "low1": 29.52,
+      "low01": 4.72,
+      "p95_ms": 11.3,
+      "p99_ms": 12.755,
+      "max_ms": 1599.832,
+      "within_8_33_pct": 19.44,
+      "within_6_94_pct": 2.45,
+      "root_gpu_ms": 8.63,
+      "root_render_cpu_ms": 1.072,
+      "physics_ms": 0.892,
+      "process_ms": 12.091,
+      "draws": 404.0,
+      "triangles": 1583082.5,
+      "vram_bytes": 1387094624.0
+    },
+    "without_navigation_frames": {
+      "frames": 13767,
+      "mean_fps": 107.05,
+      "low1": 71.7,
+      "low01": 50.74,
+      "p95_ms": 11.29,
+      "p99_ms": 12.715,
+      "max_ms": 30.638,
+      "within_8_33_pct": 19.46,
+      "within_6_94_pct": 2.45,
+      "root_gpu_ms": 8.63,
+      "root_render_cpu_ms": 1.072,
+      "physics_ms": 0.892,
+      "process_ms": 12.091,
+      "draws": 404.0,
+      "triangles": 1582951.0,
+      "vram_bytes": 1387094624.0
+    },
+    "navigation_frames": 15,
+    "on_foot": {
+      "frames": 11799,
+      "mean_fps": 104.89,
+      "low1": 74.56,
+      "low01": 67.54,
+      "p95_ms": 11.398,
+      "p99_ms": 12.754,
+      "max_ms": 15.502,
+      "within_8_33_pct": 13.01,
+      "within_6_94_pct": 1.42,
+      "root_gpu_ms": 8.776,
+      "root_render_cpu_ms": 1.083,
+      "physics_ms": 1.008,
+      "process_ms": 12.121,
+      "draws": 440.0,
+      "triangles": 1739043.0,
+      "vram_bytes": 1387094624.0
+    },
+    "during_J": {
+      "frames": 1968,
+      "mean_fps": 122.12,
+      "low1": 61.22,
+      "low01": 36.32,
+      "p95_ms": 10.023,
+      "p99_ms": 10.933,
+      "max_ms": 30.638,
+      "within_8_33_pct": 58.13,
+      "within_6_94_pct": 8.59,
+      "root_gpu_ms": 7.207,
+      "root_render_cpu_ms": 1.017,
+      "physics_ms": 0.736,
+      "process_ms": 10.719,
+      "draws": 185.0,
+      "triangles": 674858.0,
+      "vram_bytes": 1387241680.0
+    },
+    "flash": {
+      "frames": 357,
+      "mean_fps": 101.76,
+      "low1": 74.31,
+      "low01": 72.89,
+      "p95_ms": 11.637,
+      "p99_ms": 12.992,
+      "max_ms": 13.72,
+      "within_8_33_pct": 6.16,
+      "within_6_94_pct": 0.0,
+      "root_gpu_ms": 8.894,
+      "root_render_cpu_ms": 1.038,
+      "physics_ms": 0.908,
+      "process_ms": 12.122,
+      "draws": 372.0,
+      "triangles": 1697453.0,
+      "vram_bytes": 1387094624.0
+    },
+    "entry_desk": {
+      "frames": 1160,
+      "mean_fps": 101.7,
+      "low1": 74.89,
+      "low01": 69.03,
+      "p95_ms": 11.792,
+      "p99_ms": 12.716,
+      "max_ms": 14.689,
+      "within_8_33_pct": 7.67,
+      "within_6_94_pct": 0.34,
+      "root_gpu_ms": 9.02,
+      "root_render_cpu_ms": 1.488,
+      "physics_ms": 0.839,
+      "process_ms": 12.872,
+      "draws": 658.0,
+      "triangles": 1969245.0,
+      "vram_bytes": 1385827712.0
+    },
+    "later_rooms": {
+      "frames": 9394,
+      "mean_fps": 109.18,
+      "low1": 71.88,
+      "low01": 50.57,
+      "p95_ms": 11.232,
+      "p99_ms": 12.624,
+      "max_ms": 30.638,
+      "within_8_33_pct": 25.62,
+      "within_6_94_pct": 3.43,
+      "root_gpu_ms": 8.419,
+      "root_render_cpu_ms": 1.041,
+      "physics_ms": 0.908,
+      "process_ms": 11.978,
+      "draws": 387.0,
+      "triangles": 1389825.0,
+      "vram_bytes": 1387238832.0
+    },
+    "opening_doors": {
+      "frames": 1559,
+      "mean_fps": 104.33,
+      "low1": 79.31,
+      "low01": 66.71,
+      "p95_ms": 11.06,
+      "p99_ms": 11.952,
+      "max_ms": 15.291,
+      "within_8_33_pct": 8.15,
+      "within_6_94_pct": 0.06,
+      "root_gpu_ms": 8.819,
+      "root_render_cpu_ms": 1.121,
+      "physics_ms": 0.857,
+      "process_ms": 11.888,
+      "draws": 412.0,
+      "triangles": 2135219.0,
+      "vram_bytes": 1386693792.0
+    }
+  },
+  "system": {
+    "temp_range_c": [
+      74.0,
+      80.0
+    ],
+    "clock_range_mhz": [
+      1695.0,
+      2445.0
+    ],
+    "clock_median_mhz": 1815.0,
+    "power_median_w": 54.945,
+    "power_range_w": [
+      25.3,
+      59.75
+    ],
+    "util_median_pct": 99.0,
+    "clocks_event_masks": {
+      "0x0000000000000004": 254,
+      "0x0000000000000020": 1,
+      "0x0000000000000400": 1,
+      "0x0000000000000424": 2
+    },
+    "pstates": [
+      "P0",
+      "P3"
+    ],
+    "device_memory_peak_mib": 2545.0,
+    "game_ram_peak_mib": 2245.8,
+    "ac_all": true
+  },
+  "slowest": [
+    {
+      "frame": "2340",
+      "tick": "1372",
+      "wall_ms": "1599.832",
+      "root_gpu_ms": "8.253",
+      "root_render_cpu_ms": "1.498",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "sprint",
+      "navigation_us": "1588792",
+      "metres": "34.50",
+      "nearest_mhz": "2445",
+      "nearby_signals": [
+        "synthetic path planner"
+      ]
+    },
+    {
+      "frame": "760",
+      "tick": "458",
+      "wall_ms": "163.033",
+      "root_gpu_ms": "9.736",
+      "root_render_cpu_ms": "1.979",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "walk",
+      "navigation_us": "151926",
+      "metres": "11.93",
+      "nearest_mhz": "2175",
+      "nearby_signals": [
+        "synthetic path planner"
+      ]
+    },
+    {
+      "frame": "6533",
+      "tick": "3791",
+      "wall_ms": "160.934",
+      "root_gpu_ms": "9.487",
+      "root_render_cpu_ms": "0.730",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "sprint",
+      "navigation_us": "150086",
+      "metres": "83.24",
+      "nearest_mhz": "1785",
+      "nearby_signals": [
+        "synthetic path planner"
+      ]
+    },
+    {
+      "frame": "4530",
+      "tick": "2683",
+      "wall_ms": "157.565",
+      "root_gpu_ms": "8.585",
+      "root_render_cpu_ms": "1.168",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "sprint",
+      "navigation_us": "146958",
+      "metres": "58.99",
+      "nearest_mhz": "1815",
+      "nearby_signals": [
+        "synthetic path planner"
+      ]
+    },
+    {
+      "frame": "4103",
+      "tick": "2426",
+      "wall_ms": "147.386",
+      "root_gpu_ms": "8.850",
+      "root_render_cpu_ms": "0.889",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "sprint",
+      "navigation_us": "137100",
+      "metres": "52.93",
+      "nearest_mhz": "1785",
+      "nearby_signals": [
+        "synthetic path planner"
+      ]
+    },
+    {
+      "frame": "7217",
+      "tick": "4209",
+      "wall_ms": "144.715",
+      "root_gpu_ms": "8.249",
+      "root_render_cpu_ms": "0.965",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "walk",
+      "navigation_us": "134610",
+      "metres": "92.48",
+      "nearest_mhz": "1815",
+      "nearby_signals": [
+        "synthetic path planner"
+      ]
+    },
+    {
+      "frame": "3663",
+      "tick": "2160",
+      "wall_ms": "144.688",
+      "root_gpu_ms": "9.159",
+      "root_render_cpu_ms": "1.109",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "walk",
+      "navigation_us": "134082",
+      "metres": "51.75",
+      "nearest_mhz": "1845",
+      "nearby_signals": [
+        "synthetic path planner"
+      ]
+    },
+    {
+      "frame": "5861",
+      "tick": "3401",
+      "wall_ms": "143.672",
+      "root_gpu_ms": "7.904",
+      "root_render_cpu_ms": "0.808",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "walk",
+      "navigation_us": "134234",
+      "metres": "73.81",
+      "nearest_mhz": "1800",
+      "nearby_signals": [
+        "synthetic path planner"
+      ]
+    },
+    {
+      "frame": "2990",
+      "tick": "1758",
+      "wall_ms": "142.481",
+      "root_gpu_ms": "8.648",
+      "root_render_cpu_ms": "0.908",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "walk",
+      "navigation_us": "131605",
+      "metres": "42.08",
+      "nearest_mhz": "1755",
+      "nearby_signals": [
+        "synthetic path planner"
+      ]
+    },
+    {
+      "frame": "9385",
+      "tick": "5350",
+      "wall_ms": "52.665",
+      "root_gpu_ms": "10.327",
+      "root_render_cpu_ms": "1.214",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "sprint",
+      "navigation_us": "41094",
+      "metres": "119.70",
+      "nearest_mhz": "1815",
+      "nearby_signals": [
+        "synthetic path planner"
+      ]
+    },
+    {
+      "frame": "9664",
+      "tick": "5527",
+      "wall_ms": "32.707",
+      "root_gpu_ms": "8.456",
+      "root_render_cpu_ms": "1.189",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "walk",
+      "navigation_us": "22887",
+      "metres": "124.91",
+      "nearest_mhz": "1860",
+      "nearby_signals": [
+        "synthetic path planner"
+      ]
+    },
+    {
+      "frame": "4954",
+      "tick": "2925",
+      "wall_ms": "30.638",
+      "root_gpu_ms": "7.842",
+      "root_render_cpu_ms": "1.274",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "input_interact",
+      "navigation_us": "0",
+      "metres": "65.64",
+      "nearest_mhz": "1815",
+      "nearby_signals": [
+        "journal on screen"
+      ]
+    },
+    {
+      "frame": "1950",
+      "tick": "1167",
+      "wall_ms": "24.429",
+      "root_gpu_ms": "8.280",
+      "root_render_cpu_ms": "0.917",
+      "pipeline_delta": 0,
+      "resource_delta": 1,
+      "action": "input_interact",
+      "navigation_us": "0",
+      "metres": "34.50",
+      "nearest_mhz": "1860",
+      "nearby_signals": [
+        "resource count changed",
+        "journal on screen"
+      ]
+    },
+    {
+      "frame": "10231",
+      "tick": "5845",
+      "wall_ms": "23.764",
+      "root_gpu_ms": "7.550",
+      "root_render_cpu_ms": "0.881",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "input_interact",
+      "navigation_us": "0",
+      "metres": "132.54",
+      "nearest_mhz": "1755",
+      "nearby_signals": [
+        "journal on screen"
+      ]
+    },
+    {
+      "frame": "11055",
+      "tick": "6305",
+      "wall_ms": "22.971",
+      "root_gpu_ms": "8.743",
+      "root_render_cpu_ms": "0.884",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "input_interact",
+      "navigation_us": "0",
+      "metres": "145.43",
+      "nearest_mhz": "2115",
+      "nearby_signals": [
+        "journal on screen"
+      ]
+    },
+    {
+      "frame": "7871",
+      "tick": "4542",
+      "wall_ms": "22.574",
+      "root_gpu_ms": "6.784",
+      "root_render_cpu_ms": "0.790",
+      "pipeline_delta": 0,
+      "resource_delta": 1,
+      "action": "input_interact",
+      "navigation_us": "0",
+      "metres": "101.90",
+      "nearest_mhz": "1770",
+      "nearby_signals": [
+        "resource count changed",
+        "journal on screen"
+      ]
+    },
+    {
+      "frame": "12569",
+      "tick": "7142",
+      "wall_ms": "21.106",
+      "root_gpu_ms": "6.706",
+      "root_render_cpu_ms": "0.734",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "input_interact",
+      "navigation_us": "0",
+      "metres": "178.09",
+      "nearest_mhz": "1815",
+      "nearby_signals": [
+        "journal on screen"
+      ]
+    },
+    {
+      "frame": "3782",
+      "tick": "2238",
+      "wall_ms": "21.000",
+      "root_gpu_ms": "9.472",
+      "root_render_cpu_ms": "1.044",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "input_interact",
+      "navigation_us": "0",
+      "metres": "52.93",
+      "nearest_mhz": "1770",
+      "nearby_signals": [
+        "journal on screen"
+      ]
+    },
+    {
+      "frame": "2097",
+      "tick": "1245",
+      "wall_ms": "16.909",
+      "root_gpu_ms": "7.967",
+      "root_render_cpu_ms": "1.159",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "input_journal",
+      "navigation_us": "0",
+      "metres": "34.50",
+      "nearest_mhz": "1845",
+      "nearby_signals": [
+        "journal on screen"
+      ]
+    },
+    {
+      "frame": "8121",
+      "tick": "4655",
+      "wall_ms": "15.738",
+      "root_gpu_ms": "7.111",
+      "root_render_cpu_ms": "0.789",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "input_journal",
+      "navigation_us": "0",
+      "metres": "101.90",
+      "nearest_mhz": "1770",
+      "nearby_signals": [
+        "journal on screen"
+      ]
+    },
+    {
+      "frame": "12747",
+      "tick": "7221",
+      "wall_ms": "15.573",
+      "root_gpu_ms": "6.697",
+      "root_render_cpu_ms": "0.911",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "input_journal",
+      "navigation_us": "0",
+      "metres": "178.09",
+      "nearest_mhz": "1770",
+      "nearby_signals": [
+        "journal on screen"
+      ]
+    },
+    {
+      "frame": "11998",
+      "tick": "6848",
+      "wall_ms": "15.502",
+      "root_gpu_ms": "14.071",
+      "root_render_cpu_ms": "1.338",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "sprint",
+      "navigation_us": "0",
+      "metres": "169.53",
+      "nearest_mhz": "1785",
+      "nearby_signals": [
+        "high root-viewport GPU time nearby"
+      ]
+    },
+    {
+      "frame": "4118",
+      "tick": "2442",
+      "wall_ms": "15.405",
+      "root_gpu_ms": "14.660",
+      "root_render_cpu_ms": "1.340",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "sprint",
+      "navigation_us": "0",
+      "metres": "53.28",
+      "nearest_mhz": "1785",
+      "nearby_signals": [
+        "high root-viewport GPU time nearby"
+      ]
+    },
+    {
+      "frame": "4324",
+      "tick": "2568",
+      "wall_ms": "15.291",
+      "root_gpu_ms": "10.050",
+      "root_render_cpu_ms": "1.119",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "door",
+      "navigation_us": "0",
+      "metres": "58.97",
+      "nearest_mhz": "1845",
+      "nearby_signals": [
+        "not attributed"
+      ]
+    },
+    {
+      "frame": "9019",
+      "tick": "5125",
+      "wall_ms": "15.009",
+      "root_gpu_ms": "12.391",
+      "root_render_cpu_ms": "1.109",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "walk",
+      "navigation_us": "0",
+      "metres": "112.86",
+      "nearest_mhz": "1830",
+      "nearby_signals": [
+        "high root-viewport GPU time nearby"
+      ]
+    },
+    {
+      "frame": "11771",
+      "tick": "6710",
+      "wall_ms": "14.868",
+      "root_gpu_ms": "13.527",
+      "root_render_cpu_ms": "1.324",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "sprint",
+      "navigation_us": "0",
+      "metres": "164.10",
+      "nearest_mhz": "1830",
+      "nearby_signals": [
+        "high root-viewport GPU time nearby"
+      ]
+    },
+    {
+      "frame": "11729",
+      "tick": "6683",
+      "wall_ms": "14.791",
+      "root_gpu_ms": "13.593",
+      "root_render_cpu_ms": "1.162",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "sprint",
+      "navigation_us": "0",
+      "metres": "162.23",
+      "nearest_mhz": "1815",
+      "nearby_signals": [
+        "high root-viewport GPU time nearby"
+      ]
+    },
+    {
+      "frame": "4261",
+      "tick": "2530",
+      "wall_ms": "14.701",
+      "root_gpu_ms": "13.957",
+      "root_render_cpu_ms": "1.800",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "sprint",
+      "navigation_us": "0",
+      "metres": "56.78",
+      "nearest_mhz": "1785",
+      "nearby_signals": [
+        "high root-viewport GPU time nearby"
+      ]
+    },
+    {
+      "frame": "559",
+      "tick": "331",
+      "wall_ms": "14.689",
+      "root_gpu_ms": "13.110",
+      "root_render_cpu_ms": "2.273",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "door",
+      "navigation_us": "0",
+      "metres": "11.74",
+      "nearest_mhz": "1890",
+      "nearby_signals": [
+        "high root-viewport GPU time nearby"
+      ]
+    },
+    {
+      "frame": "1286",
+      "tick": "774",
+      "wall_ms": "14.523",
+      "root_gpu_ms": "13.376",
+      "root_render_cpu_ms": "1.073",
+      "pipeline_delta": 0,
+      "resource_delta": 0,
+      "action": "walk",
+      "navigation_us": "0",
+      "metres": "21.85",
+      "nearest_mhz": "1905",
+      "nearby_signals": [
+        "high root-viewport GPU time nearby"
+      ]
+    }
+  ],
+  "case": "N213-AD4CK-A",
+  "source_revision": "613c789e2583efccfc81ee08ffc330d034d559cf",
+  "camera_off_player_frames": 0,
+  "panel_layout_frames": {
+    "held_drawable": 11814,
+    "held_zero_size": 0,
+    "held_updates_disabled": 0,
+    "terminal_drawable": 1968,
+    "terminal_zero_size": 0,
+    "terminal_updates_disabled": 0
+  },
+  "same_adapter": {
+    "other_games_same_engine_pct": {
+      "max": 0.0,
+      "median": 0.0,
+      "seconds_above5": 0
+    },
+    "other_apps_same_engine_pct": {
+      "max": 3.05,
+      "median": 0.96,
+      "seconds_above5": 0
+    },
+    "other_games_other_adapter_pct": {
+      "max": 0.0,
+      "median": 0.0,
+      "seconds_above5": 0
+    },
+    "luid": [
+      "0x00000000_0x00012fe1"
+    ]
+  },
+  "thread_sample_median_ms_per_second": {
+    "main_ms": 265.62,
+    "render_threads_ms": 0.0,
+    "audio_threads_ms": 0.0,
+    "named_workers_ms": 0.0,
+    "other_ms": 812.5
+  }
+}

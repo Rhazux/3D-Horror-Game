@@ -1,0 +1,26 @@
+READY 11027 (1920.0, 1080.0) scale 1.0 preset 2
+SETTINGS native (1920.0, 1080.0) ratio 1.0 FOV 75.0 vsync false cap 0 MSAA 2 fog true SSR true SDFGI true
+CAMERA_START true /root/CaseGame/Player/@Node3D@12392/@Camera3D@12393
+BEGIN_UNIX 1797085610.16
+ROOM 1 West porch
+ROOM 118 Narthex
+ROOM 283 Main nave
+DOOR 1297 service_hall
+ROOM 1457 Porch
+DOOR 1701 Door_V_R
+ROOM 1854 Vestry
+DOOR 1978 Door_R_X
+ROOM 2128 Nave
+ROOM 3155 Vestry
+DOOR 3469 Door_R_S
+ROOM 3622 Choir room
+ROOM 4474 Vestry
+ROOM 4778 Nave
+ROOM 5405 Vestry
+ROOM 6163 Choir room
+ROOM 6574 Vestry
+ROOM 7638 Choir room
+LAYOUT_END [10661,0,0,2558,0,0]
+CAMERA_END 0 0
+FOUND ["uvod", "pohled", "trait_C", "alibi1", "trait_B", "alibi0", "svedek", "scene_photos", "desk_log", "neuplna", "soupis", "absent"]
+END 7800 rendered_count 13219 m 171.861229223607 events 0 collected 12 inspections 10 missed 0 J 16

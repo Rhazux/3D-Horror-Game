@@ -1,0 +1,36 @@
+--- a/servers/rendering/rendering_server_default.cpp
++++ b/servers/rendering/rendering_server_default.cpp
+@@ -29,6 +29,7 @@
+ /**************************************************************************/
+ 
+ #include "rendering_server_default.h"
++#include <cstdio>
+ 
+ #include "core/object/callable_mp.h"
+ #include "core/os/os.h"
+@@ -159,6 +160,25 @@
+ 			}
+ 		}
+ 
++		// Isolated QA build only. The marker is the original CPU timestamp of the
++		// same Vulkan query interval, not the later frame in which it was read.
++		if (print_gpu_profile && new_profile.size() > 1) {
++			double opaque = 0.0, local = 0.0, directional = 0.0, gi = 0.0, post = 0.0, canvas = 0.0;
++			for (int j = 0; j + 1 < new_profile.size(); ++j) {
++				const String &area = new_profile[j].name;
++				double ms = new_profile[j + 1].gpu_msec - new_profile[j].gpu_msec;
++				if (area == "Render Opaque Pass") opaque += ms;
++				else if (area == "Render OmniLight Shadows") local += ms;
++				else if (area.contains("Directional/SpotLight Shadows")) directional += ms;
++				else if (area.contains("GI")) gi += ms;
++				else if (area == "Process SSR" || area == "Tonemap" || area == "Glow" || area == "Render Fog" || area == "Process SSAO") post += ms;
++				else if (area == "Render CanvasItems") canvas += ms;
++			}
++			printf("SF_PASS %llu %llu %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f\n",
++					(unsigned long long)RSG::utilities->get_captured_timestamps_frame(),
++					(unsigned long long)base_cpu, new_profile[new_profile.size() - 1].gpu_msec,
++					new_profile[new_profile.size() - 1].cpu_msec, opaque, local, directional, gi, post, canvas);
++		}
+ 		frame_profile = new_profile;
+ 	}
+ 

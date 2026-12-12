@@ -1,0 +1,586 @@
+{
+  "v6-long-a": {
+    "samples": 0,
+    "reason": "OS counters started during the first reference block"
+  },
+  "v7-long-a": {
+    "samples": 216,
+    "sampled_seconds": 109.6,
+    "cpu_pct": {
+      "min": 6.426,
+      "median": 14.36,
+      "p95": 29.055,
+      "max": 65.412
+    },
+    "cpu_performance_pct": {
+      "min": 18.317,
+      "median": 114.62,
+      "p95": 118.405,
+      "max": 119.971
+    },
+    "processor_freq_mhz": {
+      "min": 2419.0,
+      "median": 2596.0,
+      "p95": 3001.0,
+      "max": 3001.0
+    },
+    "available_mb": {
+      "min": 2014.0,
+      "median": 2169.0,
+      "p95": 5156.0,
+      "max": 5168.0
+    },
+    "pages_in_sec": {
+      "min": 1452.498,
+      "median": 6451.8,
+      "p95": 6895.887,
+      "max": 15465.022
+    },
+    "commit_pct": {
+      "min": 58.019,
+      "median": 67.65,
+      "p95": 67.913,
+      "max": 68.126
+    },
+    "disk_read_mib_sec": {
+      "min": 5.666,
+      "median": 25.18,
+      "p95": 26.937,
+      "max": 60.395
+    },
+    "disk_queue": {
+      "min": 4.0,
+      "median": 6.0,
+      "p95": 6.0,
+      "max": 11.0
+    },
+    "queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 1.0,
+      "max": 6.0
+    }
+  },
+  "final-hospital-a": {
+    "samples": 256,
+    "sampled_seconds": 129.6,
+    "cpu_pct": {
+      "min": 4.692,
+      "median": 11.92,
+      "p95": 20.135,
+      "max": 31.995
+    },
+    "cpu_performance_pct": {
+      "min": 106.878,
+      "median": 115.31,
+      "p95": 118.067,
+      "max": 120.559
+    },
+    "processor_freq_mhz": {
+      "min": 2419.0,
+      "median": 2545.0,
+      "p95": 2975.0,
+      "max": 3001.0
+    },
+    "available_mb": {
+      "min": 4975.0,
+      "median": 5062.5,
+      "p95": 5264.0,
+      "max": 5294.0
+    },
+    "pages_in_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 949.465,
+      "max": 31373.716
+    },
+    "commit_pct": {
+      "min": 56.164,
+      "median": 57.32,
+      "p95": 57.466,
+      "max": 57.65
+    },
+    "disk_read_mib_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 3.705,
+      "max": 124.48
+    },
+    "disk_queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 9.0
+    },
+    "queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 4.0
+    }
+  },
+  "final-cinema": {
+    "samples": 259,
+    "sampled_seconds": 131.1,
+    "cpu_pct": {
+      "min": 4.293,
+      "median": 11.71,
+      "p95": 20.229,
+      "max": 29.374
+    },
+    "cpu_performance_pct": {
+      "min": 100.002,
+      "median": 113.87,
+      "p95": 117.362,
+      "max": 118.404
+    },
+    "processor_freq_mhz": {
+      "min": 2419.0,
+      "median": 2545.0,
+      "p95": 2950.0,
+      "max": 3001.0
+    },
+    "available_mb": {
+      "min": 4823.0,
+      "median": 4974.0,
+      "p95": 5031.0,
+      "max": 5053.0
+    },
+    "pages_in_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 3030.792,
+      "max": 25959.111
+    },
+    "commit_pct": {
+      "min": 55.329,
+      "median": 55.52,
+      "p95": 55.701,
+      "max": 55.976
+    },
+    "disk_read_mib_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 11.831,
+      "max": 101.373
+    },
+    "disk_queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 2.0
+    },
+    "queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 1.0
+    }
+  },
+  "final-post": {
+    "samples": 255,
+    "sampled_seconds": 129.2,
+    "cpu_pct": {
+      "min": 4.026,
+      "median": 14.48,
+      "p95": 24.719,
+      "max": 37.121
+    },
+    "cpu_performance_pct": {
+      "min": 97.166,
+      "median": 110.89,
+      "p95": 116.295,
+      "max": 117.791
+    },
+    "processor_freq_mhz": {
+      "min": 2419.0,
+      "median": 2571.0,
+      "p95": 2975.0,
+      "max": 3001.0
+    },
+    "available_mb": {
+      "min": 4731.0,
+      "median": 4830.0,
+      "p95": 4880.0,
+      "max": 4950.0
+    },
+    "pages_in_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 14459.869,
+      "max": 67193.624
+    },
+    "commit_pct": {
+      "min": 55.417,
+      "median": 55.78,
+      "p95": 55.985,
+      "max": 56.201
+    },
+    "disk_read_mib_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 56.466,
+      "max": 262.466
+    },
+    "disk_queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 2.0
+    },
+    "queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 3.0
+    }
+  },
+  "final-chapel": {
+    "samples": 256,
+    "sampled_seconds": 129.6,
+    "cpu_pct": {
+      "min": 4.773,
+      "median": 12.3,
+      "p95": 20.915,
+      "max": 24.758
+    },
+    "cpu_performance_pct": {
+      "min": 100.205,
+      "median": 111.96,
+      "p95": 115.929,
+      "max": 117.964
+    },
+    "processor_freq_mhz": {
+      "min": 2419.0,
+      "median": 2545.0,
+      "p95": 2925.0,
+      "max": 3001.0
+    },
+    "available_mb": {
+      "min": 4780.0,
+      "median": 4983.0,
+      "p95": 5082.0,
+      "max": 5116.0
+    },
+    "pages_in_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 231.146,
+      "max": 20489.354
+    },
+    "commit_pct": {
+      "min": 55.843,
+      "median": 56.13,
+      "p95": 56.477,
+      "max": 56.709
+    },
+    "disk_read_mib_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.786,
+      "max": 84.829
+    },
+    "disk_queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 2.0
+    },
+    "queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 6.0
+    }
+  },
+  "final-hospital-b": {
+    "samples": 255,
+    "sampled_seconds": 129.3,
+    "cpu_pct": {
+      "min": 2.649,
+      "median": 12.39,
+      "p95": 20.19,
+      "max": 26.878
+    },
+    "cpu_performance_pct": {
+      "min": 105.129,
+      "median": 113.09,
+      "p95": 116.334,
+      "max": 118.211
+    },
+    "processor_freq_mhz": {
+      "min": 2419.0,
+      "median": 2545.0,
+      "p95": 3001.0,
+      "max": 3001.0
+    },
+    "available_mb": {
+      "min": 4493.0,
+      "median": 4576.0,
+      "p95": 4665.0,
+      "max": 4686.0
+    },
+    "pages_in_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 166.664,
+      "max": 8035.95
+    },
+    "commit_pct": {
+      "min": 57.481,
+      "median": 58.49,
+      "p95": 58.748,
+      "max": 58.854
+    },
+    "disk_read_mib_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.506,
+      "max": 31.296
+    },
+    "disk_queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 5.0
+    },
+    "queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 1.0
+    }
+  },
+  "v7-long-b": {
+    "samples": 256,
+    "sampled_seconds": 129.7,
+    "cpu_pct": {
+      "min": 3.765,
+      "median": 13.01,
+      "p95": 22.995,
+      "max": 29.122
+    },
+    "cpu_performance_pct": {
+      "min": 96.601,
+      "median": 112.83,
+      "p95": 116.007,
+      "max": 117.563
+    },
+    "processor_freq_mhz": {
+      "min": 2419.0,
+      "median": 2571.0,
+      "p95": 2975.0,
+      "max": 3001.0
+    },
+    "available_mb": {
+      "min": 4413.0,
+      "median": 4542.0,
+      "p95": 4668.0,
+      "max": 4687.0
+    },
+    "pages_in_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 515.877,
+      "max": 3262.576
+    },
+    "commit_pct": {
+      "min": 58.005,
+      "median": 58.48,
+      "p95": 58.849,
+      "max": 58.912
+    },
+    "disk_read_mib_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 1.065,
+      "max": 12.626
+    },
+    "disk_queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 4.0
+    },
+    "queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 1.0
+    }
+  },
+  "v6-long-b": {
+    "samples": 256,
+    "sampled_seconds": 129.7,
+    "cpu_pct": {
+      "min": 4.456,
+      "median": 11.45,
+      "p95": 19.148,
+      "max": 26.666
+    },
+    "cpu_performance_pct": {
+      "min": 101.572,
+      "median": 113.55,
+      "p95": 116.469,
+      "max": 118.311
+    },
+    "processor_freq_mhz": {
+      "min": 2419.0,
+      "median": 2571.0,
+      "p95": 2975.0,
+      "max": 3001.0
+    },
+    "available_mb": {
+      "min": 4601.0,
+      "median": 4674.0,
+      "p95": 4742.0,
+      "max": 4758.0
+    },
+    "pages_in_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 94.472,
+      "max": 2168.212
+    },
+    "commit_pct": {
+      "min": 57.955,
+      "median": 58.18,
+      "p95": 58.302,
+      "max": 58.44
+    },
+    "disk_read_mib_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.253,
+      "max": 8.47
+    },
+    "disk_queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 9.0
+    },
+    "queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 2.0
+    }
+  },
+  "stock15-long": {
+    "samples": 255,
+    "sampled_seconds": 129.2,
+    "cpu_pct": {
+      "min": 4.375,
+      "median": 11.47,
+      "p95": 18.22,
+      "max": 26.141
+    },
+    "cpu_performance_pct": {
+      "min": 106.367,
+      "median": 113.35,
+      "p95": 116.411,
+      "max": 117.568
+    },
+    "processor_freq_mhz": {
+      "min": 2419.0,
+      "median": 2545.0,
+      "p95": 2975.0,
+      "max": 3001.0
+    },
+    "available_mb": {
+      "min": 4704.0,
+      "median": 4822.0,
+      "p95": 4859.0,
+      "max": 4865.0
+    },
+    "pages_in_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 35.321,
+      "max": 1076.281
+    },
+    "commit_pct": {
+      "min": 56.856,
+      "median": 57.66,
+      "p95": 57.768,
+      "max": 58.056
+    },
+    "disk_read_mib_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.138,
+      "max": 1.477
+    },
+    "disk_queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 1.0
+    },
+    "queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 2.0
+    }
+  },
+  "v6-long-c": {
+    "samples": 256,
+    "sampled_seconds": 129.7,
+    "cpu_pct": {
+      "min": 3.618,
+      "median": 11.16,
+      "p95": 19.569,
+      "max": 38.275
+    },
+    "cpu_performance_pct": {
+      "min": 99.043,
+      "median": 113.42,
+      "p95": 116.781,
+      "max": 119.542
+    },
+    "processor_freq_mhz": {
+      "min": 2419.0,
+      "median": 2545.0,
+      "p95": 2975.0,
+      "max": 3001.0
+    },
+    "available_mb": {
+      "min": 4617.0,
+      "median": 4678.0,
+      "p95": 4753.0,
+      "max": 4771.0
+    },
+    "pages_in_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 125.486,
+      "max": 3244.943
+    },
+    "commit_pct": {
+      "min": 57.725,
+      "median": 58.01,
+      "p95": 58.122,
+      "max": 58.217
+    },
+    "disk_read_mib_sec": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.452,
+      "max": 12.676
+    },
+    "disk_queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 3.0
+    },
+    "queue": {
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 1.0
+    }
+  }
+}

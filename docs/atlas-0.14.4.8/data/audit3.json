@@ -1,0 +1,496 @@
+{
+  "lighting": [
+    {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "node": "@DirectionalLight3D@838",
+      "range": 0.0,
+      "shadows": true,
+      "source_size": 0.0,
+      "type": "DirectionalLight3D"
+    },
+    {
+      "location": [
+        12.375,
+        3.0,
+        55.0
+      ],
+      "node": "@OmniLight3D@1783",
+      "range": 7.5,
+      "shadows": true,
+      "source_size": 0.349999994039536,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        4.47499990463257,
+        3.0,
+        60.5
+      ],
+      "node": "@OmniLight3D@3022",
+      "range": 7.5,
+      "shadows": false,
+      "source_size": 0.349999994039536,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        11.875,
+        3.0,
+        60.5
+      ],
+      "node": "@OmniLight3D@3492",
+      "range": 7.5,
+      "shadows": false,
+      "source_size": 0.349999994039536,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        14.8950004577637,
+        2.46000003814697,
+        33.3699989318848
+      ],
+      "node": "@OmniLight3D@4472",
+      "range": 7.5,
+      "shadows": true,
+      "source_size": 0.349999994039536,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        6.77500009536743,
+        2.82999992370605,
+        36.0
+      ],
+      "node": "@OmniLight3D@4911",
+      "range": 7.0,
+      "shadows": true,
+      "source_size": 0.0,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        6.77500009536743,
+        2.82999992370605,
+        42.8499984741211
+      ],
+      "node": "@OmniLight3D@4912",
+      "range": 7.0,
+      "shadows": true,
+      "source_size": 0.0,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        17.9949989318848,
+        2.77999997138977,
+        39.4500007629395
+      ],
+      "node": "@OmniLight3D@4913",
+      "range": 4.19999980926514,
+      "shadows": false,
+      "source_size": 0.0,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        9.65500068664551,
+        1.35000002384186,
+        36.4000015258789
+      ],
+      "node": "@OmniLight3D@4914",
+      "range": 2.40000009536743,
+      "shadows": false,
+      "source_size": 0.0,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        10.2749996185303,
+        2.54999995231628,
+        28.875
+      ],
+      "node": "@OmniLight3D@6777",
+      "range": 7.5,
+      "shadows": false,
+      "source_size": 0.349999994039536,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        12.375,
+        2.38000011444092,
+        28.875
+      ],
+      "node": "@OmniLight3D@6781",
+      "range": 3.40000009536743,
+      "shadows": false,
+      "source_size": 0.0,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        10.2749996185303,
+        2.54999995231628,
+        20.625
+      ],
+      "node": "@OmniLight3D@6782",
+      "range": 7.5,
+      "shadows": true,
+      "source_size": 0.349999994039536,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        14.4750003814697,
+        2.54999995231628,
+        20.625
+      ],
+      "node": "@OmniLight3D@6784",
+      "range": 7.5,
+      "shadows": false,
+      "source_size": 0.349999994039536,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        2.02500009536743,
+        2.54999995231628,
+        20.625
+      ],
+      "node": "@OmniLight3D@6786",
+      "range": 7.5,
+      "shadows": false,
+      "source_size": 0.349999994039536,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        10.2749996185303,
+        2.54999995231628,
+        12.375
+      ],
+      "node": "@OmniLight3D@6790",
+      "range": 7.5,
+      "shadows": false,
+      "source_size": 0.349999994039536,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        18.5249996185303,
+        2.54999995231628,
+        12.375
+      ],
+      "node": "@OmniLight3D@6797",
+      "range": 7.5,
+      "shadows": true,
+      "source_size": 0.349999994039536,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        22.7250003814697,
+        2.54999995231628,
+        12.375
+      ],
+      "node": "@OmniLight3D@6799",
+      "range": 7.5,
+      "shadows": false,
+      "source_size": 0.349999994039536,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        2.02500009536743,
+        2.54999995231628,
+        12.375
+      ],
+      "node": "@OmniLight3D@6801",
+      "range": 7.5,
+      "shadows": false,
+      "source_size": 0.349999994039536,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        10.2749996185303,
+        2.54999995231628,
+        4.125
+      ],
+      "node": "@OmniLight3D@6805",
+      "range": 7.5,
+      "shadows": false,
+      "source_size": 0.349999994039536,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        18.5249996185303,
+        2.54999995231628,
+        20.625
+      ],
+      "node": "@OmniLight3D@6809",
+      "range": 7.5,
+      "shadows": false,
+      "source_size": 0.349999994039536,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        18.6450004577637,
+        2.14000010490417,
+        17.2199993133545
+      ],
+      "node": "@OmniLight3D@7014",
+      "range": 3.0,
+      "shadows": false,
+      "source_size": 0.0,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        8.78999996185303,
+        0.870500028133392,
+        18.939998626709
+      ],
+      "node": "@OmniLight3D@7176",
+      "range": 0.5,
+      "shadows": false,
+      "source_size": 0.0,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        10.6900005340576,
+        0.870500028133392,
+        15.960000038147
+      ],
+      "node": "@OmniLight3D@7181",
+      "range": 0.5,
+      "shadows": false,
+      "source_size": 0.0,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        12.375,
+        2.38000011444092,
+        25.0200004577637
+      ],
+      "node": "@OmniLight3D@12201",
+      "range": 3.40000009536743,
+      "shadows": false,
+      "source_size": 0.0,
+      "type": "OmniLight3D"
+    },
+    {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "node": "@DirectionalLight3D@12425",
+      "range": 0.0,
+      "shadows": true,
+      "source_size": 0.0,
+      "type": "DirectionalLight3D"
+    },
+    {
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "node": "@DirectionalLight3D@12426",
+      "range": 0.0,
+      "shadows": false,
+      "source_size": 0.0,
+      "type": "DirectionalLight3D"
+    },
+    {
+      "location": [
+        13.062126159668,
+        1.64804124832153,
+        61.7202835083008
+      ],
+      "node": "@SpotLight3D@12414",
+      "range": 20.0,
+      "shadows": true,
+      "source_size": 0.0399999991059303,
+      "type": "SpotLight3D"
+    }
+  ],
+  "occluders": 16,
+  "materials": {
+    "ShaderMaterial": {
+      "groups": 29,
+      "triangles": 430726,
+      "widest": 33.1959991455078
+    },
+    "StandardMaterial3D": {
+      "groups": 17,
+      "triangles": 2464,
+      "widest": 40.2399978637695
+    },
+    "concrete_albedo.png": {
+      "groups": 9,
+      "triangles": 4440,
+      "widest": 52.375
+    },
+    "metal_cream_albedo.png": {
+      "groups": 10,
+      "triangles": 7720,
+      "widest": 26.8499984741211
+    },
+    "metal_green_albedo.png": {
+      "groups": 7,
+      "triangles": 8636,
+      "widest": 7.58249282836914
+    },
+    "metal_white_albedo.png": {
+      "groups": 27,
+      "triangles": 25192,
+      "widest": 12.1879997253418
+    },
+    "monastery_stone_floor_color.jpg": {
+      "groups": 18,
+      "triangles": 1084,
+      "widest": 19.5
+    },
+    "oak_wood_planks_color.jpg": {
+      "groups": 74,
+      "triangles": 57988,
+      "widest": 24.9059982299805
+    },
+    "plaster_stone_wall_02_color.jpg": {
+      "groups": 24,
+      "triangles": 3300,
+      "widest": 26.4700012207031
+    },
+    "plastered_wall_02_color.jpg": {
+      "groups": 5,
+      "triangles": 600,
+      "widest": 19.1999969482422
+    },
+    "quatrefoil_jacquard_fabric_color.jpg": {
+      "groups": 16,
+      "triangles": 21920,
+      "widest": 7.25572395324707
+    },
+    "rusty_painted_metal_color.jpg": {
+      "groups": 10,
+      "triangles": 1308,
+      "widest": 5.75300121307373
+    },
+    "sheet_albedo.png": {
+      "groups": 32,
+      "triangles": 23106,
+      "widest": 8.02000045776367
+    },
+    "wood_albedo.png": {
+      "groups": 18,
+      "triangles": 6408,
+      "widest": 12.4000005722046
+    }
+  },
+  "depth_triangles": 574632,
+  "depth_duplicates_within_draw": 32,
+  "repeated_vertex_faces": 18946,
+  "top_source_models": [
+    {
+      "model": "door_leaf",
+      "instances": 13,
+      "triangles_per_asset": 3924,
+      "source_triangles": 51012
+    },
+    {
+      "model": "wall_vent",
+      "instances": 19,
+      "triangles_per_asset": 2252,
+      "source_triangles": 42788
+    },
+    {
+      "model": "shelf_binders",
+      "instances": 3,
+      "triangles_per_asset": 13540,
+      "source_triangles": 40620
+    },
+    {
+      "model": "records_shelf",
+      "instances": 3,
+      "triangles_per_asset": 13448,
+      "source_triangles": 40344
+    },
+    {
+      "model": "chair",
+      "instances": 17,
+      "triangles_per_asset": 1976,
+      "source_triangles": 33592
+    },
+    {
+      "model": "broken_glass",
+      "instances": 13,
+      "triangles_per_asset": 1944,
+      "source_triangles": 25272
+    },
+    {
+      "model": "ceiling_light",
+      "instances": 23,
+      "triangles_per_asset": 1080,
+      "source_triangles": 24840
+    },
+    {
+      "model": "workbench",
+      "instances": 1,
+      "triangles_per_asset": 23140,
+      "source_triangles": 23140
+    },
+    {
+      "model": "cork_board",
+      "instances": 9,
+      "triangles_per_asset": 2184,
+      "source_triangles": 19656
+    },
+    {
+      "model": "wall_clock",
+      "instances": 8,
+      "triangles_per_asset": 2284,
+      "source_triangles": 18272
+    },
+    {
+      "model": "janitor_shelf_note",
+      "instances": 1,
+      "triangles_per_asset": 16944,
+      "source_triangles": 16944
+    },
+    {
+      "model": "plant_dead",
+      "instances": 4,
+      "triangles_per_asset": 3520,
+      "source_triangles": 14080
+    },
+    {
+      "model": "radiator",
+      "instances": 6,
+      "triangles_per_asset": 2292,
+      "source_triangles": 13752
+    },
+    {
+      "model": "sideboard",
+      "instances": 8,
+      "triangles_per_asset": 1568,
+      "source_triangles": 12544
+    },
+    {
+      "model": "desk",
+      "instances": 11,
+      "triangles_per_asset": 1080,
+      "source_triangles": 11880
+    }
+  ]
+}

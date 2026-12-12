@@ -1,0 +1,23 @@
+{
+  "baseline_repeat": {
+    "counter-before": 0.988847,
+    "counter-flash": 0.993577,
+    "counter-after": 0.988826,
+    "door-closed": 0.995559,
+    "door-open": 0.995188,
+    "pan": 0.990746,
+    "door": 0.994064
+  },
+  "baseline_candidate": {
+    "counter-before": 0.993585,
+    "counter-flash": 0.996365,
+    "counter-after": 0.993549,
+    "door-closed": 0.997418,
+    "door-open": 0.99701,
+    "pan": 0.991773,
+    "door": 0.995118
+  },
+  "video_sequence_frames": 40,
+  "width": 1920,
+  "height": 1080
+}

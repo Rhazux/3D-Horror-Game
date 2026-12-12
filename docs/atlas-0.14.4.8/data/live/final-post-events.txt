@@ -1,0 +1,38 @@
+READY 11313 (1920.0, 1080.0) scale 1.0 preset 2
+SETTINGS native (1920.0, 1080.0) ratio 1.0 FOV 75.0 vsync false cap 0 MSAA 2 fog true SSR true SDFGI true
+BEGIN_UNIX 1797077524.945
+ROOM 1 Street entrance
+DOOR 90 wing_0_5
+ROOM 242 Parcel acceptance
+ROOM 540 Public sorting floor
+INSPECT N313-AD885-A alibi1 2
+DOOR 1304 service_hall
+ROOM 1455 Staff entrance
+DOOR 1707 Door_V_R
+ROOM 1857 Goods reception
+DOOR 2067 Door_R_O
+ROOM 2221 Sorting hall
+DOOR 2394 Door_O_T
+ROOM 2539 Tool store
+DOOR 2824 Door_T_X
+ROOM 2990 Loading bay
+INSPECT N313-AD885-A pouzdro 3
+INSPECT N313-AD885-A trait_D 4
+ROOM 3829 Tool store
+ROOM 4088 Sorting hall
+ROOM 4338 Goods reception
+ROOM 4590 Staff entrance
+INSPECT N313-AD885-A ambient_B 5
+ROOM 5573 Goods reception
+ROOM 5786 Sorting hall
+ROOM 5804 Goods reception
+ROOM 5826 Sorting hall
+ROOM 6034 Tool store
+ROOM 6336 Loading bay
+INSPECT N313-AD885-A predmet 6
+INSPECT N313-AD885-A ohledani 7
+ROOM 7193 Tool store
+ROOM 7503 Sorting hall
+INSPECT N313-AD885-A key 7
+FOUND ["uvod", "alibi1", "pouzdro", "trait_D", "ambient_B", "predmet", "ohledani"]
+END 7800 rendered_count 14739 m 194.371530112261 events 0 collected 7 inspections 6 missed 0 J 8

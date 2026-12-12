@@ -1,0 +1,164 @@
+{
+  "15b": {
+    "inputs": "real E at a generated hospital print, real filing, then laboratory",
+    "evidence": {
+      "id": "pouzdro",
+      "kind": "print",
+      "room": "X",
+      "title": "Key case \u00b7 Room 104",
+      "world_position": [
+        0.482355713844299,
+        0.760500013828278,
+        3.25
+      ]
+    },
+    "case": "CASE print N113-AAFRD-A",
+    "acquired": "TAKEN print true 1",
+    "runtime": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "pck": "ebfe2cd11113efb56053b1e35101bd9cef67c72651350b75e8d709f42de0c1a6",
+    "compositions": [
+      {
+        "confirmed_samples": 0,
+        "found": 1,
+        "label": "tool-at-evidence",
+        "opaque_samples": 2739,
+        "panel": [
+          0.0,
+          0.0
+        ],
+        "panel_visible": true,
+        "room": "Room 104",
+        "root": [
+          1600,
+          900
+        ],
+        "texture": [
+          708,
+          850
+        ]
+      },
+      {
+        "confirmed_samples": 64411,
+        "found": 2,
+        "label": "journal-at-evidence",
+        "opaque_samples": 124536,
+        "panel": [
+          0.0,
+          0.0
+        ],
+        "panel_visible": true,
+        "room": "Room 104",
+        "root": [
+          1600,
+          900
+        ],
+        "texture": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "confirmed_samples": 56850,
+        "found": 2,
+        "label": "laboratory-at-evidence",
+        "opaque_samples": 124536,
+        "panel": [
+          0.0,
+          0.0
+        ],
+        "panel_visible": true,
+        "room": "Room 104",
+        "root": [
+          1600,
+          900
+        ],
+        "texture": [
+          1920,
+          1080
+        ]
+      }
+    ],
+    "motion_frames": 89
+  },
+  "15d": {
+    "inputs": "real E at a generated hospital print, real filing, then laboratory",
+    "evidence": {
+      "id": "pouzdro",
+      "kind": "print",
+      "room": "X",
+      "title": "Key case \u00b7 Room 104",
+      "world_position": [
+        0.482355713844299,
+        0.760500013828278,
+        3.25
+      ]
+    },
+    "case": "CASE print N113-AAFRD-A",
+    "acquired": "TAKEN print true 1",
+    "runtime": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "pck": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+    "compositions": [
+      {
+        "confirmed_samples": 1620,
+        "found": 1,
+        "label": "tool-at-evidence",
+        "opaque_samples": 2739,
+        "panel": [
+          708.0,
+          850.0
+        ],
+        "panel_visible": true,
+        "room": "Room 104",
+        "root": [
+          1600,
+          900
+        ],
+        "texture": [
+          708,
+          850
+        ]
+      },
+      {
+        "confirmed_samples": 64412,
+        "found": 2,
+        "label": "journal-at-evidence",
+        "opaque_samples": 124536,
+        "panel": [
+          1920.0,
+          1080.0
+        ],
+        "panel_visible": true,
+        "room": "Room 104",
+        "root": [
+          1600,
+          900
+        ],
+        "texture": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "confirmed_samples": 56851,
+        "found": 2,
+        "label": "laboratory-at-evidence",
+        "opaque_samples": 124536,
+        "panel": [
+          1920.0,
+          1080.0
+        ],
+        "panel_visible": true,
+        "room": "Room 104",
+        "root": [
+          1600,
+          900
+        ],
+        "texture": [
+          1920,
+          1080
+        ]
+      }
+    ],
+    "motion_frames": 89
+  }
+}

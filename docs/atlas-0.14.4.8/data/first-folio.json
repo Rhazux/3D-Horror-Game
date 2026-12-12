@@ -1,0 +1,142 @@
+{
+  "folio-pair0-control": {
+    "before_card": {
+      "frames": 15,
+      "max_ms": 20074.387,
+      "p99_ms": 20074.387,
+      "median_ms": 56.582,
+      "new_pipelines": 18
+    },
+    "paper": {
+      "frames": 12,
+      "max_ms": 20074.387,
+      "p99_ms": 20074.387,
+      "median_ms": 56.296,
+      "new_pipelines": 0
+    },
+    "card": {
+      "frames": 11,
+      "max_ms": 566.246,
+      "p99_ms": 566.246,
+      "median_ms": 27.957,
+      "new_pipelines": 0
+    },
+    "entire": {
+      "frames": 26,
+      "max_ms": 20074.387,
+      "p99_ms": 20074.387,
+      "median_ms": 50.595,
+      "new_pipelines": 23
+    },
+    "initial_card_state": "WARM STATE 38236578 original print recorded print findings 1 cached [\"torch\", \"print\"]",
+    "true_record_after": "PAPER VERIFIED Porter\u2019s book \u00b7 clock setting profile print ready_us 38236578",
+    "case": "N113-AAA8T-A",
+    "pack_sha256": "3ac7626ca41bb84c5b9e8d09196213ea90f79173863ac67f30f6744ea6481f79",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53"
+  },
+  "folio-pair1-warm": {
+    "before_card": {
+      "frames": 15,
+      "max_ms": 181.285,
+      "p99_ms": 181.285,
+      "median_ms": 50.648,
+      "new_pipelines": 0
+    },
+    "paper": {
+      "frames": 12,
+      "max_ms": 181.285,
+      "p99_ms": 181.285,
+      "median_ms": 49.853,
+      "new_pipelines": 0
+    },
+    "card": {
+      "frames": 13,
+      "max_ms": 482.756,
+      "p99_ms": 482.756,
+      "median_ms": 24.831,
+      "new_pipelines": 0
+    },
+    "entire": {
+      "frames": 28,
+      "max_ms": 482.756,
+      "p99_ms": 482.756,
+      "median_ms": 48.061,
+      "new_pipelines": 5
+    },
+    "initial_card_state": "WARM STATE 68737544 original print recorded print findings 1 cached [\"torch\", \"folio\", \"print\"]",
+    "true_record_after": "PAPER VERIFIED Porter\u2019s book \u00b7 clock setting profile print ready_us 68737544",
+    "case": "N113-AAA8T-A",
+    "pack_sha256": "ed593879919323a219411110120fb0721c20f1a301bc335595958d912732164a",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53"
+  },
+  "folio-pair2-warm": {
+    "before_card": {
+      "frames": 15,
+      "max_ms": 165.004,
+      "p99_ms": 165.004,
+      "median_ms": 46.944,
+      "new_pipelines": 0
+    },
+    "paper": {
+      "frames": 12,
+      "max_ms": 165.004,
+      "p99_ms": 165.004,
+      "median_ms": 46.375,
+      "new_pipelines": 0
+    },
+    "card": {
+      "frames": 13,
+      "max_ms": 521.855,
+      "p99_ms": 521.855,
+      "median_ms": 26.022,
+      "new_pipelines": 0
+    },
+    "entire": {
+      "frames": 28,
+      "max_ms": 521.855,
+      "p99_ms": 521.855,
+      "median_ms": 44.088,
+      "new_pipelines": 5
+    },
+    "initial_card_state": "WARM STATE 68354639 original print recorded print findings 1 cached [\"torch\", \"folio\", \"print\"]",
+    "true_record_after": "PAPER VERIFIED Porter\u2019s book \u00b7 clock setting profile print ready_us 68354639",
+    "case": "N113-AAA8T-A",
+    "pack_sha256": "ed593879919323a219411110120fb0721c20f1a301bc335595958d912732164a",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53"
+  },
+  "folio-pair3-control": {
+    "before_card": {
+      "frames": 15,
+      "max_ms": 2119.118,
+      "p99_ms": 2119.118,
+      "median_ms": 53.315,
+      "new_pipelines": 18
+    },
+    "paper": {
+      "frames": 12,
+      "max_ms": 2119.118,
+      "p99_ms": 2119.118,
+      "median_ms": 53.456,
+      "new_pipelines": 0
+    },
+    "card": {
+      "frames": 12,
+      "max_ms": 601.253,
+      "p99_ms": 601.253,
+      "median_ms": 28.486,
+      "new_pipelines": 0
+    },
+    "entire": {
+      "frames": 27,
+      "max_ms": 2119.118,
+      "p99_ms": 2119.118,
+      "median_ms": 49.059,
+      "new_pipelines": 23
+    },
+    "initial_card_state": "WARM STATE 66770498 original print recorded print findings 1 cached [\"torch\", \"print\"]",
+    "true_record_after": "PAPER VERIFIED Porter\u2019s book \u00b7 clock setting profile print ready_us 66770498",
+    "case": "N113-AAA8T-A",
+    "pack_sha256": "3ac7626ca41bb84c5b9e8d09196213ea90f79173863ac67f30f6744ea6481f79",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53"
+  }
+}

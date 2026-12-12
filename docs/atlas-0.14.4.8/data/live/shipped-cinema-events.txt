@@ -1,0 +1,32 @@
+READY 11370 (1920.0, 1080.0) scale 1.0 preset 2
+SETTINGS native (1920.0, 1080.0) ratio 1.0 FOV 75.0 vsync false cap 0 MSAA 2 fog true SSR true SDFGI true
+CAMERA_START true /root/CaseGame/Player/@Node3D@10600/@Camera3D@10601
+BEGIN_UNIX 1797079464.951
+ROOM 1 Ticket lobby
+ROOM 101 Foyer
+DOOR 329 wing_-1_0
+ROOM 481 Main auditorium
+DOOR 1629 service_hall
+ROOM 1779 Staff entrance
+DOOR 2031 Door_V_R
+ROOM 2188 Box office
+DOOR 2554 Door_R_O
+ROOM 2699 Manager’s office
+DOOR 3272 Door_O_S
+ROOM 3477 Projection booth
+DOOR 3662 Door_S_L
+ROOM 3826 Rewind room
+DOOR 4080 Door_L_X
+ROOM 4225 Auditorium
+ROOM 5081 Rewind room
+ROOM 5419 Projection booth
+ROOM 5987 Manager’s office
+ROOM 6194 Box office
+ROOM 6340 Manager’s office
+ROOM 6534 Projection booth
+ROOM 6682 Rewind room
+ROOM 6936 Auditorium
+ROOM 7667 Rewind room
+CAMERA_END 0 0
+FOUND ["uvod", "alibi0", "karty_otisk1", "trait_E", "pouzdro", "absent", "neuplna", "predmet"]
+END 7800 rendered_count 13904 m 191.107164728848 events 0 collected 8 inspections 7 missed 0 J 10

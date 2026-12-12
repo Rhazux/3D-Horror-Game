@@ -1,0 +1,248 @@
+{
+  "final-chapel": {
+    "samples": 129,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 126,
+      "clocks_event_reasons.sw_thermal_slowdown": 3,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {
+      "P0": 125,
+      "P3": 4
+    }
+  },
+  "final-cinema": {
+    "samples": 16,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 16,
+      "clocks_event_reasons.sw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {
+      "P0": 13,
+      "P3": 3
+    }
+  },
+  "final-hospital-a": {
+    "samples": 0,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 0,
+      "clocks_event_reasons.sw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {}
+  },
+  "final-hospital-b": {
+    "samples": 129,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 128,
+      "clocks_event_reasons.sw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {
+      "P0": 110,
+      "P3": 19
+    }
+  },
+  "final-post": {
+    "samples": 129,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 128,
+      "clocks_event_reasons.sw_thermal_slowdown": 1,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {
+      "P0": 108,
+      "P3": 21
+    }
+  },
+  "shipped-chapel": {
+    "samples": 129,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 129,
+      "clocks_event_reasons.sw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {
+      "P0": 121,
+      "P3": 8
+    }
+  },
+  "shipped-cinema": {
+    "samples": 131,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 129,
+      "clocks_event_reasons.sw_thermal_slowdown": 2,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {
+      "P0": 123,
+      "P3": 8
+    }
+  },
+  "shipped-hospital-a": {
+    "samples": 129,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 127,
+      "clocks_event_reasons.sw_thermal_slowdown": 1,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {
+      "P0": 111,
+      "P3": 18
+    }
+  },
+  "shipped-hospital-b": {
+    "samples": 129,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 128,
+      "clocks_event_reasons.sw_thermal_slowdown": 1,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {
+      "P0": 112,
+      "P3": 17
+    }
+  },
+  "shipped-post": {
+    "samples": 128,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 124,
+      "clocks_event_reasons.sw_thermal_slowdown": 2,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {
+      "P0": 106,
+      "P3": 22
+    }
+  },
+  "stock15-long": {
+    "samples": 129,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 128,
+      "clocks_event_reasons.sw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {
+      "P0": 107,
+      "P3": 22
+    }
+  },
+  "stock15b-long": {
+    "samples": 129,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 128,
+      "clocks_event_reasons.sw_thermal_slowdown": 1,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {
+      "P0": 108,
+      "P3": 21
+    }
+  },
+  "v6-long-a": {
+    "samples": 0,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 0,
+      "clocks_event_reasons.sw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {}
+  },
+  "v6-long-b": {
+    "samples": 129,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 128,
+      "clocks_event_reasons.sw_thermal_slowdown": 1,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {
+      "P0": 108,
+      "P3": 21
+    }
+  },
+  "v6-long-c": {
+    "samples": 130,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 129,
+      "clocks_event_reasons.sw_thermal_slowdown": 1,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {
+      "P0": 115,
+      "P3": 15
+    }
+  },
+  "v7-long-a": {
+    "samples": 0,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 0,
+      "clocks_event_reasons.sw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {}
+  },
+  "v7-long-b": {
+    "samples": 129,
+    "active_observations": {
+      "clocks_event_reasons.gpu_idle": 0,
+      "clocks_event_reasons.sw_power_cap": 127,
+      "clocks_event_reasons.sw_thermal_slowdown": 2,
+      "clocks_event_reasons.hw_slowdown": 0,
+      "clocks_event_reasons.hw_thermal_slowdown": 0,
+      "clocks_event_reasons.hw_power_brake_slowdown": 0
+    },
+    "pstate_samples": {
+      "P0": 113,
+      "P3": 16
+    }
+  }
+}

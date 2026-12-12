@@ -1,0 +1,38 @@
+{
+  "corridor source": {
+    "gpu_ms": 12.082,
+    "cpu_render_ms": 2.439,
+    "triangles": 2317238.0,
+    "draws": 1441.0
+  },
+  "corridor candidate": {
+    "gpu_ms": 12.029,
+    "cpu_render_ms": 2.321,
+    "triangles": 2268308.0,
+    "draws": 1441.5
+  },
+  "counter source": {
+    "gpu_ms": 10.591,
+    "cpu_render_ms": 2.329,
+    "triangles": 2178272.0,
+    "draws": 1301.0
+  },
+  "counter candidate": {
+    "gpu_ms": 10.518,
+    "cpu_render_ms": 2.189,
+    "triangles": 2136032.0,
+    "draws": 1302.0
+  },
+  "ward source": {
+    "gpu_ms": 11.364,
+    "cpu_render_ms": 1.988,
+    "triangles": 2111276.0,
+    "draws": 1303.0
+  },
+  "ward candidate": {
+    "gpu_ms": 11.32,
+    "cpu_render_ms": 1.92,
+    "triangles": 2067073.0,
+    "draws": 1304.0
+  }
+}

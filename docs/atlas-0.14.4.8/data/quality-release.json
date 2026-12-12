@@ -1,0 +1,23 @@
+{
+  "baseline_pck": "05d1e01069cc7b0e89bbf93877150fab3daa87925e2e2b8c9875b16415eda590",
+  "new_pck": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+  "new_exe": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+  "ssim": {
+    "counter-before": 0.989371,
+    "counter-flash": 0.982863,
+    "counter-after": 0.989349,
+    "door-closed": 0.996025,
+    "door-open": 0.995476,
+    "pan": 0.989126,
+    "door": 0.994326
+  },
+  "original_versus_original": {
+    "counter-before": 0.988847,
+    "counter-flash": 0.993577,
+    "counter-after": 0.988826,
+    "door-closed": 0.995559,
+    "door-open": 0.995188,
+    "pan": 0.990746,
+    "door": 0.994064
+  }
+}

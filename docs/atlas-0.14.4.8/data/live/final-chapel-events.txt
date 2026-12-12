@@ -1,0 +1,34 @@
+READY 11632 (1920.0, 1080.0) scale 1.0 preset 2
+SETTINGS native (1920.0, 1080.0) ratio 1.0 FOV 75.0 vsync false cap 0 MSAA 2 fog true SSR true SDFGI true
+BEGIN_UNIX 1797077703.15
+ROOM 1 West porch
+ROOM 118 Narthex
+ROOM 283 Main nave
+INSPECT N413-AED43-A pohled 2
+DOOR 1332 service_hall
+DOOR 1463 service_hall
+ROOM 1659 Porch
+DOOR 1900 Door_V_R
+ROOM 2055 Vestry
+DOOR 2177 Door_R_X
+ROOM 2327 Nave
+INSPECT N413-AED43-A trait_C 3
+INSPECT N413-AED43-A alibi1 4
+ROOM 3324 Vestry
+DOOR 3715 Door_R_S
+ROOM 3867 Choir room
+INSPECT N413-AED43-A trait_B 5
+INSPECT N413-AED43-A alibi0 6
+ROOM 4707 Vestry
+ROOM 5011 Nave
+INSPECT N413-AED43-A svedek 7
+ROOM 5782 Vestry
+INSPECT N413-AED43-A scene_photos 8
+INSPECT N413-AED43-A key 8
+ROOM 6594 Choir room
+INSPECT N413-AED43-A desk_log 9
+ROOM 7047 Vestry
+INSPECT N413-AED43-A neuplna 10
+INSPECT N413-AED43-A soupis 11
+FOUND ["uvod", "pohled", "trait_C", "alibi1", "trait_B", "alibi0", "svedek", "scene_photos", "desk_log", "neuplna", "soupis"]
+END 7800 rendered_count 13089 m 161.779397939456 events 0 collected 11 inspections 10 missed 0 J 15

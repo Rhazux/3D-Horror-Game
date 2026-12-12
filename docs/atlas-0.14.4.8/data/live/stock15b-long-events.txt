@@ -1,0 +1,34 @@
+READY 10656 (1920.0, 1080.0) scale 1.0 preset 2
+SETTINGS native (1920.0, 1080.0) ratio 1.0 FOV 75.0 vsync false cap 0 MSAA 2 fog true SSR true SDFGI true
+CAMERA_START true /root/CaseGame/Player/@Node3D@4012/@Camera3D@4013
+BEGIN_UNIX 1797079998.453
+ROOM 1 Reception
+ROOM 700 
+DOOR 848 Door_records
+DOOR 992 Door_records
+ROOM 1173 Medical records
+ROOM 1915 
+ROOM 2048 Reception
+ROOM 2406 Corridor A
+DOOR 2608 Door_nurse
+ROOM 2805 Nurses’ station
+ROOM 3653 Corridor A
+ROOM 3923 Reception
+ROOM 4289 
+ROOM 4300 Reception
+ROOM 4323 
+ROOM 4454 Medical records
+ROOM 4942 
+ROOM 5074 Reception
+ROOM 5448 Corridor A
+ROOM 5470 Reception
+ROOM 5477 Corridor A
+ROOM 5663 Nurses’ station
+ROOM 6210 Corridor A
+ROOM 6449 Reception
+ROOM 7251 
+DOOR 7528 Door_or_l
+DOOR 7659 Door_or_l
+CAMERA_END 0 0
+FOUND ["uvod", "serizeni", "trait_E", "zaznam_mista", "trait_B", "vypadky", "scene_photos", "ambient_D"]
+END 7800 rendered_count 13119 m 180.805623207081 events 0 collected 8 inspections 7 missed 0 J 9

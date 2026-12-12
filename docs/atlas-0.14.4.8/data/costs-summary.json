@@ -1,0 +1,252 @@
+{
+  "corridor": {
+    "baseline": {
+      "gpu_ms": 9.599,
+      "cpu_render_ms": 2.11,
+      "draws": 1342.5,
+      "triangles": 2070658.0
+    },
+    "baseline_end": {
+      "gpu_ms": 9.887,
+      "cpu_render_ms": 2.031,
+      "draws": 1344.0,
+      "triangles": 2071352.0
+    },
+    "lamp_shadows": {
+      "gpu_ms": 6.463,
+      "cpu_render_ms": 1.381,
+      "draws": 699.0,
+      "triangles": 960508.0
+    },
+    "moon": {
+      "gpu_ms": 9.04,
+      "cpu_render_ms": 1.65,
+      "draws": 911.0,
+      "triangles": 1634312.0
+    },
+    "no_occlusion": {
+      "gpu_ms": 9.945,
+      "cpu_render_ms": 1.572,
+      "draws": 1489.0,
+      "triangles": 2188820.0
+    },
+    "pbr_maps": {
+      "gpu_ms": 9.115,
+      "cpu_render_ms": 2.029,
+      "draws": 1342.0,
+      "triangles": 2070388.0
+    },
+    "probes": {
+      "gpu_ms": 9.546,
+      "cpu_render_ms": 1.956,
+      "draws": 1341.0,
+      "triangles": 2069295.0
+    },
+    "static_casters": {
+      "gpu_ms": 8.246,
+      "cpu_render_ms": 1.613,
+      "draws": 891.5,
+      "triangles": 761422.0
+    }
+  },
+  "counter": {
+    "baseline": {
+      "gpu_ms": 8.038,
+      "cpu_render_ms": 1.483,
+      "draws": 748.5,
+      "triangles": 1166417.0
+    },
+    "baseline_end": {
+      "gpu_ms": 8.286,
+      "cpu_render_ms": 2.035,
+      "draws": 1204.0,
+      "triangles": 1941786.0
+    },
+    "lamp_shadows": {
+      "gpu_ms": 5.996,
+      "cpu_render_ms": 1.23,
+      "draws": 559.0,
+      "triangles": 845046.0
+    },
+    "moon": {
+      "gpu_ms": 7.793,
+      "cpu_render_ms": 1.586,
+      "draws": 793.5,
+      "triangles": 1541276.0
+    },
+    "no_occlusion": {
+      "gpu_ms": 8.48,
+      "cpu_render_ms": 1.78,
+      "draws": 1603.0,
+      "triangles": 2400146.0
+    },
+    "pbr_maps": {
+      "gpu_ms": 7.708,
+      "cpu_render_ms": 1.864,
+      "draws": 1203.5,
+      "triangles": 1930462.0
+    },
+    "probes": {
+      "gpu_ms": 8.22,
+      "cpu_render_ms": 1.824,
+      "draws": 1208.0,
+      "triangles": 1935335.0
+    },
+    "static_casters": {
+      "gpu_ms": 7.074,
+      "cpu_render_ms": 1.679,
+      "draws": 772.0,
+      "triangles": 647493.0
+    }
+  },
+  "ward": {
+    "baseline": {
+      "gpu_ms": 9.387,
+      "cpu_render_ms": 1.779,
+      "draws": 1209.0,
+      "triangles": 1873102.0
+    },
+    "baseline_end": {
+      "gpu_ms": 9.418,
+      "cpu_render_ms": 1.774,
+      "draws": 1210.0,
+      "triangles": 1869889.0
+    },
+    "lamp_shadows": {
+      "gpu_ms": 6.697,
+      "cpu_render_ms": 1.264,
+      "draws": 588.0,
+      "triangles": 790278.0
+    },
+    "moon": {
+      "gpu_ms": 8.761,
+      "cpu_render_ms": 1.605,
+      "draws": 785.5,
+      "triangles": 1438252.0
+    },
+    "no_occlusion": {
+      "gpu_ms": 9.689,
+      "cpu_render_ms": 1.748,
+      "draws": 1444.0,
+      "triangles": 2141166.0
+    },
+    "pbr_maps": {
+      "gpu_ms": 8.763,
+      "cpu_render_ms": 1.872,
+      "draws": 1210.0,
+      "triangles": 1872879.0
+    },
+    "probes": {
+      "gpu_ms": 9.252,
+      "cpu_render_ms": 1.819,
+      "draws": 1210.5,
+      "triangles": 1867093.0
+    },
+    "static_casters": {
+      "gpu_ms": 7.867,
+      "cpu_render_ms": 1.635,
+      "draws": 775.0,
+      "triangles": 579594.0
+    }
+  },
+  "entry": {
+    "baseline": {
+      "gpu_ms": 7.325,
+      "cpu_render_ms": 2.335,
+      "draws": 574.5,
+      "triangles": 1367916.0
+    },
+    "baseline_end": {
+      "gpu_ms": 7.624,
+      "cpu_render_ms": 1.405,
+      "draws": 546.0,
+      "triangles": 1368904.0
+    },
+    "lamp_shadows": {
+      "gpu_ms": 6.463,
+      "cpu_render_ms": 1.873,
+      "draws": 544.0,
+      "triangles": 1300804.0
+    },
+    "moon": {
+      "gpu_ms": 6.87,
+      "cpu_render_ms": 1.667,
+      "draws": 328.0,
+      "triangles": 696350.0
+    },
+    "no_occlusion": {
+      "gpu_ms": 7.721,
+      "cpu_render_ms": 1.321,
+      "draws": 945.0,
+      "triangles": 1537570.0
+    },
+    "pbr_maps": {
+      "gpu_ms": 6.535,
+      "cpu_render_ms": 2.58,
+      "draws": 575.0,
+      "triangles": 1365044.0
+    },
+    "probes": {
+      "gpu_ms": 7.553,
+      "cpu_render_ms": 1.623,
+      "draws": 575.0,
+      "triangles": 1365960.0
+    },
+    "static_casters": {
+      "gpu_ms": 6.851,
+      "cpu_render_ms": 1.8,
+      "draws": 541.5,
+      "triangles": 726479.0
+    }
+  },
+  "nave": {
+    "baseline": {
+      "gpu_ms": 7.143,
+      "cpu_render_ms": 1.302,
+      "draws": 494.0,
+      "triangles": 1352826.0
+    },
+    "baseline_end": {
+      "gpu_ms": 7.136,
+      "cpu_render_ms": 1.444,
+      "draws": 498.0,
+      "triangles": 1352744.0
+    },
+    "lamp_shadows": {
+      "gpu_ms": 6.267,
+      "cpu_render_ms": 1.341,
+      "draws": 460.5,
+      "triangles": 1298456.0
+    },
+    "moon": {
+      "gpu_ms": 6.453,
+      "cpu_render_ms": 1.248,
+      "draws": 265.5,
+      "triangles": 623264.0
+    },
+    "no_occlusion": {
+      "gpu_ms": 7.047,
+      "cpu_render_ms": 1.111,
+      "draws": 911.0,
+      "triangles": 1562795.0
+    },
+    "pbr_maps": {
+      "gpu_ms": 6.606,
+      "cpu_render_ms": 1.444,
+      "draws": 493.0,
+      "triangles": 1353052.0
+    },
+    "probes": {
+      "gpu_ms": 6.96,
+      "cpu_render_ms": 1.504,
+      "draws": 483.5,
+      "triangles": 1352776.0
+    },
+    "static_casters": {
+      "gpu_ms": 6.503,
+      "cpu_render_ms": 1.278,
+      "draws": 457.5,
+      "triangles": 675998.0
+    }
+  }
+}

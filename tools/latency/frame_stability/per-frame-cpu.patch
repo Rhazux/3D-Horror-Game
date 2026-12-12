@@ -1,0 +1,83 @@
+--- a/main/main.cpp
++++ b/main/main.cpp
+@@ -29,6 +29,7 @@
+ /**************************************************************************/
+ 
+ #include "main.h"
++#include <cstdio>
+ 
+ #include "core/config/engine.h"
+ #include "core/config/project_settings.h"
+@@ -4942,6 +4943,7 @@
+ 	Engine::get_singleton()->_process_step = process_step;
+ 	Engine::get_singleton()->_physics_interpolation_fraction = advance.interpolation_fraction;
+ 
++	uint64_t sf_physics_total = 0;
+ 	uint64_t physics_process_ticks = 0;
+ 	uint64_t process_ticks = 0;
+ #if !defined(NAVIGATION_2D_DISABLED) || !defined(NAVIGATION_3D_DISABLED)
+@@ -5046,6 +5048,7 @@
+ 		GodotProfileZoneGrouped(_profile_zone, "main loop iteration end");
+ 		OS::get_singleton()->get_main_loop()->iteration_end();
+ 
++		sf_physics_total += OS::get_singleton()->get_ticks_usec() - physics_begin;
+ 		physics_process_ticks = MAX(physics_process_ticks, OS::get_singleton()->get_ticks_usec() - physics_begin); // keep the largest one for reference
+ 		physics_process_max = MAX(OS::get_singleton()->get_ticks_usec() - physics_begin, physics_process_max);
+ 
+@@ -5073,9 +5076,11 @@
+ 	NavigationServer3D::get_singleton()->process(process_step * time_scale);
+ #endif // NAVIGATION_3D_DISABLED
+ 
++	uint64_t sf_sync_begin = OS::get_singleton()->get_ticks_usec();
+ 	GodotProfileZoneGrouped(_profile_zone, "RenderingServer::sync");
+ 	RenderingServer::get_singleton()->sync(); //sync if still drawing from previous frames.
+ 
++	uint64_t sf_draw_begin = OS::get_singleton()->get_ticks_usec();
+ 	GodotProfileZoneGrouped(_profile_zone, "RenderingServer::draw");
+ 	const bool has_pending_resources_for_processing = RD::get_singleton() && RD::get_singleton()->has_pending_resources_for_processing();
+ 	bool wants_present = (DisplayServer::get_singleton()->can_any_window_draw() ||
+@@ -5109,7 +5114,16 @@
+ 	}
+ 
+ 	GodotProfileZoneGrouped(_profile_zone, "AudioServer::update");
++	uint64_t sf_audio_begin = OS::get_singleton()->get_ticks_usec();
+ 	AudioServer::get_singleton()->update();
++	static bool sf_cpu_trace = OS::get_singleton()->has_environment("SF_TRACE_CPU");
++	if (sf_cpu_trace) {
++		printf("SF_MAIN %llu %llu %llu %llu %llu %llu %llu %llu\n",
++				(unsigned long long)Engine::get_singleton()->get_frames_drawn(), (unsigned long long)ticks,
++				(unsigned long long)sf_physics_total, (unsigned long long)(sf_sync_begin - process_begin),
++				(unsigned long long)(sf_draw_begin - sf_sync_begin), (unsigned long long)(process_begin + process_ticks - sf_draw_begin),
++				(unsigned long long)(OS::get_singleton()->get_ticks_usec() - sf_audio_begin), (unsigned long long)frame_time);
++	}
+ 
+ 	if (EngineDebugger::is_active()) {
+ 		EngineDebugger::get_singleton()->iteration(frame_time, process_ticks, physics_process_ticks, physics_step);
+--- a/servers/rendering/renderer_scene_cull.cpp
++++ b/servers/rendering/renderer_scene_cull.cpp
+@@ -29,6 +29,8 @@
+ /**************************************************************************/
+ 
+ #include "renderer_scene_cull.h"
++#include <cstdio>
++#include "core/os/os.h"
+ 
+ #include "core/config/engine.h"
+ #include "core/config/project_settings.h"
+@@ -3416,6 +3418,7 @@
+ 	scene_cull_result.clear();
+ 
+ 	{
++		uint64_t sf_cull_begin = OS::get_singleton()->get_ticks_usec();
+ 		uint64_t cull_from = 0;
+ 		uint64_t cull_to = scenario->instance_data.size();
+ 
+@@ -3453,6 +3456,8 @@
+ 			_scene_cull(cull_data, scene_cull_result, cull_from, cull_to);
+ 		}
+ 
++		static bool sf_cull_trace = OS::get_singleton()->has_environment("SF_TRACE_CPU");
++		if (sf_cull_trace) printf("SF_CULL %llu %llu\n", (unsigned long long)sf_cull_begin, (unsigned long long)(OS::get_singleton()->get_ticks_usec() - sf_cull_begin));
+ #ifdef DEBUG_CULL_TIME
+ 		static float time_avg = 0;
+ 		static uint32_t time_count = 0;

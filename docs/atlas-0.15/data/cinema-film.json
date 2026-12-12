@@ -1,0 +1,34 @@
+{
+  "case": "N213-AAAE3-A",
+  "game_pck": "0f9974f96f3ef4746ec399dde39379664ecb10af511a90ca6518a7fa5b39a129",
+  "duration_s": 902.35,
+  "frames_per_second": 20,
+  "audio": "stereo 48000 Hz",
+  "local_master": "Odlozene-spisy-0.15-prvni-vysetrovani-kino.mp4",
+  "public_file": "Odlozene-spisy-0.15-prvni-vysetrovani-kino-720p.mp4",
+  "bytes": 91867790,
+  "sha256": "66de9ca8a0c11044a3fd2b97e79ebedb75d76250a09974ff9c76a40ee6100104",
+  "audio_checks": [
+    {
+      "start_s": 45,
+      "duration_s": 4,
+      "mean_dbfs": -32.4
+    },
+    {
+      "start_s": 210,
+      "duration_s": 4,
+      "mean_dbfs": -27.4
+    },
+    {
+      "start_s": 530,
+      "duration_s": 4,
+      "mean_dbfs": -47.1
+    },
+    {
+      "start_s": 840,
+      "duration_s": 4,
+      "mean_dbfs": -38.6
+    }
+  ],
+  "url": "https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/ee571ee637a77b586e0955b786947f3ba5280128/Odlozene-spisy-0.15-prvni-vysetrovani-kino-720p.mp4"
+}

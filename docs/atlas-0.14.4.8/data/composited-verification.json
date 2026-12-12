@@ -1,0 +1,105 @@
+{
+  "html": [
+    {
+      "file": "index.html",
+      "html_local_links": 44,
+      "javascript_syntax_checked": true
+    },
+    {
+      "file": "cas-snimku.html",
+      "html_local_links": 2,
+      "javascript_syntax_checked": true
+    }
+  ],
+  "hand_gallery_links": 17,
+  "md_links": 64,
+  "release_source": "613c789e2583efccfc81ee08ffc330d034d559cf",
+  "composited_pixels": [
+    {
+      "confirmed_samples": 1620,
+      "found": 1,
+      "label": "tool-at-evidence",
+      "opaque_samples": 2739,
+      "panel": [
+        708.0,
+        850.0
+      ],
+      "panel_visible": true,
+      "room": "Room 104",
+      "root": [
+        1600,
+        900
+      ],
+      "texture": [
+        708,
+        850
+      ]
+    },
+    {
+      "confirmed_samples": 64412,
+      "found": 2,
+      "label": "journal-at-evidence",
+      "opaque_samples": 124536,
+      "panel": [
+        1920.0,
+        1080.0
+      ],
+      "panel_visible": true,
+      "room": "Room 104",
+      "root": [
+        1600,
+        900
+      ],
+      "texture": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "confirmed_samples": 56851,
+      "found": 2,
+      "label": "laboratory-at-evidence",
+      "opaque_samples": 124536,
+      "panel": [
+        1920.0,
+        1080.0
+      ],
+      "panel_visible": true,
+      "room": "Room 104",
+      "root": [
+        1600,
+        900
+      ],
+      "texture": [
+        1920,
+        1080
+      ]
+    }
+  ],
+  "short_reception_approach": {
+    "0.14.4.6": {
+      "frames": 280,
+      "mean_fps": 93.27,
+      "low1": 67.68,
+      "low01": 62.97,
+      "p99_ms": 13.757,
+      "max_ms": 15.88
+    },
+    "0.14.4.7": {
+      "frames": 287,
+      "mean_fps": 95.63,
+      "low1": 69.59,
+      "low01": 65.22,
+      "p99_ms": 13.765,
+      "max_ms": 15.333
+    },
+    "0.15": {
+      "frames": 302,
+      "mean_fps": 100.62,
+      "low1": 74.29,
+      "low01": 67.58,
+      "p99_ms": 12.862,
+      "max_ms": 14.798
+    }
+  }
+}

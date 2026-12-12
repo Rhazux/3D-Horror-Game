@@ -1,0 +1,38 @@
+READY 10263 (1920.0, 1080.0) scale 1.0 preset 2
+SETTINGS native (1920.0, 1080.0) ratio 1.0 FOV 75.0 vsync false cap 0 MSAA 2 fog true SSR true SDFGI true
+BEGIN_UNIX 1797078234.648
+ROOM 1 Reception
+ROOM 699 
+DOOR 847 Door_records
+DOOR 991 Door_records
+ROOM 1172 Medical records
+INSPECT N113-AAA8T-A serizeni 2
+INSPECT N113-AAA8T-A trait_E 3
+ROOM 1914 
+ROOM 2047 Reception
+ROOM 2405 Corridor A
+DOOR 2612 Door_nurse
+ROOM 2819 Nurses’ station
+INSPECT N113-AAA8T-A zaznam_mista 4
+INSPECT N113-AAA8T-A trait_B 4
+ROOM 3457 Corridor A
+ROOM 3463 Nurses’ station
+ROOM 3494 Corridor A
+ROOM 3709 Reception
+ROOM 4035 
+ROOM 4152 Medical records
+INSPECT N113-AAA8T-A vypadky 5
+ROOM 4739 
+ROOM 4879 Reception
+ROOM 5340 Corridor A
+ROOM 5582 Nurses’ station
+INSPECT N113-AAA8T-A scene_photos 6
+ROOM 6051 Corridor A
+ROOM 6288 Reception
+INSPECT N113-AAA8T-A ambient_D 7
+ROOM 7015 
+DOOR 7302 Door_or_l
+DOOR 7433 Door_or_l
+ROOM 7583 Theatre annexe
+FOUND ["uvod", "serizeni", "trait_E", "zaznam_mista", "vypadky", "scene_photos", "ambient_D"]
+END 7800 rendered_count 13143 m 192.82190019852 events 0 collected 7 inspections 6 missed 0 J 7

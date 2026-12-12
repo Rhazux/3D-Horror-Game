@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Odložené spisy · světlo a pohyb v nemocnici</title>
+<style>
+:root{color-scheme:dark;font-family:"Source Sans 3","Segoe UI",sans-serif;background:#141917;color:#eee8db;font-size:17px}
+*{box-sizing:border-box}body{max-width:1180px;margin:auto;padding:clamp(16px,4vw,48px)}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12}h1{font-size:clamp(36px,6vw,68px);margin:.35em 0}h2{font-size:clamp(25px,3.8vw,40px);margin:1em 0 .45em}
+p{line-height:1.45;max-width:74ch}a{color:#bcdecd;text-underline-offset:.2em}a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ffc978;outline-offset:3px}
+nav,section{margin-bottom:2.5rem}nav{display:flex;flex-wrap:wrap;gap:14px;color:#c0c6bd}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0}
+input{accent-color:#edba79}select{font:inherit;background:#28342e;color:inherit;padding:.45em;border:1px solid #6c7d72;border-radius:4px}
+.stage{position:relative;overflow:hidden;background:#070a08;aspect-ratio:16/9;border:1px solid #6c7d72}.stage img{position:absolute;width:100%;height:100%;object-fit:contain}
+.stage #after{clip-path:inset(0 0 0 var(--split,50%))}.stage b{position:absolute;top:7px;left:8px;padding:3px 8px;background:#0e1515e8;border-radius:2px;font-size:14px}.stage b:last-child{left:auto;right:8px}.stage i{position:absolute;top:0;bottom:0;left:var(--split,50%);border-left:2px solid #f1c89a;pointer-events:none}
+video{width:100%;height:auto;background:black}figure{margin:0}figcaption{padding:9px 0;color:#c0c6bd}section ul{line-height:1.6}#position{width:min(330px,70vw)}
+</style></head>
+<body><header><nav><a href="README.md">Naměřené hodnoty</a><a href="analyza.md">Rozbor zátěže</a><a href="../atlas-0.15/index.html">Herní aktualizace 0.15</a></nav>
+<h1>Světlo a pohyb v nemocnici</h1>
+<p>Stejný případ, pohled i grafická nastavení v nativním 1920 × 1080. Vlevo je výchozí nemocnice 0.14.4.7. Vpravo je vydaný export 12e9bf89, předchozí kandidát ebfe2cd1 nebo stejný výchozí obsah 0.14.4.7 se samotnou změnou rendereru.</p><p><a href="kompozice.html">Skutečný odběr otisku a ověření rukou v obrazu</a> · <a href="cas-snimku.html">Časy každého měřeného průchodu</a></p></header>
+<main><section><h2>Obraz ze stejného místa</h2>
+<div class="controls"><label for="set">Vpravo</label><select id="set"><option value="release">Vydaný Windows 0.15 · 12e9bf89</option><option value="previous">Předchozí export · ebfe2cd1</option><option value="after">Stejné PCK, nový renderer</option></select><label for="view">Záběr</label><select id="view"><option value="counter-before">Pult před bleskem</option><option value="counter-flash">Pult během blesku</option><option value="counter-after">Pult po blesku</option><option value="door-closed">Zavřené dveře sesterny</option><option value="door-open">Otevřené dveře sesterny</option></select></div>
+<figure><div class="stage" id="stage"><img id="before" src="images/before-counter-before.png" alt="Původní renderer"><img id="after" src="images/after-counter-before.png" alt="Nový renderer"><i></i><b>Původní</b><b>Nový</b></div>
+<figcaption><div class="controls"><label for="position">Poloha dělicí čáry</label><input id="position" type="range" min="0" max="100" value="50"><a id="openBefore" href="images/before-counter-before.png">Otevřít původní PNG</a><a id="openAfter" href="images/after-counter-before.png">Otevřít nové PNG</a></div></figcaption></figure></section>
+<section><h2>Otočení u pultu</h2><video controls preload="none" poster="images/after-counter-before.png"><source src="images/pan-comparison.mp4" type="video/mp4"></video><p>Vlevo původní průchod a vpravo stejná trasa s novým rendererem. Oba záznamy mají 40 měřených poloh kamery.</p></section>
+<section><h2>Otevření dveří sesterny</h2><video controls preload="none" poster="images/after-door-closed.png"><source src="images/door-comparison.mp4" type="video/mp4"></video><p>Produkční interakce otevře křídlo až na 90°. V obou bězích se záběr dívá dovnitř sesterny ze stejného bodu.</p></section>
+<p><a href="data/quality-same-game.json">Obrazové srovnání včetně opakování původní verze</a></p><section><h2>Překrytí ploch a okluze</h2><p>Pro každý pohled jsou vedle sebe snímek z High, diagnostika průhledného aditivního překreslování a náhled zjednodušených okluderů enginu. Světlejší místa v druhém snímku označují více překrývajících se ploch. Počet skutečně vyhodnocených PBR shaderů závisí také na hloubkovém testu. Tyto pohledy používají diagnostický režim oficiálního Godotu 4.7.2 a stejný datový balíček 12e9bf89 jako Windows vydání.</p><details><summary>Pult</summary><figure style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:5px"><a href="images/overdraw/counter-high.jpg"><img loading="lazy" style="width:100%" src="images/overdraw/counter-high.jpg" alt="Pult · High"><span>High</span></a><a href="images/overdraw/counter-overdraw.jpg"><img loading="lazy" style="width:100%" src="images/overdraw/counter-overdraw.jpg" alt="Pult · Překreslení"><span>Překreslení</span></a><a href="images/overdraw/counter-occluders.jpg"><img loading="lazy" style="width:100%" src="images/overdraw/counter-occluders.jpg" alt="Pult · Okludery"><span>Okludery</span></a></figure></details><details><summary>Chodba A</summary><figure style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:5px"><a href="images/overdraw/corridor-high.jpg"><img loading="lazy" style="width:100%" src="images/overdraw/corridor-high.jpg" alt="Chodba A · High"><span>High</span></a><a href="images/overdraw/corridor-overdraw.jpg"><img loading="lazy" style="width:100%" src="images/overdraw/corridor-overdraw.jpg" alt="Chodba A · Překreslení"><span>Překreslení</span></a><a href="images/overdraw/corridor-occluders.jpg"><img loading="lazy" style="width:100%" src="images/overdraw/corridor-occluders.jpg" alt="Chodba A · Okludery"><span>Okludery</span></a></figure></details><details><summary>Pokoj</summary><figure style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:5px"><a href="images/overdraw/ward-high.jpg"><img loading="lazy" style="width:100%" src="images/overdraw/ward-high.jpg" alt="Pokoj · High"><span>High</span></a><a href="images/overdraw/ward-overdraw.jpg"><img loading="lazy" style="width:100%" src="images/overdraw/ward-overdraw.jpg" alt="Pokoj · Překreslení"><span>Překreslení</span></a><a href="images/overdraw/ward-occluders.jpg"><img loading="lazy" style="width:100%" src="images/overdraw/ward-occluders.jpg" alt="Pokoj · Okludery"><span>Okludery</span></a></figure></details><details><summary>Vstup kaple</summary><figure style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:5px"><a href="images/overdraw/chapel-high.jpg"><img loading="lazy" style="width:100%" src="images/overdraw/chapel-high.jpg" alt="Vstup kaple · High"><span>High</span></a><a href="images/overdraw/chapel-overdraw.jpg"><img loading="lazy" style="width:100%" src="images/overdraw/chapel-overdraw.jpg" alt="Vstup kaple · Překreslení"><span>Překreslení</span></a><a href="images/overdraw/chapel-occluders.jpg"><img loading="lazy" style="width:100%" src="images/overdraw/chapel-occluders.jpg" alt="Vstup kaple · Okludery"><span>Okludery</span></a></figure></details><details><summary>Loď kaple</summary><figure style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:5px"><a href="images/overdraw/nave-high.jpg"><img loading="lazy" style="width:100%" src="images/overdraw/nave-high.jpg" alt="Loď kaple · High"><span>High</span></a><a href="images/overdraw/nave-overdraw.jpg"><img loading="lazy" style="width:100%" src="images/overdraw/nave-overdraw.jpg" alt="Loď kaple · Překreslení"><span>Překreslení</span></a><a href="images/overdraw/nave-occluders.jpg"><img loading="lazy" style="width:100%" src="images/overdraw/nave-occluders.jpg" alt="Loď kaple · Okludery"><span>Okludery</span></a></figure></details></section></main>
+<script>
+const view=document.querySelector('#view'), stage=document.querySelector('#stage'), positionControl=document.querySelector('#position');
+const set=document.querySelector('#set');
+function updateView(){
+ for(const kind of ['before','after']){
+  const prefix=kind==='before'?'before':set.value;
+  const path='images/'+prefix+'-'+view.value+'.png';
+  document.getElementById(kind).src=path;
+  document.getElementById(kind==='before'?'openBefore':'openAfter').href=path;
+ }
+}
+function updateVideos(){
+ document.querySelectorAll('video').forEach((video,index)=>{
+  const scene=index===0?'pan':'door';
+  video.poster='images/'+set.value+'-'+(index===0?'counter-before':'door-closed')+'.png';
+  video.src='images/'+scene+(set.value==='after'?'':'-'+set.value)+'-comparison.mp4';
+ });
+}
+view.addEventListener('change',updateView);
+set.addEventListener('change',()=>{updateView();updateVideos();});
+updateView();updateVideos();
+positionControl.addEventListener('input',()=>stage.style.setProperty('--split',positionControl.value+'%'));
+</script></body></html>

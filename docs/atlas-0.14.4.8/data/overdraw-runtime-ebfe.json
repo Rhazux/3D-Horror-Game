@@ -1,0 +1,36 @@
+{
+  "diagnostic_runtime": "Godot 4.7.2 stable Windows official editor, RELEASE final PCK, debug-draw enabled",
+  "diagnostic_exe": "ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424",
+  "release_pck": "ebfe2cd11113efb56053b1e35101bd9cef67c72651350b75e8d709f42de0c1a6",
+  "views": {
+    "0": {
+      "corridor-high": "c9b10c1d1423d492daa29942df54e583c373470dccf4287d16fb3b1034936edd",
+      "corridor-occluders": "3ee86e95af5cd67967ea2a0b3a1a6b870a7e1e0c827551596ef762c5ecc538cd",
+      "corridor-overdraw": "f96035ea2715bb5a3ff4d85428fd991329f1fcf5118bd981e4b3fb675a7bfc2e",
+      "counter-high": "f9ed6ea5296090f74df45fd7f2502cbb7c089ac2ae5aeb3c7cdb7fb453050a4e",
+      "counter-occluders": "e5178f2fe185a4c9f9d0cb8fa3bf9e53141c8fe3ed914af88e2f3bfee1bb2c72",
+      "counter-overdraw": "aa0d03468f8e5c2dd370869a0978a4509246be174285527dfc4496d2ee80ac0f",
+      "ward-high": "21e3c6d2da260b8c54b2acd7677d3de33fe44cc9116fe59f611640bf684d6f4b",
+      "ward-occluders": "65d371fad6df93a29f6673be5f031db1a35c010f734a2fbba66bdd44325a61b6",
+      "ward-overdraw": "b2efe203b9a5da3114408fa0af316bafe2af0f844a240f0672e94e0f65864a4d"
+    },
+    "3": {
+      "chapel-high": "b004df167cbf5f119fa830861e8c1751a6804f39fb2f4054470b47ad9f1146b6",
+      "chapel-occluders": "0a24e046e41a7a6b092996543fb8126e44dc9afe8c56913caec4299eb4c3d2be",
+      "chapel-overdraw": "a0f15a937a1d1d4d638b8ff51e7e93e16a562ffbdc2af0ca6eba2fffe2ea722a",
+      "nave-high": "863acaaa2f6f40c36f33da46a367d1fd2222154cfb4ce68b742b12d2eb5ef991",
+      "nave-occluders": "6c57ac6edd6db20daca8d98d0482a1eef34ed60511d9d4e4b5c8f8cd5eb3a31e",
+      "nave-overdraw": "83bc54f8da1fc80d810f76587a968f05cf6b0f079ab1a4a2b5f0f3df411b2b21"
+    }
+  },
+  "diagnostic_teardown": {
+    "0": [
+      "ERROR: 1 RID allocations of type 'N10RendererRD14TextureStorage7TextureE' were leaked at exit.",
+      "WARNING: 8 RIDs of type \"Texture\" were leaked."
+    ],
+    "3": [
+      "ERROR: 1 RID allocations of type 'N10RendererRD14TextureStorage7TextureE' were leaked at exit.",
+      "WARNING: 1 RID of type \"Texture\" was leaked."
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "data/equipment-layout.log": {
+    "qa_run": "v15-ship-tray",
+    "pck_sha256": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Physical keys, compact and expanded sizes, status overlap in three window sizes."
+  },
+  "data/grip-015.log": {
+    "qa_run": "v15-ship-poses",
+    "pck_sha256": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Eleven handheld models, movement, wall response, fingertip-to-switch and lens alignment."
+  },
+  "video/sample.mp4": {
+    "qa_run": "v15-ship-motion-sample",
+    "pck_sha256": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "One collection with repeated input, compositing probe, 89 consecutive rendered frames at 30 Hz."
+  },
+  "video/print.mp4": {
+    "qa_run": "v15-ship-motion-print",
+    "pck_sha256": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "One collection with repeated input, compositing probe, 89 consecutive rendered frames at 30 Hz."
+  },
+  "video/tweezers.mp4": {
+    "qa_run": "v15-ship-motion-tweezers",
+    "pck_sha256": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "One collection with repeated input, compositing probe, 89 consecutive rendered frames at 30 Hz."
+  },
+  "video/lift_tape.mp4": {
+    "qa_run": "v15-ship-motion-lift_tape",
+    "pck_sha256": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "One collection with repeated input, compositing probe, 89 consecutive rendered frames at 30 Hz."
+  },
+  "data/v15-release-practice.log": {
+    "qa_run": "v15-release-practice",
+    "pck_sha256": "ebfe2cd11113efb56053b1e35101bd9cef67c72651350b75e8d709f42de0c1a6",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Office/lab workflow or geometric regression on the named Windows candidate."
+  },
+  "data/v15-cold-release-practice.log": {
+    "qa_run": "v15-cold-release-practice",
+    "pck_sha256": "7bad6c2fb2ee4144a9136db36bf031942a7b715aa7d20976a72ff95b13ddfaed",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Office/lab workflow or geometric regression on the named Windows candidate."
+  },
+  "data/v15-shipping-release-practice.log": {
+    "qa_run": "v15-shipping-release-practice",
+    "pck_sha256": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Office/lab workflow or geometric regression on the named Windows candidate."
+  },
+  "data/v15-release-review.log": {
+    "qa_run": "v15-release-review",
+    "pck_sha256": "ebfe2cd11113efb56053b1e35101bd9cef67c72651350b75e8d709f42de0c1a6",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Office/lab workflow or geometric regression on the named Windows candidate."
+  },
+  "data/v15-cold-release-review.log": {
+    "qa_run": "v15-cold-release-review",
+    "pck_sha256": "7bad6c2fb2ee4144a9136db36bf031942a7b715aa7d20976a72ff95b13ddfaed",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Office/lab workflow or geometric regression on the named Windows candidate."
+  },
+  "data/v15-shipping-release-review.log": {
+    "qa_run": "v15-shipping-release-review",
+    "pck_sha256": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Office/lab workflow or geometric regression on the named Windows candidate."
+  },
+  "data/v15-release-sleeve.log": {
+    "qa_run": "v15-release-sleeve",
+    "pck_sha256": "ebfe2cd11113efb56053b1e35101bd9cef67c72651350b75e8d709f42de0c1a6",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Office/lab workflow or geometric regression on the named Windows candidate."
+  },
+  "data/v15-cold-release-sleeve.log": {
+    "qa_run": "v15-cold-release-sleeve",
+    "pck_sha256": "7bad6c2fb2ee4144a9136db36bf031942a7b715aa7d20976a72ff95b13ddfaed",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Office/lab workflow or geometric regression on the named Windows candidate."
+  },
+  "data/v15-shipping-release-sleeve.log": {
+    "qa_run": "v15-shipping-release-sleeve",
+    "pck_sha256": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Office/lab workflow or geometric regression on the named Windows candidate."
+  },
+  "data/windows-cases.json": {
+    "qa_run": "v15-distribution-N113-AAG6L-A",
+    "pck_sha256": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Full 16-map/difficulty matrix and historic cinema case using the downloaded ZIP."
+  },
+  "data/v15-public-continue.log": {
+    "qa_run": "v15-public-continue",
+    "pck_sha256": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Save, return to the office, continue, and compare the case identity and journal entry."
+  },
+  "images/case-hospital.jpg": {
+    "qa_run": "blind15-hospital-final",
+    "pck_sha256": "3fafdbf44168cb023eaf0167ded3078d7d8d81657f46ab6a441809e88d29e002",
+    "exe_sha256": "ac45a1eea1d8c22f13bf05b3d465cba9a960976b8367218aad33487d92ac837c",
+    "scope": "First independent agent run, hospital, including archive review."
+  },
+  "images/case-cinema.jpg": {
+    "qa_run": "blind15-cinema-20",
+    "pck_sha256": "0f9974f96f3ef4746ec399dde39379664ecb10af511a90ca6518a7fa5b39a129",
+    "exe_sha256": "ac45a1eea1d8c22f13bf05b3d465cba9a960976b8367218aad33487d92ac837c",
+    "scope": "First independent agent run, cinema; correct choices with incomplete evidence, archived."
+  },
+  "images/case-sorting.jpg": {
+    "qa_run": "blind15-sorting-resumed",
+    "pck_sha256": "ebfe2cd11113efb56053b1e35101bd9cef67c72651350b75e8d709f42de0c1a6",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Continuation of the original agent save, sorting office."
+  },
+  "images/case-chapel.jpg": {
+    "qa_run": "blind15-chapel-final",
+    "pck_sha256": "ebfe2cd11113efb56053b1e35101bd9cef67c72651350b75e8d709f42de0c1a6",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "First agent run on the revised chapel UI."
+  },
+  "images/cinema-second-archive.jpg": {
+    "qa_run": "blind15-cinema-retest",
+    "pck_sha256": "7bad6c2fb2ee4144a9136db36bf031942a7b715aa7d20976a72ff95b13ddfaed",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Second independent-agent cinema investigation; experienced with the interface, new case and evidence."
+  },
+  "images/sorting-filing-slip.jpg": {
+    "qa_run": "v15-shipping-filing-photo",
+    "pck_sha256": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Mouse-click verification of the currently filed room for both subjects of a read photograph."
+  },
+  "data/filing-locations.log": {
+    "qa_run": "v15-file-slip",
+    "pck_sha256": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+    "exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "scope": "Opt-in location slip on a read Beginner source. Higher difficulties and disabled hints hide it."
+  }
+}

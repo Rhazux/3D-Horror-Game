@@ -1,0 +1,42 @@
+{
+  "folio-pair0-control": {
+    "size": [
+      708,
+      850
+    ],
+    "opaque_pixels": 44700,
+    "first_nonzero": 386189,
+    "sha256": "4ed6b22064b7d5d4b602d0da63d7f9871ffbfcc63d596cf3ff3cb0a7ee6dc3cd"
+  },
+  "folio-pair1-warm": {
+    "size": [
+      708,
+      850
+    ],
+    "opaque_pixels": 44708,
+    "first_nonzero": 386189,
+    "sha256": "c3879a9aa32da1690950ade594a99211467a4fee4eb01280f4320e566d876dc8"
+  },
+  "folio-pair2-warm": {
+    "size": [
+      708,
+      850
+    ],
+    "opaque_pixels": 44748,
+    "first_nonzero": 386188,
+    "sha256": "442d7e9338210e5acaf468af33d6512f8a55a86f6f3805f1eace64343b0beeb5"
+  },
+  "folio-pair3-control": {
+    "size": [
+      708,
+      850
+    ],
+    "opaque_pixels": 44705,
+    "first_nonzero": 386189,
+    "sha256": "3d033ba79bee118ad6f026578cfc850c717269992d8370bd9283125ca624df21"
+  },
+  "0-3": 0.999621,
+  "0-1": 0.999077,
+  "3-2": 0.997332,
+  "1-2": 0.997827
+}

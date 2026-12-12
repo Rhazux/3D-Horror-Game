@@ -1,0 +1,104 @@
+{
+  "camera-fixed-debug": {
+    "pck": "ebfe2cd11113efb56053b1e35101bd9cef67c72651350b75e8d709f42de0c1a6",
+    "exe": "ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424",
+    "checks": {
+      "accept_camera": "/root/CaseGame/Player/@Node3D@4012/@Camera3D@4013",
+      "after_accept": true,
+      "after_stow": true,
+      "after_stow_camera": "/root/CaseGame/Player/@Node3D@4012/@Camera3D@4013",
+      "after_turn": true,
+      "back_to_book": true,
+      "book_visible": true,
+      "desk_hidden": true,
+      "intro": true,
+      "intro_camera": "/root/CaseGame/Player/@Node3D@4012/@Camera3D@4013",
+      "lab_visible": true,
+      "restored": true,
+      "turn_delta_rad": 0.699999988079071
+    },
+    "script_errors": [],
+    "exit_code": 0,
+    "warnings": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ],
+    "case": "N113-AAA8T-A",
+    "acceptance_source": "56c0b5b1647fb85c13ed15b44c5abc1ae44e6be0"
+  },
+  "camera-fixed-release": {
+    "pck": "ebfe2cd11113efb56053b1e35101bd9cef67c72651350b75e8d709f42de0c1a6",
+    "exe": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "checks": {
+      "accept_camera": "/root/CaseGame/Player/@Node3D@4012/@Camera3D@4013",
+      "after_accept": true,
+      "after_stow": true,
+      "after_stow_camera": "/root/CaseGame/Player/@Node3D@4012/@Camera3D@4013",
+      "after_turn": true,
+      "back_to_book": true,
+      "book_visible": true,
+      "desk_hidden": true,
+      "intro": true,
+      "intro_camera": "/root/CaseGame/Player/@Node3D@4012/@Camera3D@4013",
+      "lab_visible": true,
+      "restored": true,
+      "turn_delta_rad": 0.699999988079071
+    },
+    "script_errors": [],
+    "exit_code": 0,
+    "warnings": [],
+    "case": "N113-AAA8T-A",
+    "acceptance_source": "56c0b5b1647fb85c13ed15b44c5abc1ae44e6be0"
+  },
+  "camera-old-release": {
+    "pck": "80fd7e35fce9768035bdcf5fd09d7e669ed61c9c8c2a5c4c6ce5d9b5a0658e88",
+    "exe": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "checks": {
+      "accept_camera": "/root/CaseGame/Player/@Node3D@4012/@Camera3D@4013",
+      "after_accept": true,
+      "after_stow": true,
+      "after_stow_camera": "/root/CaseGame/Player/@Node3D@4012/@Camera3D@4013",
+      "after_turn": true,
+      "back_to_book": true,
+      "book_visible": true,
+      "desk_hidden": true,
+      "intro": true,
+      "intro_camera": "/root/CaseGame/Player/@Node3D@4012/@Camera3D@4013",
+      "lab_visible": true,
+      "restored": true,
+      "turn_delta_rad": 0.699999988079071
+    },
+    "script_errors": [],
+    "exit_code": 0,
+    "warnings": [],
+    "case": "N113-AAA8T-A",
+    "acceptance_source": "68767b397b4caba53deb8d557b28698aa6842361"
+  },
+  "camera-old-debug": {
+    "pck": "80fd7e35fce9768035bdcf5fd09d7e669ed61c9c8c2a5c4c6ce5d9b5a0658e88",
+    "exe": "ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424",
+    "checks": {
+      "accept_camera": "/root/CaseGame/@Camera3D@4224",
+      "after_accept": false,
+      "after_stow": false,
+      "after_stow_camera": "/root/CaseGame/@Camera3D@4224",
+      "after_turn": false,
+      "back_to_book": true,
+      "book_visible": true,
+      "desk_hidden": true,
+      "intro": false,
+      "intro_camera": "/root/CaseGame/@Camera3D@4224",
+      "lab_visible": true,
+      "restored": true,
+      "turn_delta_rad": 0.699999988079071
+    },
+    "script_errors": [
+      "SCRIPT ERROR: Invalid access to property or key 'TABS' on a base object of type 'Control (case_journal.gd)'."
+    ],
+    "exit_code": 0,
+    "warnings": [
+      "WARNING: 7 RIDs of type \"Texture\" were leaked."
+    ],
+    "case": "N113-AAA8T-A",
+    "acceptance_source": "68767b397b4caba53deb8d557b28698aa6842361"
+  }
+}

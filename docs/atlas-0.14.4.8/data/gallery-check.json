@@ -1,0 +1,18 @@
+{
+  "pages": [
+    {
+      "file": "index.html",
+      "html_local_links": 44,
+      "javascript_syntax_checked": true
+    },
+    {
+      "file": "cas-snimku.html",
+      "html_local_links": 2,
+      "javascript_syntax_checked": true
+    }
+  ],
+  "gzip_tables": 219,
+  "release_source": "613c789e2583efccfc81ee08ffc330d034d559cf",
+  "release_pck_sha256": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+  "release_exe_sha256": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53"
+}

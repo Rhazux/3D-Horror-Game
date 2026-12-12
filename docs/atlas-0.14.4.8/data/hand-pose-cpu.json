@@ -1,0 +1,50 @@
+{
+  "pck_sha256": "fdbbf8a1e754c24a6de8477245e559d234c33f64147228e9cf27910040ca7f31",
+  "renderer": "headless, real rig and bone calculation, eight consecutive updates per sample, 120 samples per item; no GPU skinning cost",
+  "pose_timing": {
+    "camera": {
+      "median_ms_per_pose": 0.189,
+      "p99_ms_per_pose": 0.523
+    },
+    "cassette": {
+      "median_ms_per_pose": 0.202,
+      "p99_ms_per_pose": 0.647
+    },
+    "folio": {
+      "median_ms_per_pose": 0.212,
+      "p99_ms_per_pose": 0.587
+    },
+    "handset": {
+      "median_ms_per_pose": 0.178,
+      "p99_ms_per_pose": 0.405
+    },
+    "key": {
+      "median_ms_per_pose": 0.18,
+      "p99_ms_per_pose": 0.477
+    },
+    "lift_tape": {
+      "median_ms_per_pose": 0.19,
+      "p99_ms_per_pose": 0.744
+    },
+    "photo": {
+      "median_ms_per_pose": 0.178,
+      "p99_ms_per_pose": 0.426
+    },
+    "print": {
+      "median_ms_per_pose": 0.189,
+      "p99_ms_per_pose": 0.518
+    },
+    "sample": {
+      "median_ms_per_pose": 0.189,
+      "p99_ms_per_pose": 2.82
+    },
+    "torch": {
+      "median_ms_per_pose": 0.235,
+      "p99_ms_per_pose": 0.943
+    },
+    "tweezers": {
+      "median_ms_per_pose": 0.174,
+      "p99_ms_per_pose": 0.511
+    }
+  }
+}

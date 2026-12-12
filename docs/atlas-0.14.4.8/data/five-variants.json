@@ -1,0 +1,202 @@
+{
+  "select0six": {
+    "mhz": 1905.0,
+    "w": 54.925,
+    "temp": 77.0,
+    "gpu_load": 99.0,
+    "pck_sha": "ff863600911f9839cb95b1ece5bd29f3b8ba0e7f892d13a4c537b8fe1f099580",
+    "exe_sha": "ac45a1eea1d8c22f13bf05b3d465cba9a960976b8367218aad33487d92ac837c",
+    "corridor": {
+      "median": 12.354,
+      "p99": 13.831
+    },
+    "counter": {
+      "median": 11.181,
+      "p99": 12.814
+    },
+    "ward": {
+      "median": 11.209,
+      "p99": 12.694
+    }
+  },
+  "select1ref": {
+    "mhz": 1920.0,
+    "w": 54.93,
+    "temp": 77.0,
+    "gpu_load": 99.0,
+    "pck_sha": "05d1e01069cc7b0e89bbf93877150fab3daa87925e2e2b8c9875b16415eda590",
+    "exe_sha": "ac45a1eea1d8c22f13bf05b3d465cba9a960976b8367218aad33487d92ac837c",
+    "corridor": {
+      "median": 12.019,
+      "p99": 13.725
+    },
+    "counter": {
+      "median": 10.793,
+      "p99": 12.539
+    },
+    "ward": {
+      "median": 11.166,
+      "p99": 12.621
+    }
+  },
+  "select2backface": {
+    "mhz": 1920.0,
+    "w": 54.92,
+    "temp": 77.0,
+    "gpu_load": 99.0,
+    "pck_sha": "05d1e01069cc7b0e89bbf93877150fab3daa87925e2e2b8c9875b16415eda590",
+    "exe_sha": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "corridor": {
+      "median": 11.663,
+      "p99": 13.396
+    },
+    "counter": {
+      "median": 10.24,
+      "p99": 12.082
+    },
+    "ward": {
+      "median": 10.104,
+      "p99": 11.639
+    }
+  },
+  "select3cast": {
+    "mhz": 1905.0,
+    "w": 54.93,
+    "temp": 77.0,
+    "gpu_load": 99.0,
+    "pck_sha": "6dc62b52c1ecabe3c752f4b1d19538db3a91424d1c822d0e3c43c72790ef53ee",
+    "exe_sha": "ac45a1eea1d8c22f13bf05b3d465cba9a960976b8367218aad33487d92ac837c",
+    "corridor": {
+      "median": 12.056,
+      "p99": 13.471
+    },
+    "counter": {
+      "median": 10.866,
+      "p99": 12.598
+    },
+    "ward": {
+      "median": 11.003,
+      "p99": 12.436
+    }
+  },
+  "select4basis": {
+    "mhz": 1905.0,
+    "w": 54.91,
+    "temp": 77.0,
+    "gpu_load": 99.0,
+    "pck_sha": "05d1e01069cc7b0e89bbf93877150fab3daa87925e2e2b8c9875b16415eda590",
+    "exe_sha": "eaff8bd6526f878afa809b9082098c43cb7903511cded9d5073f6a1969ab549e",
+    "corridor": {
+      "median": 11.864,
+      "p99": 13.295
+    },
+    "counter": {
+      "median": 10.658,
+      "p99": 12.288
+    },
+    "ward": {
+      "median": 11.04,
+      "p99": 12.609
+    }
+  },
+  "select5basis": {
+    "mhz": 1920.0,
+    "w": 54.91,
+    "temp": 78.0,
+    "gpu_load": 99.0,
+    "pck_sha": "05d1e01069cc7b0e89bbf93877150fab3daa87925e2e2b8c9875b16415eda590",
+    "exe_sha": "eaff8bd6526f878afa809b9082098c43cb7903511cded9d5073f6a1969ab549e",
+    "corridor": {
+      "median": 11.881,
+      "p99": 13.466
+    },
+    "counter": {
+      "median": 10.715,
+      "p99": 12.754
+    },
+    "ward": {
+      "median": 11.153,
+      "p99": 12.715
+    }
+  },
+  "select6cast": {
+    "mhz": 1905.0,
+    "w": 54.9,
+    "temp": 78.0,
+    "gpu_load": 99.0,
+    "pck_sha": "6dc62b52c1ecabe3c752f4b1d19538db3a91424d1c822d0e3c43c72790ef53ee",
+    "exe_sha": "ac45a1eea1d8c22f13bf05b3d465cba9a960976b8367218aad33487d92ac837c",
+    "corridor": {
+      "median": 12.22,
+      "p99": 13.784
+    },
+    "counter": {
+      "median": 10.904,
+      "p99": 12.899
+    },
+    "ward": {
+      "median": 11.439,
+      "p99": 12.921
+    }
+  },
+  "select7backface": {
+    "mhz": 1905.0,
+    "w": 54.88,
+    "temp": 78.0,
+    "gpu_load": 99.0,
+    "pck_sha": "05d1e01069cc7b0e89bbf93877150fab3daa87925e2e2b8c9875b16415eda590",
+    "exe_sha": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "corridor": {
+      "median": 11.528,
+      "p99": 12.905
+    },
+    "counter": {
+      "median": 10.125,
+      "p99": 11.853
+    },
+    "ward": {
+      "median": 10.085,
+      "p99": 11.537
+    }
+  },
+  "select8ref": {
+    "mhz": 1905.0,
+    "w": 54.95,
+    "temp": 78.0,
+    "gpu_load": 99.0,
+    "pck_sha": "05d1e01069cc7b0e89bbf93877150fab3daa87925e2e2b8c9875b16415eda590",
+    "exe_sha": "ac45a1eea1d8c22f13bf05b3d465cba9a960976b8367218aad33487d92ac837c",
+    "corridor": {
+      "median": 12.263,
+      "p99": 14.193
+    },
+    "counter": {
+      "median": 10.941,
+      "p99": 12.68
+    },
+    "ward": {
+      "median": 11.274,
+      "p99": 12.882
+    }
+  },
+  "select9six": {
+    "mhz": 1897.5,
+    "w": 54.96,
+    "temp": 78.0,
+    "gpu_load": 99.0,
+    "pck_sha": "ff863600911f9839cb95b1ece5bd29f3b8ba0e7f892d13a4c537b8fe1f099580",
+    "exe_sha": "ac45a1eea1d8c22f13bf05b3d465cba9a960976b8367218aad33487d92ac837c",
+    "corridor": {
+      "median": 12.087,
+      "p99": 13.522
+    },
+    "counter": {
+      "median": 10.86,
+      "p99": 12.753
+    },
+    "ward": {
+      "median": 11.355,
+      "p99": 12.816
+    }
+  }
+}

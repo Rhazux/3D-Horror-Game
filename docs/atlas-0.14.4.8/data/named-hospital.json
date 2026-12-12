@@ -1,0 +1,114 @@
+{
+  "counter": {
+    "wood_albedo.png": {
+      "before_ms": 23.574,
+      "disabled_ms": 21.955,
+      "after_ms": 22.453,
+      "delta_ms": 1.058
+    },
+    "ceiling_albedo.png": {
+      "before_ms": 22.617,
+      "disabled_ms": 22.443,
+      "after_ms": 23.514,
+      "delta_ms": 0.623
+    },
+    "OmniLight3D_6.0_2.5_7.0": {
+      "before_ms": 20.954,
+      "disabled_ms": 18.615,
+      "after_ms": 20.595,
+      "delta_ms": 2.16
+    },
+    "OmniLight3D_10.8_2.5_-2.0": {
+      "before_ms": 21.1,
+      "disabled_ms": 20.161,
+      "after_ms": 21.463,
+      "delta_ms": 1.121
+    },
+    "metal_white_albedo.png": {
+      "before_ms": 22.791,
+      "disabled_ms": 22.822,
+      "after_ms": 23.952,
+      "delta_ms": 0.55
+    },
+    "metal_cream_albedo.png": {
+      "before_ms": 22.82,
+      "disabled_ms": 21.787,
+      "after_ms": 22.672,
+      "delta_ms": 0.959
+    },
+    "sheet_albedo.png": {
+      "before_ms": 22.648,
+      "disabled_ms": 22.913,
+      "after_ms": 22.883,
+      "delta_ms": -0.148
+    },
+    "flashlight_shadow": {
+      "before_ms": 21.217,
+      "disabled_ms": 20.813,
+      "after_ms": 21.487,
+      "delta_ms": 0.539
+    },
+    "OmniLight3D_6.0_2.5_1.5": {
+      "before_ms": 21.085,
+      "disabled_ms": 18.922,
+      "after_ms": 20.88,
+      "delta_ms": 2.061
+    }
+  },
+  "ward": {
+    "wood_albedo.png": {
+      "before_ms": 21.215,
+      "disabled_ms": 20.837,
+      "after_ms": 21.25,
+      "delta_ms": 0.395
+    },
+    "OmniLight3D_0.8_2.5_-4.5": {
+      "before_ms": 22.052,
+      "disabled_ms": 18.346,
+      "after_ms": 19.644,
+      "delta_ms": 2.502
+    },
+    "ceiling_albedo.png": {
+      "before_ms": 21.512,
+      "disabled_ms": 21.907,
+      "after_ms": 21.439,
+      "delta_ms": -0.432
+    },
+    "OmniLight3D_6.0_2.5_7.0": {
+      "before_ms": 22.363,
+      "disabled_ms": 21.845,
+      "after_ms": 22.608,
+      "delta_ms": 0.641
+    },
+    "metal_white_albedo.png": {
+      "before_ms": 49.27,
+      "disabled_ms": 32.63,
+      "after_ms": 27.929,
+      "delta_ms": 5.969
+    },
+    "metal_cream_albedo.png": {
+      "before_ms": 21.484,
+      "disabled_ms": 20.969,
+      "after_ms": 21.576,
+      "delta_ms": 0.561
+    },
+    "sheet_albedo.png": {
+      "before_ms": 20.349,
+      "disabled_ms": 44.663,
+      "after_ms": 47.156,
+      "delta_ms": -10.911
+    },
+    "flashlight_shadow": {
+      "before_ms": 22.688,
+      "disabled_ms": 22.741,
+      "after_ms": 23.023,
+      "delta_ms": 0.114
+    },
+    "OmniLight3D_6.0_2.5_1.5": {
+      "before_ms": 22.452,
+      "disabled_ms": 20.208,
+      "after_ms": 22.316,
+      "delta_ms": 2.176
+    }
+  }
+}

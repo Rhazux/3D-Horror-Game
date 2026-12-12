@@ -7,6 +7,12 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-12 · 0.15.0-dev
+
+Hráč může mít baterku v první kapse, kolečkem vybírat nástroje a pod Tab prohlédnout celou výbavu. Pohyb ruky teď odpovídá perspektivě hráče. Odběr na Beginner přímo připraví správný nástroj. Deník propojuje porovnanou stopu, konkrétní profily a záznamy přiložené k obvinění. První samostatné agentní hraní kina ukázalo, že správné jméno a předmět ještě nezaručí úplný důkazní spis. Podle toho jsme doplnili zpětnou vazbu v návrhu protokolu. [[stav-0-15|Vyšetřování, přílohy a záznam prvního hraní]]
+
+Na RTX 4060 Laptop jsme ověřili nový renderer pro světla a přípravu prvního dokumentu při načítání. Změny jsme srovnali v obou pořadích a obraz prověřili také při pohybu, otevření dveří a blesku. [Popis, trasy a měření](../../docs/atlas-0.14.4.8/README.md)
+
 ## 2026-12-12 · 0.14.4.7-dev
 
 Ve Windows exportu jsme porovnali pomalé snímky při dvojité otočce, záblesku a chůzi kolem recepce. Galerie zachycuje obě verze v šesti odpovídajících pohledech. [[stav-0-14-4-7|Výsledky, změny a ověření hry]]

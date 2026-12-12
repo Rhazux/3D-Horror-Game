@@ -1,0 +1,140 @@
+{
+  "0.14.4.6": {
+    "whole": {
+      "frames": 974,
+      "mean_fps": 93.5,
+      "low1": 70.99,
+      "low01": 62.97,
+      "p99_ms": 13.404,
+      "max_ms": 15.88
+    },
+    "turn": {
+      "frames": 44,
+      "mean_fps": 98.28,
+      "low1": 77.23,
+      "low01": 77.23,
+      "p99_ms": 12.949,
+      "max_ms": 12.949
+    },
+    "flash": {
+      "frames": 106,
+      "mean_fps": 90.8,
+      "low1": 70.0,
+      "low01": 69.61,
+      "p99_ms": 14.206,
+      "max_ms": 14.366
+    },
+    "approach": {
+      "frames": 280,
+      "mean_fps": 93.27,
+      "low1": 67.68,
+      "low01": 62.97,
+      "p99_ms": 13.757,
+      "max_ms": 15.88
+    },
+    "after": {
+      "frames": 382,
+      "mean_fps": 91.79,
+      "low1": 83.86,
+      "low01": 82.21,
+      "p99_ms": 11.822,
+      "max_ms": 12.164
+    },
+    "median_mhz_last_10s": 1845.0,
+    "pck": "ff863600911f9839cb95b1ece5bd29f3b8ba0e7f892d13a4c537b8fe1f099580",
+    "runtime": "ac45a1eea1d8c22f13bf05b3d465cba9a960976b8367218aad33487d92ac837c",
+    "input_sha256": "9cd944dbca325973cde511f121dd319bdfae799c75e5cf55f23f9247c9c47595"
+  },
+  "0.14.4.7": {
+    "whole": {
+      "frames": 999,
+      "mean_fps": 95.98,
+      "low1": 71.47,
+      "low01": 63.84,
+      "p99_ms": 13.052,
+      "max_ms": 15.664
+    },
+    "turn": {
+      "frames": 45,
+      "mean_fps": 100.08,
+      "low1": 78.75,
+      "low01": 78.75,
+      "p99_ms": 12.699,
+      "max_ms": 12.699
+    },
+    "flash": {
+      "frames": 110,
+      "mean_fps": 94.37,
+      "low1": 67.07,
+      "low01": 63.84,
+      "p99_ms": 14.154,
+      "max_ms": 15.664
+    },
+    "approach": {
+      "frames": 287,
+      "mean_fps": 95.63,
+      "low1": 69.59,
+      "low01": 65.22,
+      "p99_ms": 13.765,
+      "max_ms": 15.333
+    },
+    "after": {
+      "frames": 391,
+      "mean_fps": 93.94,
+      "low1": 86.24,
+      "low01": 85.59,
+      "p99_ms": 11.554,
+      "max_ms": 11.683
+    },
+    "median_mhz_last_10s": 1815.0,
+    "pck": "05d1e01069cc7b0e89bbf93877150fab3daa87925e2e2b8c9875b16415eda590",
+    "runtime": "ac45a1eea1d8c22f13bf05b3d465cba9a960976b8367218aad33487d92ac837c",
+    "input_sha256": "9cd944dbca325973cde511f121dd319bdfae799c75e5cf55f23f9247c9c47595"
+  },
+  "0.15": {
+    "whole": {
+      "frames": 1059,
+      "mean_fps": 101.7,
+      "low1": 75.57,
+      "low01": 66.97,
+      "p99_ms": 12.505,
+      "max_ms": 15.067
+    },
+    "turn": {
+      "frames": 47,
+      "mean_fps": 105.45,
+      "low1": 82.26,
+      "low01": 82.26,
+      "p99_ms": 12.157,
+      "max_ms": 12.157
+    },
+    "flash": {
+      "frames": 114,
+      "mean_fps": 97.71,
+      "low1": 71.26,
+      "low01": 66.37,
+      "p99_ms": 12.999,
+      "max_ms": 15.067
+    },
+    "approach": {
+      "frames": 302,
+      "mean_fps": 100.62,
+      "low1": 74.29,
+      "low01": 67.58,
+      "p99_ms": 12.862,
+      "max_ms": 14.798
+    },
+    "after": {
+      "frames": 422,
+      "mean_fps": 101.3,
+      "low1": 92.07,
+      "low01": 87.82,
+      "p99_ms": 10.628,
+      "max_ms": 11.387
+    },
+    "median_mhz_last_10s": 1845.0,
+    "pck": "12e9bf8931c7b093ce5d56096279a41e6a5db287827702e78a4ac729573c9d33",
+    "runtime": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "input_sha256": "9cd944dbca325973cde511f121dd319bdfae799c75e5cf55f23f9247c9c47595"
+  }
+}

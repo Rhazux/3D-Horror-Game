@@ -7,6 +7,10 @@ aliases: [Wiki, Rozcestník wiki]
 
 # Odložené spisy – wiki projektu
 
+## 0.15.0-dev · 12. prosince 2026
+
+[[stav-0-15|Průchody vyšetřováním a ovládání]] · [Baterka a ostatní nástroje](../docs/atlas-0.15/README.md) · [Měření čtyř lokací](../docs/atlas-0.14.4.8/README.md)
+
 ## 0.14.4.7-dev · 12. prosince 2026
 
 [[stav-0-14-4-7|Otáčení a bouřka u recepce]] · [Galerie](../docs/atlas-0.14.4.7/README.md)

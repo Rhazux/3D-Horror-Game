@@ -40,6 +40,9 @@ func _visible()->void:
 		view.msaa_3d=Viewport.MSAA_2X
 		view.own_world_3d=true
 		view.positional_shadow_atlas_size=0
+		# The render target has a fixed pixel size even before a window resize.
+		panel.custom_minimum_size = Vector2(view.size)
+		panel.size = Vector2(view.size)
 		panel.add_child(view)
 		view.add_child(mount)
 		var shell:Node3D=(AP2 if recorder else LS3).instantiate()

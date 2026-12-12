@@ -32,6 +32,41 @@ func number(k):
 		e.physical_keycode=k
 		e.keycode=k
 		get_tree().root.push_input(e,true)
+# Verify actual pixels in the final window, not only visibility flags on the rig.
+func check_composite() -> void:
+	var pose=game.held_model
+	var panel:SubViewportContainer=pose.panel
+	check(panel.size.is_equal_approx(Vector2(pose.view.size)), "cold-start hand surface occupies its render target")
+	await ticks(18)
+	pose.set_process(false)
+	await RenderingServer.frame_post_draw
+	var hand:Image=pose.view.get_texture().get_image()
+	var original:Image=get_viewport().get_texture().get_image()
+	var previous:=panel.self_modulate
+	panel.self_modulate=Color(0,1,0,1)
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var tinted:Image=get_viewport().get_texture().get_image()
+	panel.self_modulate=previous
+	pose.set_process(true)
+	var changed:=0
+	var tested:=0
+	var canvas:=panel.get_global_transform_with_canvas()
+	var area:=Rect2i(Vector2i.ZERO,tinted.get_size())
+	for y in range(0,hand.get_height(),5):
+		for x in range(0,hand.get_width(),5):
+			if hand.get_pixel(x,y).a<.98:continue
+			var point:=Vector2i(canvas*Vector2(x,y))
+			if not area.has_point(point):continue
+			var before:=original.get_pixelv(point)
+			if before.r<.15:continue
+			var after:=tinted.get_pixelv(point)
+			tested+=1
+			if after.r<before.r*.4:changed+=1
+	print("COMPOSITE visible pixels ",changed," of ",tested)
+	check(changed>40 and changed>tested/3, "actual hand pixels reach the final image")
+	await ticks(2)
+
 func sample(section:String,kind:String):
 	await get_tree().process_frame
 	if DisplayServer.get_name()!="headless":await RenderingServer.frame_post_draw
@@ -152,6 +187,7 @@ func run():
 		if actor._focus!=n:print("FAIL aim");gs.quit_game(1);return
 		var found:int=game.file.found.size()
 		if capture_motion:
+			await check_composite()
 			for i in 8:await sample("before",game.held_model.tool)
 		send()
 		if capture_motion:

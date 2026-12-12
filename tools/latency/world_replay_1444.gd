@@ -10,6 +10,8 @@ var phase:=""
 var last:=0
 var start:=0
 var sample:=PackedStringArray(["tick,phase,frame_ms,process_ms,gpu_ms,draws,triangles,vram,metres"])
+var route_trace := false
+var route_samples := PackedStringArray(["tick,position_x,position_y,position_z,yaw_deg,room"])
 var frametimes_only := false
 var frame_ticks := PackedInt32Array()
 var frame_intervals := PackedInt32Array()
@@ -35,6 +37,7 @@ func _ready():
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):out=a.substr(6)
 		if a.begins_with("--solve="):code=a.substr(8)
+		if a=="--route-trace":route_trace=true
 		if a=="--film":film=true
 		if a=="--frametimes-only":frametimes_only=true
 	if out!="" and code!="":run.call_deferred()
@@ -86,6 +89,11 @@ func run():
 		frame_intervals.resize(frame_ticks.size())
 		game.dread._rng.seed = 14450001
 		game.dread.storm._rng.seed = 14450002
+	if "--controlled-weather" in OS.get_cmdline_user_args():
+		game.dread._rng.seed = 14450001
+		game.dread.storm._rng.seed = 14450002
+		game.dread.storm._next = 18.0
+		game.dread._next_event = 12.0
 	print("START ",Time.get_ticks_msec()," ",game.file.found.size())
 	last=Time.get_ticks_usec()
 	start=last
@@ -120,6 +128,7 @@ func _physics_process(_dt:float):
 	if turn_left>0:turn_left-=1
 	if around and turn_left==0:around=false
 	var room:String=game.level.room_name_at(actor.global_position)
+
 	if room!=previous_room:print("ENTER ",i," ",room);previous_room=room
 	phase="rapid_turn" if around else row[4]
 	if "--qa-grips" in OS.get_cmdline_user_args():
@@ -134,6 +143,8 @@ func _physics_process(_dt:float):
 	if row[3]=="interact" or (i+5<tape.size() and tape[i+5][3]=="interact"):eyes=yaw;neck=pitch
 	actor.rotation.y=eyes+(PI if i>=166 and i<198 else 0.)
 	actor.head.rotation.x=neck
+	if route_trace and (i % 36 == 0 or i in [155,166,198,219]):
+		route_samples.append("%d,%.3f,%.3f,%.3f,%.1f,%s" % [i,actor.global_position.x,actor.global_position.y,actor.global_position.z,rad_to_deg(actor.rotation.y),room])
 	for a in actions:Input.action_release(a)
 	if row[2]>0:
 		var df:=yaw-eyes
@@ -165,6 +176,10 @@ func _process(_delta:float):
 	last=now
 
 func end():
+	if route_trace:
+		var route_file := FileAccess.open(out.path_join("route.csv"),FileAccess.WRITE)
+		route_file.store_string("\n".join(route_samples)+"\n")
+		route_file.close()
 	var cells=game.level.get_node_or_null("DetailCells")
 	if cells:print("STREAM END ",cells.created,"/",cells.total," max us ",cells.max_us)
 	var f:=FileAccess.open(out.path_join("samples.csv"),FileAccess.WRITE)

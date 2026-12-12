@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-12 · 0.14.4.6-dev
+
+U recepce jsme změřili cenu měkkých stínů, rozdělili statické stínové sítě a zapojili plné stěny nábytku do zakrývání vzdálenější geometrie. První dvojice průchodů nemocnicí dosáhla 1% low 74,8 → 78,7 FPS. [[stav-0-14-4-6|Oba průchody nemocnicí, čtyři mapy a kontrola obrazu]]
+
 ## 2026-12-11 · 0.14.4.5-dev
 
 Při náběhu mapy se sdružují neprůhledné statické plochy se stejnou odezvou na světlo. Rovné, osově orientované texturované plochy používají původní textury s předpočítanými souřadnicemi. Sdílená síť pro stíny uchovává vrcholy siluety. Godot při sestavení přeuspořádá indexy pro opakované využití vrcholů na grafice. V nemocnici se navíc pro pevné měsíční světlo vynechají zastíněné předměty, jejichž celý průmět bezpečně zakrývá pevná střecha. Baterka a místní světla dál používají jejich stíny. Výkon a 1% low jsou změřené na všech čtyřech mapách v exportu pro Windows. [[stav-0-14-4-5|Výsledky a kontrola vzhledu]]

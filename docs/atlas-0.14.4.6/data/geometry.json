@@ -1,0 +1,10 @@
+{
+  "before": [
+    "BATCH { \"source\": 1879, \"batches\": 262, \"candidates\": 2000, \"instanced\": 8, \"planar\": 76, \"shadow_batches_saved\": 216, \"solid_palette\": 37 }",
+    "TRIANGLES 1003500 visible 1002096 shadow"
+  ],
+  "after": [
+    "BATCH { \"source\": 1879, \"batches\": 262, \"candidates\": 2000, \"instanced\": 8, \"planar\": 76, \"shadow_batches_saved\": -125, \"solid_palette\": 37 }",
+    "TRIANGLES 1003500 visible 1002096 shadow"
+  ]
+}

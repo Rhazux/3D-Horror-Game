@@ -1,0 +1,362 @@
+{
+  "old0": {
+    "all": {
+      "fps": 113.93,
+      "low1": 74.81,
+      "p99_ms": 11.957,
+      "frames": 5214,
+      "worst_ms": 33.833
+    },
+    "turn": {
+      "fps": 99.55,
+      "low1": 79.87,
+      "p99_ms": 12.52,
+      "frames": 44,
+      "worst_ms": 12.52
+    },
+    "reception_walk": {
+      "fps": 93.45,
+      "low1": 71.86,
+      "p99_ms": 13.383,
+      "frames": 851,
+      "worst_ms": 15.619
+    },
+    "return_walk": {
+      "fps": 103.5,
+      "low1": 78.45,
+      "p99_ms": 12.568,
+      "frames": 416,
+      "worst_ms": 13.119
+    },
+    "file": "perf46-nativeold0",
+    "game_gpu_median_percent": 95.78,
+    "other_game_gpu_max_percent": 0.0,
+    "ready_ms": 9666.354,
+    "finish": "FINISH N113-AAA8T-A 6590 42.6944347678364 m, panels 1 found 1 pause false time 45779.082",
+    "within_120_percent": 48.01
+  },
+  "new0": {
+    "all": {
+      "fps": 114.88,
+      "low1": 78.66,
+      "p99_ms": 11.739,
+      "frames": 5257,
+      "worst_ms": 23.185
+    },
+    "turn": {
+      "fps": 100.77,
+      "low1": 86.65,
+      "p99_ms": 11.541,
+      "frames": 46,
+      "worst_ms": 11.541
+    },
+    "reception_walk": {
+      "fps": 95.7,
+      "low1": 71.92,
+      "p99_ms": 13.329,
+      "frames": 872,
+      "worst_ms": 15.357
+    },
+    "return_walk": {
+      "fps": 104.79,
+      "low1": 81.42,
+      "p99_ms": 11.821,
+      "frames": 422,
+      "worst_ms": 12.644
+    },
+    "file": "perf46-nativenew0",
+    "game_gpu_median_percent": 96.03,
+    "other_game_gpu_max_percent": 0.0,
+    "ready_ms": 10217.771,
+    "finish": "FINISH N113-AAA8T-A 6590 42.6944347678364 m, panels 1 found 1 pause false time 45775.528",
+    "within_120_percent": 48.16
+  },
+  "new1": {
+    "all": {
+      "fps": 133.3,
+      "low1": 88.7,
+      "p99_ms": 10.337,
+      "frames": 9264,
+      "worst_ms": 23.53
+    },
+    "turn": {
+      "fps": 138.75,
+      "low1": 91.05,
+      "p99_ms": 10.983,
+      "frames": 63,
+      "worst_ms": 10.983
+    },
+    "reception_walk": {
+      "fps": 115.1,
+      "low1": 84.2,
+      "p99_ms": 11.441,
+      "frames": 1049,
+      "worst_ms": 12.21
+    },
+    "return_walk": {
+      "fps": 121.35,
+      "low1": 81.39,
+      "p99_ms": 9.433,
+      "frames": 488,
+      "worst_ms": 23.53
+    },
+    "file": "perf46-nativenew1",
+    "game_gpu_median_percent": 95.985,
+    "other_game_gpu_max_percent": 0.0,
+    "ready_ms": 9473.691,
+    "finish": "FINISH N213-AD4CK-A 10008 56.3905080735735 m, panels 1 found 1 pause false time 69509.769",
+    "within_120_percent": 68.28
+  },
+  "old1": {
+    "all": {
+      "fps": 131.6,
+      "low1": 88.36,
+      "p99_ms": 10.428,
+      "frames": 9146,
+      "worst_ms": 26.238
+    },
+    "turn": {
+      "fps": 134.31,
+      "low1": 86.24,
+      "p99_ms": 11.596,
+      "frames": 61,
+      "worst_ms": 11.596
+    },
+    "reception_walk": {
+      "fps": 114.3,
+      "low1": 84.53,
+      "p99_ms": 11.577,
+      "frames": 1042,
+      "worst_ms": 12.461
+    },
+    "return_walk": {
+      "fps": 119.55,
+      "low1": 77.31,
+      "p99_ms": 9.571,
+      "frames": 481,
+      "worst_ms": 26.238
+    },
+    "file": "perf46-nativeold1",
+    "game_gpu_median_percent": 95.55,
+    "other_game_gpu_max_percent": 0.0,
+    "ready_ms": 9794.424,
+    "finish": "FINISH N213-AD4CK-A 10008 56.3307253300904 m, panels 1 found 1 pause false time 69511.298",
+    "within_120_percent": 64.62
+  },
+  "old2": {
+    "all": {
+      "fps": 123.49,
+      "low1": 83.62,
+      "p99_ms": 11.256,
+      "frames": 12990,
+      "worst_ms": 22.729
+    },
+    "turn": {
+      "fps": 139.28,
+      "low1": 76.44,
+      "p99_ms": 13.082,
+      "frames": 63,
+      "worst_ms": 13.082
+    },
+    "reception_walk": {
+      "fps": 116.29,
+      "low1": 81.38,
+      "p99_ms": 11.932,
+      "frames": 1060,
+      "worst_ms": 12.744
+    },
+    "return_walk": {
+      "fps": 136.54,
+      "low1": 99.3,
+      "p99_ms": 9.089,
+      "frames": 550,
+      "worst_ms": 10.746
+    },
+    "file": "perf46-nativeold2",
+    "game_gpu_median_percent": 95.48,
+    "other_game_gpu_max_percent": 0.0,
+    "ready_ms": 9274.165,
+    "finish": "FINISH N313-AD885-A 15147 111.444362581461 m, panels 1 found 1 pause false time 105206.759",
+    "within_120_percent": 60.62
+  },
+  "new2": {
+    "all": {
+      "fps": 123.29,
+      "low1": 83.59,
+      "p99_ms": 11.134,
+      "frames": 12968,
+      "worst_ms": 25.217
+    },
+    "turn": {
+      "fps": 140.07,
+      "low1": 93.76,
+      "p99_ms": 10.665,
+      "frames": 63,
+      "worst_ms": 10.665
+    },
+    "reception_walk": {
+      "fps": 115.3,
+      "low1": 80.56,
+      "p99_ms": 12.085,
+      "frames": 1050,
+      "worst_ms": 13.432
+    },
+    "return_walk": {
+      "fps": 137.26,
+      "low1": 92.01,
+      "p99_ms": 9.834,
+      "frames": 553,
+      "worst_ms": 13.869
+    },
+    "file": "perf46-nativenew2",
+    "game_gpu_median_percent": 95.47999999999999,
+    "other_game_gpu_max_percent": 0.0,
+    "ready_ms": 9322.194,
+    "finish": "FINISH N313-AD885-A 15147 111.444362581461 m, panels 1 found 1 pause false time 105204.149",
+    "within_120_percent": 60.19
+  },
+  "new3": {
+    "all": {
+      "fps": 113.31,
+      "low1": 79.22,
+      "p99_ms": 11.966,
+      "frames": 9244,
+      "worst_ms": 23.438
+    },
+    "turn": {
+      "fps": 134.28,
+      "low1": 91.7,
+      "p99_ms": 10.905,
+      "frames": 60,
+      "worst_ms": 10.905
+    },
+    "reception_walk": {
+      "fps": 107.35,
+      "low1": 79.19,
+      "p99_ms": 12.179,
+      "frames": 978,
+      "worst_ms": 14.714
+    },
+    "return_walk": {
+      "fps": 117.03,
+      "low1": 89.8,
+      "p99_ms": 9.909,
+      "frames": 472,
+      "worst_ms": 11.764
+    },
+    "file": "perf46-nativenew3",
+    "game_gpu_median_percent": 95.89,
+    "other_game_gpu_max_percent": 0.0,
+    "ready_ms": 10157.077,
+    "finish": "FINISH N413-AED43-A 11748 95.1333254783094 m, panels 1 found 1 pause false time 81595.368",
+    "within_120_percent": 31.5
+  },
+  "old3": {
+    "all": {
+      "fps": 112.8,
+      "low1": 78.93,
+      "p99_ms": 11.975,
+      "frames": 9203,
+      "worst_ms": 21.222
+    },
+    "turn": {
+      "fps": 132.82,
+      "low1": 84.22,
+      "p99_ms": 11.874,
+      "frames": 60,
+      "worst_ms": 11.874
+    },
+    "reception_walk": {
+      "fps": 106.77,
+      "low1": 79.15,
+      "p99_ms": 12.377,
+      "frames": 973,
+      "worst_ms": 13.563
+    },
+    "return_walk": {
+      "fps": 112.29,
+      "low1": 86.54,
+      "p99_ms": 10.877,
+      "frames": 452,
+      "worst_ms": 12.415
+    },
+    "file": "perf46-nativeold3",
+    "game_gpu_median_percent": 95.88,
+    "other_game_gpu_max_percent": 0.0,
+    "ready_ms": 9898.717,
+    "finish": "FINISH N413-AED43-A 11748 95.1323819100071 m, panels 1 found 1 pause false time 81600.664",
+    "within_120_percent": 31.16
+  },
+  "newrepeat0": {
+    "all": {
+      "fps": 113.86,
+      "low1": 77.86,
+      "p99_ms": 11.877,
+      "frames": 5211,
+      "worst_ms": 21.817
+    },
+    "turn": {
+      "fps": 99.46,
+      "low1": 79.45,
+      "p99_ms": 12.586,
+      "frames": 45,
+      "worst_ms": 12.586
+    },
+    "reception_walk": {
+      "fps": 94.1,
+      "low1": 70.33,
+      "p99_ms": 13.061,
+      "frames": 857,
+      "worst_ms": 17.323
+    },
+    "return_walk": {
+      "fps": 104.5,
+      "low1": 80.79,
+      "p99_ms": 12.138,
+      "frames": 421,
+      "worst_ms": 12.575
+    },
+    "file": "perf46-nativenewrepeat0",
+    "game_gpu_median_percent": 96.44,
+    "other_game_gpu_max_percent": 0.0,
+    "ready_ms": 10224.322,
+    "finish": "FINISH N113-AAA8T-A 6590 42.6944347678364 m, panels 1 found 1 pause false time 45779.482",
+    "within_120_percent": 47.25
+  },
+  "oldrepeat0": {
+    "all": {
+      "fps": 112.79,
+      "low1": 77.45,
+      "p99_ms": 11.941,
+      "frames": 5162,
+      "worst_ms": 22.84
+    },
+    "turn": {
+      "fps": 98.02,
+      "low1": 80.11,
+      "p99_ms": 12.483,
+      "frames": 44,
+      "worst_ms": 12.483
+    },
+    "reception_walk": {
+      "fps": 93.22,
+      "low1": 70.68,
+      "p99_ms": 13.433,
+      "frames": 850,
+      "worst_ms": 16.368
+    },
+    "return_walk": {
+      "fps": 102.49,
+      "low1": 79.51,
+      "p99_ms": 12.462,
+      "frames": 413,
+      "worst_ms": 12.733
+    },
+    "file": "perf46-nativeoldrepeat0",
+    "game_gpu_median_percent": 96.02,
+    "other_game_gpu_max_percent": 0.0,
+    "ready_ms": 9995.333,
+    "finish": "FINISH N113-AAA8T-A 6590 42.6944347678364 m, panels 1 found 1 pause false time 45780.006",
+    "within_120_percent": 44.81
+  }
+}

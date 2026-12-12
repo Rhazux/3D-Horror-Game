@@ -35,7 +35,7 @@ def measured_frames(path):
     }
 
 
-def play(folder, build, code):
+def play(folder, build, code, controlled_weather=False):
     folder.mkdir()
     for name in ("Odlozene-spisy.exe", "Odlozene-spisy.pck"):
         # Copying also works if the export and output use different volumes.
@@ -56,6 +56,8 @@ def play(folder, build, code):
         str(folder / "engine.log"), "--", f"--data-dir={data.as_posix()}",
         f"--out={folder.as_posix()}", f"--solve={code}", "--frametimes-only",
     ]
+    if controlled_weather:
+        args.append("--controlled-weather")
     log = folder / "run.log"
     with log.open("wb") as stream:
         subprocess.run(args, cwd=folder, env=env, stdout=stream, stderr=subprocess.STDOUT,
@@ -72,6 +74,8 @@ def main():
     parser.add_argument("build", type=Path, help="directory with the extracted EXE and PCK")
     parser.add_argument("output", type=Path, help="new directory for test profiles, logs and results")
     parser.add_argument("--map", choices=MAPS, help="run a single route")
+    parser.add_argument("--controlled-weather", action="store_true",
+                        help="use the same storm and atmosphere countdowns as the 0.14.4.6 A/B runs")
     args = parser.parse_args()
     build = args.build.resolve()
     output = args.output.resolve()
@@ -84,7 +88,7 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     results = {}
     for location, code in selected.items():
-        results[location] = play(output / location, build, code)
+        results[location] = play(output / location, build, code, args.controlled_weather)
         print(location, results[location], flush=True)
         (output / "results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
 

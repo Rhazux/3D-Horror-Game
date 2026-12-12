@@ -81,9 +81,13 @@ static func merge(root: Node3D, chunk_of: Callable, roof_cover: Callable = Calla
 	var inverse:=root.global_transform.affine_inverse()
 	var meshes := []
 	_collect(root, meshes)
+	if roof_cover.is_valid():
+		preload("res://scripts/level/hospital_furniture_occlusion.gd").build(root, meshes, inverse)
 	var groups := {}
 	var materials := {}
 	var shadow_rooms := {}
+	var depth_cells := preload("res://scripts/level/hospital_shadow_cells.gd").new() if roof_cover.is_valid() else null
+	var cell_sources := 0
 	var palette := preload("res://scripts/level/solid_batch_palette.gd").new()
 	var use_palette := RenderingServer.get_current_rendering_method() == "forward_plus"
 	var planar_variants := {}
@@ -195,15 +199,22 @@ static func merge(root: Node3D, chunk_of: Callable, roof_cover: Callable = Calla
 		out.name = "Batch_%s_%d" % [g["chunk"], created]
 		batch_root.add_child(out)
 		if (g.palette and out.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON) or (not g.palette and preload("res://scripts/level/room_shadow_batch.gd").accepts(out, g.mat)):
-			var caster_group := [g.chunk, g.under_roof]
-			if not shadow_rooms.has(caster_group):
-				shadow_rooms[caster_group] = []
-			shadow_rooms[caster_group].append(out)
+			if depth_cells:
+				depth_cells.add(parts, g.chunk, g.under_roof, inverse)
+				out.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				cell_sources += 1
+			else:
+				var caster_group := [g.chunk, g.under_roof]
+				if not shadow_rooms.has(caster_group):
+					shadow_rooms[caster_group] = []
+				shadow_rooms[caster_group].append(out)
 		created += 1
 		for p: Array in parts:
 			done[p[0]] = true
 	# zdrojové sítě odebrat (uzly zůstávají – mohou nést děti, skripty nebo metadata)
 	var shadow_draws_saved := 0
+	if depth_cells:
+		shadow_draws_saved = cell_sources - depth_cells.finish(batch_root)
 	for key: Array in shadow_rooms:
 		var layers := preload("res://scripts/level/hospital_roof_shadows.gd").UNDER_ROOF_LAYER if key[1] else 1
 		shadow_draws_saved += preload("res://scripts/level/room_shadow_batch.gd").build(batch_root, shadow_rooms[key], layers)

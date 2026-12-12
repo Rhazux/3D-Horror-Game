@@ -1,0 +1,29 @@
+{
+  "opaque_triangles": 528,
+  "ssim": {
+    "approach": {
+      "without-occlusion": 0.99683,
+      "repeat": 0.996584
+    },
+    "return": {
+      "without-occlusion": 0.999846,
+      "repeat": 0.999789
+    },
+    "reception": {
+      "without-occlusion": 0.999761,
+      "repeat": 0.9998
+    },
+    "ward": {
+      "without-occlusion": 0.999732,
+      "repeat": 0.999898
+    },
+    "corridor": {
+      "without-occlusion": 0.999537,
+      "repeat": 0.99938
+    },
+    "desk": {
+      "without-occlusion": 0.99983,
+      "repeat": 0.999745
+    }
+  }
+}

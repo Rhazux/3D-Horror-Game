@@ -63,6 +63,8 @@ func go():
 	light.spot_angle=40.
 	light.shadow_enabled=true
 	var views:={
+		"approach":[Vector3(8.781,1.58,7.265),Vector3(12.527,1.42,-2.007)],
+		"return":[Vector3(11.075,1.58,11.352),Vector3(9.442,1.42,1.486)],
 		"reception":[Vector3(5.1,1.58,12.7),Vector3(6.7,1.35,2.1)],
 		"corridor":[Vector3(6.03,1.62,2.1),Vector3(5.95,1.46,-18.0)],
 		"ward":[Vector3(2.58,1.53,1.81),Vector3(-1.50,.72,-3.91)],
@@ -78,6 +80,15 @@ func go():
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(out.path_join(tag+".png"))
 		print("VIEW ",tag," ",cam.global_position)
+		if "--furniture-control" in OS.get_cmdline_user_args():
+			var furniture := game.level.get_node("SolidFurnitureFaces") as OccluderInstance3D
+			assert(furniture != null)
+			print("SOLID FACES ", furniture.occluder.indices.size() / 3)
+			for variant in ["without-occlusion", "repeat"]:
+				furniture.visible = variant == "repeat"
+				for frame in 45: await get_tree().process_frame
+				await RenderingServer.frame_post_draw
+				get_viewport().get_texture().get_image().save_png(out.path_join(tag + "-" + variant + ".png"))
 		if "--shadow-control" in OS.get_cmdline_user_args():
 			var original_mask: int = game.level.moon.shadow_caster_mask
 			for variant in ["full-casters", "repeat"]:

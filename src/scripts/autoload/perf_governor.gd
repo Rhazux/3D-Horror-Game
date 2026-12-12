@@ -18,6 +18,7 @@ var _t := 0.0
 var _cooldown := 0.0
 var _applied_scale := -1.0
 var _applied_msaa := -1
+var _measuring := false
 
 
 func _ready() -> void:
@@ -25,7 +26,6 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	if "--benchmark" in args or "--walk" in args or "--fixed-res" in args:
 		active = false
-	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 
 
 func enabled() -> bool:
@@ -33,7 +33,14 @@ func enabled() -> bool:
 
 
 func _process(delta: float) -> void:
-	if not enabled() or reading:
+	var needs_timing := enabled() and not reading
+	if needs_timing != _measuring:
+		_measuring = needs_timing
+		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), _measuring)
+		_acc = 0.0
+		_n = 0
+		_t = 0.0
+	if not needs_timing:
 		if scale != 1.0:
 			scale = 1.0
 		_apply()

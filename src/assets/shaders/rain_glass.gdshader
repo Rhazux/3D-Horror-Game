@@ -20,6 +20,8 @@ void fragment() {
 	vec2 f = fract(uv * vec2(density * 1.6, density * 1.1)) - 0.5;
 	float bead = smoothstep(0.17, 0.05, length(f + (vec2(hash(cell), hash(cell + 3.0)) - 0.5) * 0.5)) * step(0.82, hash(cell + 9.0));
 	float water = clamp(streak * 0.55 + head + bead * 0.8, 0.0, 1.0);
+	// Dry parts of this transparent, depth-write-disabled overlay contribute no colour.
+	if (water == 0.0) { discard; }
 	ALBEDO = vec3(0.55, 0.62, 0.7);
 	ROUGHNESS = 0.05;
 	SPECULAR = 0.9;

@@ -20,11 +20,22 @@ void fragment(){
 	vec2 p=UV*vec2(528.,428.);
 	vec3 skin=texture(map_diffuse,UV).rgb;
 	float spec=texture(map_SPEC,UV).r;
-	float d=nail(p,vec2(383.3,311.),vec2(.63,.78),vec2(6.3,8.0));
-	d=min(d,nail(p,vec2(309.,395.5),vec2(.2,.98),vec2(5.4,7.7)));
-	d=min(d,nail(p,vec2(192.,401.),vec2(-.42,.91),vec2(5.1,7.6)));
-	d=min(d,nail(p,vec2(128.,336.),vec2(-.8,.6),vec2(4.6,6.9)));
-	d=min(d,nail(p,vec2(119.,261.),vec2(-.94,.33),vec2(4.2,5.6)));
+	// The five nail islands are disjoint in this UV atlas. Beyond 16 texels
+	// both masks are exactly zero, including the outer cuticle transition.
+	float d = 2.0;
+	if (p.y > 245.0 && p.y < 418.0) {
+		if (p.x > 367.0 && p.x < 400.0) {
+			d = nail(p,vec2(383.3,311.),vec2(.63,.78),vec2(6.3,8.0));
+		} else if (p.x > 293.0 && p.x < 325.0) {
+			d = nail(p,vec2(309.,395.5),vec2(.2,.98),vec2(5.4,7.7));
+		} else if (p.x > 176.0 && p.x < 208.0) {
+			d = nail(p,vec2(192.,401.),vec2(-.42,.91),vec2(5.1,7.6));
+		} else if (p.x > 102.0 && p.x < 145.0) {
+			d = p.y > 299.0
+				? nail(p,vec2(128.,336.),vec2(-.8,.6),vec2(4.6,6.9))
+				: nail(p,vec2(119.,261.),vec2(-.94,.33),vec2(4.2,5.6));
+		}
+	}
 	float nail_mask=1.-smoothstep(.83,1.08,d);
 	float cuticle=1.-smoothstep(.04,.24,abs(d-1.02));
 	vec2 cell=floor(p*2.7);

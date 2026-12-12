@@ -7,6 +7,10 @@ aliases: [Wiki, Rozcestník wiki]
 
 # Odložené spisy – wiki projektu
 
+## 0.14.4.6-dev · 12. prosince 2026
+
+[[stav-0-14-4-6|Plynulost při návratu k recepci]] · [Srovnávací galerie](../docs/atlas-0.14.4.6/README.md)
+
 ## 0.14.4.5-dev · 11. prosince 2026
 
 [[stav-0-14-4-5|Výkon původní nemocnice a čtyř map]] · [Srovnávací galerie](../docs/atlas-0.14.4.5/README.md)

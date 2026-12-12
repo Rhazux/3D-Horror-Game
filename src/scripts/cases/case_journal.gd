@@ -20,6 +20,8 @@ const PAPER := Color("#e8dfc8")
 const CRT := Color("#b2ffd1")
 const CRT_DIM := Color("#9edbb9")
 const CRT_BG := Color("#04140c")
+## All real paper pages, including the destinations under Field tools.
+const BOOK_PAGES := ["spis", "dukazy", "podezreli", "tools", "osa", "souvislosti", "vyslech", "help"]
 const PRIMARY_TABS := [["spis", "Case"], ["dukazy", "Evidence"], ["podezreli", "People"], ["zaver", "Final Report"], ["tools", "Field tools"]]
 const TraitBadge := preload("res://scripts/cases/trait_badge.gd")
 const TAB_COLORS := {"spis": Color("#b8432f"), "podezreli": Color("#c58a2c"), "dukazy": Color("#4f7a4a"), "osa": Color("#3f6385"), "souvislosti": Color("#7a4f7a"), "vyslech": Color("#5f5f52")}
@@ -106,7 +108,7 @@ func setup(case_file) -> void:
 	_turned = view.get("turned",{}).duplicate()
 	_tab = view.get("tab","spis")
 	_book_tab = view.get("book_tab", _tab)
-	if not TAB_COLORS.has(_book_tab) and _book_tab not in ["help", "tools"]: _book_tab = "spis"
+	if _book_tab not in BOOK_PAGES: _book_tab = "spis"
 	if _tab in ["lab","zaver"]: _tab = _book_tab
 	mode = "journal"
 	_sel = view.get("selected","")

@@ -340,13 +340,13 @@ func _walk_benchmark() -> void:
 	var journal := func(rec: Callable) -> void:
 		await moment.call(rec, "první otevření deníku", func() -> void: desk.open_desk("journal", ""))
 		desk.close_desk()
-		for tab: Array in desk.TABS:
+		for page: String in desk.BOOK_PAGES:
 			desk.open_desk("journal", "")
-			desk._tab = tab[0]
+			desk._tab = page
 			desk._redraw()
 			for k in 20:
 				await get_tree().process_frame
-				rec.call("deník", tab[0])
+				rec.call("deník", page)
 			desk.close_desk()
 			for k in 10:
 				await get_tree().process_frame
@@ -823,9 +823,14 @@ func _prewarm() -> void:
 		reverse_view.make_current()
 	var keep: String = desk._tab
 	var keep_mode: String = desk.mode
+	var selected: String = desk._sel
+	var person: String = desk._person
+	var trace: String = desk._trace
+	var opened: bool = desk._opened
+	desk._opened = false # Building an evidence card must not mark a saved record as read.
 	desk.mode = "journal"
-	for tab: Array in desk.TABS:
-		desk._tab = tab[0]
+	for page: String in desk.BOOK_PAGES:
+		desk._tab = page
 		desk.show()
 		desk._redraw()
 		await get_tree().process_frame
@@ -841,6 +846,11 @@ func _prewarm() -> void:
 		await get_tree().process_frame
 	desk.mode = keep_mode
 	desk._tab = keep
+	desk._sel = selected
+	desk._person = person
+	desk._trace = trace
+	desk._opened = opened
+	desk._drawn_page.clear()
 	desk.hide()
 	# rozhodnutí u dveří a obrazovka výsledku (písma, styly) – za načítací obrazovkou, nic se neukládá
 	_exit_dialog.open(file)

@@ -749,7 +749,7 @@ func _key_turn(unlock:=true)->void:
 	item_transition=false
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and not explained_focus and GameState.field_hints and _can_act() and int(file.c.get("diff",file.c.get("level",0)))==0 and not is_instance_valid(player._focus):
+	if event.is_action_pressed("interact") and not player.out_of_reach and not explained_focus and GameState.field_hints and _can_act() and int(file.c.get("diff",file.c.get("level",0)))==0 and not is_instance_valid(player._focus):
 		explained_focus=true
 		GameState.show_message(tr("Move close and aim at a single item. A usable find shows an action beside the crosshair."),4.0)
 

@@ -105,10 +105,11 @@ func _ready() -> void:
 		if kind == "sample": xy = Vector2(.202, -.076)
 		var y := .017 if kind == "doc" else .0035
 		var tab := Geo.node(self, Vector3(xy.x, y, xy.y))
-		Geo.box(tab, Vector3(.105,.002,.046),Vector3.ZERO,Mats.solid(Color("#d7b677"),.9),Vector3.ZERO,false)
-		Geo.box(tab, Vector3(.01,.0025,.046),Vector3(-.046,0,0),Mats.solid(Color("#762e22"),.82),Vector3.ZERO,false)
-		ticket = Geo.label(tab,"",Vector3(.005,.0016,0),Vector3(-90,0,0),36,.00045)
+		Geo.box(tab, Vector3(.119,.002,.052),Vector3.ZERO,Mats.solid(Color("#d7b677"),.9),Vector3.ZERO,false)
+		Geo.box(tab, Vector3(.012,.0025,.052),Vector3(-.052,0,0),Mats.solid(Color("#762e22"),.82),Vector3.ZERO,false)
+		ticket = Geo.label(tab,"",Vector3(.005,.0016,0),Vector3(-90,0,0),40,.00047)
 		ticket.shaded = true
+		ticket.outline_size = 0
 		collected = collected
 
 ## Physical carrier of a characteristic (v3). Each looks like what the record says.
@@ -184,6 +185,16 @@ func _print(file: String, size_m: Vector2, center: Vector3, flat: bool, glow := 
 	Geo.mesh(self, quad, paper, center, Vector3(-90, 0, 0) if flat else Vector3.ZERO, false)
 
 
+func focus_label(action: String) -> String:
+	if not is_instance_valid(ticket): return action
+	var title := String(data.get("title","")).strip_edges().get_slice("\n",0)
+	if title.is_empty() or title.contains("item."): return action
+	if title.length() > 42: title = title.get_slice(" · ",0)
+	if title.length() > 42:
+		var cut := title.rfind(" ",39)
+		title = title.left(cut if cut > 24 else 39).strip_edges() + "…"
+	return action + "  ·  " + title
+
 func get_prompt() -> String:
 	if _busy:
 		return ""
@@ -192,8 +203,8 @@ func get_prompt() -> String:
 	match kind:
 		"phone": return "Call a witness"
 		"seat": return "Check the witness view"
-		"sample": return "Collect blood sample"
-		"print": return "Lift fingerprint"
+		"sample": return "Swab blood"
+		"print": return "Brush for prints"
 		"tape": return "Collect recording"
 		"photo": return "Inspect photograph"
 		"trait":

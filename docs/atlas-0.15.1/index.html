@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odložené spisy · 0.15.1 · Záznamy z terénu</title>
+<style>
+*{box-sizing:border-box}html{background:#121712;color:#f6ead1;font:17px/1.58 system-ui,sans-serif;color-scheme:dark;scroll-behavior:smooth}
+body{margin:auto;max-width:1260px;padding:4vw}header{border-top:5px solid #dcb875;border-bottom:1px solid #736753;padding:1.2em 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+a{color:#ecc888;text-underline-offset:.25em}a:hover{color:white}strong,label,.kicker,header,figcaption{font:600 .82rem/1.48 ui-monospace,Consolas,monospace;letter-spacing:.065em;text-transform:uppercase;color:#dbb97c}
+h1,h2{font:normal clamp(2.3rem,6.8vw,5.9rem)/1 Georgia,serif;letter-spacing:-.04em;margin:.22em 0 .36em}
+h2{font-size:clamp(2rem,4vw,3.8rem)}p{max-width:71ch;color:#dbdace}section{margin-top:3em;border-bottom:1px solid #485243;padding-bottom:2em}
+img,video{width:100%;height:auto;display:block;background:#080b09}figure{margin:1em 0}figcaption{padding-top:.7em}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2em}nav{display:flex;gap:10px;flex-wrap:wrap;margin:1.2em 0}
+button,.cta{cursor:pointer;background:#222d25;color:#efe9d8;border:1px solid #606d57;border-radius:4px;padding:.7em 1em;text-decoration:none;font:inherit}
+button:hover,button[aria-pressed=true],.cta{background:#e3c184;color:#111712;border-color:#e3c184}
+.compare{position:relative;overflow:hidden}.compare img:last-of-type{position:absolute;inset:0;clip-path:inset(0 0 0 var(--at,45%))}
+.compare:after{content:'';position:absolute;top:0;bottom:0;left:var(--at,45%);width:2px;background:#ffe1a3}
+label{display:flex;align-items:center;gap:1em;padding:.9em 0}input{flex:auto;accent-color:#e3c184}details{margin:1em 0}summary{cursor:pointer;color:#ecd3a4}
+footer{padding:1.5em 0;font-size:.9em}
+@media(max-width:680px){.duo{display:block}button{padding:.5em .65em}html{font-size:16px}}
+</style>
+<header><span>Odložené spisy &nbsp; / &nbsp; 0.15.1-dev</span><a href="https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/896994a6a707d8ca7113a42f97f08f96c78b8173/Odlozene-spisy-0.15.1-dev-Windows.zip">Stáhnout pro Windows ↗</a></header>
+<main><section>
+<div class="kicker">01 &nbsp; Služebna</div>
+<h1>První výjezd</h1>
+<p>Začni u nástěnky. Mezerníkem si ji přitáhneš, vybereš fotografii a na vedlejší tabuli připravíš výjezd. Nácvik u stolu pod J můžeš přeskočit.</p>
+<div class="duo"><figure><a href="images/office.jpg"><img src="images/office.jpg" alt="Služebna v pohledu hráče"></a><figcaption>01 A · Zázemí</figcaption></figure>
+<figure><a href="images/boards.jpg"><img src="images/boards.jpg" alt="Nástěnka se čtyřmi fotografiemi"></a><figcaption>01 B · Výběr adresy</figcaption></figure></div>
+</section>
+<section>
+<div class="kicker">02 &nbsp; Výbava</div><h2>Co právě držíš</h2>
+<p>Posuň dělicí čáru přes spodní okraj snímku. Vlevo je výbava z verze 0.15.0, vpravo aktuální lišta. Na obou záběrech stojí postava na stejném místě.</p>
+<nav id="views" aria-label="Volba porovnání"></nav>
+<div class="compare"><img id="old" src="images/before-slot-1.jpg" alt="Před změnou"><img id="current" src="images/slot-1.jpg" alt="Po změně"></div>
+<label>0.15.0<input type="range" min="0" max="100" value="45" aria-label="Poměr původního a nového záběru">0.15.1</label>
+<nav id="slots" aria-label="Nástroje"></nav>
+<figure><a id="zoom" href="images/slot-1.jpg"><img id="tool" src="images/slot-1.jpg" alt="Baterka"></a></figure>
+<p>F ovládá světlo. Kolečkem vyměníš nástroj. Tab otevře celou brašnu.</p>
+</section>
+<section><div class="kicker">03 &nbsp; V terénu</div><h2>Od stolu ke stopě</h2>
+<p>Na první pohled podobné spisy odliší název u zaměřovače. Kroužek s klávesou E dovolí čtení, hlášení „Move closer“ tě vyzve popojít. Přes sklo kartotéky už dokument nevezmeš.</p>
+<div class="duo"><figure><a href="images/hospital-first.jpg"><img loading="lazy" src="images/hospital-first.jpg" alt="Nemocnice · Západní stůl v chodbě A"></a><figcaption>Nemocnice · Západní stůl v chodbě A</figcaption></figure><figure><a href="images/chapel-first.jpg"><img loading="lazy" src="images/chapel-first.jpg" alt="Kaple · Docházka v sakristii"></a><figcaption>Kaple · Docházka v sakristii</figcaption></figure><figure><a href="images/sorting-plan.jpg"><img loading="lazy" src="images/sorting-plan.jpg" alt="Třídírna · Plán v příručce"></a><figcaption>Třídírna · Plán v příručce</figcaption></figure><figure><a href="images/cinema-first.jpg"><img loading="lazy" src="images/cinema-first.jpg" alt="Kino · Deník požární hlídky"></a><figcaption>Kino · Deník požární hlídky</figcaption></figure></div>
+<h2>Odběry v pohybu</h2>
+<p>Čtyři samostatné ukázky po 89 snímcích. Každý záběr můžeš zpomalit v ovládání videa.</p>
+<div class="duo"><figure><video controls preload="none" playsinline poster="images/collect-sample.jpg" src="video/sample.mp4"></video><figcaption>Tyčinka · Krev</figcaption></figure><figure><video controls preload="none" playsinline poster="images/collect-print.jpg" src="video/print.mp4"></video><figcaption>Štětec · Otisk</figcaption></figure><figure><video controls preload="none" playsinline poster="images/collect-tweezers.jpg" src="video/tweezers.mp4"></video><figcaption>Pinzeta · Šňůra</figcaption></figure><figure><video controls preload="none" playsinline poster="images/collect-lift_tape.jpg" src="video/lift_tape.mp4"></video><figcaption>Páska · Vlákna</figcaption></figure></div></section>
+<section><div class="kicker">04 &nbsp; Pozor, následuje řešení případu</div><h2>Blackthorn Chapel</h2>
+<p>Od úvodního spisu až k vyhodnocení. Vyšetřování vede agent podle toho, co vidí ve hře. Pauzy na čtení a rozhodování zůstaly v záznamu.</p>
+<nav><a class="cta" href="https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/f2795817948ed73f0f423a62109a745ed127f8f0/Odlozene-spisy-0.15.1-Blackthorn-Chapel.mp4">Celý záznam s herním zvukem ↗</a></nav>
+<details><summary>Odhalit výsledky samostatného hraní</summary><div class="duo"><figure><a href="images/chapel-result.jpg"><img loading="lazy" src="images/chapel-result.jpg" alt="Kaple · 3/3"></a><figcaption>Kaple · 3/3</figcaption></figure><figure><a href="images/cinema-result.jpg"><img loading="lazy" src="images/cinema-result.jpg" alt="Kino · 2/2"></a><figcaption>Kino · 2/2</figcaption></figure><figure><a href="images/chapel-archive.jpg"><img loading="lazy" src="images/chapel-archive.jpg" alt="Kaple · Archiv"></a><figcaption>Kaple · Archiv</figcaption></figure><figure><a href="images/cinema-archive.jpg"><img loading="lazy" src="images/cinema-archive.jpg" alt="Kino · Archiv"></a><figcaption>Kino · Archiv</figcaption></figure></div></details></section>
+</main><footer><a href="https://github.com/Rhazux/3D-Horror-Game/blob/main/docs/atlas-0.15.1/README.md">Testy a měření</a> &nbsp; · &nbsp; <a href="https://github.com/Rhazux/3D-Horror-Game/blob/main/wiki/hra/navod-pro-hrace.md">Návod pro hráče</a></footer>
+<script>
+const el=s=>document.querySelector(s);
+function nav(id,items,choose){items.forEach(([file,label],i)=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',!i);b.onclick=()=>{el(id).querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',t===b));choose(file,label)};el(id).appendChild(b)})}
+el('input').oninput=e=>el('.compare').style.setProperty('--at',e.target.value+'%');
+nav('#views',[['slot-1','Baterka'],['slot-3','Štětec'],['open-tray','Brašna'],['tray-1024x768','1024 × 768'],['tray-1920x1080','1920 × 1080']],f=>{el('#old').src='images/before-'+f+'.jpg';el('#current').src='images/'+f+'.jpg'});
+nav('#slots',['Baterka','Tyčinka','Štětec','Fotoaparát','Pinzeta','Páska'].map((s,i)=>['slot-'+(i+1),(i+1)+' · '+s]),(f,l)=>{el('#zoom').href=el('#tool').src='images/'+f+'.jpg';el('#tool').alt=l});
+</script></html>

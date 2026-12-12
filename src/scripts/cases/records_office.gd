@@ -37,6 +37,9 @@ func _ready() -> void:
 	get_tree().paused = false
 	for option in OS.get_cmdline_user_args():
 		if option == "--story-benchmark" or option.begins_with("--case-code="):
+			# Consume command-line dispatch once. Returning from a result must reopen the office.
+			if get_tree().has_meta("initial_dispatch"):continue
+			get_tree().set_meta("initial_dispatch",true)
 			var scene := "game" if option == "--story-benchmark" else "case_game"
 			GameState.change_scene.call_deferred("res://scenes/%s.tscn" % scene)
 			return
@@ -71,7 +74,12 @@ func _ready() -> void:
 	desk_page.equipment_changed.connect(update_equipment)
 	hud.add_child(hint)
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	hint.offset_top = -100
+	hint.offset_top = -78
+	hint.offset_bottom = -24
+	hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hint.add_theme_font_override("font",preload("res://assets/fonts/CrimsonText-SemiBold.ttf"))
+	hint.add_theme_color_override("font_color",Color("#fff4d8"))
+	hint.add_theme_color_override("font_outline_color", Color("#161811da"))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint.add_theme_constant_override("outline_size",5)
@@ -202,6 +210,8 @@ func update_hint(label: String) -> void:
 	focus_text = label
 	if Player.pointer_walk and label=="":
 		hint.text = "Click to aim   ·   Use or right-click to interact   ·   Esc  Office menu"
+	elif player.out_of_reach:
+		hint.text = label
 	elif label != "":
 		hint.text = key_for("interact") + "   " + label
 	else:

@@ -757,13 +757,13 @@ static func _mech_witness(ctx: Dictionary, culprit: String, alt: String, W: Arra
 	var wit: Array = staff[3]
 	var side: String = rn[["S", "A", "T"][r.randi() % 3]]
 	_ev(ctx, "svedek", "doc", "", "witness", "Statement of %s" % wit[0],
-		"“At about %s I saw %s walk to the end of the corridor towards the %s. I couldn’t see the door itself from the %s window, only the end of the corridor.”" % [ck(t_seen), pa["name"], rn[place], rn["R"]],
+		"“At about %s I saw %s pass the desk. I thought they were heading for the %s. From my seat at the %s I lost sight of them before they went in.”" % [ck(t_seen), pa["name"], rn[place], rn["R"]],
 		"Taken the next morning. The witness was %s and did not leave the desk." % wit[2], "witness_statement", [], {"phase": "early"})
 	var a0: int = t_seen + 60
 	var a1: int = W[1] + r.randi_range(10, 30) * 60
 	_ev(ctx, "pohled", "doc", "", "witness", "Corridor plan with the sightline",
-		"Drawn for the first inquiry: from the %s window the corridor end is visible, but the doors to the %s and to the %s open off the same corner, out of sight." % [rn["R"], rn[place], side],
-		"Pencil note: “Anyone walking to that corner could have turned either way.”", "sightline", [], {"phase": "early"})
+		"The pencil line starts at the %s desk and stops where the witness lost sight of the person. Two destinations were circled for follow-up: the %s and the %s." % [rn["R"], rn[place], side],
+		"Pencil note: “Check both destinations. No one saw which door they used.”", "sightline", [], {"phase": "early"})
 	_ev(ctx, "alibi_svedek", "doc", "", "alibi", "%s work sheet" % side,
 		"%s signed in at the %s at %s and worked there without a break until %s, checked by %s." % [pa["name"], side, ck(a0), ck(a1), staff[4][0]],
 		"The %s door has a bell that rings whenever it opens; it did not ring again before %s." % [side, ck(a1)], "sight_alibi",
@@ -773,14 +773,14 @@ static func _mech_witness(ctx: Dictionary, culprit: String, alt: String, W: Arra
 	_ev(ctx, "desk_log", "doc", "", "kody", "%s desk log" % rn["R"],
 		"People who passed the %s desk after %s: %s. Nobody wrote down where they went next." % [rn["R"], ck(W[0] - 2400), ", ".join(passers.map(func(x: String) -> String: return pmap[x]["name"]))],
 		"The desk log records passing, not destination.", "desk_log", [])
-	pa["claim"] = "Yes, I went to that corner. I turned into the %s and stayed there." % side
+	pa["claim"] = "Yes, I passed the desk. I went to the %s and stayed there." % side
 	pc["claim"] = "I didn’t go near the %s. Ask whoever was at the desk." % rn[place]
 	c["theory_person"] = alt
-	c["links"] = ["%s saw %s only at the corner. The door to the %s is out of sight from the %s window." % [wit[0], pa["name"], rn[place], rn["R"]],
+	c["links"] = ["%s saw %s passing the desk. No one confirmed entry to the %s from the %s." % [wit[0], pa["name"], rn[place], rn["R"]],
 		"The %s work sheet places %s there from %s until %s." % [side, pa["name"], ck(a0), ck(a1)],
 		"The witness did not see who entered the %s. The other evidence has to answer that." % rn[place]]
 	c["decisive_ids"] = ["alibi_svedek"]
-	c["decisive"] = "The witness saw a person at the corner, not at the door. The work sheet shows where that person really went."
+	c["decisive"] = "The witness lost sight of the person after they passed the desk. The work sheet shows where that person really went."
 	c["story_checks"] = [
 		[["alibi_svedek"], [alt, culprit], "without the work sheet: two remain"],
 		[[], [culprit], "whole file"],

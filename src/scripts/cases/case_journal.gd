@@ -520,7 +520,7 @@ func _page_tools() -> void:
 	_right.add_child(_hand(_next_lead() if not f.display_evidence().is_empty() else Brief.view(f.c).first_task, 25, INK_BLUE))
 
 # ------------------------------------------------------------ stránka SPIS
-const FIELD_GUIDE_V3 := "1   Follow the opening lead in Case. Use {use} to inspect a record. For a trace, select the swab ({swab}), print brush ({brush}), cord tweezers ({tweezers}) or fibre tape ({tape}). Aim at the trace and press {use} to collect.\n\n2   In Evidence, compare each characteristic with its reference. Use it in People to see which profiles fit all selected traits. Remove a filter to test your theory.\n\n3   Check Statements against dated records. In Timeline, distinguish when something happened from when it was reported.\n\n4   Choose each answer in Final Report. Attach the record establishing it and anything that rules out another explanation. Submit at the exit."
+const FIELD_GUIDE_V3 := "1   {kit} shows the kit. Use the wheel or pick a slot. {torch} flashlight · {light} switch · {camera} camera (left click). Aim until you see {use}. Move closer if the key disappears.\n\n2   {swab} swab · {brush} brush · {tweezers} tweezers · {tape} fibre tape. Press {use} at the mark. Open Evidence in {journal} and pick Next check. Use Laboratory for blood and prints.\n\n3   Compare a characteristic. Test it in People. Check the time against records and alibis. Remove a filter to test another idea.\n\n4   Use in report cites a record. Support each answer in Final Report and submit at the exit."
 
 func _guide_traits() -> void:
 	var sc := ScrollContainer.new()
@@ -551,7 +551,7 @@ const ROUTE_NOTES := {
 }
 const FIELD_GUIDE := "Read the case and visit the place named in the opening lead. Inspect documents on both sides. Take a swab or lift a print at the scene. In Laboratory, prepare the trace and compare it with a reference card you have found. Use Suspects and Timeline to check your account. Choose your answers in Final Report and attach the records that support them. At the building exit, select Submit and leave."
 func _field_guide_v3() -> String:
-	return tr(FIELD_GUIDE_V3).format({"use":Brief.key_name("interact"), "swab":Brief.key_name("tool_sample"), "brush":Brief.key_name("tool_print"), "tweezers":Brief.key_name("tool_tweezers"), "tape":Brief.key_name("tool_lift_tape")})
+	return tr(FIELD_GUIDE_V3).format({"kit":Brief.key_name("field_kit"), "torch":Brief.key_name("tool_torch"), "camera":Brief.key_name("tool_camera"), "light":Brief.key_name("flashlight"), "journal":Brief.key_name("journal"), "use":Brief.key_name("interact"), "swab":Brief.key_name("tool_sample"), "brush":Brief.key_name("tool_print"), "tweezers":Brief.key_name("tool_tweezers"), "tape":Brief.key_name("tool_lift_tape")})
 
 func _page_spis() -> void:
 	var c: Dictionary = Brief.view(f.c)
@@ -563,7 +563,7 @@ func _page_spis() -> void:
 	top.add_child(_lbl(Brief.Terms.difficulty(int(c["level"])).to_upper(), 20, RED, _f_title))
 	_left.add_child(top)
 	_left.add_child(_heading(String(c["title"]).to_upper(), 58))
-	_left.add_child(_lbl(("%s  ·  %s" % [c["family_title"], c["layout_name"]]) + ("" if f.is_v3() else "  ·  Legacy Case"), 19, INK_SOFT, _f_italic))
+	_left.add_child(_lbl(("%s  ·  %s" % [c["family_title"], c.get("pav_name",c["layout_name"]) if f.is_v3() else c["layout_name"]]) + ("" if f.is_v3() else "  ·  Legacy Case"), 19, INK_SOFT, _f_italic))
 	var vrow := HBoxContainer.new()
 	vrow.add_theme_constant_override("separation", 18)
 	var v: Dictionary = c["victim"]
@@ -893,6 +893,24 @@ func _filters(values: Array, current: String, field: String) -> OptionButton:
 		_redraw())
 	return pick
 
+func _open_check(record: Dictionary) -> void:
+	_read_source(record.id)
+	if record.kind in ["sample","print"]:
+		_trace = record.id
+		_navigate("lab")
+	else:
+		remember()
+
+func _pending_checks(records: Array) -> Array:
+	var pending := []
+	for record: Dictionary in records:
+		if record.kind in ["sample","print"]:
+			if not f.processed.has(record.id) or not f.lab_results.any(func(result): return result.trace == record.id):
+				pending.append(record)
+		elif record.get("trait","") != "" and not f.recognised(record.id):
+			pending.push_front(record)
+	return pending
+
 func _page_evidence() -> void:
 	var list: Array = f.display_evidence()
 	_left.add_child(_heading(tr("journal.tab.dukazy"), 52))
@@ -900,9 +918,17 @@ func _page_evidence() -> void:
 		_left.add_child(_hand(tr("journal.empty_evidence"), 28, INK_BLUE))
 		_right.add_child(_hand(tr("journal.torch"), 26, INK_SOFT))
 		return
+	if f.is_v3():
+		var pending := _pending_checks(list)
+		if not pending.is_empty():
+			var next: Dictionary = pending[0]
+			var check_link := _ink_button("Next check  (%d)   ·   %s" % [pending.size(), String(next.title).left(44)], 19)
+			check_link.pressed.connect(_open_check.bind(next))
+			_left.add_child(check_link)
 	var rooms := [""]
 	var categories := ["All types"]
 	var states := ["All states","Cited"]
+	if f.is_v3(): states.append("To analyse")
 	for e: Dictionary in list:
 		if _where(e) not in rooms: rooms.append(_where(e))
 		if _type_of(e) not in categories: categories.append(_type_of(e))
@@ -920,7 +946,8 @@ func _page_evidence() -> void:
 		if _filter!="" and _where(record)!=_filter:continue
 		if _category!="All types" and _type_of(record)!=_category:continue
 		if _state=="Cited" and record.id not in f.draft.support:continue
-		if _state not in ["All states","Cited"] and _state!=_evidence_state(record) and record.id!=_sel:continue
+		if _state=="To analyse" and _pending_checks([record]).is_empty():continue
+		if _state not in ["All states","Cited","To analyse"] and _state!=_evidence_state(record) and record.id!=_sel:continue
 		filtered.append(record)
 		if f.unread.has(record.id):n_new+=1
 	list=filtered
@@ -2410,8 +2437,11 @@ func _trait_panel(e: Dictionary) -> void:
 		edited.emit()
 		_redraw())
 	_right.add_child(ub)
-	var people := _ink_button(tr("View matching profiles"), 19)
+	var people := _ink_button(tr("View matching profiles") if on else tr("Test this trait in People"), 19)
 	people.pressed.connect(func():
+		if not on:
+			f.set_in_filter(id, true)
+			edited.emit()
 		_sfilter = "match"
 		_cmp = ""
 		for person: Dictionary in f.c.persons:
@@ -2473,6 +2503,11 @@ func _page_people_v3() -> void:
 		(matching if f.matches_filter(p.id) else mismatched).append(p)
 	var matched := matching.size()
 	_left.add_child(_lbl(tr("%d of %d profiles fit your hypothesis") % [matched, involved.size()], 23, INK_BLUE, _f_semi))
+	var pending := _pending_checks(f.display_evidence())
+	if not pending.is_empty():
+		var review := _ink_button("Next check  (%d)   ·   %s" % [pending.size(), String(pending[0].title).left(40)], 18)
+		review.pressed.connect(_open_check.bind(pending[0]))
+		_left.add_child(review)
 	var filters := HFlowContainer.new()
 	filters.add_theme_constant_override("h_separation", 6)
 	for id: String in f.found:
@@ -2488,7 +2523,10 @@ func _page_people_v3() -> void:
 			f.set_in_filter(id, not on)
 			edited.emit()
 			_redraw())
-		filters.add_child(chip)
+		var pair := HBoxContainer.new()
+		pair.add_child(TraitBadge.new(code))
+		pair.add_child(chip)
+		filters.add_child(pair)
 	if filters.get_child_count() == 0:
 		filters.free()
 		_left.add_child(_para(tr("Compare a characteristic in Evidence to test it against these profiles."), 18, INK_SOFT))
@@ -2514,6 +2552,11 @@ func _page_people_v3() -> void:
 	var rows := VBoxContainer.new()
 	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var possible: Dictionary = f.possible_from_read_records()
+	if not possible.has("?"):
+		var remaining: int = matching.filter(func(profile): return possible.has(profile.id)).size()
+		rows.add_child(_para("%d fit both your filters and the records you read." % remaining, 19, INK_BLUE))
+		if remaining == 0:
+			rows.add_child(_para("Check whether each trace belongs to this incident. Remove one filter and compare again.", 17, RED))
 	if _sfilter == "match" and not matching.is_empty() and not matching.any(func(p: Dictionary) -> bool: return p.id == _person):
 		_person = matching[0].id
 	if _person == "" or (f.person(_person).is_empty() and not _person in inactive):
@@ -2546,7 +2589,7 @@ func _page_people_v3() -> void:
 			rows.add_child(_people_row(pid, "— %s — %s · not involved" % [rp.name, rp.role], Color("#8a8072"), true))
 	rows.add_child(_para("○ open   ? investigating   ✕ ruled out by records   ✕· your own mark   ≠ does not match your hypothesis   — not involved", 14, INK_SOFT))
 	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(0, 480)
+	sc.custom_minimum_size = Vector2(0, 390) if not pending.is_empty() else Vector2(0, 448)
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.add_child(rows)
 	_left.add_child(sc)

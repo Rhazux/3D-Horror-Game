@@ -199,8 +199,9 @@ func _draw_dot() -> void:
 
 
 func _on_focus(prompt: String) -> void:
-	_focused = prompt != ""
-	_prompt.text = preload("res://scripts/cases/case_brief.gd").key_name("interact") + " — " + prompt.trim_prefix("[E] ") if prompt != "" else ""
+	_focused = prompt != "" and prompt != "Move closer"
+	_prompt.self_modulate = Color.WHITE if _focused else Color("#ffdda1")
+	_prompt.text = preload("res://scripts/cases/case_brief.gd").key_name("interact") + " — " + prompt.trim_prefix("[E] ") if _focused else prompt
 	_dot.queue_redraw()
 
 

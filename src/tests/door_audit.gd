@@ -194,7 +194,9 @@ func _door(map: int, d: HingedDoor) -> void:
 	# swing: leaf volume against everything that is not the door
 	var block := ""
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(d.slab().x - 0.02, d.slab().y - 0.04, 0.046)
+	# The cinema lining stretches the standard slab to its fitted width.
+	var fitted_width := d.width - .004 if d.model == "door_leaf" else d.slab().x
+	shape.size = Vector3(fitted_width - 0.02, d.slab().y - 0.04, 0.046)
 	var target: float = d.open_angle
 	var signs := [1.0] if not d.swing_away else [1.0, -1.0]
 	for sgn: float in signs:
@@ -206,7 +208,7 @@ func _door(map: int, d: HingedDoor) -> void:
 			var q := PhysicsShapeQueryParameters3D.new()
 			q.shape = shape
 			q.collision_mask = LAYER
-			q.transform = (d._body as Node3D).global_transform * Transform3D(Basis.IDENTITY, Vector3(d.slab().x * 0.5 + 0.01, d.slab().y * 0.5 + 0.02, 0))
+			q.transform = (d._body as Node3D).global_transform * Transform3D(Basis.IDENTITY, Vector3(fitted_width * 0.5 + 0.01, d.slab().y * 0.5 + 0.02, 0))
 			var exclude := []
 			for sb in d.find_children("*", "StaticBody3D", true, false): exclude.append((sb as CollisionObject3D).get_rid())
 			q.exclude = exclude

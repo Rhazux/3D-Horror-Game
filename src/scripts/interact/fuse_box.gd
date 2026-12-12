@@ -30,7 +30,7 @@ func _ready() -> void:
 		Props.spawn(_door_pivot, "fuse_box_door", Vector3.ZERO, 0.0, false)
 	else:
 		Geo.box(_door_pivot, Vector3(0.62, 0.82, 0.015), Vector3(0.31, 0, 0), Mats.metal_green())
-	Geo.label(_door_pivot, "ROZVADĚČ\n230 V", Vector3(0.31, -0.02, 0.012), Vector3.ZERO, 40, 0.0014, Color(0.12, 0.12, 0.1))
+	Geo.label(_door_pivot, "FUSE BOX\n230 V", Vector3(0.31, -0.02, 0.012), Vector3.ZERO, 40, 0.0014, Color(0.12, 0.12, 0.1))
 	# páka hlavního jističe
 	_lever_pivot = Geo.node(self, Vector3(0, -0.2, 0.1))
 	if Props.has_model("fuse_lever"):

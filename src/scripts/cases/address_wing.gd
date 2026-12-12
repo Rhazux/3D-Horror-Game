@@ -122,6 +122,10 @@ func fit_door(frame: Node3D, opening: float, top: float, key: String, infill: Ma
 	# The leaf (1.096 x 2.191 m slab) sits centred with a 3 mm joint on every side; the lining
 	# runs from the wall cut to that joint, so a closed door leaves no daylight anywhere.
 	var slab := Vector2(HingedDoor.SLAB.door_leaf)
+	# Widen the cinema passage inside the existing structural opening.
+	# Keep the latch clearance, casing and the moving collision on the same axis.
+	var original_width := slab.x
+	if address == "provoz": slab.x += .12
 	var half_clear := slab.x*.5+.003
 	var head := slab.y+.003
 	var jamb := opening*.5-half_clear
@@ -158,6 +162,7 @@ func fit_door(frame: Node3D, opening: float, top: float, key: String, infill: Ma
 	var leaf := HingedDoor.new()
 	leaf.name=key
 	leaf.position.x=-slab.x*.5
+	leaf.width=slab.x+.004
 	leaf.swing_away=true
 	leaf.hinge_material="metal" if address=="zasobovani" else "wood"
 	frame.add_child(leaf)
@@ -168,6 +173,11 @@ func fit_door(frame: Node3D, opening: float, top: float, key: String, infill: Ma
 		_:paint=Mats.metal_green()
 	Props.remap_materials(leaf,{"metal_cream":paint})
 	joinery.door(leaf,address)
+	if slab.x != original_width:
+		for part in leaf._body.get_children():
+			if part is Node3D and not part is CollisionShape3D:
+				part.scale.x *= slab.x / original_width
+				part.position.x *= slab.x / original_width
 	passage_doors[key]=leaf
 
 func segment(axis: int, line: float, a: float, b: float, bottom: float, top: float, far: bool) -> void:

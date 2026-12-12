@@ -1072,8 +1072,8 @@ func _case_landmarks() -> void:
 				if _active(r):
 					_exhibition(r, 2 if r == "V" else 1)
 		"provoz":
-			_switchboard("S" if _active("S") else "R")
-			_pavilion_sound("S" if _active("S") else "R", "exchange_fan", 1.1)
+			var booth := _switchboard("S" if _active("S") else "R")
+			_pavilion_sound(booth, "exchange_fan", 1.1)
 			for r: String in ["V", "R", "S", "O"]:
 				if _active(r):
 					_cable_tray(r)
@@ -1154,7 +1154,9 @@ func _glass_partition(r: String) -> void:
 	Fittings.reception(self, Vector3(cx,0,z), w)
 	# Two fixed panes flank the shorter central pane above the document slot.
 	for x in [-w / 3.0, w / 3.0]:
+		Geo.collider(self, Vector3(w / 3.0, .86, .024), Vector3(cx+x, 1.56, z), Vector3.ZERO, 2)
 		Geo.box(self, Vector3(w / 3.0 - 0.018, 0.86, 0.012), Vector3(cx + x, 1.56, z), Mats.glass(), Vector3.ZERO, false)
+	Geo.collider(self,Vector3(w / 3.0, .61, .024),Vector3(cx, 1.685, z),Vector3.ZERO,2)
 	Geo.box(self, Vector3(w / 3.0 - 0.018, 0.61, 0.012), Vector3(cx, 1.685, z), Mats.glass(), Vector3.ZERO, false)
 	Geo.box(self, Vector3(w / 3.0, 0.017, 0.023), Vector3(cx, 1.373, z), Mats.chrome(), Vector3.ZERO, false)
 	Geo.box(self, Vector3(0.56, 0.018, 0.31), Vector3(cx, 1.116, z), Mats.dark_metal(), Vector3.ZERO, false)
@@ -1168,10 +1170,23 @@ func _glass_partition(r: String) -> void:
 
 
 ## Telefonní ústředna: skříň s polem zdířek, šňůry a cedulka.
-func _switchboard(r: String) -> void:
+func _switchboard(r: String) -> String:
 	if not _active(r):
-		return
-	var spot := _wall_spot(r, 1.6, 0.5)
+		return r
+	var spot := _wall_spot(r, 1.6, 0.5, false, true)
+	if spot.is_empty():
+		# Crowded projection room. Keep doors clear and move the fan with the console.
+		var state := _rng.state
+		for option: String in ["R","O","V"]:
+			if option == r or not _active(option):continue
+			spot = _wall_spot(option, 1.6, 0.5, false, true)
+			if not spot.is_empty():
+				r = option
+				break
+		_rng.state = state
+		if spot.is_empty():
+			push_warning("No clear wall for the exchange in "+r)
+			return r
 	var pos: Vector3 = spot[0]
 	var rot: float = spot[1]
 	var b := Basis(Vector3.UP, deg_to_rad(rot))
@@ -1204,6 +1219,7 @@ func _switchboard(r: String) -> void:
 	landmark_eye = pos + fwd * 3.0 + right * 1.3 + Vector3(0, 1.65, 0)
 	Geo.collider(self, Vector3(1.6, 2.0, 0.5), pos + Vector3(0, 1.0, 0), Vector3(0, rot, 0))
 	_add_access(r, pos + fwd * 0.75)
+	return r
 
 
 func _add_access(r: String, p: Vector3) -> void:
@@ -1449,14 +1465,16 @@ func _case_evidence() -> void:
 
 
 ## Místo u zdi pro stojící předmět (terminál, telefon). Vrací [pozice, natočení].
-func _wall_spot(role: String, w: float, d: float, wall_mounted := false) -> Array:
+func _wall_spot(role: String, w: float, d: float, wall_mounted := false, require_wall := false) -> Array:
 	var rect: Rect2 = room_rects[role]
-	for tries in 160:
+	for tries in 160 + 4 * 51:
 		# 1. průchod: střed zdí; 2. průchod: celá délka zdi; 3. průchod: menší volné místo před stopou
 		var lo := 0.2 if tries < 40 else 0.04
 		var front_d := 1.0 if tries < 110 else 0.6
 		var side := tries % 4
-		var t := _rng.randf_range(lo, 1.0 - lo)
+		# Scan the remaining narrow gaps deterministically without changing
+		# the sequence for other rooms when random sampling missed a valid fit.
+		var t := _rng.randf_range(lo, 1.0 - lo) if tries < 160 else floorf((tries-160)*.25)*.02
 		var pos: Vector3
 		var rot := 0.0
 		var off := BACK + d * 0.5
@@ -1490,6 +1508,7 @@ func _wall_spot(role: String, w: float, d: float, wall_mounted := false) -> Arra
 			_blocked[role].append(front)
 			_stands[role].append([front])
 			return [pos, rot]
+	if require_wall:return []
 	push_warning("Málo místa u zdi v %s" % role)
 	build_log.append("Málo místa u zdi v %s" % role)
 	return [Vector3(rect.get_center().x, 0, rect.get_center().y), 0.0]

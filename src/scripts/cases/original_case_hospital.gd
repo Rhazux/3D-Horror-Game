@@ -82,6 +82,7 @@ func build_async(progress: Callable, _preview: bool = false) -> void:
 				if room_rects[role].intersects(rect):_blocked[role].append(rect)
 	for shape:CollisionShape3D in find_children("*","CollisionShape3D",true,false):
 		if not shape.shape is BoxShape3D or not shape.get_parent() is PhysicsBody3D:continue
+		if shape.get_parent().has_meta("sealed_pane"):continue
 		var bounds:AABB=shape.global_transform*AABB(-shape.shape.size/2,shape.shape.size)
 		if bounds.end.y<.15 or bounds.position.y>1.35:continue
 		var footprint:=Rect2(bounds.position.x,bounds.position.z,bounds.size.x,bounds.size.z)

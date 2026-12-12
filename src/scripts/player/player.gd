@@ -9,7 +9,9 @@ const SPRINT := 4.3
 const ACCEL := 9.0
 const GRAVITY := 12.0
 const BASE_SENS := 0.0022
-const REACH := 2.3
+const REACH := 2.5
+const NOTICE_RANGE := 3.35
+var out_of_reach := false
 const HEAD_Y := 1.62
 
 static var pointer_walk := false
@@ -90,7 +92,7 @@ func _ready() -> void:
 	cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 
 	ray = RayCast3D.new()
-	ray.target_position = Vector3(0, 0, -REACH)
+	ray.target_position = Vector3(0, 0, -NOTICE_RANGE)
 	ray.collision_mask = 1 | 2
 	ray.add_exception(self)
 	head.add_child(ray)   # paprsek interakce visí na hlavě (aktuální stav fyziky), ne na kameře
@@ -217,6 +219,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("flashlight"):
 		set_flashlight(not flashlight_on)
 	elif event.is_action_pressed("interact"):
+		# Revalidate after mouse input in the same frame and after a moving door.
+		ray.force_raycast_update()
+		_update_focus()
 		if _focus != null and is_instance_valid(_focus):
 			_focus.call("interact", self)
 
@@ -426,36 +431,49 @@ var field_records: Array[Node] = []
 func _near_record() -> Node:
 	var eye := ray.global_position
 	var forward := -ray.global_basis.z
-	var best := 0.0
+	var best := INF
 	var choice: Node
 	for item in field_records:
 		if not is_instance_valid(item) or not item.is_visible_in_tree(): continue
 		var centre: Vector3 = item.global_position + Vector3.UP * .027
 		var delta := centre - eye
 		var along := delta.dot(forward)
-		if along < .12 or along > REACH or delta.length_squared() > REACH*REACH: continue
-		var tolerance := minf(.214, .055 + along*.082)
-		var score := tolerance*tolerance - (delta - forward*along).length_squared()
-		if score <= best: continue
+		if along < .12 or along > NOTICE_RANGE or delta.length_squared() > NOTICE_RANGE * NOTICE_RANGE: continue
+		var distant := delta.length_squared() > REACH * REACH
+		var tolerance := .145 if distant else minf(.245, .075 + along*.094)
+		var miss := (delta - forward*along).length_squared()
+		if miss > tolerance*tolerance: continue
+		# Prefer a reachable target, then the smallest angle to the crosshair.
+		var score := miss / (along*along) + (1.0 if distant else 0.0)
+		if score >= best: continue
 		var query := PhysicsRayQueryParameters3D.create(eye,centre,3,[get_rid()])
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
 		if hit.get("collider") != item: continue
 		best = score
+		out_of_reach = distant
 		choice = item
 	return choice
 
 
 func _update_focus() -> void:
 	var found: Node = null
+	out_of_reach = false
 	if controls_enabled and ray.is_colliding():
 		found = _find_interactable(ray.get_collider())
+		out_of_reach = found != null and ray.global_position.distance_to(ray.get_collision_point()) > REACH
 	if controls_enabled and found == null and not field_records.is_empty():
 		found = _near_record()
 	var prompt := ""
 	if found != null:
 		prompt = String(found.call("get_prompt"))
-		if prompt == "":
+		if prompt.is_empty():
 			found = null
+			out_of_reach = false
+		elif out_of_reach:
+			prompt = "Move closer"
+			found = null
+		elif found.has_method("focus_label"):
+			prompt = found.focus_label(prompt)
 	if found != _focus or prompt != _focus_prompt:
 		_focus = found
 		_focus_prompt = prompt

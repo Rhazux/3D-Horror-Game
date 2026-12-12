@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+PASS record identified at (0.2, -0.027, -2.36)
+PASS out of range gives no interaction
+PASS record identified at (0.0, -0.027, -1.7)
+PASS filed state
+PASS opaque partition hides record

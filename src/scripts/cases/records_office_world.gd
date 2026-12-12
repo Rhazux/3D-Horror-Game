@@ -265,7 +265,7 @@ func set_board_texture(texture:Texture2D) -> void:
 		material.metallic_specular = .06
 		material.emission_enabled = true
 		material.emission_texture = texture
-		material.emission_energy_multiplier = .23
+		material.emission_energy_multiplier = .28 if side==1 else .23
 		if side==1: material.albedo_color=Color("#d3cfc9")
 		board_meshes[side].material_override = material
 
@@ -288,15 +288,18 @@ func reference_desk() -> void:
 	Geo.collider(self,Vector3(.88,.9,1.80),at+Vector3.UP*.45)
 	prop("office_chair",at+Vector3(-1.04,0,.20),-74)
 	prop("desk_lamp",at+Vector3(-.14,.924,-.59),-50,.90)
-	work_light(at+Vector3(-.15,1.43,-.50),at+Vector3(.05,.94,.04),Color("#ffcf90"),1.15,52)
+	work_light(at+Vector3(-.15,1.43,-.50),at+Vector3(.05,.94,.04),Color("#ffd7a3"),1.24,49)
 	var book:=Geo.node(self,at+Vector3(.02,.931,.08))
 	book.rotation_degrees.y=78
 	Geo.box(book,Vector3(.53,.033,.34),Vector3.ZERO,Mats.leather(Color("#4b3428")))
 	for side in [-1,1]:
 		Geo.box(book,Vector3(.246,.013,.316),Vector3(side*.127,.022,0),Mats.sheet(),Vector3(0,0,side*2))
 	Geo.label(book,"FIELD METHODS",Vector3(-.122,.034,0),Vector3(-90,0,0),28,.00049)
-	for i in 6:
-		Geo.box(book,Vector3(.155 if i<5 else .09,.001,.002),Vector3(.127,.034,-.077+i*.023),Mats.dark_metal())
+	var ink := Color("#43352b")
+	for i in 3:
+		var note := ["RECORD THE TIME","CHECK THE SOURCE","VERIFY THE ALIBI"][i] as String
+		Geo.label(book,note,Vector3(.127,.036,-.074+i*.063),Vector3(-90,0,0),23,.00044,ink)
+		Geo.box(book,Vector3(.176,.001,.001),Vector3(.127,.035,-.054+i*.063),Mats.dark_metal())
 	# Bookmark, elastic band and brass clips on the field manual.
 	Geo.box(book,Vector3(.012,.001,.383),Vector3(.016,.033,.025),Mats.leather(Color("#823c35")))
 	for z in [-.093,.093]:

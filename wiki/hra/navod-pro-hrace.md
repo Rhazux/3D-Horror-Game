@@ -1,75 +1,55 @@
 ---
-title: Návod pro hráče (bez rozuzlení)
-date: 2026-12-06
-tags: [hra, navod, hrac, v0-12]
+title: Návod pro hráče
+date: 2026-12-12
+tags: [hra, navod, hrac, v0-15-1]
 aliases: [Návod, Jak hrát]
 ---
 
-# Návod pro hráče
+# První výjezd bez vyzrazení řešení
 
-Odložené spisy jsou detektivka v opuštěné nemocnici. Každý spis je starý případ, který se otevírá znovu. Nikdo tě nehoní – pracuješ s papíry, záznamy, krví a otisky a na konci odevzdáš protokol u venkovních dveří.
+Ve služebně stiskni **Mezerník**, vyber fotografii místa a na sousední tabuli zvol **Beginner** a **Depart**. V prvním spisu stačí zjistit, koho obviníš a jaký předmět byl použit. Poznamenej si čas a místnost z úvodního spisu. Úvodní vodítko tě nasměruje k prvnímu místu, které stojí za to prohledat.
 
-## Ovládání
+Chceš si nejdřív vyzkoušet odběr? Ve služebně otevři **J** a zvol praktický nácvik. Na stole rozsviť baterku, přečti služební list, vyzkoušej tyčinku a štětec a porovnej vzorky. Cvičení můžeš přeskočit.
 
-| Klávesa | Akce |
+## Co máš u sebe
+
+| Výchozí klávesa | Co dělá |
 |---|---|
-| W A S D, myš | chůze a rozhlížení |
-| Shift | rychlejší chůze |
-| E | vzít, prohlédnout, odebrat vzorek, sejmout otisk, otevřít dveře |
-| J | vyšetřovací deník (úvodní spis je jeho první strana) |
-| F | baterka |
-| Esc | zavřít okno / pauza |
+| WASD, myš, Shift | Chůze, rozhlížení a běh |
+| E | Použije zaměřenou věc, otevře dveře, vezme klíč či přečte dokument |
+| Tab, kolečko | Přehled výbavy, předchozí nebo další nástroj |
+| 1, F | Vytáhnout baterku, rozsvítit nebo zhasnout |
+| 2 | Odběrová tyčinka na krev |
+| 3 | Štětec na otisky prstů |
+| 4, levé tlačítko myši | Vytáhnout fotoaparát a pořídit vlastní snímek |
+| 5 | Pinzeta na kousek šňůry |
+| 6 | Lepicí páska na vlákna |
+| J | V terénu otevře nebo zavře přenosný počítač |
+| Backspace | Z laboratoře či protokolu zpět do knihy |
+| X | Zavře přehrávač záznamů |
+| Esc | Nabídka služebny nebo pauza v terénu |
 
-## Nový případ (0.12)
+Pokud sis klávesy dříve přenastavil, řiď se údajem vedle nástroje. Přehled všech šesti kapes se otevírá stejnou klávesou, kterou ho zavřeš. [Výbava z Windows sestavení](../../docs/atlas-0.15.1/images/open-tray.jpg)
 
-1. **Nový případ** → vyber **mapu** (čtyři pavilony, každý má dva půdorysy a orientační bod) → **Dál – obtížnost**.
-2. Vyber **obtížnost**: Začátečník (6 jmen), Vyšetřovatel (8), Specialista (12), Expert (20). Karta řekne, jestli bude čas činu úředně známý, nebo jen čas nálezu, a jestli se místo činu může lišit od místa nálezu. *Zpět na mapy* volbu nezapomene.
-3. **Vstoupit do nemocnice.** Načítání ukazuje fotografii pavilonu, obtížnost a počet jmen – o případu nic.
+## Najdi první stopu
 
-## Kdy se poprvé dozvíš, o co jde
+1. **J → Case** připomene zadání. V **Field tools → Field Guide** klepni na cílovou místnost. Plán ukáže průchody a u zamčených dveří pomůže hledat klíč. V nemocnici hledej za kostkovanou recepcí chodbu A.
+2. Prohlédni stoly, vozíky, police a podlahu. U použitelných záznamů hledej malý papírový štítek. Zamiř doprostřed předmětu. U nápisu **Move closer** ještě popojdi. Když se objeví kroužek s klávesou a úkonem, použij **E**.
+3. Na Beginner může hra připravit nástroj za tebe. Pokud se pouze nachystal, zamiř na tutéž stopu a stiskni **E** znovu. Volný snímek z fotoaparátu se ukládá do složky field_photos. Detail požadovaný spisem zajistíš přímo u předmětu přes **E**.
+4. V **Evidence** otoč list nebo fotografii pomocí **Turn Over**. U vybraných přečtených pramenů na Beginner otevře **Check current filing locations** seznam místností, kde teď leží popsané předměty. Najdi je a porovnej s původním popisem.
 
-Až **po vstupu do mapy** (když je scéna připravená) se otevřou **úvodní desky**: oběť, hlášení, datum, kdo oběť naposledy spolehlivě viděl, proč se spis znovu otevírá, k čemu došlo původní vyšetřování, známé časy (čas nálezu je vždy psaný jako čas nálezu), převzatá fakta, první otázka a seznam jmen ve službě. *Převzít spis* (nebo E) je zavře. Kdykoli je znovu otevřeš klávesou **J** – je to první strana deníku. Při pokračování v uložené hře se desky znovu neukazují a případ se nemění.
+## Od znaku ke jménu
 
-## První vzorek nebo otisk
+- Filtr **To analyse** soustředí neporovnané znaky, krev a otisky. **Next check** v Evidence nebo People otevře další podklad. U krve a otisků otevře příslušný vzorek přímo v laboratoři. Připrav vzorek a porovnej ho s nalezenou referenční kartou stejného typu. Lze narazit i na případ, kde laboratoř vůbec nepotřebuješ.
+- U charakteristického znaku prohlédni obě strany nebo porovnej předlohu s kopií. Použij **Compare with the Field Guide reference**. **Test this trait in People** zapne znak a otevře profily. Znovu zvolený znak z filtru vyřadíš.
+- Počet shod ukazuje, kolik lidí vyhovuje tvé pracovní hypotéze. Symbol **≠** značí rozpor s filtrem. Přeškrtnuté jméno vyřazují přečtené záznamy, vlastní značka je tvoje poznámka. Otevři profil a dohledávej původní záznamy. Pokud nikdo nevyhovuje, zkus postupně ubírat znaky.
+- Příklad z praxe. Vlákno na stole dokládá kontakt. Datovaná fotografie ukáže, jestli tam bylo už během události. Pracovní výkaz může pro celou rozhodnou dobu umístit jednu z osob jinam. Ověř začátek i konec směny.
+- Pod **Field tools** jsou také **Statements** pro výpovědi, **Connections** pro dvě listiny vedle sebe a **Timeline** pro časy. U nahrávky si označ rozhodný okamžik. Zkontroluj, zda hodiny obou zdrojů běžely stejně. Vylepšený přehrávač dovolí opakovat úsek A–B a srovnat dvě stopy.
 
-- **Krev** (kód K-01, K-02…): podívej se na stopu a stiskni **E** – vzorek se odebere a zapíše jako *pozorováno – nezpracováno*. Druhý odběr ze stejného místa nic nepřidá.
-- **Otisk** (O-01…): na přenosném předmětu (např. pouzdro klíče) stiskni **E** – otisk se sejme.
-- Dojdi k **laboratornímu terminálu**, vyber stopu (tlačítko s kódem), **Zpracovat stopu** (přečtou se znaky) a **Porovnat** s referenčními kartami, které jsi našel. Výsledek je *shoda*, *rozpor*, nebo *nedostatek údajů* (kartu té osoby ještě nemáš).
-- Shoda krve říká, **čí krev to je**, ne kdo je vinen. Shoda otisku říká, že **osoba předmětu se dotkla** – ne kdy. Stejné znaky můžou mít dva lidé.
-- **Otevřít oba podklady** ukáže stopu a kartu vedle sebe v deníku.
+## Uzavření a další směna
 
-## Jak připnout podklad ke jménu
+**Use in report** přidá podklad do návrhu. V **Final Report** vyber osobu a odpověz na otevřené otázky. Ke každé odpovědi zkontroluj zdroje, spojení s událostí i doklady vyřazující jiné možnosti. Počet příloh sám o sobě nezaručuje doložené obvinění.
 
-Deník (J) → **Podezřelí** → klikni na jméno (při 20 lidech pomůže filtr; oddělení odemkne soupis na vrátnici) → vyber podklad, napiš důvod (např. „alibi od 21.30“) → **Připnout podklad k tomuto jménu**. U připnutého podkladu je **Otevřít originál** (a odtud **◀ Zpět k osobě** na stejné místo v seznamu) a **Odepnout**. Připnutí je tvoje spojení – hra ho neověřuje. Značky ○ otevřené / ? prověřuji / ✕ vyřadit jdou kdykoli vrátit. Při 20 lidech pomůže **filtr**, **seskupení** (oddělení odemkne soupis na vrátnici, směny rozpis směn) a **Porovnat vedle sebe s…**.
+U venkovních dveří odevzdej protokol. Pokud chceš pokračovat později, vyber uložení a návrat. Rozehraný spis otevřeš ve služebně přes **Continue Case**. Po odevzdání si přečti vysvětlení, podporu jednotlivých odpovědí a získané XP. **Return to office** vede do služebny, **New Case** rovnou k výběru výjezdu. Archiv uchovává uzavřené pokusy a nejlepší výsledek pro stejný kód.
 
-## Teorie a obrat
-
-Případy jsou stavěné tak, aby sis nejdřív udělal/a uvěřitelnou teorii (často z podkladů ve volně přístupných místnostech) a pak našel/našla důkaz, který ji zpochybní (často za zamčenými dveřmi – karta, opis). Vyškrtnutí jména, připnutí podkladu i vlastní hypotézu na ose jde kdykoli vrátit.
-
-## Záznamy a přehrávač
-
-Videopásky a nahrávky se pouštějí na **archivním přehrávači** (E u pásku, nebo *Přehrávač* v detailu podkladu). Ukáže hodiny zařízení, co je v záběru, umí posun ±1/±10 s, rychlost a *Zapsat čas na časovou osu*. Hodiny různých zařízení nemusí jít stejně. Najdi **stejnou událost na obou záznamech** (třeba zvuk ústředny) – rozdíl časů je posun. Ověř, že ta událost byla jen jedna, a zjisti, které hodiny jdou správně. U takových spisů se protokol ptá i na to, **jak jdou hodiny kamery proti recepci**. Zvuky se dají ukazovat i textem (přepínač v přehrávači a v menu) – text říká, co je slyšet, ne co to znamená.
-
-## Protokol a odevzdání
-
-Na terminálu je **koncept protokolu**: hlavní otázka **Koho obviňuješ?**, u nových spisů i **Čím** a podle obtížnosti **kde** a **kdy**. Fakta, která úvodní spis už uvádí, jsou předvyplněná jako *převzaté*. Přilož podklady (nebo *Přiložit vše připnuté k obviněnému*). Nic se zatím nevyhodnocuje. Odevzdáš u **venkovních dveří vestibulu**.
-
-Výsledek ukáže hledanou osobu, 2–3 souvislosti, které případ rozhodly, a u chyb **konkrétní** podklad, alibi nebo rozpor a kde ležel. Správný tip bez dostatečné opory dopadne jinak než dobře doložené obvinění.
-
-## Nové podklady
-
-Na záložce Důkazy je počítadlo a filtr **● Nové**. Podklad se počítá jako přečtený až ve chvíli, kdy jeho kartu otevřeš.
-
-## Kariéra a první odměna
-
-Profil (úroveň, zkušenosti, výbava) je jen v tomto počítači. Výsledek vypíše, za co jsi kolik dostal. Po **prvním dobře doloženém případu** dostaneš **vylepšený přehrávač**: úsek A–B ve smyčce a druhý záznam vedle prvního (tlačítka Začátek A, Konec B, Smyčka A–B, ▶ 2). Použiješ ho v dalším spisu – nic neposuzuje, jen usnadní porovnání. Stejný kód lze hrát znovu jako samostatný pokus, bonus za první dokončení kódu je ale jen jednou.
-
-## Rady
-
-- Kdo lže, nemusel vraždit. Neúplná kniha (vytržené listy) není alibi.
-- Dva opisy jednoho záznamu nejsou dvě potvrzení.
-- Předmět vedený jen na oddělení ještě neurčuje člověka – hledej výdejku a kódy.
-- Chceš hrát „načisto“ (třeba pro kamaráda)? Spusť `Odlozene-spisy.exe -- --profil=jmeno` – hra pak ukládá do samostatné složky a tvoje kariéra, archiv ani rozehraný spis se nezmění.
-- Každý spis má kód (např. `N222-AAAAB-A`). Kódy z 0.11 (`N??1-…`) otevírají i v 0.12 přesně tentýž případ. Stejný kód otevře stejný případ i na jiném počítači (Archiv → Otevřít podle kódu).
-
-Related: [Přehled hry](prehled-hry.md), [Obtížnosti a pavilony](obtiznosti-a-knihovna.md), [Nové spisy – autorská řešení (SPOILER)](nove-spisy-reseni-spoiler.md)
+Ve všech nových spisech je stejných dvacet profilů. Beginner pracuje se šesti lidmi, Investigator s osmi, Specialist s dvanácti a Expert se všemi dvaceti. Na vyšších obtížnostech je potřeba odvodit také čas a místo. Kód si poznamenej, pokud chceš později zkusit stejný případ znovu. Pro samostatný místní profil použij při spuštění `Odlozene-spisy.exe -- --profil=jmeno`.

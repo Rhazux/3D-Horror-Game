@@ -251,7 +251,10 @@ func review(left: VBoxContainer, right: VBoxContainer) -> void:
 		var record: Dictionary = f.display_ev(id)
 		if record.get("kind","") not in ["sample","print"] or not f.is_new(): continue
 		var compared: bool = f.lab_results.any(func(row: Dictionary) -> bool: return row.trace == id)
-		if not compared:
+		if compared:
+			var note := "Print comparison on file. A match can show contact. Check when it happened." if record.kind == "print" else "Blood comparison on file. Check when the blood was left."
+			line(left, "%s   /   %s" % [record.title,note],20,MUTED)
+		else:
 			line(left, "%s   /   %s" % [record.title,"Prepared, no comparison yet." if f.processed.has(id) else "Unprepared. Open Laboratory to examine it."],20,GOLD)
 	if not f.unread.is_empty():
 		line(left,"%d collected records still unopened." % f.unread.size(),21,GOLD)
@@ -306,8 +309,10 @@ func _review_characteristics(parent:Control) -> void:
 			var titles:=PackedStringArray()
 			for link:String in links:titles.append(f.display_ev(link).title)
 			line(parent,title+" · Incident record: "+", ".join(titles),18,MUTED)
+	if "vydejka_klic" in selected and "vydejka_klic" not in f.unread and "vraceni" not in selected:
+		line(parent,"A blank return column leaves a gap. Check for separate returns and later handovers before relying on the signature.",19,GOLD)
 	if codes.is_empty():
-		line(parent,"No compared characteristics cited. Check your records for who was present and what they did.",19,MUTED)
+		line(parent,"No Field Guide traits attached. Lab comparisons are separate. Check who was present at the time.",19,MUTED)
 		return
 	var count:=0
 	var people:Array=f.c.get("active_ids",[])

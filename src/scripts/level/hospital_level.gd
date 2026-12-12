@@ -704,6 +704,10 @@ func _window(c: Vector3, along_x: bool, w: float, bottom: float, top: float, inw
 	Geo.box(n, Vector3(0.06, h, 0.12), Vector3(w * 0.5 - 0.03, cy, 0), fm)
 	if w > 1.3:
 		Geo.box(n, Vector3(0.05, h, 0.1), Vector3(0, cy, 0), fm)
+	# Glass stops hands but still transmits light. Keep the existing movement
+	# hulls and random placement inputs independent of the interaction mask.
+	var pane := Geo.collider(n,Vector3(w,h,.024),Vector3(0,cy,0),Vector3.ZERO,2)
+	pane.set_meta("sealed_pane",true)
 	Geo.box(n, Vector3(w - 0.08, h - 0.08, 0.012), Vector3(0, cy, 0), Mats.glass(), Vector3.ZERO, false)
 	Geo.box(n, Vector3(w + 0.1, 0.04, 0.22), Vector3(0, bottom - 0.015, dz * 0.1), Mats.metal_cream())
 	if h > 1.0:
@@ -1018,13 +1022,13 @@ func _nurse_station() -> void:
 	Props.spawn(self, "wall_clock", Vector3(7.61, 2.35, -3.0), 90, false)
 	Props.spawn(self, "whiteboard", Vector3(7.61, 1.55, 1.9), 90, false)
 	Props.spawn(self, "radiator", Vector3(13.88, 0, 2.5), -90)
-	Geo.label(self, "ROZPIS SLUŽEB – LISTOPAD\nPo  E. Malá\nÚt  J. Kříž\nSt  E. Malá\nČt  ???\n\nPOKOJ 104 – ZVONEK ZASE ZVONÍ!\nlůžko 1 je přece prázdné...",
+	Geo.label(self, "NOVEMBER DUTY ROTA\nMon   E. Mala\nTue   J. Kriz\nWed   E. Mala\nThu   ???\n\nROOM 104 – CALL BELL AGAIN!\nBed 1 is empty…",
 		Vector3(7.65, 1.58, 1.9), Vector3(0, 90, 0), 30, 0.0016, Color(0.1, 0.18, 0.55))
 	fuse_box = FuseBox.new()
 	fuse_box.position = Vector3(13.9, 1.45, -2.4)
 	fuse_box.rotation_degrees.y = -90
 	add_child(fuse_box)
-	Geo.sign_plate(self, "ROZVADĚČ", Vector3(13.88, 2.05, -2.4), -90, 0.5, 0.12, Color(0.85, 0.7, 0.1), Color(0.1, 0.1, 0.1), 48)
+	Geo.sign_plate(self, tr("FUSE BOX"), Vector3(13.88, 2.05, -2.4), -90, 0.5, 0.12, Color(0.85, 0.7, 0.1), Color(0.1, 0.1, 0.1), 48)
 	_note("note", Vector3(10.75, 0.752, 3.3), 165, "Vzkaz pro noční službu",
 		"Pro noční službu:\n\nRozvaděč u okna zase vyhodil pojistku.\nBez proudu nejdou otevřít ani vstupní dveře!\n\nNáhradní pojistky jsou ve VYŠETŘOVNĚ\n– plechová krabička na skříňce u zdi.\n\nKód na dveřích vyšetřovny je pořád stejný.\nČas, na který nikdo z nás nezapomene.\n(4 číslice, HHMM)\n\n– sestra E. M.")
 	_papers(Vector3(10.0, 0, 0.5), 5, 1.2, 61)

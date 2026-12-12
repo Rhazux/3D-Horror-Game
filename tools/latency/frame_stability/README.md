@@ -67,3 +67,23 @@ Use hand_composition.gd as AstraTest with the same isolated export setup. The ca
 Compare the release runtime on both packages: ebfe2cd1 and 12e9bf89. COMPOSITE records the panel and texture dimensions plus every fourth opaque source sample projected into the root framebuffer. The controlled capture records the unmodified final frame, one frame with the layer hidden and one with its original visibility restored. The count requires an RGB change above 0.07 when hidden and a reversal within the larger of 0.045 and half the original change. The included 89-frame before/after sequence shows actual collection and filing without a layout override. A zero rectangle and a missing final image are separate observations.
 
 For regular uncapped performance measurements live_route.gd only counts drawable hand/terminal frames, zero-sized panels and disabled update modes in LAYOUT_END. It also checks the active camera on every rendered frame. It never hides a layer or reads any images during these timed runs.
+
+## Recorded walks in 0.15.1
+
+The four replay files under [the atlas](../../../docs/atlas-0.15.1/inputs) contain 7,800 physics steps each. The navigation work used to prepare the tracks finished before measurement. The live solver and the 17-case suite provide functional coverage only.
+
+1. Extract the Windows ZIP into a disposable folder for each run. Set APPDATA, LOCALAPPDATA, TEMP and TMP to new writable test paths. Verify the EXE and PCK against [package.json](../../../docs/atlas-0.15.1/package.json).
+2. Use the override section above with the absolute path to `replay_151.gd`. Unpack one input with gzip to `walk.json` in the output directory. Use the case code in its filename. Do not mix the files across addresses.
+3. Start the NVIDIA sampler below in another terminal. Keep its header, stop that sampler after the case and use BEGIN_UNIX and elapsed frame time to keep only telemetry in the capture period. NVIDIA reports local time. On this laptop, power.limit returns N/A. We logged enforced.power.limit separately at the same frequency and paired nearest timestamps within 650 ms. The combined command below captures both directly. No clock or power controls are required.
+4. Launch the normal renderer on an idle NVIDIA GPU, without a movie writer, debugger or a fixed render rate. For example, from a disposable copy on Windows run
+
+~~~powershell
+nvidia-smi --query-gpu=timestamp,temperature.gpu,clocks.current.graphics,power.draw,power.limit,utilization.gpu,clocks_event_reasons.sw_power_cap,clocks_event_reasons.hw_thermal_slowdown,memory.used,enforced.power.limit --format=csv,nounits -lms 500
+.\Odlozene-spisy.exe --windowed --log-file C:/QA/run.txt -- --data-dir=C:/QA/profile --out=C:/QA --solve=N113-AAA8T-A
+~~~
+
+Each step stores absolute mouse orientation (yaw and pitch in radians), movement and sprint keys, action edges, a descriptive label and a storm trigger. A scheduled falling object exercises room audio. There are no position writes, path queries by a navigator or screenshot readbacks in the measured interval. The opening file has a 30 s warm-up. The field starts after accepting it. Elapsed time comes from the game process callback in microseconds. The sample includes rendering stalls and the overhead of counters and input injection. It is not a measurement of monitor presentation.
+
+Keep every row in samples.csv. Check the END counter, 1920 × 1080 native size, 1.0 ratio, High preset, camera identity and the LAYOUT_END counters. These six counters cover visible hand frames, invalid hand area, disabled hand rendering, terminal frames, invalid terminal area and terminal reuse. The LS-3 redraws both skinned hands during its opening animation then reuses that texture. Subviewport timer readings may be delayed. Zero readings are omitted only from positive GPU timer distributions. No interval is omitted from FPS. The first six switch windows cover 30 ticks from each key press. They include movement and any nearby interaction.
+
+Recreate the summary from the repository root with `python tools/latency/frame_stability/summarize_151.py docs/atlas-0.15.1/data/replay`. FPS is 1000 divided by mean frame ms. Lows use the mean of the slowest ceil(1%) and ceil(0.1%) of frames. Percentiles use nearest rank. Per-action tables can overlap storm windows. GPU metrics from the root and child viewports must not be added together. The separate cost_by_effect diagnostics temporarily change one feature for attribution. Those frames do not count as gameplay results.

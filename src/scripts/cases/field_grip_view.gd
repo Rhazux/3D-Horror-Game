@@ -106,6 +106,8 @@ func setup(cam:Camera3D,kind:String,person:Player=null)->void:
 func _sync_visibility()->void:
 	art.visible=is_visible_in_tree() and not stowed
 
+var contact_depth := .47
+
 func follow_tip(point:Node3D)->void:
 	# The old tool finishes lowering before the new tip approaches the find.
 	target=point
@@ -128,7 +130,9 @@ func _process(delta:float)->void:
 	var visible_now:=is_visible_in_tree() and camera.current
 	if actor:visible_now=visible_now and actor.controls_enabled
 	art.visible=visible_now
-	view.render_target_update_mode=SubViewport.UPDATE_ALWAYS if visible_now else SubViewport.UPDATE_DISABLED
+	var update := SubViewport.UPDATE_ALWAYS if visible_now else SubViewport.UPDATE_DISABLED
+	if view.render_target_update_mode != update:
+		view.render_target_update_mode = update
 	if not visible_now:
 		if actor:actor.clear_field_torch()
 		return
@@ -168,18 +172,18 @@ func _process(delta:float)->void:
 			last_contact=last_contact.move_toward(tip,delta*h*2.5)
 	reach=move_toward(reach,1. if tracking else 0.,delta*(6. if tracking else 5.))
 	var blend:=smoothstep(0.,1.,reach)
-	var point:=rest.lerp(last_contact,blend)
-	point.y-=sin(blend*PI)*.019*h
 	var lift:=1.-smoothstep(0.,.28,elapsed)
 	if switch_time>0.:lift=maxf(lift,1.-smoothstep(0.,.135,switch_time))
 	if is_instance_valid(target) and switch_time==0.:lift*=1.-blend
-	var sweep:=sin(PI*lift)
-	point+=Vector2(.112*lift-.023*sweep,.65*lift)*h
-	art.position=point
+	if actor == null:
+		var point:=rest.lerp(last_contact,blend)
+		point.y-=sin(blend*PI)*.019*h
+		point+=Vector2(.112*lift-.023*sin(PI*lift),.65*lift)*h
+		art.position=point
+		art.scale=Vector2.ONE*(h/776.)*(1.+blend*.065)
 	clock+=delta
 	var closed:=smoothstep(.015,.315,elapsed)
 	if switch_time>0.:closed=smoothstep(0.,.135,switch_time)
-	art.scale=Vector2.ONE*(h/776.)*(1.+blend*.065)
 	if not is_instance_valid(target) or target.is_queued_for_deletion():
 		rig.jaw_pressure=move_toward(rig.jaw_pressure,0.,delta*6.)
 	shutter=move_toward(shutter,0.,delta*5.)
@@ -208,14 +212,15 @@ func _process(delta:float)->void:
 			rig.camera.set_frustum(height_at_near,Vector2(CROP_SHIFT*height_at_near,0),near_plane,2.1)
 		art.position=screen*.5+Vector2(h*CROP_SHIFT,0)
 		art.scale=Vector2.ONE*h/view.size.y
-		var bob:=Vector3(.0025*speed*sin(phase),.0025*cos(phase),0)
+		var stride := smoothstep(.0,1.5,speed)
+		var bob:=Vector3(.003*stride*sin(phase),(.0012+.002*stride)*cos(phase),.0014*stride*sin(phase*2.))
 		var carry_motion:=bob+Vector3(sway.x,-sway.y,0)*.10
 		carry_motion+=Vector3(.006*near_wall,-.03*near_wall-.02*running-.32*lift,.028*near_wall)
 		rig.torch_origin=Vector3(.085,-.110,-.30)+carry_motion
 		rig.pose(closed,maxf(blend,shutter),clock,sway,exposure)
 		if rig.kind=="camera":
 			var exposure_motion:=sin(PI*shutter)
-			rig.hand.position+=Vector3(.125,-.108,-.34)+carry_motion+Vector3(0,.009,-.008)*exposure_motion
+			rig.hand.position+=Vector3(.135,-.128,-.34)+carry_motion+Vector3(-.01,.029,-.008)*exposure_motion
 		elif rig.kind=="handset":
 			var listen:=smoothstep(.09,.36,elapsed)
 			rig.hand.position+=Vector3(.137+.029*listen,-.126+.060*listen,-.36+.043*listen)+carry_motion
@@ -226,7 +231,8 @@ func _process(delta:float)->void:
 			wrist+=carry_motion
 			rig.hand.position=wrist-rig.hand.basis*Vector3(0,0,.009)
 			if blend>0.0:
-				var work_depth:=clampf(-camera.to_local(target.global_position).z,.27,.54) if tracking else .47
+				if tracking: contact_depth=clampf(-camera.to_local(target.global_position).z,.27,.54)
+				var work_depth:=contact_depth
 				var contact:=camera.to_local(camera.project_position(last_contact,work_depth))
 				contact.y+=sin(PI*blend)*.009
 				var tip_here:Vector3=rig.hand.transform*rig.tip

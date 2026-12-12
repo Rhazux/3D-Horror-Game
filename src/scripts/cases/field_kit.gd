@@ -23,6 +23,20 @@ class Pocket extends Control:
 	var selected := false
 	var binding := ""
 	var large := false
+	var rise := 0.0:
+		set(value):
+			rise = value
+			queue_redraw()
+	var motion: Tween
+
+	func highlight(on: bool, animate: bool) -> void:
+		if motion: motion.kill()
+		selected = on
+		rise = 0.
+		if on and animate:
+			motion = create_tween().set_trans(Tween.TRANS_SINE)
+			motion.tween_property(self, "rise", 1., .11)
+			motion.tween_property(self, "rise", 0., .18)
 
 	func _draw() -> void:
 		var r := Rect2(Vector2.ZERO,size)
@@ -33,9 +47,10 @@ class Pocket extends Control:
 		draw_line(Vector2(0,1),Vector2(size.x,1),Color("#eee6d1") if selected else Color("#768074"),1)
 		draw_line(Vector2(size.x-1,2),size-Vector2(1,2),Color("#242a25"),1)
 		draw_rect(Rect2(0,size.y-3,size.x,3),Color("#f2c97c") if selected else Color("#242b26"))
-		var icon_area := Rect2(14,3,size.x-18,size.y-9)
+		var icon_area := Rect2(11,3,size.x-13,size.y-6)
 		var side := minf(icon_area.size.x,icon_area.size.y)
 		var icon_box := Rect2(icon_area.get_center()-Vector2.ONE*side*.5,Vector2.ONE*side)
+		icon_box.position.y -= 2.5 * rise
 		draw_texture_rect(ICONS[index],Rect2(icon_box.position+Vector2(1,2),icon_box.size),false,Color(0,0,0,.37))
 		draw_texture_rect(ICONS[index],icon_box,false)
 		var font_size:=16 if large else 14
@@ -133,7 +148,7 @@ func _ready() -> void:
 	tray.add_child(rail)
 	var legend:=VBoxContainer.new()
 	legend.name="SelectedTool"
-	legend.custom_minimum_size.x=125
+	legend.custom_minimum_size.x=148
 	legend.alignment=BoxContainer.ALIGNMENT_CENTER
 	legend.add_theme_constant_override("separation",2)
 	rail.add_child(legend)
@@ -195,26 +210,28 @@ func _pocket(i:int, extent:Vector2) -> Pocket:
 func _layout() -> void:
 	var width:=get_viewport_rect().size.x
 	details.columns=1 if width<610 else 2
-	var tile_width:=clampf(width*.05,48.,74.)
+	var tile_width:=clampf(width*.054,48.,82.)
 	for pocket in pockets:
 		pocket.large=GameState.text_large
-		pocket.custom_minimum_size=Vector2(tile_width,62 if GameState.text_large else 58)
+		pocket.custom_minimum_size=Vector2(tile_width,70 if GameState.text_large else 64)
 		pocket.queue_redraw()
 	reset_size()
 
 func select(kind:String, announce:=true) -> void:
+	var previous := active
 	active=IDS.find(kind)
 	if active<0:return
 	for i in IDS.size():
 		var binding:=Brief.key_name("tool_"+IDS[i])
 		for pocket:Pocket in [pockets[i],card_icons[i]]:
 			pocket.binding=binding
-			pocket.selected=i==active
+			pocket.highlight(i==active, previous!=active and announce and not GameState.calm_motion)
 			pocket.queue_redraw()
 	heading.text=tr("Field kit")
 	action_key.text=Brief.key_name("field_kit")
 	instruction.text=tr("Close")
 	roll_name.text=tr(NAMES[active])
+	roll_name.visible=true
 	roll_key.text=tr("LMB") if kind=="camera" else Brief.key_name("flashlight" if kind=="torch" else "interact")
 	roll_action.text=tr(SHORT_ACTION[active])
 	roll_help.visible=announce
@@ -224,7 +241,7 @@ func select(kind:String, announce:=true) -> void:
 	header.visible=expanded
 	if fade:fade.kill()
 	modulate.a=1.
-	timer.start(3.2)
+	timer.start(2.4)
 	reset_size()
 
 func toggle() -> void:

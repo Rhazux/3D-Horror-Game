@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+READY 8800 (1920.0, 1080.0) scale 1.0 preset 2
+SETTINGS native (1920.0, 1080.0) ratio 1.0 FOV 75.0 vsync false cap 0 MSAA 2 fog true SSR true SDFGI true
+CAMERA_START true /root/CaseGame/Player/@Node3D@4036/@Camera3D@4037
+BEGIN_UNIX 1797095267.643
+ROOM 1 Reception
+ROOM 701
+ROOM 1174 Medical records
+ROOM 1917
+ROOM 2050 Reception
+ROOM 2407 Corridor A
+ROOM 2805 Nurses’ station
+ERROR: Condition "p_elem->_root" is true.
+   at: SelfList<class GodotBody3D>::List::add (.\core/templates/self_list.h:46)
+ROOM 3663 Corridor A
+ROOM 3859 Reception
+ROOM 4251
+ROOM 4265 Reception
+ROOM 4290
+ROOM 4420 Medical records
+ROOM 4824
+ROOM 4957 Reception
+ROOM 5407 Corridor A
+ROOM 5684 Nurses’ station
+ROOM 6238 Corridor A
+ROOM 6479 Reception
+ROOM 7276
+LAYOUT_END [12038,0,0,1850,0,0]
+CAMERA_END 0 0
+FOUND ["uvod", "serizeni", "trait_E", "zaznam_mista", "trait_B", "vypadky", "ambient_D"]
+END 7801 rendered_count 13983 m 178.977351968337 events 30 collected 7

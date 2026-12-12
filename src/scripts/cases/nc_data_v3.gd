@@ -15,7 +15,7 @@ const TRAITS := {
 		"what": "Two parallel notches pressed into a lock, latch or edge by the same flat tool.",
 		"valid": "Both notches, the same spacing between them and the same angled shoulder on each notch.",
 		"similar": "A single scratch, a screwdriver slip or a worn keyhole can look like a notch. One notch alone is not a match.",
-		"action": "Photograph the mark under raking light, then compare the photograph with the reference relief."},
+		"action": "Examine the recorded close-up. Compare the spacing and shoulder of both notches with the reference relief."},
 	"B": {"id": "waxed_cord", "name": "Waxed Cord", "method": "sample",
 		"what": "Three-ply cotton cord with a brown wax coating, used to tie bundles and parcels.",
 		"valid": "Three plies twisted to the right, wax filling the grooves and a waxy sheen where it was knotted.",

@@ -77,6 +77,16 @@ static func view(result: Dictionary, c: Dictionary) -> Dictionary:
 				d.proves = Brief.message("result.one" if prefix.begins_with("Tvé přílohy samy") else "result.possible", {"options": ", ".join(recorded_options)})
 			else:
 				d.proves = Brief.Terms.Legacy.text(old)
+		# A subset can point to the wrong key holder. Never present it as proof.
+		if STATES[d.state] == "wrong" and d.get("possible_ids", []).size() == 1:
+			var only := answer(c,k,d.possible_ids[0])
+			if only != d.truth_text:
+				d.proves = "Seen in isolation, your attachments point to %s. Other records rule that out." % only
+			else:
+				d.proves = "Your attachments point to %s, which differs from your answer." % only
+		if k == "who" and STATES[d.state] == "wrong" and evidence.has("vydejka_klic") and evidence.has("vraceni") and evidence.has("predani"):
+			if evidence.vydejka_klic.title in support and evidence.vydejka_klic.get("facts",[]).any(func(fact):return fact.get("person","")==d.answer):
+				d.why += " A signature records the issue. The return was filed separately. " + str(evidence.vraceni.front) + " " + str(evidence.predani.front)
 		for record: Dictionary in d.get("decisive", []):
 			var ev: Dictionary = evidence.get(record.get("id", ""), {})
 			if not ev.is_empty():

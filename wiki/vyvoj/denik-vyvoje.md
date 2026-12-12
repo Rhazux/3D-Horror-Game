@@ -7,6 +7,14 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-12 · 0.15.1-dev
+
+V [[stav-0-15-1|0.15.1]] má hráč při zamíření název konkrétního spisu a informaci o dosahu. V J lze navázat přímo dalším porovnáním a vyzkoušet znak na profilech. Samostatné hraní vedlo k opravě dosahu přes sklo, k oddělení otisku od okamžiku předání klíče a k jednorázovému použití kódu při přímém startu. V kině jsou širší dveře a ústředna hledá volný úsek zdi i mimo plnou místnost. V nemocnici se vrátil správný popis místa. Karta svědka už netvrdí, že dvoje vzdálené dveře ústí do stejného rohu.
+
+**Přejímka** proběhla na rozbaleném staženém balíčku. Automatický řešič prošel všech 17 technických případů. Oba další agentní průchody proběhly bez přístupu k řešení. V kapli byly podložené 3 ze 3 odpovědí a v kině 2 ze 2. Oba agenti znovu otevřeli zprávu v archivu. [Film, detaily i přetrvávající potíže s orientací](../../docs/atlas-0.15.1/prvni-hrani.md)
+
+Při měření jsme oddělili výpočet trasy od hraní. Záznamy obsahují všechny intervaly, včetně nejpomalejších interakcí. Na RTX 4060 Laptop se stabilních 120 FPS dosáhnout nepodařilo. Zůstávají diagnostická hlášení fyziky v nemocnici, vykreslování kaple při pevných 20 FPS a uvolnění prostředků při ukončení přímého startu. [Reprodukce a telemetrie](../../docs/atlas-0.15.1/vykon.md) · [Galerie výbavy](../../docs/atlas-0.15.1/README.md)
+
 ## 2026-12-12 · 0.15.0-dev
 
 Hráč může mít baterku v první kapse, kolečkem vybírat nástroje a pod Tab prohlédnout celou výbavu. Pohyb ruky teď odpovídá perspektivě hráče. Odběr na Beginner přímo připraví správný nástroj. Deník propojuje porovnanou stopu, konkrétní profily a záznamy přiložené k obvinění. První samostatné agentní hraní kina ukázalo, že správné jméno a předmět ještě nezaručí úplný důkazní spis. Podle toho jsme doplnili zpětnou vazbu v návrhu protokolu. [[stav-0-15|Vyšetřování, přílohy a záznam prvního hraní]]

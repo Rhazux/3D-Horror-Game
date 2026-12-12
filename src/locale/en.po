@@ -1025,7 +1025,7 @@ msgid "pause.restart"
 msgstr "Restart"
 
 msgid "pause.menu"
-msgstr "Main Menu"
+msgstr "Return to office"
 
 msgid "pause.quit"
 msgstr "Quit Game"
@@ -1166,7 +1166,7 @@ msgid "result.new"
 msgstr "New Case"
 
 msgid "result.menu"
-msgstr "Main Menu"
+msgstr "Return to office"
 
 msgid "result.heading"
 msgstr "Case Outcome · Spoilers"
@@ -1811,7 +1811,7 @@ msgid "result.conflicting"
 msgstr "The attached records contradict one another."
 
 msgid "result.one"
-msgstr "Your attachments establish one answer: {options}."
+msgstr "Considered on their own, your attachments point to {options}."
 
 msgid "result.contradiction"
 msgstr "The conflicting record is “{record}”. {finding}"

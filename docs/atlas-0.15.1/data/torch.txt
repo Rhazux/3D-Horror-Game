@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+WRIST sample projection_delta_px 0.00031121945358 location (0.646613, 0.811568)
+WRIST print projection_delta_px 0.00031121945358 location (0.646613, 0.809934)
+WRIST tweezers projection_delta_px 0.00031121945358 location (0.646613, 0.807578)
+WRIST lift_tape projection_delta_px 0.00030517578125 location (0.646613, 0.807074)
+WRIST camera projection_delta_px 0.00037126237294 location (0.685214, 0.996685)
+PAD camera mm from button centre 6.99328910559416
+POSE torch origin error 0.00000041836188 axis agreement 1.0
+WRIST torch projection_delta_px 0.00082114402903 location (0.638567, 0.922736)
+PAD torch mm from button centre 6.99694873765111
+WRIST key projection_delta_px 0.00018310546875 location (0.61505, 0.73359)
+WRIST photo projection_delta_px 0.00044434264419 location (0.63745, 0.71714)
+WRIST folio projection_delta_px 0.00027295752079 location (0.635335, 0.71205)
+WRIST cassette projection_delta_px 0.00030517578125 location (0.635832, 0.731995)
+WRIST handset projection_delta_px 0.00043158372864 location (0.687515, 0.902515)
+POSE walk8 origin error 0.00000042389809 axis agreement 1.00000011920929
+WRIST walk8 projection_delta_px 0.00069590786006 location (0.637949, 0.925286)
+PAD walk8 mm from button centre 6.99694873765111
+POSE walk42 origin error 0.00000012219861 axis agreement 1.00000011920929
+WRIST walk42 projection_delta_px 0.00047669981723 location (0.634564, 0.911118)
+PAD walk42 mm from button centre 6.99694873765111
+POSE walk88 origin error 0.00000034882723 axis agreement 1.0
+WRIST walk88 projection_delta_px 0.00069053395418 location (0.635347, 0.912507)
+PAD walk88 mm from button centre 6.99694873765111
+WALL RESPONSE true blend 0.88937278926567 distance 0.31492853164673
+POSE lower origin error 0.00000012219861 axis agreement 1.00000011920929
+WRIST lower projection_delta_px 0.00137701584026 location (0.673242, 0.95268)
+PAD lower mm from button centre 6.99694873765111
+POSE kit origin error 0.00000046217627 axis agreement 1.0
+WRIST kit projection_delta_px 0.00027295752079 location (0.673245, 0.952623)
+PAD kit mm from button centre 6.99694873765111
+POSE wall-1024x768 origin error 0.00000038260018 axis agreement 1.00000011920929
+WRIST wall-1024x768 projection_delta_px 0.0006573687424 location (0.731007, 0.95073)
+PAD wall-1024x768 mm from button centre 6.99694873765111
+POSE wall-1600x720 origin error 0.00000032578723 axis agreement 1.00000011920929
+WRIST wall-1600x720 projection_delta_px 0.00052148458781 location (0.638604, 0.948361)
+PAD wall-1600x720 mm from button centre 6.99694873765111
+GRIP COMPLETE errors 0

@@ -68,7 +68,15 @@ func go() -> void:
 	expect(not trace.is_empty(),"physical trace available")
 	if not trace.is_empty():
 		file.collect(trace.id,trace.room,2)
-		desk.open_desk("journal",trace.id)
+		desk._navigate("dukazy")
+		await process_frame
+		var review := false
+		for candidate:Button in desk.find_children("*","Button",true,false):
+			if candidate.is_visible_in_tree() and candidate.text.contains("Next check"):
+				candidate.pressed.emit()
+				review = true
+				break
+		expect(review and desk._sel == trace.id, "pending evidence opens the exact source")
 		await process_frame
 		press(desk,"Compare with the Field Guide reference")
 		expect(file.recognised(trace.id),"comparison callback recognises selected trace")
@@ -77,7 +85,8 @@ func go() -> void:
 		expect(file.lab_log.size()==n,"repeat inspection does not duplicate log")
 		press(desk,"Use in report")
 		expect(trace.id in file.draft.support,"citation saved from the actual evidence card")
-		press(desk,"View matching profiles")
+		press(desk,"Test this trait in People")
+		expect(file.trait_filter.has(trace.id), "test action applies this characteristic")
 		expect(desk._tab=="podezreli","direct evidence-to-People navigation")
 		var chip:Button
 		for candidate:Button in desk.find_children("*","Button",true,false):
@@ -86,7 +95,6 @@ func go() -> void:
 				break
 		expect(is_instance_valid(chip),"People offers a reversible characteristic control")
 		if is_instance_valid(chip):
-			chip.pressed.emit()
 			expect(file.trait_filter.has(trace.id),"selected hypothesis")
 			var snapshot=file.get_script().from_dict(file.to_dict())
 			expect(snapshot.trait_filter==file.trait_filter and snapshot.draft.support==file.draft.support and snapshot.recognised(trace.id),"save round-trip of hypothesis, recognition and citation")

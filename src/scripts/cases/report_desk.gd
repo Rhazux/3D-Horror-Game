@@ -243,8 +243,8 @@ func review(left: VBoxContainer, right: VBoxContainer) -> void:
 	if not missing.is_empty(): line(left,"Missing answers   /   "+", ".join(missing),24,GOLD,Bold)
 	if selected.is_empty(): line(left,"No evidence attached.",24,GOLD,Bold)
 	if missing.is_empty() and not selected.is_empty():
-		line(left,"All fields filled",29,MINT,Bold)
-		line(left,"Form complete. Proof is assessed at the exit. Which record rules out the other plausible account?",22,MUTED)
+		line(left,"Draft filled in",29,WHITE,Bold)
+		line(left,"Review the sources under each answer. An answer can be correct even when its evidence is incomplete.",22,MUTED)
 	if "sync" in order:
 		line(left,"For the clocks, include both recordings and a record showing why the event was unique.",21,GOLD)
 	for id in selected:
@@ -258,9 +258,61 @@ func review(left: VBoxContainer, right: VBoxContainer) -> void:
 	line(right,tr("Press %s to close. Walk to the street exit and choose Submit Report.") % Result.Brief.key_name("journal"),23,GOLD,Bold)
 	line(left,"Field Guide shows the exit. You can read the result again in the office archive.",21,MUTED)
 	line(right,"Your statement",30,WHITE,Bold)
+	var sources:=_review_sources()
 	for k: String in order:
 		action(right,"question/"+k,TITLES[k]+"   /   "+value_for(k),go.bind(0,k,"question/"+k))
+		if k=="who" and f.is_v3():
+			_review_characteristics(right)
+		var titles:Array=sources.get(k,[])
+		if not titles.is_empty():
+			line(right,"Cited records to check: "+", ".join(titles),19,MUTED)
+		elif k!="who" or not f.is_v3():
+			line(right,"Check which attachment establishes this answer.",19,GOLD)
 	line(right,"ATTACHED RECORDS   /   "+str(selected.size()),19,MINT,Mono)
 	for e: Dictionary in f.display_evidence():
 		if e.id in selected: line(right,"•   "+str(e.title),22,WHITE)
 	action(right,"edit","Edit evidence",go.bind(1,question,"page/1"))
+
+# These headings describe the subjects of records the player has actually
+# opened and cited. No claim is graded and no undiscovered record is named.
+func _review_sources() -> Dictionary:
+	var groups:={
+		"who":["alibi","group_alibi","absent","key_hold","key_return","sig_link","attacker_bled"],
+		"item":["item","item_no","issues"], "window":["window","cam","clock_ref"],
+		"place":["place","needs_key"], "sync":["cam","sync","clock_ref","flicker_unique"],
+		"dispute":["key_hold","key_return","issues","item_no"]}
+	var sources:={}
+	for id:String in selected:
+		if not f.has(id) or id in f.unread:continue
+		var record:Dictionary=f.display_ev(id)
+		for fact:Dictionary in record.get("facts",[]):
+			for k:String in order:
+				if fact.get("t","") in groups.get(k,[]):
+					if not sources.has(k):sources[k]=[]
+					if record.title not in sources[k]:sources[k].append(record.title)
+	return sources
+
+func _review_characteristics(parent:Control) -> void:
+	var codes:Array[String]=[]
+	for id:String in selected:
+		if not f.recognised(id):continue
+		var code:String=f.trait_code(id)
+		if code not in codes:codes.append(code)
+		var links:Array=f.trait_links(id).filter(func(link):return link in selected and link not in f.unread)
+		var title:String=f.display_ev(id).title
+		if links.is_empty():
+			line(parent,title+" · Compared. No cited record dates this mark to the incident.",18,GOLD)
+		else:
+			var titles:=PackedStringArray()
+			for link:String in links:titles.append(f.display_ev(link).title)
+			line(parent,title+" · Incident record: "+", ".join(titles),18,MUTED)
+	if codes.is_empty():
+		line(parent,"No compared characteristics cited. Check your records for who was present and what they did.",19,MUTED)
+		return
+	var count:=0
+	var people:Array=f.c.get("active_ids",[])
+	for pid:String in people:
+		var signature:Array=f.person_signature(pid)
+		if codes.all(func(code):return code in signature):count+=1
+	line(parent,"%d of %d active profiles match the characteristics you cited."%[count,people.size()],20,GOLD if count>1 else WHITE)
+	if count>1:line(parent,"Which independent record distinguishes the accused from the other matching profiles?",18,MUTED)

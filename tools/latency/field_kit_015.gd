@@ -7,8 +7,10 @@ var task:=""
 var errors:=0
 var frames:=0
 var log_file:FileAccess
+var capture_motion:=false
 func _ready():
 	process_mode=Node.PROCESS_MODE_ALWAYS
+	capture_motion="--motion" in OS.get_cmdline_user_args()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):folder=a.substr(6)
 		if a.begins_with("--task="):task=a.substr(7)
@@ -149,12 +151,21 @@ func run():
 				break
 		if actor._focus!=n:print("FAIL aim");gs.quit_game(1);return
 		var found:int=game.file.found.size()
+		if capture_motion:
+			for i in 8:await sample("before",game.held_model.tool)
 		send()
-		await ticks(4)
+		if capture_motion:
+			for i in 4:await sample("draw",task)
+		else:await ticks(4)
 		check(game.file.held_tool==task,"Beginner selects real tool")
 		number(KEY_4)
 		send()
-		await ticks(110)
+		if capture_motion:
+			var start:float=actor.rotation.y
+			for i in 77:
+				actor.rotation.y=start+.022*sin(PI*clampf(i/28.,0.,1.))
+				await sample("journal" if game.desk.visible else "action",task)
+		else:await ticks(110)
 		check(n.collected and game.file.found.size()==found+1 and game.desk.visible,"single collection while switching")
 		print("TAKEN ",task," ",n.collected," ",game.file.found.size()-found)
 	log_file.close()

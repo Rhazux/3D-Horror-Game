@@ -1,0 +1,20 @@
+{
+  "projectors": {
+    "before": [
+      "FLASH COMPLETE approach shadowed projectors 3",
+      "FLASH COMPLETE return shadowed projectors 3"
+    ],
+    "after": [
+      "FLASH COMPLETE approach shadowed projectors 3",
+      "FLASH COMPLETE return shadowed projectors 3"
+    ]
+  },
+  "ssim": {
+    "approach-before": 0.998035,
+    "approach-peak": 0.997787,
+    "approach-after": 0.997617,
+    "return-before": 0.997709,
+    "return-peak": 0.997326,
+    "return-after": 0.998385
+  }
+}

@@ -768,6 +768,19 @@ func _prewarm() -> void:
 				await get_tree().process_frame
 		cam.queue_free()
 		player.cam.current=true
+	# Submit the reverse view behind the loading screen, then return to the
+	# player's actual view while the remaining journal pages are warmed.
+	var reverse_view: Camera3D
+	if level.get_script() == preload("res://scripts/cases/original_case_hospital.gd"):
+		reverse_view = Camera3D.new()
+		reverse_view.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		reverse_view.fov = player.cam.fov
+		reverse_view.far = player.cam.far
+		reverse_view.near = player.cam.near
+		add_child(reverse_view)
+		reverse_view.global_transform = player.cam.global_transform
+		reverse_view.rotate_object_local(Vector3.UP, PI)
+		reverse_view.make_current()
 	var keep: String = desk._tab
 	var keep_mode: String = desk.mode
 	desk.mode = "journal"
@@ -776,6 +789,10 @@ func _prewarm() -> void:
 		desk.show()
 		desk._redraw()
 		await get_tree().process_frame
+		if is_instance_valid(reverse_view):
+			player.cam.make_current()
+			reverse_view.queue_free()
+			reverse_view = null
 	desk._tab = keep
 	for t2 in ["lab", "zaver"]:
 		desk.mode = "terminal"

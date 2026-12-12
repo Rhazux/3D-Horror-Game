@@ -1,0 +1,266 @@
+{
+  "0stock": {
+    "all": {
+      "fps": 114.18,
+      "low1": 85.73,
+      "count": 1189,
+      "p99_ms": 10.663,
+      "max_ms": 13.692,
+      "within120": 29.2
+    },
+    "turn": {
+      "fps": 118.62,
+      "low1": 93.39,
+      "count": 54,
+      "p99_ms": 10.708,
+      "max_ms": 10.708,
+      "within120": 53.7
+    },
+    "strike": {
+      "fps": 112.79,
+      "low1": 80.01,
+      "count": 131,
+      "p99_ms": 11.71,
+      "max_ms": 13.286,
+      "within120": 27.5
+    },
+    "approach": {
+      "fps": 114.31,
+      "low1": 81.38,
+      "count": 343,
+      "p99_ms": 11.556,
+      "max_ms": 13.692,
+      "within120": 28.3
+    },
+    "after": {
+      "fps": 109.69,
+      "low1": 96.45,
+      "count": 457,
+      "p99_ms": 10.209,
+      "max_ms": 10.663,
+      "within120": 4.4
+    },
+    "settings": "SETTINGS -1 1000 rays 512",
+    "clock_mhz": 2287.5
+  },
+  "1eight": {
+    "all": {
+      "fps": 109.35,
+      "low1": 82.99,
+      "count": 1139,
+      "p99_ms": 11.411,
+      "max_ms": 13.854,
+      "within120": 14.7
+    },
+    "turn": {
+      "fps": 112.29,
+      "low1": 91.68,
+      "count": 51,
+      "p99_ms": 10.908,
+      "max_ms": 10.908,
+      "within120": 11.8
+    },
+    "strike": {
+      "fps": 107.03,
+      "low1": 77.76,
+      "count": 125,
+      "p99_ms": 11.867,
+      "max_ms": 13.854,
+      "within120": 21.6
+    },
+    "approach": {
+      "fps": 109.19,
+      "low1": 80.96,
+      "count": 328,
+      "p99_ms": 11.956,
+      "max_ms": 13.323,
+      "within120": 12.2
+    },
+    "after": {
+      "fps": 106.42,
+      "low1": 96.5,
+      "count": 443,
+      "p99_ms": 10.259,
+      "max_ms": 10.617,
+      "within120": 1.1
+    },
+    "settings": "SETTINGS 8 1000 rays 512",
+    "clock_mhz": 2175.0
+  },
+  "2serial": {
+    "all": {
+      "fps": 109.57,
+      "low1": 82.93,
+      "count": 1141,
+      "p99_ms": 11.387,
+      "max_ms": 13.402,
+      "within120": 11.2
+    },
+    "turn": {
+      "fps": 112.66,
+      "low1": 90.56,
+      "count": 51,
+      "p99_ms": 11.043,
+      "max_ms": 11.043,
+      "within120": 9.8
+    },
+    "strike": {
+      "fps": 105.96,
+      "low1": 77.89,
+      "count": 124,
+      "p99_ms": 12.274,
+      "max_ms": 13.402,
+      "within120": 21.0
+    },
+    "approach": {
+      "fps": 110.12,
+      "low1": 81.64,
+      "count": 330,
+      "p99_ms": 12.03,
+      "max_ms": 12.792,
+      "within120": 14.5
+    },
+    "after": {
+      "fps": 107.8,
+      "low1": 95.0,
+      "count": 449,
+      "p99_ms": 10.444,
+      "max_ms": 10.763,
+      "within120": 1.8
+    },
+    "settings": "SETTINGS -1 5000 rays 512",
+    "clock_mhz": 2175.0
+  },
+  "3ray256": {
+    "all": {
+      "fps": 108.66,
+      "low1": 75.16,
+      "count": 1132,
+      "p99_ms": 11.709,
+      "max_ms": 24.974,
+      "within120": 11.7
+    },
+    "turn": {
+      "fps": 111.1,
+      "low1": 93.34,
+      "count": 51,
+      "p99_ms": 10.713,
+      "max_ms": 10.713,
+      "within120": 9.8
+    },
+    "strike": {
+      "fps": 105.21,
+      "low1": 80.06,
+      "count": 123,
+      "p99_ms": 12.355,
+      "max_ms": 12.626,
+      "within120": 18.7
+    },
+    "approach": {
+      "fps": 109.3,
+      "low1": 78.91,
+      "count": 328,
+      "p99_ms": 12.067,
+      "max_ms": 13.647,
+      "within120": 14.3
+    },
+    "after": {
+      "fps": 106.36,
+      "low1": 71.31,
+      "count": 443,
+      "p99_ms": 11.101,
+      "max_ms": 24.974,
+      "within120": 0.9
+    },
+    "settings": "SETTINGS -1 1000 rays 256",
+    "clock_mhz": 2175.0
+  },
+  "4eight": {
+    "all": {
+      "fps": 109.28,
+      "low1": 85.05,
+      "count": 1138,
+      "p99_ms": 11.21,
+      "max_ms": 13.442,
+      "within120": 11.2
+    },
+    "turn": {
+      "fps": 112.84,
+      "low1": 92.57,
+      "count": 51,
+      "p99_ms": 10.803,
+      "max_ms": 10.803,
+      "within120": 13.7
+    },
+    "strike": {
+      "fps": 105.68,
+      "low1": 83.74,
+      "count": 123,
+      "p99_ms": 11.852,
+      "max_ms": 12.032,
+      "within120": 22.0
+    },
+    "approach": {
+      "fps": 108.94,
+      "low1": 80.93,
+      "count": 327,
+      "p99_ms": 11.453,
+      "max_ms": 13.442,
+      "within120": 13.8
+    },
+    "after": {
+      "fps": 107.6,
+      "low1": 96.82,
+      "count": 448,
+      "p99_ms": 10.234,
+      "max_ms": 10.374,
+      "within120": 0.4
+    },
+    "settings": "SETTINGS 8 1000 rays 512",
+    "clock_mhz": 2175.0
+  },
+  "5stock": {
+    "all": {
+      "fps": 104.32,
+      "low1": 74.56,
+      "count": 1087,
+      "p99_ms": 11.68,
+      "max_ms": 27.666,
+      "within120": 10.5
+    },
+    "turn": {
+      "fps": 111.56,
+      "low1": 92.51,
+      "count": 50,
+      "p99_ms": 10.81,
+      "max_ms": 10.81,
+      "within120": 14.0
+    },
+    "strike": {
+      "fps": 105.83,
+      "low1": 86.03,
+      "count": 124,
+      "p99_ms": 11.481,
+      "max_ms": 11.767,
+      "within120": 16.1
+    },
+    "approach": {
+      "fps": 108.42,
+      "low1": 61.46,
+      "count": 325,
+      "p99_ms": 11.895,
+      "max_ms": 27.666,
+      "within120": 14.2
+    },
+    "after": {
+      "fps": 96.35,
+      "low1": 84.89,
+      "count": 401,
+      "p99_ms": 11.668,
+      "max_ms": 11.958,
+      "within120": 0.2
+    },
+    "settings": "SETTINGS -1 1000 rays 512",
+    "clock_mhz": 2175.0
+  }
+}

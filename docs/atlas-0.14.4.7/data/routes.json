@@ -1,0 +1,552 @@
+{
+  "old0": {
+    "all": {
+      "fps": 129.05,
+      "low1": 85.42,
+      "count": 5906,
+      "p99_ms": 10.534,
+      "max_ms": 25.186,
+      "within120": 67.9
+    },
+    "turn": {
+      "fps": 117.61,
+      "low1": 90.13,
+      "count": 53,
+      "p99_ms": 11.095,
+      "max_ms": 11.095,
+      "within120": 35.8
+    },
+    "strike": {
+      "fps": 110.31,
+      "low1": 75.0,
+      "count": 129,
+      "p99_ms": 12.311,
+      "max_ms": 14.356,
+      "within120": 27.1
+    },
+    "approach": {
+      "fps": 113.66,
+      "low1": 81.06,
+      "count": 341,
+      "p99_ms": 11.831,
+      "max_ms": 13.36,
+      "within120": 23.8
+    },
+    "after": {
+      "fps": 109.55,
+      "low1": 96.37,
+      "count": 456,
+      "p99_ms": 10.29,
+      "max_ms": 10.531,
+      "within120": 4.6
+    },
+    "return": {
+      "fps": 107.68,
+      "low1": 82.64,
+      "count": 434,
+      "p99_ms": 11.944,
+      "max_ms": 12.405,
+      "within120": 6.7
+    },
+    "ready_ms": 7917.602,
+    "gpu_median_pct": 95.0,
+    "other_game_max_pct": 0.0,
+    "finish": "FINISH N113-AAA8T-A 6590 42.6945266490075 m, panels 1 found 1 pause false time 45778.966",
+    "sha256_pck": "ff863600911f9839cb95b1ece5bd29f3b8ba0e7f892d13a4c537b8fe1f099580"
+  },
+  "new0": {
+    "all": {
+      "fps": 118.24,
+      "low1": 79.04,
+      "count": 5411,
+      "p99_ms": 11.383,
+      "max_ms": 37.323,
+      "within120": 52.4
+    },
+    "turn": {
+      "fps": 112.8,
+      "low1": 90.91,
+      "count": 51,
+      "p99_ms": 11.0,
+      "max_ms": 11.0,
+      "within120": 17.6
+    },
+    "strike": {
+      "fps": 107.19,
+      "low1": 76.64,
+      "count": 125,
+      "p99_ms": 12.864,
+      "max_ms": 13.233,
+      "within120": 20.8
+    },
+    "approach": {
+      "fps": 109.19,
+      "low1": 79.94,
+      "count": 328,
+      "p99_ms": 11.971,
+      "max_ms": 13.741,
+      "within120": 12.2
+    },
+    "after": {
+      "fps": 96.95,
+      "low1": 59.36,
+      "count": 404,
+      "p99_ms": 11.524,
+      "max_ms": 37.323,
+      "within120": 2.2
+    },
+    "return": {
+      "fps": 104.8,
+      "low1": 81.48,
+      "count": 423,
+      "p99_ms": 12.158,
+      "max_ms": 12.383,
+      "within120": 2.6
+    },
+    "ready_ms": 9457.49,
+    "gpu_median_pct": 94.63,
+    "other_game_max_pct": 0.0,
+    "finish": "FINISH N113-AAA8T-A 6590 42.6944347678364 m, panels 1 found 1 pause false time 45776.113",
+    "sha256_pck": "05d1e01069cc7b0e89bbf93877150fab3daa87925e2e2b8c9875b16415eda590"
+  },
+  "new1": {
+    "all": {
+      "fps": 133.48,
+      "low1": 88.46,
+      "count": 9277,
+      "p99_ms": 10.332,
+      "max_ms": 22.867,
+      "within120": 73.9
+    },
+    "turn": {
+      "fps": 153.84,
+      "low1": 93.35,
+      "count": 69,
+      "p99_ms": 10.712,
+      "max_ms": 10.712,
+      "within120": 95.7
+    },
+    "strike": {
+      "fps": 129.5,
+      "low1": 98.47,
+      "count": 152,
+      "p99_ms": 9.951,
+      "max_ms": 10.359,
+      "within120": 94.7
+    },
+    "approach": {
+      "fps": 110.92,
+      "low1": 70.53,
+      "count": 332,
+      "p99_ms": 11.562,
+      "max_ms": 21.467,
+      "within120": 20.5
+    },
+    "after": {
+      "fps": 120.07,
+      "low1": 90.43,
+      "count": 501,
+      "p99_ms": 10.582,
+      "max_ms": 11.678,
+      "within120": 49.1
+    },
+    "return": {
+      "fps": 120.1,
+      "low1": 80.47,
+      "count": 484,
+      "p99_ms": 9.73,
+      "max_ms": 22.867,
+      "within120": 58.3
+    },
+    "ready_ms": 9815.869,
+    "gpu_median_pct": 94.35,
+    "other_game_max_pct": 0.0,
+    "finish": "FINISH N213-AD4CK-A 10008 56.3419718945102 m, panels 1 found 1 pause false time 69511.73",
+    "sha256_pck": "05d1e01069cc7b0e89bbf93877150fab3daa87925e2e2b8c9875b16415eda590"
+  },
+  "old1": {
+    "all": {
+      "fps": 131.62,
+      "low1": 86.79,
+      "count": 9147,
+      "p99_ms": 10.424,
+      "max_ms": 25.185,
+      "within120": 66.7
+    },
+    "turn": {
+      "fps": 134.11,
+      "low1": 81.13,
+      "count": 61,
+      "p99_ms": 12.326,
+      "max_ms": 12.326,
+      "within120": 60.7
+    },
+    "strike": {
+      "fps": 110.12,
+      "low1": 82.9,
+      "count": 129,
+      "p99_ms": 12.059,
+      "max_ms": 12.065,
+      "within120": 10.1
+    },
+    "approach": {
+      "fps": 109.3,
+      "low1": 79.99,
+      "count": 328,
+      "p99_ms": 12.064,
+      "max_ms": 12.774,
+      "within120": 17.1
+    },
+    "after": {
+      "fps": 118.0,
+      "low1": 92.23,
+      "count": 491,
+      "p99_ms": 10.372,
+      "max_ms": 11.258,
+      "within120": 39.5
+    },
+    "return": {
+      "fps": 120.22,
+      "low1": 77.51,
+      "count": 484,
+      "p99_ms": 9.77,
+      "max_ms": 25.185,
+      "within120": 60.7
+    },
+    "ready_ms": 9849.061,
+    "gpu_median_pct": 94.455,
+    "other_game_max_pct": 0.0,
+    "finish": "FINISH N213-AD4CK-A 10008 56.3249631860403 m, panels 1 found 1 pause false time 69511.525",
+    "sha256_pck": "ff863600911f9839cb95b1ece5bd29f3b8ba0e7f892d13a4c537b8fe1f099580"
+  },
+  "old2": {
+    "all": {
+      "fps": 123.34,
+      "low1": 83.85,
+      "count": 12974,
+      "p99_ms": 11.175,
+      "max_ms": 21.512,
+      "within120": 60.8
+    },
+    "turn": {
+      "fps": 144.67,
+      "low1": 92.76,
+      "count": 66,
+      "p99_ms": 10.781,
+      "max_ms": 10.781,
+      "within120": 95.5
+    },
+    "strike": {
+      "fps": 117.31,
+      "low1": 88.67,
+      "count": 137,
+      "p99_ms": 10.795,
+      "max_ms": 11.76,
+      "within120": 46.0
+    },
+    "approach": {
+      "fps": 110.8,
+      "low1": 80.23,
+      "count": 332,
+      "p99_ms": 12.233,
+      "max_ms": 12.912,
+      "within120": 27.4
+    },
+    "after": {
+      "fps": 116.49,
+      "low1": 76.95,
+      "count": 486,
+      "p99_ms": 12.414,
+      "max_ms": 14.543,
+      "within120": 41.8
+    },
+    "return": {
+      "fps": 137.48,
+      "low1": 100.06,
+      "count": 554,
+      "p99_ms": 9.377,
+      "max_ms": 10.57,
+      "within120": 97.5
+    },
+    "ready_ms": 9104.733,
+    "gpu_median_pct": 94.545,
+    "other_game_max_pct": 0.0,
+    "finish": "FINISH N313-AD885-A 15147 111.444362581461 m, panels 1 found 1 pause false time 105204.044",
+    "sha256_pck": "ff863600911f9839cb95b1ece5bd29f3b8ba0e7f892d13a4c537b8fe1f099580"
+  },
+  "new2": {
+    "all": {
+      "fps": 122.69,
+      "low1": 83.53,
+      "count": 12905,
+      "p99_ms": 11.175,
+      "max_ms": 22.583,
+      "within120": 59.1
+    },
+    "turn": {
+      "fps": 139.83,
+      "low1": 77.94,
+      "count": 63,
+      "p99_ms": 12.831,
+      "max_ms": 12.831,
+      "within120": 85.7
+    },
+    "strike": {
+      "fps": 114.61,
+      "low1": 80.52,
+      "count": 134,
+      "p99_ms": 11.202,
+      "max_ms": 13.637,
+      "within120": 32.1
+    },
+    "approach": {
+      "fps": 110.64,
+      "low1": 80.8,
+      "count": 332,
+      "p99_ms": 11.824,
+      "max_ms": 13.241,
+      "within120": 24.1
+    },
+    "after": {
+      "fps": 115.94,
+      "low1": 78.1,
+      "count": 483,
+      "p99_ms": 12.531,
+      "max_ms": 13.312,
+      "within120": 39.1
+    },
+    "return": {
+      "fps": 136.32,
+      "low1": 101.02,
+      "count": 549,
+      "p99_ms": 9.292,
+      "max_ms": 10.485,
+      "within120": 96.4
+    },
+    "ready_ms": 9150.703,
+    "gpu_median_pct": 94.53999999999999,
+    "other_game_max_pct": 0.0,
+    "finish": "FINISH N313-AD885-A 15147 111.444362581461 m, panels 1 found 1 pause false time 105205.313",
+    "sha256_pck": "05d1e01069cc7b0e89bbf93877150fab3daa87925e2e2b8c9875b16415eda590"
+  },
+  "new3": {
+    "all": {
+      "fps": 112.95,
+      "low1": 78.43,
+      "count": 9215,
+      "p99_ms": 12.013,
+      "max_ms": 22.284,
+      "within120": 31.5
+    },
+    "turn": {
+      "fps": 134.45,
+      "low1": 87.02,
+      "count": 61,
+      "p99_ms": 11.492,
+      "max_ms": 11.492,
+      "within120": 60.7
+    },
+    "strike": {
+      "fps": 109.33,
+      "low1": 79.57,
+      "count": 127,
+      "p99_ms": 12.305,
+      "max_ms": 12.83,
+      "within120": 7.1
+    },
+    "approach": {
+      "fps": 109.62,
+      "low1": 84.14,
+      "count": 329,
+      "p99_ms": 11.595,
+      "max_ms": 12.469,
+      "within120": 7.6
+    },
+    "after": {
+      "fps": 104.44,
+      "low1": 77.89,
+      "count": 435,
+      "p99_ms": 12.501,
+      "max_ms": 13.796,
+      "within120": 0.2
+    },
+    "return": {
+      "fps": 116.45,
+      "low1": 89.06,
+      "count": 469,
+      "p99_ms": 10.475,
+      "max_ms": 12.113,
+      "within120": 32.8
+    },
+    "ready_ms": 9774.568,
+    "gpu_median_pct": 94.74,
+    "other_game_max_pct": 0.0,
+    "finish": "FINISH N413-AED43-A 11748 95.1362317088497 m, panels 1 found 1 pause false time 81601.038",
+    "sha256_pck": "05d1e01069cc7b0e89bbf93877150fab3daa87925e2e2b8c9875b16415eda590"
+  },
+  "old3": {
+    "all": {
+      "fps": 113.06,
+      "low1": 78.67,
+      "count": 9224,
+      "p99_ms": 12.047,
+      "max_ms": 22.566,
+      "within120": 31.6
+    },
+    "turn": {
+      "fps": 132.3,
+      "low1": 87.52,
+      "count": 60,
+      "p99_ms": 11.426,
+      "max_ms": 11.426,
+      "within120": 58.3
+    },
+    "strike": {
+      "fps": 109.69,
+      "low1": 78.7,
+      "count": 128,
+      "p99_ms": 11.643,
+      "max_ms": 13.769,
+      "within120": 7.8
+    },
+    "approach": {
+      "fps": 109.59,
+      "low1": 81.97,
+      "count": 329,
+      "p99_ms": 11.973,
+      "max_ms": 12.458,
+      "within120": 7.0
+    },
+    "after": {
+      "fps": 104.5,
+      "low1": 79.4,
+      "count": 435,
+      "p99_ms": 12.464,
+      "max_ms": 12.718,
+      "within120": 1.1
+    },
+    "return": {
+      "fps": 116.67,
+      "low1": 93.55,
+      "count": 470,
+      "p99_ms": 10.194,
+      "max_ms": 11.515,
+      "within120": 31.9
+    },
+    "ready_ms": 10006.518,
+    "gpu_median_pct": 94.935,
+    "other_game_max_pct": 0.0,
+    "finish": "FINISH N413-AED43-A 11748 95.136696820482 m, panels 1 found 1 pause false time 81601.794",
+    "sha256_pck": "ff863600911f9839cb95b1ece5bd29f3b8ba0e7f892d13a4c537b8fe1f099580"
+  },
+  "repeat-new0": {
+    "all": {
+      "fps": 113.78,
+      "low1": 77.87,
+      "count": 5207,
+      "p99_ms": 11.997,
+      "max_ms": 21.286,
+      "within120": 45.8
+    },
+    "turn": {
+      "fps": 99.17,
+      "low1": 77.86,
+      "count": 45,
+      "p99_ms": 12.844,
+      "max_ms": 12.844,
+      "within120": 2.2
+    },
+    "strike": {
+      "fps": 93.82,
+      "low1": 65.99,
+      "count": 109,
+      "p99_ms": 13.92,
+      "max_ms": 16.388,
+      "within120": 4.6
+    },
+    "approach": {
+      "fps": 96.49,
+      "low1": 72.13,
+      "count": 290,
+      "p99_ms": 13.079,
+      "max_ms": 15.264,
+      "within120": 1.4
+    },
+    "after": {
+      "fps": 93.54,
+      "low1": 82.59,
+      "count": 389,
+      "p99_ms": 11.944,
+      "max_ms": 12.27,
+      "within120": 0.0
+    },
+    "return": {
+      "fps": 103.85,
+      "low1": 79.61,
+      "count": 418,
+      "p99_ms": 12.478,
+      "max_ms": 12.749,
+      "within120": 1.9
+    },
+    "ready_ms": 9415.521,
+    "gpu_median_pct": 94.84,
+    "other_game_max_pct": 0.0,
+    "finish": "FINISH N113-AAA8T-A 6590 42.6944347678364 m, panels 1 found 1 pause false time 45778.345",
+    "sha256_pck": "05d1e01069cc7b0e89bbf93877150fab3daa87925e2e2b8c9875b16415eda590"
+  },
+  "repeat-old0": {
+    "all": {
+      "fps": 112.59,
+      "low1": 76.14,
+      "count": 5153,
+      "p99_ms": 12.091,
+      "max_ms": 22.475,
+      "within120": 43.6
+    },
+    "turn": {
+      "fps": 98.84,
+      "low1": 77.06,
+      "count": 45,
+      "p99_ms": 12.977,
+      "max_ms": 12.977,
+      "within120": 2.2
+    },
+    "strike": {
+      "fps": 93.05,
+      "low1": 65.48,
+      "count": 108,
+      "p99_ms": 14.457,
+      "max_ms": 16.086,
+      "within120": 0.9
+    },
+    "approach": {
+      "fps": 95.0,
+      "low1": 67.69,
+      "count": 285,
+      "p99_ms": 14.226,
+      "max_ms": 15.33,
+      "within120": 0.0
+    },
+    "after": {
+      "fps": 92.61,
+      "low1": 83.03,
+      "count": 386,
+      "p99_ms": 11.943,
+      "max_ms": 12.143,
+      "within120": 0.0
+    },
+    "return": {
+      "fps": 102.41,
+      "low1": 76.21,
+      "count": 412,
+      "p99_ms": 12.679,
+      "max_ms": 13.879,
+      "within120": 0.7
+    },
+    "ready_ms": 9058.734,
+    "gpu_median_pct": 95.0,
+    "other_game_max_pct": 0.0,
+    "finish": "FINISH N113-AAA8T-A 6590 42.6944347678364 m, panels 1 found 1 pause false time 45780.542",
+    "sha256_pck": "ff863600911f9839cb95b1ece5bd29f3b8ba0e7f892d13a4c537b8fe1f099580"
+  }
+}

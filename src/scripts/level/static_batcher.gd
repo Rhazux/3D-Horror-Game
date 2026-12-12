@@ -88,6 +88,7 @@ static func merge(root: Node3D, chunk_of: Callable, roof_cover: Callable = Calla
 	var shadow_rooms := {}
 	var depth_cells := preload("res://scripts/level/hospital_shadow_cells.gd").new() if roof_cover.is_valid() else null
 	var cell_sources := 0
+	var primitive_costs := {}
 	var palette := preload("res://scripts/level/solid_batch_palette.gd").new()
 	var use_palette := RenderingServer.get_current_rendering_method() == "forward_plus"
 	var planar_variants := {}
@@ -130,7 +131,20 @@ static func merge(root: Node3D, chunk_of: Callable, roof_cover: Callable = Calla
 			var k := [chunk, batch_mat.get_instance_id(), shadow, under_roof]
 			if not groups.has(k):
 				groups[k] = {"mat": batch_mat, "palette": slot >= 0, "under_roof": under_roof, "shadow": shadow, "chunk": chunk, "parts": []}
-			groups[k]["parts"].append([mi, s, slot])
+			var triangles := 0
+			if depth_cells:
+				if mi.mesh is ArrayMesh:
+					var mesh := mi.mesh as ArrayMesh
+					var count := mesh.surface_get_array_index_len(s)
+					triangles = (count if count > 0 else mesh.surface_get_array_len(s)) / 3
+				else:
+					if not primitive_costs.has(mi.mesh):
+						var arrays := mi.mesh.surface_get_arrays(s)
+						var indices: Variant = arrays[Mesh.ARRAY_INDEX]
+						var n: int = indices.size() if indices != null else arrays[Mesh.ARRAY_VERTEX].size()
+						primitive_costs[mi.mesh] = n / 3
+					triangles = primitive_costs[mi.mesh]
+			groups[k]["parts"].append([mi, s, slot, triangles])
 		merged_nodes += 1
 	root.set_meta("merged_boxes", boxes)
 	palette.apply()
@@ -141,9 +155,17 @@ static func merge(root: Node3D, chunk_of: Callable, roof_cover: Callable = Calla
 	var batch_root := Node3D.new()
 	batch_root.name = "SloucenaGeometrie"
 	root.add_child(batch_root)
-	for k: Array in groups:
-		var g: Dictionary = groups[k]
-		var parts: Array = g["parts"]
+	var batches := []
+	for g: Dictionary in groups.values():
+		if depth_cells:
+			for parts: Array in preload("res://scripts/level/hospital_batch_partition.gd").partition(g.parts, 12000, 3.5):
+				var draw := g.duplicate()
+				draw.parts = parts
+				batches.append(draw)
+		else:
+			batches.append(g)
+	for g: Dictionary in batches:
+		var parts: Array = g.parts
 		# Within one room/material chunk replace repeated copies of the same
 		# opaque mesh with its original vertex buffer and instance transforms.
 		# Keep singletons, mirrored bases, multi-surface GLBs and animated objects

@@ -1,0 +1,104 @@
+{
+  "old": {
+    "all": {
+      "fps": 113.64,
+      "low1": 77.64,
+      "count": 5200,
+      "p99_ms": 12.077,
+      "max_ms": 21.397,
+      "within120": 45.4
+    },
+    "turn": {
+      "fps": 99.25,
+      "low1": 78.35,
+      "count": 45,
+      "p99_ms": 12.764,
+      "max_ms": 12.764,
+      "within120": 2.2
+    },
+    "strike": {
+      "fps": 92.17,
+      "low1": 66.87,
+      "count": 107,
+      "p99_ms": 14.066,
+      "max_ms": 15.844,
+      "within120": 1.9
+    },
+    "approach": {
+      "fps": 95.8,
+      "low1": 75.0,
+      "count": 288,
+      "p99_ms": 13.197,
+      "max_ms": 13.523,
+      "within120": 1.4
+    },
+    "after": {
+      "fps": 93.35,
+      "low1": 81.94,
+      "count": 389,
+      "p99_ms": 12.016,
+      "max_ms": 12.64,
+      "within120": 0.0
+    },
+    "return": {
+      "fps": 103.66,
+      "low1": 77.74,
+      "count": 417,
+      "p99_ms": 12.594,
+      "max_ms": 13.239,
+      "within120": 2.2
+    },
+    "busy_clock_mhz_median": 1875
+  },
+  "new": {
+    "all": {
+      "fps": 113.13,
+      "low1": 77.0,
+      "count": 5177,
+      "p99_ms": 11.992,
+      "max_ms": 21.419,
+      "within120": 44.8
+    },
+    "turn": {
+      "fps": 98.59,
+      "low1": 79.37,
+      "count": 45,
+      "p99_ms": 12.6,
+      "max_ms": 12.6,
+      "within120": 2.2
+    },
+    "strike": {
+      "fps": 93.04,
+      "low1": 71.98,
+      "count": 108,
+      "p99_ms": 13.56,
+      "max_ms": 14.224,
+      "within120": 0.9
+    },
+    "approach": {
+      "fps": 94.84,
+      "low1": 67.85,
+      "count": 285,
+      "p99_ms": 13.778,
+      "max_ms": 16.226,
+      "within120": 0.4
+    },
+    "after": {
+      "fps": 92.98,
+      "low1": 84.06,
+      "count": 387,
+      "p99_ms": 11.814,
+      "max_ms": 12.087,
+      "within120": 0.0
+    },
+    "return": {
+      "fps": 103.4,
+      "low1": 78.28,
+      "count": 417,
+      "p99_ms": 12.63,
+      "max_ms": 13.071,
+      "within120": 1.4
+    },
+    "busy_clock_mhz_median": 1860
+  }
+}

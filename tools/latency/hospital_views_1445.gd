@@ -71,6 +71,11 @@ func go():
 		"desk":[Vector3(11.57,1.05,-6.47),Vector3(13.71,.41,-7.95)]}
 	# Compare the same physical scene with a stationary inspection light and paused actors.
 	get_tree().paused=true
+	if "--flash-route" in OS.get_cmdline_user_args():
+		await compare_flash(game, cam, views)
+		get_tree().paused = false
+		gs.quit_game()
+		return
 	for tag: String in views:
 		var pair:Array=views[tag]
 		cam.global_position=pair[0]
@@ -98,3 +103,36 @@ func go():
 				get_viewport().get_texture().get_image().save_png(out.path_join(tag + "-" + variant + ".png"))
 	get_tree().paused=false
 	gs.quit_game()
+
+## The two builds illuminate the same window with the same real storm pulses.
+func compare_flash(game, cam: Camera3D, views: Dictionary) -> void:
+	var storm: StormWindows = game.dread.storm
+	storm._next = 600.0
+	for tag: String in ["approach", "return"]:
+		var pair: Array = views[tag]
+		cam.global_position = pair[0]
+		cam.look_at(pair[1])
+		cam.reset_physics_interpolation()
+		await save_flash_view(tag + "-before")
+		storm._rng.seed = 470071
+		var initial := storm.flashes
+		storm.strike(1.0, storm._window_near_camera())
+		assert(storm.flashes == initial + 1 and storm._busy)
+		var active := 0
+		for bolt in storm._bolts:
+			if bolt.visible and bolt.shadow_enabled and bolt.light_energy > 0.0:
+				active += 1
+		assert(active > 0)
+		await save_flash_view(tag + "-peak")
+		get_tree().paused = false
+		while storm._busy: await get_tree().process_frame
+		get_tree().paused = true
+		for bolt in storm._bolts: assert(not bolt.visible)
+		await save_flash_view(tag + "-after")
+		print("FLASH COMPLETE ", tag, " shadowed projectors ", active)
+
+func save_flash_view(tag: String) -> void:
+	for frame in 45: await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var status := get_viewport().get_texture().get_image().save_png(out.path_join(tag + ".png"))
+	assert(status == OK)

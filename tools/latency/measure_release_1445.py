@@ -20,11 +20,19 @@ MAPS = {
 }
 
 
-def measured_frames(path):
-    with path.open(encoding="utf-8-sig", newline="") as fp:
-        times = sorted(int(r["frame_us"]) / 1000 for r in csv.DictReader(fp))
-    if not times or times[0] <= 0:
-        raise ValueError(f"Missing or invalid frame times in {path}")
+# Tick 280 is the forced flash in world_replay_1444.gd (144 physics ticks/s).
+# These are time windows on the recorded hospital route, not a sensor for the weather.
+HOSPITAL_WINDOWS = {
+    "entrance_turn": (155, 220),
+    "flash_window": (280, 448),
+    "counter_approach": (448, 880),
+    "counter_inspection": (880, 1480),
+    "reception_return": (5970, 6550),
+}
+
+
+def frame_summary(intervals):
+    times = sorted(intervals)
     tail = math.ceil(len(times) / 100)
     return {
         "frames": len(times),
@@ -33,6 +41,21 @@ def measured_frames(path):
         "p99_ms": times[math.ceil(0.99 * len(times)) - 1],
         "max_ms": times[-1],
     }
+
+
+def measured_frames(path, hospital=False):
+    with path.open(encoding="utf-8-sig", newline="") as fp:
+        frames = [(int(r["tick"]), int(r["frame_us"]) / 1000) for r in csv.DictReader(fp)]
+    if not frames or any(ms <= 0 for _, ms in frames):
+        raise ValueError(f"Missing or invalid frame times in {path}")
+    summary = frame_summary(ms for _, ms in frames)
+    if hospital:
+        summary["route_segments"] = {}
+        for label, (start, end) in HOSPITAL_WINDOWS.items():
+            segment = [ms for tick, ms in frames if start <= tick < end]
+            if segment:
+                summary["route_segments"][label] = frame_summary(segment)
+    return summary
 
 
 def play(folder, build, code, controlled_weather=False):
@@ -66,7 +89,7 @@ def play(folder, build, code, controlled_weather=False):
     if (f"FINISH {code} " not in message or "panels 1" not in message
             or "(1920.0, 1080.0) scale 1.0 preset 2" not in message or "ERROR:" in message):
         raise RuntimeError(f"Incomplete replay or incorrect graphics settings. See {log}")
-    return measured_frames(folder / "samples.csv")
+    return measured_frames(folder / "samples.csv", hospital=code == MAPS["hospital"])
 
 
 def main():

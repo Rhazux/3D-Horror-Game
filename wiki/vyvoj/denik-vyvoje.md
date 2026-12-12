@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-12 · 0.14.4.7-dev
+
+Ve Windows exportu jsme porovnali pomalé snímky při dvojité otočce, záblesku a chůzi kolem recepce. Galerie zachycuje obě verze v šesti odpovídajících pohledech. [[stav-0-14-4-7|Výsledky, změny a ověření hry]]
+
 ## 2026-12-12 · 0.14.4.6-dev
 
 U recepce jsme změřili cenu měkkých stínů, rozdělili statické stínové sítě a zapojili plné stěny nábytku do zakrývání vzdálenější geometrie. První dvojice průchodů nemocnicí dosáhla 1% low 74,8 → 78,7 FPS. [[stav-0-14-4-6|Oba průchody nemocnicí, čtyři mapy a kontrola obrazu]]

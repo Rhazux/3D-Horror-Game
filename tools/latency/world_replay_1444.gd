@@ -75,6 +75,8 @@ func run():
 		game=get_tree().current_scene
 		if is_instance_valid(game) and game.get("_ready_done") and game._intro.visible and not game._intro._locked:break
 	print("READY ",code," ",(Time.get_ticks_usec()-t)*.001," ",get_viewport().get_texture().get_size()," scale ",get_viewport().scaling_3d_scale," preset ",gs.preset_index())
+	if "--warm-gpu" in OS.get_cmdline_user_args():
+		await _warm_gpu()
 	game._intro._take()
 	await get_tree().create_timer(1.1).timeout
 	actor=game.player
@@ -192,3 +194,24 @@ func end():
 	f.close()
 	print("FINISH ",code," ",i," ",metres," m, panels ",seen," found ",game.file.found.size()," pause ",game.pause.is_open," time ",(Time.get_ticks_usec()-start)*.001)
 	get_node("/root/GameState").quit_game()
+
+
+func _warm_gpu() -> void:
+	# Equal sustained load before either version is timed; the case remains paused.
+	var old_pause := get_tree().paused
+	get_tree().paused = true
+	var warm_cam := Camera3D.new()
+	game.add_child(warm_cam)
+	warm_cam.fov = game.player.cam.fov
+	var original: Transform3D = game.player.cam.global_transform
+	warm_cam.global_transform = original
+	warm_cam.make_current()
+	var deadline := Time.get_ticks_msec() + 30000
+	while Time.get_ticks_msec() < deadline:
+		var phase_seconds := Time.get_ticks_msec() * 0.001
+		warm_cam.global_transform = original
+		warm_cam.rotate_object_local(Vector3.UP, sin(phase_seconds) * 0.45)
+		await get_tree().process_frame
+	game.player.cam.make_current()
+	warm_cam.queue_free()
+	get_tree().paused = old_pause

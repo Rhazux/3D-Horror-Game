@@ -190,36 +190,35 @@ func strike(strength := -1.0, at: Dictionary = {}) -> void:
 			lit.append(x)
 	var tilt := _rng.randf_range(0.15, 0.35)
 	var swing := _rng.randf_range(-0.45, 0.45)
-	for i in _bolts.size():
+	for i in lit.size():
 		var b := _bolts[i]
-		b.visible = i < lit.size()
-		if not b.visible: continue
 		var x: Dictionary = lit[i]
 		var out: Vector3 = x.outward
 		var inward := (-out).rotated(Vector3.UP, swing)
 		b.global_position = (x.centre as Vector3) - inward * 2.2 + Vector3.UP * (2.2 * tilt)
 		b.look_at(b.global_position + (inward + Vector3.DOWN * tilt).normalized(), Vector3.UP)
+		b.visible = true
 	var pulses := 1 if calm else _rng.randi_range(2, 4)
 	for i in pulses:
 		var e := (3.0 if calm else 9.0) * k * (1.0 if i == 0 else 0.7)
-		for b in _bolts:
-			b.light_energy = e
+		for j in lit.size():
+			_bolts[j].light_energy = e
 		if level.env:
 			level.env.background_color = _base_bg.lerp(Color(0.45, 0.5, 0.62), 0.6 * k)
 		await get_tree().create_timer(_rng.randf_range(0.05, 0.11) if not calm else 0.18,false).timeout
-		for b in _bolts:
-			b.light_energy = e * 0.12
+		for j in lit.size():
+			_bolts[j].light_energy = e * 0.12
 		if level.env:
 			level.env.background_color = _base_bg.lerp(Color(0.45, 0.5, 0.62), 0.12 * k)
 		await get_tree().create_timer(_rng.randf_range(0.06, 0.2),false).timeout
 	var tw := create_tween().set_parallel()
-	for b in _bolts:
-		tw.tween_property(b, "light_energy", 0.0, 0.35)
+	for j in lit.size():
+		var bolt := _bolts[j]
+		tw.tween_property(bolt, "light_energy", 0.0, 0.35)
+		tw.tween_callback(bolt.hide).set_delay(0.35)
 	if level.env:
 		tw.tween_property(level.env, "background_color", _base_bg, 0.5)
 	await tw.finished
-	for b in _bolts:
-		b.visible = false
 	_busy = false
 
 

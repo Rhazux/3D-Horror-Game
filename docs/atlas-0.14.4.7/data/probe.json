@@ -1,0 +1,287 @@
+{
+  "with_flash": {
+    "all": {
+      "fps": 112.91,
+      "low1": 85.18,
+      "count": 1176,
+      "p99_ms": 11.06,
+      "max_ms": 14.105,
+      "within120": 24.9,
+      "gpu_ms": 8.413,
+      "draws": 1139.0,
+      "triangles": 1628110.0
+    },
+    "turn": {
+      "fps": 120.09,
+      "low1": 91.04,
+      "count": 54,
+      "p99_ms": 10.984,
+      "max_ms": 10.984,
+      "within120": 53.7,
+      "gpu_ms": 7.627,
+      "draws": 722.0,
+      "triangles": 1063007.0
+    },
+    "strike": {
+      "fps": 109.64,
+      "low1": 74.77,
+      "count": 128,
+      "p99_ms": 12.642,
+      "max_ms": 14.105,
+      "within120": 28.1,
+      "gpu_ms": 8.68,
+      "draws": 1229.0,
+      "triangles": 1758823.0
+    },
+    "approach": {
+      "fps": 112.65,
+      "low1": 86.37,
+      "count": 338,
+      "p99_ms": 11.314,
+      "max_ms": 11.968,
+      "within120": 22.2,
+      "gpu_ms": 8.276,
+      "draws": 1135.0,
+      "triangles": 1519438.0
+    },
+    "after": {
+      "fps": 109.52,
+      "low1": 98.16,
+      "count": 456,
+      "p99_ms": 10.074,
+      "max_ms": 10.289,
+      "within120": 3.3,
+      "gpu_ms": 8.46,
+      "draws": 1131.0,
+      "triangles": 1628110.0
+    }
+  },
+  "without_flash": {
+    "all": {
+      "fps": 113.78,
+      "low1": 85.58,
+      "count": 1185,
+      "p99_ms": 11.041,
+      "max_ms": 13.125,
+      "within120": 24.1,
+      "gpu_ms": 8.301,
+      "draws": 1131.0,
+      "triangles": 1628110.0
+    },
+    "turn": {
+      "fps": 118.92,
+      "low1": 90.33,
+      "count": 54,
+      "p99_ms": 11.07,
+      "max_ms": 11.07,
+      "within120": 51.9,
+      "gpu_ms": 7.716,
+      "draws": 1038.5,
+      "triangles": 1552490.0
+    },
+    "strike": {
+      "fps": 121.91,
+      "low1": 89.98,
+      "count": 142,
+      "p99_ms": 11.041,
+      "max_ms": 11.187,
+      "within120": 52.8,
+      "gpu_ms": 7.784,
+      "draws": 1245.5,
+      "triangles": 1748402.0
+    },
+    "approach": {
+      "fps": 113.03,
+      "low1": 81.13,
+      "count": 339,
+      "p99_ms": 11.959,
+      "max_ms": 13.125,
+      "within120": 20.6,
+      "gpu_ms": 8.196,
+      "draws": 1133.0,
+      "triangles": 1521074.0
+    },
+    "after": {
+      "fps": 108.94,
+      "low1": 96.3,
+      "count": 454,
+      "p99_ms": 10.241,
+      "max_ms": 10.59,
+      "within120": 2.0,
+      "gpu_ms": 8.473,
+      "draws": 1131.0,
+      "triangles": 1628110.0
+    }
+  },
+  "clustered": {
+    "all": {
+      "fps": 118.88,
+      "low1": 89.58,
+      "count": 1238,
+      "p99_ms": 10.248,
+      "max_ms": 13.146,
+      "within120": 45.0,
+      "gpu_ms": 7.9,
+      "draws": 1002.0,
+      "triangles": 1401892.0
+    },
+    "turn": {
+      "fps": 124.98,
+      "low1": 99.76,
+      "count": 57,
+      "p99_ms": 10.024,
+      "max_ms": 10.024,
+      "within120": 86.0,
+      "gpu_ms": 7.357,
+      "draws": 1272.0,
+      "triangles": 1781040.0
+    },
+    "strike": {
+      "fps": 116.8,
+      "low1": 81.99,
+      "count": 136,
+      "p99_ms": 11.331,
+      "max_ms": 13.062,
+      "within120": 33.1,
+      "gpu_ms": 8.232,
+      "draws": 1128.5,
+      "triangles": 1601219.0
+    },
+    "approach": {
+      "fps": 119.34,
+      "low1": 85.21,
+      "count": 358,
+      "p99_ms": 10.979,
+      "max_ms": 13.146,
+      "within120": 48.9,
+      "gpu_ms": 7.734,
+      "draws": 1040.5,
+      "triangles": 1377985.0
+    },
+    "after": {
+      "fps": 115.41,
+      "low1": 100.41,
+      "count": 481,
+      "p99_ms": 9.842,
+      "max_ms": 10.355,
+      "within120": 24.5,
+      "gpu_ms": 8.027,
+      "draws": 994.0,
+      "triangles": 1401892.0
+    }
+  },
+  "fine_partition": {
+    "all": {
+      "fps": 112.0,
+      "low1": 86.44,
+      "count": 1167,
+      "p99_ms": 11.059,
+      "max_ms": 13.382,
+      "within120": 21.7,
+      "gpu_ms": 8.475,
+      "draws": 1046.0,
+      "triangles": 1357036.0
+    },
+    "turn": {
+      "fps": 116.06,
+      "low1": 92.29,
+      "count": 52,
+      "p99_ms": 10.835,
+      "max_ms": 10.835,
+      "within120": 36.5,
+      "gpu_ms": 7.888,
+      "draws": 1307.0,
+      "triangles": 1698640.0
+    },
+    "strike": {
+      "fps": 111.2,
+      "low1": 84.62,
+      "count": 130,
+      "p99_ms": 11.736,
+      "max_ms": 11.898,
+      "within120": 26.9,
+      "gpu_ms": 8.561,
+      "draws": 1175.0,
+      "triangles": 1542102.0
+    },
+    "approach": {
+      "fps": 112.32,
+      "low1": 83.16,
+      "count": 337,
+      "p99_ms": 11.461,
+      "max_ms": 13.382,
+      "within120": 18.1,
+      "gpu_ms": 8.241,
+      "draws": 1083.0,
+      "triangles": 1327012.0
+    },
+    "after": {
+      "fps": 108.22,
+      "low1": 95.22,
+      "count": 451,
+      "p99_ms": 10.384,
+      "max_ms": 10.625,
+      "within120": 2.9,
+      "gpu_ms": 8.541,
+      "draws": 1038.0,
+      "triangles": 1357036.0
+    }
+  },
+  "wide_partition": {
+    "all": {
+      "fps": 109.07,
+      "low1": 83.05,
+      "count": 1136,
+      "p99_ms": 11.562,
+      "max_ms": 14.107,
+      "within120": 12.9,
+      "gpu_ms": 8.678,
+      "draws": 1186.0,
+      "triangles": 1962512.0
+    },
+    "turn": {
+      "fps": 113.93,
+      "low1": 84.2,
+      "count": 51,
+      "p99_ms": 11.876,
+      "max_ms": 11.876,
+      "within120": 17.6,
+      "gpu_ms": 8.069,
+      "draws": 1178.0,
+      "triangles": 1874974.0
+    },
+    "strike": {
+      "fps": 108.03,
+      "low1": 74.32,
+      "count": 126,
+      "p99_ms": 12.805,
+      "max_ms": 14.107,
+      "within120": 23.8,
+      "gpu_ms": 8.748,
+      "draws": 1307.0,
+      "triangles": 2088607.0
+    },
+    "approach": {
+      "fps": 108.79,
+      "low1": 84.32,
+      "count": 326,
+      "p99_ms": 11.705,
+      "max_ms": 11.986,
+      "within120": 11.7,
+      "gpu_ms": 8.585,
+      "draws": 1231.5,
+      "triangles": 1886298.0
+    },
+    "after": {
+      "fps": 106.0,
+      "low1": 93.12,
+      "count": 442,
+      "p99_ms": 10.624,
+      "max_ms": 10.904,
+      "within120": 0.9,
+      "gpu_ms": 8.757,
+      "draws": 1181.0,
+      "triangles": 1962512.0
+    }
+  }
+}

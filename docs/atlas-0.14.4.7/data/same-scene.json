@@ -1,0 +1,26 @@
+{
+  "counter-old": {
+    "frame_ms": 10.675,
+    "gpu_ms": 10.242,
+    "draws": 1223.0,
+    "triangles": 1914249.0
+  },
+  "counter-new": {
+    "frame_ms": 10.742,
+    "gpu_ms": 10.35,
+    "draws": 1285.5,
+    "triangles": 1996541.0
+  },
+  "return-old": {
+    "frame_ms": 9.671,
+    "gpu_ms": 9.21,
+    "draws": 1196.0,
+    "triangles": 1768949.0
+  },
+  "return-new": {
+    "frame_ms": 9.556,
+    "gpu_ms": 9.14,
+    "draws": 1079.0,
+    "triangles": 1591154.0
+  }
+}

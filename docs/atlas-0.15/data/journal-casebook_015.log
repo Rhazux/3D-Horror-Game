@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+PLAN N113-AAAD5-A rooms 15 required locations {  } locked doorways 0
+PLAN N213-AAAE3-A rooms 16 required locations { "karta": "Box office", "opis": "Manager’s office" } locked doorways 2
+PLAN N313-AAAD4-A rooms 15 required locations { "karta": "Goods reception", "opis": "Sorting hall" } locked doorways 2
+PLAN N413-AAAD8-A rooms 15 required locations { "opis": "Side chapel", "karta": "Vestry" } locked doorways 2
+CASEBOOK 015 116 checks, 0 failures
+WARNING: Málo místa u zdi v S
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _wall_spot (res://scripts/cases/case_level.gd:1493)
+       [1] _switchboard (res://scripts/cases/case_level.gd:1174)
+       [2] _case_landmarks (res://scripts/cases/case_level.gd:1075)
+       [3] build_async (res://scripts/cases/case_level.gd:57)

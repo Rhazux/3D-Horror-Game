@@ -1,5 +1,5 @@
 extends Control
-## Survey of the built floor. No evidence table, case answer or inventory.
+## Floor and access survey. The facilities register lists key stations and doorways.
 const Wing = preload("res://scripts/cases/address_wing.gd")
 const Terms = preload("res://scripts/cases/case_terms.gd")
 var names := PackedStringArray()
@@ -11,6 +11,8 @@ var forward: Vector2
 var extent: Rect2
 var entrances: Array[Vector2] = []
 var linked := {}
+var key_stations := {}
+var missing_key_at := {}
 var route: Array = []
 var current := -1
 var destination := -1
@@ -37,7 +39,7 @@ func survey(site, actor: Node3D) -> void:
 		var id: String = site.case_data.pavilion
 		for key: String in site.room_rects:
 			add_area(Terms.room(site.case_data,key),site.room_rects[key])
-		for rec: Array in site._door_record: openings.append(xz(rec[0]))
+		_survey_doors(site)
 		var corner := xz(hall.to_global(Vector3(-hall.width*.5,0,0)))
 		var end := xz(hall.to_global(Vector3(hall.width*.5,0,hall.depth)))
 		add_area(site.room_name_at(hall.to_global(Vector3(0,0,2))),Rect2(corner,end-corner).abs())
@@ -63,7 +65,7 @@ func survey(site, actor: Node3D) -> void:
 	else:
 		for key: String in site.room_rects:
 			add_area(Terms.room(site.case_data,key),site.room_rects[key])
-		for rec: Array in site._door_record: openings.append(xz(rec[0]))
+		_survey_doors(site)
 		street=xz(site.spawn.origin)
 
 	# A doorway links only the rooms on opposite sides of its threshold.
@@ -80,6 +82,28 @@ func survey(site, actor: Node3D) -> void:
 			linked[second][first]=gap
 			break
 
+func _survey_doors(site) -> void:
+	for rec: Array in site._door_record:
+		var gap := xz(rec[0])
+		openings.append(gap)
+		var link: Array = rec[2]
+		var item: String = link[2]
+		if item.is_empty(): continue
+		var station: String = preload("res://scripts/cases/case_library.gd").PICKUP_ROOM[item]
+		key_stations[item] = Terms.room(site.case_data,station)
+		var door = site.doors.get("%s_%s" % [link[0],link[1]])
+		if is_instance_valid(door) and door.locked and not GameState.has_item(item):
+			missing_key_at[gap] = item
+
+func _key_note(item: String) -> String:
+	return tr("%s · %s. Look on the work surfaces for the %s tag.") % [GameState.item_name(item), key_stations[item], tr("blue") if item == "karta" else tr("yellow")]
+
+func key_register() -> String:
+	var entries := PackedStringArray()
+	for item: String in key_stations:
+		entries.append(_key_note(item))
+	return "\n".join(entries)
+
 func room_at(point:Vector2)->int:
 	for i in rooms.size():
 		if rooms[i].has_point(point):return i
@@ -90,20 +114,35 @@ func directions(end:int)->String:
 	destination=end
 	queue_redraw()
 	if current<0:return "Move inside a room and reopen the plan."
-	var path:={}
-	path[current]=[current]
+	route = _find_route(end,false)
+	if route.is_empty():
+		route = _find_route(end,true)
+	if route.is_empty():return tr("No direct public passage shown on this plan.")
+	var sequence := PackedStringArray()
+	var needed := PackedStringArray()
+	for index: int in route: sequence.append(names[index])
+	for i in range(1,route.size()):
+		var gap: Vector2 = linked[route[i-1]][route[i]]
+		var item: String = missing_key_at.get(gap,"")
+		if not item.is_empty() and not needed.has(item):needed.append(item)
+	var text := "Here  ·  "+names[current] if route.size()==1 else "  →  ".join(sequence)
+	for item: String in needed:
+		text += "\n" + tr("Locked passage") + " · " + _key_note(item)
+	return text
+
+func _find_route(end:int, allow_locked:bool) -> Array:
+	var paths:={}
+	paths[current]=[current]
 	var pending: Array=[current]
-	while pending.size()>0 and not path.has(end):
-		var room: int=pending.pop_front()
-		for neighbour: int in linked.get(room,{}):
-			if path.has(neighbour):continue
-			path[neighbour]=path[room]+[neighbour]
+	while not pending.is_empty():
+		var at: int=pending.pop_front()
+		if at==end:return paths[at]
+		for neighbour:int in linked.get(at,{}):
+			if paths.has(neighbour):continue
+			if not allow_locked and missing_key_at.has(linked[at][neighbour]):continue
+			paths[neighbour]=paths[at]+[neighbour]
 			pending.append(neighbour)
-	if not path.has(end):return "No direct public passage shown on this plan."
-	route=path[end]
-	var sequence:=PackedStringArray()
-	for index: int in route:sequence.append(names[index])
-	return "Here  ·  "+names[current] if route.size()==1 else "  →  ".join(sequence)
+	return []
 
 func screen(p:Vector2)->Vector2:
 	return offset + (p-extent.position)*scale_m

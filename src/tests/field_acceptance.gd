@@ -276,6 +276,9 @@ func run():
 	await frames(24)
 	if not game.desk.visible:problem("portable field computer");return
 	var navigation: Control = game.desk._crt_tabs if game.desk.mode == "terminal" else game.desk._tabbar
+	if game.desk.mode != "terminal":
+		if not await button(navigation,"Field tools"):problem("field tools");return
+		navigation = game.desk._left
 	if not await button(navigation,tr("report.lab")):problem("portable Laboratory");return
 	for e in f.display_evidence():
 		if e.kind not in ["sample","print"]:continue

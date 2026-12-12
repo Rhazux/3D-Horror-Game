@@ -11,6 +11,8 @@ const LINK_BLEND:=[.22,.42,.55]
 const FLEX_WORK:=[1.25,-.72,-.64]
 const CLOSED_RANGES:=[[51.,76.,49.],[55.,78.,49.],[62.,78.,49.]]
 const RADIUS:={"sample":2.4,"tweezers":3.8,"print":7.8,"lift_tape":.48}
+const TORCH_LENS := Vector3(0,0.08365,0)
+var torch_origin := Vector3(.085,-.110,-.30)
 var warm:Dictionary={}
 var inscription:=""
 var abstract:=""
@@ -37,6 +39,8 @@ var fill_light:DirectionalLight3D
 var grip_radius:=0.
 var camera:Camera3D
 var jaw_pressure:=0.
+var button_rest: Array[Quaternion] = []
+var button_pressed: Array[Quaternion] = []
 
 func build(lighting:=true)->void:
 	if lighting:
@@ -112,6 +116,7 @@ func _sleeve()->void:
 	var body:=SurfaceTool.new()
 	body.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rings:=[[6.,22.],[6.,31.],[5.,35.],[1.,37.],[-6.,37.],[-8.,36.],[-9.,37.],[-16.,38.],[-20.,38.],[-21.,36.],[-25.,39.],[-32.,42.],[-41.,44.],[-45.,43.],[-57.,46.],[-78.,49.],[-85.,46.],[-106.,51.],[-185.,58.],[-300.,65.]]
+	if camera: rings.append_array([[-400.,70.],[-520.,72.]])
 	for i in rings.size():
 		var y:float=rings[i][0]
 		for j in 65:
@@ -148,6 +153,14 @@ func equip(value:String)->void:
 	tool_root=warm[kind][0]
 	tool_root.show()
 	var body:Node3D=warm[kind][1]
+	if kind=="camera" or kind=="torch":
+		grip_terminal(1.0)
+		if kind=="torch": hand.position.y+=.012
+		var first:=4 if kind=="camera" else 1
+		var button:=Vector3(.005,.039,0) if kind=="camera" else Vector3(0,.036,.0145)
+		var normal:=Vector3.UP if kind=="camera" else Vector3.BACK
+		button_rest=_button_contact(first,button+normal*.007)
+		button_pressed=_button_contact(first,button+normal*.004)
 	if kind in ["folio","photo","cassette"]:
 		var ink:=body.get_node_or_null("Inscription") as Label3D
 		if not ink:
@@ -203,6 +216,37 @@ func equip(value:String)->void:
 	tip=handle.transform*Vector3(0,TOOLS.working_length(kind),0)
 	if kind=="lift_tape":tip+=handle.basis*Vector3(.003,0,-.012)
 
+# Solve the finger in the instrument frame. The first two knuckles pass
+# around the body and the distal pad approaches the face of the control.
+func _button_contact(first:int, tip_goal:Vector3)->Array[Quaternion]:
+	var base:=hand.transform*(joints[first]*.001)
+	var p:=PackedVector3Array([base,Vector3(.034,.036,-.006),Vector3(.017,.059,-.003),tip_goal])
+	if first==1:
+		p[1]=Vector3(.020,-.006,.032)
+		p[2]=Vector3(.012,.019,.027)
+	var lengths:=PackedFloat32Array()
+	for i in 3:lengths.append(rest[first+i].length()*.001)
+	for iteration in 16:
+		p[3]=tip_goal
+		for i in range(2,-1,-1):p[i]=p[i+1]+p[i+1].direction_to(p[i])*lengths[i]
+		p[0]=base
+		for i in 3:p[i+1]=p[i]+p[i].direction_to(p[i+1])*lengths[i]
+		if p[3].distance_squared_to(tip_goal)<.000000001:break
+	var previous:=Quaternion.IDENTITY
+	var local_rotations:Array[Quaternion]=[]
+	for i in 3:
+		var direction:=hand.basis.inverse()*p[i].direction_to(p[i+1])
+		var rotation:=Quaternion(rest[first+i].normalized(),direction.normalized())
+		local_rotations.append(previous.inverse()*rotation)
+		previous=rotation
+	return local_rotations
+
+func _press_button(first:int, closed:float, pressure:float)->void:
+	for segment in 3:
+		var grip:=skeleton.get_bone_pose_rotation(first+segment)
+		var target:=button_rest[segment].slerp(button_pressed[segment],pressure)
+		_segment(first+segment,grip.slerp(target,smoothstep(.15,.92,closed)))
+
 func _segment(i:int,delta:Quaternion)->void:
 	skeleton.set_bone_pose_rotation(i,delta)
 	current_angles[i]=delta.get_angle()
@@ -218,19 +262,36 @@ func pose(closed:float,use:float,clock:float,sway:Vector2,light:float)->void:
 				var joint:=7+3*f+seg
 				_segment(joint,skeleton.get_bone_pose_rotation(joint)*Quaternion(Vector3.RIGHT,deg_to_rad(support[f])*(.55 if seg==0 else .8)))
 		if kind=="torch":
-			_segment(2,skeleton.get_bone_pose_rotation(2)*Quaternion(Vector3.UP,.055+.13*thumb_switch))
-			_segment(3,skeleton.get_bone_pose_rotation(3)*Quaternion(Vector3.RIGHT,-.17*thumb_switch))
+			hand.position.y+=.012
+			_press_button(1,closed,thumb_switch)
+		elif kind=="camera":
+			_press_button(4,closed,use)
 		elif kind=="handset":
 			_segment(1,skeleton.get_bone_pose_rotation(1)*Quaternion(Vector3.BACK,.065*closed))
 		var relative:=hand.transform
-		var aim:=Basis(Vector3.RIGHT,-1.02 if kind=="torch" else -.12)
+		if kind=="torch":
+			# Match the finite size of the handle and keep the elbow below the wrist.
+			# Positive model Y passes through the front glass. Both cameras share axes.
+			var axis:=Vector3(-.052+sway.x*.34,.068-.62*wall-.27*sprint+sway.y*.34,-1).normalized()
+			var align:=Basis(Quaternion(Vector3.UP,axis))
+			var elbow:=align*relative.basis*Vector3(.095,-1.,-.44)
+			var low:=Vector3(.18,-1.,.32)
+			var roll:=elbow.slide(axis).normalized().signed_angle_to(low.slide(axis).normalized(),axis)
+			var grip:=align.rotated(axis,roll)
+			handle.transform=relative.affine_inverse()
+			hand.transform=Transform3D(grip,torch_origin)*relative
+			key_light.light_energy=light*.93
+			fill_light.light_energy=light*.77
+			return
+		var aim:=Basis(Vector3.RIGHT,-.12)
 		aim=aim.rotated(Vector3.BACK,-.24+.17*wall).rotated(Vector3.UP,sway.x*2.7+.12)
 		if kind=="camera":
-			aim=aim.rotated(Vector3.UP,-.22)
-			var press:=skeleton.get_bone_pose_rotation(5)*Quaternion(Vector3.RIGHT,use*.18)
-			_segment(5,press)
+			# Keep the film plane nearly level. Tip the lens down at a wall
+			# and bring it back towards eye level when the shutter is pressed.
+			aim=Basis(Vector3.UP,.055+sway.x).rotated(Vector3.RIGHT,-.09-.36*wall-.17*sprint+.10*use)
+			aim=aim.rotated(Vector3.BACK,-.045+sway.y)
 		if kind=="handset":aim=aim.rotated(Vector3.BACK,-.24*closed).rotated(Vector3.UP,-.22*smoothstep(.15,.55,action_age))
-		aim=aim.rotated(Vector3.RIGHT,.32*wall+.13*sprint+.03*use)
+		if kind!="camera":aim=aim.rotated(Vector3.RIGHT,.32*wall+.13*sprint+.03*use)
 		handle.transform=relative.affine_inverse()
 		hand.transform=Transform3D(aim,Vector3(0,-.028,0))*relative
 		key_light.light_energy=light*.93

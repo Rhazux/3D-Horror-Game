@@ -66,6 +66,7 @@ func _ready() -> void:
 	hud.add_child(desk_page)
 	desk_page.prepare_handbook()
 	desk_page.closed.connect(close_page)
+	desk_page.dispatch_requested.connect(switch_station.bind("locations"))
 	desk_page.practice_requested.connect(start_drill)
 	desk_page.equipment_changed.connect(update_equipment)
 	hud.add_child(hint)

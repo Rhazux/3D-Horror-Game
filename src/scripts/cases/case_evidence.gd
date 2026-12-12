@@ -193,7 +193,7 @@ func get_prompt() -> String:
 		"phone": return "Call a witness"
 		"seat": return "Check the witness view"
 		"sample": return "Collect blood sample"
-		"print": return "Examine fingerprint"
+		"print": return "Lift fingerprint"
 		"tape": return "Collect recording"
 		"photo": return "Inspect photograph"
 		"trait":
@@ -218,8 +218,9 @@ func interact(_player: Node) -> void:
 			var scene := get_tree().current_scene
 			if scene and scene.has_method("_equip") and scene.file.held_tool != tool:
 				scene._equip(tool)
-				GameState.show_message(tr("Lifting tape ready. Interact again to lift the fibres.") if fibres else tr("Tweezers ready. Interact again to take a piece of cord."), 3)
-				return
+				if scene.file.c.get("diff",scene.file.c.get("level",0))!=0 or not GameState.assist_tools:
+					GameState.show_message(tr("Lifting tape ready. Interact again to lift the fibres.") if fibres else tr("Tweezers ready. Interact again to take a piece of cord."), 3)
+					return
 			_busy = true
 			var held: Node3D = scene.get("held_model") if scene and scene.has_method("_equip") else get_meta("practice_grip",null) if has_meta("practice_grip") else null
 			var contact := Vector3(.073,.045,.023) if fibres else Vector3(.02,.048,0)
@@ -280,9 +281,10 @@ func interact(_player: Node) -> void:
 		var scene:=get_tree().current_scene
 		if scene and scene.has_method("_equip") and scene.file.held_tool!=kind:
 			scene._equip(kind)
-			GameState.show_message(tr("Swab ready. Interact with the stain to collect a sample.") if kind=="sample" else tr("Brush ready. Interact with the trace to lift the print."),3)
-			scene._autosave()
-			return
+			if scene.file.c.get("diff",scene.file.c.get("level",0))!=0 or not GameState.assist_tools:
+				GameState.show_message(tr("Swab ready. Interact with the stain to collect a sample.") if kind=="sample" else tr("Brush ready. Interact with the trace to lift the print."),3)
+				scene._autosave()
+				return
 	if kind == "print" and not collected:
 		_busy = true
 		GameState.play_3d("paper", global_position, -10.0, 1.4)

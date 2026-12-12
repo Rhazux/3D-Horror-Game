@@ -206,10 +206,16 @@ func exhibits(left: VBoxContainer, right: VBoxContainer) -> void:
 	line(left,"Traces   /   Cite the sample and the matching type of reference card. A match alone cannot date contact.",20,MUTED)
 	var pins: Array = f.pins.get(str(f.draft.get("who","")),[]) if f.is_new() else []
 	if not pins.is_empty(): action(left,"pins",tr("report.pins"),attach_pins.bind(pins))
-	line(right, "Which records support your account?",28,WHITE,Bold)
+	line(right, tr("Which records support your account?"),28,WHITE,Bold)
 	var records: Array = f.display_evidence()
+	# Put the records cited while reading first. Within each set keep discovery order.
+	var cited := records.filter(func(record: Dictionary) -> bool: return record.id in selected)
+	var available := records.filter(func(record: Dictionary) -> bool: return record.id not in selected)
+	records = cited + available
 	if records.is_empty(): line(right, "Collect evidence in the building first. Your records will appear here.",23,GOLD)
 	for e: Dictionary in records:
+		if not cited.is_empty() and e == cited[0]: line(right, tr("Attached to your draft"), 19, MINT, Mono)
+		if not available.is_empty() and e == available[0]: line(right, tr("Other collected records"), 19, MINT, Mono)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation",8)
 		right.add_child(row)
@@ -249,7 +255,7 @@ func review(left: VBoxContainer, right: VBoxContainer) -> void:
 			line(left, "%s   /   %s" % [record.title,"Prepared, no comparison yet." if f.processed.has(id) else "Unprepared. Open Laboratory to examine it."],20,GOLD)
 	if not f.unread.is_empty():
 		line(left,"%d collected records still unopened." % f.unread.size(),21,GOLD)
-	line(right,"Press J to close. Walk to the street exit and choose Submit Report.",23,GOLD,Bold)
+	line(right,tr("Press %s to close. Walk to the street exit and choose Submit Report.") % Result.Brief.key_name("journal"),23,GOLD,Bold)
 	line(left,"Field Guide shows the exit. You can read the result again in the office archive.",21,MUTED)
 	line(right,"Your statement",30,WHITE,Bold)
 	for k: String in order:

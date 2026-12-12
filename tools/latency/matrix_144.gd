@@ -322,6 +322,9 @@ func run():
 	await frames(24)
 	if not game.desk.visible:problem("portable field computer");return
 	var navigation: Control = game.desk._crt_tabs if game.desk.mode == "terminal" else game.desk._tabbar
+	if game.desk.mode != "terminal":
+		if not await button(navigation,"Field tools"):problem("field tools");return
+		navigation = game.desk._left
 	if not await button(navigation,tr("report.lab")):problem("portable Laboratory");return
 	for e in f.display_evidence():
 		if e.kind not in ["sample","print"]:continue
@@ -347,7 +350,8 @@ func run():
 		if not f.recognised(e.id):problem("not recognised "+e.id);return
 		if not e.get("ambient",false) and not await button(game.desk,"Use in profile filter"):problem("filter "+e.id);return
 	print("FILTER ",code," ",f.filter_codes()," matching ",f.c.persons.filter(func(p):return f.matches_filter(p.id)).map(func(p):return p.name))
-	if not await button(game.desk._tabbar,tr("report.lab")):problem("portable Laboratory again");return
+	if not await button(game.desk._tabbar,"Field tools"):problem("field tools again");return
+	if not await button(game.desk._left,tr("report.lab")):problem("portable Laboratory again");return
 	var known:Array=f.known_for_solver()
 	var options:Array=f.gen().solve(f.c,known)
 	if options.is_empty():problem("inconsistent evidence");return

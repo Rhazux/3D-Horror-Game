@@ -13,6 +13,7 @@ var _title: VBoxContainer
 var _title_bg: TextureRect   # tmavá skvrna za titulkem (čitelnost proti světlu)
 var _msg_tween: Tween
 var _focused := false
+var _field_kit: Control
 var _case_status: Label
 
 
@@ -77,10 +78,13 @@ func _ready() -> void:
 
 	_msg = Label.new()
 	_msg.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	_msg.offset_left = -700
-	_msg.offset_right = 700
-	_msg.offset_top = -170
-	_msg.offset_bottom = -120
+	_msg.anchor_left=.08
+	_msg.anchor_right=.92
+	_msg.offset_left=0
+	_msg.offset_right=0
+	_msg.offset_top=-197
+	_msg.offset_bottom=-94
+	_msg.vertical_alignment=VERTICAL_ALIGNMENT_BOTTOM
 	_msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_msg.add_theme_font_size_override("font_size", 27)
 	_msg.add_theme_font_override("font", load("res://assets/fonts/CrimsonText-SemiBold.ttf"))
@@ -162,15 +166,36 @@ func case_status(count: int, solved: bool) -> void:
 	var tail := (tr("hud.secured") % [count, case_total]) if case_total > 0 else (tr("hud.found") % count)
 	_case_status.text = "[%s]  %s   /   %s" % [preload("res://scripts/cases/case_brief.gd").key_name("journal"),tr("hud.case_id").format({"code": case_label}), tr("hud.closed") if solved else tail]
 
+	_layout_case_status()
+
+func attach_field_kit(kit:Control) -> void:
+	_field_kit=kit
+	kit.item_rect_changed.connect(_layout_case_status)
+	_layout_case_status.call_deferred()
+
+func _layout_case_status() -> void:
+	if not is_instance_valid(_field_kit):return
+	var font:=_case_status.get_theme_font("font")
+	var points:=_case_status.get_theme_font_size("font_size")
+	var text_end:=_case_status.global_position.x+font.get_string_size(_case_status.text,HORIZONTAL_ALIGNMENT_LEFT,-1,points).x
+	var dock:=_field_kit.get_global_rect()
+	var top:float=-72.0
+	if text_end+14.0>dock.position.x:
+		top=minf(top,dock.position.y-_case_status.get_parent_control().size.y-font.get_height(points)-10.0)
+	_case_status.offset_top=top
+	_case_status.offset_bottom=top+font.get_height(points)
+
 
 func bind(p: Player) -> void:
 	p.focus_changed.connect(_on_focus)
 
 
 func _draw_dot() -> void:
-	var r := 4.0 if _focused else 2.2
-	_dot.draw_circle(Vector2.ZERO, r + 1.2, Color(0, 0, 0, 0.5))
-	_dot.draw_circle(Vector2.ZERO, r, Color(0.92, 0.9, 0.85, 0.85))
+	var centre := _dot.size*.5
+	if _focused:
+		_dot.draw_arc(centre,7.0,0.0,TAU,24,Color("#201d19dc"),3.0,true)
+		_dot.draw_arc(centre,7.0,0.0,TAU,24,Color("#f4cf8b"),1.5,true)
+	_dot.draw_circle(centre,1.8 if _focused else 1.4,Color("#f4efe3dd"))
 
 
 func _on_focus(prompt: String) -> void:

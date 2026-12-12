@@ -394,7 +394,8 @@ func show_maps() -> void:
 	summary_line.text = "%s · %s · %d involved" % [Terms.pavilion(ND.MAPS[sel_map].id), Terms.difficulty(sel_diff), ND.DIFFS[sel_diff].people]
 	for t: Button in toggles:
 		t.text = "%s: %s" % [String(t.get_meta("label")), "On" if bool(GameState.get(String(t.get_meta("key")))) else "Off"]
-	detail_rows[5].text = "Issued kit: field computer (J), torch, swab, print brush, camera, " + ("archive tape deck" if upgraded else "tape recorder")
+	var kit_key:=preload("res://scripts/cases/case_brief.gd").key_name("field_kit")
+	detail_rows[5].text = tr("Six tools (%s) · %s") % [kit_key, tr("dual-deck recorder") if upgraded else tr("single-deck recorder")]
 	var save := CaseFileScript.load_save() if CaseFileScript.has_save() else {}
 	resume.visible = not save.is_empty()
 	var saved_case: Dictionary = save.get("case", {})

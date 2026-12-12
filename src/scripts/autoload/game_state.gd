@@ -179,10 +179,77 @@ func record_result(completed: bool) -> void:
 
 
 # ------------------------------------------------------------------ nastavení
+var dim_field_kit := true
+var assist_tools := true
+var field_hints := true
+const FIELD_ACTIONS := ["move_forward","move_back","move_left","move_right","sprint","interact","flashlight","journal","planning_board","tool_torch","tool_sample","tool_print","tool_camera","tool_tweezers","tool_lift_tape","field_kit"]
+var custom_keys := {}
+
+func bind_field_key(action: String, code: Key) -> bool:
+	if not action in FIELD_ACTIONS or code in [KEY_NONE,KEY_ESCAPE,KEY_BACKSPACE,KEY_X,KEY_ENTER]:return false
+	for other: String in FIELD_ACTIONS:
+		if other==action:continue
+		for key in InputMap.action_get_events(other):
+			if key is InputEventKey and key.physical_keycode==code:return false
+	_set_field_key(action,code)
+	return true
+
+func _set_field_key(action: String, code: Key) -> void:
+	var key:=InputEventKey.new()
+	key.physical_keycode=code
+	for original in InputMap.action_get_events(action):
+		if original is InputEventKey:InputMap.action_erase_event(action,original)
+	InputMap.action_add_event(action,key)
+	custom_keys[action]=int(code)
+
+# Apply saved choices together. A key deliberately rebound in an older
+# profile takes precedence over a newly introduced default for another tool.
+func _load_field_bindings(cfg: ConfigFile) -> void:
+	var assigned := {}
+	var occupied := {}
+	var defaults := {}
+	for action: String in FIELD_ACTIONS:
+		var events: Array = ProjectSettings.get_setting("input/"+action)["events"]
+		for event in events:
+			if event is InputEventKey:
+				defaults[action]=int(event.physical_keycode if event.physical_keycode else event.keycode)
+				break
+		var saved:=int(cfg.get_value("bindings",action,0))
+		if saved>0 and not occupied.has(saved):
+			assigned[action]=saved
+			occupied[saved]=true
+	for action: String in FIELD_ACTIONS:
+		if assigned.has(action) or not defaults.has(action):continue
+		var preferred:int=defaults[action]
+		if not occupied.has(preferred):
+			assigned[action]=preferred
+			occupied[preferred]=true
+	for action: String in FIELD_ACTIONS:
+		if assigned.has(action):continue
+		for fallback: int in defaults.values():
+			if not occupied.has(fallback):
+				assigned[action]=fallback
+				occupied[fallback]=true
+				break
+	var previous:=custom_keys.duplicate()
+	custom_keys.clear()
+	for action: String in assigned:
+		if cfg.has_section_key("bindings",action) or assigned[action]!=defaults.get(action):
+			_set_field_key(action,assigned[action])
+		elif previous.has(action):
+			for event in InputMap.action_get_events(action):
+				if event is InputEventKey:InputMap.action_erase_event(action,event)
+			for event in ProjectSettings.get_setting("input/"+action)["events"]:
+				if event is InputEventKey:InputMap.action_add_event(action,event)
+
 func load_settings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(DataDir.p("settings.cfg")) != OK:
 		return
+	dim_field_kit=cfg.get_value("access","dim_field_kit",true)
+	assist_tools=cfg.get_value("access","assist_tools",true)
+	field_hints=cfg.get_value("access","field_hints",true)
+	_load_field_bindings(cfg)
 	master_volume = cfg.get_value("audio", "master", master_volume)
 	music_volume = cfg.get_value("audio", "music", music_volume)
 	mouse_sensitivity = cfg.get_value("input", "sensitivity", mouse_sensitivity)
@@ -210,6 +277,10 @@ func load_settings() -> void:
 
 func save_settings() -> void:
 	var cfg := ConfigFile.new()
+	for action in custom_keys:cfg.set_value("bindings",action,custom_keys[action])
+	cfg.set_value("access","dim_field_kit",dim_field_kit)
+	cfg.set_value("access","assist_tools",assist_tools)
+	cfg.set_value("access","field_hints",field_hints)
 	cfg.set_value("audio", "master", master_volume)
 	cfg.set_value("audio", "music", music_volume)
 	cfg.set_value("input", "sensitivity", mouse_sensitivity)

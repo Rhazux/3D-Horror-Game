@@ -45,11 +45,11 @@ func run():
 	await snap("document")
 	await click(drill,"Turn over")
 	await click(drill,"Put the sheet")
-	await key(KEY_1)
+	await key(KEY_2)
 	await snap("swab")
 	await action("interact")
 	await get_tree().create_timer(.90).timeout
-	await key(KEY_2)
+	await key(KEY_3)
 	await snap("brush")
 	await action("interact")
 	await get_tree().create_timer(1.15).timeout

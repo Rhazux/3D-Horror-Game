@@ -22,6 +22,7 @@ const LEVEL_COLORS := [Color("#4f7a4a"), Color("#3f6385"), Color("#b5822c"), Col
 static var open_new_on_menu := false
 static var prepared: Dictionary = {}     # připravený spis (opakované otevření náhledu = stejný obsah)
 
+signal dispatch_requested
 signal practice_requested
 signal equipment_changed
 signal closed
@@ -351,6 +352,15 @@ var last_gen_log: Array = []
 func _generation_failed() -> void:
 	_right.add_child(_para(tr("select.failure"), 18, RED))
 
+## Short first assignments use published v3 rules and codes. Choose a witness case
+## with an established place and time, two report questions, and a single decisive alibi.
+const FIRST_ASSIGNMENTS := [
+	["N113-AAAD5-A","N113-AAAD6-A","N113-AAAD8-A"],
+	["N213-AAAE3-A","N213-AAAFG-A"],
+	["N313-AAAD4-A","N313-AAAD6-A","N313-AAAEA-A"],
+	["N413-AAAD8-A","N413-AAAEA-A","N413-AAAEG-A"]
+]
+
 func _enter_new() -> void:
 	if _busy:
 		return
@@ -358,7 +368,12 @@ func _enter_new() -> void:
 	GameState.last_level = sel_diff
 	GameState.save_settings()
 	last_gen_log = []
-	var c := V3.generate_new(sel_map, sel_diff, randi() % 33554432, V3.load_history(), last_gen_log)
+	var history := V3.load_history()
+	var c: Dictionary
+	if sel_diff == 0 and history.get("recent", []).is_empty() and CaseSession.archive().is_empty() and not preload("res://scripts/cases/case_file.gd").has_save():
+		c = V3.from_code(FIRST_ASSIGNMENTS[sel_map].pick_random())
+	else:
+		c = V3.generate_new(sel_map, sel_diff, randi() % 33554432, history, last_gen_log)
 	CaseSession.gen_log = last_gen_log
 	if c.is_empty():
 		_busy = false
@@ -602,7 +617,8 @@ func show_kit() -> void:
 				equipment_changed.emit()
 				show_kit())
 		_left.add_child(choice)
-	_left.add_child(_para(tr("In the field use 1 for the swab, 2 for the brush and 3 to stow."),19,INK_SOFT))
+	var binding:=preload("res://scripts/cases/case_brief.gd")
+	_left.add_child(_para(tr("%s selects the flashlight. %s opens the field kit.") % [binding.key_name("tool_torch"),binding.key_name("field_kit")],19,INK_SOFT))
 	var profile := Career.load_profile()
 	_right.add_child(_heading("Equipment ledger",39))
 	_right.add_child(_typed("Available credit  ·  %d" % Career.credits(profile),23))
@@ -685,6 +701,18 @@ func show_archive() -> void:
 	_clear()
 	_left.add_child(_heading(tr("archive.heading"), 60))
 	var a := CaseSession.archive()
+	var closed := 0
+	var supported := 0
+	var unique_codes := {}
+	var best_for_code := {}
+	for entry: Dictionary in a:
+		if entry.get("status", "") != "uzavřený": continue
+		closed += 1
+		unique_codes[entry.code] = true
+		var result: Dictionary = entry.get("result", {})
+		if int(result.get("of", 0)) <= 0: continue
+		if int(result.get("ok", 0)) == int(result.of): supported += 1
+		best_for_code[entry.code] = maxi(best_for_code.get(entry.code, 0), int(result.get("ok", 0)))
 	if a.is_empty():
 		_left.add_child(_hand(tr("archive.empty"), 28, INK_BLUE))
 	for x: Dictionary in a:
@@ -707,6 +735,8 @@ func show_archive() -> void:
 		var res: Dictionary = x.get("result", {})
 		if not res.is_empty():
 			box.add_child(_lbl(tr("archive.supported").format({"count": int(res.get("ok", 0)), "total": int(res.get("of", 4))}), 20, Color("#1e5a3c") if int(res.get("ok", 0)) == int(res.get("of", 4)) else RED, _f_type))
+			if int(x.get("attempt_no",0)) > 1 and int(res.get("of",0)) > 0 and best_for_code.has(x.code):
+				box.add_child(_para(tr("Your best on this case: %d / %d supported answers") % [best_for_code[x.code], int(res.of)], 17, INK_BLUE))
 		elif x["status"] == "uzavřený":
 			box.add_child(_lbl(tr("archive.old"), 18, INK_SOFT, _f_italic))
 		for n: String in x.get("notes", []):
@@ -732,6 +762,14 @@ func show_archive() -> void:
 		box.add_child(row)
 		box.add_child(_rule())
 		_left.add_child(box)
+	_right.add_child(_heading(tr("Service record"), 36))
+	_right.add_child(_profile_card())
+	if closed > 0:
+		_right.add_child(_para(tr("%d closed investigations · %d distinct cases · %d fully supported reports") % [closed, unique_codes.size(), supported], 20, INK))
+	var dispatch := _ink_button(tr("Choose next assignment"), 22)
+	dispatch.pressed.connect(func(): dispatch_requested.emit())
+	_right.add_child(dispatch)
+	_right.add_child(_rule())
 	_right.add_child(_heading(tr("archive.open"), 44))
 	_right.add_child(_para(tr("archive.explain"), 20, INK_SOFT))
 	var le := LineEdit.new()

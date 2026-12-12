@@ -24,6 +24,18 @@ var flashlight: SpotLight3D
 var bounce: OmniLight3D
 var ray: RayCast3D
 var field_lens:=Vector3(.18,-.2,-.1)
+var _field_axis := Vector3.ZERO
+
+func set_field_torch(lens:Vector3, axis:Vector3)->void:
+	field_lens=lens
+	_field_axis=axis
+	# Write after the finger rig has finished its pose for this rendered frame.
+	_flash_pivot.global_transform=cam.global_transform*Transform3D(Basis.looking_at(axis,Vector3.UP),lens)
+
+func clear_field_torch()->void:
+	field_lens=Vector3(.18,-.2,-.1)
+	_field_axis=Vector3.ZERO
+
 var _flash_pivot: Node3D
 var _bob_t := 0.0
 var _last_step := 0
@@ -373,7 +385,10 @@ func _process(delta: float) -> void:
 	target_t.origin += cam.global_transform.basis * field_lens
 	var cur := _flash_pivot.global_transform
 	var q := cur.basis.get_rotation_quaternion().slerp(target_t.basis.get_rotation_quaternion(), clampf(delta * 14.0, 0.0, 1.0))
-	_flash_pivot.global_transform = Transform3D(Basis(q), target_t.origin)
+	if _field_axis.is_zero_approx():
+		_flash_pivot.global_transform=Transform3D(Basis(q),target_t.origin)
+	else:
+		_flash_pivot.global_transform=cam.global_transform*Transform3D(Basis.looking_at(_field_axis,Vector3.UP),field_lens)
 	if flashlight.visible:
 		var from := cam.global_position
 		var to := from - _flash_pivot.global_transform.basis.z * 14.0

@@ -20,7 +20,8 @@ const PAPER := Color("#e8dfc8")
 const CRT := Color("#b2ffd1")
 const CRT_DIM := Color("#9edbb9")
 const CRT_BG := Color("#04140c")
-const TABS := [["spis", "SPIS"], ["podezreli", "OSOBY"], ["dukazy", "DŮKAZY"], ["osa", "ČASOVÁ OSA"], ["souvislosti", "SOUVISLOSTI"], ["vyslech", "VÝSLECH"]]
+const PRIMARY_TABS := [["spis", "Case"], ["dukazy", "Evidence"], ["podezreli", "People"], ["zaver", "Final Report"], ["tools", "Field tools"]]
+const TraitBadge := preload("res://scripts/cases/trait_badge.gd")
 const TAB_COLORS := {"spis": Color("#b8432f"), "podezreli": Color("#c58a2c"), "dukazy": Color("#4f7a4a"), "osa": Color("#3f6385"), "souvislosti": Color("#7a4f7a"), "vyslech": Color("#5f5f52")}
 
 var f
@@ -105,7 +106,7 @@ func setup(case_file) -> void:
 	_turned = view.get("turned",{}).duplicate()
 	_tab = view.get("tab","spis")
 	_book_tab = view.get("book_tab", _tab)
-	if not TAB_COLORS.has(_book_tab) and _book_tab != "help": _book_tab = "spis"
+	if not TAB_COLORS.has(_book_tab) and _book_tab not in ["help", "tools"]: _book_tab = "spis"
 	if _tab in ["lab","zaver"]: _tab = _book_tab
 	mode = "journal"
 	_sel = view.get("selected","")
@@ -324,7 +325,7 @@ func _return_to_book(page := "") -> void:
 	remember()
 	for button in _tabbar.get_children():
 		if button.get_meta("book_id", "") == _tab:
-			button.grab_focus.call_deferred()
+			button.grab_focus()
 			break
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -388,22 +389,19 @@ func _redraw() -> void:
 	if _drawn_tabs != tabs_key:
 		_drawn_tabs = tabs_key
 		_clear(_tabbar)
-		for t: Array in TABS:
-			if t[0] == "vyslech" and not tabs_key[1]:
-				continue
-			_tabbar.add_child(_tab_button(t[0], tr("journal.tab." + String(t[0]))))
-		for entry: Array in [["lab",tr("report.lab")],["zaver","Final Report"],["help","Field Guide"]]:
-			_tabbar.add_child(_tab_button(entry[0],entry[1]))
+		for entry: Array in PRIMARY_TABS:
+			_tabbar.add_child(_tab_button(entry[0], tr(entry[1])))
 	_drawn_page = _page_key()
 	_measure_phase("tabs")
 	_clear(_left)
 	_clear(_right)
 	_measure_phase("remove_previous_page")
 	match _tab:
+		"tools": _page_tools()
 		"help":
 			_left.add_child(_heading("Field Guide",48))
 			_left.add_child(_hand("Read the case → Find evidence → Compare and connect → Prepare your report → Submit at the exit",20,INK_BLUE))
-			_left.add_child(_typed(FIELD_GUIDE_V3 if f.is_v3() else FIELD_GUIDE,19))
+			_left.add_child(_typed(_field_guide_v3() if f.is_v3() else FIELD_GUIDE,19))
 			if f.is_v3():
 				_guide_traits()
 			_right.add_child(_heading("Finding your way",34))
@@ -427,6 +425,10 @@ func _redraw() -> void:
 					entry.tooltip_text=plan.names[n]
 					key.add_child(entry)
 				_right.add_child(key)
+				var register := plan.key_register()
+				if not register.is_empty():
+					_right.add_child(_heading(tr("Facilities key register"), 26))
+					_right.add_child(_para(register, 19, INK))
 			_right.add_child(_para(ROUTE_NOTES.get(f.c.get("pavilion",""),"Return to the public entrance to submit your report."),23,INK))
 			_right.add_child(_heading("Blood and prints",28))
 			_right.add_child(_para("In Laboratory, prepare the trace. Choose a reference of the same type from a record you collected. An inconclusive comparison leaves the person in play.",19,INK))
@@ -445,7 +447,7 @@ func _redraw() -> void:
 func _tab_button(id: String, text: String) -> Control:
 	var b := Button.new()
 	b.set_meta("book_id", id)
-	var active := _tab == id
+	var active := _tab == id or (id == "tools" and _tab in ["help","osa","souvislosti","vyslech"])
 	var col: Color = TAB_COLORS.get(id,Color("#3c6567"))
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = col if active else col.darkened(0.35)
@@ -480,23 +482,43 @@ func _tab_button(id: String, text: String) -> Control:
 	b.add_theme_color_override("font_color", Color("#f4ecd8"))
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_pressed_color", Color.WHITE)
-	b.pressed.connect(func() -> void:
-		if mode == "journal": _book_tab = _tab
-		mode = "terminal" if id in ["lab","zaver"] else "journal"
-		_tab = id
-		_status_text = ""
-		GameState.play_2d("paper", -12.0, randf_range(0.95, 1.1))
-		_redraw()
-		if mode=="journal":
-			for tab_button in _tabbar.get_children():
-				if tab_button is Button and tab_button.text.begins_with(text):
-					tab_button.grab_focus.call_deferred()
-					break)
+	b.pressed.connect(_navigate.bind(id))
+
 	return b
 
 
+## Primary tabs and contextual links use the same return path on the physical terminal.
+func _navigate(id: String) -> void:
+	if stowing: return
+	if mode == "journal": _book_tab = _tab
+	mode = "terminal" if id in ["lab","zaver"] else "journal"
+	_tab = id
+	_status_text = ""
+	GameState.play_2d("paper", -12.0)
+	_redraw()
+	remember()
+	for b in _tabbar.get_children():
+		if b.get_meta("book_id","") == id:
+			b.grab_focus()
+			break
+
+func _book_link(parent: Container, title: String, id: String) -> Button:
+	var b := _ink_button(tr(title), 20)
+	b.pressed.connect(_navigate.bind(id))
+	parent.add_child(b)
+	return b
+
+func _page_tools() -> void:
+	_left.add_child(_heading(tr("Field tools"), 48))
+	for entry: Array in [["lab","Laboratory","Prepare a trace and compare it with a reference card."],["osa","Timeline","Put events and clock readings in order."],["souvislosti","Connections","Compare two original records side by side."],["vyslech","Statements","Call a witness or check a previous account."],["help","Field Guide","Find a room or look up a characteristic."]]:
+		if entry[0] == "vyslech" and mode != "phone" and f.heard.is_empty() and not f.is_new(): continue
+		_book_link(_left, entry[1], entry[0])
+		_left.add_child(_para(tr(entry[2]), 18, INK_SOFT))
+	_right.add_child(_heading(tr("Current lead"), 34))
+	_right.add_child(_hand(_next_lead() if not f.display_evidence().is_empty() else Brief.view(f.c).first_task, 25, INK_BLUE))
+
 # ------------------------------------------------------------ stránka SPIS
-const FIELD_GUIDE_V3 := "1   Start with the first lead on the right. Use E to inspect a record and turn it over. Use 1 for blood, 2 for prints. For cord or fibres, press E to ready the tool, then E to collect.\n\n2   In Evidence, compare each characteristic with its reference. Use it in People to see which profiles fit all selected traits. Remove a filter to test your theory.\n\n3   Check Statements against dated records. In Timeline, distinguish when something happened from when it was reported.\n\n4   Choose each answer in Final Report. Attach the record establishing it and anything that rules out another explanation. Submit at the exit."
+const FIELD_GUIDE_V3 := "1   Follow the opening lead in Case. Use {use} to inspect a record. For a trace, select the swab ({swab}), print brush ({brush}), cord tweezers ({tweezers}) or fibre tape ({tape}). Aim at the trace and press {use} to collect.\n\n2   In Evidence, compare each characteristic with its reference. Use it in People to see which profiles fit all selected traits. Remove a filter to test your theory.\n\n3   Check Statements against dated records. In Timeline, distinguish when something happened from when it was reported.\n\n4   Choose each answer in Final Report. Attach the record establishing it and anything that rules out another explanation. Submit at the exit."
 
 func _guide_traits() -> void:
 	var sc := ScrollContainer.new()
@@ -507,7 +529,10 @@ func _guide_traits() -> void:
 	box.add_child(_lbl("REFERENCE PATTERNS · GENERAL, NOT FROM THIS CASE", 16, RED, _f_title))
 	for code: String in V3D.TRAIT_ORDER:
 		var t: Dictionary = V3D.TRAITS[code]
-		box.add_child(_lbl("%s · %s" % [code, t.name], 21, INK, _f_semi))
+		var row := HBoxContainer.new()
+		row.add_child(TraitBadge.new(code))
+		row.add_child(_lbl(t.name, 21, INK, _f_semi))
+		box.add_child(row)
 		box.add_child(_para("What it is: %s" % t.what, 16, INK))
 		box.add_child(_para("Valid match: %s" % t.valid, 16, INK_BLUE))
 		box.add_child(_para("Looks similar: %s" % t.similar, 16, INK_SOFT))
@@ -523,6 +548,9 @@ const ROUTE_NOTES := {
 	"provoz":"From the service rooms cross the auditorium into the foyer. The film inspection bench stands near the stage. From the foyer, go through the ticket lobby to reach the street door. The interval lounge connects the foyer to the public film library."
 }
 const FIELD_GUIDE := "Read the case and visit the place named in the opening lead. Inspect documents on both sides. Take a swab or lift a print at the scene. In Laboratory, prepare the trace and compare it with a reference card you have found. Use Suspects and Timeline to check your account. Choose your answers in Final Report and attach the records that support them. At the building exit, select Submit and leave."
+func _field_guide_v3() -> String:
+	return tr(FIELD_GUIDE_V3).format({"use":Brief.key_name("interact"), "swab":Brief.key_name("tool_sample"), "brush":Brief.key_name("tool_print"), "tweezers":Brief.key_name("tool_tweezers"), "tape":Brief.key_name("tool_lift_tape")})
+
 func _page_spis() -> void:
 	var c: Dictionary = Brief.view(f.c)
 	var top := HBoxContainer.new()
@@ -561,8 +589,11 @@ func _page_spis() -> void:
 			to_do.append(("✓ " if String(f.draft.get(k, "")) != "" else "○ ") + f.dim_name(k))
 		_right.add_child(_lbl("TO ESTABLISH", 20, RED, _f_title))
 		_right.add_child(_para("   ·   ".join(to_do), 21, INK))
-	_right.add_child(_lbl("CURRENT LEAD", 20, RED, _f_title))
-	_right.add_child(_para(c.first_task if f.display_evidence().is_empty() else _next_lead(),21,INK_BLUE))
+	_right.add_child(_lbl(tr("OPENING LEAD"), 20, RED, _f_title))
+	_right.add_child(_para(c.first_task,21,INK_BLUE))
+	if not f.display_evidence().is_empty():
+		_right.add_child(_lbl(tr("FOLLOW UP"), 20, RED, _f_title))
+		_right.add_child(_para(_next_lead(),21,INK_BLUE))
 	var recent: Array = f.display_evidence().slice(-3)
 	if not recent.is_empty():
 		_right.add_child(_lbl("LAST COLLECTED   /   OPEN RECORD",17,RED,_f_title))
@@ -572,7 +603,7 @@ func _page_spis() -> void:
 			jump.pressed.connect(_read_source.bind(record.id))
 			_right.add_child(jump)
 	_right.add_child(_rule())
-	_right.add_child(_para("Field Guide lists the public rooms and the route back to the exit. Review collected records in Evidence. Prepare traces in Laboratory. Attach your findings in Final Report, then submit at the building exit.",21,INK))
+	_book_link(_right, "Map & field guide", "help")
 	_right.add_child(_heading(tr("journal.hint"), 28))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 10)
@@ -951,12 +982,19 @@ func _page_evidence() -> void:
 	head.add_child(hc)
 	_right.add_child(head)
 	var bar := HFlowContainer.new()
-	var cite := _ink_button("Remove citation" if e.id in f.draft.support else "Attach to Final Report",17)
+	var cite := _ink_button(tr("Remove from report") if e.id in f.draft.support else tr("Use in report"),17)
 	cite.pressed.connect(func(): f.toggle_support(e.id); edited.emit(); _redraw())
 	bar.add_child(cite)
 	var timeline := _ink_button("Note on Timeline",17)
 	timeline.pressed.connect(func(): _timeline_source=e.id; _tab="osa"; _redraw())
 	bar.add_child(timeline)
+	if f.display_evidence().size() > 1:
+		var connect_record := _ink_button(tr("Compare records"), 17)
+		connect_record.pressed.connect(func():
+			_link_a = e.id
+			if _link_b == e.id: _link_b = ""
+			_navigate("souvislosti"))
+		bar.add_child(connect_record)
 	_right.add_child(bar)
 	_right.add_child(_sheet(e["back"] if _flip else e["front"], _flip))
 	if f.is_new():
@@ -1678,17 +1716,12 @@ func _evidence_new_extra(e: Dictionary) -> void:
 			st += tr("journal.compared_trace") % res.size()
 		if e.id in f.draft.support: st += " · Cited in report"
 		_right.add_child(_hand(st, 20, RED))
-		# A raw sample has no rows yet. Never allocate a detached scroll tree.
-		if res.is_empty():
-			var open_lab:=_ink_button("Open Laboratory  ·  "+("Compare a reference" if f.processed.has(_sel) else "Prepare this trace"),18)
-			open_lab.pressed.connect(func()->void:
-				_book_tab = _tab
-				_trace=e.id
-				mode="terminal"
-				_tab="lab"
-				_redraw())
-			_right.add_child(open_lab)
-		else:
+		var open_lab := _ink_button(tr("Open Laboratory"), 19)
+		open_lab.pressed.connect(func() -> void:
+			_trace = e.id
+			_navigate("lab"))
+		_right.add_child(open_lab)
+		if not res.is_empty():
 			var rows := VBoxContainer.new()
 			for r: Dictionary in res:
 				var who: String = f.c["victim"]["name"] + tr("journal.victim_suffix") if r["pid"] == "victim" else String(f.person(r["pid"]).get("name", r["pid"]))
@@ -1743,7 +1776,7 @@ func _crt_lab_new() -> void:
 	_crt_body.add_child(_crt_text(tr("journal.lab"), 18, CRT_DIM))
 	if traces.is_empty():
 		_crt_body.add_child(_crt_text("No samples in the tray", 30))
-		_crt_body.add_child(_crt_text("At the scene, use 1 for a blood swab or 2 for a print brush. Aim at the mark and press %s to collect it." % Brief.key_name("interact"),22))
+		_crt_body.add_child(_crt_text(tr("At the scene, use %s for the blood swab or %s for the print brush. Aim at the mark and press %s to collect it.") % [Brief.key_name("tool_sample"), Brief.key_name("tool_print"), Brief.key_name("interact")],22))
 		_crt_body.add_child(_crt_text("Prepare the sample here. Compare it with a reference card of the same type from your records.",22,CRT_DIM))
 		_crt_body.add_child(_crt_text("For cord and fibres, use the Field Guide. Some cases need no lab work.",21,CRT_DIM))
 		var routes := HBoxContainer.new()
@@ -1794,6 +1827,14 @@ func _crt_lab_new() -> void:
 		for k in 3:
 			compare.append("%d  %s" % [k+1,"UNKNOWN" if k>=marks.size() or k>=key.size() else ("MATCH" if marks[k]==key[k] else "DIFFERENT")])
 		_crt_body.add_child(_crt_text("    |    ".join(compare),19,Color("#f7d898")))
+		if not f.person(latest.pid).is_empty():
+			var profile_button := _crt_button(tr("Open profile") + " · " + who_name)
+			profile_button.pressed.connect(func():
+				_person = latest.pid
+				_cmp = ""
+				_sfilter = "all"
+				_return_to_book("podezreli"))
+			_crt_body.add_child(profile_button)
 		_crt_body.add_child(_crt_text("A match can show contact, not when it happened. A difference excludes this source only.",19,CRT_DIM))
 	for r: Dictionary in res.slice(maxi(0, res.size() - 3)):
 		var rr := HBoxContainer.new()
@@ -2291,6 +2332,11 @@ func _trait_panel(e: Dictionary) -> void:
 	var id: String = e["id"]
 	var code: String = e["trait"]
 	var info: Dictionary = V3D.TRAITS[code]
+	var heading := HBoxContainer.new()
+	heading.add_child(TraitBadge.new(code))
+	heading.add_child(_lbl(String(info.name), 24, INK, _f_semi))
+	_right.add_child(heading)
+	_right.add_child(_para(String(info.what), 18, INK_SOFT))
 	var rec: bool = f.recognised(id)
 	var states := ["Collected"]
 	if rec: states.append("Compared with the reference")
@@ -2332,6 +2378,16 @@ func _trait_panel(e: Dictionary) -> void:
 		edited.emit()
 		_redraw())
 	_right.add_child(ub)
+	var people := _ink_button(tr("View matching profiles"), 19)
+	people.pressed.connect(func():
+		_sfilter = "match"
+		_cmp = ""
+		for person: Dictionary in f.c.persons:
+			if f.matches_filter(person.id):
+				_person = person.id
+				break
+		_navigate("podezreli"))
+	_right.add_child(people)
 
 
 func _row_text(p: Dictionary, prefix: String) -> String:
@@ -2345,6 +2401,9 @@ func _people_row(pid: String, text: String, colour: Color, strike := false) -> C
 	b.add_theme_font_override("font", _f_body)
 	b.add_theme_font_size_override("font_size", _sz(18))
 	b.text = text
+	b.tooltip_text = text
+	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	b.flat = pid != _person
 	b.add_theme_color_override("font_color", Color("#fff9e8") if pid == _person else colour)
 	b.add_theme_color_override("font_hover_color", Color.WHITE if pid == _person else RED)
@@ -2362,7 +2421,7 @@ func _people_row(pid: String, text: String, colour: Color, strike := false) -> C
 		var line := ColorRect.new()
 		line.color = Color(colour, 0.85)
 		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		line.set_anchors_preset(Control.PRESET_HCENTER_WIDE)
+		line.set_anchors_and_offsets_preset(Control.PRESET_HCENTER_WIDE)
 		line.offset_left = 30
 		line.offset_right = -6
 		line.offset_top = -1
@@ -2376,22 +2435,34 @@ func _page_people_v3() -> void:
 	var inactive: Array = f.c.get("not_involved", [])
 	var codes: Array = f.filter_codes()
 	_left.add_child(_heading("People — %d involved / 20 profiles" % involved.size(), 38))
-	# working hypothesis
-	var hyp := PackedStringArray()
-	for id: String in f.trait_filter:
-		if f.recognised(id):
-			hyp.append("%s %s%s" % [f.trait_code(id), _trait_name(f.trait_code(id)), "" if not f.trait_links(id).is_empty() and not f.ev(id).get("ambient", false) else " (not yet connected to the attack)"])
-	if hyp.is_empty():
-		_left.add_child(_para("Profile filter: none. Recognise a characteristic in Evidence, then choose Use in profile filter.", 16, INK_SOFT))
-	else:
-		_left.add_child(_para("Working hypothesis — same person left: " + "; ".join(hyp), 16, INK_BLUE))
-		var clear := _ink_button("Clear profile filter", 16)
-		clear.pressed.connect(func() -> void:
-			for id: String in f.trait_filter.keys():
-				f.set_in_filter(id, false)
+	var matching := []
+	var mismatched := []
+	for p: Dictionary in involved:
+		(matching if f.matches_filter(p.id) else mismatched).append(p)
+	var matched := matching.size()
+	_left.add_child(_lbl(tr("%d of %d profiles fit your hypothesis") % [matched, involved.size()], 23, INK_BLUE, _f_semi))
+	var filters := HFlowContainer.new()
+	filters.add_theme_constant_override("h_separation", 6)
+	for id: String in f.found:
+		if not f.recognised(id): continue
+		var code: String = f.trait_code(id)
+		var on: bool = f.trait_filter.has(id)
+		var label := ("✓ " if on else "+ ") + _trait_name(code)
+		var chip := _ink_button(label, 17)
+		chip.toggle_mode = true
+		chip.button_pressed = on
+		chip.tooltip_text = String(f.display_ev(id).title) + "\n" + String(V3D.TRAITS[code].what)
+		chip.pressed.connect(func():
+			f.set_in_filter(id, not on)
 			edited.emit()
 			_redraw())
-		_left.add_child(clear)
+		filters.add_child(chip)
+	if filters.get_child_count() == 0:
+		filters.free()
+		_left.add_child(_para(tr("Compare a characteristic in Evidence to test it against these profiles."), 18, INK_SOFT))
+	else:
+		_left.add_child(filters)
+		_left.add_child(_para(tr("Select the traces you think belong to one person. Select again to remove."), 17, INK_SOFT))
 	var chips := HFlowContainer.new()
 	chips.add_theme_constant_override("h_separation", 6)
 	for fl: Array in [["all", "All"], ["match", "Matching"], ["check", tr("journal.investigating")], ["out", "Ruled out"]]:
@@ -2410,10 +2481,9 @@ func _page_people_v3() -> void:
 	_left.add_child(chips)
 	var rows := VBoxContainer.new()
 	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var matching := []
-	var mismatched := []
-	for p: Dictionary in involved:
-		(matching if f.matches_filter(p.id) else mismatched).append(p)
+	var possible: Dictionary = f.possible_from_read_records()
+	if _sfilter == "match" and not matching.is_empty() and not matching.any(func(p: Dictionary) -> bool: return p.id == _person):
+		_person = matching[0].id
 	if _person == "" or (f.person(_person).is_empty() and not _person in inactive):
 		_person = involved[0]["id"]
 	var section := func(title: String) -> void:
@@ -2421,12 +2491,10 @@ func _page_people_v3() -> void:
 	var shown := 0
 	section.call("INVOLVED · MATCHING THE CURRENT HYPOTHESIS (%d)" % matching.size() if not codes.is_empty() else "INVOLVED IN THIS CASE (%d)" % involved.size())
 	for p: Dictionary in matching:
-		var reasons: Array = f.why(p.id)
-		var ruled: bool = reasons.any(func(r): return r.kind == "records")
+		var ruled := not possible.has("?") and not possible.has(p.id)
 		var m := _mark_of(p.id)
 		if _sfilter == "out" and not (ruled or m == "out"): continue
 		if _sfilter == "check" and m != "check": continue
-		if _sfilter == "match" and codes.is_empty(): pass
 		var prefix := "✕" if ruled else ("?" if m == "check" else ("✕·" if m == "out" else "○"))
 		rows.add_child(_people_row(p.id, _row_text(p, prefix), INK_SOFT if ruled or m == "out" else INK, ruled))
 		shown += 1
@@ -2434,7 +2502,7 @@ func _page_people_v3() -> void:
 		section.call("DOES NOT MATCH CURRENT HYPOTHESIS (%d)" % mismatched.size())
 		for p: Dictionary in mismatched:
 			if _sfilter == "check" and _mark_of(p.id) != "check": continue
-			var ruled: bool = f.why(p.id).any(func(r): return r.kind=="records")
+			var ruled := not possible.has("?") and not possible.has(p.id)
 			var manual := _mark_of(p.id)=="out"
 			if _sfilter=="out" and not (manual or ruled): continue
 			rows.add_child(_people_row(p.id, _row_text(p, "✕ ≠" if ruled else ("✕· ≠" if manual else "≠")), INK_SOFT,ruled))
@@ -2446,14 +2514,17 @@ func _page_people_v3() -> void:
 			rows.add_child(_people_row(pid, "— %s — %s · not involved" % [rp.name, rp.role], Color("#8a8072"), true))
 	rows.add_child(_para("○ open   ? investigating   ✕ ruled out by records   ✕· your own mark   ≠ does not match your hypothesis   — not involved", 14, INK_SOFT))
 	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(0, 520)
+	sc.custom_minimum_size = Vector2(0, 480)
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.add_child(rows)
 	_left.add_child(sc)
 	sc.set_deferred("scroll_vertical", _sscroll)
 	sc.get_v_scroll_bar().value_changed.connect(func(v: float) -> void:
 		if sc.is_visible_in_tree(): _sscroll = int(v))
-	if _cmp != "" and _cmp != _person and not f.person(_cmp).is_empty() and not f.person(_person).is_empty():
+	if _sfilter == "match" and matching.is_empty():
+		_right.add_child(_heading(tr("No matching profiles"), 32))
+		_right.add_child(_para(tr("Check whether the marks could come from different people. Remove a trace from your hypothesis to try again."), 20, INK_BLUE))
+	elif _cmp != "" and _cmp != _person and not f.person(_cmp).is_empty() and not f.person(_person).is_empty():
 		_compare_page(_person, _cmp)
 	else:
 		_person_page_v3(_person)
@@ -2527,7 +2598,9 @@ func _person_page_v3(pid: String) -> void:
 			if k.begins_with(pid + "|"):
 				_right.add_child(_typed(String(f.asked[k]), 15))
 	else:
-		_right.add_child(_hand("Not heard yet. Open Statements to contact this person.", 19, INK_BLUE))
+		_right.add_child(_hand(tr("No statement recorded."), 19, INK_BLUE))
+	if f.known_persons().any(func(p: Dictionary) -> bool: return p.id == pid):
+		_book_link(_right, "Open statements", "vyslech")
 	_right.add_child(_heading(tr("journal.pins"), 20))
 	for x: Dictionary in f.pins.get(pid, []):
 		var row := HBoxContainer.new()

@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+SLOT arrival torch 0 dashboard (616.0, 70.0) viewport (1280.0, 720.0)
+SLOT slot-1 torch 0 dashboard (616.0, 70.0) viewport (1280.0, 720.0)
+SLOT slot-2 sample 1 dashboard (616.0, 70.0) viewport (1280.0, 720.0)
+SLOT slot-3 print 2 dashboard (637.0, 70.0) viewport (1280.0, 720.0)
+SLOT slot-4 camera 3 dashboard (616.0, 70.0) viewport (1280.0, 720.0)
+SLOT slot-5 tweezers 4 dashboard (616.0, 70.0) viewport (1280.0, 720.0)
+SLOT slot-6 lift_tape 5 dashboard (616.0, 70.0) viewport (1280.0, 720.0)
+SLOT slot-1 torch 0 dashboard (616.0, 70.0) viewport (1280.0, 720.0)
+SLOT open-tray torch 0 dashboard (547.0, 310.0) viewport (1280.0, 720.0)
+SLOT idle torch 0 dashboard (616.0, 70.0) viewport (1280.0, 720.0)
+SLOT tray-1024x768 torch 0 dashboard (616.0, 70.0) viewport (1024.0, 768.0)
+SLOT open-1024x768 torch 0 dashboard (547.0, 310.0) viewport (1024.0, 768.0)
+SLOT tray-1920x1080 torch 0 dashboard (616.0, 70.0) viewport (1920.0, 1080.0)
+SLOT open-1920x1080 torch 0 dashboard (547.0, 310.0) viewport (1920.0, 1080.0)
+TRAY COMPLETE

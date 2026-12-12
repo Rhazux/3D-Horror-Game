@@ -36,6 +36,7 @@ var door_open := {}               # dn -> true: dveře otevřené v okamžiku ul
 var map_revision := ""
 var instrument_power := false
 var held_tool := ""
+var field_camera_active := false
 var packed_deck := false
 var terminal_view := {}
 var pin_drafts: Dictionary = {}
@@ -578,9 +579,22 @@ func sufficient_exhibits(records: Array, dim: int, answer: String) -> Array:
 		if _unique_dim(gen().solve(c,rest),dim,answer):keep=rest
 	return keep.map(func(item):return item.id)
 
+## The roster needs only membership. Extract the actual records lazily for the open dossier.
+func possible_from_read_records() -> Dictionary:
+	var possible := {}
+	if not is_new() or not has("soupis") or unread.has("soupis"):
+		possible[NG.UNKNOWN] = true
+		return possible
+	for option: Array in gen().solve(c, _read_records_without_traits()):
+		possible[option[0]] = true
+	return possible
+
+func _read_records_without_traits() -> Array:
+	return known_for_solver().filter(func(e): return not unread.has(e.id)).map(func(e): return _without_traits(e))
+
 func read_record_reason(pid: String) -> Array:
-	var known:=known_for_solver().filter(func(e):return not unread.has(e.id)).map(func(e):return _without_traits(e))
-	if not is_new() or not has("soupis") or unread.has("soupis"):return []
+	if not is_new() or not has("soupis") or unread.has("soupis"): return []
+	var known := _read_records_without_traits()
 	var eligible:=func(records: Array) -> bool:
 		for option: Array in gen().solve(c,records):
 			if option[0] in [pid,NG.UNKNOWN]:return true
@@ -614,7 +628,7 @@ func recognised(id: String) -> bool:
 
 ## Compare a trace with the Field Guide reference: the characteristic is recognised.
 func recognise(id: String) -> void:
-	if trait_code(id) == "" or not has(id):
+	if trait_code(id) == "" or not has(id) or recognised(id):
 		return
 	processed[id] = true
 	lab_log.append("%s recognised as %s" % [ev(id).get("title", id), trait_code(id)])
@@ -1061,7 +1075,7 @@ func to_dict() -> Dictionary:
 	return {"schema": SCHEMA, "case": c, "found": found, "found_info": found_info, "unread": unread, "analysed": analysed,
 		"lab_log": lab_log, "heard": heard, "asked": asked, "links": links, "notes": notes, "hints_used": hints_used,
 		"attempts": attempts, "solved": solved, "played_events": played_events, "opened_doors": opened_doors, "door_open": door_open,
-		"map_revision": map_revision, "held_tool":held_tool, "packed_deck":packed_deck, "terminal_view":terminal_view, "pin_drafts":pin_drafts, "instrument_power": instrument_power, "player": [player_pos.x, player_pos.y, player_pos.z, player_yaw], "play_time": play_time, "last_room": last_room, "marks": marks,
+		"map_revision": map_revision, "held_tool":held_tool, "field_camera_active":field_camera_active, "packed_deck":packed_deck, "terminal_view":terminal_view, "pin_drafts":pin_drafts, "instrument_power": instrument_power, "player": [player_pos.x, player_pos.y, player_pos.z, player_yaw], "play_time": play_time, "last_room": last_room, "marks": marks,
 		"draft": draft, "result": result, "run_id": run_id, "pins": pins, "lab_results": lab_results, "processed": processed,
 		"timeline_notes": timeline_notes, "seen": seen, "intro_seen": intro_seen, "trait_filter": trait_filter,
 		"generator_version": int(c.get("gen_version", 0)), "catalog_version": int(c.get("catalog_version", 0)),
@@ -1088,6 +1102,7 @@ static func from_dict(d: Dictionary):
 	var p: Array = d.get("player", [0, 0, 0, 0])
 	f.map_revision = str(d.get("map_revision",""))
 	f.held_tool = str(d.get("held_tool",""))
+	f.field_camera_active = bool(d.get("field_camera_active",false))
 	f.terminal_view = d.get("terminal_view",{})
 	f.pin_drafts = d.get("pin_drafts",{})
 	f.packed_deck = bool(d.packed_deck) if d.has("packed_deck") else Career.player_upgraded()

@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+INPUT Field tools at (1269.509, 719.2933) on Field tools
+HOVER @Button@3531:<Button#414682457883> wanted @Button@3531:<Button#414682457883>
+INPUT Laboratory at (504.1714, 588.5562) on Laboratory
+HOVER @Button@3601:<Button#420990691600> wanted @Button@3601:<Button#420990691600>
+INPUT Back to journal at (444.7621, 517.6443) on ‹  Back to journal    [Backspace]
+HOVER BackToJournal:<Button#422567749671> wanted BackToJournal:<Button#422567749671>
+INPUT Laboratory at (504.1714, 588.5562) on Laboratory
+HOVER @Button@3631:<Button#424581015450> wanted @Button@3631:<Button#424581015450>
+INPUT Laboratory at (504.1714, 588.5562) on Laboratory
+HOVER @Button@3661:<Button#427097597888> wanted @Button@3661:<Button#427097597888>
+INPUT Evidence at (1269.509, 585.6934) on Evidence
+HOVER @Button@3594:<Button#420336380097> wanted @Button@3594:<Button#420336380097>
+INPUT Final Report at (1269.509, 674.76) on Final Report
+HOVER @Button@3709:<Button#433305168134> wanted @Button@3709:<Button#433305168134>
+INPUT Back to journal at (444.7621, 517.6443) on ‹  Back to journal    [Backspace]
+HOVER BackToJournal:<Button#439814727537> wanted BackToJournal:<Button#439814727537>
+INPUT Field tools at (1269.509, 719.2933) on Field tools
+HOVER @Button@3710:<Button#433439385900> wanted @Button@3710:<Button#433439385900>
+INPUT Laboratory at (504.1714, 588.5562) on Laboratory
+HOVER @Button@3836:<Button#446626277394> wanted @Button@3836:<Button#446626277394>
+INPUT Open field guide at (552.0487, 732.6148) on Open field guide
+HOVER @Button@3861:<Button#448689875319> wanted @Button@3861:<Button#448689875319>
+INPUT Field tools at (1269.509, 719.2933) on Field tools
+HOVER @Button@3867:<Button#449931389611> wanted @Button@3867:<Button#449931389611>
+INPUT Laboratory at (504.1714, 588.5562) on Laboratory
+HOVER @Button@3960:<Button#456172513467> wanted @Button@3960:<Button#456172513467>
+INPUT Review evidence at (377.2113, 732.6148) on Review evidence
+HOVER @Button@3984:<Button#458152225598> wanted @Button@3984:<Button#458152225598>
+INPUT Field tools at (1269.509, 719.2933) on Field tools
+HOVER @Button@4001:<Button#460517812400> wanted @Button@4001:<Button#460517812400>
+INPUT Laboratory at (504.1714, 588.5562) on Laboratory
+HOVER @Button@4169:<Button#470483479479> wanted @Button@4169:<Button#470483479479>
+INPUT Add Time at (744.3333, 954.3683) on Add Time to Timeline
+HOVER @Button@4275:<Button#476959483725> wanted @Button@4275:<Button#476959483725>
+INPUT Add Time at (744.3333, 954.3683) on Add Time to Timeline
+HOVER @Button@4329:<Button#481187343060> wanted @Button@4329:<Button#481187343060>
+NAV144 failures 0 samples 0 comparisons 0 tapes 2

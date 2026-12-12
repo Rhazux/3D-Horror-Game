@@ -49,12 +49,17 @@ func _ready() -> void:
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 40)
 	grid.add_theme_constant_override("v_separation", 6)
-	for r: Array in [["W A S D", tr("settings.move")], ["Shift", tr("settings.run")], [tr("settings.mouse"), tr("settings.look")], ["E", tr("settings.use")], ["F", tr("settings.torch")], ["J", tr("settings.journal")], ["Esc", tr("settings.pause")]]:
-		var k := UITheme.label(r[0], 18)
-		k.theme_type_variation = "KeyLabel"
-		k.add_theme_font_override("font", load(UITheme.FONT_BOLD))
-		grid.add_child(k)
-		grid.add_child(UITheme.label(r[1], 18))
+	_check(acc,"Dim the field kit while exploring",GameState.dim_field_kit,func(v:bool):GameState.dim_field_kit=v)
+	_check(acc,"Prepare the right tool on Beginner",GameState.assist_tools,func(v:bool):GameState.assist_tools=v)
+	_check(acc,"Show Beginner field tips",GameState.field_hints,func(v:bool):GameState.field_hints=v)
+	var names:=["Forward","Back","Left","Right","Sprint","Interact","Switch flashlight","Field computer","Dispatch board","Flashlight","Blood swab","Fingerprint brush","Field camera","Tweezers","Fibre lift tape","Show field kit"]
+	for i in GameState.FIELD_ACTIONS.size():
+		var action:String=GameState.FIELD_ACTIONS[i]
+		var bind:=Button.new()
+		bind.text=preload("res://scripts/cases/case_brief.gd").key_name(action)
+		bind.pressed.connect(_begin_binding.bind(bind,action))
+		grid.add_child(bind)
+		grid.add_child(UITheme.label(tr(names[i]),18))
 	ctrl.add_child(grid)
 
 
@@ -141,3 +146,29 @@ func _check(parent: Control, text: String, value: bool, setter: Callable) -> Che
 		_apply())
 	parent.add_child(c)
 	return c
+
+var _binding: Button
+var _action_name := ""
+
+func _begin_binding(button: Button, action: String) -> void:
+	_end_binding()
+	_binding=button
+	_action_name=action
+	button.text=tr("Press a key")
+
+func _end_binding() -> void:
+	if is_instance_valid(_binding):
+		_binding.text=preload("res://scripts/cases/case_brief.gd").key_name(_action_name)
+	_binding=null
+
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or not is_instance_valid(_binding):return
+	if not event is InputEventKey or not event.pressed or event.echo:return
+	get_viewport().set_input_as_handled()
+	if event.keycode==KEY_ESCAPE:
+		_end_binding()
+	elif GameState.bind_field_key(_action_name,event.physical_keycode):
+		GameState.save_settings()
+		_end_binding()
+	else:
+		_binding.text=tr("Key in use · try another")

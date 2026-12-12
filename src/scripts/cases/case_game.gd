@@ -11,6 +11,9 @@ const NG := preload("res://scripts/cases/nc_generator.gd")
 var dread: DreadAtmosphere
 var level: CaseLevel
 var player: Player
+const FieldKit := preload("res://scripts/cases/field_kit.gd")
+var explained_focus := false
+var kit: PanelContainer
 var hud: HUD
 var loading: LoadingScreen
 var file
@@ -139,7 +142,7 @@ func _ready() -> void:
 	if save.is_empty():
 		file.held_tool=CaseMenu.issued_tool
 		file.packed_deck=Career.deck_packed(Career.load_profile())
-	_equip(file.held_tool)
+	_equip("camera" if file.field_camera_active else file.held_tool)
 	var tf: Transform3D = level.spawn
 	var matching_layout:bool = not level is OriginalHospital or file.map_revision=="hospital-original"
 	var restored := _near_free(file.player_pos) if not save.is_empty() and matching_layout else Vector3.INF
@@ -151,6 +154,19 @@ func _ready() -> void:
 	report["spawn"] = player.global_position
 	hud = HUD.new()
 	add_child(hud)
+	var inset := MarginContainer.new()
+	inset.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	inset.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	inset.add_theme_constant_override("margin_bottom",16)
+	hud.add_child(inset)
+	var dock:=VBoxContainer.new()
+	dock.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	dock.alignment=BoxContainer.ALIGNMENT_END
+	inset.add_child(dock)
+	kit=FieldKit.new()
+	dock.add_child(kit)
+	hud.attach_field_kit(kit)
+	kit.select("camera" if field_camera else ("torch" if file.held_tool.is_empty() else file.held_tool),false)
 	player.field_records = get_tree().get_nodes_in_group("field_records")
 	hud.bind(player)
 	hud.case_label = String(file.c.get("code", ""))
@@ -485,7 +501,10 @@ func _on_intro_taken() -> void:
 	var brief := Brief.view(file.c)
 	hud.show_title(brief.title.to_upper(), tr("brief.enter").format({"pavilion": brief.pav_name, "difficulty": Brief.Terms.difficulty(brief.diff), "code": brief.code}))
 	GameState.set_objective(brief.open)
-	GameState.show_message(tr("brief.task_hud").format({"task": brief.first_task,"key":Brief.key_name("journal")}), 8.0)
+	var task:String=tr("brief.task_hud").format({"task": brief.first_task,"key":Brief.key_name("journal")})
+	if int(file.c.get("diff",file.c.get("level",0)))==0 and GameState.field_hints:
+		task += "\n"+tr("Look at a find and press %s.   %s shows your field kit.")%[Brief.key_name("interact"),Brief.key_name("field_kit")]
+	GameState.show_message(task,8.0)
 	_autosave()
 
 
@@ -666,6 +685,7 @@ func _desk_closed() -> void:
 
 
 func _pause_for_ui() -> void:
+	if is_instance_valid(kit):kit.collapse()
 	if is_instance_valid(held_model):held_model.hide()
 	player.set_controls(false)
 	GameState.reading_case = true
@@ -695,8 +715,10 @@ func _resume() -> void:
 func _equip(kind: String) -> void:
 	if _taking_sample():return
 	field_camera=kind=="camera"
+	file.field_camera_active=field_camera
 	file.held_tool=kind if kind in ["sample","print","tweezers","lift_tape"] else ""
 	var visual:String=("camera" if field_camera else "torch") if file.held_tool.is_empty() else file.held_tool
+	if is_instance_valid(kit):kit.select(visual)
 	if is_instance_valid(held_model):
 		held_model.change_tool(visual)
 	else:
@@ -726,17 +748,33 @@ func _key_turn(unlock:=true)->void:
 	if is_instance_valid(held_model):held_model.change_tool(previous)
 	item_transition=false
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact") and not explained_focus and GameState.field_hints and _can_act() and int(file.c.get("diff",file.c.get("level",0)))==0 and not is_instance_valid(player._focus):
+		explained_focus=true
+		GameState.show_message(tr("Move close and aim at a single item. A usable find shows an action beside the crosshair."),4.0)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if field_camera and _can_act() and event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
 		get_viewport().set_input_as_handled()
 		_field_exposure()
 		return
-	if event is InputEventKey and event.pressed and not event.echo and _can_act() and event.physical_keycode in [KEY_1,KEY_2,KEY_3,KEY_4]:
-		_equip({KEY_1:"sample",KEY_2:"print",KEY_3:"",KEY_4:"camera"}[event.physical_keycode])
-		if field_camera:GameState.show_message(tr("Field camera · Left click to take a photograph"),3.)
-		_autosave()
-		get_viewport().set_input_as_handled()
-		return
+	if _can_act() and not event.is_echo():
+		if event.is_action_pressed("field_kit"):
+			kit.toggle()
+			get_viewport().set_input_as_handled()
+			return
+		var slot := -1
+		for i in FieldKit.IDS.size():
+			if event.is_action_pressed("tool_"+FieldKit.IDS[i]):
+				slot=i
+				break
+		if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+			var direction := 1 if event.button_index==MOUSE_BUTTON_WHEEL_DOWN else -1
+			slot=posmod(kit.active+direction,FieldKit.IDS.size())
+		if slot>=0:
+			_equip(FieldKit.IDS[slot])
+			get_viewport().set_input_as_handled()
+			return
 	if event.is_action_pressed("journal") and _can_act():
 		get_viewport().set_input_as_handled()
 		_open("journal")
@@ -752,6 +790,8 @@ func _prewarm() -> void:
 	# The first physical sheet otherwise loads its paper texture on the input frame.
 	desk._t("sheet_typed.png")
 	desk._t("sheet_back.png")
+	if is_instance_valid(held_model):
+		await held_model.warm_document()
 	# The player camera warms the arrival view. Do not render four hidden
 	# viewpoints per room while the loading screen covers the whole scene.
 	if "--qa-eager" in OS.get_cmdline_user_args():

@@ -16,11 +16,11 @@ var tray: Node3D
 var instruction := Label.new()
 const ITEMS := ["card","blood","key"]
 const DIRECTIONS := [
-	"F   Switch on your torch and check the practice tray.",
+	"{flashlight}   Switch on your torch and check the practice tray.",
 	"E   Read the duty sheet on the left.",
 	"J   Open the sheet in your field computer.",
-	"1   Select the swab.   E   Collect the stain in the centre.",
-	"2   Select the brush.   E   Lift the print on the right.",
+	"{tool_sample}   Select the swab.   E   Collect the stain in the centre.",
+	"{tool_print}   Select the brush.   E   Lift the print on the right.",
 	"J   Open your field computer and compare both samples.",
 	"E   Hand the report to the desk officer. In the field use the street exit.",
 	"E   Take out tweezers for the cord on the left.",
@@ -82,7 +82,11 @@ func _exit_tree() -> void:
 func _world() -> void:
 	hide()
 	instruction.show()
-	instruction.text="PRACTICE FILE   /   THE RETURNED KEY     ·     Esc  Leave practice\n"+DIRECTIONS[step]+("    ✓ Tool ready" if held!="" else "")
+	var direction: String = DIRECTIONS[step]
+	for pair: Array in [["{flashlight}","flashlight"],["F   ","flashlight"],["J   ","journal"],["{tool_sample}","tool_sample"],["{tool_print}","tool_print"],["E   ","interact"]]:
+		var spaces: String = "   " if str(pair[0]).ends_with("   ") else ""
+		direction=direction.replace(pair[0],preload("res://scripts/cases/case_brief.gd").key_name(pair[1])+spaces)
+	instruction.text=tr("Practice · The returned key   /   Esc to leave")+"\n"+direction+("    ✓ "+tr("Tool ready") if held!="" else "")
 
 func _take_tool(obj:Node3D)->void:
 	if is_instance_valid(tool_prop):
@@ -161,7 +165,7 @@ func _input(event: InputEvent) -> void:
 		show()
 		_redraw()
 		return
-	elif event is InputEventKey and event.pressed and ((step==3 and event.physical_keycode==KEY_1) or (step==4 and event.physical_keycode==KEY_2)):
+	elif (step==3 and event.is_action_pressed("tool_sample")) or (step==4 and event.is_action_pressed("tool_print")):
 		held="sample" if step==3 else "print"
 		_take_tool(objects["blood" if step==3 else "key"])
 		GameState.play_2d("paper",-12)
@@ -243,9 +247,8 @@ func _redraw() -> void:
 					_redraw())
 			return
 	if not f.has("cord"):
-		_action("Practise tweezers, tape, camera and recorder",_kit_start)
-		return
-	if not verified_kit:
+		_action("Practise tweezers, tape, camera and recorder (optional)",_kit_start)
+	if f.has("cord") and not verified_kit:
 		_right.add_child(_para("Field Guide   /   A · parallel grooves     B · waxed cord     C · navy fibres",21,INK_BLUE))
 		_right.add_child(_para("Which marks did you photograph? The other two samples came from the tweezers and lifting tape.",22,INK))
 		for choice: String in ["Waxed cord","Parallel grooves","Navy fibres"]:
@@ -258,9 +261,9 @@ func _redraw() -> void:
 	if f.marks.is_empty():
 		for pid: String in ["casey","rowan"]:
 			_action("People   /   Check "+f.person(pid).name,func(): f.set_mark(pid,"check");_redraw())
-	elif not f.timeline_notes.any(func(note):return note.get("source_id")=="card"):
-		_action("Timeline   /   Add 21:08 · Duty sheet",func():f.timeline_notes.append({"t":480,"source_id":"card"});_redraw())
 	else:
+		if not f.timeline_notes.any(func(note):return note.get("source_id")=="card"):
+			_action("Timeline   /   Add 21:08 · Duty sheet (optional)",func():f.timeline_notes.append({"t":480,"source_id":"card"});_redraw())
 		_right.add_child(_para("Final Report   /   Who signed out the key?",21,INK))
 		for pid:String in ["casey","rowan"]:
 			_action(("✓  " if f.draft.who==pid else "")+f.person(pid).name,func(): f.set_draft("who",pid);feedback="";_redraw())

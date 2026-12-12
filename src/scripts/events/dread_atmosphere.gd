@@ -458,7 +458,7 @@ func _prop(kind: String, top: Vector3, rot_deg: float) -> RigidBody3D:
 	body.collision_layer = 0          # the player walks through it; the world stops it
 	body.collision_mask = 1
 	body.freeze = true
-	body.freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
+	body.freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
 	body.contact_monitor = true
 	body.max_contacts_reported = 4
 	body.continuous_cd = true
@@ -565,12 +565,8 @@ func _settle(b: RigidBody3D) -> void:
 		b.can_sleep = true
 	await get_tree().create_timer(3.0).timeout
 	if is_instance_valid(b):
-		# Returning to a kinematic body can restore its original transform.
-		# Keep the actual resting pose, including the rotation after impact.
-		var resting:=b.global_transform
-		b.freeze_mode=RigidBody3D.FREEZE_MODE_STATIC
+		# A stationary prop only needs one transition back to static.
 		b.freeze=true
-		b.global_transform=resting
 		b.reset_physics_interpolation()
 		_props.erase(b)
 

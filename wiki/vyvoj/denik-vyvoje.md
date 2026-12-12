@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-12 · 0.15.2-dev
+
+V [[stav-0-15-2|0.15.2]] jsme opravili směr rukávu podle předloktí na 3D modelu. Po první změně úchopů zůstávalo zápěstí zalomené, protože se manžeta stáčela zvlášť. Teď se při míření nejdřív otočí ruka společně s předmětem. Baterka si přitom drží směr kuželu. Při čtení spisu, zvednutí telefonu a stisku pinzety má každý prst svou polohu. [Porovnání s předchozí verzí](../../docs/atlas-0.15.2/README.md) ukazuje stejnou recepci a stejné nástroje.
+
 ## 2026-12-12 · 0.15.1-dev
 
 V [[stav-0-15-1|0.15.1]] má hráč při zamíření název konkrétního spisu a informaci o dosahu. V J lze navázat přímo dalším porovnáním a vyzkoušet znak na profilech. Samostatné hraní vedlo k opravě dosahu přes sklo, k oddělení otisku od okamžiku předání klíče a k jednorázovému použití kódu při přímém startu. V kině jsou širší dveře a ústředna hledá volný úsek zdi i mimo plnou místnost. V nemocnici se vrátil správný popis místa. Karta svědka už netvrdí, že dvoje vzdálené dveře ústí do stejného rohu.

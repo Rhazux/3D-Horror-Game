@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odložené spisy • Studie úchopů</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111719;color:#f4efe3;font:16px/1.53 system-ui,sans-serif}
+main{width:min(94%,1360px);margin:0 auto;padding:32px 0 56px}
+header,.flex,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,b,.tag,header{font:600 .79rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em}
+header{border-bottom:1px solid #495153;padding-bottom:16px}a,small{color:#eac48b}a{text-underline-offset:4px}
+h1,h2,p{margin:0}h1{font:normal clamp(2.2rem,4vw,4rem)/1.1 Georgia,serif;letter-spacing:-.03em;margin:28px 0 10px}
+h2{font:normal 2rem Georgia,serif;margin:30px 0 14px}p{color:#c6cfd0;max-width:83ch}
+nav{display:grid;grid-template-columns:repeat(6,1fr);margin:22px 0;gap:6px}
+button{color:#eee7d7;border:1px solid #344247;background:#1a2225;cursor:pointer;font:inherit;font-size:.95rem;text-align:left;padding:.63rem .7rem;border-radius:4px}
+button:hover{border-color:#eac48b}button[aria-pressed=true]{color:#111719;background:#eac48b}button:focus-visible,input:focus-visible{outline:3px solid #a6eddf}
+button span{opacity:.6;font:12px monospace;display:block}
+#scene{position:relative;overflow:hidden;aspect-ratio:16/9;background:#080b0c;--split:42%;isolation:isolate}
+#scene img{inset:0;position:absolute;width:100%;height:100%;object-fit:contain}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.tag{position:absolute;background:#101618da;top:3%;padding:.32rem .62rem;border-radius:3px}.left{left:2%}.right{right:2%;color:#eac48b}
+#scene:after{content:'';position:absolute;left:var(--split);background:#eac48b;width:2px;inset-block:0;pointer-events:none}
+input{cursor:ew-resize;accent-color:#eac48b;width:100%;margin:12px 0 0}
+#scene input{position:absolute;inset:0;margin:0;height:100%;opacity:0}
+#scene:focus-within{outline:2px solid #eac48b}.bar{margin:10px 0 22px}.bar button{font-size:.85rem}#desc{margin:10px 0 14px;min-height:3.2em}
+video{width:100%;max-height:80vh;background:black;margin:18px 0}
+.poses{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.poses img{width:100%}footer{margin-top:32px;border-top:1px solid #495153;padding-top:16px}
+@media(max-width:850px){nav{grid-template-columns:repeat(3,1fr)}.poses{grid-template-columns:1fr}button{font-size:.85rem}main{padding-top:18px}}@media(max-width:490px){nav{grid-template-columns:1fr 1fr}.tag{font-size:.6rem}}
+</style>
+<main>
+<header><span>Odložené spisy &nbsp; / &nbsp; 0.15.2-dev</span><a href="#film">Souvislý záběr ↓</a><a href="https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/3a7b21c4eeaac222968a75595245ad23b9409922/Odlozene-spisy-0.15.2-dev-Windows.zip">Windows ZIP ↗</a></header>
+<h1>Ruce při vyšetřování</h1>
+<p>Nemocnice sv. Anny, stejný pohled ze hry ve dvou verzích. Vyber předmět a táhni dělicí čáru přes jeho rukojeť. Šipkami vlevo a vpravo přejdeš na další předmět.</p>
+<nav id="items" aria-label="Předměty"></nav>
+<div class="flex"><h2 id="name" aria-live="polite"></h2><small id="count"></small></div>
+<p id="desc"></p>
+<div id="scene"><img id="after"><img id="before"><div class="tag left">0.15.1</div><div class="tag right">0.15.2</div><input id="drag" aria-label="Podíl staršího snímku" type="range" min="0" max="100" value="44"></div>
+<input id="split" type="range" min="0" max="100" value="44" aria-label="Posunout dělicí čáru">
+<div class="flex bar"><button onclick="divide(100)">Jen předchozí</button><button onclick="divide(70)">Porovnat úchop</button><button onclick="divide(0)">Jen nový</button></div>
+<p>Různé fáze dýchání a herního osvětlení jsou součástí záznamu. Na snímcích ovládání úchopu je skrytá lišta výbavy. Při chůzi ve videu je zapnutá.</p>
+<h2>Tři polohy baterky</h2>
+<div class="poses"><a href="images/carry0.jpg"><img src="images/carry0.jpg" alt="Vybraná varianta">A · Ve hře</a><a href="images/carry1.jpg"><img src="images/carry1.jpg" alt="Druhá varianta">B · Položenější předloktí</a><a href="images/carry2.jpg"><img src="images/carry2.jpg" alt="Třetí varianta">C · Větší náklon</a></div>
+<p>V poloze A sleduj linii od kloubů přes manžetu k dolnímu okraji. V B míří předloktí víc do strany, v C zakrývá ruka větší část tubusu.</p>
+<h2 id="film">Od nástrojů ke zdi</h2>
+<p>Jeden běh Windows exportu při pevných 30 snímcích za sekundu. Automatizovaný průchod používá skutečný otisk v nemocnici a tři cvičné stopy přidané jen při záznamu. Klíč, dokumenty a sluchátko ukazují úchop. Při nahrávání se případ neuzavírá.</p>
+<video controls preload="metadata" poster="images/after-torch.jpg" src="prace-v-nemocnici.mp4"></video>
+<footer class="flex"><span>Odložené spisy &nbsp; · &nbsp; Shelved Files</span><a href="https://github.com/Rhazux/3D-Horror-Game/tree/development/astra-0.15/docs/atlas-0.15.2">Kontroly a měření na GitHubu ↗</a></footer>
+</main>
+<script>
+const entries=[["torch", "Baterka", "Prsty obepínají tubus. Palec je u vypínače na odvrácené straně. Sleduj také přechod zápěstí do manžety."], ["sample", "Odběrový tampon", "Lehká špetka blízko zesílené části dříku. Při dotyku se pracovní konec pohybuje po stopě."], ["print", "Štětec na otisky", "Silnější násadka mění opozici palce. Při oprašování se k pohybu po povrchu přidává natočení zápěstí."], ["camera", "Fotoaparát", "Ukazováček se stáčí nad spoušť a palec zůstává u zadní stěny. Přístroj se před expozicí zvedne."], ["tweezers", "Pinzeta", "Otevřená poloha určuje začátek stisku. Stejná hodnota tlaku řídí prsty i obě čelisti."], ["lift_tape", "Snímací páska", "Úchop na potištěné části uvolňuje průhledný konec k přitisknutí na vlákna."], ["key", "Klíč", "Prsty svírají očko. Při odemykání se ruka natáčí okolo osy klíče u konkrétních dveří. Tady je vidět vytažení."], ["handset", "Sluchátko", "Prsty obepínají můstek mezi oběma konci. Při poslechu se horní část zvedá k pravému okraji."], ["photo", "Fotografie", "Palec je na přivrácené straně a prsty za fotografií. Rub je natočený popisem k hráči."], ["folio", "Desky se spisem", "Podpora širší plochy vychází z pravého dolního okraje. Sleduj prsty pod deskami."], ["cassette", "Kazeta", "Prsty počítají s větší tloušťkou plastového pouzdra. Při vytažení se štítek srovná."], ["terminal", "Polní terminál J", "Zrcadlená dvojice rukou svírá boční madla. V popředí zůstávají palce a uprostřed živé ovládání deníku."]], el=id=>document.getElementById(id)
+let current=0
+function divide(value){el('scene').style.setProperty('--split',value+'%');el('split').value=el('drag').value=value}
+for(const id of ['split','drag'])el(id).oninput=e=>divide(e.target.value)
+function select(i){
+ current=(i+entries.length)%entries.length
+ const [id,title,note]=entries[current]
+ el('name').textContent=title
+ el('count').textContent=String(current+1).padStart(2,'0')+' / '+entries.length
+ el('desc').textContent=note
+ for(const x of ['before','after']){el(x).src='images/'+x+'-'+id+'.jpg';el(x).alt=title+(x==='before'?' dříve':' nyní')}
+ Array.from(el('items').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===current))
+ divide(44)
+}
+entries.forEach(([id,title],i)=>{const b=document.createElement('button'),n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');b.append(n,title);b.onclick=()=>select(i);el('items').appendChild(b)})
+document.addEventListener('keydown',e=>{if(['INPUT','VIDEO'].includes(e.target.tagName))return;if(e.key==='ArrowRight')select(current+1);if(e.key==='ArrowLeft')select(current-1)})
+select(0)
+</script></html>

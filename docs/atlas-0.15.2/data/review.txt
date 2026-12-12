@@ -1,0 +1,83 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+BEND sample 10.3199991943499
+WRIST sample projection_delta_px 0.000244140625 location (0.694415, 0.825998)
+BEND print 10.3200009018972
+WRIST print projection_delta_px 0.00044434264419 location (0.69473, 0.827859)
+BEND tweezers 10.3200009018972
+WRIST tweezers projection_delta_px 0.0001364787604 location (0.69504, 0.827016)
+BEND lift_tape 10.3200043169918
+WRIST lift_tape projection_delta_px 0.00025165439001 location (0.694946, 0.824651)
+BEND camera 10.3200017556708
+WRIST camera projection_delta_px 0.00022006538347 location (0.712656, 0.838924)
+PAD camera mm from button centre 6.72109099105
+POSE torch origin error 0.00000018189185 axis agreement 1.00000011920929
+BEND torch 11.9999977726095
+WRIST torch projection_delta_px 0.00062839541351 location (0.752573, 0.851192)
+PAD torch mm from button centre 6.40577124431729
+BEND key 6.91477380580737
+WRIST key projection_delta_px 0.00027295752079 location (0.614935, 0.73301)
+BEND photo 10.3199983405762
+WRIST photo projection_delta_px 0.0001364787604 location (0.637515, 0.719228)
+BEND folio 10.3199991943499
+WRIST folio projection_delta_px 0.00018310546875 location (0.635531, 0.714886)
+BEND cassette 10.3200000481235
+WRIST cassette projection_delta_px 0.00040943626664 location (0.636048, 0.733174)
+BEND handset 6.84810134111111
+WRIST handset projection_delta_px 0.00044013076695 location (0.7327, 0.80309)
+POSE carry1 origin error 0.00000038549106 axis agreement 1.0
+BEND carry1 12.000003749025
+WRIST carry1 projection_delta_px 0.00052504427731 location (0.767415, 0.829169)
+PAD carry1 mm from button centre 6.40577124431729
+POSE carry2 origin error 0.00000013918833 axis agreement 1.0
+BEND carry2 10.8776653570612
+WRIST carry2 projection_delta_px 0.0001220703125 location (0.730998, 0.869992)
+PAD carry2 mm from button centre 6.40577124431729
+POSE carry0 origin error 0.00000014136482 axis agreement 1.00000011920929
+BEND carry0 11.9999977726095
+WRIST carry0 projection_delta_px 0.00047669981723 location (0.752572, 0.851589)
+PAD carry0 mm from button centre 6.40577124431729
+POSE angle60 origin error 0.00000032816402 axis agreement 1.00000011920929
+BEND angle60 11.9999977726095
+WRIST angle60 projection_delta_px 0.00006103515625 location (0.749631, 0.847933)
+PAD angle60 mm from button centre 6.40577124431729
+POSE angle100 origin error 0.00000022401358 axis agreement 1.00000011920929
+BEND angle100 11.9999977726095
+WRIST angle100 projection_delta_px 0.00049208116252 location (0.690615, 0.765998)
+PAD angle100 mm from button centre 6.40577124431729
+POSE angle75 origin error 0.00000027717763 axis agreement 1.00000011920929
+BEND angle75 11.9999977726095
+WRIST angle75 projection_delta_px 0.00074502901407 location (0.752674, 0.85299)
+PAD angle75 mm from button centre 6.40577124431729
+POSE walk8 origin error 0.00000140324323 axis agreement 1.00000011920929
+BEND walk8 12.0000011877041
+WRIST walk8 projection_delta_px 0.00022006538347 location (0.752824, 0.853829)
+PAD walk8 mm from button centre 6.40577124431729
+POSE walk42 origin error 0.00000055033519 axis agreement 1.0
+BEND walk42 11.9999977726095
+WRIST walk42 projection_delta_px 0.0001364787604 location (0.771497, 0.913957)
+PAD walk42 mm from button centre 6.40577124431729
+POSE walk88 origin error 0.00000061551896 axis agreement 1.00000011920929
+BEND walk88 12.0000003339304
+WRIST walk88 projection_delta_px 0.000244140625 location (0.75413, 0.852359)
+PAD walk88 mm from button centre 6.40577124431729
+WALL RESPONSE true blend 0.88936891803617 distance 0.31492853164673
+POSE lower origin error 0.00000038426509 axis agreement 1.00000011920929
+BEND lower 11.9999994801568
+WRIST lower projection_delta_px 0.00061339570675 location (0.744847, 1.020089)
+PAD lower mm from button centre 6.40577124431729
+POSE kit origin error 0.00000018431719 axis agreement 1.0
+BEND kit 12.0000011877041
+WRIST kit projection_delta_px 0.00080279214308 location (0.744846, 1.020185)
+PAD kit mm from button centre 6.40577124431729
+POSE wall-1024x768 origin error 0.00000046361532 axis agreement 1.0
+BEND wall-1024x768 11.9999986263831
+WRIST wall-1024x768 projection_delta_px 0.00087389047258 location (0.82665, 1.022318)
+PAD wall-1024x768 mm from button centre 6.40577124431729
+POSE wall-1600x720 origin error 0.00000038743019 axis agreement 1.00000011920929
+BEND wall-1600x720 12.0000028952514
+WRIST wall-1600x720 projection_delta_px 0.00075496319914 location (0.696256, 1.023954)
+PAD wall-1600x720 mm from button centre 6.40577124431729
+GRIP COMPLETE errors 0

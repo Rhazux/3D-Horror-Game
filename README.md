@@ -2,6 +2,16 @@
 
 **Shelved Files** je anglický název hry Odložené spisy. V téhle detektivce z pohledu první osoby se vracíš k neuzavřeným případům. Co svědek opravdu viděl, komu patří nalezený předmět a která část výpovědi se dá doložit? Závěry i důkazy do protokolu vybíráš sám.
 
+## Windows · 0.15.2-dev
+
+[**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/3a7b21c4eeaac222968a75595245ad23b9409922/Odlozene-spisy-0.15.2-dev-Windows.zip) · [12 dvojic snímků](docs/atlas-0.15.2/README.md) · [Video z nemocnice](docs/atlas-0.15.2/prace-v-nemocnici.mp4) · [Výkon](docs/atlas-0.15.2/vykon.md) · [Deník](wiki/vyvoj/stav-0-15-2.md)
+
+Rozbal celý ZIP a spusť `Odlozene-spisy.exe`. Na **1** je baterka, **F** ovládá světlo a **J** otevírá přenosný terminál. Při odběru sleduj pracovní konec nástroje. Přibliž se ke stopě, aby na ni ruka dosáhla.
+
+[![Baterka při výjezdu do nemocnice sv. Anny](docs/atlas-0.15.2/images/after-torch.jpg)](docs/atlas-0.15.2/README.md)
+
+SHA-256 ZIPu `108d9fb3dcc0ff8eac97bec8f5008c453a0b34f9fbe30ec52eb0a30026c15ffd`
+
 ## Windows · 0.15.1-dev
 
 [**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/896994a6a707d8ca7113a42f97f08f96c78b8173/Odlozene-spisy-0.15.1-dev-Windows.zip) · [Galerie a kontroly](docs/atlas-0.15.1/README.md) · [Návod](wiki/hra/navod-pro-hrace.md) · [Výkon](docs/atlas-0.15.1/vykon.md)

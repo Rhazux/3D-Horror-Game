@@ -30,7 +30,7 @@ func run()->void:
 	for node in grip.rig.hand.get_children():
 		if node is MeshInstance3D:
 			for vertex:Vector3 in node.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
-				if vertex.y<-.519:ring.append(vertex)
+				if vertex.y< -1.119:ring.append(vertex)
 	var failures:=0
 	if ring.size()<16:failures+=1
 	var checks:=0
@@ -41,7 +41,7 @@ func run()->void:
 			for i in 25:
 				grip._process(1.0/60.0)
 				var transformed:=PackedVector3Array()
-				for vertex in ring:transformed.append(grip.rig.hand.transform*vertex)
+				for vertex in ring:transformed.append(grip.rig.hand.transform*grip.rig.sleeve.transform*vertex)
 				var y:=tan(deg_to_rad(fov*.5))
 				for aspect:float in [4.0/3.0,16.0/9.0,21.0/9.0]:
 					var x:=y*aspect

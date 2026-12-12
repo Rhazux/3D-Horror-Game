@@ -1,0 +1,5 @@
+PLAN N113-AAAD5-A rooms 15 required locations {  } locked doorways 0
+PLAN N213-AAAE3-A rooms 16 required locations { "karta": "Box office", "opis": "Manager’s office" } locked doorways 2
+PLAN N313-AAAD4-A rooms 15 required locations { "karta": "Goods reception", "opis": "Sorting hall" } locked doorways 2
+PLAN N413-AAAD8-A rooms 15 required locations { "opis": "Side chapel", "karta": "Vestry" } locked doorways 2
+CASEBOOK 015 118 checks, 0 failures

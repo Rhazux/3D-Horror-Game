@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.351 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+READY 11827 (1920.0, 1080.0) scale 1.0 preset 2
+SETTINGS native (1920.0, 1080.0) ratio 1.0 FOV 75.0 vsync false cap 0 MSAA 2 fog true SSR true SDFGI true
+CAMERA_START true /root/CaseGame/Player/@Node3D@12392/@Camera3D@12393
+BEGIN_UNIX 1797101742.333
+ROOM 1 West porch
+ROOM 118 Narthex
+ROOM 283 Main nave
+ROOM 1660 Porch
+ROOM 2056 Vestry
+ROOM 2328 Nave
+ROOM 3324 Vestry
+ROOM 3865 Choir room
+ROOM 4704 Vestry
+ROOM 5001 Nave
+ROOM 5782 Vestry
+ROOM 6545 Choir room
+ROOM 6559 Vestry
+ROOM 6577 Choir room
+ROOM 7024 Vestry
+LAYOUT_END [10861,0,0,2601,0,0]
+CAMERA_END 0 0
+FOUND ["uvod", "pohled", "trait_C", "alibi1", "trait_B", "alibi0", "svedek", "scene_photos", "desk_log", "neuplna", "soupis"]
+END 7801 rendered_count 13462 m 160.90501168335 events 42 collected 11

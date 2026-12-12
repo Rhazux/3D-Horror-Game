@@ -4,13 +4,6 @@ extends Node3D
 const MESH:=preload("res://assets/models/field_hand.res")
 const TOOLS:=preload("res://scripts/cases/pavilion_fittings.gd")
 const SOLIDS:={"handset":preload("res://assets/models/field_equipment/handset.glb"),"photo":preload("res://assets/models/field_equipment/photo.glb"),"torch":preload("res://assets/models/field_equipment/torch.glb"),"camera":preload("res://assets/models/field_equipment/camera.glb"),"cassette":preload("res://assets/models/field_equipment/cassette.glb"),"folio":preload("res://assets/models/field_equipment/folio.glb"),"key":preload("res://assets/models/field_equipment/key.glb")}
-const THUMB:={"lift_tape":Vector3(-6.47,8.,-4.),"tweezers":Vector3(-10.,5.,-2.),"sample":Vector3(-8.0,5.,-2.),"print":Vector3(-6.48,5.,-2.)}
-const INDEX:={"lift_tape":Vector3(4.38,1.,-.5),"tweezers":Vector3(8.2,4.,0.),"sample":Vector3(5.75,2.,0.),"print":Vector3(5.4,4.,1.)}
-const RESPONSE:={"lift_tape":1.,"print":.65,"sample":.70,"tweezers":1.15}
-const LINK_BLEND:=[.22,.42,.55]
-const FLEX_WORK:=[1.25,-.72,-.64]
-const CLOSED_RANGES:=[[51.,76.,49.],[55.,78.,49.],[62.,78.,49.]]
-const RADIUS:={"sample":2.4,"tweezers":3.8,"print":7.8,"lift_tape":.48}
 const TORCH_LENS := Vector3(0,0.08365,0)
 var torch_origin := Vector3(.085,-.110,-.30)
 var warm:Dictionary={}
@@ -19,8 +12,6 @@ var abstract:=""
 var action_age:=0.
 var thumb_switch:=0.
 var turning_key:=false
-const CARRY_RADIUS:={"key":1.5,"cassette":5.5,"folio":1.8,"photo":.65}
-const SUPPORT:={"key":Vector3(9,8,7),"photo":Vector3(-8,-5,-3),"folio":Vector3(-13,-12,-6),"cassette":Vector3(-6,-3,1)}
 var wall:=0.
 var sprint:=0.
 var skeleton:=Skeleton3D.new()
@@ -36,11 +27,11 @@ var tool_root:Node3D
 var current_angles:=PackedFloat32Array()
 var key_light:DirectionalLight3D
 var fill_light:DirectionalLight3D
-var grip_radius:=0.
+
 var camera:Camera3D
 var jaw_pressure:=0.
-var button_rest: Array[Quaternion] = []
-var button_pressed: Array[Quaternion] = []
+
+
 
 func build(lighting:=true)->void:
 	if lighting:
@@ -91,7 +82,7 @@ func build(lighting:=true)->void:
 	mesh.skeleton=NodePath("..")
 	mesh.custom_aabb=AABB(Vector3(-.14,-.12,-.14),Vector3(.30,.36,.33))
 	skeleton.add_child(mesh)
-	var skin_mat:=ShaderMaterial.new()
+	skin_mat=ShaderMaterial.new()
 	skin_mat.shader=preload("res://assets/shaders/field_skin.gdshader")
 	for prop in ["diffuse","NRM","SPEC"]:skin_mat.set_shader_parameter("map_"+prop,MESH.get_meta(prop))
 	mesh.material_override=skin_mat
@@ -112,25 +103,28 @@ func _light(direction:Vector3,energy:float,tint:Color,shadows:bool)->Directional
 	lamp.shadow_normal_bias=.35
 	return lamp
 
+var skin_mat:ShaderMaterial
+var sleeve:MeshInstance3D
+
 func _sleeve()->void:
 	var body:=SurfaceTool.new()
 	body.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rings:=[[6.,22.],[6.,31.],[5.,35.],[1.,37.],[-6.,37.],[-8.,36.],[-9.,37.],[-16.,38.],[-20.,38.],[-21.,36.],[-25.,39.],[-32.,42.],[-41.,44.],[-45.,43.],[-57.,46.],[-78.,49.],[-85.,46.],[-106.,51.],[-185.,58.],[-300.,65.]]
-	if camera: rings.append_array([[-400.,70.],[-520.,72.]])
+	if camera: rings.append_array([[-400.,70.],[-520.,72.],[-790.,74.],[-1120.,76.]])
 	for i in rings.size():
 		var y:float=rings[i][0]
 		for j in 65:
 			var a:=TAU*j/64.
 			var r:float=rings[i][1]+(.5 if i<9 else 2.)*(sin(a*6.+y*.04)+.42*sin(a*11.-y*.11))
 			body.set_uv(Vector2(j/64.,-y*.005))
-			body.add_vertex(Vector3(r*cos(a)-y*.095,y,9.+y*.44+r*.82*sin(a))*.001)
+			body.add_vertex(Vector3(r*cos(a)-y*.05,y,9.-y*.18+r*.82*sin(a))*.001)
 			if i>0 and j>0:
 				var ix:=i*65+j
 				for v in [ix-66,ix-1,ix,ix,ix-65,ix-66]:body.add_index(v)
 	body.generate_normals()
 	var mat:=ShaderMaterial.new()
 	mat.shader=preload("res://assets/shaders/coat_weave.gdshader")
-	Geo.mesh(hand,body.commit(),mat,Vector3.ZERO,Vector3.ZERO,false)
+	sleeve=Geo.mesh(hand,body.commit(),mat,Vector3.ZERO,Vector3.ZERO,false)
 
 func equip(value:String)->void:
 	if kind==value:return
@@ -139,7 +133,7 @@ func equip(value:String)->void:
 	jaw_r=null
 	kind=value
 	if kind.is_empty():return
-	grip_radius=RADIUS.get(kind,CARRY_RADIUS.get(kind,.5))
+
 	if not warm.has(kind):
 		var root:=Node3D.new()
 		handle.add_child(root)
@@ -153,14 +147,6 @@ func equip(value:String)->void:
 	tool_root=warm[kind][0]
 	tool_root.show()
 	var body:Node3D=warm[kind][1]
-	if kind=="camera" or kind=="torch":
-		grip_terminal(1.0)
-		if kind=="torch": hand.position.y+=.012
-		var first:=4 if kind=="camera" else 1
-		var button:=Vector3(.005,.039,0) if kind=="camera" else Vector3(0,.036,.0145)
-		var normal:=Vector3.UP if kind=="camera" else Vector3.BACK
-		button_rest=_button_contact(first,button+normal*.007)
-		button_pressed=_button_contact(first,button+normal*.004)
 	if kind in ["folio","photo","cassette"]:
 		var ink:=body.get_node_or_null("Inscription") as Label3D
 		if not ink:
@@ -175,6 +161,8 @@ func equip(value:String)->void:
 			ink.shaded=true
 			body.add_child(ink)
 			if kind=="photo":
+				body.rotation.y=PI
+				body.position.x=-.076
 				ink.position=Vector3(-.038,.037,-.00095)
 				ink.rotation.y=PI
 			else:ink.position=Vector3(0,.039,.0064 if kind=="cassette" else .0032)
@@ -201,163 +189,161 @@ func equip(value:String)->void:
 	if kind=="tweezers":
 		jaw_l=body.get_node("JawLeft")
 		jaw_r=body.get_node("JawRight")
-	# The thin film sits between the pads. The brush extends further past the fist.
-	var axis:=Vector3(.17,.62,.766).normalized()
-	var forward:=Vector3(1.,-.16,-.14)
-	var side:=axis.cross(forward).normalized()
-	handle.basis=Basis(side,axis,side.cross(axis)).rotated(axis,-.12)
-	if kind=="tweezers":handle.basis=handle.basis.rotated(axis,.80)
-	handle.position=Vector3(.033,.099,.049)
-	if kind=="print":handle.position-=axis*.014
-	if kind=="sample":handle.position-=axis*.009
-	if kind in ["folio","cassette","photo"]:handle.position-=handle.basis*Vector3(.034,.009,0)
-	if kind=="key":handle.position+=axis*.01
-	if kind=="photo":handle.basis=handle.basis.rotated(axis,PI)
+	_seat(kind)
 	tip=handle.transform*Vector3(0,TOOLS.working_length(kind),0)
 	if kind=="lift_tape":tip+=handle.basis*Vector3(.003,0,-.012)
+	if kind=="key":tip=handle.transform*Vector3(0,.043,0)
 
-# Solve the finger in the instrument frame. The first two knuckles pass
-# around the body and the distal pad approaches the face of the control.
-func _button_contact(first:int, tip_goal:Vector3)->Array[Quaternion]:
-	var base:=hand.transform*(joints[first]*.001)
-	var p:=PackedVector3Array([base,Vector3(.034,.036,-.006),Vector3(.017,.059,-.003),tip_goal])
-	if first==1:
-		p[1]=Vector3(.020,-.006,.032)
-		p[2]=Vector3(.012,.019,.027)
-	var lengths:=PackedFloat32Array()
-	for i in 3:lengths.append(rest[first+i].length()*.001)
-	for iteration in 16:
-		p[3]=tip_goal
-		for i in range(2,-1,-1):p[i]=p[i+1]+p[i+1].direction_to(p[i])*lengths[i]
-		p[0]=base
-		for i in 3:p[i+1]=p[i]+p[i].direction_to(p[i+1])*lengths[i]
-		if p[3].distance_squared_to(tip_goal)<.000000001:break
-	var previous:=Quaternion.IDENTITY
-	var local_rotations:Array[Quaternion]=[]
-	for i in 3:
-		var direction:=hand.basis.inverse()*p[i].direction_to(p[i+1])
-		var rotation:=Quaternion(rest[first+i].normalized(),direction.normalized())
-		local_rotations.append(previous.inverse()*rotation)
-		previous=rotation
-	return local_rotations
+const CONTACTS=preload("res://scripts/cases/field_contacts.gd")
+var seat:=Transform3D.IDENTITY
+var rotations:Array=[]
+var variant:=0 # Alternate barrel rolls are selected only by the Windows review driver.
+var incidence:=Vector3.FORWARD
 
-func _press_button(first:int, closed:float, pressure:float)->void:
-	for segment in 3:
-		var grip:=skeleton.get_bone_pose_rotation(first+segment)
-		var target:=button_rest[segment].slerp(button_pressed[segment],pressure)
-		_segment(first+segment,grip.slerp(target,smoothstep(.15,.92,closed)))
+func _seat(id:String)->void:
+	var data:Array=CONTACTS.poses[id]
+	seat=data[0]
+	rotations=data[1]
+	handle.transform=seat.affine_inverse()
 
-func _segment(i:int,delta:Quaternion)->void:
-	skeleton.set_bone_pose_rotation(i,delta)
-	current_angles[i]=delta.get_angle()
+func _close(curl:float,use:float)->void:
+	# Approach the seat in sequence. Never let a held instrument drift off its pads.
+	for i in 15:
+		var finger:=int(i/3)
+		var segment:=i%3
+		var q:Quaternion=rotations[i]
+		var settle:=smoothstep(.0,.84,curl-.028*(4-finger)-.022*segment)
+		var flex:=(settle-1.)*(.055 if finger<2 else .16)
+		if kind=="tweezers":
+			q=q.slerp(CONTACTS.poses.tweezers_press[1][i],jaw_pressure)
+		elif kind=="torch" and finger==0:
+			flex+=thumb_switch*(.024 if segment==1 else .014)
+		elif kind=="camera" and finger==1:
+			flex+=use*(.026 if segment==1 else .011)
+		elif kind=="print" and finger<3:
+			flex+=use*.009
+		elif kind=="sample" and finger==2:
+			flex+=use*.045
+		var delta:=q*Quaternion(Vector3.RIGHT,flex)
+		skeleton.set_bone_pose_rotation(i+1,delta)
+		current_angles[i+1]=delta.get_angle()
 
-func pose(closed:float,use:float,clock:float,sway:Vector2,light:float)->void:
+func _carry(closed:float,use:float,clock:float,sway:Vector2,light:float)->void:
 	if kind.is_empty():return
-	if SOLIDS.has(kind) and kind not in ["key","folio","cassette","photo"]:
-		grip_terminal(closed)
-		# Wrap the three supporting fingers to the thickness and surface of each grip.
-		var support:=Vector3(-4.,-5.,-6.) if kind=="handset" else (Vector3(2.,2.,3.) if kind=="torch" else Vector3(-3.,-4.,-2.))
-		for f in 3:
-			for seg in 2:
-				var joint:=7+3*f+seg
-				_segment(joint,skeleton.get_bone_pose_rotation(joint)*Quaternion(Vector3.RIGHT,deg_to_rad(support[f])*(.55 if seg==0 else .8)))
-		if kind=="torch":
-			hand.position.y+=.012
-			_press_button(1,closed,thumb_switch)
-		elif kind=="camera":
-			_press_button(4,closed,use)
-		elif kind=="handset":
-			_segment(1,skeleton.get_bone_pose_rotation(1)*Quaternion(Vector3.BACK,.065*closed))
-		var relative:=hand.transform
-		if kind=="torch":
-			# Match the finite size of the handle and keep the elbow below the wrist.
-			# Positive model Y passes through the front glass. Both cameras share axes.
-			var axis:=Vector3(-.052+sway.x*.34,.068-.62*wall-.27*sprint+sway.y*.34,-1).normalized()
-			var align:=Basis(Quaternion(Vector3.UP,axis))
-			var elbow:=align*relative.basis*Vector3(.095,-1.,-.44)
-			var low:=Vector3(.18,-1.,.32)
-			var roll:=elbow.slide(axis).normalized().signed_angle_to(low.slide(axis).normalized(),axis)
-			var grip:=align.rotated(axis,roll)
-			handle.transform=relative.affine_inverse()
-			hand.transform=Transform3D(grip,torch_origin)*relative
-			key_light.light_energy=light*.93
-			fill_light.light_energy=light*.77
-			return
-		var aim:=Basis(Vector3.RIGHT,-.12)
-		aim=aim.rotated(Vector3.BACK,-.24+.17*wall).rotated(Vector3.UP,sway.x*2.7+.12)
-		if kind=="camera":
-			# Keep the film plane nearly level. Tip the lens down at a wall
-			# and bring it back towards eye level when the shutter is pressed.
-			aim=Basis(Vector3.UP,.055+sway.x).rotated(Vector3.RIGHT,-.09-.36*wall-.17*sprint+.10*use)
-			aim=aim.rotated(Vector3.BACK,-.045+sway.y)
-		if kind=="handset":aim=aim.rotated(Vector3.BACK,-.24*closed).rotated(Vector3.UP,-.22*smoothstep(.15,.55,action_age))
-		if kind!="camera":aim=aim.rotated(Vector3.RIGHT,.32*wall+.13*sprint+.03*use)
-		handle.transform=relative.affine_inverse()
-		hand.transform=Transform3D(aim,Vector3(0,-.028,0))*relative
-		key_light.light_energy=light*.93
-		fill_light.light_energy=light*.77
-		return
-	var squeeze:=use*use*(3.-2.*use)
-	var work:=squeeze*(.72+.28*sin(clock*24.)) if kind=="print" else (jaw_pressure if kind=="tweezers" else squeeze)
-	var precision:=kind if RADIUS.has(kind) else "lift_tape"
-	var curl:=clampf(closed,0.,1.)
-	var r:=grip_radius
+	key_light.light_energy=light*.93
+	fill_light.light_energy=light*.77
+	_close(closed,use)
 	if kind=="tweezers":
 		var bite:=lerpf(.058,.012,jaw_pressure)
 		jaw_l.rotation.z=-bite
 		jaw_r.rotation.z=bite
-		r-=jaw_pressure*.36
-	# Opposition differs from flexion. Solve three successive local rotations
-	# from the resting phalanges, keeping the segment lengths unchanged.
-	var thumb:=[Vector3(17,13,16),Vector3(9,27,21),Vector3(-7.+r*.48,21,5.-r*.24)]
-	var index:=[Vector3(-2.-.32*r,21,14),Vector3(.25,-1,22.5),Vector3(1.-r*.4,-17.,15.)]
-	for f in 2:
-		var prev:=Quaternion.IDENTITY
-		for seg in 3:
-			var i:=1+f*3+seg
-			var dir:Vector3=thumb[seg] if f==0 else index[seg]
-			if f==0:dir.x+=r*.28-work*.085
-			else:dir.x+=work*.075-r*.14
-			var correction:Vector3
-			if f==0:
-				correction=THUMB[precision]
-			else:
-				correction=INDEX[precision]
-			dir+=correction*LINK_BLEND[seg]
-			# Curl at contact without letting the fingertips slide down the instrument.
-			var response:float=RESPONSE[precision]
-			dir.z+=work*response*FLEX_WORK[seg]
-			var q:=Quaternion(rest[i].normalized(),dir.normalized())
-			var factor:=smoothstep(0.,1.,clampf(curl*1.17-.055*seg-.036*(1-f),0.,1.))
-			_segment(i,Quaternion.IDENTITY.slerp(prev.inverse()*q,.74+.26*factor))
-			prev=q
-	for f in 3:
-		for seg in 3:
-			var i:=7+f*3+seg
-			var phase:=smoothstep(0.,1.,clampf(curl*1.32-.09*(2-f)-.046*seg,0.,1.))
-			var bend:float=CLOSED_RANGES[f][seg]*(.57+.43*phase)+work*(4.9-.66*f)+sin(clock*2.3+f)*.55
-			if kind=="print":bend-=3.5-f
-			if kind=="sample":bend+=1.5
-			if SUPPORT.has(kind):bend+=SUPPORT[kind][f]*phase
-			var roll:=float(f+1)*-.101 if seg==0 else .0
-			_segment(i,Quaternion(Vector3.RIGHT,deg_to_rad(bend))*Quaternion(Vector3.BACK,roll))
-	var x:=Vector3(.17,.37,.91).normalized()
-	var z:=x.cross(Vector3(.45,.79,-.4)).normalized()
-	var rot:=Basis(x,z.cross(x),z).rotated(Vector3.BACK,.19)
-	rot=rot.rotated(Vector3.UP,.14*sin(clock*1.5)*.12+sway.x*2.2+.14*work)
-	rot=rot.rotated(Vector3.RIGHT,-.08+work*.19+sway.y*2.5)
-	rot=rot.rotated(Vector3.BACK,.035*sin(clock*2.1)+.28*(1.-curl)+(.085*sin(clock*23.) if kind=="print" else -.06)*work)
-	rot=rot.rotated(Vector3.UP,.12).rotated(Vector3.RIGHT,wall*.35+sprint*.09)
+		seat=CONTACTS.poses.tweezers[0].interpolate_with(CONTACTS.poses.tweezers_press[0],jaw_pressure)
+		handle.transform=seat.affine_inverse()
+		tip=handle.transform*Vector3(0,.102,0)
+	var pitch:=-.42
+	var bank:=.23
+	var yaw:=.21
+	var draw:=1.-closed
+	var origin:=Vector3.ZERO
 	match kind:
+		"torch":
+			var axis:=Vector3(-.097+sway.x*.46,.079-.83*wall-.32*sprint+sway.y*.46-.27*draw,-1).normalized()
+			var roll:float=[2.05,1.84,2.32][variant]
+			var grip:=Basis(Quaternion(Vector3.UP,axis)).rotated(axis,roll+.14*sprint+.09*draw+.35*wall)
+			hand.transform=Transform3D(grip,torch_origin)*seat
+			return
+		"camera":
+			pitch=-.14+.15*use
+			bank=-.058+.052*use
+			yaw=.12-.11*use
+		"handset":
+			var listen:=smoothstep(.08,.44,action_age)
+			bank=-.17-.33*listen
+			yaw=.14-.18*listen
+			pitch=-.10+.20*listen
+		"print":
+			bank=1.00+use*.14*sin(clock*19.)
+			yaw=-1.60+use*.10*cos(clock*19.)
+			pitch=-.55+use*.09*sin(clock*19.+.5)
+		"sample":
+			bank=.96-use*.17
+			pitch=-.49
+			yaw=-1.68
+		"tweezers":
+			bank=1.06
+			pitch=-.51
+			yaw=.12
+		"lift_tape":
+			bank=1.14-.12*use
+			yaw=-.79
+			pitch=-.53
 		"key":
-			var turn:=smoothstep(.10,.30,action_age)*(1.-smoothstep(.32,.54,action_age)) if turning_key else .19*smoothstep(.05,.34,action_age)
-			rot=rot.rotated(Vector3.FORWARD,.59*turn)
-		"photo":rot=rot.rotated(Vector3.UP,-.16*(1.-smoothstep(.04,.40,action_age)))
-		"folio":rot=rot.rotated(Vector3.RIGHT,.12*(1.-smoothstep(.08,.38,action_age)))
-		"cassette":rot=rot.rotated(Vector3.BACK,-.15*smoothstep(.09,.40,action_age))
-	hand.transform=Transform3D(rot,-(rot*tip))
-	key_light.light_energy=light*.93
-	fill_light.light_energy=light*.77
+			bank=1.14
+			pitch=-.42
+			yaw=-1.48+.97*use
+		"photo":
+			bank=.096
+			pitch=-.17
+			yaw=-.2-.17*draw
+		"folio":
+			bank=.07
+			pitch=-.17-.16*draw
+			yaw=-.14
+		"cassette":
+			bank=.17-.15*smoothstep(.09,.40,action_age)
+			pitch=-.24
+			yaw=-.16
+	var aim:=Basis(Vector3.UP,yaw).rotated(Vector3.RIGHT,pitch-.22*draw+sway.y)
+	aim=aim.rotated(Vector3.BACK,bank-.15*draw).rotated(Vector3.UP,sway.x*1.35)
+	aim=aim.rotated(Vector3.RIGHT,-.49*wall-.15*sprint)
+	if kind in ["sample","print","lift_tape","tweezers","key"] and use>0.:
+		# Approach from the right shoulder, keeping the bristles visible across the surface.
+		var approach:=(incidence+Vector3(-.72,.19,0)).normalized()
+		if kind=="key":approach=incidence
+		if kind=="print":approach=(approach+Vector3(.14*sin(clock*19.),.06*cos(clock*19.),0)).normalized()
+		var arc:=Quaternion(aim.y,approach)
+		aim=Basis(Quaternion.IDENTITY.slerp(arc,use*minf(1.,1.84/maxf(.01,arc.get_angle()))))*aim
+	hand.transform=Transform3D(aim,origin)*seat
+	if kind not in ["handset","camera"]:hand.position=-(hand.basis*tip)
+
+# Palm-local line through the original skin rings at the wrist and 65 mm back.
+# The binding point is the centre of the cuff. No screen-space angle is used.
+const FOREARM:=Vector3(.05,-1.,.18)
+const WRIST_LIMIT:=12.0
+const PIVOT:=Vector3(0,0,.009)
+var wrist_angle:=0.
+
+func _arm(desired:Vector3,follow:bool)->void:
+	var neutral:=hand.basis*FOREARM.normalized()
+	var target:=desired.normalized()
+	var gap:=neutral.angle_to(target)
+	var arc:=Quaternion(neutral,target)
+	# Keep the instrument rigid in the fingers. Swing the whole grip around
+	# its contact point first, then let the wrist absorb only the last few degrees.
+	if follow and gap>deg_to_rad(WRIST_LIMIT):
+		var shoulder:=Basis(Quaternion.IDENTITY.slerp(arc,1.-deg_to_rad(WRIST_LIMIT)/gap))
+		hand.transform=Transform3D(shoulder,Vector3.ZERO)*hand.transform
+		neutral=shoulder*neutral
+		arc=Quaternion(neutral,target)
+		gap=neutral.angle_to(target)
+	var fraction:=minf(.86,deg_to_rad(WRIST_LIMIT)/maxf(gap,.0001))
+	var swivel:=Basis(Quaternion.IDENTITY.slerp(arc,fraction))
+	var b:=hand.basis.inverse()*swivel*hand.basis
+	wrist_angle=rad_to_deg(FOREARM.angle_to(b*FOREARM))
+	sleeve.transform=Transform3D(b,PIVOT-b*PIVOT)
+	skin_mat.set_shader_parameter("wrist_frame",b)
+
+func pose(closed:float,use:float,clock:float,sway:Vector2,light:float)->void:
+	_carry(closed,use,clock,sway,light)
+	if kind.is_empty():return
+	match kind:
+		"torch":_arm(Vector3(.57,-.72,.53),false)
+		"camera":_arm(Vector3(.23,-.52,.83),true)
+		"handset":_arm(Vector3(.12,-.70,.73),true)
+		"photo","folio","cassette":_arm(Vector3(.27,-.45,.85),true)
+		_:
+			var aim:=Vector3(.33,-.67,.66).lerp(Vector3(.38,-.69,.67),use)
+			_arm(aim,true)
 
 func setup_terminal()->void:
 	camera.size=.204
@@ -375,19 +361,9 @@ func setup_terminal()->void:
 	fill_light.light_energy=.34
 
 func grip_terminal(curl:float)->void:
-	var x:=Vector3(-.09,.47,.88).normalized()
-	var z:=x.cross(Vector3(-.09,.84,-.54)).normalized()
-	var basis:=Basis(x,z.cross(x),z)
-	hand.transform=Transform3D(basis,Vector3(.036+.012*(1.-curl),-.084-.018*(1.-curl),.019))
-	var prev:=Quaternion.IDENTITY
-	for k in 3:
-		var d:Vector3=[Vector3(18,18,12),Vector3(10,32,7),Vector3(-3,22,4)][k]
-		var q:=Quaternion(rest[k+1].normalized(),d.normalized())
-		_segment(k+1,Quaternion.IDENTITY.slerp(prev.inverse()*q,.4+.6*curl))
-		prev=q
-	for f in 4:
-		for k in 3:
-			var i:=4+3*f+k
-			var t:=smoothstep(0.,1.,curl*1.34-.085*(3-f)-k*.035)
-			var v:float=[59.,72.,33.][k]+f*1.65
-			_segment(i,Quaternion(Vector3.RIGHT,deg_to_rad(v*(.50+.5*t)))*Quaternion(Vector3.BACK,-f*.053 if k==0 else 0.))
+	if rotations.is_empty():_seat("terminal")
+	hand.transform=Transform3D(Basis(Vector3.UP,.13),Vector3.ZERO)*seat
+	hand.position+=Vector3(.012,-.015,-.006-.012*curl)*(1.-curl)
+	hand.position.z-=.009
+	_close(curl,0.)
+	_arm(Vector3(.14,-.65,.78),false)

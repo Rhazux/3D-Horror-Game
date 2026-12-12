@@ -272,6 +272,8 @@ func interact(_player: Node) -> void:
 					_busy=false
 					return
 				grip.shutter=1.
+				await get_tree().create_timer(.225).timeout
+				if not is_inside_tree():return
 			GameState.play_3d("flashlight_click", global_position, -10.0, 0.5)
 			var flash := OmniLight3D.new()
 			flash.light_energy = 6.0

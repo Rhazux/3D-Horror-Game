@@ -105,7 +105,7 @@ func _ready() -> void:
 	for pickup in level.pickup_nodes.values():
 		if pickup is Pickup and pickup.model=="key":pickup.picked.connect(_key_turn.bind(false))
 	for door in level.doors.values():
-		if door is HingedDoor and door.consume_key and not door.key_item.is_empty():door.unlocked.connect(_key_turn)
+		if door is HingedDoor and door.consume_key and not door.key_item.is_empty():door.unlocked.connect(_key_turn.bind(true,door))
 	# předměty už sebrané v uloženém stavu
 	if not save.is_empty():
 		GameState.inventory.clear()
@@ -728,6 +728,8 @@ func _field_exposure()->void:
 	if DisplayServer.get_name()=="headless":return
 	item_transition=true
 	held_model.shutter=1.
+	await get_tree().create_timer(.225).timeout
+	if not is_inside_tree():return
 	GameState.play_2d("flashlight_click",-15.)
 	await RenderingServer.frame_post_draw
 	var folder:="user://field_photos"
@@ -738,11 +740,12 @@ func _field_exposure()->void:
 	GameState.show_message(tr("Field photograph saved") if err==OK else tr("Unable to save photograph"),2.)
 	item_transition=false
 
-func _key_turn(unlock:=true)->void:
+func _key_turn(unlock:=true,door:HingedDoor=null)->void:
 	if not is_instance_valid(held_model) or not _can_act():return
 	var previous:String=held_model.tool
 	item_transition=true
 	held_model.rig.turning_key=unlock
+	if door:held_model.lock_point=door.handle_pos()-Vector3.UP*.072
 	held_model.change_tool("key")
 	await get_tree().create_timer(.62,true).timeout
 	if is_instance_valid(held_model):held_model.change_tool(previous)

@@ -1,0 +1,155 @@
+[
+  {
+    "case": "N113-AAG6L-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 568.2,
+    "errors": 0
+  },
+  {
+    "case": "N123-AAG6M-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 412.0,
+    "errors": 0
+  },
+  {
+    "case": "N133-AAG6N-A",
+    "score": [
+      3,
+      3
+    ],
+    "metres": 545.6,
+    "errors": 0
+  },
+  {
+    "case": "N143-AAG6P-A",
+    "score": [
+      3,
+      3
+    ],
+    "metres": 513.2,
+    "errors": 0
+  },
+  {
+    "case": "N213-AAG6Q-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 355.1,
+    "errors": 0
+  },
+  {
+    "case": "N223-AAG6R-A",
+    "score": [
+      3,
+      3
+    ],
+    "metres": 338.2,
+    "errors": 0
+  },
+  {
+    "case": "N223-AD5JS-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 402.3,
+    "errors": 0
+  },
+  {
+    "case": "N233-AAG6S-A",
+    "score": [
+      3,
+      3
+    ],
+    "metres": 353.7,
+    "errors": 0
+  },
+  {
+    "case": "N243-AAG6T-A",
+    "score": [
+      4,
+      4
+    ],
+    "metres": 342.4,
+    "errors": 0
+  },
+  {
+    "case": "N313-AAG6U-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 420.7,
+    "errors": 0
+  },
+  {
+    "case": "N323-AAG6V-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 357.2,
+    "errors": 0
+  },
+  {
+    "case": "N333-AAG6W-A",
+    "score": [
+      4,
+      4
+    ],
+    "metres": 404.1,
+    "errors": 0
+  },
+  {
+    "case": "N343-AAG6X-A",
+    "score": [
+      3,
+      3
+    ],
+    "metres": 445.2,
+    "errors": 0
+  },
+  {
+    "case": "N413-AAG6Y-A",
+    "score": [
+      3,
+      3
+    ],
+    "metres": 305.3,
+    "errors": 0
+  },
+  {
+    "case": "N423-AAG6Z-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 352.4,
+    "errors": 0
+  },
+  {
+    "case": "N433-AAG62-A",
+    "score": [
+      4,
+      4
+    ],
+    "metres": 506.5,
+    "errors": 0
+  },
+  {
+    "case": "N443-AAG63-A",
+    "score": [
+      3,
+      3
+    ],
+    "metres": 405.4,
+    "errors": 0
+  }
+]

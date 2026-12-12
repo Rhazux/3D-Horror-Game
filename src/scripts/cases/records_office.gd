@@ -1,17 +1,17 @@
 extends Node3D
 const Office = preload("res://scripts/cases/records_office_world.gd")
 const File = preload("res://scripts/cases/case_file.gd")
-var world := Office.new()
-var player := Player.new()
-var hud := CanvasLayer.new()
-var hint := Label.new()
+var world: Office
+var player: Player
+var hud: CanvasLayer
+var hint: Label
 const DispatchBoard = preload("res://scripts/cases/field_dispatch_board.gd")
-var surface := SubViewport.new()
+var surface: SubViewport
 var travel: Tween
 var board: CaseMenu
-var desk_page := CaseMenu.new()
+var desk_page: CaseMenu
 var page: Control
-var camera := Camera3D.new()
+var camera: Camera3D
 var focus_text := ""
 const Drill = preload("res://scripts/cases/office_practice.gd")
 func start_drill() -> void:
@@ -40,6 +40,7 @@ func _ready() -> void:
 			# Consume command-line dispatch once. Returning from a result must reopen the office.
 			if get_tree().has_meta("initial_dispatch"):continue
 			get_tree().set_meta("initial_dispatch",true)
+			set_process_unhandled_input(false)
 			var scene := "game" if option == "--story-benchmark" else "case_game"
 			GameState.change_scene.call_deferred("res://scenes/%s.tscn" % scene)
 			return
@@ -52,6 +53,13 @@ func _ready() -> void:
 			push_error("Route verification driver could not start")
 			get_tree().quit(1)
 			return
+	world = Office.new()
+	player = Player.new()
+	hud = CanvasLayer.new()
+	hint = Label.new()
+	surface = SubViewport.new()
+	desk_page = CaseMenu.new()
+	camera = Camera3D.new()
 	CaseMenu.warm_board_art()
 	Career.reconcile()
 	add_child(world)
@@ -224,7 +232,7 @@ func key_for(action: String) -> String:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if page is Drill: return
-	if not player.is_inside_tree() or (event is InputEventKey and event.echo):
+	if not is_instance_valid(player) or not player.is_inside_tree() or (event is InputEventKey and event.echo):
 		return
 	var focus := get_viewport().gui_get_focus_owner()
 	if focus is LineEdit or focus is TextEdit:

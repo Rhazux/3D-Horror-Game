@@ -354,10 +354,13 @@ func fov_kick(amount: float) -> void:
 	_fov_kick = amount
 
 
+# Limited forward lean for a reachable specimen. Never moves the collision body.
+var field_lean:=0.
+
 func _sync_cam(interpolated := true) -> void:
 	var origin := head.get_global_transform_interpolated().origin if interpolated else head.global_position
 	var b := Basis(Vector3.UP, global_rotation.y) * Basis(Vector3.RIGHT, head.rotation.x) * Basis(Vector3.BACK, _roll)
-	cam.global_transform = Transform3D(b, origin + b * _bob_off)
+	cam.global_transform = Transform3D(b, origin + b * (_bob_off+Vector3.FORWARD*field_lean))
 
 
 ## Okamžitý přesun hráče (načtení, sednutí): bez dojíždění interpolace.

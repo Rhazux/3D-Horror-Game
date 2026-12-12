@@ -2,7 +2,7 @@ shader_type canvas_item;
 // Post-processing: vinětace, filmové zrno, chromatická aberace, odbarvení
 // a efekty strachu (pulzující vinětace, vlnění obrazu, záblesk).
 
-uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap;
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear;
 uniform float vignette = 0.62;
 uniform float grain = 0.055;
 uniform float aberration = 0.004;

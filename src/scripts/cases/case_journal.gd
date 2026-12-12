@@ -546,7 +546,7 @@ func _guide_traits() -> void:
 const ROUTE_NOTES := {
 	"prijem":"Face Corridor A from the chequered reception. The first door on the right is the nurses’ station, opposite Room 104. Go through the nurses’ station to reach the examination room. Corridor B branches off reception beside the desk and serves Medical Records, the operating theatre and the store. To leave, return to the chequered floor and use the glass entrance doors.",
 	"hudba":"From the service rooms return through the nave, past the pews, into the narthex. Continue into the west porch for the street door. The choir rehearsal room opens off the narthex and connects to the robing room.",
-	"zasobovani":"From the service rooms cross the sorting floor to parcel acceptance. The weighing bay opens off parcel acceptance. For the street door, go from parcel acceptance into the street entrance. Check the scale beside the loading shutter when the opening file mentions a weighed parcel.",
+	"zasobovani":"From the service rooms cross the sorting floor to parcel acceptance. The weighing bay opens off parcel acceptance. For the street door, go from parcel acceptance into the street entrance.",
 	"provoz":"From the service rooms cross the auditorium into the foyer. The film inspection bench stands near the stage. From the foyer, go through the ticket lobby to reach the street door. The interval lounge connects the foyer to the public film library."
 }
 const FIELD_GUIDE := "Read the case and visit the place named in the opening lead. Inspect documents on both sides. Take a swab or lift a print at the scene. In Laboratory, prepare the trace and compare it with a reference card you have found. Use Suspects and Timeline to check your account. Choose your answers in Final Report and attach the records that support them. At the building exit, select Submit and leave."
@@ -1700,7 +1700,37 @@ func _compare_page(a: String, b: String) -> void:
 
 
 # ------------------------------------------------------------ nové spisy: důkazy, laboratoř, osa
+## A dated source can name an item that has since moved to another room.
+## The optional slip repeats the noun in the source, without exposing its
+## identifying mark, the suspect, or a point on the map.
+func _location_slip(source: Dictionary) -> PackedStringArray:
+	var rooms := PackedStringArray()
+	if not GameState.field_hints or not f.is_v3() or int(f.c.get("diff", -1)) != 0:
+		return rooms
+	if not f.has(source.id) or source.id in f.unread:
+		return rooms
+	var map_index := int(f.c.get("map", -1))
+	for fact: Dictionary in source.get("facts", []):
+		if fact.get("t") != "sig_link": continue
+		for id: String in fact.get("traces", []):
+			var record: Dictionary = f.ev(id)
+			var labels: Array = preload("res://scripts/cases/nc_data_v3.gd").TRACES.get(record.get("trait", ""), [])
+			if map_index < 0 or map_index >= labels.size() or not record.has("room"): continue
+			var label: String = labels[map_index][1]
+			rooms.append("%s   ·   %s" % [label.capitalize(), _where(record)])
+	return rooms
+
+
 func _evidence_new_extra(e: Dictionary) -> void:
+	var rooms := _location_slip(e)
+	if not rooms.is_empty():
+		var tab := _ink_button("Check current filing locations", 17)
+		var slip := _para("\n".join(rooms), 20, INK_BLUE)
+		slip.hide()
+		tab.toggle_mode = true
+		tab.toggled.connect(slip.set_visible)
+		_right.add_child(tab)
+		_right.add_child(slip)
 	if f.is_v3() and e.get("trait", "") != "":
 		_trait_panel(e)
 	var fi: Dictionary = f.found_info.get(e["id"], {})

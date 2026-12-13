@@ -1,4 +1,4 @@
-Odložené spisy / Shelved Files     0.17-dev     Windows x64
+Odložené spisy / Shelved Files     0.17-dev I     Windows x64
 
 Extract the entire ZIP into one folder. Run Odlozene-spisy.exe.
 

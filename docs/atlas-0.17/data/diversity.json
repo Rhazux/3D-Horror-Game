@@ -1,0 +1,2799 @@
+{
+  "sample": {
+    "n": 10000,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 24,
+      "room": 20,
+      "object": 12,
+      "method": 5,
+      "proof": 20,
+      "time": 3,
+      "scene": 12,
+      "split": 2,
+      "people": 4,
+      "actual_time": 19,
+      "key": 9998
+    },
+    "pairs": {
+      "who": 479,
+      "victim": 662,
+      "premise": 1312,
+      "room": 2801,
+      "object": 1926,
+      "method": 2011,
+      "proof": 502,
+      "time": 3566,
+      "scene": 870,
+      "split": 7282,
+      "people": 0,
+      "actual_time": 564,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_10": 491,
+        "person_01": 460,
+        "person_06": 496,
+        "person_05": 486,
+        "person_20": 493,
+        "person_07": 539,
+        "person_17": 529,
+        "person_04": 497,
+        "person_08": 497,
+        "person_02": 505,
+        "person_15": 536,
+        "person_16": 494,
+        "person_18": 464,
+        "person_19": 496,
+        "person_14": 520,
+        "person_13": 523,
+        "person_09": 467,
+        "person_11": 497,
+        "person_12": 545,
+        "person_03": 465
+      },
+      "victim": {
+        "Vera Lockwood": 625,
+        "Harold Thornton": 624,
+        "Leonard Ashby": 583,
+        "Dorothy Ashworth": 644,
+        "Stanley Cartwright": 613,
+        "Joan Radcliffe": 605,
+        "Cyril Haddon": 677,
+        "Edith Calloway": 601,
+        "Mabel Fairbrother": 703,
+        "Walter Pemberton": 635,
+        "Percy Wainwright": 604,
+        "Nora Gilchrist": 604,
+        "Frank Whitmore": 644,
+        "Robert Kendall": 598,
+        "Irene Holloway": 590,
+        "Margaret Ellison": 650
+      },
+      "premise": {
+        "patient_property": 440,
+        "relief": 418,
+        "handover_gap": 424,
+        "drug_register": 424,
+        "print": 408,
+        "matinee": 407,
+        "film_record": 419,
+        "swapped_labels": 400,
+        "weighbill": 405,
+        "sack": 402,
+        "collection": 416,
+        "hymns": 425,
+        "repair_cover": 406,
+        "concealed_error": 398,
+        "safety_check": 423,
+        "mileage": 415,
+        "bequest": 419,
+        "linen": 396,
+        "ramp_handover": 439,
+        "last_takings": 424,
+        "diverted_parcel": 439,
+        "organ": 398,
+        "parish_register": 436,
+        "backstage_blackmail": 419
+      },
+      "room": {
+        "0/X": 1079,
+        "0/O": 1012,
+        "1/O": 1004,
+        "1/X": 1090,
+        "2/X": 1060,
+        "2/O": 1061,
+        "2/S": 124,
+        "3/X": 1026,
+        "3/O": 1058,
+        "1/S": 131,
+        "1/A": 128,
+        "0/T": 139,
+        "1/T": 147,
+        "2/T": 128,
+        "3/T": 143,
+        "2/A": 127,
+        "0/S": 123,
+        "3/S": 124,
+        "0/A": 147,
+        "3/A": 149
+      },
+      "object": {
+        "stand": 691,
+        "torch": 1993,
+        "case": 479,
+        "stanchion": 725,
+        "canister": 694,
+        "hook": 635,
+        "wrench": 1468,
+        "bar": 676,
+        "hammer": 726,
+        "weight": 634,
+        "candlestick": 661,
+        "crank": 618
+      },
+      "method": {
+        "chain": 2255,
+        "copy": 1993,
+        "clock": 2176,
+        "blood": 1560,
+        "witness": 2016
+      },
+      "proof": {
+        "chain/relay": 551,
+        "copy/relay": 518,
+        "clock/relay": 536,
+        "chain/dated": 578,
+        "clock/unverified": 525,
+        "copy/unverified": 466,
+        "copy/dated": 507,
+        "chain/receipt": 560,
+        "blood/relay": 388,
+        "blood/receipt": 390,
+        "witness/dated": 531,
+        "blood/unverified": 382,
+        "chain/unverified": 566,
+        "copy/receipt": 502,
+        "blood/dated": 400,
+        "clock/dated": 539,
+        "witness/unverified": 494,
+        "clock/receipt": 576,
+        "witness/relay": 491,
+        "witness/receipt": 500
+      },
+      "time": {
+        "fixed": 3808,
+        "corrected": 2176,
+        "bounded": 4016
+      },
+      "scene": {
+        "8": 819,
+        "7": 856,
+        "11": 831,
+        "1": 841,
+        "3": 792,
+        "2": 816,
+        "5": 884,
+        "4": 865,
+        "6": 804,
+        "9": 896,
+        "0": 784,
+        "10": 812
+      },
+      "split": {
+        "false": 8390,
+        "true": 1610
+      },
+      "people": {
+        "6": 2500,
+        "8": 2500,
+        "12": 2500,
+        "20": 2500
+      }
+    },
+    "ms": [
+      12.117,
+      25.815,
+      42.035
+    ],
+    "invalid": 50
+  },
+  "history": {
+    "n": 100,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 5,
+      "object": 4,
+      "method": 5,
+      "proof": 20,
+      "time": 2,
+      "scene": 12,
+      "split": 2,
+      "people": 1,
+      "actual_time": 19,
+      "key": 100
+    },
+    "pairs": {
+      "who": 0,
+      "victim": 0,
+      "premise": 0,
+      "room": 0,
+      "object": 0,
+      "method": 0,
+      "proof": 0,
+      "time": 57,
+      "scene": 0,
+      "split": 34,
+      "people": 99,
+      "actual_time": 4,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_13": 4,
+        "person_10": 8,
+        "person_07": 5,
+        "person_19": 5,
+        "person_12": 5,
+        "person_20": 4,
+        "person_05": 4,
+        "person_02": 5,
+        "person_16": 7,
+        "person_04": 5,
+        "person_17": 4,
+        "person_09": 5,
+        "person_18": 5,
+        "person_06": 7,
+        "person_03": 4,
+        "person_14": 4,
+        "person_15": 6,
+        "person_01": 7,
+        "person_08": 3,
+        "person_11": 3
+      },
+      "victim": {
+        "Harold Thornton": 6,
+        "Dorothy Ashworth": 8,
+        "Joan Radcliffe": 8,
+        "Margaret Ellison": 6,
+        "Nora Gilchrist": 2,
+        "Cyril Haddon": 9,
+        "Edith Calloway": 6,
+        "Stanley Cartwright": 8,
+        "Leonard Ashby": 4,
+        "Mabel Fairbrother": 6,
+        "Irene Holloway": 5,
+        "Robert Kendall": 9,
+        "Percy Wainwright": 3,
+        "Frank Whitmore": 6,
+        "Walter Pemberton": 9,
+        "Vera Lockwood": 5
+      },
+      "premise": {
+        "linen": 14,
+        "handover_gap": 14,
+        "patient_property": 16,
+        "relief": 21,
+        "drug_register": 17,
+        "concealed_error": 18
+      },
+      "room": {
+        "0/A": 14,
+        "0/O": 32,
+        "0/X": 27,
+        "0/S": 17,
+        "0/T": 10
+      },
+      "object": {
+        "wrench": 27,
+        "torch": 26,
+        "stand": 24,
+        "case": 23
+      },
+      "method": {
+        "witness": 20,
+        "copy": 26,
+        "chain": 18,
+        "blood": 15,
+        "clock": 21
+      },
+      "proof": {
+        "witness/unverified": 4,
+        "copy/receipt": 8,
+        "witness/dated": 2,
+        "chain/dated": 4,
+        "blood/dated": 4,
+        "witness/relay": 7,
+        "clock/relay": 4,
+        "chain/receipt": 4,
+        "blood/relay": 6,
+        "copy/relay": 6,
+        "clock/unverified": 4,
+        "copy/dated": 7,
+        "clock/receipt": 8,
+        "chain/relay": 3,
+        "chain/unverified": 7,
+        "witness/receipt": 7,
+        "copy/unverified": 5,
+        "clock/dated": 5,
+        "blood/unverified": 4,
+        "blood/receipt": 1
+      },
+      "time": {
+        "bounded": 79,
+        "corrected": 21
+      },
+      "scene": {
+        "10": 8,
+        "11": 12,
+        "5": 13,
+        "0": 12,
+        "9": 7,
+        "7": 10,
+        "3": 8,
+        "8": 6,
+        "4": 8,
+        "2": 4,
+        "6": 6,
+        "1": 6
+      },
+      "split": {
+        "true": 41,
+        "false": 59
+      },
+      "people": {
+        "12": 100
+      }
+    },
+    "ms": [
+      36.55,
+      67.405,
+      102.068
+    ],
+    "invalid": 7
+  },
+  "M1D1": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 2,
+      "object": 3,
+      "method": 4,
+      "proof": 16,
+      "time": 2,
+      "scene": 12,
+      "split": 1,
+      "people": 1,
+      "actual_time": 19,
+      "key": 625
+    },
+    "pairs": {
+      "who": 34,
+      "victim": 40,
+      "premise": 84,
+      "room": 319,
+      "object": 236,
+      "method": 173,
+      "proof": 46,
+      "time": 367,
+      "scene": 50,
+      "split": 624,
+      "people": 624,
+      "actual_time": 32,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_10": 36,
+        "person_08": 29,
+        "person_18": 27,
+        "person_07": 39,
+        "person_04": 28,
+        "person_11": 35,
+        "person_02": 29,
+        "person_06": 31,
+        "person_17": 38,
+        "person_15": 30,
+        "person_19": 36,
+        "person_13": 26,
+        "person_09": 32,
+        "person_20": 39,
+        "person_03": 26,
+        "person_01": 14,
+        "person_05": 26,
+        "person_16": 29,
+        "person_14": 33,
+        "person_12": 42
+      },
+      "victim": {
+        "Vera Lockwood": 45,
+        "Mabel Fairbrother": 40,
+        "Harold Thornton": 38,
+        "Dorothy Ashworth": 30,
+        "Robert Kendall": 44,
+        "Nora Gilchrist": 41,
+        "Frank Whitmore": 41,
+        "Leonard Ashby": 44,
+        "Edith Calloway": 36,
+        "Joan Radcliffe": 26,
+        "Percy Wainwright": 32,
+        "Cyril Haddon": 43,
+        "Stanley Cartwright": 45,
+        "Irene Holloway": 35,
+        "Margaret Ellison": 37,
+        "Walter Pemberton": 48
+      },
+      "premise": {
+        "patient_property": 106,
+        "concealed_error": 105,
+        "linen": 102,
+        "relief": 98,
+        "drug_register": 109,
+        "handover_gap": 105
+      },
+      "room": {
+        "0/X": 310,
+        "0/O": 315
+      },
+      "object": {
+        "stand": 215,
+        "wrench": 279,
+        "case": 131
+      },
+      "method": {
+        "chain": 218,
+        "witness": 124,
+        "clock": 199,
+        "blood": 84
+      },
+      "proof": {
+        "chain/relay": 59,
+        "witness/dated": 38,
+        "clock/receipt": 48,
+        "blood/relay": 25,
+        "clock/unverified": 45,
+        "chain/dated": 50,
+        "blood/dated": 20,
+        "chain/unverified": 56,
+        "witness/unverified": 27,
+        "clock/relay": 53,
+        "witness/receipt": 24,
+        "clock/dated": 53,
+        "blood/unverified": 17,
+        "blood/receipt": 22,
+        "witness/relay": 35,
+        "chain/receipt": 53
+      },
+      "time": {
+        "fixed": 426,
+        "corrected": 199
+      },
+      "scene": {
+        "8": 63,
+        "6": 58,
+        "5": 58,
+        "11": 39,
+        "9": 56,
+        "2": 62,
+        "3": 43,
+        "0": 48,
+        "1": 58,
+        "7": 46,
+        "4": 43,
+        "10": 51
+      },
+      "split": {
+        "false": 625
+      },
+      "people": {
+        "6": 625
+      }
+    },
+    "ms": [
+      8.67,
+      11.174,
+      12.522
+    ],
+    "invalid": 0
+  },
+  "M1D2": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 2,
+      "object": 4,
+      "method": 5,
+      "proof": 20,
+      "time": 2,
+      "scene": 12,
+      "split": 1,
+      "people": 1,
+      "actual_time": 19,
+      "key": 625
+    },
+    "pairs": {
+      "who": 31,
+      "victim": 46,
+      "premise": 123,
+      "room": 304,
+      "object": 150,
+      "method": 132,
+      "proof": 21,
+      "time": 404,
+      "scene": 45,
+      "split": 624,
+      "people": 624,
+      "actual_time": 37,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_01": 30,
+        "person_18": 36,
+        "person_13": 42,
+        "person_07": 28,
+        "person_06": 31,
+        "person_15": 27,
+        "person_05": 25,
+        "person_17": 33,
+        "person_09": 25,
+        "person_14": 35,
+        "person_20": 27,
+        "person_04": 32,
+        "person_12": 32,
+        "person_08": 30,
+        "person_10": 34,
+        "person_03": 25,
+        "person_11": 32,
+        "person_16": 40,
+        "person_19": 34,
+        "person_02": 27
+      },
+      "victim": {
+        "Harold Thornton": 39,
+        "Walter Pemberton": 41,
+        "Nora Gilchrist": 48,
+        "Dorothy Ashworth": 39,
+        "Robert Kendall": 41,
+        "Edith Calloway": 42,
+        "Joan Radcliffe": 33,
+        "Margaret Ellison": 41,
+        "Vera Lockwood": 46,
+        "Percy Wainwright": 30,
+        "Cyril Haddon": 49,
+        "Irene Holloway": 40,
+        "Leonard Ashby": 31,
+        "Frank Whitmore": 35,
+        "Mabel Fairbrother": 35,
+        "Stanley Cartwright": 35
+      },
+      "premise": {
+        "relief": 102,
+        "concealed_error": 95,
+        "drug_register": 107,
+        "linen": 100,
+        "patient_property": 104,
+        "handover_gap": 117
+      },
+      "room": {
+        "0/O": 291,
+        "0/X": 334
+      },
+      "object": {
+        "torch": 152,
+        "wrench": 193,
+        "case": 109,
+        "stand": 171
+      },
+      "method": {
+        "copy": 152,
+        "witness": 115,
+        "blood": 75,
+        "chain": 134,
+        "clock": 149
+      },
+      "proof": {
+        "copy/relay": 48,
+        "witness/dated": 33,
+        "blood/unverified": 15,
+        "chain/dated": 32,
+        "witness/receipt": 32,
+        "chain/receipt": 39,
+        "copy/unverified": 28,
+        "blood/dated": 21,
+        "blood/relay": 15,
+        "clock/dated": 44,
+        "clock/unverified": 35,
+        "clock/relay": 37,
+        "blood/receipt": 24,
+        "witness/relay": 21,
+        "copy/dated": 34,
+        "chain/relay": 24,
+        "chain/unverified": 39,
+        "copy/receipt": 42,
+        "witness/unverified": 29,
+        "clock/receipt": 33
+      },
+      "time": {
+        "fixed": 476,
+        "corrected": 149
+      },
+      "scene": {
+        "7": 41,
+        "9": 56,
+        "5": 58,
+        "6": 49,
+        "2": 55,
+        "11": 63,
+        "3": 42,
+        "10": 56,
+        "1": 58,
+        "8": 59,
+        "4": 42,
+        "0": 46
+      },
+      "split": {
+        "false": 625
+      },
+      "people": {
+        "8": 625
+      }
+    },
+    "ms": [
+      9.874,
+      13.317,
+      15.762
+    ],
+    "invalid": 0
+  },
+  "M1D3": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 5,
+      "object": 4,
+      "method": 5,
+      "proof": 20,
+      "time": 2,
+      "scene": 12,
+      "split": 2,
+      "people": 1,
+      "actual_time": 19,
+      "key": 624
+    },
+    "pairs": {
+      "who": 34,
+      "victim": 47,
+      "premise": 97,
+      "room": 159,
+      "object": 168,
+      "method": 133,
+      "proof": 35,
+      "time": 389,
+      "scene": 54,
+      "split": 322,
+      "people": 624,
+      "actual_time": 48,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_06": 36,
+        "person_15": 27,
+        "person_17": 35,
+        "person_11": 33,
+        "person_10": 26,
+        "person_14": 25,
+        "person_05": 33,
+        "person_08": 27,
+        "person_04": 29,
+        "person_01": 23,
+        "person_03": 31,
+        "person_19": 34,
+        "person_18": 34,
+        "person_12": 41,
+        "person_02": 37,
+        "person_09": 30,
+        "person_20": 33,
+        "person_16": 27,
+        "person_07": 34,
+        "person_13": 30
+      },
+      "victim": {
+        "Leonard Ashby": 41,
+        "Joan Radcliffe": 47,
+        "Dorothy Ashworth": 56,
+        "Irene Holloway": 45,
+        "Harold Thornton": 38,
+        "Cyril Haddon": 47,
+        "Frank Whitmore": 38,
+        "Edith Calloway": 33,
+        "Nora Gilchrist": 25,
+        "Percy Wainwright": 33,
+        "Walter Pemberton": 39,
+        "Robert Kendall": 31,
+        "Mabel Fairbrother": 37,
+        "Stanley Cartwright": 37,
+        "Margaret Ellison": 42,
+        "Vera Lockwood": 36
+      },
+      "premise": {
+        "handover_gap": 95,
+        "patient_property": 110,
+        "linen": 102,
+        "drug_register": 97,
+        "relief": 121,
+        "concealed_error": 100
+      },
+      "room": {
+        "0/X": 226,
+        "0/O": 183,
+        "0/T": 73,
+        "0/S": 65,
+        "0/A": 78
+      },
+      "object": {
+        "case": 126,
+        "wrench": 201,
+        "stand": 159,
+        "torch": 139
+      },
+      "method": {
+        "clock": 154,
+        "blood": 70,
+        "chain": 124,
+        "copy": 139,
+        "witness": 138
+      },
+      "proof": {
+        "clock/relay": 42,
+        "blood/unverified": 16,
+        "blood/relay": 20,
+        "chain/unverified": 24,
+        "chain/dated": 36,
+        "clock/dated": 38,
+        "copy/relay": 32,
+        "witness/relay": 27,
+        "copy/receipt": 47,
+        "chain/receipt": 35,
+        "witness/unverified": 37,
+        "copy/dated": 30,
+        "copy/unverified": 30,
+        "witness/receipt": 42,
+        "clock/receipt": 30,
+        "clock/unverified": 44,
+        "chain/relay": 29,
+        "witness/dated": 32,
+        "blood/receipt": 19,
+        "blood/dated": 15
+      },
+      "time": {
+        "corrected": 154,
+        "bounded": 471
+      },
+      "scene": {
+        "11": 51,
+        "7": 52,
+        "2": 50,
+        "5": 56,
+        "1": 46,
+        "8": 47,
+        "9": 50,
+        "6": 57,
+        "0": 54,
+        "3": 53,
+        "10": 55,
+        "4": 54
+      },
+      "split": {
+        "false": 409,
+        "true": 216
+      },
+      "people": {
+        "12": 625
+      }
+    },
+    "ms": [
+      14.602,
+      20.35,
+      23.607
+    ],
+    "invalid": 6
+  },
+  "M1D4": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 5,
+      "object": 4,
+      "method": 5,
+      "proof": 20,
+      "time": 2,
+      "scene": 12,
+      "split": 2,
+      "people": 1,
+      "actual_time": 19,
+      "key": 625
+    },
+    "pairs": {
+      "who": 35,
+      "victim": 43,
+      "premise": 104,
+      "room": 181,
+      "object": 153,
+      "method": 121,
+      "proof": 30,
+      "time": 414,
+      "scene": 54,
+      "split": 352,
+      "people": 624,
+      "actual_time": 39,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_05": 36,
+        "person_16": 29,
+        "person_17": 31,
+        "person_04": 27,
+        "person_08": 31,
+        "person_11": 34,
+        "person_06": 33,
+        "person_13": 31,
+        "person_03": 38,
+        "person_14": 36,
+        "person_01": 29,
+        "person_15": 35,
+        "person_10": 38,
+        "person_19": 21,
+        "person_12": 31,
+        "person_02": 34,
+        "person_09": 30,
+        "person_07": 35,
+        "person_20": 19,
+        "person_18": 27
+      },
+      "victim": {
+        "Dorothy Ashworth": 42,
+        "Percy Wainwright": 36,
+        "Frank Whitmore": 46,
+        "Leonard Ashby": 39,
+        "Irene Holloway": 29,
+        "Cyril Haddon": 46,
+        "Harold Thornton": 39,
+        "Mabel Fairbrother": 57,
+        "Joan Radcliffe": 34,
+        "Robert Kendall": 42,
+        "Nora Gilchrist": 34,
+        "Stanley Cartwright": 29,
+        "Edith Calloway": 39,
+        "Margaret Ellison": 40,
+        "Vera Lockwood": 39,
+        "Walter Pemberton": 34
+      },
+      "premise": {
+        "drug_register": 111,
+        "patient_property": 120,
+        "handover_gap": 107,
+        "concealed_error": 98,
+        "relief": 97,
+        "linen": 92
+      },
+      "room": {
+        "0/O": 223,
+        "0/X": 209,
+        "0/S": 58,
+        "0/A": 69,
+        "0/T": 66
+      },
+      "object": {
+        "torch": 162,
+        "wrench": 204,
+        "stand": 146,
+        "case": 113
+      },
+      "method": {
+        "copy": 162,
+        "witness": 123,
+        "clock": 129,
+        "blood": 71,
+        "chain": 140
+      },
+      "proof": {
+        "copy/relay": 45,
+        "copy/dated": 47,
+        "witness/unverified": 28,
+        "clock/dated": 35,
+        "copy/receipt": 34,
+        "clock/receipt": 31,
+        "witness/relay": 35,
+        "blood/receipt": 14,
+        "blood/unverified": 22,
+        "chain/relay": 34,
+        "blood/relay": 17,
+        "chain/receipt": 36,
+        "witness/dated": 32,
+        "chain/unverified": 36,
+        "copy/unverified": 36,
+        "clock/unverified": 35,
+        "clock/relay": 28,
+        "blood/dated": 18,
+        "chain/dated": 34,
+        "witness/receipt": 28
+      },
+      "time": {
+        "bounded": 496,
+        "corrected": 129
+      },
+      "scene": {
+        "1": 49,
+        "6": 44,
+        "0": 56,
+        "8": 57,
+        "4": 53,
+        "11": 59,
+        "7": 62,
+        "5": 63,
+        "2": 36,
+        "9": 51,
+        "10": 51,
+        "3": 44
+      },
+      "split": {
+        "false": 432,
+        "true": 193
+      },
+      "people": {
+        "20": 625
+      }
+    },
+    "ms": [
+      21.809,
+      30.429,
+      37.951
+    ],
+    "invalid": 9
+  },
+  "M2D1": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 2,
+      "object": 3,
+      "method": 4,
+      "proof": 16,
+      "time": 2,
+      "scene": 12,
+      "split": 1,
+      "people": 1,
+      "actual_time": 19,
+      "key": 625
+    },
+    "pairs": {
+      "who": 26,
+      "victim": 32,
+      "premise": 99,
+      "room": 323,
+      "object": 201,
+      "method": 180,
+      "proof": 44,
+      "time": 379,
+      "scene": 55,
+      "split": 624,
+      "people": 624,
+      "actual_time": 46,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_20": 37,
+        "person_04": 37,
+        "person_07": 32,
+        "person_12": 30,
+        "person_19": 27,
+        "person_13": 44,
+        "person_16": 32,
+        "person_18": 31,
+        "person_08": 33,
+        "person_11": 36,
+        "person_14": 20,
+        "person_15": 31,
+        "person_17": 37,
+        "person_09": 24,
+        "person_05": 24,
+        "person_10": 30,
+        "person_06": 32,
+        "person_03": 28,
+        "person_01": 32,
+        "person_02": 28
+      },
+      "victim": {
+        "Vera Lockwood": 35,
+        "Harold Thornton": 45,
+        "Mabel Fairbrother": 48,
+        "Margaret Ellison": 47,
+        "Stanley Cartwright": 40,
+        "Joan Radcliffe": 37,
+        "Dorothy Ashworth": 43,
+        "Frank Whitmore": 36,
+        "Walter Pemberton": 41,
+        "Cyril Haddon": 41,
+        "Nora Gilchrist": 32,
+        "Leonard Ashby": 31,
+        "Edith Calloway": 34,
+        "Irene Holloway": 41,
+        "Percy Wainwright": 40,
+        "Robert Kendall": 34
+      },
+      "premise": {
+        "print": 111,
+        "safety_check": 106,
+        "matinee": 105,
+        "film_record": 86,
+        "backstage_blackmail": 117,
+        "last_takings": 100
+      },
+      "room": {
+        "1/O": 308,
+        "1/X": 317
+      },
+      "object": {
+        "stanchion": 239,
+        "canister": 218,
+        "crank": 168
+      },
+      "method": {
+        "chain": 195,
+        "witness": 94,
+        "clock": 182,
+        "blood": 154
+      },
+      "proof": {
+        "chain/dated": 48,
+        "chain/unverified": 50,
+        "witness/relay": 24,
+        "clock/dated": 52,
+        "blood/unverified": 34,
+        "blood/dated": 38,
+        "clock/receipt": 48,
+        "clock/relay": 41,
+        "clock/unverified": 41,
+        "chain/relay": 54,
+        "blood/receipt": 45,
+        "chain/receipt": 43,
+        "witness/receipt": 18,
+        "blood/relay": 37,
+        "witness/dated": 22,
+        "witness/unverified": 30
+      },
+      "time": {
+        "fixed": 443,
+        "corrected": 182
+      },
+      "scene": {
+        "3": 54,
+        "0": 60,
+        "7": 58,
+        "11": 45,
+        "8": 47,
+        "6": 44,
+        "9": 44,
+        "4": 48,
+        "1": 55,
+        "2": 61,
+        "10": 44,
+        "5": 65
+      },
+      "split": {
+        "false": 625
+      },
+      "people": {
+        "6": 625
+      }
+    },
+    "ms": [
+      8.705,
+      11.022,
+      14.833
+    ],
+    "invalid": 0
+  },
+  "M2D2": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 2,
+      "object": 4,
+      "method": 5,
+      "proof": 20,
+      "time": 2,
+      "scene": 12,
+      "split": 1,
+      "people": 1,
+      "actual_time": 19,
+      "key": 625
+    },
+    "pairs": {
+      "who": 35,
+      "victim": 37,
+      "premise": 90,
+      "room": 289,
+      "object": 167,
+      "method": 118,
+      "proof": 30,
+      "time": 415,
+      "scene": 54,
+      "split": 624,
+      "people": 624,
+      "actual_time": 28,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_07": 31,
+        "person_17": 36,
+        "person_13": 31,
+        "person_05": 40,
+        "person_06": 25,
+        "person_04": 31,
+        "person_20": 22,
+        "person_02": 26,
+        "person_10": 29,
+        "person_16": 27,
+        "person_01": 25,
+        "person_03": 25,
+        "person_11": 32,
+        "person_08": 34,
+        "person_14": 30,
+        "person_09": 33,
+        "person_15": 46,
+        "person_12": 45,
+        "person_19": 28,
+        "person_18": 29
+      },
+      "victim": {
+        "Stanley Cartwright": 36,
+        "Dorothy Ashworth": 40,
+        "Robert Kendall": 40,
+        "Nora Gilchrist": 41,
+        "Harold Thornton": 32,
+        "Cyril Haddon": 38,
+        "Walter Pemberton": 39,
+        "Frank Whitmore": 38,
+        "Irene Holloway": 31,
+        "Leonard Ashby": 43,
+        "Joan Radcliffe": 42,
+        "Percy Wainwright": 28,
+        "Vera Lockwood": 47,
+        "Margaret Ellison": 41,
+        "Edith Calloway": 43,
+        "Mabel Fairbrother": 46
+      },
+      "premise": {
+        "matinee": 98,
+        "last_takings": 110,
+        "safety_check": 119,
+        "print": 91,
+        "film_record": 111,
+        "backstage_blackmail": 96
+      },
+      "room": {
+        "1/X": 329,
+        "1/O": 296
+      },
+      "object": {
+        "canister": 142,
+        "torch": 163,
+        "crank": 150,
+        "stanchion": 170
+      },
+      "method": {
+        "clock": 137,
+        "copy": 163,
+        "chain": 139,
+        "witness": 75,
+        "blood": 111
+      },
+      "proof": {
+        "clock/unverified": 26,
+        "copy/unverified": 35,
+        "clock/dated": 34,
+        "chain/receipt": 38,
+        "witness/relay": 20,
+        "blood/unverified": 28,
+        "chain/dated": 38,
+        "blood/dated": 35,
+        "copy/relay": 43,
+        "witness/unverified": 22,
+        "clock/relay": 31,
+        "chain/relay": 28,
+        "blood/relay": 20,
+        "clock/receipt": 46,
+        "chain/unverified": 35,
+        "copy/dated": 40,
+        "blood/receipt": 28,
+        "copy/receipt": 45,
+        "witness/dated": 16,
+        "witness/receipt": 17
+      },
+      "time": {
+        "corrected": 137,
+        "fixed": 488
+      },
+      "scene": {
+        "2": 48,
+        "1": 54,
+        "5": 62,
+        "9": 71,
+        "7": 56,
+        "3": 47,
+        "11": 51,
+        "10": 54,
+        "0": 36,
+        "4": 51,
+        "8": 49,
+        "6": 46
+      },
+      "split": {
+        "false": 625
+      },
+      "people": {
+        "8": 625
+      }
+    },
+    "ms": [
+      9.998,
+      13.041,
+      16.27
+    ],
+    "invalid": 0
+  },
+  "M2D3": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 5,
+      "object": 4,
+      "method": 5,
+      "proof": 20,
+      "time": 2,
+      "scene": 12,
+      "split": 2,
+      "people": 1,
+      "actual_time": 19,
+      "key": 625
+    },
+    "pairs": {
+      "who": 24,
+      "victim": 47,
+      "premise": 92,
+      "room": 176,
+      "object": 146,
+      "method": 119,
+      "proof": 40,
+      "time": 390,
+      "scene": 55,
+      "split": 352,
+      "people": 624,
+      "actual_time": 40,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_07": 36,
+        "person_19": 28,
+        "person_09": 31,
+        "person_02": 33,
+        "person_13": 36,
+        "person_03": 30,
+        "person_04": 33,
+        "person_10": 30,
+        "person_12": 33,
+        "person_16": 29,
+        "person_14": 24,
+        "person_06": 25,
+        "person_08": 30,
+        "person_17": 45,
+        "person_20": 32,
+        "person_18": 32,
+        "person_05": 28,
+        "person_01": 29,
+        "person_15": 31,
+        "person_11": 30
+      },
+      "victim": {
+        "Joan Radcliffe": 44,
+        "Stanley Cartwright": 48,
+        "Cyril Haddon": 50,
+        "Irene Holloway": 35,
+        "Walter Pemberton": 33,
+        "Percy Wainwright": 49,
+        "Nora Gilchrist": 40,
+        "Leonard Ashby": 31,
+        "Mabel Fairbrother": 43,
+        "Dorothy Ashworth": 27,
+        "Frank Whitmore": 48,
+        "Edith Calloway": 34,
+        "Margaret Ellison": 36,
+        "Vera Lockwood": 31,
+        "Robert Kendall": 38,
+        "Harold Thornton": 38
+      },
+      "premise": {
+        "film_record": 108,
+        "safety_check": 97,
+        "matinee": 107,
+        "print": 94,
+        "last_takings": 118,
+        "backstage_blackmail": 101
+      },
+      "room": {
+        "1/X": 213,
+        "1/S": 58,
+        "1/A": 70,
+        "1/T": 73,
+        "1/O": 211
+      },
+      "object": {
+        "torch": 137,
+        "crank": 160,
+        "canister": 168,
+        "stanchion": 160
+      },
+      "method": {
+        "copy": 137,
+        "blood": 138,
+        "witness": 72,
+        "clock": 148,
+        "chain": 130
+      },
+      "proof": {
+        "copy/unverified": 38,
+        "copy/receipt": 29,
+        "blood/receipt": 29,
+        "witness/receipt": 22,
+        "blood/relay": 32,
+        "clock/unverified": 36,
+        "copy/dated": 42,
+        "clock/receipt": 43,
+        "chain/relay": 34,
+        "witness/dated": 14,
+        "clock/relay": 36,
+        "copy/relay": 28,
+        "blood/unverified": 42,
+        "blood/dated": 35,
+        "chain/dated": 29,
+        "chain/unverified": 34,
+        "clock/dated": 33,
+        "witness/unverified": 24,
+        "chain/receipt": 33,
+        "witness/relay": 12
+      },
+      "time": {
+        "bounded": 477,
+        "corrected": 148
+      },
+      "scene": {
+        "5": 56,
+        "6": 54,
+        "3": 40,
+        "0": 57,
+        "4": 49,
+        "10": 48,
+        "8": 50,
+        "7": 56,
+        "11": 43,
+        "2": 58,
+        "1": 51,
+        "9": 63
+      },
+      "split": {
+        "false": 424,
+        "true": 201
+      },
+      "people": {
+        "12": 625
+      }
+    },
+    "ms": [
+      14.605,
+      20.652,
+      30.895
+    ],
+    "invalid": 7
+  },
+  "M2D4": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 5,
+      "object": 4,
+      "method": 5,
+      "proof": 20,
+      "time": 2,
+      "scene": 12,
+      "split": 2,
+      "people": 1,
+      "actual_time": 19,
+      "key": 625
+    },
+    "pairs": {
+      "who": 32,
+      "victim": 32,
+      "premise": 96,
+      "room": 169,
+      "object": 167,
+      "method": 135,
+      "proof": 32,
+      "time": 396,
+      "scene": 46,
+      "split": 360,
+      "people": 624,
+      "actual_time": 33,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_10": 29,
+        "person_07": 35,
+        "person_20": 22,
+        "person_04": 36,
+        "person_13": 26,
+        "person_17": 34,
+        "person_01": 32,
+        "person_11": 29,
+        "person_02": 34,
+        "person_09": 25,
+        "person_19": 39,
+        "person_14": 33,
+        "person_15": 29,
+        "person_16": 30,
+        "person_12": 32,
+        "person_06": 27,
+        "person_18": 30,
+        "person_08": 35,
+        "person_05": 34,
+        "person_03": 34
+      },
+      "victim": {
+        "Vera Lockwood": 41,
+        "Nora Gilchrist": 34,
+        "Frank Whitmore": 50,
+        "Margaret Ellison": 48,
+        "Walter Pemberton": 34,
+        "Dorothy Ashworth": 34,
+        "Harold Thornton": 45,
+        "Stanley Cartwright": 38,
+        "Percy Wainwright": 36,
+        "Cyril Haddon": 43,
+        "Joan Radcliffe": 40,
+        "Robert Kendall": 29,
+        "Leonard Ashby": 35,
+        "Mabel Fairbrother": 46,
+        "Irene Holloway": 37,
+        "Edith Calloway": 35
+      },
+      "premise": {
+        "film_record": 114,
+        "print": 112,
+        "last_takings": 96,
+        "safety_check": 101,
+        "matinee": 97,
+        "backstage_blackmail": 105
+      },
+      "room": {
+        "1/X": 231,
+        "1/A": 58,
+        "1/T": 74,
+        "1/O": 189,
+        "1/S": 73
+      },
+      "object": {
+        "torch": 163,
+        "canister": 166,
+        "stanchion": 156,
+        "crank": 140
+      },
+      "method": {
+        "copy": 163,
+        "witness": 71,
+        "clock": 150,
+        "chain": 121,
+        "blood": 120
+      },
+      "proof": {
+        "copy/dated": 40,
+        "copy/relay": 53,
+        "witness/unverified": 20,
+        "clock/unverified": 36,
+        "clock/dated": 35,
+        "chain/dated": 35,
+        "blood/relay": 29,
+        "clock/receipt": 45,
+        "witness/receipt": 11,
+        "blood/unverified": 29,
+        "witness/dated": 22,
+        "copy/receipt": 37,
+        "chain/receipt": 28,
+        "witness/relay": 18,
+        "blood/dated": 36,
+        "clock/relay": 34,
+        "chain/unverified": 33,
+        "copy/unverified": 33,
+        "chain/relay": 25,
+        "blood/receipt": 26
+      },
+      "time": {
+        "bounded": 475,
+        "corrected": 150
+      },
+      "scene": {
+        "1": 53,
+        "11": 53,
+        "8": 58,
+        "5": 46,
+        "7": 60,
+        "0": 44,
+        "2": 60,
+        "3": 52,
+        "9": 45,
+        "6": 53,
+        "4": 56,
+        "10": 45
+      },
+      "split": {
+        "false": 420,
+        "true": 205
+      },
+      "people": {
+        "20": 625
+      }
+    },
+    "ms": [
+      22.137,
+      30.749,
+      40.196
+    ],
+    "invalid": 6
+  },
+  "M3D1": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 2,
+      "object": 3,
+      "method": 4,
+      "proof": 16,
+      "time": 2,
+      "scene": 12,
+      "split": 1,
+      "people": 1,
+      "actual_time": 19,
+      "key": 625
+    },
+    "pairs": {
+      "who": 34,
+      "victim": 37,
+      "premise": 109,
+      "room": 311,
+      "object": 197,
+      "method": 169,
+      "proof": 45,
+      "time": 450,
+      "scene": 56,
+      "split": 624,
+      "people": 624,
+      "actual_time": 33,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_17": 38,
+        "person_14": 43,
+        "person_04": 28,
+        "person_07": 31,
+        "person_08": 34,
+        "person_10": 25,
+        "person_19": 29,
+        "person_05": 33,
+        "person_13": 26,
+        "person_06": 29,
+        "person_20": 42,
+        "person_01": 42,
+        "person_18": 23,
+        "person_11": 30,
+        "person_16": 32,
+        "person_02": 29,
+        "person_15": 30,
+        "person_12": 35,
+        "person_03": 29,
+        "person_09": 17
+      },
+      "victim": {
+        "Harold Thornton": 37,
+        "Cyril Haddon": 45,
+        "Leonard Ashby": 33,
+        "Edith Calloway": 41,
+        "Irene Holloway": 43,
+        "Walter Pemberton": 42,
+        "Frank Whitmore": 53,
+        "Joan Radcliffe": 35,
+        "Vera Lockwood": 46,
+        "Dorothy Ashworth": 40,
+        "Mabel Fairbrother": 40,
+        "Stanley Cartwright": 32,
+        "Robert Kendall": 35,
+        "Percy Wainwright": 32,
+        "Nora Gilchrist": 32,
+        "Margaret Ellison": 39
+      },
+      "premise": {
+        "swapped_labels": 99,
+        "mileage": 100,
+        "sack": 105,
+        "weighbill": 107,
+        "ramp_handover": 100,
+        "diverted_parcel": 114
+      },
+      "room": {
+        "2/X": 317,
+        "2/O": 308
+      },
+      "object": {
+        "hook": 208,
+        "wrench": 197,
+        "weight": 220
+      },
+      "method": {
+        "chain": 262,
+        "blood": 89,
+        "witness": 165,
+        "clock": 109
+      },
+      "proof": {
+        "chain/relay": 66,
+        "blood/dated": 23,
+        "blood/unverified": 18,
+        "witness/relay": 38,
+        "clock/relay": 24,
+        "clock/receipt": 28,
+        "blood/relay": 25,
+        "clock/dated": 30,
+        "clock/unverified": 27,
+        "chain/receipt": 61,
+        "chain/dated": 68,
+        "witness/dated": 38,
+        "witness/receipt": 46,
+        "chain/unverified": 67,
+        "witness/unverified": 43,
+        "blood/receipt": 23
+      },
+      "time": {
+        "fixed": 516,
+        "corrected": 109
+      },
+      "scene": {
+        "3": 67,
+        "1": 55,
+        "4": 56,
+        "6": 41,
+        "7": 52,
+        "11": 41,
+        "0": 47,
+        "9": 61,
+        "10": 50,
+        "5": 56,
+        "2": 57,
+        "8": 42
+      },
+      "split": {
+        "false": 625
+      },
+      "people": {
+        "6": 625
+      }
+    },
+    "ms": [
+      8.889,
+      11.282,
+      12.269
+    ],
+    "invalid": 0
+  },
+  "M3D2": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 2,
+      "object": 4,
+      "method": 5,
+      "proof": 20,
+      "time": 2,
+      "scene": 12,
+      "split": 1,
+      "people": 1,
+      "actual_time": 19,
+      "key": 625
+    },
+    "pairs": {
+      "who": 31,
+      "victim": 39,
+      "premise": 110,
+      "room": 305,
+      "object": 158,
+      "method": 136,
+      "proof": 32,
+      "time": 508,
+      "scene": 51,
+      "split": 624,
+      "people": 624,
+      "actual_time": 39,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_04": 26,
+        "person_15": 40,
+        "person_13": 35,
+        "person_05": 27,
+        "person_07": 41,
+        "person_03": 27,
+        "person_08": 36,
+        "person_19": 32,
+        "person_16": 32,
+        "person_14": 35,
+        "person_01": 38,
+        "person_20": 24,
+        "person_12": 35,
+        "person_11": 30,
+        "person_17": 31,
+        "person_09": 25,
+        "person_02": 25,
+        "person_06": 31,
+        "person_18": 32,
+        "person_10": 23
+      },
+      "victim": {
+        "Stanley Cartwright": 50,
+        "Mabel Fairbrother": 54,
+        "Percy Wainwright": 33,
+        "Leonard Ashby": 30,
+        "Frank Whitmore": 34,
+        "Margaret Ellison": 40,
+        "Vera Lockwood": 33,
+        "Nora Gilchrist": 47,
+        "Harold Thornton": 38,
+        "Irene Holloway": 33,
+        "Cyril Haddon": 39,
+        "Walter Pemberton": 40,
+        "Robert Kendall": 31,
+        "Dorothy Ashworth": 42,
+        "Edith Calloway": 41,
+        "Joan Radcliffe": 40
+      },
+      "premise": {
+        "swapped_labels": 106,
+        "sack": 98,
+        "ramp_handover": 111,
+        "diverted_parcel": 122,
+        "mileage": 97,
+        "weighbill": 91
+      },
+      "room": {
+        "2/O": 305,
+        "2/X": 320
+      },
+      "object": {
+        "torch": 228,
+        "weight": 129,
+        "wrench": 126,
+        "hook": 142
+      },
+      "method": {
+        "copy": 228,
+        "clock": 63,
+        "witness": 145,
+        "chain": 121,
+        "blood": 68
+      },
+      "proof": {
+        "copy/unverified": 61,
+        "clock/dated": 13,
+        "witness/receipt": 27,
+        "copy/dated": 56,
+        "chain/unverified": 33,
+        "chain/relay": 35,
+        "copy/relay": 61,
+        "copy/receipt": 50,
+        "chain/receipt": 25,
+        "witness/relay": 35,
+        "chain/dated": 28,
+        "clock/relay": 19,
+        "witness/unverified": 42,
+        "clock/receipt": 11,
+        "clock/unverified": 20,
+        "witness/dated": 41,
+        "blood/unverified": 15,
+        "blood/dated": 16,
+        "blood/relay": 21,
+        "blood/receipt": 16
+      },
+      "time": {
+        "fixed": 562,
+        "corrected": 63
+      },
+      "scene": {
+        "7": 39,
+        "2": 51,
+        "11": 68,
+        "0": 50,
+        "4": 60,
+        "8": 49,
+        "3": 43,
+        "9": 63,
+        "6": 53,
+        "1": 58,
+        "10": 55,
+        "5": 36
+      },
+      "split": {
+        "false": 625
+      },
+      "people": {
+        "8": 625
+      }
+    },
+    "ms": [
+      9.88,
+      13.245,
+      16.283
+    ],
+    "invalid": 0
+  },
+  "M3D3": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 5,
+      "object": 4,
+      "method": 5,
+      "proof": 20,
+      "time": 2,
+      "scene": 12,
+      "split": 2,
+      "people": 1,
+      "actual_time": 19,
+      "key": 625
+    },
+    "pairs": {
+      "who": 27,
+      "victim": 43,
+      "premise": 83,
+      "room": 180,
+      "object": 152,
+      "method": 132,
+      "proof": 37,
+      "time": 479,
+      "scene": 57,
+      "split": 360,
+      "people": 624,
+      "actual_time": 23,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_08": 29,
+        "person_17": 23,
+        "person_05": 35,
+        "person_15": 43,
+        "person_06": 33,
+        "person_19": 34,
+        "person_10": 28,
+        "person_01": 22,
+        "person_11": 30,
+        "person_02": 33,
+        "person_13": 26,
+        "person_20": 34,
+        "person_04": 37,
+        "person_03": 38,
+        "person_16": 37,
+        "person_07": 34,
+        "person_14": 35,
+        "person_12": 23,
+        "person_18": 26,
+        "person_09": 25
+      },
+      "victim": {
+        "Cyril Haddon": 36,
+        "Leonard Ashby": 39,
+        "Harold Thornton": 35,
+        "Nora Gilchrist": 46,
+        "Percy Wainwright": 52,
+        "Irene Holloway": 33,
+        "Margaret Ellison": 43,
+        "Joan Radcliffe": 30,
+        "Edith Calloway": 33,
+        "Robert Kendall": 39,
+        "Walter Pemberton": 35,
+        "Stanley Cartwright": 35,
+        "Mabel Fairbrother": 48,
+        "Vera Lockwood": 43,
+        "Dorothy Ashworth": 41,
+        "Frank Whitmore": 37
+      },
+      "premise": {
+        "weighbill": 105,
+        "mileage": 114,
+        "sack": 104,
+        "diverted_parcel": 100,
+        "ramp_handover": 109,
+        "swapped_labels": 93
+      },
+      "room": {
+        "2/O": 226,
+        "2/X": 208,
+        "2/T": 66,
+        "2/S": 62,
+        "2/A": 63
+      },
+      "object": {
+        "torch": 203,
+        "weight": 126,
+        "wrench": 146,
+        "hook": 150
+      },
+      "method": {
+        "copy": 203,
+        "chain": 130,
+        "clock": 82,
+        "blood": 69,
+        "witness": 141
+      },
+      "proof": {
+        "copy/relay": 46,
+        "chain/receipt": 35,
+        "clock/relay": 21,
+        "blood/receipt": 11,
+        "witness/relay": 38,
+        "chain/dated": 29,
+        "chain/relay": 34,
+        "blood/dated": 18,
+        "witness/dated": 34,
+        "blood/relay": 13,
+        "copy/dated": 57,
+        "copy/unverified": 57,
+        "witness/unverified": 31,
+        "witness/receipt": 38,
+        "clock/dated": 18,
+        "copy/receipt": 43,
+        "clock/unverified": 19,
+        "chain/unverified": 32,
+        "clock/receipt": 24,
+        "blood/unverified": 27
+      },
+      "time": {
+        "bounded": 543,
+        "corrected": 82
+      },
+      "scene": {
+        "11": 50,
+        "8": 47,
+        "7": 73,
+        "1": 47,
+        "5": 48,
+        "9": 50,
+        "0": 55,
+        "4": 64,
+        "3": 47,
+        "10": 53,
+        "6": 50,
+        "2": 41
+      },
+      "split": {
+        "false": 434,
+        "true": 191
+      },
+      "people": {
+        "12": 625
+      }
+    },
+    "ms": [
+      14.466,
+      19.934,
+      24.575
+    ],
+    "invalid": 4
+  },
+  "M3D4": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 5,
+      "object": 4,
+      "method": 5,
+      "proof": 20,
+      "time": 2,
+      "scene": 12,
+      "split": 2,
+      "people": 1,
+      "actual_time": 19,
+      "key": 625
+    },
+    "pairs": {
+      "who": 30,
+      "victim": 37,
+      "premise": 90,
+      "room": 157,
+      "object": 170,
+      "method": 145,
+      "proof": 45,
+      "time": 506,
+      "scene": 56,
+      "split": 351,
+      "people": 624,
+      "actual_time": 25,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_02": 35,
+        "person_08": 28,
+        "person_07": 34,
+        "person_13": 35,
+        "person_06": 34,
+        "person_14": 34,
+        "person_10": 29,
+        "person_19": 32,
+        "person_05": 29,
+        "person_15": 39,
+        "person_04": 28,
+        "person_18": 32,
+        "person_03": 23,
+        "person_11": 34,
+        "person_12": 36,
+        "person_20": 31,
+        "person_01": 28,
+        "person_17": 33,
+        "person_16": 22,
+        "person_09": 29
+      },
+      "victim": {
+        "Joan Radcliffe": 46,
+        "Stanley Cartwright": 39,
+        "Cyril Haddon": 49,
+        "Walter Pemberton": 43,
+        "Robert Kendall": 41,
+        "Dorothy Ashworth": 36,
+        "Nora Gilchrist": 41,
+        "Mabel Fairbrother": 40,
+        "Vera Lockwood": 33,
+        "Leonard Ashby": 34,
+        "Harold Thornton": 40,
+        "Frank Whitmore": 38,
+        "Edith Calloway": 38,
+        "Margaret Ellison": 41,
+        "Percy Wainwright": 35,
+        "Irene Holloway": 31
+      },
+      "premise": {
+        "sack": 95,
+        "mileage": 104,
+        "weighbill": 102,
+        "swapped_labels": 102,
+        "diverted_parcel": 103,
+        "ramp_handover": 119
+      },
+      "room": {
+        "2/S": 62,
+        "2/O": 222,
+        "2/X": 215,
+        "2/A": 64,
+        "2/T": 62
+      },
+      "object": {
+        "wrench": 122,
+        "hook": 135,
+        "torch": 209,
+        "weight": 159
+      },
+      "method": {
+        "chain": 130,
+        "clock": 67,
+        "copy": 209,
+        "witness": 153,
+        "blood": 66
+      },
+      "proof": {
+        "chain/receipt": 36,
+        "clock/unverified": 19,
+        "copy/relay": 44,
+        "witness/dated": 50,
+        "copy/receipt": 59,
+        "blood/unverified": 15,
+        "witness/receipt": 41,
+        "copy/unverified": 50,
+        "clock/receipt": 19,
+        "chain/unverified": 33,
+        "chain/dated": 32,
+        "chain/relay": 29,
+        "blood/relay": 16,
+        "copy/dated": 56,
+        "witness/relay": 39,
+        "blood/dated": 17,
+        "witness/unverified": 23,
+        "clock/dated": 14,
+        "blood/receipt": 18,
+        "clock/relay": 15
+      },
+      "time": {
+        "bounded": 558,
+        "corrected": 67
+      },
+      "scene": {
+        "3": 52,
+        "10": 49,
+        "2": 51,
+        "6": 51,
+        "0": 43,
+        "11": 49,
+        "1": 58,
+        "7": 47,
+        "4": 68,
+        "5": 48,
+        "9": 63,
+        "8": 46
+      },
+      "split": {
+        "true": 188,
+        "false": 437
+      },
+      "people": {
+        "20": 625
+      }
+    },
+    "ms": [
+      21.216,
+      30.02,
+      42.035
+    ],
+    "invalid": 12
+  },
+  "M4D1": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 2,
+      "object": 3,
+      "method": 4,
+      "proof": 16,
+      "time": 2,
+      "scene": 12,
+      "split": 1,
+      "people": 1,
+      "actual_time": 19,
+      "key": 625
+    },
+    "pairs": {
+      "who": 34,
+      "victim": 42,
+      "premise": 91,
+      "room": 320,
+      "object": 234,
+      "method": 178,
+      "proof": 28,
+      "time": 354,
+      "scene": 51,
+      "split": 624,
+      "people": 624,
+      "actual_time": 40,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_15": 34,
+        "person_08": 32,
+        "person_11": 29,
+        "person_18": 30,
+        "person_09": 29,
+        "person_03": 30,
+        "person_07": 29,
+        "person_19": 23,
+        "person_04": 20,
+        "person_12": 34,
+        "person_20": 36,
+        "person_13": 32,
+        "person_02": 34,
+        "person_16": 31,
+        "person_01": 29,
+        "person_06": 35,
+        "person_10": 35,
+        "person_05": 37,
+        "person_17": 33,
+        "person_14": 33
+      },
+      "victim": {
+        "Cyril Haddon": 35,
+        "Dorothy Ashworth": 44,
+        "Irene Holloway": 46,
+        "Mabel Fairbrother": 44,
+        "Percy Wainwright": 44,
+        "Walter Pemberton": 39,
+        "Nora Gilchrist": 33,
+        "Frank Whitmore": 22,
+        "Leonard Ashby": 37,
+        "Stanley Cartwright": 51,
+        "Edith Calloway": 36,
+        "Joan Radcliffe": 39,
+        "Vera Lockwood": 41,
+        "Margaret Ellison": 41,
+        "Robert Kendall": 42,
+        "Harold Thornton": 31
+      },
+      "premise": {
+        "collection": 103,
+        "bequest": 99,
+        "organ": 99,
+        "parish_register": 126,
+        "hymns": 97,
+        "repair_cover": 101
+      },
+      "room": {
+        "3/X": 312,
+        "3/O": 313
+      },
+      "object": {
+        "bar": 204,
+        "hammer": 208,
+        "candlestick": 213
+      },
+      "method": {
+        "blood": 104,
+        "witness": 198,
+        "clock": 220,
+        "chain": 103
+      },
+      "proof": {
+        "blood/relay": 25,
+        "witness/unverified": 55,
+        "witness/relay": 36,
+        "clock/relay": 56,
+        "witness/receipt": 65,
+        "chain/receipt": 25,
+        "clock/dated": 56,
+        "clock/receipt": 60,
+        "blood/dated": 27,
+        "blood/receipt": 28,
+        "witness/dated": 42,
+        "chain/unverified": 26,
+        "chain/dated": 25,
+        "blood/unverified": 24,
+        "chain/relay": 27,
+        "clock/unverified": 48
+      },
+      "time": {
+        "fixed": 405,
+        "corrected": 220
+      },
+      "scene": {
+        "3": 65,
+        "6": 56,
+        "9": 61,
+        "4": 53,
+        "11": 43,
+        "5": 52,
+        "8": 53,
+        "2": 47,
+        "0": 52,
+        "7": 58,
+        "10": 45,
+        "1": 40
+      },
+      "split": {
+        "false": 625
+      },
+      "people": {
+        "6": 625
+      }
+    },
+    "ms": [
+      8.403,
+      10.565,
+      11.905
+    ],
+    "invalid": 0
+  },
+  "M4D2": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 2,
+      "object": 4,
+      "method": 5,
+      "proof": 20,
+      "time": 2,
+      "scene": 12,
+      "split": 1,
+      "people": 1,
+      "actual_time": 19,
+      "key": 625
+    },
+    "pairs": {
+      "who": 32,
+      "victim": 37,
+      "premise": 104,
+      "room": 297,
+      "object": 147,
+      "method": 128,
+      "proof": 26,
+      "time": 411,
+      "scene": 55,
+      "split": 624,
+      "people": 624,
+      "actual_time": 26,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_16": 34,
+        "person_15": 32,
+        "person_12": 24,
+        "person_04": 43,
+        "person_17": 34,
+        "person_05": 23,
+        "person_19": 32,
+        "person_06": 32,
+        "person_14": 31,
+        "person_20": 28,
+        "person_07": 30,
+        "person_09": 38,
+        "person_08": 26,
+        "person_02": 35,
+        "person_11": 29,
+        "person_10": 34,
+        "person_01": 28,
+        "person_03": 29,
+        "person_18": 24,
+        "person_13": 39
+      },
+      "victim": {
+        "Edith Calloway": 42,
+        "Walter Pemberton": 35,
+        "Stanley Cartwright": 29,
+        "Joan Radcliffe": 45,
+        "Irene Holloway": 37,
+        "Mabel Fairbrother": 47,
+        "Dorothy Ashworth": 47,
+        "Margaret Ellison": 35,
+        "Nora Gilchrist": 40,
+        "Robert Kendall": 36,
+        "Percy Wainwright": 42,
+        "Frank Whitmore": 35,
+        "Harold Thornton": 41,
+        "Leonard Ashby": 34,
+        "Cyril Haddon": 43,
+        "Vera Lockwood": 37
+      },
+      "premise": {
+        "hymns": 118,
+        "bequest": 100,
+        "repair_cover": 94,
+        "parish_register": 116,
+        "collection": 104,
+        "organ": 93
+      },
+      "room": {
+        "3/X": 310,
+        "3/O": 315
+      },
+      "object": {
+        "hammer": 181,
+        "torch": 141,
+        "candlestick": 157,
+        "bar": 146
+      },
+      "method": {
+        "blood": 120,
+        "copy": 141,
+        "chain": 101,
+        "clock": 133,
+        "witness": 130
+      },
+      "proof": {
+        "blood/receipt": 26,
+        "copy/relay": 31,
+        "chain/dated": 29,
+        "copy/receipt": 41,
+        "blood/relay": 35,
+        "copy/dated": 40,
+        "clock/relay": 34,
+        "clock/receipt": 38,
+        "blood/dated": 28,
+        "clock/dated": 29,
+        "witness/unverified": 22,
+        "witness/dated": 46,
+        "copy/unverified": 29,
+        "witness/relay": 36,
+        "witness/receipt": 26,
+        "clock/unverified": 32,
+        "chain/unverified": 23,
+        "chain/relay": 25,
+        "chain/receipt": 24,
+        "blood/unverified": 31
+      },
+      "time": {
+        "fixed": 492,
+        "corrected": 133
+      },
+      "scene": {
+        "4": 61,
+        "11": 51,
+        "0": 51,
+        "3": 52,
+        "7": 56,
+        "8": 40,
+        "1": 58,
+        "5": 57,
+        "6": 46,
+        "9": 56,
+        "2": 46,
+        "10": 51
+      },
+      "split": {
+        "false": 625
+      },
+      "people": {
+        "8": 625
+      }
+    },
+    "ms": [
+      9.975,
+      12.776,
+      15.691
+    ],
+    "invalid": 0
+  },
+  "M4D3": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 5,
+      "object": 4,
+      "method": 5,
+      "proof": 20,
+      "time": 2,
+      "scene": 12,
+      "split": 2,
+      "people": 1,
+      "actual_time": 19,
+      "key": 625
+    },
+    "pairs": {
+      "who": 35,
+      "victim": 46,
+      "premise": 103,
+      "room": 163,
+      "object": 166,
+      "method": 118,
+      "proof": 27,
+      "time": 447,
+      "scene": 65,
+      "split": 360,
+      "people": 624,
+      "actual_time": 28,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_02": 36,
+        "person_18": 26,
+        "person_12": 35,
+        "person_19": 34,
+        "person_14": 41,
+        "person_03": 29,
+        "person_16": 33,
+        "person_04": 28,
+        "person_13": 35,
+        "person_05": 24,
+        "person_11": 32,
+        "person_08": 29,
+        "person_20": 35,
+        "person_09": 39,
+        "person_15": 25,
+        "person_06": 32,
+        "person_17": 17,
+        "person_07": 39,
+        "person_10": 31,
+        "person_01": 25
+      },
+      "victim": {
+        "Cyril Haddon": 36,
+        "Harold Thornton": 48,
+        "Frank Whitmore": 48,
+        "Edith Calloway": 36,
+        "Stanley Cartwright": 28,
+        "Vera Lockwood": 31,
+        "Mabel Fairbrother": 48,
+        "Walter Pemberton": 47,
+        "Nora Gilchrist": 39,
+        "Robert Kendall": 37,
+        "Dorothy Ashworth": 40,
+        "Joan Radcliffe": 38,
+        "Irene Holloway": 37,
+        "Margaret Ellison": 42,
+        "Leonard Ashby": 35,
+        "Percy Wainwright": 35
+      },
+      "premise": {
+        "repair_cover": 97,
+        "collection": 111,
+        "hymns": 102,
+        "organ": 102,
+        "parish_register": 97,
+        "bequest": 116
+      },
+      "room": {
+        "3/X": 199,
+        "3/O": 225,
+        "3/S": 66,
+        "3/T": 59,
+        "3/A": 76
+      },
+      "object": {
+        "hammer": 170,
+        "candlestick": 140,
+        "bar": 163,
+        "torch": 152
+      },
+      "method": {
+        "chain": 100,
+        "blood": 118,
+        "witness": 147,
+        "clock": 108,
+        "copy": 152
+      },
+      "proof": {
+        "chain/relay": 16,
+        "chain/receipt": 28,
+        "blood/receipt": 35,
+        "witness/receipt": 37,
+        "clock/unverified": 29,
+        "copy/unverified": 32,
+        "copy/receipt": 35,
+        "chain/unverified": 22,
+        "witness/unverified": 36,
+        "witness/dated": 36,
+        "blood/unverified": 19,
+        "copy/dated": 39,
+        "clock/receipt": 36,
+        "chain/dated": 34,
+        "clock/relay": 22,
+        "blood/relay": 36,
+        "copy/relay": 46,
+        "witness/relay": 38,
+        "blood/dated": 28,
+        "clock/dated": 21
+      },
+      "time": {
+        "bounded": 517,
+        "corrected": 108
+      },
+      "scene": {
+        "7": 49,
+        "0": 36,
+        "8": 52,
+        "4": 49,
+        "3": 51,
+        "9": 50,
+        "6": 47,
+        "5": 66,
+        "11": 67,
+        "2": 43,
+        "1": 58,
+        "10": 57
+      },
+      "split": {
+        "false": 424,
+        "true": 201
+      },
+      "people": {
+        "12": 625
+      }
+    },
+    "ms": [
+      14.587,
+      19.391,
+      22.961
+    ],
+    "invalid": 2
+  },
+  "M4D4": {
+    "n": 625,
+    "distinct": {
+      "who": 20,
+      "victim": 16,
+      "premise": 6,
+      "room": 5,
+      "object": 4,
+      "method": 5,
+      "proof": 20,
+      "time": 2,
+      "scene": 12,
+      "split": 2,
+      "people": 1,
+      "actual_time": 19,
+      "key": 625
+    },
+    "pairs": {
+      "who": 32,
+      "victim": 28,
+      "premise": 105,
+      "room": 161,
+      "object": 176,
+      "method": 144,
+      "proof": 39,
+      "time": 394,
+      "scene": 67,
+      "split": 347,
+      "people": 624,
+      "actual_time": 34,
+      "key": 0
+    },
+    "counts": {
+      "who": {
+        "person_05": 32,
+        "person_20": 32,
+        "person_09": 35,
+        "person_16": 30,
+        "person_06": 30,
+        "person_02": 30,
+        "person_04": 34,
+        "person_10": 34,
+        "person_14": 32,
+        "person_07": 31,
+        "person_12": 37,
+        "person_01": 34,
+        "person_15": 37,
+        "person_18": 25,
+        "person_17": 31,
+        "person_08": 34,
+        "person_19": 33,
+        "person_11": 22,
+        "person_13": 29,
+        "person_03": 23
+      },
+      "victim": {
+        "Edith Calloway": 38,
+        "Percy Wainwright": 47,
+        "Dorothy Ashworth": 43,
+        "Joan Radcliffe": 29,
+        "Stanley Cartwright": 41,
+        "Walter Pemberton": 45,
+        "Cyril Haddon": 37,
+        "Frank Whitmore": 45,
+        "Irene Holloway": 37,
+        "Harold Thornton": 40,
+        "Margaret Ellison": 37,
+        "Vera Lockwood": 41,
+        "Leonard Ashby": 46,
+        "Robert Kendall": 38,
+        "Nora Gilchrist": 31,
+        "Mabel Fairbrother": 30
+      },
+      "premise": {
+        "collection": 98,
+        "repair_cover": 114,
+        "hymns": 108,
+        "parish_register": 97,
+        "organ": 104,
+        "bequest": 104
+      },
+      "room": {
+        "3/O": 205,
+        "3/T": 84,
+        "3/X": 205,
+        "3/S": 58,
+        "3/A": 73
+      },
+      "object": {
+        "bar": 163,
+        "torch": 144,
+        "hammer": 167,
+        "candlestick": 151
+      },
+      "method": {
+        "witness": 125,
+        "chain": 107,
+        "copy": 144,
+        "clock": 146,
+        "blood": 103
+      },
+      "proof": {
+        "witness/dated": 35,
+        "chain/dated": 31,
+        "copy/receipt": 40,
+        "copy/unverified": 37,
+        "witness/relay": 39,
+        "clock/relay": 43,
+        "blood/unverified": 30,
+        "clock/receipt": 36,
+        "copy/dated": 26,
+        "clock/unverified": 33,
+        "chain/unverified": 23,
+        "blood/dated": 25,
+        "witness/receipt": 26,
+        "chain/relay": 32,
+        "witness/unverified": 25,
+        "blood/receipt": 26,
+        "clock/dated": 34,
+        "blood/relay": 22,
+        "chain/receipt": 21,
+        "copy/relay": 41
+      },
+      "time": {
+        "bounded": 479,
+        "corrected": 146
+      },
+      "scene": {
+        "2": 50,
+        "4": 58,
+        "11": 58,
+        "1": 43,
+        "0": 49,
+        "8": 60,
+        "5": 57,
+        "6": 55,
+        "7": 51,
+        "9": 56,
+        "3": 40,
+        "10": 48
+      },
+      "split": {
+        "false": 410,
+        "true": 215
+      },
+      "people": {
+        "20": 625
+      }
+    },
+    "ms": [
+      22.291,
+      30.212,
+      39.499
+    ],
+    "invalid": 4
+  }
+}

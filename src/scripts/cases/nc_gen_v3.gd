@@ -230,8 +230,10 @@ static func history_entry(c: Dictionary) -> Dictionary:
 
 
 # ------------------------------------------------------------ build
-static func build_case(map: int, diff: int, seed_v: int, attempt: int) -> Dictionary:
+static func build_case(map: int, diff: int, seed_v: int, attempt: int, edition: Dictionary = {}) -> Dictionary:
+	var revised := not edition.is_empty()
 	var key := ["N", D.GEN_VERSION, map, diff, seed_v, attempt]
+	if revised: key = ["N",4,map,diff,_h(edition.key+["cast"]),attempt]
 	var M: Dictionary = D.MAPS[map]
 	var DF: Dictionary = DIFFS[diff]
 	var r := _rng(key + ["base"])
@@ -242,10 +244,14 @@ static func build_case(map: int, diff: int, seed_v: int, attempt: int) -> Dictio
 	if allowed.is_empty():
 		allowed = ["chain"]
 	var structure: String = allowed[(_h(key + ["structure"])) % allowed.size()]
+	if revised:
+		prem = edition.premise
+		structure = edition.method
 	var mech: String = D.STRUCT_MECH[structure]
 	if mech == "":
 		mech = "otisk"
 	var mod_moved: bool = "moved" in prem["structures"] and DF["place_split"]
+	if revised: mod_moved = edition.split
 	var mod_order: bool = DF["time"] == "found" and mech != "synchronizace"
 	# culprit from the registry (all twenty can be culprits); then the active subset
 	var culprit: String = "person_%02d" % (1 + _h(key.slice(0, 5) + ["culprit"]) % 20)
@@ -259,6 +265,12 @@ static func build_case(map: int, diff: int, seed_v: int, attempt: int) -> Dictio
 		"layout": plan_id, "layout_name": PLAN_NAMES.get(plan_id, plan_id), "roles": NG.D.ROLES.duplicate(), "room_names": room_names,
 		"family": "nove", "family_title": "New case", "relation": "", "premise_id": prem["id"], "premise_title": prem["title"],
 	}
+	if revised:
+		c.gen_version = 4
+		c.code = NG.encode_code(map,diff,seed_v,attempt,4)
+		# The registry stays fixed. Include the marker partner in small cohorts.
+		if mech=="krev" and not blood_partner(culprit) in ids:
+			ids[ids.find(ids.filter(func(id):return id!=culprit).back())] = blood_partner(culprit)
 	var persons := []
 	for pid: String in ids:
 		persons.append(_person_dict(pid, c, key))
@@ -284,16 +296,19 @@ static func build_case(map: int, diff: int, seed_v: int, attempt: int) -> Dictio
 		alt = partner
 		others.erase(alt)
 		others.push_front(alt)
+	if revised: r = _rng(edition.key+["locations"])
 	var crime_place: String = ["O", "X"][r.randi() % 2]
 	var find_place := crime_place
 	if mod_moved:
 		find_place = ["S", "A", "T"][r.randi() % 3]
 	var places := ["O", "X", find_place] if find_place != crime_place else ["O", "X", "T"]
+	if revised: r = _rng(edition.key+["intervals"])
 	var starts := [1800 + r.randi_range(0, 4) * 60, 3600 + r.randi_range(0, 6) * 60, 5400 + r.randi_range(0, 6) * 60]
 	var windows := starts.map(func(s: int) -> Array: return [s, s + 600])
 	var W: Array = windows[r.randi() % 3]
 	var attack: int = W[0] + r.randi_range(60, 540)
 	var found_t: int = W[1] + r.randi_range(5, 25) * 60
+	if revised: r = _rng(edition.key+["inventory"])
 	var items: Array = M["items"]
 	var item: Array = items[0] if mech == "cislo" else items[1 + r.randi() % (items.size() - 1)]
 	if mech == "otisk" and item[0] == "case":
@@ -389,6 +404,9 @@ static func build_case(map: int, diff: int, seed_v: int, attempt: int) -> Dictio
 			"Everyone on this sheet left before %s and the porter saw them go. They were not inside at the time of the attack." % ck(W[0] - 1800), "signout",
 			[{"t": "absent", "persons": inactive.duplicate()}])
 	_finish(ctx, culprit, alt, W, item, prem)
+	if revised:
+		edition.augment.call(ctx,edition)
+		ctx.key = edition.key+["placement"]
 	c["evidence"] = ev
 	ctx["gated"] = NG._gated_rooms(c)
 	_place_all(ctx)
@@ -945,6 +963,9 @@ static func _place_all(ctx: Dictionary) -> void:
 					floor_used[k] = true
 					e["spot"] = "f%d" % i
 					e["floor_pos"] = [FLOOR_POS[i][0], FLOOR_POS[i][1]]
+					if c.has("layout_seed"):
+						for j in 2:
+							e.floor_pos[j] += (_h(key+["floor_shift",k,j])%81 - 40)*0.001
 					e["spot_label"] = "%s · %s" % [c["room_names"][e["room"]], FLOOR_POS[i][2]]
 					e["title"] = "%s · %s" % [String(e.get("title_base", e["title"])), FLOOR_POS[i][2]]
 					e["front"] = "Dried bloodstain in the %s, %s. A sample can be taken." % [c["room_names"][e["room"]], FLOOR_POS[i][2]]
@@ -982,6 +1003,8 @@ static func _place_all(ctx: Dictionary) -> void:
 			e["spot"] = "s%d" % cd[1]
 			e["spot_side"] = pos[0]
 			e["spot_t"] = pos[1]
+			if c.has("layout_seed"):
+				e.spot_t = clampf(float(pos[1]) + (_h(key+["lateral",k])%101 - 50)*0.001,0.16,0.84)
 			e["spot_model"] = furn[0]
 			e["spot_label"] = "%s · %s %s" % [c["room_names"][room], furn[1], SIDE_NAME[pos[0]]]
 			e["front"] = String(e["front"]).replace("{spot}", "%s %s" % [furn[1], SIDE_NAME[pos[0]]])
@@ -1036,6 +1059,17 @@ static func derive(facts: Array, have: Dictionary) -> Dictionary:
 					links[t] = f["_src"]
 			"registry":
 				reg = f["map"]
+	if facts.any(func(record):return record.t=="recovered_tag"):
+		var index := {}
+		var token := ""
+		var src := ""
+		for fact: Dictionary in facts:
+			if fact.t=="return_index": index=fact.entries
+			if fact.t=="recovered_tag":
+				token=fact.tag
+				src=fact._src
+		if index.has(token):
+			out.checked_item={"t":"item","item":index[token],"_src":src,"srcs":[src,"returns"]}
 	var linked := []
 	for t: String in traces:
 		if links.has(t):
@@ -1051,6 +1085,8 @@ static func violation(h: Array, facts: Array, derived: Dictionary = {}) -> Dicti
 			have[f.get("_src", "")] = true
 		derived = derive(facts, have)
 	var p: String = h[0]
+	if derived.has("checked_item") and derived.checked_item.item!=h[1]:
+		return derived.checked_item
 	var reg: Dictionary = derived.get("registry", {})
 	if p != UNKNOWN and not reg.is_empty():
 		for s: Dictionary in derived.get("sig_linked", []):
@@ -1103,7 +1139,7 @@ static func validate(c: Dictionary) -> Array:
 	# characteristics route: intro + traces + links alone leave exactly the culprit
 	var basic := ev.filter(func(e: Dictionary) -> bool: return e["id"] == "uvod" or e["id"] in sig_ids)
 	var got_sig := _who(blind, basic)
-	if got_sig != [c["truth"]["person"]]:
+	if c.get("link_count",3)==3 and got_sig != [c["truth"]["person"]]:
 		errs.append("characteristics alone leave %s" % str(got_sig))
 	# without the connecting records the traces exclude nobody
 	var unlinked := basic.filter(func(e: Dictionary) -> bool: return not e["id"] in ["scene_photos", "evidence_log"])

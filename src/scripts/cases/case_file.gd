@@ -179,6 +179,8 @@ func known_for_solver() -> Array:
 				continue
 			if e["kind"] in ["sample", "print", "trait"] and not processed.has(id):
 				continue   # znaky se čtou až v laboratoři / po porovnání s příručkou
+			if c.get("gen_version")==4 and id=="krev_utocnika" and not lab_results.any(func(row):return row.trace==id):
+				continue
 			if not e.get("supplement",false): out.append(e)
 		return out
 	for e: Dictionary in found_evidence():
@@ -642,7 +644,7 @@ func _without_traits(e: Dictionary) -> Dictionary:
 # ------------------------------------------------------------ v3: stálé charakteristiky
 func is_v3() -> bool:
 	# Historical S cases also used local generation number 3.
-	return is_new() and int(c.get("gen_version", 0)) == 3
+	return is_new() and int(c.get("gen_version", 0)) in [3,4]
 
 ## Characteristic code of a found trace ("" for other records).
 func trait_code(id: String) -> String:

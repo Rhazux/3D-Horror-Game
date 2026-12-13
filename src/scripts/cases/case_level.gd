@@ -1404,11 +1404,11 @@ func _chapel_notice(role: String) -> void:
 func _case_evidence() -> void:
 	if public_hall:
 		# A physical register or original already belonging to this file.
-		for candidate: Dictionary in case_data.evidence:
-			if candidate.room in ["V","R"] and candidate.kind == "doc" and candidate.id != "soupis":
-				hall_record = candidate.id
-				candidate.field_location = "hall.record."+case_data.pavilion
-				break
+		var pool:Array = case_data.evidence.filter(func(e):return e.room in ["V","R"] and e.kind == "doc" and e.id != "soupis" and e.id not in ["duty_copy","returns"])
+		if pool.size():
+			var candidate:Dictionary=pool[int(case_data.get("layout_seed",0))%pool.size()]
+			hall_record = candidate.id
+			candidate.field_location = "hall.record."+case_data.pavilion
 	var manifest := preload("res://scripts/cases/scene_manifest.gd").build(case_data)
 	for e: Dictionary in case_data["evidence"]:
 		var role: String = e["room"]
@@ -1431,7 +1431,8 @@ func _case_evidence() -> void:
 				var sp := _floor_at(role, e["floor_pos"])
 				if sp == Vector3.INF:
 					build_log.append("Nedosažitelné: krevní stopa %s nemá volnou podlahu" % e["id"])
-					sp = Vector3(room_rects[role].get_center().x, 0, room_rects[role].get_center().y)
+					if case_data.has("layout_seed"): sp = _floor_spot(role,.57)
+					if sp == Vector3.INF: sp = Vector3(room_rects[role].get_center().x, 0, room_rects[role].get_center().y)
 				node.position = sp
 				var ring2 := []
 				for d: Vector2 in [Vector2(0.75, 0), Vector2(-0.75, 0), Vector2(0, 0.75), Vector2(0, -0.75)]:

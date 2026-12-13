@@ -25,7 +25,7 @@ static func answer(c: Dictionary, key: String, id: String) -> String:
 
 ## Only project the original result. Found/cited flags always come from the historical attempt.
 static func view(result: Dictionary, c: Dictionary) -> Dictionary:
-	if c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2, 3] or not c.has("truth"):
+	if c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2, 3, 4] or not c.has("truth"):
 		return result
 	var out := result.duplicate(true)
 	# Old N attempts counted the automatically filed brief. Do not rewrite the archive.

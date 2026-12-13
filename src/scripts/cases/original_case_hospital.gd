@@ -92,10 +92,9 @@ func build_async(progress: Callable, _preview: bool = false) -> void:
 	_access["V"].append(Rect2(5.45,4,1.10,9.5))
 	spawn_look=Vector3(6,1.3,1)
 	if case_data.mechanism=="vyhled":_sight_setup(case_data.truth.place)
-	for e:Dictionary in case_data.evidence:
-		if e.room=="R" and e.kind in ["doc","photo","tape"]:
-			corridor_record=e.id
-			break
+	var records: Array=case_data.evidence.filter(func(e):return e.room=="R" and e.kind in ["doc","photo","tape"])
+	if records.size():
+		corridor_record=records[int(case_data.get("layout_seed",0))%records.size()].id
 	_case_evidence()
 	preload("res://scripts/cases/period_stations.gd").new().service(self)
 	for key:String in ["corrA_0","corrA_2","corrA_3","lobby_c","nurse_a","or_a","office_a","r104_a"]:
@@ -121,7 +120,25 @@ func _spot_surface(e:Dictionary) -> Dictionary:
 		# The corridor gurney is at 7.5 - WB - .34. Its central mattress
 		# panel has a measured flat top at local y=.801.
 		return {"pos":Vector3(7.5-WB-.34-.11,.8015,-7.61),"rot":0.0,"model":"gurney"}
-	var surface:=take_surface(e.room)
+	var surface:Dictionary={}
+	if case_data.has("layout_seed") and e.has("spot_side"):
+		# Respect the sampled side and requested support when there is a clear approach.
+		# The walk aisle, doors and all existing ward furnishings stay reserved.
+		for sfc:Dictionary in _surfaces[e.room]:
+			if sfc.free and sfc.model==e.spot_model:
+				surface=sfc
+				break
+		if surface.is_empty():
+			var n:=_against_wall(e.room,e.spot_model,int(e.spot_side),float(e.spot_t),true)
+			if n:
+				for sfc:Dictionary in _surfaces[e.room]:
+					if sfc.free and sfc.node==n:
+						surface=sfc
+						break
+		if not surface.is_empty():
+			surface.free=false
+			surface.keep=true
+	if surface.is_empty():surface=take_surface(e.room)
 	var rect:Rect2=room_rects[e.room]
 	var at:Vector3=surface.pos
 	var edges:Array=[absf(at.z-rect.position.y),absf(at.z-rect.end.y),absf(at.x-rect.position.x),absf(at.x-rect.end.x)]

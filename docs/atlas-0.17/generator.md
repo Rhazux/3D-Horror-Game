@@ -1,0 +1,11 @@
+# Nové spisy N??4
+
+Každý kód určuje mapu, obtížnost, seed a přijatý pokus. Při obnově se jeho význam neodvozuje z aktuální historie. Starší kódy nadále obsluhují jejich původní pravidla. První spis na Beginner při nové kariéře dává přednost jednoduššímu svědeckému případu. Profil drží oddělený soubor case_history_v4.json. Při selhání čtení se použije záložní kopie.
+
+**Kontrola bez obrazu**. V nástroji [diversity.gd](../../tools/latency/field_017/diversity.gd) prošlo 625 případů v každé ze 16 kombinací. Všech 10 000 mělo po odebrání interní odpovědi jedinou odpovídající kombinaci závěrů. Padesát pokusů bylo odmítnuto. Zastoupeno bylo 20 obviněných, 16 obětí, 24 námětů, 20 kombinací budovy a pokoje, 12 předmětů a 5 hlavních postupů se čtyřmi variantami podkladů. Čas a přesun nálezu fungují také jako doplňující podmínky. Podpisů bylo 9 998. Dvě kolize nezávislých losování ukazují, proč má smysl historie.
+
+Při sto dalších vyšetřováních na stejné obtížnosti ve stejné nemocnici se neopakovalo bezprostředně po sobě jméno oběti, pachatel, námět, předmět, pokoj ani hlavní postup. Názvy se při delším hraní vracejí. Po vyčerpání rozpočtu se vybere nejlepší dostupný platný kandidát. Generování trvalo v této sérii v mediánu 36,55 ms, v 95. percentilu 67,405 ms. Probíhá před výjezdem. Samostatně prošlo 262 starých kódů a 160 případů registru V3.
+
+[Výsledky podle obtížnosti a mapy](data/diversity.json) · [První kontrola sestavení 48 scén a značek](data/assembly.txt)
+
+Prostorová kontrola načítá skutečné scény. Zkouška dosažitelnosti v grafu místností sama nestačí k ověření, že se hráč dostane s nástrojem na dosah. Vlastní vyšetřování a průchody mají oddělený protokol.

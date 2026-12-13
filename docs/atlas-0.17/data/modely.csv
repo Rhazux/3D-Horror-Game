@@ -1,0 +1,158 @@
+cesta,rodina,navrh,tris,primitives,materials,uv0,generated_lod_setting,bytes,sha256
+src/assets/models/anesthesia_machine.glb,Zdravotnictví,Zachovat,2800,9,9,0,1,70532,fde56715a151a8f1c4729436e16b022296681eea66cc98d14ab58e399b8384e6
+src/assets/models/autopsy_table.glb,Pracoviště,Detail,1544,3,3,0,1,35364,77281f53882f6ad38cf30ed211ee06ad860cf119f7bbd366b36e379f8efaaab9
+src/assets/models/bed.glb,Zdravotnictví,Zachovat,5928,6,6,0,1,130200,5a70ad0fa7615a5ab9daa46d386141ac4b92e8bf3b1b6ee84e3a3e9fdece9c9a
+src/assets/models/bed_bare.glb,Zdravotnictví,Zachovat,4856,5,5,0,1,108464,36fdc57b785843445daaebf7df74e8385ad2f13159f6af1c79652099f47e2b88
+src/assets/models/bed_lump.glb,Zdravotnictví,Zachovat,6860,6,6,0,1,148624,c963cbefbd1ecd8455510ebd223486d339b70d0b3e08b9d93d4c9d932c5dda26
+src/assets/models/bio_bin.glb,Další rekvizity,Zachovat,728,4,4,0,1,18116,732b2789db10234bf20c1797dbc39ba081bc150fdec046c611188e22d8f50379
+src/assets/models/body_covered_lower.glb,Další rekvizity,Zachovat,14336,1,1,0,1,259224,79a992df4366be76d73c99a68dfa31b21737dba42398e8c36a6c4d913e1a66f0
+src/assets/models/body_covered_upper.glb,Další rekvizity,Zachovat,17972,1,1,0,1,324676,559ad091fe831eeb58aeafbb10875da17c1c08683711b731e34f1c59cec7bff3
+src/assets/models/bolt_cutters.glb,Další rekvizity,Zachovat,1104,3,3,0,1,26176,c3d7342f0d74eca425c0ead9ad3ca772b426bd8a6423e5abf8ebaf7821c171c7
+src/assets/models/broken_glass.glb,Stavba,Zachovat,1944,1,1,0,1,43884,00853f4ef0bf935f37a4bfbe11dcde462964deee6cd8d8d4eb6b2998a0f3028d
+src/assets/models/call_panel.glb,Zdravotnictví,Zachovat,684,3,3,0,1,17292,126080539d70bd42c9f8ca8a16d09d073756bbc4b11eb8bd23a11bb95fefd362
+src/assets/models/cardboard_box.glb,Další rekvizity,Zachovat,324,2,2,0,1,8408,dbfa3f58d0295647e581d313d29b1e9997b465848d017dbd150aaf18d38f1687
+src/assets/models/case_board.glb,Vybavení vyšetřovatele,Zachovat,324,3,3,0,1,7088,e9a2e0d19fd7efbb98728c87e13576fb3b3f5610049550dfcdd7c01fe6c044b5
+src/assets/models/case_folio.glb,Vybavení vyšetřovatele,Zachovat,324,3,3,0,1,7088,ec8e7c4bab3d2b40132a8bfce108c726c3037c50be920fb48f472225405f5051
+src/assets/models/case_recorder.glb,Vybavení vyšetřovatele,Zachovat,2108,6,6,0,1,48976,1507d60625e598d51303255ba7a311fc90dfc16f6185bd8121eb7feb1c8ea96d
+src/assets/models/case_terminal.glb,Vybavení vyšetřovatele,Zachovat,7616,11,11,0,1,174088,204c5ac955c8a010766ba9704f2b4054eb9736b569b661346ea52fd551447a76
+src/assets/models/ceiling_light.glb,Svítidla,Přepracovat,1080,2,2,0,1,24124,ce785efdae80d24ce7b9743eb3d66280d44c3ae455fd330e0475d9ff541f641a
+src/assets/models/ceiling_light_hanging.glb,Svítidla,Detail,3824,5,5,0,1,95864,b6270c69dac2360aac19639ce96052cce3e95c259c3ff23dca0ca80bb9f62c26
+src/assets/models/ceiling_tile_fallen.glb,Stavba,Zachovat,216,1,1,0,1,5716,6227da0f72118581b2f64fa655f001c048b0f0772c97af5184d882b7a478dd9f
+src/assets/models/chain_lock.glb,Další rekvizity,Zachovat,27224,4,4,0,1,661524,c01d43306313a3aae9eaf782242cd474c512050f792ed31ebcc293ecea410c91
+src/assets/models/chair.glb,Sedadla a polstrování,Nahradit,1976,2,2,0,1,41896,cc0413271b250aa258cedad77d31018f8ea78c611259aa4ec36bfec7b79eade4
+src/assets/models/chair_row.glb,Sedadla a polstrování,Nahradit,2376,3,3,0,1,48376,b917cd6ba0b0364625bc6a387240323a6666d06691c3eb111b80e88d32776612
+src/assets/models/cork_board.glb,Další rekvizity,Zachovat,2184,6,6,0,1,50568,18289a002d154bbf7e0f38256b8b1a851a02491ada27cef1422302c96fd239e8
+src/assets/models/crt_monitor.glb,Další rekvizity,Zachovat,972,3,3,0,1,22324,dff319a028c717235d4ed5c4488719c645d169959609e2a37f3943e291e6e5ef
+src/assets/models/crucifix.glb,Další rekvizity,Zachovat,216,1,1,0,1,5064,e453f788932774861650bfcb64c25e2a3a7d1aaac64342c4d2a2fb5c1c5dbd19
+src/assets/models/debris_pile.glb,Další rekvizity,Zachovat,1944,2,2,0,1,42348,dd3aa75808c7675d9c8334b8c533dff9002d4536ab7c4e9b898c7040fb78fb03
+src/assets/models/desk.glb,Pracoviště,Přepracovat,1080,4,4,0,1,24592,0c69a47bb15ad6e015f47815f8490a47a842a7bf459ad6fa8a4a5ad412db52f0
+src/assets/models/desk_lamp.glb,Pracoviště,Detail,656,2,2,0,1,18816,ff9fef58a1f4f20aff1bf97a0cbda7b58566bbc5c147933aea3c50b7aac78a63
+src/assets/models/door_leaf.glb,Stavba,Zachovat,3924,6,6,0,1,95220,a8c6ade06937e7017bddffc2e1b26390c35d0053a7567ee30345b1cd592461c2
+src/assets/models/door_leaf_wide.glb,Stavba,Zachovat,4140,7,7,0,1,99904,89102d3a20d0c0d8fc122d5c7d83fbb54ff2078dabd0ba04621a7d51cd1aebe5
+src/assets/models/electric_panel.glb,Další rekvizity,Zachovat,2696,7,7,0,1,62860,34ba06920d01acaf2705163bf8124f752a9823830bdf0336174c32f6ee2ec878
+src/assets/models/elevator.glb,Stavba,Zachovat,880,5,5,0,1,23984,75c0e8e5e3a2181311bf351d165f50adcfc8233244d7a104d800f3571246dff9
+src/assets/models/emergency_light.glb,Svítidla,Detail,648,3,3,0,1,15296,f8410f4c70d2c7c9e9f74d9444e102068c9027b8a1b4e7808a425094f9ed305e
+src/assets/models/exam_lamp.glb,Svítidla,Detail,1012,4,4,0,1,28568,0459343d17d775f116a0b4d34a0cd8bbc693e38835a3c8b0bf4bee6d2d6e0eef
+src/assets/models/exam_table.glb,Pracoviště,Detail,1024,5,5,0,1,25428,bdd21f6c27335659989054d1e6e27e43cd148e83871d0296c3158488f45d2709
+src/assets/models/exit_sign.glb,Další rekvizity,Zachovat,216,2,2,0,1,6208,caeb87b2765c1444928c830c60ffb9e699fef5407dd9f91187ce778ceb7d5eec
+src/assets/models/field_case.glb,Vybavení vyšetřovatele,Zachovat,4256,18,5,18,1,197584,6f63cdb19ddae38c00323e1c32057df447150391332bf59cd2a4559a275f328f
+src/assets/models/field_equipment/ap2.glb,Vybavení vyšetřovatele,Zachovat,23496,6,6,6,1,1578996,6f1984a940d5eb471e66a3361aec0dc28d0569d02e942da88b33fda3369c9b1a
+src/assets/models/field_equipment/camera.glb,Vybavení vyšetřovatele,Zachovat,12284,6,6,6,1,697696,6af6a15c8a119868ae481348729b7e1edc984016dfb5a04f32858d55ff36694e
+src/assets/models/field_equipment/cassette.glb,Vybavení vyšetřovatele,Zachovat,7192,5,5,5,1,440292,ab98601e04bda276ec45f138e8eece1d43e1580b45f8c96e36555c38310b06dc
+src/assets/models/field_equipment/folio.glb,Vybavení vyšetřovatele,Zachovat,4580,5,5,5,1,319900,0b8629e4ee3c69687116a4063b5d90c7aef6fbfe1dd0461d2eebf00291d5eff8
+src/assets/models/field_equipment/handset.glb,Vybavení vyšetřovatele,Zachovat,6204,2,2,2,1,334008,549fe44ea20900a2eb6a7362cfdf02daf1f16d653c863e7b380188b330d1c752
+src/assets/models/field_equipment/key.glb,Další rekvizity,Zachovat,1900,1,1,1,1,135664,87334dc7acc2d7e5551531b23f62321a7f885bc2d379668ada214489cad8de3e
+src/assets/models/field_equipment/ls3.glb,Vybavení vyšetřovatele,Zachovat,20012,6,6,6,1,1383500,adad264960fd38a01067439750efd65d8df233dc912c417ce1ea9610bfbefee8
+src/assets/models/field_equipment/photo.glb,Vybavení vyšetřovatele,Zachovat,376,2,2,2,1,29128,4e38e51f331439eee349120b00bf59c76b212e27a62d3ed82e14542322fbf124
+src/assets/models/field_equipment/torch.glb,Vybavení vyšetřovatele,Zachovat,37668,6,6,6,1,1960684,1fab1f118586b5073e61281cb8be51f918424f0b54c38a05915c66b0505347a7
+src/assets/models/filing_cabinet.glb,Úložné prostory,Přepracovat,2160,3,3,0,1,45112,58a52eaa4a1e7389e43140d298c48a4f180bcd373a49ceaaf9ed40cd2a0ca651
+src/assets/models/fire_extinguisher.glb,Další rekvizity,Zachovat,2656,6,6,0,1,62608,303fbd552f650bfc3813a85ae13ddd0317c62a0d6a1fc6d0c9f044b2993c18c2
+src/assets/models/folding_screen.glb,Další rekvizity,Zachovat,2964,2,2,0,1,65252,c610246e2dc1480c2a6e6e600f73f29946f5727c447890298974b75a15085ad8
+src/assets/models/fridge.glb,Další rekvizity,Zachovat,1744,7,7,0,1,42084,9427b306b210a5eaf7fb55a291d5f37c70abac6c285019eaef41da34fd7695b4
+src/assets/models/fuse.glb,Stavba,Zachovat,816,4,4,0,1,20452,329c69c0c78e46285521db7a495108cc4ab21349b0cc80fdd715e4f575cb4c6c
+src/assets/models/fuse_box_body.glb,Stavba,Zachovat,1952,7,7,0,1,42452,249fcf06f4d0d72a6060739b665d8ee23c80f8111eea7b2823ad11823e8ab323
+src/assets/models/fuse_box_door.glb,Stavba,Zachovat,872,4,4,0,1,19956,471234b68aff9d9af24e44c6e19bc58d477ed1062e56b04114bcce0c47cb2e0d
+src/assets/models/fuse_lever.glb,Stavba,Zachovat,332,2,2,0,1,8964,42f002b87fc8fd735faed632a2bed516874a5eaec7bf76bf20b81d1b41fb76d4
+src/assets/models/generator.glb,Další rekvizity,Zachovat,4796,7,7,0,1,108844,127ba699add7cad4f2f4516bb7042ec6690196b869a4b458afcdc620a835d389
+src/assets/models/ghost.glb,Další rekvizity,Zachovat,77898,10,5,0,1,1466616,52b17c5c1e04456bf46e14fe9e14649aadf202027df62b0723712a9cd294b83e
+src/assets/models/gurney.glb,Zdravotnictví,Zachovat,2744,4,4,0,1,57248,c6c5e9265f4e1dd8a54112a318cbc1efcbe86d4a8c8a2701236192ae1d2a44b0
+src/assets/models/instrument_trolley.glb,Úložné prostory,Detail,3528,3,3,0,1,76268,3b7c18282998a304561be7a939e4f8112747a2da4084f4eb19bb66f092a2aa7c
+src/assets/models/iv_stand.glb,Zdravotnictví,Zachovat,2732,3,3,0,1,61624,55381f664c0c3e1fc386c4649309af3c7730e05212015f0d00e82a3a4a8c0e70
+src/assets/models/janitor_shelf.glb,Úložné prostory,Detail,20674,11,11,0,1,489208,7dabb4a4889a3111a007dd2879d7e0ada6330904515a61b8db7429d73b792706
+src/assets/models/janitor_shelf_note.glb,Úložné prostory,Detail,16944,10,10,0,1,398268,302841e32508f8986537533ccfc448a748e9681ae9417cae9b56d8a1ad10dfbc
+src/assets/models/janitor_shelf_tools.glb,Úložné prostory,Detail,16998,10,10,0,1,398232,ebfe9f785b6783af2274f09474f1755c8aff6ed9ce90fdff55a236caeadd1889
+src/assets/models/key.glb,Další rekvizity,Zachovat,1428,3,3,0,1,36044,c5e55d10f50a791eb81a5f1c1787bc3cf1f51478243fb48ab69f5c28f320905a
+src/assets/models/keypad.glb,Další rekvizity,Zachovat,1732,4,4,0,1,34604,f53841dde455ae6143b73e1ffeed3d1e55090e80f7498237e45419abafab6f27
+src/assets/models/kitchen_counter.glb,Pracoviště,Detail,2076,10,10,0,1,52484,a0b45e67fce62f24a8266c7d1535fd15da86a3925ce047f69a36f975065f5e91
+src/assets/models/light_switch.glb,Svítidla,Detail,216,1,1,0,1,5160,f2427f0ee77088508e60a5f2ec1f5848b8e20e01243e7146e091d244b99be5dc
+src/assets/models/linen_cart.glb,Zdravotnictví,Zachovat,3708,5,5,0,1,88992,2534d82ced9d458f4eca082587072892a6e118021ac7076fd0e85ea6431860c1
+src/assets/models/locker_bank.glb,Úložné prostory,Přepracovat,11628,9,9,0,1,254336,3babe7dcc583492b8ab58091d6755a8f8abca075ab34322812b443cf6c841df6
+src/assets/models/mayo_stand.glb,Zdravotnictví,Zachovat,944,2,2,0,1,21908,1df8bd40d8aca09dbf2dd17cc9263be1228308830acd6fe8bbe3966d8f929343
+src/assets/models/med_cabinet.glb,Úložné prostory,Detail,4260,7,7,0,1,108104,2b33068c18d5ab22b3f204a182d89ebcd5841a43ab061cdf6312ffc36dbd5fe6
+src/assets/models/mop_bucket.glb,Další rekvizity,Zachovat,4636,6,6,0,1,104928,96cde259bf32d437cee72d110f77ae4189e6e26b3508976b67deb58dc14e5f0a
+src/assets/models/morgue_drawer.glb,Úložné prostory,Detail,1208,4,4,0,1,27332,a7d4fd56300beac63544a0fdab314f704fa1a9e4af629f022ba25b8cc74b2ab9
+src/assets/models/morgue_fridge.glb,Zdravotnictví,Zachovat,2916,4,4,0,1,62252,becc9195811deae6107441d516f766cd4e0f95d6e1dd331fe1efc378165a3afc
+src/assets/models/nightstand.glb,Další rekvizity,Zachovat,864,4,4,0,1,20208,c3f88c71fbe4ecd2d0b1e0e961e8da6bcd34fd2240fad74a85842194eb5d9fa9
+src/assets/models/office_chair.glb,Sedadla a polstrování,Přepracovat,2912,4,4,0,1,62652,98f9fe90714e206b3c0e26f5e4015183d633383826850525abef8f7d3983f584
+src/assets/models/oil_drum.glb,Další rekvizity,Zachovat,4364,3,3,0,1,109756,d8f3a2e0db7514fac113bdfa583a72402a8e99942a919d3cc256369d19cfc1e8
+src/assets/models/oil_drum_blue.glb,Další rekvizity,Zachovat,4364,3,3,0,1,109736,f15ad538640250fcd3ea39c22b9c759ae04e89fe1e333ff54aad122c2a01b610
+src/assets/models/or_door_leaf.glb,Stavba,Zachovat,1868,4,4,0,1,48848,3fbca700d11e0f54204d3f23fe40bb7aba3063f5cc1f2f0bb2a3aed6e0ca4995
+src/assets/models/or_table.glb,Pracoviště,Detail,1532,3,3,0,1,33156,74d42368695a88533afcb33e35b371157278d79f2489fa6c57734b325ccb09dc
+src/assets/models/photo_frame.glb,Vybavení vyšetřovatele,Zachovat,216,2,2,0,1,6232,847e5aaa009f5f214680891e1995f1b894b771c2459a554e5d47921d280c25ff
+src/assets/models/plant_dead.glb,Vegetace,Nahradit,3520,3,3,0,1,78148,733f6b1ece16e54b51f28d990c726f6f9479999d4943cc5012ee1a16fa27a6ac
+src/assets/models/radiator.glb,Stavba,Zachovat,2292,2,2,0,1,46356,f426d452186d2dee79f5bf5c24285c1b6c3555edc06797ecf7535682d6dad0ae
+src/assets/models/ramp_scale.glb,Další rekvizity,Zachovat,1436,5,5,5,1,73400,4b228db96fc5eed42566d63443ab779407f5a95e28d9a96f4a169d90c4d37fea
+src/assets/models/reception_counter.glb,Pracoviště,Detail,2484,5,5,0,1,57196,0a102f0fffa2680084a69c7773bd7868669fd05b3ea8958ac87a30c10b9b5254
+src/assets/models/records_shelf.glb,Úložné prostory,Detail,13448,7,7,0,1,293628,5779a508feca88931225bdb144d8ec7225499f892deb9810e5aef51573fece2e
+src/assets/models/rubble.glb,Další rekvizity,Zachovat,3456,3,3,0,1,75108,999a582096889a7077c697102f61a7bdc44d4009e7512cd03005a51fcd3b2315
+src/assets/models/sanitizer.glb,Další rekvizity,Zachovat,540,5,5,0,1,12204,76bd1fcd3ad76d53aca0e5ac8192a3cd50825f3bbd2026b3f82ebf7a67a37f1d
+src/assets/models/scale_weight.glb,Další rekvizity,Zachovat,916,3,3,0,1,21856,8271a5cf8c86e0a5843350e2fc5fdf8681fc1b6ae3daebbf2ecb0ee37a9238f4
+src/assets/models/shelf_binders.glb,Úložné prostory,Detail,13540,9,9,0,1,319908,9cfbf5a6a767042ea7a60566fb754356cf91c5de46de24b7d864b3c00fa91260
+src/assets/models/sideboard.glb,Úložné prostory,Přepracovat,1568,7,7,0,1,37592,017b0bb20f9c439a8d36b69fbf8f4d82984a7d168b19c51977db9c37a62c15ab
+src/assets/models/sink_mirror.glb,Další rekvizity,Zachovat,1504,5,5,0,1,35300,089664be04d3cfb5b9d6864896572b068799833d96c1e4f84ffcd4ae8fb494c8
+src/assets/models/smoke_detector.glb,Další rekvizity,Zachovat,636,2,2,0,1,16980,80bc1c97fc4370c2f306bce153f8004a23668405495b92fbd57df25091eb5236
+src/assets/models/sofa.glb,Sedadla a polstrování,Nahradit,1744,3,3,0,1,36376,0717cb1340708087a86ff0657e3dc1bbf7cdd3da0a785dc535e30579c3bd9003
+src/assets/models/splicing_bench.glb,Sedadla a polstrování,Detail,1252,4,4,4,1,63004,1074eab1ede65e30291a7efdf9120585d61e44a3cdbf8ad50393f1cd7dfef7cf
+src/assets/models/sprinkler.glb,Stavba,Zachovat,476,2,2,0,1,12252,262a77e2433a6b20a02783c3b3caba192275e34a156626c3688d7bda24697ad2
+src/assets/models/surgical_lamp.glb,Svítidla,Detail,3020,3,3,0,1,73460,21e5317a147aadea87b643b478444aa6911c7cf054b15a52e09670764a4ba7f6
+src/assets/models/switchboard.glb,Stavba,Zachovat,8312,7,7,7,1,479736,6ca280c0e4719fb6c877e6ed500634524c3146545929bbc515ac29340119ca91
+src/assets/models/table_dining.glb,Pracoviště,Přepracovat,1236,4,4,0,1,28660,3624251fac45bb897266736aba0c79fc7b2eb3325d221f40422d187ec7353af4
+src/assets/models/table_low.glb,Pracoviště,Nahradit,1420,5,5,0,1,33800,4f2163e5463d51fe8d9304e473f5f2ada91c7001a726f3e92d883b375d4dab0f
+src/assets/models/tin_box.glb,Další rekvizity,Zachovat,668,2,2,0,1,17148,c569b3453a2c6e24c8dddbba9ab171ae98a1ca7ec6e90514a9c599d3892e370b
+src/assets/models/trash_bin.glb,Další rekvizity,Zachovat,2824,3,3,0,1,69648,99972eeafb0645676c1a979058662caf4908e0e7ef4297d1619fb4c8984d5c3c
+src/assets/models/tv_wall.glb,Stavba,Zachovat,2188,5,5,0,1,46868,fa5a6f253d79d28b7eb8d1a9d1a74c9550fb1c4d95aaa893a958922cbb711fa5
+src/assets/models/vending_machine.glb,Další rekvizity,Zachovat,12068,13,13,0,1,285508,d0513275e5ac478b9198eec71f46bcca962b5ba37eeb0a81cadc8d3978597bf8
+src/assets/models/vestry_press.glb,Úložné prostory,Detail,1836,7,7,7,1,90080,2ebfd99efe26f1dff48f9fd30c9bbe271a7604308e767a5583e0a191cf51ee0e
+src/assets/models/wall_clock.glb,Stavba,Zachovat,2284,3,3,0,1,48072,5fd01d9104a94a04bdca892be0c968df4ec95c6e4b1c7c32d73845e929fdc552
+src/assets/models/wall_outlet.glb,Stavba,Zachovat,624,3,3,0,1,15988,ec5709b7d9189bd2675ae646c90fc2e171c2771e25939ddc6e848bb53cae4506
+src/assets/models/wall_vent.glb,Stavba,Zachovat,2252,3,3,0,1,50800,c2c640d48f26629f6a51cdb7472ef565037a1a4cf49d3d48677cf7734fdd32fb
+src/assets/models/ward_door_leaf.glb,Stavba,Zachovat,3966,5,5,0,1,96556,d0cf263a094ddac02d9b0158c2ea044ce3ccdaaf56c06d8a46bcd66aa8a686fc
+src/assets/models/wheelchair.glb,Sedadla a polstrování,Detail,9184,4,4,0,1,234704,5a78f7db02ff4a8258867bd2760b7d825fba693d2d4028cdf1ab90d27da60d89
+src/assets/models/whiteboard.glb,Další rekvizity,Zachovat,544,3,3,0,1,13252,04bba7a5e61e5dcd8c4e8ce34322de527857af0d55d1817e55874b27c3035c8d
+src/assets/models/workbench.glb,Sedadla a polstrování,Detail,23140,10,10,0,1,515668,bfe6051dab0d4e35d2f1538509b7f598075d1d6c309197a04e1ee0e9c20dfebd
+src/assets/unit16/box.glb,Další rekvizity,Zachovat,712,4,4,4,1,35328,a1b0594d9cded4a714f7f4bd22f3e933abdf98800038a588acf99b7497037d96
+src/assets/unit16/bureau.glb,Pracoviště,Detail,3612,4,4,4,1,178164,d9f193c763b42a5b4dfc1fbf4ecfb7b2e08d2d804ec2c86fc119855a3a9d412a
+src/assets/unit16/cabinet.glb,Úložné prostory,Detail,2404,5,5,5,1,108824,d14f5681bb93fa7479367675ef203a8cdeb45d4b7b3d0b4c7df928b4c0488a49
+src/assets/unit16/calendar.glb,Další rekvizity,Zachovat,800,5,5,5,1,47552,0d63666ae2613c183c8db1db035ad8100beef3b03b8eab99bb197662258c1c1d
+src/assets/unit16/caseboard.glb,Vybavení vyšetřovatele,Zachovat,1460,3,3,3,1,74772,3323f281c8479ba58990e094abf7e41c626d7a3130827ebcff43c15bb6cb5b11
+src/assets/unit16/context0.glb,Místo činu,Zachovat,960,4,4,4,1,41312,6a0de26a7ab113333d7e91a2c87c34c02e88f862b2b54641dd4edbde3f895904
+src/assets/unit16/context1.glb,Místo činu,Zachovat,2664,3,3,3,1,107172,26b5c157885b2daee2abd460047970ed917bcf26950137f62dc8b425d187f237
+src/assets/unit16/context2.glb,Místo činu,Zachovat,296,4,4,4,1,22080,39267fd382f4bd5c07b0720f8c488fd6bcdd69bea45b6d074e64bcf54f96cd3a
+src/assets/unit16/context3.glb,Místo činu,Zachovat,264,3,3,3,1,12840,6f080a9043ef71a61d51ad30731430b0a6033a17ce98b4c18caa5cd8f2e5a1b8
+src/assets/unit16/copydesk.glb,Pracoviště,Detail,3716,8,8,8,1,156592,5181845ce1f5795b0f2b6bc3a04e6c46b80c9b65d1b715ef9308f363c58e2016
+src/assets/unit16/dryboard.glb,Další rekvizity,Zachovat,3136,6,6,6,1,143496,4eb534699a6bd6119d62a05400e3db837f9ed4143a17c7f8109ad82b551c8bfa
+src/assets/unit16/fan.glb,Další rekvizity,Zachovat,4908,3,3,3,1,142572,cd3bfdda02d2453bcffa8ba217940ae110d5942aee91d92d89c8156606471a9a
+src/assets/unit16/fern.glb,Vegetace,Detail,2332,4,4,4,1,143344,d510b457f022458fb0439aa21cef9aacf869a93ea542c98396cd0872b23e3d67
+src/assets/unit16/folders.glb,Úložné prostory,Detail,1208,4,4,4,1,50692,5b4dce4f33c94e1c24568d089c6136d504de41e09918e7ed00050a442b26cfb8
+src/assets/unit16/fray.glb,Místo činu,Zachovat,2592,1,1,1,1,66516,f4410cbef445c67626564e1c4d35d0729e7fafac88f2503a05da5da77bd6cf70
+src/assets/unit16/hangers.glb,Další rekvizity,Zachovat,2928,7,7,7,1,119132,678819a3b7ca291b68089a34a6c1e698bbc1ed148a51817173e8b49d4b906083
+src/assets/unit16/index.glb,Úložné prostory,Detail,4072,4,4,4,1,197236,51c9db36a540d12dd59ed2e44b18c6352ec9fce6758869439f83415880ad148a
+src/assets/unit16/lamp.glb,Svítidla,Detail,1376,3,3,3,1,58628,8568a094efc2b9c41a2d5d8b8a5492209634275c4adcb9ede47a57eac39d8073
+src/assets/unit16/latches.glb,Další rekvizity,Zachovat,3460,4,4,4,1,149424,bc8cedff85e038cd36ed7bfa800f240c85ebb7f42d9fb6172fb00dcc4f4c85aa
+src/assets/unit16/leaves.glb,Vegetace,Detail,9624,4,4,4,1,361052,e6f4add838c9197e86a059bb998d859ff89786b4af9b1cf900509dbd9dd4e935
+src/assets/unit16/lining.glb,Další rekvizity,Zachovat,2312,1,1,1,1,117732,adc87101e0ae4701ad809d54d2faf40ad5a503f9e7dc6c3e4ab3d0e87c82affe
+src/assets/unit16/lounge.glb,Sedadla a polstrování,Detail,6692,5,5,5,1,284836,b96577f5a1176465a671f83ac360ace5da31f36d87f2638a4fca46ccbeb31941
+src/assets/unit16/mug.glb,Další rekvizity,Zachovat,808,2,2,2,1,32840,61641ddf71ef7f9573c973015368ef58dbe7907b7dc49f74a3a7a6dd88150adf
+src/assets/unit16/pending.glb,Další rekvizity,Zachovat,592,5,5,5,1,32852,c2da54d36cee4f32f5afaada0da203b7c15767b194af3869775293817c3a44a8
+src/assets/unit16/pin.glb,Další rekvizity,Zachovat,216,2,2,2,1,11132,c36ff9d9cb194a4d0e1f81195cfad9d7038a73d488801769832357a152c8f3be
+src/assets/unit16/readinglight.glb,Svítidla,Detail,1756,3,3,3,1,76124,5690623946d17aa33ef6e5d3c062a319cf62ccb42cc649cefcceb1a4d2a2ced7
+src/assets/unit16/refills.glb,Další rekvizity,Zachovat,4180,9,9,9,1,176100,8ce2975b30e7e4c757c8570ae5b2bac25fc9bcaf645494ab7b8f221b79b1ed23
+src/assets/unit16/remnant0.glb,Místo činu,Zachovat,1088,3,3,3,1,37544,5f30f6dbd8c13516af9ff5fe811200739a22a0e1b0094755b5777ff29616e4a7
+src/assets/unit16/remnant1.glb,Místo činu,Zachovat,564,3,3,3,1,23172,45f6a72dca5ce96b5ea18aa74a926d538dbd9521ccdb81819acf116d8fa8c25e
+src/assets/unit16/remnant2.glb,Místo činu,Zachovat,108,4,4,4,1,11372,a394d9d4cb38bd5125c973f7749aaf89628d2ff845bb80f2197a90df2a0ba91e
+src/assets/unit16/remnant3.glb,Místo činu,Zachovat,1224,4,4,4,1,49116,0730fa147122f654dd23b770750379ed25349b37fc7560c3ef52a2b656845f23
+src/assets/unit16/settee.glb,Sedadla a polstrování,Detail,4980,4,4,4,1,255372,ad5dbb32894078d461ef66b9f70a6a5bb64e8a8700cc3c80d6fc566b0044d95a
+src/assets/unit16/shade.glb,Svítidla,Detail,1684,4,4,4,1,74472,507c3ea389db3c465f55c6f6287f2a71d76c3ed046fc300b471cb44306bd36bb
+src/assets/unit16/stacks0.glb,Úložné prostory,Detail,13696,9,9,9,1,603028,e7b7514d8c58dcad4a742a1a4022f4ef926177b1e39e05c966021316a2e2f010
+src/assets/unit16/stacks1.glb,Úložné prostory,Detail,13516,9,9,9,1,600260,7e3ec6817e5db2c83f82daaeb9ef73f2288b67e017f327ecd3df2c71dac85f6a
+src/assets/unit16/tape0.glb,Vybavení vyšetřovatele,Zachovat,1336,2,2,2,1,90148,4b65cba64d1b77844ec49a83bec4e3d66d45cf2eb77321051714af3a073de5f6
+src/assets/unit16/tape1.glb,Vybavení vyšetřovatele,Zachovat,1336,2,2,2,1,90148,bde736da00c17e9e63355853ee20584296fa91353c5e363072b301de1134bbba
+src/assets/unit16/tape2.glb,Vybavení vyšetřovatele,Zachovat,1336,2,2,2,1,90152,e233c2ddde5c721b01f69ef12e18256cf9e584cd1f890fe12f4168b3c9ac6edd
+src/assets/unit16/telephone.glb,Další rekvizity,Zachovat,4744,4,4,4,1,183964,65d0dab8fd8de6a2592078ba7d77870ab407a9a71f0fa7241d7d85285a401f04
+src/assets/unit16/tent.glb,Místo činu,Zachovat,120,2,2,2,1,6412,b68e0b0db48aa276903aafdffacd69afb741124a7eab3ecec1c4425695675086
+src/assets/unit16/thread.glb,Místo činu,Zachovat,6912,1,1,1,1,175336,2a90908d3fd6bf3cb034b4a777302a2bcfbd95d642a7762288e37c454553f173
+src/assets/unit16/token.glb,Místo činu,Zachovat,1728,4,4,4,1,58568,b25cd94ba2199e2ff5c511bb6527f3d47d521f05e03f71bb31367cf86a08ec22
+src/assets/unit16/waiting.glb,Sedadla a polstrování,Detail,2932,6,6,6,1,147232,9a74f0db13bf16039e67d3b5acd0fcc34e45d66fd56b14c2601e25eb23165eb9
+src/assets/unit16/web0.glb,Místo činu,Zachovat,1336,2,2,2,1,90148,f9ff786416d5a7268c03fd480921c6ef174ec0b3711cd20391a6c4f03e5b789b
+src/assets/unit16/web1.glb,Místo činu,Zachovat,1336,2,2,2,1,90148,301f9d0c5af61d4ad5d1695b46863d4dcd6ff52cb5c7572c7375b08c8091a7ff
+src/assets/unit16/web2.glb,Místo činu,Zachovat,1336,2,2,2,1,90148,a48bcd4ad3b5d6b476c80f0e2baaf4940d4035b17091d03026224e6753a62f8e

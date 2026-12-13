@@ -7,6 +7,7 @@ const Terms := preload("res://scripts/cases/case_terms.gd")
 
 const G := preload("res://scripts/cases/case_generator.gd")
 const NG := preload("res://scripts/cases/nc_generator.gd")
+const V4 := preload("res://scripts/cases/nc_gen_v4.gd")
 const V3 := preload("res://scripts/cases/nc_gen_v3.gd")
 const ND := preload("res://scripts/cases/nc_data.gd")
 const CaseFileScript := preload("res://scripts/cases/case_file.gd")
@@ -352,15 +353,6 @@ var last_gen_log: Array = []
 func _generation_failed() -> void:
 	_right.add_child(_para(tr("select.failure"), 18, RED))
 
-## Short first assignments use published v3 rules and codes. Choose a witness case
-## with an established place and time, two report questions, and a single decisive alibi.
-const FIRST_ASSIGNMENTS := [
-	["N113-AAAD5-A","N113-AAAD6-A","N113-AAAD8-A"],
-	["N213-AAAE3-A","N213-AAAFG-A"],
-	["N313-AAAD4-A","N313-AAAD6-A","N313-AAAEA-A"],
-	["N413-AAAD8-A","N413-AAAEA-A","N413-AAAEG-A"]
-]
-
 func _enter_new() -> void:
 	if _busy:
 		return
@@ -368,18 +360,15 @@ func _enter_new() -> void:
 	GameState.last_level = sel_diff
 	GameState.save_settings()
 	last_gen_log = []
-	var history := V3.load_history()
-	var c: Dictionary
-	if sel_diff == 0 and history.get("recent", []).is_empty() and CaseSession.archive().is_empty() and not preload("res://scripts/cases/case_file.gd").has_save():
-		c = V3.from_code(FIRST_ASSIGNMENTS[sel_map].pick_random())
-	else:
-		c = V3.generate_new(sel_map, sel_diff, randi() % 33554432, history, last_gen_log)
+	var history := V4.load_history()
+	var starter: bool = sel_diff == 0 and history.get("recent", []).is_empty() and CaseSession.archive().is_empty() and not preload("res://scripts/cases/case_file.gd").has_save()
+	var c := V4.generate_new(sel_map, sel_diff, randi() % 33554432, history, last_gen_log, starter)
 	CaseSession.gen_log = last_gen_log
 	if c.is_empty():
 		_busy = false
 		_generation_failed()
 		return
-	V3.push_history(c)
+	V4.push_history(c)
 	_enter(c)
 
 

@@ -21,7 +21,13 @@ const ITEM_NAMES := {
 	"opis": "Opis klíče od archivu",
 }
 
+var field_address := ""
 func item_name(id: String) -> String:
+	# The internal token is shared with the hospital. Its role is different
+	# at the other addresses, including in the inventory and the key register.
+	if field_address in ["hudba","provoz","zasobovani"]:
+		if id=="karta":return tr("blue staff access card")
+		if id=="opis":return tr("yellow records key")
 	return tr("inventory." + id) if ITEM_NAMES.has(id) else id
 
 # --- nastavení
@@ -127,6 +133,7 @@ func _process(delta: float) -> void:
 
 # ------------------------------------------------------------------ průchod
 func reset_run() -> void:
+	field_address=""
 	flags.clear()
 	inventory.clear()
 	play_time = 0.0
@@ -198,7 +205,7 @@ func record_result(completed: bool) -> void:
 var dim_field_kit := true
 var assist_tools := true
 var field_hints := true
-const FIELD_ACTIONS := ["move_forward","move_back","move_left","move_right","sprint","interact","flashlight","journal","planning_board","tool_torch","tool_sample","tool_print","tool_camera","tool_tweezers","tool_lift_tape","field_kit"]
+const FIELD_ACTIONS := ["move_forward","move_back","move_left","move_right","sprint","interact","flashlight","journal","planning_board","tool_torch","tool_sample","tool_print","tool_camera","tool_tweezers","tool_lift_tape","field_kit","field_map"]
 var custom_keys := {}
 
 func bind_field_key(action: String, code: Key) -> bool:

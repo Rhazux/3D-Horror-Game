@@ -77,7 +77,7 @@ func run() -> void:
 	await frames(52)
 	var initial: String = game.hud._msg.text
 	print("TAKE ",code," large ",gs.text_large," text ",initial.replace("\n"," | "))
-	if "field kit" not in initial or (code=="N313-AD885-A" and "Loading bay" not in initial):
+	if "field kit" not in initial.to_lower() or (code=="N313-AD885-A" and "Loading bay" not in initial):
 		get_tree().quit(4)
 		return
 	await inspect("arrival",true)

@@ -94,11 +94,19 @@ func _survey_doors(site) -> void:
 		if item.is_empty(): continue
 		var station: String = preload("res://scripts/cases/case_library.gd").PICKUP_ROOM[item]
 		key_stations[item] = Terms.room(site.case_data,station)
+		var pickup = site.pickup_nodes.get(item)
+		if is_instance_valid(pickup) and not GameState.has_item(item) and GameState.field_hints:
+			var centre:Vector2=site.room_rects[station].get_center()
+			var offset:Vector2=xz(pickup.position)-centre
+			var ns:="" if absf(offset.y)<.8 else ("north" if offset.y<0 else "south")
+			var ew:="" if absf(offset.x)<.8 else ("west" if offset.x<0 else "east")
+			key_stations[item]+=" · "+(ns+ew if ns+ew!="" else "centre")
 		var door = site.doors.get("%s_%s" % [link[0],link[1]])
 		if is_instance_valid(door) and door.locked and not GameState.has_item(item):
 			missing_key_at[gap] = item
 
 func _key_note(item: String) -> String:
+	if GameState.has_item(item):return tr("%s   ·   Collected")%GameState.item_name(item)
 	return tr("%s · %s. Look on the work surfaces for the %s tag.") % [GameState.item_name(item), key_stations[item], tr("blue") if item == "karta" else tr("yellow")]
 
 func key_register() -> String:

@@ -105,6 +105,11 @@ func key(k:String,seconds:float) -> void:
 		await get_tree().create_timer(seconds if pressed else .06).timeout
 
 func click(pos:Vector2) -> void:
+	var motion:=InputEventMouseMotion.new()
+	motion.position=pos
+	motion.global_position=pos
+	get_viewport().push_input(motion,true)
+	await tick(2)
 	for pressed in [true,false]:
 		var event:=InputEventMouseButton.new()
 		event.button_index=MOUSE_BUTTON_LEFT
@@ -245,6 +250,10 @@ func execute(c:Array) -> void:
 				ev.button_index=MOUSE_BUTTON_WHEEL_DOWN if int(c[3])>0 else MOUSE_BUTTON_WHEEL_UP
 				ev.pressed=true
 				get_viewport().push_input(ev,true)
+				await tick(1)
+				var up:=ev.duplicate() as InputEventMouseButton
+				up.pressed=false
+				get_viewport().push_input(up,true)
 				await tick(1)
 		"scan": await scan(c)
 		"point": await point(c[1],c[2])

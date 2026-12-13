@@ -272,6 +272,14 @@ func _build_crt() -> void:
 # ------------------------------------------------------------ otevření a zavření
 # Layout while hidden. Selecting twice would overwrite the user's return tab.
 var _primed := false
+var _map_origin := ""
+func request_map() -> void:
+	if not _map_origin.is_empty():return
+	_map_origin = _tab if mode=="journal" and _tab in BOOK_PAGES else _book_tab
+	mode="journal"
+	_tab="help"
+	_status_text=""
+
 func prime_journal(focus:String) -> void:
 	if visible:return
 	_select_page("journal",focus)
@@ -334,6 +342,11 @@ func remember() -> void:
 	f.terminal_view.merge({"book_tab":_book_tab if mode == "terminal" else _tab,"turned":_turned.duplicate(),"tab":_tab,"selected":_sel,"opened":_opened,"reverse":_flip,"trace":_trace,"person":_person},true)
 
 func close_desk() -> void:
+	if _map_origin!="":
+		if _tab=="help":
+			_tab=_map_origin
+			_book_tab=_map_origin
+		_map_origin=""
 	remember()
 	stowing = false
 	hide()
@@ -354,6 +367,13 @@ func _return_to_book(page := "") -> void:
 			break
 
 func _unhandled_input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed("field_map"):
+		var current := get_viewport().gui_get_focus_owner()
+		if current is LineEdit or current is TextEdit:return
+		get_viewport().set_input_as_handled()
+		if _tab=="help":stow()
+		elif mode=="journal":_navigate("help")
+		return
 	if visible and mode == "terminal" and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_BACKSPACE:
 		var owner := get_viewport().gui_get_focus_owner()
 		if owner is LineEdit or owner is TextEdit: return
@@ -429,7 +449,7 @@ func _redraw() -> void:
 			_left.add_child(_typed(_field_guide_v3() if f.is_v3() else FIELD_GUIDE,19))
 			if f.is_v3():
 				_guide_traits()
-			_right.add_child(_heading("Finding your way",34))
+			_right.add_child(_heading("Finding your way   ["+Brief.key_name("field_map")+"]",34))
 			if is_instance_valid(field_level) and is_instance_valid(field_actor):
 				var plan := preload("res://scripts/cases/field_plan.gd").new()
 				plan.survey(field_level,field_actor)

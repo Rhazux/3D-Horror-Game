@@ -75,10 +75,13 @@ static func install(level,file) -> void:
 	for d:Vector3 in doors:
 		var dir:=d-mid
 		var side:=Vector3(signf(dir.x),0,0) if absf(dir.x)/bounds.size.x>absf(dir.z)/bounds.size.y else Vector3(0,0,signf(dir.z))
-		var pos:=Vector3(d.x,2.14,d.z)+side*.155
+		# Mount across the lintel above the moving slab, not over the latch.
+		# The torn tails stay on the two outer jambs even at full extension.
+		var pos:=Vector3(d.x,2.344,d.z)+side*.144
 		if points.any(func(o):return o.distance_to(pos)<1.):continue
 		points.append(pos)
-		prop(root,"web"+str((int(survey.web)+points.size())%3),pos,atan2(side.x,side.z))
+		var web:=prop(root,"web"+str((int(survey.web)+points.size())%3),pos,atan2(side.x,side.z))
+		web.scale=Vector3(1.13,1.,.51)
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=survey.layout
 	var axis:=rng.randf_range(0,TAU)

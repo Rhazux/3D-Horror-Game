@@ -348,7 +348,7 @@ func _depart() -> void:
 	depart.disabled = true
 	GameState.play_2d("latch_press", -14.0)
 	refresh_surface()
-	_enter_new()
+	await _enter_new()
 	if not _busy:
 		depart.text = "Depart"
 		depart.disabled = false

@@ -35,6 +35,12 @@ var _root := Control.new()
 var _left := VBoxContainer.new()
 var _right := VBoxContainer.new()
 var _busy := false
+var _job: Thread
+
+func _exit_tree() -> void:
+	if _job and _job.is_started():
+		_job.wait_to_finish()
+
 var _f_title: Font
 var _f_body: Font
 var _f_italic: Font
@@ -363,7 +369,8 @@ func _enter_new() -> void:
 	var history := V4.load_history()
 	var starter: bool = sel_diff == 0 and history.get("recent", []).is_empty() and CaseSession.archive().is_empty() and not preload("res://scripts/cases/case_file.gd").has_save()
 	var recipe := V4.generate_new.bind(sel_map,sel_diff,randi()%33554432,history,last_gen_log,starter)
-	var job := Thread.new()
+	_job = Thread.new()
+	var job:=_job
 	var c: Dictionary
 	if job.start(recipe)==OK:
 		while job.is_alive():await get_tree().process_frame
@@ -375,8 +382,7 @@ func _enter_new() -> void:
 		_busy = false
 		_generation_failed()
 		return
-	V4.push_history(c)
-	_enter(c)
+	_enter(c, true)
 
 
 func show_difficulty_legacy() -> void:
@@ -578,11 +584,12 @@ func _play_report(c: Dictionary) -> void:
 		cap.text = tr("s.ui.stop")
 
 
-func _enter(c: Dictionary) -> void:
+func _enter(c: Dictionary, fresh := false) -> void:
 	if not CaseSession.shelve_current():
 		_busy = false
 		_shelve_failed()
 		return
+	if fresh: V4.push_history(c)
 	if String(c.get("type", "")) != "nove":
 		G.push_history(c)
 	CaseSession.pending_case = c
@@ -716,7 +723,7 @@ func show_archive() -> void:
 		var lvn := Terms.difficulty(int(x.get("level", 0)))
 		var head := HBoxContainer.new()
 		var victim: String = x.get("victim_name", x.get("save", {}).get("case", {}).get("victim", {}).get("name", ""))
-		var ttl := (tr("brief.title").format({"victim": victim}) if victim != "" and String(x.code).begins_with("N") else Terms.Legacy.text(String(x.title))).to_upper()
+		var ttl := (tr("brief.title").format({"victim": victim}) if victim != "" and String(x.code).begins_with("N") and String(x.code).substr(3,1) in ["1","2"] else (String(x.title) if String(x.code).begins_with("N") else Terms.Legacy.text(String(x.title)))).to_upper()
 		if int(x.get("attempt_no", 0)) > 1:
 			ttl += tr("archive.attempt").format({"number": int(x.attempt_no)})
 		var tl := _lbl(ttl, 28, INK, _f_title)
@@ -787,7 +794,7 @@ func _show_result(x: Dictionary) -> void:
 	var rs := CaseResult.new()
 	add_child(rs)
 	var lv: Dictionary = CaseLibrary.LEVELS[int(x.get("level", 0))]
-	rs.show_result(x["result"], {"case": x.get("save", {}).get("case", {}), "title": x["title"], "code": x["code"], "attempt_no": int(x.get("attempt_no", 0)), "pav_name": x.get("pav_name", lv.get("pav_name", ""))}, true)
+	rs.show_result(x["result"], {"locations":x.get("locations",{}),"case": x.get("save", {}).get("case", {}), "title": x["title"], "code": x["code"], "attempt_no": int(x.get("attempt_no", 0)), "pav_name": x.get("pav_name", lv.get("pav_name", ""))}, true)
 	rs.action.connect(func(_a: String) -> void: rs.queue_free())
 
 

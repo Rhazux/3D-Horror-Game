@@ -164,6 +164,7 @@ func fit_door(frame: Node3D, opening: float, top: float, key: String, infill: Ma
 	leaf.position.x=-slab.x*.5
 	leaf.width=slab.x+.004
 	leaf.swing_away=true
+	leaf.brush_joint=true
 	leaf.hinge_material="metal" if address=="zasobovani" else "wood"
 	frame.add_child(leaf)
 	var paint: Material

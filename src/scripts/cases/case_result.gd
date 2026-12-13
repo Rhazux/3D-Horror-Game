@@ -56,6 +56,11 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 		var original := Text.Brief.Generator.from_code(meta.code)
 		if original.get("title", "") == meta.get("title", "") and original.has("truth"):
 			c = original
+			var places: Dictionary = meta.get("locations",{})
+			for record: Dictionary in c.get("evidence",[]):
+				if places.has(record.id):
+					for k in ["field_model","field_sector","field_location"]:
+						if places[record.id].has(k):record[k]=places[record.id][k]
 	if c.get("gen") == "N" and int(c.get("gen_version", 0)) in [1, 2, 3, 4]:
 		var brief := Text.Brief.view(c)
 		meta = meta.duplicate()

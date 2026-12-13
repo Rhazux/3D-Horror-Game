@@ -87,6 +87,7 @@ func _ready() -> void:
 	# --- 2. stavba mapy
 	level = OriginalHospital.new() if file.c.get("pavilion","prijem")=="prijem" else CaseLevel.new()
 	level.name = "CaseHospital"
+	GameState.field_address=file.c.get("pavilion","")
 	level.setup_case(file.c)
 	var stream=null
 	if DisplayServer.get_name()!="headless" and not "--qa-eager" in OS.get_cmdline_user_args():
@@ -501,7 +502,7 @@ func _on_intro_taken() -> void:
 	GameState.set_objective(brief.open)
 	var task:String=tr("brief.task_hud").format({"task": file.Survey.start(file.c) if not file.survey.is_empty() else brief.first_task,"key":Brief.key_name("journal")})
 	if int(file.c.get("diff",file.c.get("level",0)))==0 and GameState.field_hints:
-		task += "\n"+tr("Look at a find and press %s.   %s shows your field kit.")%[Brief.key_name("interact"),Brief.key_name("field_kit")]
+		task += "\n"+tr("%s   Inspect a find      %s   Map & guide      %s   Field kit")%[Brief.key_name("interact"),Brief.key_name("field_map"),Brief.key_name("field_kit")]
 	GameState.show_message(task,8.0)
 	_autosave()
 
@@ -831,6 +832,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			_equip(FieldKit.IDS[slot])
 			get_viewport().set_input_as_handled()
 			return
+	if event.is_action_pressed("field_map") and _can_act():
+		get_viewport().set_input_as_handled()
+		desk.request_map()
+		_open("journal")
+		return
 	if event.is_action_pressed("journal") and _can_act():
 		get_viewport().set_input_as_handled()
 		_open("journal")

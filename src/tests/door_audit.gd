@@ -3,11 +3,12 @@ extends Node
 ## Every visible mesh gets an exact (triangle) collider on layer 20, then:
 ##  * each closed door is scanned on a 1 cm grid across the doorway (+15 cm around):
 ##    a ray that crosses the wall without touching anything is a see-through gap;
-##  * the swing is stepped in 5° and the leaf volume tested against everything else;
+##  * the swing is stepped in 1° and the leaf volume tested against everything else;
 ##  * every room wall is scanned on a 4 cm grid for holes that are not doorways or windows;
 ##  * every window opening is scanned for gaps around frame and glass.
 ## Writes a 1 cm heat map per door (red = see-through) and a text report.
 ## godot --path . res://tests/door_audit.tscn -- --out=/tmp/doors [--maps=0,1] [--no-walls]
+const V4 := preload("res://scripts/cases/nc_gen_v4.gd")
 const V3 := preload("res://scripts/cases/nc_gen_v3.gd")
 const LAYER := 1 << 19
 var out := "/tmp/doors"
@@ -28,7 +29,7 @@ func _ready() -> void:
 	GameState.calibrated = true
 	await get_tree().process_frame
 	for map in maps:
-		var c: Dictionary = V3.generate_new(map, [0, 1, 2, 3][map], base_seed + map)
+		var c: Dictionary = (V4 if "--v4" in OS.get_cmdline_user_args() else V3).generate_new(map, [0, 1, 2, 3][map], base_seed + map)
 		CaseSession.pending_case = c
 		var game: Node = load("res://scenes/case_game.tscn").instantiate()
 		get_tree().root.add_child(game)
@@ -54,11 +55,11 @@ func _ready() -> void:
 		var was := {}
 		for d: HingedDoor in doors:
 			was[d] = d._pivot.rotation.y
-			d._pivot.rotation.y = 0.0
+			d.set_leaf_angle(0.0)
 		for d: HingedDoor in doors:
 			await _door(map, d)
 		for d: HingedDoor in doors:
-			d._pivot.rotation.y = was[d]
+			d.set_leaf_angle(was[d])
 		for w: Dictionary in game.dread.storm.windows:
 			_window(map, w)
 		if walls:
@@ -154,7 +155,7 @@ func _door(map: int, d: HingedDoor) -> void:
 	var h := d.height
 	var pivot: Node3D = d._pivot
 	var tf := d.global_transform
-	pivot.rotation.y = 0.0
+	d.set_leaf_angle(0.0)
 	for i in 2: await get_tree().physics_frame
 	# A free-standing locker has no surrounding wall or lintel.
 	# Scan its actual cabinet opening and check the full swing as for a door.
@@ -200,11 +201,11 @@ func _door(map: int, d: HingedDoor) -> void:
 	var target: float = d.open_angle
 	var signs := [1.0] if not d.swing_away else [1.0, -1.0]
 	for sgn: float in signs:
-		var ang := 5.0
-		pivot.rotation.y = 0.0
+		var ang := 1.0
+		d.set_leaf_angle(0.0)
 		d._set_axis(target * sgn)
 		while ang <= absf(target) + 0.1:
-			pivot.rotation.y = deg_to_rad(ang * signf(target) * sgn)
+			d.set_leaf_angle(deg_to_rad(ang * signf(target) * sgn))
 			var q := PhysicsShapeQueryParameters3D.new()
 			q.shape = shape
 			q.collision_mask = LAYER
@@ -216,13 +217,13 @@ func _door(map: int, d: HingedDoor) -> void:
 			if not hits.is_empty():
 				block += " %s%.0f°:%s" % ["-" if sgn < 0 else "", ang, _mesh_name(hits[0])]
 				break
-			ang += 5.0
-	pivot.rotation.y = 0.0
+			ang += 1.0
+	d.set_leaf_angle(0.0)
 	d._set_axis(0.0)
 	var status := "OK"
 	var gap_px: int = total
 	if gap_px > 6: status = "GAP"
-	if block != "": status += " BLOCK"
+	if block != "": status = "BLOCK" if status=="OK" else status+" BLOCK"
 	if status != "OK": problems += 1
 	lines.append("door %-22s at %s w%.3f h%.3f  gaps cm² %s  top rows %d  swing%s  -> %s  [%s]" % [
 		d.name, Vector3(snappedf(tf.origin.x, 0.01), 0, snappedf(tf.origin.z, 0.01)), w, h, gaps, top_rows.size(), block if block != "" else " clear", status, fname])

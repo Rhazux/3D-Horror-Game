@@ -32,6 +32,7 @@ var is_open := false
 # A wide-throw hinge sits on the face of the frame. The closed leaf
 # stays centred in the reveal. Other door models keep their own pivot.
 var wide_throw := false
+var brush_joint := false
 const PARK_ANGLE := 171.0
 const JAMB_OFFSET := .127
 var swing := 0.0                 # skutečný úhel otevření (znaménko podle strany hráče)
@@ -57,6 +58,24 @@ func _set_axis(angle_deg: float) -> void:
 	_pivot.position.z = z
 	_body.position.z = -z
 
+
+# Double-action offset hinge. The leaf first clears the rebate on its own
+# edge, then the second knuckle carries it out past the face of the frame.
+# At rest both offsets cancel. The body, hardware, occluder and collider travel together.
+func set_leaf_angle(rad: float) -> void:
+	if wide_throw:
+		var extension := smoothstep(deg_to_rad(15.), deg_to_rad(58.), absf(rad))
+		var z := -signf(rad) * lerpf(HALF_THICK, JAMB_OFFSET, extension)
+		_pivot.position.z = z
+		_body.position.z = -z
+	# At the stile the square outer corner sweeps almost 1.4 mm further
+	# than the centre line. A small lift-off cam clears the other leaf
+	# and its rubber seal before the main swing, in either direction.
+	if brush_joint or model in ["ward_door_leaf","or_door_leaf"]:
+		var angle := absf(rad)
+		var takeup := minf(.0029,.088*sin(angle))
+		_body.position.x = -takeup*(1.0-smoothstep(.053,.21,angle))
+	_pivot.rotation.y = rad
 
 func _ready() -> void:
 	_pivot = Node3D.new()
@@ -161,7 +180,7 @@ func set_open(v: bool, speed: float = 1.0, sound: bool = true) -> void:
 		swing = open_angle
 	if v:
 		_set_axis(swing)
-	_tween.tween_property(_pivot, "rotation:y", deg_to_rad(swing if v else 0.0), (1.49 if wide_throw else 1.2) / speed)
+	_tween.tween_method(set_leaf_angle,_pivot.rotation.y,deg_to_rad(swing if v else 0.0),(1.49 if wide_throw else 1.2)/speed)
 	_tween.tween_callback(func() -> void:
 		_busy=false
 		if _occlusion:_occlusion.show()
@@ -188,7 +207,7 @@ func restore_closed() -> void:
 	is_open = false
 	_busy = false
 	swing = 0.0
-	_pivot.rotation.y = 0.0
+	set_leaf_angle(0.0)
 	_set_axis(0.0)
 
 
@@ -202,9 +221,9 @@ func restore_open(angle := 0.0) -> void:
 	swing = angle if angle != 0.0 else open_angle
 	# Upgrade a saved square opening without changing its handing.
 	if wide_throw: swing = signf(swing) * PARK_ANGLE
-	_pivot.rotation.y = 0.0
+	set_leaf_angle(0.0)
 	_set_axis(swing)
-	_pivot.rotation.y = deg_to_rad(swing)
+	set_leaf_angle(deg_to_rad(swing))
 
 
 ## Prudké zabouchnutí (hororová událost).

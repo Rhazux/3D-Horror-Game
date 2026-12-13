@@ -296,6 +296,9 @@ func _case_doors() -> void:
 		var need: String = lk[2]
 		var locked := need != ""
 		var msg := tr("door.key_required").format({"item": GameState.item_name(need)}) if locked else tr("door.locked")
+		if locked and Lib.PICKUP_ROOM.has(need) and GameState.field_hints:
+			var station := Terms.room(case_data,Lib.PICKUP_ROOM[need])
+			msg+="  "+tr("Check the work surfaces in %s.  [%s] Map") % [station,preload("res://scripts/cases/case_brief.gd").key_name("field_map")]
 		var dname := "%s_%s" % [lk[0], lk[1]]
 		var hd: HingedDoor
 		if along_x:

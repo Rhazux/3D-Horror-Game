@@ -61,7 +61,16 @@ static func archive_put(save: Dictionary, status: String, result: Dictionary = {
 		if String(save["notes"][k]).strip_edges() != "":
 			notes.append(save["notes"][k])
 	var records := (save.get("found", []) as Array).filter(func(id) -> bool: return id != "uvod")
-	a.push_front({"board":save.get("board",{}),"code": code, "field_mode": c.get("field_mode","cold"), "run_id": run_id, "attempt_no": attempt_no, "title": c["title"], "level": int(c["level"]), "status": status,
+	# Keep just the physical location chosen during scene construction. The
+	# scenario code alone does not know which piece of furniture was free.
+	var locations := {}
+	if status != "rozpracovaný" and c.get("gen")=="N":
+		for record: Dictionary in c.get("evidence",[]):
+			var spot := {}
+			for k in ["field_location","field_sector","field_model"]:
+				if record.has(k): spot[k]=record[k]
+			if not spot.is_empty():locations[record.id]=spot
+	a.push_front({"locations":locations,"board":save.get("board",{}),"code": code, "field_mode": c.get("field_mode","cold"), "run_id": run_id, "attempt_no": attempt_no, "title": c["title"], "level": int(c["level"]), "status": status,
 		"pav_name": c.get("pav_name", ""), "type": c.get("type", ""), "victim_name": c.get("victim", {}).get("name", ""),
 		"date": Time.get_datetime_string_from_system(false, true), "found": int(result.get("found", records.size())), "evidence_counts": true,
 		"notes": notes, "result": result, "save": save if status == "rozpracovaný" else {}})

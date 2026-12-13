@@ -1,0 +1,72 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+DESK true found 2 at (10.33261, 0.000827, 36.571) walked 27.9647565237246
+DESK false found 2 at (10.33261, 0.000827, 36.571) walked 27.9647565237246
+INSPECT N323-AAG6V-A alibi2 2
+DESK true found 3 at (17.60015, 0.000934, 24.33183) walked 57.2621920685924
+DESK false found 3 at (17.60015, 0.000934, 24.33183) walked 57.2621920685924
+INSPECT N323-AAG6V-A trait_C 3
+INSPECT N323-AAG6V-A key 3
+DESK true found 4 at (11.76797, 0.00094, 23.20136) walked 76.9209845114092
+DESK false found 4 at (11.76797, 0.00094, 23.20136) walked 76.9209845114092
+INSPECT N323-AAG6V-A kody 4
+DESK true found 5 at (20.35085, 0.00094, 21.25326) walked 87.8024289261957
+DESK false found 5 at (20.35085, 0.00094, 21.25326) walked 87.8024289261957
+INSPECT N323-AAG6V-A unit16_B 5
+DESK true found 6 at (22.85074, 0.00094, 21.40055) walked 90.0621046641318
+DESK false found 6 at (22.85074, 0.00094, 21.40055) walked 90.0621046641318
+INSPECT N323-AAG6V-A unit16_sample 6
+DESK true found 7 at (1.727923, 0.00094, 22.6) walked 113.366701774157
+DESK false found 7 at (1.727923, 0.00094, 22.6) walked 113.366701774157
+INSPECT N323-AAG6V-A vydejka 7
+DESK true found 8 at (16.90488, 0.00094, 19.60009) walked 138.02617092093
+DESK false found 8 at (16.90488, 0.00094, 19.60009) walked 138.02617092093
+INSPECT N323-AAG6V-A predmet 8
+DESK true found 9 at (22.82467, 0.00094, 18.71951) walked 144.421604507719
+DESK false found 9 at (22.82467, 0.00094, 18.71951) walked 144.421604507719
+INSPECT N323-AAG6V-A alibi1 9
+DESK true found 10 at (7.833153, 0.00094, 19.599) walked 164.519763786113
+DESK false found 10 at (7.833153, 0.00094, 19.599) walked 164.519763786113
+INSPECT N323-AAG6V-A trait_E 10
+DESK true found 11 at (20.63236, 0.00094, 18.01996) walked 183.879469323903
+DESK false found 11 at (20.63236, 0.00094, 18.01996) walked 183.879469323903
+INSPECT N323-AAG6V-A ohledani 11
+DESK true found 12 at (21.90319, 0.00094, 17.74987) walked 185.075498849154
+DESK false found 12 at (21.90319, 0.00094, 17.74987) walked 185.075498849154
+INSPECT N323-AAG6V-A unit16_print 12
+DESK true found 13 at (15.19632, 0.00094, 17.71172) walked 199.699105913052
+DESK false found 13 at (15.19632, 0.00094, 17.71172) walked 199.699105913052
+INSPECT N323-AAG6V-A scene_photos 13
+DESK true found 14 at (11.73796, 0.00094, 17.8) walked 202.857768748654
+DESK false found 14 at (11.73796, 0.00094, 17.8) walked 202.857768748654
+INSPECT N323-AAG6V-A soupis 14
+DESK true found 15 at (12.79783, 0.00094, 16.05488) walked 205.301814448787
+DESK false found 15 at (12.79783, 0.00094, 16.05488) walked 205.301814448787
+INSPECT N323-AAG6V-A neuplna 15
+DESK true found 16 at (10.10897, 0.000853, 15.24999) walked 209.098538943334
+DESK false found 16 at (10.10897, 0.000853, 15.24999) walked 209.098538943334
+INSPECT N323-AAG6V-A alibi0 16
+DESK true found 17 at (15.2626, 0.000853, 11.41167) walked 216.017397833755
+DESK false found 17 at (15.2626, 0.000853, 11.41167) walked 216.017397833755
+INSPECT N323-AAG6V-A kopie 17
+INSPECT N323-AAG6V-A key 17
+DESK true found 18 at (23.05756, 0.000937, 11.0) walked 251.757098617149
+DESK false found 18 at (23.05756, 0.000937, 11.0) walked 251.757098617149
+INSPECT N323-AAG6V-A evidence_log 18
+DESK true found 19 at (7.833283, 0.000942, 11.39753) walked 271.693428258703
+DESK false found 19 at (7.833283, 0.000942, 11.39753) walked 271.693428258703
+INSPECT N323-AAG6V-A trait_F 19
+DESK true found 20 at (12.44711, 0.000942, 9.539929) walked 282.019971065762
+DESK false found 20 at (12.44711, 0.000942, 9.539929) walked 282.019971065762
+INSPECT N323-AAG6V-A absent 20
+DESK true found 21 at (15.46587, 0.000942, 3.570161) walked 289.253580765406
+DESK false found 21 at (15.46587, 0.000942, 3.570161) walked 289.253580765406
+INSPECT N323-AAG6V-A ambient_A 21
+DESK true found 21 at (15.46587, 0.000942, 3.570161) walked 289.253580765406
+LAB N323-AAG6V-A unit16_sample shoda
+LAB N323-AAG6V-A unit16_print rozpor
+FILTER N323-AAG6V-A ["C", "E", "F"] matching ["Emma Wilson"]
+DESK false found 21 at (15.46587, 0.000942, 3.570161) walked 289.253580765406
+ENGLISH N323-AAG6V-A result counts Evidence found: 20 of 20 · Attached: 20 · Questions answered: 2 of 2
+ENGLISH N323-AAG6V-A result counts Evidence found: 20 of 20 · Attached: 20 · Questions answered: 2 of 2
+SOLVED {"code":"N323-AAG6V-A","dimensions":[{"answer":"person_19","answer_text":"Emma Wilson","counter_record":"","counter_t":"","decisive":[{"excerpt":"Passes issued for the evening: P-26 Daniel Brooks, P-36 Hannah Dawson, P-40 Sophie Hughes, P-72 Victoria Lawson, P-39 Lucy Morgan, P-35 James Parker, P-31 Grace Turner…","id":"kody","room":"Goods reception","status":"cited","title":"Visitor pass list","where":"Goods reception · bedside cabinet · southwest"},{"excerpt":"Issues that night (a heavy service torch): no. 12 issued at 19:40 to pass P-26, not returned; no. 12 issued at 21:06 to pass P-67, not returned; no. 16 issued at 20:31…","id":"vydejka","room":"Tool store","status":"cited","title":"Store issue book · original","where":"Tool store · side table · southwest"},{"excerpt":"Recovered in the Loading bay: a heavy service torch, stamped no. 12, with the victim’s blood on it. The wound matches its shape.","id":"predmet","room":"Loading bay","status":"cited","title":"03   /   Property recovery report","where":"Loading bay · cabinet · northwest"},{"excerpt":"An altered entry in the registered ledger. Found as the original book with its copy. Read the original beside its copy and compare the altered entry with the reference…","id":"trait_E","room":"Tool store","status":"cited","title":"An altered entry in the registered ledger","where":"Tool store · cabinet · northeast"},{"excerpt":"Period photographs taken in the Loading bay the same night. Frames 4–9 show the fibres at the time of the attack and the entry at the time of the attack, already there…","id":"scene_photos","room":"Goods reception","status":"cited","title":"Scene photographs, 14 October 1996","where":"Goods reception · desk · northeast"}],"key":"who","name":"Who did it","possible_ids":["person_19"],"proves":"Tvé přílohy samy dokazují: Emma Wilson.","state":"Správně doloženo","truth_text":"Emma Wilson","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"torch","answer_text":"a heavy service torch","counter_record":"","counter_t":"","decisive":[{"excerpt":"Recovered in the Loading bay: a heavy service torch, stamped no. 12, with the victim’s blood on it. The wound matches its shape.","id":"predmet","room":"Loading bay","status":"cited","title":"03   /   Property recovery report","where":"Loading bay · cabinet · northwest"}],"key":"item","name":"With what","possible_ids":["torch"],"proves":"Tvé přílohy samy dokazují: a heavy service torch.","state":"Správně doloženo","truth_text":"a heavy service torch","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."}],"evidence":["Sorting frame rota","04   /   Fibres caught on the sack trolley handle","Visitor pass list","07   /   Split mailbag tie","05   /   Stain on the sorting floor","Store issue book · original","03   /   Property recovery report","02   /   Switchboard call log","An altered entry in the registered ledger","01   /   Medical examiner’s report","06   /   Counter token 26","Scene photographs, 14 October 1996","Attendance list","Visitors’ book","Canteen till roll","Store issue book · duty copy","Evidence log of the first inquiry","A clipped corner on the weighbill","Contractors’ sign-out sheet","An old hasp in the tool store"],"metres":356.180805008466,"mode":"standard","run_id":"1797190623-35516","score":[2,2]}

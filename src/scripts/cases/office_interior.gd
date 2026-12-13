@@ -65,7 +65,7 @@ static func furnish(n) -> void:
 	R.prop(west,"fan",Vector3(-.564,.823,.21),.34)
 	R.prop(west,"folders",Vector3(.085,.823,.248),-.155)
 	R.prop(west,"telephone",Vector3(.545,.823,.24),-.31)
-	R.prop(west,"fern",Vector3(-1.11,0,.525))
+	R.prop(west,"leaves",Vector3(-1.11,0,.525))
 	var district:=Geo.node(west,Vector3(0,2.151,.124))
 	R.prop(district,"caseboard",Vector3.ZERO).scale=Vector3(.937,.97,1)
 	n.review.image(district,preload("res://assets/ui/office_cork.jpg"),Vector2(2.69,1.456),Vector3.ZERO)
@@ -99,10 +99,10 @@ static func furnish(n) -> void:
 	rug(n,Vector3(-3.47,0,-.38),2.34,3.35,.014)
 	rug(n,Vector3(0,0,-.41),1.85,4.472,0)
 	# Interview corner.
-	R.prop(n,"settee",Vector3(-3.675,0,3.684),PI)
+	R.prop(n,"lounge",Vector3(-3.675,0,3.684),PI)
 	Geo.collider(n,Vector3(1.96,.97,.72),Vector3(-3.675,.485,3.684))
 	R.prop(n,"readinglight",Vector3(-2.328,0,3.78))
-	R.prop(n,"fern",Vector3(-5.132,0,3.78))
+	R.prop(n,"leaves",Vector3(-5.132,0,3.78))
 	Geo.cyl(n,.233,.015,Vector3(-2.328,1.383,3.78),Mats.emissive(Color("#ffbd6b"),1.85))
 	Geo.omni(n,Vector3(-2.37,1.351,3.539),Color("#ffba70"),.86,2.7,false)
 	for i in 3:
@@ -111,6 +111,22 @@ static func furnish(n) -> void:
 		Geo.box(frame,Vector3(.55,.418,.01),Vector3(0,0,.022),Mats.sheet())
 		n.review.image(frame,load("res://assets/ui/pavilon_"+locations[i+1]+".jpg"),Vector2(.485,.295),Vector3(0,.016,.029))
 		Geo.label(frame,"COUNTY RECORDS    /    "+str(1979+i*3),Vector3(0,-.165,.03),Vector3.ZERO,20,.00073,Color("#302118"))
+	R.prop(n,"waiting",Vector3(-3.611,0,2.526),PI)
+	Geo.collider(n,Vector3(1.24,.461,.52),Vector3(-3.611,.23,2.526))
+	rug(n,Vector3(-3.65,.002,2.793),2.63,1.77,0.)
+	# Keep the east circulation lane open beside the copy station.
+	R.prop(n,"copydesk",Vector3(4.84,0,1.02),-PI*.5)
+	Geo.collider(n,Vector3(.641,1.05,1.39),Vector3(4.84,.525,1.02))
+	for a in [-1.,1.]:
+		for b in [-1.,1.]:
+			Geo.box(n,Vector3(.092,3.54,.106),Vector3(5.764*a,1.77,4.174*b),oak)
+		for y in [.176,1.434]:
+			Geo.box(n,Vector3(.057,.048,8.35),Vector3(5.759*a,y,0),oak)
+			Geo.box(n,Vector3(11.57,.048,.057),Vector3(0,y,4.18*a),oak)
+		var switch:=Geo.node(n,Vector3(a*5.734,1.186,.0),-90*a)
+		Geo.box(switch,Vector3(.122,.108,.022),Vector3.ZERO,Mats.metal_cream())
+		Geo.box(switch,Vector3(.04,.054,.021),Vector3.BACK*.015,Mats.rubber(),Vector3(-11,0,0))
+	Geo.omni(n,Vector3(-3.16,2.956,2.127),Color("#ffd6aa"),.38,3.6,false)
 	# Issue store and examination cabinet near the exit.
 	for i in 3:
 		var point:=Vector3(5.43,0,-2.712+.612*i)
@@ -119,5 +135,5 @@ static func furnish(n) -> void:
 		Geo.collider(n,Vector3(.611,1.322,.52),point+Vector3.UP*.66)
 	R.prop(n,"stacks0",Vector3(5.485,0,2.847),-PI*.5)
 	Geo.collider(n,Vector3(.486,2.511,1.068),Vector3(5.485,1.251,2.847))
-	R.prop(n,"fern",Vector3(5.18,0,3.793))
+	R.prop(n,"leaves",Vector3(5.18,0,3.793))
 	R.prop(n,"fan",Vector3(-3.52,1.321,-3.56))

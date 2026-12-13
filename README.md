@@ -2,7 +2,25 @@
 
 **Shelved Files** je anglický název hry Odložené spisy. V téhle detektivce z pohledu první osoby se vracíš k neuzavřeným případům. Co svědek opravdu viděl, komu patří nalezený předmět a která část výpovědi se dá doložit? Závěry i důkazy do protokolu vybíráš sám.
 
-## Windows · 0.16.1-dev · Dveře a odběry
+## Windows · 0.16.2-dev · Výbava, laboratoř a noční služba
+
+[**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/c036b2bdec2e5ae66050815f7784363254e4cd4a/Odlozene-spisy-0.16.2-dev-UI-Windows.zip) · [Galerie s videem v ZIPu](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/4b6547dd70f4feddda776db425618d04f9a317b2) · [Video z nemocnice](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/4b6547dd70f4feddda776db425618d04f9a317b2/sluzba.mp4)
+
+![Pracoviště detektiva ve Windows sestavení](docs/atlas-0.16.2/images/hq-08-reverse.jpg)
+
+V novém případu hledej kapky přímo na podlaze a vlákna na vybavení místnosti. Číslo vedle stopy najdeš také v deníku. U mosazného štítku porovnej otisk se záznamy zaměstnanců. Než někoho obviníš, zjisti ještě, kdy se štítku mohl dotknout.
+
+![Volba nástroje v terénu](docs/atlas-0.16.2/images/ls3-tool3.jpg)
+
+**Tab** rozbalí kufr se šesti nástroji. V deníku otevři **Field tools → Laboratory**. Vlevo jsou znaky vzorku, vpravo karty osob. Tlačítko **Review** vrátí výsledek staršího porovnání.
+
+Rozbal celý ZIP a nech soubory pohromadě. Na služebně použij **Space** pro výběr adresy. V terénu slouží **E** k prozkoumání nálezu a **J** otevře deník, laboratoř i protokol. K předchozímu případu se můžeš vrátit přes archiv.
+
+[Obrazová kontrola a výsledky](docs/atlas-0.16.2/README.md) · [Výkon na 1080p High](docs/atlas-0.16.2/vykon.md) · [Návod](wiki/hra/navod-pro-hrace.md) · [Deník a omezení](wiki/vyvoj/stav-0-16-2.md)
+
+Vývojové sestavení. Stabilních 120 FPS ve všech místnostech zatím nedosahuje. SHA-256 herního ZIPu je `ea2897c7e2a0870a38d0d9409cce726252cd81dafc2c7bdab26f2f7cb6edb3ed`.
+
+## Předchozí Windows · 0.16.1-dev · Dveře a odběry
 
 [**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/912bda0f80f8a48c51c898576b0459e834370555/Odlozene-spisy-0.16.1-dev-Windows.zip) · [Galerie před a po](docs/atlas-0.16.1/README.md) · [Měření výkonu](docs/atlas-0.16.1/vykon.md) · [Deník](wiki/vyvoj/stav-0-16-1.md)
 

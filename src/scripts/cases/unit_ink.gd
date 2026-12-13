@@ -108,11 +108,17 @@ func render(record:Dictionary) -> void:
 		_:
 			var clear:bool=record.kind=="Erase"
 			var c:Color=Color("#e2e5d9") if clear else ink
-			if p.size()>1:draw_polyline(p,c,43 if clear else 5,true)
+			if p.size()>1:
+				if not clear:draw_polyline(p,Color(c,.21),8,true)
+				draw_polyline(p,c,43 if clear else 4.5,true)
 			draw_circle(b,21 if clear else 2.5,c)
 
 func _draw() -> void:
 	draw_rect(Rect2(0,0,W,H),Color("#e2e5d9"))
+	for i in 21:
+		var centre:=Vector2(97+posmod(i*187,1550),217+posmod(i*321,842))
+		draw_arc(centre,58+i*3,-.17,2.4,32,Color("#4b565407"),9,true)
+		draw_line(centre,centre+Vector2(164,13),Color("#546f7106"),28,true)
 	for i in 27:draw_line(Vector2(90,112+i*36),Vector2(1670,107+i*36),Color("#73756709"),3)
 	draw_string(FACE,Vector2(37,52),"WORKING NOTES   /   "+heading.to_upper()+"    •    UNVERIFIED",HORIZONTAL_ALIGNMENT_LEFT,1620,28,Color("#475757"))
 	draw_line(Vector2(30,69),Vector2(1730,69),Color("#899691"),2)

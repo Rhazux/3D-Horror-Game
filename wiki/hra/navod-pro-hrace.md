@@ -7,6 +7,25 @@ aliases: [Návod, Jak hrát]
 
 # První výjezd bez vyzrazení řešení
 
+## 0.16.2-dev · Jak pracovat s označenou stopou
+
+Stiskni **Tab** a prohlédni si šest nástrojů. Tlačítko u názvu nástroje říká, jak ho použít. Svítilna zůstává na **1**, zapíná se přes **F**. Krevní stopy se odebírají tamponem **2**, otisky štětcem **3**. Fotoaparát má slot **4** a spoušť na levém tlačítku myši. Na šňůru použij pinzetu **5**, na vlákna pásku **6**. U odběru počkej na výzvu **E**.
+
+**J → Field tools → Laboratory** otevře laboratoř. V horní řadě zvol vzorek, vlevo použij **Process Trace**. Vpravo vyber konkrétní osobu a stiskni **Compare**. Všímej si rozdílu mezi chybějícím znakem a rozporem. **Review** znovu ukáže provedenou kontrolu. Přes **Open Both Records** se vrátíš k originálům a **Cite pair** je přidá do protokolu. Klávesou **Backspace** se vrať do knihy. **J** odloží celý přístroj.
+
+V **Final Report** vyplň **Answers**, připoj původní záznamy v **Evidence** a před odchodem si přečti **Review & leave**. Když porovnání prokáže dotyk s předmětem, zjisti ještě, zda se předmět mezitím nepředával. Počet příloh sám o sobě o průkaznosti nerozhoduje.
+
+**Před odevzdáním** zkontroluj u každé otázky zdroje v *Review & leave*. Dvě správně odečtené hodiny mají ještě třetí podmínku. Musíš doložit, že se společná událost nemohla opakovat. Zkontroluj i horní plochy skříněk, boční stolky a oba konce přepážky. U krve se ptej, jestli máš karty všech zúčastněných. Nečitelný znak nikoho nevyloučí.
+
+1. Ve služebně použij **Space**, vyber lokaci, obtížnost a výjezd. Na korku pod **B** si nejdřív všimni, jestli je otevřený cvičný spis. Poznámky na bílé tabuli náleží konkrétnímu spisu.
+2. V úvodním hlášení si přečti, kde bylo tělo nalezeno. Žlutá páska označuje vstup. Okolnosti nálezu a dějiště události se můžou lišit.
+3. Posviť si **1** a **F**. Žluté číslo označuje nejbližší stopu. Zamiř na skvrnu či předmět. Vyčkej na výzvu **E** s příslušným číslem. Když vidíš *Move closer*, obejdi překážku a přibliž se. **2** je tampon, **3** štětec, **4** fotoaparát, **5** pinzeta, **6** páska na vlákna.
+4. V **J → Evidence** obrať nález na rub přes *Turn Over*. U nové skvrny hledej zprávu lékaře, k otisku na mosazném štítku prezenční listinu. Pod *Laboratory* zvol označení vzorku, zpracuj ho a porovnej se správným druhem referenční karty. Šňůry a tkaniny porovnej ve *Field Guide*.
+5. Shodný otisk dokládá možný kontakt s předmětem. Čas a místo si ověř zvlášť. Na obtížnosti *Beginner* lze v *Timeline* vybrat dva záznamy stejného okamžiku. Do A dej důvěryhodný čas, do B údaj kontrolovaných hodin. Tlačítko *Align B to my pair* použije rozdíl A − B. Jestli jsi vybral různé události, posun bude chybný.
+6. V *Final Report* zvol své odpovědi a dolož je původními záznamy. Vrať se k východu a odevzdej protokol. Uložení rozehrané hry ti umožní pokračovat později. Uzavřený případ ve služebně najdeš v *Case Archive*.
+
+[[vyvoj/stav-0-16-2|Přehled verze 0.16.2-dev]]
+
 ## 0.16-dev · Od žluté pásky k vlastnímu závěru
 
 **Když ti chybí nahrávka**, zkontroluj v Case druhý stupeň nápovědy po přečtení zprávy a prezenční listiny. Jakmile máš obě, najdi stejný zvuk. Hodiny s pozdějším údajem v ten samý okamžik jdou napřed. Před porovnáním výpovědí převeď časy na jedny hodiny.

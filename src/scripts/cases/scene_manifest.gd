@@ -10,7 +10,7 @@ const TOPICS = [
 static func sequence(c: Dictionary, channel: String) -> int:
 	return (str(c.get("code","legacy")) + "/field-16/" + channel).sha256_text().left(7).hex_to_int()
 
-static func build(c: Dictionary) -> Dictionary:
+static func build(c: Dictionary,edition:=2) -> Dictionary:
 	if c.get("type") != "nove" or int(c.get("gen_version",0)) != 3 or not c.has("find_place"):
 		return {}
 	var place: String = c.find_place
@@ -50,13 +50,41 @@ static func build(c: Dictionary) -> Dictionary:
 				record.title = "Loose cord" if k=="B" else "Loose fibres"
 				record.front = "Recovered by the %s. The inventory lists %s nearby. Inspect the reverse to check for ordinary transfer." % [pieces[1],pieces[2 if k=="B" else 3]]
 				record.back = ("Brown twisted cord" if k=="B" else "Short navy strands") + " also came away from the " + str(pieces[2 if k=="B" else 3]) + ". Keep this comparison separate from anything dated in the scene photographs."
+		if edition>=2:
+			var map_index:=int(c.map)
+			var spot:=str(c.room_names[place])
+			record.spot_label=spot
+			record.origin="Scene inspection"
+			record.carrier="in_situ"
+			record.source_edition=2
+			match k:
+				"sample":
+					record.title=["Stain beside the ward equipment","Stain on the cinema floor","Stain on the sorting floor","Stain beside the chapel fittings"][map_index]
+					record.front="Dried discolouration in %s. Compare the markers in Laboratory with the examiner’s report. Whose blood is accounted for?"%spot
+					record.back="A matching profile can explain a trace here. It cannot establish where the incident began. Check the original scene record for signs of movement."
+					record.facts=[{"t":"scene_source","ref":"ohledani"}]
+				"print":
+					# Public roster only. No access to culprit, eliminations or solution.
+					var people:Array=c.persons
+					var holder:Dictionary=people[sequence(c,"handling")%people.size()]
+					record.title="%s %d"%[pieces[0],serial]
+					record.marks=holder["print"].duplicate()
+					record.front="A partial handling history survives on the brass rim. Find the attendance list for staff reference prints, then compare this impression in Laboratory."
+					record.back="Anyone on duty could have handled a returned tag. A discrepancy rules out the source of this print only. Check the sign-out record before relying on it."
+					record.facts=[{"t":"handling","ref":"soupis"}]
+				"B","C":
+					var source:=str(pieces[2 if k=="B" else 3])
+					record.title=["Frayed laundry tie","Frayed film-can tie","Split mailbag tie","Loose binding cord"][map_index] if k=="B" else ["Blanket threads","Seat threads","Canvas threads","Kneeler threads"][map_index]
+					record.front="A loose strand in %s. The inventory lists %s. Turn this over and compare the construction with the Field Guide before using it."%[spot,source]
+					record.back=("Two soft plies without wax. A waxed cord has three twisted plies." if k=="B" else "Flat, fraying cotton in the colour of the local fabric. Colour alone cannot establish the source.")+" Check for a separate, dated trace."
+					record.facts=[{"t":"ordinary_transfer","ref":source}]
 		extra[id] = record
 		at.append(id)
 	var numbers := {}
 	for i in at.size():
 		numbers[at[i]] = "%02d" % (i+1)
 		if extra.has(at[i]): extra[at[i]].code = "Exhibit "+numbers[at[i]]
-	return {"role":place,"marks":numbers,"extra":extra,"layout":sequence(c,"floor"),"web":sequence(c,"tape")%3}
+	return {"edition":edition,"role":place,"marks":numbers,"extra":extra,"layout":sequence(c,"floor"),"web":sequence(c,"tape")%3}
 
 static func start(c: Dictionary) -> String:
 	var area:=String(c.room_names[c.find_place])

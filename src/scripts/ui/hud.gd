@@ -8,6 +8,7 @@ var _prompt: Label
 var _obj_box: VBoxContainer
 var _obj_label: Label
 var _msg: Label
+var _notices: VBoxContainer
 var _inv: HBoxContainer
 var _title: VBoxContainer
 var _title_bg: TextureRect   # tmavá skvrna za titulkem (čitelnost proti světlu)
@@ -46,8 +47,8 @@ func _ready() -> void:
 	_prompt.offset_top = 26
 	_prompt.offset_bottom = 60
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_prompt.add_theme_font_size_override("font_size", 27)
-	_prompt.add_theme_font_override("font", load("res://assets/fonts/CrimsonText-SemiBold.ttf"))
+	_prompt.add_theme_font_size_override("font_size", 28 if GameState.text_large else 25)
+	_prompt.add_theme_font_override("font", preload("res://assets/fonts/LiberationSans-Bold.ttf"))
 	_prompt.add_theme_color_override("font_color", Color("#fff9e8"))
 	_prompt.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	_prompt.add_theme_constant_override("shadow_offset_x", 2)
@@ -58,15 +59,15 @@ func _ready() -> void:
 
 	_obj_box = VBoxContainer.new()
 	_obj_box.position = Vector2(48, 40)
-	_obj_box.add_theme_constant_override("separation", 2)
+	_obj_box.add_theme_constant_override("separation", 7)
 	root.add_child(_obj_box)
-	var head := UITheme.label(tr("hud.current_objective"), 18, Color(0.85, 0.3, 0.24))
+	var head := UITheme.label(tr("hud.current_objective").to_upper(), 21, Color("#ffcf83"))
 	head.add_theme_font_override("font", load("res://assets/fonts/Anton-Regular.ttf"))
 	_obj_box.add_child(head)
-	_obj_label = UITheme.label("", 25, Color("#fff9e8"))
-	_obj_label.add_theme_font_override("font", load("res://assets/fonts/CrimsonText-SemiBold.ttf"))
+	_obj_label = UITheme.label("", 26 if GameState.text_large else 23, Color("#fff9e8"))
+	_obj_label.add_theme_font_override("font", preload("res://assets/fonts/LiberationSans-Bold.ttf"))
 	_obj_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_obj_label.custom_minimum_size.x = 520
+	_obj_label.custom_minimum_size.x = 564
 	_obj_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	_obj_label.add_theme_constant_override("shadow_offset_x", 2)
 	_obj_label.add_theme_constant_override("shadow_offset_y", 2)
@@ -76,17 +77,24 @@ func _ready() -> void:
 	_obj_box.add_child(_obj_label)
 	_obj_box.modulate.a = 0.0
 
+	# A single bottom-up column owns notifications and diegetic captions.
+	_notices = VBoxContainer.new()
+	_notices.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_notices.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_notices.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_notices.anchor_left = .065
+	_notices.anchor_right = .935
+	_notices.offset_left = 0
+	_notices.offset_right = 0
+	_notices.offset_top = -126
+	_notices.offset_bottom = -126
+	_notices.add_theme_constant_override("separation", 13)
+	root.add_child(_notices)
 	_msg = Label.new()
-	_msg.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	_msg.anchor_left=.08
-	_msg.anchor_right=.92
-	_msg.offset_left=0
-	_msg.offset_right=0
-	_msg.offset_top=-197
-	_msg.offset_bottom=-94
+	_msg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_msg.vertical_alignment=VERTICAL_ALIGNMENT_BOTTOM
 	_msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_msg.add_theme_font_size_override("font_size", 27)
+	_msg.add_theme_font_size_override("font_size", 30 if GameState.text_large else 27)
 	_msg.add_theme_font_override("font", load("res://assets/fonts/CrimsonText-SemiBold.ttf"))
 	_msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_msg.add_theme_color_override("font_color", Color("#fff9e8"))
@@ -96,14 +104,19 @@ func _ready() -> void:
 	_msg.modulate.a = 0.0
 	_msg.add_theme_color_override("font_outline_color", Color(0,0,0,.94))
 	_msg.add_theme_constant_override("outline_size", 4)
-	root.add_child(_msg)
+	_notices.add_child(_msg)
+	_msg.hide()
+	_notices.resized.connect(_fit_prompt)
+	_obj_box.item_rect_changed.connect(_fit_prompt)
 
-	_case_status = UITheme.label("", 19, Color("#fff4d4"))
-	_case_status.add_theme_font_override("font", load("res://assets/fonts/Anton-Regular.ttf"))
+	_case_status = UITheme.label("", 21 if GameState.text_large else 18, Color("#fff5db"))
+	_case_status.add_theme_font_override("font",preload("res://assets/fonts/LiberationSans-Bold.ttf"))
+	_case_status.add_theme_color_override("font_outline_color", Color("#071517e8"))
+	_case_status.add_theme_constant_override("outline_size",5)
 	_case_status.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	_case_status.offset_left = 48
 	_case_status.offset_top = -72
-	_case_status.offset_right = 660
+	_case_status.offset_right = 48
 	_case_status.add_theme_color_override("font_shadow_color", Color.BLACK)
 	_case_status.add_theme_constant_override("shadow_offset_y", 2)
 	root.add_child(_case_status)
@@ -171,6 +184,7 @@ func case_status(count: int, solved: bool) -> void:
 func attach_field_kit(kit:Control) -> void:
 	_field_kit=kit
 	kit.item_rect_changed.connect(_layout_case_status)
+	_case_status.get_parent_control().resized.connect(_layout_case_status)
 	_layout_case_status.call_deferred()
 
 func _layout_case_status() -> void:
@@ -178,12 +192,34 @@ func _layout_case_status() -> void:
 	var font:=_case_status.get_theme_font("font")
 	var points:=_case_status.get_theme_font_size("font_size")
 	var text_end:=_case_status.global_position.x+font.get_string_size(_case_status.text,HORIZONTAL_ALIGNMENT_LEFT,-1,points).x
+	_case_status.offset_right = ceilf(text_end) + 2.0
 	var dock:=_field_kit.get_global_rect()
 	var top:float=-72.0
 	if text_end+14.0>dock.position.x:
 		top=minf(top,dock.position.y-_case_status.get_parent_control().size.y-font.get_height(points)-10.0)
 	_case_status.offset_top=top
 	_case_status.offset_bottom=top+font.get_height(points)
+	# The case label moves above the tray on narrow screens. Reserve both
+	# footprints, including the outline and the selected pocket's short lift.
+	var bottom := _notices.get_parent_control().get_global_rect().end.y
+	var safe_edge := minf(dock.position.y, _case_status.global_position.y) - bottom - 18.0
+	_notices.offset_top = safe_edge
+	_notices.offset_bottom = safe_edge
+	_fit_prompt()
+
+func attach_caption(label: Label) -> void:
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.hide()
+	_notices.add_child(label)
+
+func _fit_prompt() -> void:
+	# Interaction hints are redundant when the open tray covers the reticle.
+	if not is_instance_valid(_field_kit): return
+	var ceiling := _notices.get_global_rect().position.y - 12.0
+	_prompt.visible = _notices.visible and _prompt.get_global_rect().end.y < ceiling
+	# On a tall open tray, the short-lived notice takes priority. The current
+	# objective returns with the same tween and text as soon as space allows.
+	_obj_box.visible = _notices.visible and _obj_box.get_global_rect().end.y < ceiling
 
 
 func bind(p: Player) -> void:
@@ -218,10 +254,12 @@ func _on_notify(text: String, duration: float) -> void:
 	if _msg_tween:
 		_msg_tween.kill()
 	_msg.text = text
+	_msg.visible = not text.is_empty()
 	_msg_tween = create_tween()
 	_msg_tween.tween_property(_msg, "modulate:a", 1.0, 0.25)
 	_msg_tween.tween_interval(duration)
 	_msg_tween.tween_property(_msg, "modulate:a", 0.0, 0.8)
+	_msg_tween.tween_callback(_msg.hide)
 
 
 func _on_inventory() -> void:
@@ -314,4 +352,5 @@ func set_hud_visible(v: bool) -> void:
 	_prompt.visible = v
 	_dot.visible = v
 	_inv.visible = v
-	_msg.visible = v
+	_notices.visible = v
+	if v: _fit_prompt()

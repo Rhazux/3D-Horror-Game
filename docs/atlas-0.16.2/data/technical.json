@@ -1,0 +1,172 @@
+[
+  {
+    "code": "N113-AAG6L-A",
+    "score": [
+      2,
+      2
+    ],
+    "mode": "standard",
+    "metres": 581.8,
+    "archive": true
+  },
+  {
+    "code": "N123-AAG6M-A",
+    "score": [
+      2,
+      2
+    ],
+    "mode": "standard",
+    "metres": 386.5,
+    "archive": true
+  },
+  {
+    "code": "N133-AAG6N-A",
+    "score": [
+      3,
+      3
+    ],
+    "mode": "standard",
+    "metres": 550.3,
+    "archive": true
+  },
+  {
+    "code": "N143-AAG6P-A",
+    "score": [
+      3,
+      3
+    ],
+    "mode": "standard",
+    "metres": 519.0,
+    "archive": true
+  },
+  {
+    "code": "N213-AAG6Q-A",
+    "score": [
+      2,
+      2
+    ],
+    "mode": "standard",
+    "metres": 353.9,
+    "archive": true
+  },
+  {
+    "code": "N223-AAG6R-A",
+    "score": [
+      3,
+      3
+    ],
+    "mode": "standard",
+    "metres": 403.5,
+    "archive": true
+  },
+  {
+    "code": "N223-AD5JS-A",
+    "score": [
+      2,
+      2
+    ],
+    "mode": "standard",
+    "metres": 374.6,
+    "archive": true
+  },
+  {
+    "code": "N233-AAG6S-A",
+    "score": [
+      3,
+      3
+    ],
+    "mode": "standard",
+    "metres": 344.6,
+    "archive": true
+  },
+  {
+    "code": "N243-AAG6T-A",
+    "score": [
+      4,
+      4
+    ],
+    "mode": "standard",
+    "metres": 310.4,
+    "archive": true
+  },
+  {
+    "code": "N313-AAG6U-A",
+    "score": [
+      2,
+      2
+    ],
+    "mode": "standard",
+    "metres": 426.6,
+    "archive": true
+  },
+  {
+    "code": "N323-AAG6V-A",
+    "score": [
+      2,
+      2
+    ],
+    "mode": "standard",
+    "metres": 356.2,
+    "archive": true
+  },
+  {
+    "code": "N333-AAG6W-A",
+    "score": [
+      4,
+      4
+    ],
+    "mode": "standard",
+    "metres": 384.7,
+    "archive": true
+  },
+  {
+    "code": "N343-AAG6X-A",
+    "score": [
+      3,
+      3
+    ],
+    "mode": "standard",
+    "metres": 407.3,
+    "archive": true
+  },
+  {
+    "code": "N413-AAG6Y-A",
+    "score": [
+      3,
+      3
+    ],
+    "mode": "standard",
+    "metres": 311.8,
+    "archive": true
+  },
+  {
+    "code": "N423-AAG6Z-A",
+    "score": [
+      2,
+      2
+    ],
+    "mode": "standard",
+    "metres": 320.8,
+    "archive": true
+  },
+  {
+    "code": "N433-AAG62-A",
+    "score": [
+      4,
+      4
+    ],
+    "mode": "standard",
+    "metres": 517.9,
+    "archive": true
+  },
+  {
+    "code": "N443-AAG63-A",
+    "score": [
+      3,
+      3
+    ],
+    "mode": "standard",
+    "metres": 360.5,
+    "archive": true
+  }
+]

@@ -7,6 +7,8 @@ aliases: [Wiki, Rozcestník wiki]
 
 # Odložené spisy – wiki projektu
 
+[[vyvoj/stav-0-16-2|0.16.2-dev · Místo nálezu, služebna a měření]] · [[hra/navod-pro-hrace|První výjezd]] · [Snímky](../docs/atlas-0.16.2/README.md)
+
 [[vyvoj/stav-0-16-1|0.16.1-dev · Dveře v kapli, dosah a výkon při nálezech]]
 
 ## 2026-12-13 · 0.16-dev

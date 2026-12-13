@@ -35,11 +35,11 @@ func build_room() -> void:
 	Geo.box(self, Vector3(12,.15,9), Vector3.UP*3.86, Mats.solid(Color("#898575"),.95))
 	for side in [-1,1]:
 		if side==1:
-			Geo.solid_box(self, Vector3(12,3.8,.18), Vector3(0,1.9,4.5), Mats.wall_cream())
-		Geo.solid_box(self, Vector3(.18,3.8,9), Vector3(side*6,1.9,0), Mats.wall_cream())
+			Geo.solid_box(self, Vector3(12,3.8,.18), Vector3(0,1.9,4.5), Mats.solid(Color("#abb5aa"),.92))
+		Geo.solid_box(self, Vector3(.18,3.8,9), Vector3(side*6,1.9,0), Mats.solid(Color("#abb5aa"),.92))
 
 func rear_windows() -> void:
-	var wall:=Mats.wall_cream()
+	var wall:=Mats.solid(Color("#abb5aa"),.92)
 	var steel:=Mats.metal_green()
 	var sill:=1.86
 	var top:=2.94
@@ -51,6 +51,10 @@ func rear_windows() -> void:
 		Geo.solid_box(self,Vector3(left-edge,top-sill,.30),Vector3((left+edge)*.5,2.4,-4.5),wall)
 		edge=x+.95
 		var bay:=Geo.node(self,Vector3(x,sill,-4.55))
+		Geo.box(bay,Vector3(2.07,.043,.384),Vector3(0,-.021,.18),Mats.wood())
+		for edge_x in [-.984,.984]:
+			Geo.box(bay,Vector3(.069,1.14,.075),Vector3(edge_x,.54,.22),steel)
+		Geo.box(bay,Vector3(2.01,.082,.099),Vector3(0,1.089,.234),steel)
 		var slats:=MultiMesh.new()
 		var blade:=BoxMesh.new()
 		blade.size=Vector3(1.92,.005,.056)
@@ -103,7 +107,7 @@ func environment() -> void:
 	add_child(we)
 
 	density=GPUParticles3D.new()
-	density.amount=36
+	density.amount=10
 	density.lifetime=5
 	density.preprocess=3
 	density.visibility_aabb=AABB(Vector3(-4,-2,-4),Vector3(8,5,8))
@@ -224,7 +228,7 @@ func records_return(attempts) -> void:
 		Geo.box(tray,Vector3(.245,.019,.345),Vector3.UP*.016,Mats.sheet())
 		for x in [-.15,.15]: Geo.box(tray,Vector3(.01,.088,.394),Vector3(x,.038,0),metal)
 	prop("case_folio",casework.to_global(Vector3(-.42,.912,.04)),14)
-	work_light(Vector3(2.44,3.24,2.77),review.wall.position,Color("#ffddae"),1.52,54)
+	work_light(Vector3(2.44,3.24,2.77),review.wall.position,Color("#ffddae"),1.18,61)
 	prop("wall_clock",Vector3(-3.78,2.843,4.33),180)
 
 func planning_wall() -> void:
@@ -324,6 +328,10 @@ func reference_desk() -> void:
 		Geo.cyl(pen,.008,.032,Vector3(0,0,-.059),Mats.chrome(),Vector3(90,0,0),12)
 		Geo.box(pen,Vector3(.003,.004,.043),Vector3(0,.008,-.049),Mats.chrome())
 	Unit.prop(self,"folders",at+Vector3(.174,.794,.667),1.52)
+	Unit.prop(self,"calendar",at+Vector3(.25,.794,.411),-1.42)
+	Unit.prop(self,"pending",at+Vector3(.052,.794,-.603),1.48)
+	Unit.prop(self,"box",at+Vector3(-.01,0,-1.235),.16)
+	Geo.collider(self,Vector3(.54,.34,.43),at+Vector3(-.01,.17,-1.235))
 	target("practice","Investigation book",at+Vector3(.12,1.02,.08),Vector3(.82,.43,1.62),0)
 
 func issue_counter() -> void:
@@ -334,10 +342,16 @@ func issue_counter() -> void:
 		Geo.box(self,Vector3(.90,.23,.04),at+Vector3(x,.64,.34),Mats.metal_green())
 		Geo.box(self,Vector3(.17,.024,.044),at+Vector3(x,.65,.381),Mats.chrome())
 	var kit:=Geo.node(self,at+Vector3(-.14,.917,0))
+	Unit.prop(kit,"latches",Vector3.ZERO)
 	Geo.box(kit,Vector3(.91,.093,.51),Vector3.ZERO,Mats.leather(Color("#433b30")))
 	Geo.box(kit,Vector3(.84,.018,.45),Vector3(0,.05,0),Mats.rubber())
 	var lid:=Geo.node(kit,Vector3(0,.072,-.23))
 	lid.rotation_degrees.x=-14
+	Unit.prop(lid,"refills",Vector3(0,0,.037))
+	for s in [-1,1]:
+		Geo.box(lid,Vector3(.013,.459,.011),Vector3(.451*s,.21,.023),Mats.chrome())
+	Geo.box(lid,Vector3(.91,.011,.012),Vector3(0,.438,.023),Mats.chrome())
+	Geo.label(lid,"FIELD SERVICES    /    SAMPLE STOCK     ·     04",Vector3(0,.36,.038),Vector3.ZERO,26,.00079,Color("#eee5c5"))
 	Geo.box(lid,Vector3(.91,.46,.046),Vector3(0,.21,0),Mats.leather(Color("#403a32")))
 	Geo.box(lid,Vector3(.85,.396,.012),Vector3(0,.21,.03),Mats.rubber())
 	for side in [-1,1]:
@@ -417,8 +431,7 @@ func filing_wall(attempts: Array) -> void:
 		Geo.box(self,Vector3(.015,.028,.52),tray+Vector3(dx,.01,0),Mats.chrome())
 	Geo.box(self,Vector3(.48,.21,.035),tray+Vector3(0,.1,.275),Mats.metal_green())
 	Geo.box(self,Vector3(.18,.025,.052),tray+Vector3(0,.12,.305),Mats.chrome())
-	for i in mini(9,attempts.size()):
-		Geo.box(self,Vector3(.406,.21,.024),tray+Vector3(0,.133,-.21+i*.047),Mats.sheet())
+	Unit.prop(self,"hangers",tray+Vector3(0,.017,.05))
 	if not attempts.is_empty():
 		Geo.sign_plate(self,str(attempts[0].code),tray+Vector3(0,.213,.297),0,.37,.075)
 	Unit.prop(self,"box",Vector3(-4.52,0,-2.962),.14)

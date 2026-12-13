@@ -1,0 +1,45 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+USAGE 0 viewports 2 vram 539330016 tex 414719488 draws 1151
+CYCLE 0 office streams 2 nodes 1174 resources 475.0
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+RETURN 0
+USAGE 1 viewports 2 vram 1475757632 tex 1203500032 draws 1160
+CYCLE 1 office streams 2 nodes 1180 resources 645.0
+RETURN 1
+USAGE 2 viewports 2 vram 1518458256 tex 1245462528 draws 1160
+CYCLE 2 office streams 2 nodes 1180 resources 655.0
+RETURN 2
+USAGE 3 viewports 2 vram 1535669936 tex 1262244864 draws 1160
+CYCLE 3 office streams 2 nodes 1180 resources 659.0
+RETURN 3
+USAGE 4 viewports 2 vram 1536846816 tex 1262244864 draws 1160
+CYCLE 4 office streams 2 nodes 1180 resources 660.0
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+RETURN 4
+USAGE 5 viewports 2 vram 1536846816 tex 1262244864 draws 1160
+CYCLE 5 office streams 1 nodes 1180 resources 661.0
+RETURN 5
+USAGE 6 viewports 2 vram 1536846816 tex 1262244864 draws 1160
+CYCLE 6 office streams 2 nodes 1180 resources 661.0
+RETURN 6
+USAGE 7 viewports 2 vram 1536883664 tex 1262244864 draws 1160
+CYCLE 7 office streams 2 nodes 1180 resources 661.0
+RETURN 7
+USAGE 8 viewports 2 vram 1536883664 tex 1262244864 draws 1160
+CYCLE 8 office streams 2 nodes 1180 resources 661.0
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+RETURN 8
+USAGE 9 viewports 2 vram 1536883664 tex 1262244864 draws 1160
+CYCLE 9 office streams 2 nodes 1180 resources 661.0
+RETURN 9
+USAGE 10 viewports 2 vram 1536883664 tex 1262244864 draws 1160
+CYCLE 10 office streams 2 nodes 1180 resources 661.0
+RETURN 10
+USAGE 11 viewports 2 vram 1536920512 tex 1262244864 draws 1160
+CYCLE 11 office streams 2 nodes 1180 resources 661.0
+RETURN 11
+USAGE 12 viewports 2 vram 1536920512 tex 1262244864 draws 1160
+CYCLE 12 office streams 2 nodes 1180 resources 661.0
+LIFECYCLE PASS [2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2]

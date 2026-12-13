@@ -1,0 +1,180 @@
+[
+  {
+    "model": "token",
+    "materials": 4,
+    "triangles": 1728,
+    "uv": true,
+    "textures": [],
+    "sha256": "b25cd94ba2199e2ff5c511bb6527f3d47d521f05e03f71bb31367cf86a08ec22"
+  },
+  {
+    "model": "fray",
+    "materials": 1,
+    "triangles": 2592,
+    "uv": true,
+    "textures": [],
+    "sha256": "f4410cbef445c67626564e1c4d35d0729e7fafac88f2503a05da5da77bd6cf70"
+  },
+  {
+    "model": "thread",
+    "materials": 1,
+    "triangles": 6912,
+    "uv": true,
+    "textures": [],
+    "sha256": "2a90908d3fd6bf3cb034b4a777302a2bcfbd95d642a7762288e37c454553f173"
+  },
+  {
+    "model": "hangers",
+    "materials": 7,
+    "triangles": 2928,
+    "uv": true,
+    "textures": [
+      "stock.jpg"
+    ],
+    "sha256": "678819a3b7ca291b68089a34a6c1e698bbc1ed148a51817173e8b49d4b906083"
+  },
+  {
+    "model": "latches",
+    "materials": 4,
+    "triangles": 3460,
+    "uv": true,
+    "textures": [],
+    "sha256": "bc8cedff85e038cd36ed7bfa800f240c85ebb7f42d9fb6172fb00dcc4f4c85aa"
+  },
+  {
+    "model": "refills",
+    "materials": 9,
+    "triangles": 4180,
+    "uv": true,
+    "textures": [
+      "enamel.jpg",
+      "stock.jpg"
+    ],
+    "sha256": "8ce2975b30e7e4c757c8570ae5b2bac25fc9bcaf645494ab7b8f221b79b1ed23"
+  },
+  {
+    "model": "waiting",
+    "materials": 6,
+    "triangles": 2932,
+    "uv": true,
+    "textures": [
+      "oak.jpg",
+      "stock.jpg"
+    ],
+    "sha256": "9a74f0db13bf16039e67d3b5acd0fcc34e45d66fd56b14c2601e25eb23165eb9"
+  },
+  {
+    "model": "lounge",
+    "materials": 5,
+    "triangles": 6692,
+    "uv": true,
+    "textures": [
+      "oak.jpg"
+    ],
+    "sha256": "b96577f5a1176465a671f83ac360ace5da31f36d87f2638a4fca46ccbeb31941"
+  },
+  {
+    "model": "leaves",
+    "materials": 4,
+    "triangles": 9624,
+    "uv": true,
+    "textures": [],
+    "sha256": "e6f4add838c9197e86a059bb998d859ff89786b4af9b1cf900509dbd9dd4e935"
+  },
+  {
+    "model": "pending",
+    "materials": 5,
+    "triangles": 592,
+    "uv": true,
+    "textures": [
+      "stock.jpg"
+    ],
+    "sha256": "c2da54d36cee4f32f5afaada0da203b7c15767b194af3869775293817c3a44a8"
+  },
+  {
+    "model": "calendar",
+    "materials": 5,
+    "triangles": 800,
+    "uv": true,
+    "textures": [
+      "oak.jpg"
+    ],
+    "sha256": "0d63666ae2613c183c8db1db035ad8100beef3b03b8eab99bb197662258c1c1d"
+  },
+  {
+    "model": "copydesk",
+    "materials": 8,
+    "triangles": 3716,
+    "uv": true,
+    "textures": [
+      "enamel.jpg",
+      "oak.jpg",
+      "stock.jpg"
+    ],
+    "sha256": "5181845ce1f5795b0f2b6bc3a04e6c46b80c9b65d1b715ef9308f363c58e2016"
+  },
+  {
+    "model": "web0",
+    "materials": 2,
+    "triangles": 1336,
+    "uv": true,
+    "textures": [
+      "caution.png"
+    ],
+    "sha256": "f9ff786416d5a7268c03fd480921c6ef174ec0b3711cd20391a6c4f03e5b789b"
+  },
+  {
+    "model": "web1",
+    "materials": 2,
+    "triangles": 1336,
+    "uv": true,
+    "textures": [
+      "caution.png"
+    ],
+    "sha256": "301f9d0c5af61d4ad5d1695b46863d4dcd6ff52cb5c7572c7375b08c8091a7ff"
+  },
+  {
+    "model": "web2",
+    "materials": 2,
+    "triangles": 1336,
+    "uv": true,
+    "textures": [
+      "caution.png"
+    ],
+    "sha256": "a48bcd4ad3b5d6b476c80f0e2baaf4940d4035b17091d03026224e6753a62f8e"
+  },
+  {
+    "model": "remnant0",
+    "materials": 3,
+    "triangles": 1088,
+    "uv": true,
+    "textures": [],
+    "sha256": "5f30f6dbd8c13516af9ff5fe811200739a22a0e1b0094755b5777ff29616e4a7"
+  },
+  {
+    "model": "remnant1",
+    "materials": 3,
+    "triangles": 564,
+    "uv": true,
+    "textures": [],
+    "sha256": "45f6a72dca5ce96b5ea18aa74a926d538dbd9521ccdb81819acf116d8fa8c25e"
+  },
+  {
+    "model": "remnant2",
+    "materials": 4,
+    "triangles": 108,
+    "uv": true,
+    "textures": [
+      "stock.jpg"
+    ],
+    "sha256": "a394d9d4cb38bd5125c973f7749aaf89628d2ff845bb80f2197a90df2a0ba91e"
+  },
+  {
+    "model": "remnant3",
+    "materials": 4,
+    "triangles": 1224,
+    "uv": true,
+    "textures": [],
+    "sha256": "0730fa147122f654dd23b770750379ed25349b37fc7560c3ef52a2b656845f23"
+  }
+]

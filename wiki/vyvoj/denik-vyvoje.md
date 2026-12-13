@@ -7,6 +7,18 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 13. 12. 2026 · uzavření měření 0.16.2
+
+[[stav-0-16-2|Před přechodem na 0.17]] jsem zopakoval překrytí v třídírně a ověřil rozložení se zvukovými titulky na všech čtyřech adresách. V kartotéce zůstává v datech snímek 137,8 ms. Medián 1% low nemocnice je po třech spuštěních 77,3 FPS. Jeden první běh s 88 FPS vystihoval jen část problému.
+
+## 13. 12. 2026 · 0.16.2-dev
+
+Při prvním průchodu kaplí se podařilo zopakovat zablokování u židle i po obnovení uložené pozice. Oprava opakuje pohyb s menší rezervou pouze po sérii kontaktů s podlahou. Hráč odešel, odevzdal protokol a zkontroloval archiv. Opravený balíček d56f625 prošel znovu 17 technickými případy a kontrolou souborů po stažení.
+
+Druhá úprava 0.16.2-dev přidala nový dvousloupcový pohled na laboratorní stopy a karty, kontrastnější knihu a protokol, jednotné portréty osob a rychlou volbu výbavy. Při kontrole 720p s velkým písmem se lámaly názvy filtrů. Po úpravě se zalamuje celá volba. Technická zkouška původně hledala jen kód vzorku. Po rozšíření popisku o druh stopy bylo nutné změnit hledaný text. Požadavek na výběr vzorku i porovnání zůstal stejný. Na balíčku c036b2b prošlo všech 17 scénářů. V samostatném pátém spisu jsem chybně vyvodil totožnost z otisku a neúplné knihy výdeje. Poučení a záznamy jsou v [rozboru se spoilery](../../docs/atlas-0.16.2/data/hrani.md).
+
+[[vyvoj/stav-0-16-2|Místo nálezu a noční služba]] · Zrušeny společné podložky v terénu. Volné plochy na stole se rezervují před přidáním dekorací. Po první obrazové kontrole jsme přesunuli značky dvou stolních stop z podlahy na stejný kus nábytku. V laboratoři lze porovnat otisk z mosazného štítku s indexem pracovníků. Na korku jsme vedli provázky po okrajích textu. Blender obsahuje 19 nových editovatelných sestav. Ověření zahrnuje 17 technických vyšetřování, 48 scén a tři měření tras v obou verzích. Podrobnosti jsou v [[technika/vykon|měření]] a [galerii](../../docs/atlas-0.16.2/README.md).
+
 ## 13. 12. 2026 · 0.16.1-dev
 
 [[vyvoj/stav-0-16-1|Dveře, dosah a plynulost]] · V kapli 4/4 průchodů a 32/32 shod výzvy s dosahem. Připravené filtry a postupné otevření spisu i magnetofonu. V nemocnici klesl nejdelší snímek při E z 26,7 na 12,4 ms.

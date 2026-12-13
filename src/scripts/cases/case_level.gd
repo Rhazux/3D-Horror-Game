@@ -732,6 +732,15 @@ func _case_dress() -> void:
 ## Drobnosti na stolech, které zůstaly po stopách volné: lampa, monitor, krabička, papíry.
 ## Plochy se berou ze stejného seznamu jako stopy, takže leží přesně na desce.
 func _case_tabletop() -> void:
+	# Leave measured work surfaces available for portable finds.
+	var scene_role:String=case_data.get("find_place","")
+	var remaining:=2
+	for s:Dictionary in _surfaces.get(scene_role,[]):
+		if s.free and remaining>0 and s.model in ["desk","workbench","sideboard","nightstand","instrument_trolley","table_dining","gurney","kitchen_counter","table_low"]:
+			s.site_reserved=true
+			s.free=false
+			s.keep=true
+			remaining-=1
 	for r: String in case_data["roles"]:
 		for sfc: Dictionary in _surfaces[r]:
 			if not sfc.free:
@@ -1467,7 +1476,8 @@ func _case_evidence() -> void:
 		var sheet=preload("res://scripts/cases/scene_manifest.gd")
 		if e.kind=="sample":
 			node.data=node.data.duplicate()
-			node.data.variant=sheet.sequence(case_data,e.id)%16
+			node.data.variant=sheet.sequence(case_data,e.id)
+			node.data.support=_floor_surface(role) if case_data.get("pavilion","")!="prijem" else "tile"
 			node.data.site=int(case_data.get("map",0))
 		if role==case_data.get("find_place",""):
 			var marks:Dictionary=manifest.get("marks",{})

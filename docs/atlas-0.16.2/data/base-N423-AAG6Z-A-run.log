@@ -1,0 +1,84 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+DESK true found 2 at (10.12497, 0.000937, 36.80221) walked 28.1554180202074
+DESK false found 2 at (10.12497, 0.000937, 36.80221) walked 28.1554180202074
+INSPECT N423-AAG6Z-A absent 2
+DESK true found 3 at (15.44999, 0.000183, 28.69875) walked 40.5411931325798
+DESK false found 3 at (15.44999, 0.000183, 28.69875) walked 40.5411931325798
+INSPECT N423-AAG6Z-A ambient_B 3
+DESK true found 4 at (3.935525, 0.000183, 24.20001) walked 58.8185156849795
+DESK false found 4 at (3.935525, 0.000183, 24.20001) walked 58.8185156849795
+INSPECT N423-AAG6Z-A trait_D 4
+DESK true found 5 at (8.726724, 0.000183, 24.34983) walked 69.2573841827689
+DESK false found 5 at (8.726724, 0.000183, 24.34983) walked 69.2573841827689
+INSPECT N423-AAG6Z-A soupis 5
+DESK true found 6 at (23.07991, -0.000018, 23.4) walked 89.4940018898124
+DESK false found 6 at (23.07991, -0.000018, 23.4) walked 89.4940018898124
+INSPECT N423-AAG6Z-A trait_A 6
+INSPECT N423-AAG6Z-A key 6
+DESK true found 7 at (1.74859, -0.000018, 20.2) walked 112.480342435396
+DESK false found 7 at (1.74859, -0.000018, 20.2) walked 112.480342435396
+INSPECT N423-AAG6Z-A pohled 7
+DESK true found 8 at (1.74859, -0.000018, 20.2) walked 112.480342435396
+DESK false found 8 at (1.74859, -0.000018, 20.2) walked 112.480342435396
+INSPECT N423-AAG6Z-A desk_log 8
+DESK true found 9 at (22.84036, 0.000934, 19.05515) walked 135.927209937399
+DESK false found 9 at (22.84036, 0.000934, 19.05515) walked 135.927209937399
+INSPECT N423-AAG6Z-A alibi3 9
+DESK true found 10 at (22.84036, 0.000934, 19.05515) walked 135.927209937399
+DESK false found 10 at (22.84036, 0.000934, 19.05515) walked 135.927209937399
+INSPECT N423-AAG6Z-A alibi1 10
+DESK true found 11 at (7.0, 0.000934, 17.73614) walked 157.723313606381
+DESK false found 11 at (7.0, 0.000934, 17.73614) walked 157.723313606381
+INSPECT N423-AAG6Z-A alibi0 11
+INSPECT N423-AAG6Z-A key 11
+DESK true found 12 at (13.42672, 0.000934, 15.2743) walked 172.993048122946
+DESK false found 12 at (13.42672, 0.000934, 15.2743) walked 172.993048122946
+INSPECT N423-AAG6Z-A ohledani 12
+DESK true found 13 at (13.42672, 0.000934, 15.2743) walked 172.993048122946
+DESK false found 13 at (13.42672, 0.000934, 15.2743) walked 172.993048122946
+INSPECT N423-AAG6Z-A unit16_C 13
+DESK true found 14 at (13.98922, 0.000934, 15.20058) walked 173.316044354207
+DESK false found 14 at (13.98922, 0.000934, 15.20058) walked 173.316044354207
+INSPECT N423-AAG6Z-A unit16_print 14
+DESK true found 15 at (10.11419, 0.000934, 15.2) walked 176.864407420253
+DESK false found 15 at (10.11419, 0.000934, 15.2) walked 176.864407420253
+INSPECT N423-AAG6Z-A predmet 15
+DESK true found 16 at (13.06609, 0.000934, 14.40093) walked 180.373572183868
+DESK false found 16 at (13.06609, 0.000934, 14.40093) walked 180.373572183868
+INSPECT N423-AAG6Z-A unit16_sample 16
+DESK true found 17 at (13.03227, 0.000934, 13.99093) walked 181.071184027103
+DESK false found 17 at (13.03227, 0.000934, 13.99093) walked 181.071184027103
+INSPECT N423-AAG6Z-A unit16_B 17
+DESK true found 18 at (2.352237, 0.000934, 14.24615) walked 193.616174146831
+DESK false found 18 at (2.352237, 0.000934, 14.24615) walked 193.616174146831
+INSPECT N423-AAG6Z-A alibi2 18
+DESK true found 19 at (2.352237, 0.000934, 14.24615) walked 193.616174146831
+DESK false found 19 at (2.352237, 0.000934, 14.24615) walked 193.616174146831
+INSPECT N423-AAG6Z-A svedek 19
+DESK true found 20 at (1.789736, 0.000934, 14.20031) walked 193.929433518853
+DESK false found 20 at (1.789736, 0.000934, 14.20031) walked 193.929433518853
+INSPECT N423-AAG6Z-A scene_photos 20
+DESK true found 21 at (16.94806, 0.000934, 9.554689) walked 215.034596419435
+DESK false found 21 at (16.94806, 0.000934, 9.554689) walked 215.034596419435
+INSPECT N423-AAG6Z-A neuplna 21
+NEAR DOOR L_O open true locked false key  at (16.5, 0.0, 11.827)
+NEAR DOOR O_T open false locked true key opis at (11.827, 0.0, 8.25)
+ACTOR AT (16.94806, 0.000934, 9.554689) room Sacristy
+DESK true found 22 at (15.36077, 0.00094, 7.240922) walked 229.096726742231
+DESK false found 22 at (15.36077, 0.00094, 7.240922) walked 229.096726742231
+INSPECT N423-AAG6Z-A alibi_svedek 22
+DESK true found 23 at (9.820912, 0.00094, 3.400403) walked 237.685808423739
+DESK false found 23 at (9.820912, 0.00094, 3.400403) walked 237.685808423739
+INSPECT N423-AAG6Z-A trait_F 23
+DESK true found 24 at (14.82707, 0.00094, 2.325322) walked 242.712945103478
+DESK false found 24 at (14.82707, 0.00094, 2.325322) walked 242.712945103478
+INSPECT N423-AAG6Z-A evidence_log 24
+DESK true found 24 at (14.82707, 0.00094, 2.325322) walked 242.712945103478
+LAB N423-AAG6Z-A unit16_print shoda
+LAB N423-AAG6Z-A unit16_sample shoda
+FILTER N423-AAG6Z-A ["A", "D", "F"] matching ["Thomas Fletcher"]
+DESK false found 24 at (14.82707, 0.00094, 2.325322) walked 242.712945103478
+ENGLISH N423-AAG6Z-A result counts Evidence found: 23 of 23 · Attached: 23 · Questions answered: 2 of 2
+ENGLISH N423-AAG6Z-A result counts Evidence found: 23 of 23 · Attached: 23 · Questions answered: 2 of 2
+SOLVED {"code":"N423-AAG6Z-A","dimensions":[{"answer":"person_09","answer_text":"Thomas Fletcher","counter_record":"","counter_t":"","decisive":[{"excerpt":"Serving tea after the concert, 21:41 to 22:23. At the urn: Victoria Lawson.","id":"alibi1","room":"Nave","status":"cited","title":"Tea rota","where":"Nave · desk · northeast"},{"excerpt":"Practice on the bells, 21:49 to 22:36, the tower door locked behind the band. Ringing: Arthur Wells, William Mercer, Hannah Dawson.","id":"alibi2","room":"Parish archive","status":"cited","title":"Bell-ringing log","where":"Parish archive · table · southwest"},{"excerpt":"Period photographs taken in the Side chapel the same night. Frames 4–9 show the page at the time of the attack and the tape at the time of the attack, already there wh…","id":"scene_photos","room":"Parish archive","status":"cited","title":"Scene photographs, 3 November 1994","where":"Parish archive · table · southwest"},{"excerpt":"Eleanor Blake signed in at the Choir room at 22:00 and worked there without a break until 22:41, checked by Reginald Moss.","id":"alibi_svedek","room":"Organ loft","status":"cited","title":"Choir room work sheet","where":"Organ loft · cabinet · southeast"},{"excerpt":"A clipped corner on the register page. Found as the original sheet. Turn the document over, look at the edge on both sides and compare it with the reference.","id":"trait_F","room":"Organ loft","status":"cited","title":"A clipped corner on the register page","where":"Organ loft · cabinet · northwest"}],"key":"who","name":"Who did it","possible_ids":["person_09"],"proves":"Tvé přílohy samy dokazují: Thomas Fletcher.","state":"Správně doloženo","truth_text":"Thomas Fletcher","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"bar","answer_text":"an iron door bar","counter_record":"","counter_t":"","decisive":[{"excerpt":"Recovered in the Side chapel: an iron door bar, with the victim’s blood on it. The wound matches its shape.","id":"predmet","room":"Side chapel","status":"cited","title":"02   /   Property recovery report","where":"Side chapel · desk · southwest"}],"key":"item","name":"With what","possible_ids":["bar"],"proves":"Tvé přílohy samy dokazují: an iron door bar.","state":"Správně doloženo","truth_text":"an iron door bar","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."}],"evidence":["Contractors’ sign-out sheet","Cord on a bundle of old hymn books","Tape resealing the collection bag","Attendance list","The lock of the vestry safe","Corridor plan with the sightline","Vestry desk log","Hospital visiting book","Tea rota","Parish council minutes","01   /   Medical examiner’s report","06   /   Kneeler threads","04   /   Cloakroom tag 67","02   /   Property recovery report","03   /   Stain beside the chapel fittings","05   /   Loose binding cord","Bell-ringing log","Statement of Bernard Croft","Scene photographs, 3 November 1994","Visitors’ book","Choir room work sheet","A clipped corner on the register page","Evidence log of the first inquiry"],"metres":320.834955048449,"mode":"standard","run_id":"1797190661-99312","score":[2,2]}

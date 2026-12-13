@@ -1,0 +1,85 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+DESK true found 2 at (6.332999, 0.000938, -3.714349) walked 33.1033066868549
+DESK false found 2 at (6.332999, 0.000938, -3.714349) walked 33.1033066868549
+INSPECT N223-AAG6R-A alibi0 2
+NEAR DOOR service_hall open false locked false key  at (2.093, 0.0, 0.0)
+ACTOR AT (6.332999, 0.000938, -3.714349) room Public cinema
+MISS Stopa_serizeni (32, -19) target (43, 11) stances 66 no path from (31, -19) (blocked false)
+MISS Stopa_vypadky (32, -19) target (70, 4) stances 110 no path from (31, -19) (blocked false)
+MISS Stopa_ambient_C (32, -19) target (80, 8) stances 22 no path from (31, -19) (blocked false)
+DESK true found 3 at (4.421568, 0.000943, 8.509574) walked 51.1470544657786
+DESK false found 3 at (4.421568, 0.000943, 8.509574) walked 51.1470544657786
+INSPECT N223-AAG6R-A soupis 3
+MISS Stopa_evidence_log (22, 43) target (79, 28) stances 114 no path from (22, 43) (blocked false)
+MISS Stopa_ohledani (22, 43) target (132, 4) stances 96 no path from (22, 43) (blocked false)
+MISS Stopa_unit16_C (22, 43) target (134, 2) stances 11 no path from (22, 43) (blocked false)
+MISS Stopa_predmet (22, 43) target (126, 11) stances 98 no path from (22, 43) (blocked false)
+MISS Stopa_unit16_print (22, 43) target (135, 4) stances 32 no path from (22, 43) (blocked false)
+INSPECT N223-AAG6R-A zaznam_mista 4
+DESK true found 5 at (16.00258, 0.00094, 8.775406) walked 92.0517959890567
+DESK false found 5 at (16.00258, 0.00094, 8.775406) walked 92.0517959890567
+INSPECT N223-AAG6R-A trait_A 5
+DESK true found 6 at (16.91127, 0.000825, 8.800608) walked 108.02123297342
+DESK false found 6 at (16.91127, 0.000825, 8.800608) walked 108.02123297342
+INSPECT N223-AAG6R-A absent 6
+MISS Stopa_unit16_B (85, 44) target (147, 13) stances 64 no path from (85, 44) (blocked false)
+DESK true found 7 at (20.49868, 0.000825, 8.69325) walked 112.671185173429
+DESK false found 7 at (20.49868, 0.000825, 8.69325) walked 112.671185173429
+INSPECT N223-AAG6R-A alibi2 7
+INSPECT N223-AAG6R-A key 7
+INSPECT N223-AAG6R-A key 7
+INSPECT N223-AAG6R-A zaznam_recepce 8
+DESK true found 9 at (28.40042, 0.000825, 5.790104) walked 185.515586322217
+DESK false found 9 at (28.40042, 0.000825, 5.790104) walked 185.515586322217
+INSPECT N223-AAG6R-A unit16_sample 9
+DESK true found 10 at (7.472275, 0.000934, 16.91161) walked 227.111156043571
+DESK false found 10 at (7.472275, 0.000934, 16.91161) walked 227.111156043571
+INSPECT N223-AAG6R-A trait_E 10
+DESK true found 11 at (1.904373, 0.000934, 17.75002) walked 233.919514735087
+DESK false found 11 at (1.904373, 0.000934, 17.75002) walked 233.919514735087
+INSPECT N223-AAG6R-A alibi1 11
+DESK true found 12 at (17.35, 0.00094, 16.08608) walked 259.663713355552
+DESK false found 12 at (17.35, 0.00094, 16.08608) walked 259.663713355552
+INSPECT N223-AAG6R-A scene_photos 12
+DESK true found 13 at (23.46685, 0.00094, 14.39999) walked 267.244220963668
+DESK false found 13 at (23.46685, 0.00094, 14.39999) walked 267.244220963668
+INSPECT N223-AAG6R-A trait_B 13
+DESK true found 14 at (31.08026, 0.00094, 10.94996) walked 278.203715359752
+DESK false found 14 at (31.08026, 0.00094, 10.94996) walked 278.203715359752
+INSPECT N223-AAG6R-A neuplna 14
+DESK true found 15 at (29.86863, 0.00094, 3.372571) walked 287.702619771841
+DESK false found 15 at (29.86863, 0.00094, 3.372571) walked 287.702619771841
+INSPECT N223-AAG6R-A unit16_B 15
+DESK true found 16 at (26.74887, 0.00094, 2.950006) walked 290.854881313066
+DESK false found 16 at (26.74887, 0.00094, 2.950006) walked 290.854881313066
+INSPECT N223-AAG6R-A predmet 16
+DESK true found 17 at (27.28388, 0.00094, 1.800489) walked 292.628462198092
+DESK false found 17 at (27.28388, 0.00094, 1.800489) walked 292.628462198092
+INSPECT N223-AAG6R-A unit16_print 17
+DESK true found 18 at (27.28388, 0.00094, 1.800489) walked 292.628462198092
+DESK false found 18 at (27.28388, 0.00094, 1.800489) walked 292.628462198092
+INSPECT N223-AAG6R-A ohledani 18
+DESK true found 19 at (26.9484, 0.000825, 1.402343) walked 293.216999497166
+DESK false found 19 at (26.9484, 0.000825, 1.402343) walked 293.216999497166
+INSPECT N223-AAG6R-A unit16_C 19
+DESK true found 20 at (16.00029, 0.000934, 4.072297) walked 329.634042265843
+DESK false found 20 at (16.00029, 0.000934, 4.072297) walked 329.634042265843
+INSPECT N223-AAG6R-A evidence_log 20
+DESK true found 21 at (15.2, 0.000934, 1.947359) walked 331.989626390179
+DESK false found 21 at (15.2, 0.000934, 1.947359) walked 331.989626390179
+INSPECT N223-AAG6R-A ambient_C 21
+DESK true found 22 at (15.2, 0.000934, 1.947359) walked 331.989626390179
+DESK false found 22 at (15.2, 0.000934, 1.947359) walked 331.989626390179
+INSPECT N223-AAG6R-A vypadky 22
+DESK true found 23 at (9.922901, 0.000934, 1.8) walked 337.037243891758
+DESK false found 23 at (9.922901, 0.000934, 1.8) walked 337.037243891758
+INSPECT N223-AAG6R-A serizeni 23
+DESK true found 23 at (9.922901, 0.000934, 1.8) walked 337.037243891758
+LAB N223-AAG6R-A unit16_sample shoda
+LAB N223-AAG6R-A unit16_print shoda
+FILTER N223-AAG6R-A ["A", "B", "E"] matching ["Henry Collins"]
+DESK false found 23 at (9.922901, 0.000934, 1.8) walked 337.037243891758
+ENGLISH N223-AAG6R-A result counts Evidence found: 22 of 22 · Attached: 22 · Questions answered: 3 of 3
+ENGLISH N223-AAG6R-A result counts Evidence found: 22 of 22 · Attached: 22 · Questions answered: 3 of 3
+SOLVED {"code":"N223-AAG6R-A","dimensions":[{"answer":"person_03","answer_text":"Henry Collins","counter_record":"","counter_t":"","decisive":[{"excerpt":"Fire watch round of the circle and stairs, 22:13 to 22:51, each door clock punched. Signed by Samuel Bennett, Edward Price, Amelia Reed.","id":"alibi2","room":"Projection booth","status":"cited","title":"Fire watch log","where":"Projection booth · desk · northeast"},{"excerpt":"Period photographs taken in the Auditorium the same night. Frames 4–9 show the entry at the time of the attack and the cord at the time of the attack, already there wh…","id":"scene_photos","room":"Projection booth","status":"cited","title":"Scene photographs, 14 October 1996","where":"Projection booth · side table · southwest"},{"excerpt":"A cord tying a bundle of letters. Found as a fragment kept in a sealed 1996 evidence bag. Take a fragment with tweezers and compare its twist and coating with the refe…","id":"trait_B","room":"Projection booth","status":"cited","title":"A cord tying a bundle of letters","where":"Projection booth · side table · southeast"}],"key":"who","name":"Who did it","possible_ids":["person_03"],"proves":"Tvé přílohy samy dokazují: Henry Collins.","state":"Správně doloženo","truth_text":"Henry Collins","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"canister","answer_text":"a steel film canister","counter_record":"","counter_t":"","decisive":[{"excerpt":"Recovered in the Auditorium: a steel film canister, with the victim’s blood on it. The wound matches its shape.","id":"predmet","room":"Auditorium","status":"cited","title":"02   /   Property recovery report","where":"Auditorium · cabinet · northwest"}],"key":"item","name":"With what","possible_ids":["canister"],"proves":"Tvé přílohy samy dokazují: a steel film canister.","state":"Správně doloženo","truth_text":"a steel film canister","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"spravne","answer_text":"The Auditorium camera runs 2 min 48 s ahead of the desk clock","decisive":[{"excerpt":"Videotape from the camera in the Auditorium. The camera has its own clock, bottom left of the picture, and a microphone.","id":"zaznam_mista","room":"Projection booth","status":"cited","title":"Camera tape · Auditorium","where":"Projection booth · work desk by the top wall"},{"excerpt":"Videotape with sound from the Box office desk. The desk clock runs in the corner of the picture.","id":"zaznam_recepce","room":"Box office","status":"cited","title":"Camera tape · Box office desk","where":"Box office · desk by the bottom wall"},{"excerpt":"That night there was a single double dip in the lights, when the switchboard relay changed over (two buzzes). There were several single short dips during the night, no…","id":"vypadky","room":"Film store","status":"cited","title":"Electrical log book","where":"Film store · records table by the top wall"}],"key":"sync","name":"The two camera clocks","state":"Správně doloženo","truth_text":"The Auditorium camera runs 2 min 48 s ahead of the desk clock","why":"Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 22:24:28 a na recepci v 22:21:40, takže kamera jde o 2 min 48 s napřed."}],"evidence":["Café till roll","Attendance list","Camera tape · Auditorium","The lock of the projection-booth door","Contractors’ sign-out sheet","Fire watch log","Camera tape · Box office desk","03   /   Stain on the cinema floor","An altered entry in the booth log","Staff meeting minutes","Scene photographs, 14 October 1996","A cord tying a bundle of letters","Visitors’ book","05   /   Frayed film-can tie","02   /   Property recovery report","04   /   Admission token 86","01   /   Medical examiner’s report","06   /   Seat threads","Evidence log of the first inquiry","Fibres on the cloakroom rail","Electrical log book","Porter’s book · clock setting"],"metres":403.452871772508,"mode":"standard","run_id":"1797190557-72307","score":[3,3]}

@@ -1,0 +1,89 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+DESK true found 2 at (10.12497, 0.000937, 36.80221) walked 28.1554180202074
+DESK false found 2 at (10.12497, 0.000937, 36.80221) walked 28.1554180202074
+INSPECT N443-AAG63-A alibi1 2
+NEAR DOOR service_hall open false locked false key  at (14.467, 0.0, 33.0)
+ACTOR AT (10.12497, 0.000937, 36.80221) room Public sanctuary
+DESK true found 3 at (17.73478, 0.000796, 23.7084) walked 58.3104899980972
+DESK false found 3 at (17.73478, 0.000796, 23.7084) walked 58.3104899980972
+INSPECT N443-AAG63-A unit16_C 3
+DESK true found 4 at (17.73478, 0.000796, 23.7084) walked 58.3104899980972
+DESK false found 4 at (17.73478, 0.000796, 23.7084) walked 58.3104899980972
+INSPECT N443-AAG63-A unit16_print 4
+DESK true found 5 at (7.038856, 0.000943, 23.62507) walked 75.3471689534636
+DESK false found 5 at (7.038856, 0.000943, 23.62507) walked 75.3471689534636
+INSPECT N443-AAG63-A alibi0 5
+DESK true found 6 at (17.73479, 0.000943, 23.71332) walked 91.8485900613159
+DESK false found 6 at (17.73479, 0.000943, 23.71332) walked 91.8485900613159
+INSPECT N443-AAG63-A skupina1 6
+DESK true found 7 at (17.73479, 0.000943, 23.71332) walked 91.8485900613159
+DESK false found 7 at (17.73479, 0.000943, 23.71332) walked 91.8485900613159
+INSPECT N443-AAG63-A predmet 7
+DESK true found 8 at (4.185164, 0.000943, 23.79931) walked 110.599441439044
+DESK false found 8 at (4.185164, 0.000943, 23.79931) walked 110.599441439044
+INSPECT N443-AAG63-A rozpis 8
+DESK true found 9 at (3.982664, 0.000943, 23.79997) walked 110.711949105738
+DESK false found 9 at (3.982664, 0.000943, 23.79997) walked 110.711949105738
+INSPECT N443-AAG63-A svedek 9
+DESK true found 10 at (1.947253, 0.000943, 23.36004) walked 112.772305059611
+DESK false found 10 at (1.947253, 0.000943, 23.36004) walked 112.772305059611
+INSPECT N443-AAG63-A alibi2 10
+DESK true found 11 at (23.02504, 0.000943, 23.47724) walked 136.43299453544
+DESK false found 11 at (23.02504, 0.000943, 23.47724) walked 136.43299453544
+INSPECT N443-AAG63-A ohledani 11
+DESK true found 12 at (21.83301, 0.000943, 22.39836) walked 138.533659838387
+DESK false found 12 at (21.83301, 0.000943, 22.39836) walked 138.533659838387
+INSPECT N443-AAG63-A unit16_B 12
+INSPECT N443-AAG63-A key 12
+DESK true found 13 at (12.18263, 0.000943, 20.59965) walked 149.654016868284
+DESK false found 13 at (12.18263, 0.000943, 20.59965) walked 149.654016868284
+INSPECT N443-AAG63-A soupis 13
+DESK true found 14 at (22.64806, 0.000943, 19.04687) walked 162.770504207831
+DESK false found 14 at (22.64806, 0.000943, 19.04687) walked 162.770504207831
+INSPECT N443-AAG63-A unit16_sample 14
+DESK true found 15 at (1.712004, 0.000934, 18.19999) walked 188.779223191217
+DESK false found 15 at (1.712004, 0.000934, 18.19999) walked 188.779223191217
+INSPECT N443-AAG63-A hovor_obeti 15
+DESK true found 16 at (4.052007, 0.000934, 17.95) walked 191.064397381051
+DESK false found 16 at (4.052007, 0.000934, 17.95) walked 191.064397381051
+INSPECT N443-AAG63-A pohled 16
+INSPECT N443-AAG63-A key 16
+DESK true found 17 at (21.37087, 0.000934, 16.00063) walked 217.531813468333
+DESK false found 17 at (21.37087, 0.000934, 16.00063) walked 217.531813468333
+INSPECT N443-AAG63-A neuplna 17
+DESK true found 18 at (21.59944, 0.000934, 15.47729) walked 218.687821688145
+DESK false found 18 at (21.59944, 0.000934, 15.47729) walked 218.687821688145
+INSPECT N443-AAG63-A ambient_F 18
+DESK true found 19 at (15.99224, 0.00094, 15.40374) walked 231.385420578663
+DESK false found 19 at (15.99224, 0.00094, 15.40374) walked 231.385420578663
+INSPECT N443-AAG63-A trait_B 19
+DESK true found 20 at (2.169198, 0.000938, 15.4615) walked 249.91123264021
+DESK false found 20 at (2.169198, 0.000938, 15.4615) walked 249.91123264021
+INSPECT N443-AAG63-A scene_photos 20
+DESK true found 21 at (1.553952, 0.000938, 12.15146) walked 253.10043023451
+DESK false found 21 at (1.553952, 0.000938, 12.15146) walked 253.10043023451
+INSPECT N443-AAG63-A desk_log 21
+DESK true found 22 at (1.597613, 0.000938, 11.99146) walked 253.203678302641
+DESK false found 22 at (1.597613, 0.000938, 11.99146) walked 253.203678302641
+INSPECT N443-AAG63-A trait_E 22
+DESK true found 23 at (13.47756, 0.000938, 7.812298) walked 268.746486993972
+DESK false found 23 at (13.47756, 0.000938, 7.812298) walked 268.746486993972
+INSPECT N443-AAG63-A trait_D 23
+DESK true found 24 at (14.68161, 0.000938, 7.199795) walked 270.246505574323
+DESK false found 24 at (14.68161, 0.000938, 7.199795) walked 270.246505574323
+INSPECT N443-AAG63-A alibi_svedek 24
+DESK true found 25 at (10.11909, 0.000938, 6.949999) walked 274.730105202878
+DESK false found 25 at (10.11909, 0.000938, 6.949999) walked 274.730105202878
+INSPECT N443-AAG63-A evidence_log 25
+DESK true found 26 at (13.28136, 0.000938, 1.577402) walked 282.827684922198
+DESK false found 26 at (13.28136, 0.000938, 1.577402) walked 282.827684922198
+INSPECT N443-AAG63-A skupina0 26
+DESK true found 26 at (13.28136, 0.000938, 1.577402) walked 282.827684922198
+LAB N443-AAG63-A unit16_print rozpor
+LAB N443-AAG63-A unit16_sample shoda
+FILTER N443-AAG63-A ["B", "D", "E"] matching ["Grace Turner"]
+DESK false found 26 at (13.28136, 0.000938, 1.577402) walked 282.827684922198
+ENGLISH N443-AAG63-A result counts Evidence found: 25 of 25 · Attached: 25 · Questions answered: 3 of 3
+ENGLISH N443-AAG63-A result counts Evidence found: 25 of 25 · Attached: 25 · Questions answered: 3 of 3
+SOLVED {"code":"N443-AAG63-A","dimensions":[{"answer":"person_14","answer_text":"Grace Turner","counter_record":"","counter_t":"","decisive":[{"excerpt":"A cord on the bundle of offering envelopes. Found as a fragment kept in a sealed 1995 evidence bag. Take a fragment with tweezers and compare its twist and coating wit…","id":"trait_B","room":"Side chapel","status":"cited","title":"A cord on the bundle of offering envelopes","where":"Side chapel · cabinet · southeast"},{"excerpt":"Period photographs taken in the Nave the same night. Frames 4–9 show the cord at the time of the attack and the tape at the time of the attack, already there when the…","id":"scene_photos","room":"Parish archive","status":"cited","title":"Scene photographs, 9 December 1995","where":"Parish archive · table · southwest"},{"excerpt":"An altered entry in the service register. Found as the original book with its copy. Read the original beside its copy and compare the altered entry with the reference…","id":"trait_E","room":"Parish archive","status":"cited","title":"An altered entry in the service register","where":"Parish archive · table · northwest"},{"excerpt":"Tape resealing the collection bag. Found as the original object, never opened since. Photograph both tape ends and compare the cut and the overlap with the reference.","id":"trait_D","room":"Organ loft","status":"cited","title":"Tape resealing the collection bag","where":"Organ loft · side table · southeast"},{"excerpt":"Entry by Bernard Croft: The entry recorded and secured on the night of the attack, as part of the scene in the Nave. Chain of custody signed at each handover.","id":"evidence_log","room":"Organ loft","status":"cited","title":"Evidence log of the first inquiry","where":"Organ loft · side table · southwest"}],"key":"who","name":"Who did it","possible_ids":["person_14"],"proves":"Tvé přílohy samy dokazují: Grace Turner.","state":"Správně doloženo","truth_text":"Grace Turner","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"candlestick","answer_text":"a brass altar candlestick","counter_record":"","counter_t":"","decisive":[{"excerpt":"Recovered in the Nave: a brass altar candlestick, with the victim’s blood on it. The wound matches its shape.","id":"predmet","room":"Nave","status":"cited","title":"02   /   Property recovery report","where":"Nave · table · southwest"}],"key":"item","name":"With what","possible_ids":["candlestick"],"proves":"Tvé přílohy samy dokazují: a brass altar candlestick.","state":"Správně doloženo","truth_text":"a brass altar candlestick","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"22.03 až 22.13","answer_text":"22.03 až 22.13","counter_record":"","counter_t":"","decisive":[{"excerpt":"Extension in the Nave: the victim’s call started at 22:01 and was cut off mid-sentence at 22:03. No further connection.","id":"hovor_obeti","room":"Choir room","status":"cited","title":"Switchboard log · last call","where":"Choir room · cabinet · northwest"}],"key":"window","name":"When it happened","possible_ids":["22.03 až 22.13"],"proves":"Tvé přílohy samy dokazují: 22.03 až 22.13.","state":"Správně doloženo","truth_text":"22.03 až 22.13","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."}],"evidence":["Parish council minutes","07   /   Kneeler threads","05   /   Cloakroom tag 37","Concert stewarding rota","03   /   Tea rota · whole group","02   /   Property recovery report","Visitors’ roster","Statement of Ivy Sutcliffe","Hospital visiting book","01   /   Medical examiner’s report","06   /   Loose binding cord","Attendance list","04   /   Stain beside the chapel fittings","Switchboard log · last call","Corridor plan with the sightline","Visitors’ book","A clipped corner on an old notice","A cord on the bundle of offering envelopes","Scene photographs, 9 December 1995","Vestry desk log","An altered entry in the service register","Tape resealing the collection bag","Parish archive work sheet","Evidence log of the first inquiry","Hospital visiting book · whole group"],"metres":360.511910736295,"mode":"standard","run_id":"1797190678-2142","score":[3,3]}

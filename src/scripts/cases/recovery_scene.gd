@@ -78,7 +78,7 @@ static func install(level,file) -> void:
 		var pos:=Vector3(d.x,2.14,d.z)+side*.155
 		if points.any(func(o):return o.distance_to(pos)<1.):continue
 		points.append(pos)
-		prop(root,"tape"+str(survey.web),pos,atan2(side.x,side.z))
+		prop(root,"web"+str((int(survey.web)+points.size())%3),pos,atan2(side.x,side.z))
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=survey.layout
 	var axis:=rng.randf_range(0,TAU)
@@ -93,38 +93,89 @@ static func install(level,file) -> void:
 			continue
 		avoid.append(Rect2(a.x-.099,a.z-.099,.198,.198))
 		exhibits.append([id,a])
-	# Flat removable sheets with a reserved strip for a tent. No solid walls
-	# or furniture are introduced in routes, nav clearance or swing arcs.
-	var pos0:=mid
+	# Associate each addition with a distinct real furnishing or a patch
+	# adjoining its footprint. Keep the centre walkable and the door arcs free.
+	var patches:Array=[]
+	for surface:Dictionary in level._surfaces[role]:
+		if surface.get("site_reserved",false) or surface.free:patches.append(surface)
+	var anchors:Array=[]
+	for box:Rect2 in level._blocked[role]:
+		if box.get_area()<.21 or box.size.length()>4.5:continue
+		var inside:=box.get_center()
+		if not bounds.has_point(inside):continue
+		var normal:Vector2=(bounds.get_center()-inside).normalized()
+		var edge:=inside+normal*(.42+.5*(absf(normal.x)*box.size.x+absf(normal.y)*box.size.y))
+		anchors.append(Vector3(edge.x,0,edge.y))
+	var zone:=mid
+	if anchors.size():zone=anchors[rng.randi_range(0,anchors.size()-1)]
+	else:zone+=Vector3.RIGHT.rotated(Vector3.UP,axis)*minf(bounds.size.x,bounds.size.y)*.21
+	var site:=int(file.c.map)
 	for id:String in survey.extra:
 		var record:Dictionary=survey.extra[id].duplicate()
-		var base:=nearest(level,role,pos0,avoid,.32,axis)
-		if base==Vector3.INF:base=nearest(level,role,mid,avoid,.297,axis+.9)
-		if base==Vector3.INF:
+		var on_floor:=true
+		var base:=Vector3.INF
+		var yaw:=0.
+		var sample:bool=record.kind=="sample"
+		var support:="floor"
+		var half:=.31 if sample else .157
+		if not sample and not patches.is_empty() and id!="unit16_B":
+			var anchor:Dictionary=patches.pop_at(rng.randi_range(0,patches.size()-1))
+			base=anchor.pos
+			yaw=deg_to_rad(anchor.rot)
+			support=anchor.model
+			on_floor=false
+		if on_floor:
+			var start:Vector3=zone if sample else (anchors[rng.randi_range(0,anchors.size()-1)] if anchors.size() else zone)
+			base=nearest(level,role,start,avoid,half,axis)
+			if base==Vector3.INF:base=nearest(level,role,mid,avoid,half,axis+.9)
+			if base==Vector3.INF:
+				root.set_meta("unplaced_"+id,true)
+				continue
+			yaw=atan2(entry.x-base.x,entry.z-base.z)+rng.randf_range(-.74,.74)
+			avoid.append(Rect2(base.x-half,base.z-half,half*2.,half*2.))
+		var floor_pos:=Vector3(base.x,0,base.z)
+		var flag:=Vector3.INF
+		if on_floor:
+			flag=nearest(level,role,floor_pos,avoid,.096,axis+.4)
+		else:
+			# One measured clear patch. Keep the scale on the same piece of
+			# furniture as its trace, outside the trace's pick collider.
+			var along:=Vector3.BACK.rotated(Vector3.UP,yaw)
+			if along.dot(entry-base)<0.:along=-along
+			flag=base-along*.086+along.cross(Vector3.UP)*.042
+			base+=along*.064
+		if flag==Vector3.INF:flag=nearest(level,role,mid,avoid,.093,axis)
+		if flag==Vector3.INF:
 			root.set_meta("unplaced_"+id,true)
 			continue
-		avoid.append(Rect2(base.x-.299,base.z-.299,.598,.598))
-		var yaw:=atan2(entry.x-base.x,entry.z-base.z)+rng.randf_range(-.26,.26)
-		var sheet:=Geo.node(root,base)
-		sheet.rotation.y=yaw
-		Geo.box(sheet,Vector3(.462,.002,.279),Vector3.UP*.001,Mats.sheet(),Vector3.ZERO,false)
-		Geo.box(sheet,Vector3(.45,.0006,.009),Vector3(0,.0025,.12),Mats.leather(Color("#873f2a")),Vector3.ZERO,false)
+		avoid.append(Rect2(flag.x-.098,flag.z-.098,.196,.196))
+		if sample:
+			zone=base
+			support=level._floor_surface(role) if site!=0 else "tile"
 		var object:=Evidence.new()
 		record.plate=survey.marks[id]
-		record.variant=Sheet.sequence(file.c,id)%16
-		record.site=int(file.c.map)
+		record.variant=Sheet.sequence(file.c,"surface/"+id)
+		record.site=site
+		record.support=support
+		if record.get("source_edition",1)>=2:
+			record.spot_label=support.replace("_"," ")+" · "+str(file.c.room_names[role])
+			survey.extra[id].spot_label=record.spot_label
 		object.configure(record)
-		object.position=base+Vector3(-.065,.002,0).rotated(Vector3.UP,yaw)
+		object.position=base
 		object.rotation.y=yaw
 		level.add_child(object)
 		level.evidence_nodes[id]=object
-		exhibits.append([id,base+Vector3(.151,.002,0).rotated(Vector3.UP,yaw)])
-		axis+=2.4
+		exhibits.append([id,flag])
+		axis+=rng.randf_range(1.7,3.8)
 	for pair:Array in exhibits:
 		var spot:Vector3=pair[1]
-		marker(root,int(survey.marks[pair[0]]),spot,atan2(entry.x-spot.x,entry.z-spot.z),pair[0])
-	var theme:=nearest(level,role,mid,avoid,.165,axis)
-	if theme!=Vector3.INF:prop(root,"context"+str(int(file.c.map)),theme,axis)
+		marker(root,int(survey.marks[pair[0]]),spot,atan2(entry.x-spot.x,entry.z-spot.z)+rng.randf_range(-.38,.38),pair[0])
+	var theme:=nearest(level,role,zone,avoid,.192,axis)
+	if theme!=Vector3.INF:
+		prop(root,"context"+str(site),theme,axis)
+		avoid.append(Rect2(theme.x-.2,theme.z-.2,.4,.4))
+	var detail:=nearest(level,role,zone,avoid,.229,axis+.7)
+	if detail!=Vector3.INF:prop(root,"remnant"+str(site),detail,axis-1.6)
 	if file.c.pavilion=="provoz":
 		_screening_room(level,root)
 	root.set_meta("doors",points.size())

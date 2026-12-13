@@ -265,7 +265,21 @@ func _physics_process(delta: float) -> void:
 	var target := dir * spd
 	velocity.x = move_toward(velocity.x, target.x, ACCEL * delta)
 	velocity.z = move_toward(velocity.z, target.z, ACCEL * delta)
+	# GodotPhysics může u hrany židle vyčerpat všechny iterace dotykem
+	# rovné podlahy. Na další pokus zmenšíme pouze rezervu při kontaktu.
+	# Stejná kapsle, jeden pohyb na tik, bez přesunu přes překážku.
+	var margin := safe_margin
+	var floor_retry := get_slide_collision_count() == max_slides and is_on_floor() and get_position_delta().length_squared() < 0.00000001 and not input.is_zero_approx()
+	if floor_retry:
+		for i in get_slide_collision_count():
+			if get_slide_collision(i).get_normal().y < 0.999:
+				floor_retry = false
+				break
+	if floor_retry:
+		safe_margin = minf(margin, 0.0002)
 	move_and_slide()
+	if floor_retry:
+		safe_margin = margin
 	_head_bob(delta)
 	ray.force_raycast_update()
 	_update_focus()

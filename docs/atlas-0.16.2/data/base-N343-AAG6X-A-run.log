@@ -1,0 +1,95 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+DESK true found 2 at (10.33261, 0.000827, 36.571) walked 27.9647565237246
+DESK false found 2 at (10.33261, 0.000827, 36.571) walked 27.9647565237246
+INSPECT N343-AAG6X-A alibi1 2
+DESK true found 3 at (10.04776, 0.000853, 26.70602) walked 44.2281895662891
+DESK false found 3 at (10.04776, 0.000853, 26.70602) walked 44.2281895662891
+INSPECT N343-AAG6X-A ambient_E 3
+DESK true found 4 at (13.39369, 0.000853, 23.59685) walked 49.7054116642103
+DESK false found 4 at (13.39369, 0.000853, 23.59685) walked 49.7054116642103
+INSPECT N343-AAG6X-A soupis 4
+INSPECT N343-AAG6X-A key 4
+DESK true found 5 at (18.39649, 0.000853, 23.38497) walked 58.6825105232201
+DESK false found 5 at (18.39649, 0.000853, 23.38497) walked 58.6825105232201
+INSPECT N343-AAG6X-A unit16_B 5
+DESK true found 6 at (21.25611, 0.000853, 23.59983) walked 61.301748712176
+DESK false found 6 at (21.25611, 0.000853, 23.59983) walked 61.301748712176
+INSPECT N343-AAG6X-A unit16_sample 6
+DESK true found 7 at (18.1443, 0.000853, 23.39996) walked 64.1705286173164
+DESK false found 7 at (18.1443, 0.000853, 23.39996) walked 64.1705286173164
+INSPECT N343-AAG6X-A ohledani 7
+DESK true found 8 at (16.08553, -0.00001, 23.4754) walked 72.8593529161662
+DESK false found 8 at (16.08553, -0.00001, 23.4754) walked 72.8593529161662
+INSPECT N343-AAG6X-A karty_otisk1 8
+DESK true found 9 at (7.199999, -0.00001, 23.68141) walked 86.6861947439393
+DESK false found 9 at (7.199999, -0.00001, 23.68141) walked 86.6861947439393
+INSPECT N343-AAG6X-A vydejka_klic 9
+DESK true found 10 at (22.87608, 0.000826, 23.4005) walked 108.485897998711
+DESK false found 10 at (22.87608, 0.000826, 23.4005) walked 108.485897998711
+INSPECT N343-AAG6X-A rozpis 10
+DESK true found 11 at (7.979753, 0.000934, 20.88891) walked 126.867674300833
+DESK false found 11 at (7.979753, 0.000934, 20.88891) walked 126.867674300833
+INSPECT N343-AAG6X-A alibi2 11
+DESK true found 12 at (17.58733, 0.00094, 19.59529) walked 138.784185777571
+DESK false found 12 at (17.58733, 0.00094, 19.59529) walked 138.784185777571
+INSPECT N343-AAG6X-A predmet 12
+DESK true found 13 at (17.58733, 0.00094, 19.59529) walked 138.784185777571
+DESK false found 13 at (17.58733, 0.00094, 19.59529) walked 138.784185777571
+INSPECT N343-AAG6X-A unit16_C 13
+DESK true found 14 at (1.750719, 0.00094, 21.64441) walked 156.441396492221
+DESK false found 14 at (1.750719, 0.00094, 21.64441) walked 156.441396492221
+INSPECT N343-AAG6X-A alibi0 14
+DESK true found 15 at (8.669178, 0.00094, 20.0403) walked 164.588434634417
+DESK false found 15 at (8.669178, 0.00094, 20.0403) walked 164.588434634417
+INSPECT N343-AAG6X-A neuplna 15
+DESK true found 16 at (7.850314, 0.000208, 19.60582) walked 168.975628540073
+DESK false found 16 at (7.850314, 0.000208, 19.60582) walked 168.975628540073
+INSPECT N343-AAG6X-A trait_B 16
+DESK true found 17 at (21.8, 0.000943, 17.38247) walked 189.011888944318
+DESK false found 17 at (21.8, 0.000943, 17.38247) walked 189.011888944318
+INSPECT N343-AAG6X-A pouzdro 17
+DESK true found 18 at (1.753212, 0.000943, 17.73997) walked 214.23327197694
+DESK false found 18 at (1.753212, 0.000943, 17.73997) walked 214.23327197694
+INSPECT N343-AAG6X-A skupina0 18
+NEAR DOOR R_S open true locked false key  at (11.827, 0.0, 16.5)
+NEAR DOOR S_L open true locked false key karta at (16.5, 0.0, 11.827)
+NEAR DOOR S_A open false locked true key opis at (11.827, 0.0, 8.25)
+ACTOR AT (15.68594, 0.000943, 12.22712) room Supervisor’s office
+DESK true found 19 at (16.90563, 0.000943, 11.4009) walked 242.250692881738
+DESK false found 19 at (16.90563, 0.000943, 11.4009) walked 242.250692881738
+INSPECT N343-AAG6X-A evidence_log 19
+DESK true found 20 at (16.0136, 0.000938, 11.19029) walked 247.708213675396
+DESK false found 20 at (16.0136, 0.000938, 11.19029) walked 247.708213675396
+INSPECT N343-AAG6X-A scene_photos 20
+DESK true found 21 at (7.840021, 0.000943, 11.40039) walked 261.220046927199
+DESK false found 21 at (7.840021, 0.000943, 11.40039) walked 261.220046927199
+INSPECT N343-AAG6X-A trait_C 21
+DESK true found 22 at (20.79941, 0.000854, 9.340205) walked 282.563484163933
+DESK false found 22 at (20.79941, 0.000854, 9.340205) walked 282.563484163933
+INSPECT N343-AAG6X-A vraceni 22
+DESK true found 23 at (11.34196, 0.000854, 9.345591) walked 297.819008038416
+DESK false found 23 at (11.34196, 0.000854, 9.345591) walked 297.819008038416
+INSPECT N343-AAG6X-A hovor_obeti 23
+MISS Stopa_predani (57, 47) target (74, 37) stances 95 no path from (57, 47) (blocked false)
+INSPECT N343-AAG6X-A key 23
+DESK true found 24 at (3.166675, 0.000826, 9.329118) walked 310.476664414549
+DESK false found 24 at (3.166675, 0.000826, 9.329118) walked 310.476664414549
+INSPECT N343-AAG6X-A trait_F 24
+DESK true found 25 at (8.665843, -0.000015, 3.80054) walked 332.42434781852
+DESK false found 25 at (8.665843, -0.000015, 3.80054) walked 332.42434781852
+INSPECT N343-AAG6X-A skupina1 25
+DESK true found 26 at (12.19958, -0.000015, 1.116951) walked 337.649230829829
+DESK false found 26 at (12.19958, -0.000015, 1.116951) walked 337.649230829829
+INSPECT N343-AAG6X-A karty_otisk2 26
+DESK true found 27 at (14.07235, -0.000015, 6.026651) walked 343.281884467851
+DESK false found 27 at (14.07235, -0.000015, 6.026651) walked 343.281884467851
+INSPECT N343-AAG6X-A predani 27
+DESK true found 27 at (14.07235, -0.000015, 6.026651) walked 343.281884467851
+LAB N343-AAG6X-A unit16_sample shoda
+LAB N343-AAG6X-A pouzdro rozpor
+FILTER N343-AAG6X-A ["B", "C", "F"] matching ["Eleanor Blake"]
+DESK false found 27 at (14.07235, -0.000015, 6.026651) walked 343.281884467851
+ENGLISH N343-AAG6X-A result counts Evidence found: 26 of 26 · Attached: 26 · Questions answered: 3 of 3
+ENGLISH N343-AAG6X-A result counts Evidence found: 26 of 26 · Attached: 26 · Questions answered: 3 of 3
+SOLVED {"code":"N343-AAG6X-A","dimensions":[{"answer":"person_13","answer_text":"Eleanor Blake","counter_record":"","counter_t":"","decisive":[{"excerpt":"A cord on a sealed mail bag. Found as a fragment kept in a sealed 1998 evidence bag. Take a fragment with tweezers and compare its twist and coating with the reference.","id":"trait_B","room":"Tool store","status":"cited","title":"A cord on a sealed mail bag","where":"Tool store · cabinet · northeast"},{"excerpt":"Entry by Bernard Croft: The fibres recorded and secured on the night of the attack, as part of the scene in the Loading bay. Chain of custody signed at each handover.","id":"evidence_log","room":"Registered-mail cage","status":"cited","title":"Evidence log of the first inquiry","where":"Registered-mail cage · instrument trolley · northwest"},{"excerpt":"Period photographs taken in the Loading bay the same night. Frames 4–9 show the cord at the time of the attack and the weighbill at the time of the attack, already the…","id":"scene_photos","room":"Supervisor’s office","status":"cited","title":"Scene photographs, 21 February 1998","where":"Supervisor’s office · side table · northeast"},{"excerpt":"Fibres caught on the sack trolley handle. Found as fibres kept in a sealed 1998 evidence bag. Lift the fibres with tape, magnify them and compare the scale pattern wit…","id":"trait_C","room":"Sorting hall","status":"cited","title":"Fibres caught on the sack trolley handle","where":"Sorting hall · cabinet · northeast"},{"excerpt":"A clipped corner on the weighbill. Found as the original sheet. Turn the document over, look at the edge on both sides and compare it with the reference.","id":"trait_F","room":"Sorting hall","status":"cited","title":"A clipped corner on the weighbill","where":"Sorting hall · desk · northwest"}],"key":"who","name":"Who did it","possible_ids":["person_13"],"proves":"Tvé přílohy samy dokazují: Eleanor Blake.","state":"Správně doloženo","truth_text":"Eleanor Blake","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"weight","answer_text":"a cast-iron scale weight","counter_record":"","counter_t":"","decisive":[{"excerpt":"Recovered in the Loading bay: a cast-iron scale weight, with the victim’s blood on it. The wound matches its shape.","id":"predmet","room":"Loading bay","status":"cited","title":"03   /   Property recovery report","where":"Loading bay · desk · northwest"}],"key":"item","name":"With what","possible_ids":["weight"],"proves":"Tvé přílohy samy dokazují: a cast-iron scale weight.","state":"Správně doloženo","truth_text":"a cast-iron scale weight","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"22.02 až 22.12","answer_text":"22.02 až 22.12","counter_record":"","counter_t":"","decisive":[{"excerpt":"Extension in the Loading bay: the victim’s call started at 22:00 and was cut off mid-sentence at 22:02. No further connection.","id":"hovor_obeti","room":"Supervisor’s office","status":"cited","title":"Switchboard log · last call","where":"Supervisor’s office · desk · northwest"}],"key":"window","name":"When it happened","possible_ids":["22.02 až 22.12"],"proves":"Tvé přílohy samy dokazují: 22.02 až 22.12.","state":"Správně doloženo","truth_text":"22.02 až 22.12","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."}],"evidence":["Canteen till roll","A copying-pencil note on a canteen list","Attendance list","06   /   Split mailbag tie","05   /   Stain on the sorting floor","01   /   Medical examiner’s report","Fingerprint cards · folder 1","Key issue register","04   /   Visitors’ roster","Union meeting attendance","03   /   Property recovery report","07   /   Canvas threads","Weighbridge ticket book","Visitors’ book","A cord on a sealed mail bag","02   /   Key case · Loading bay","Union meeting attendance · whole group","Evidence log of the first inquiry","Scene photographs, 21 February 1998","Fibres caught on the sack trolley handle","Key return slip","Switchboard log · last call","A clipped corner on the weighbill","Canteen till roll · whole group","Fingerprint cards · folder 2","Out-of-hours key issue · porter’s notebook"],"metres":407.307140416127,"mode":"standard","run_id":"1797190640-15087","score":[3,3]}

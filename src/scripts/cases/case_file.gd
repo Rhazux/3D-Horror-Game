@@ -63,9 +63,9 @@ var field_photos: Array = []
 var _records_by_id := {}
 var _persons_by_id := {}
 
-func _init(case_data: Dictionary = {}) -> void:
+func _init(case_data: Dictionary = {},edition:=2) -> void:
 	c = case_data
-	survey = Survey.build(c)
+	survey = Survey.build(c,edition)
 	for id: String in survey.get("extra",{}):
 		_records_by_id[id] = survey.extra[id]
 	for record: Dictionary in c.get("evidence", []):
@@ -102,6 +102,8 @@ func display_ev(id: String) -> Dictionary:
 		_display_locale = locale
 	if not _display_cache.has(id):
 		var view: Dictionary = ev(id).duplicate() if ev(id).get("supplement",false) else EvidenceText.view(c, ev(id)).duplicate()
+		if id=="soupis" and survey.get("edition",1)>=2 and ev("unit16_print").get("source_edition",1)==2:
+			view.back+="\nAttached staff print index · use Laboratory to compare the brass tag."
 		if survey.get("marks",{}).has(id):
 			view.title = "%s   /   %s" % [survey.marks[id],view.title]
 			if view.kind in ["print","sample"] and not view.get("supplement",false):
@@ -125,7 +127,7 @@ func room_name(role: String) -> String:
 
 
 func display_origin(e: Dictionary) -> String:
-	if e.get("supplement",false): return "Recovery log"
+	if e.get("supplement",false): return e.get("origin","Recovery log")
 	var key := "origin." + String(e.origin)
 	if tr(key) != key:
 		return tr(key)
@@ -281,7 +283,11 @@ func lab_compare(sample_id: String, who: String) -> Dictionary:
 func references(kind: String) -> Dictionary:
 	var out := {}
 	if kind=="otisk" and has("unit16_print") and not ev("unit16_print").is_empty():
-		out["victim"] = ev("unit16_print").marks.duplicate()
+		if survey.get("edition",1)<2:
+			out["victim"] = ev("unit16_print").marks.duplicate()
+		elif has("soupis"):
+			for staff:Dictionary in c.persons:
+				out[staff.id]=staff["print"].duplicate()
 	for id: String in found:
 		var e := ev(id)
 		for fa: Dictionary in e.get("facts", []):
@@ -1091,7 +1097,7 @@ func evaluate(who: String, place: String, window: String, dispute: String, suppo
 
 # ------------------------------------------------------------ uložení
 func to_dict() -> Dictionary:
-	return {"schema": SCHEMA, "field_photos":field_photos, "case": c, "found": found, "found_info": found_info, "unread": unread, "analysed": analysed,
+	return {"scene_edition":survey.get("edition",2),"schema": SCHEMA, "field_photos":field_photos, "case": c, "found": found, "found_info": found_info, "unread": unread, "analysed": analysed,
 		"lab_log": lab_log, "heard": heard, "asked": asked, "links": links, "notes": notes, "hints_used": hints_used,
 		"attempts": attempts, "solved": solved, "played_events": played_events, "opened_doors": opened_doors, "door_open": door_open,
 		"map_revision": map_revision, "held_tool":held_tool, "field_camera_active":field_camera_active, "packed_deck":packed_deck, "terminal_view":terminal_view, "pin_drafts":pin_drafts, "instrument_power": instrument_power, "player": [player_pos.x, player_pos.y, player_pos.z, player_yaw], "play_time": play_time, "last_room": last_room, "marks": marks,
@@ -1102,7 +1108,7 @@ func to_dict() -> Dictionary:
 
 
 static func from_dict(d: Dictionary):
-	var f = load("res://scripts/cases/case_file.gd").new(d["case"])
+	var f = load("res://scripts/cases/case_file.gd").new(d["case"],int(d.get("scene_edition",1)))
 	f.found = d.get("found", [])
 	f.found_info = d.get("found_info", {})
 	f.unread = d.get("unread", {})

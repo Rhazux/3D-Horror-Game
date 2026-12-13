@@ -209,11 +209,6 @@ func _ready() -> void:
 	_caption = Label.new()
 	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_caption.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	_caption.offset_left = -520
-	_caption.offset_right = 520
-	_caption.offset_top = -190
-	_caption.offset_bottom = -120
 	_caption.add_theme_font_size_override("font_size", 26 if GameState.text_large else 21)
 	_caption.add_theme_color_override("font_color", Color(0.95, 0.93, 0.86))
 	_caption.add_theme_color_override("font_outline_color", Color(0, 0, 0))
@@ -221,7 +216,7 @@ func _ready() -> void:
 	var cl := CanvasLayer.new()
 	cl.layer = 27
 	add_child(cl)
-	cl.add_child(_caption)
+	hud.attach_caption(_caption)
 	_ambience = Ambience.new()
 	add_child(_ambience)
 	_ambience.paced_elsewhere = true
@@ -769,8 +764,21 @@ func _field_exposure()->void:
 	await get_tree().create_timer(.225).timeout
 	if not is_inside_tree():return
 	GameState.play_2d("flashlight_click",-15.)
+	await capture_field("")
+
+func capture_field(subject:String) -> void:
+	# Expose the scene alone for the shutter frame. Preserve the visibility of
+	# every layer, including the player's own HUD preferences.
+	var overlays:Array=[]
+	for layer in [hud,held_model,kit,_caption]:
+		if is_instance_valid(layer) and layer.visible:
+			overlays.append(layer)
+			layer.hide()
 	await RenderingServer.frame_post_draw
-	store_photo("")
+	if not is_inside_tree():return
+	for layer in overlays:
+		if is_instance_valid(layer):layer.show()
+	store_photo(subject)
 
 func store_photo(subject:String) -> void:
 	var folder:=DataDir.p("field_photos")
@@ -977,6 +985,7 @@ func _process(delta: float) -> void:
 		_caption_t -= delta
 		if _caption_t <= 0.0:
 			_caption.text = ""
+			_caption.hide()
 	var role := level.role_at(player.global_position)
 	if role != _last_role:
 		_last_role = role
@@ -1025,6 +1034,7 @@ func _caption_show(source: String, text: String) -> void:
 	if not GameState.subtitles:
 		return
 	_caption.text = "[%s]  %s" % [source, text]
+	_caption.show()
 	_caption_t = 2.8 if source == tr("Sound") else 6.0
 
 

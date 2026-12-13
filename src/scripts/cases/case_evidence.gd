@@ -49,7 +49,7 @@ func _ready() -> void:
 			Props.spawn(self, "case_recorder", Vector3.ZERO, 0, false)
 			_hit(Vector3(0.3, 0.12, 0.22), Vector3(0, 0.05, 0))
 		"sample":
-			preload("res://scripts/cases/stain_16.gd").stain(self,int(data.get("variant",0)),int(data.get("site",0)),data.get("supplement",false))
+			preload("res://scripts/cases/stain_16.gd").stain(self,int(data.get("variant",0)),int(data.get("site",0)),data.get("support","floor"),data.get("supplement",false) and data.get("source_edition",1)==1)
 			_hit(Vector3(.29,.09,.19),Vector3(0,.035,0))
 		"seat":
 			Geo.label(self, tr("interact.seat_sign"), Vector3(0, 0.95, 0), Vector3(0, 0, 0), 40, 0.0014, Color(0.95, 0.8, 0.3)).billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
@@ -61,11 +61,20 @@ func _ready() -> void:
 			Geo.box(card, Vector3(0.06, 0.0015, 0.035), Vector3(0.025, 0.0048, 0.004), Mats.solid(Color(0.42, 0.42, 0.4), 0.4))
 			_hit(Vector3(0.26, 0.06, 0.2), Vector3(0, 0.02, 0))
 		"print":
+			if data.get("supplement",false):
+				preload("res://scripts/cases/recovery_scene.gd").prop(self,"token",Vector3.ZERO)
+				Geo.label(self,str(data.title).get_slice(" ",2),Vector3(0,.0265,.013),Vector3(-90,0,0),24,.00066,Color("#342a1e"))
+				_hit(Vector3(.19,.07,.14),Vector3(0,.027,0))
+				return
 			# kovové pouzdro služebního klíče se štítkem otisku
 			Geo.box(self, Vector3(0.11, 0.025, 0.06), Vector3(0, 0.0125, 0), Mats.chrome(), Vector3.ZERO, false)
 			Geo.box(self, Vector3(0.05, 0.006, 0.018), Vector3(0.075, 0.006, 0), Mats.solid(Color(0.7, 0.6, 0.3), 0.4, 0.8), Vector3.ZERO, false)
 			_hit(Vector3(0.3, 0.1, 0.22), Vector3(0, 0.03, 0))
 		"trait":
+			if data.get("supplement",false):
+				preload("res://scripts/cases/recovery_scene.gd").prop(self,"thread" if data.control_tool=="C" else "fray",Vector3.ZERO)
+				_hit(Vector3(.224,.051,.14),Vector3(0,.022,0))
+				return
 			_trait_model(String(data.get("control_tool",data.get("trait","A"))))
 		"overlay":
 			Geo.paper(self, Vector3(0, 0.002, 0), 0.0, "paper_a.png", 0.24)
@@ -94,7 +103,7 @@ func _ready() -> void:
 	if kind in ["doc", "photo", "overlay", "trait", "tape", "sample", "print"]:
 		add_to_group("field_records")
 		# Folded stock, not a billboard. Keep the short tab inside the pick volume.
-		if data.get("supplement",false):return
+		if data.get("supplement",false) or data.has("plate") or kind=="sample":return
 		var xy := Vector2(.092, -.112)
 		if kind == "photo": xy = Vector2(.062, -.05)
 		if kind in ["trait", "tape", "print"]: xy = Vector2(.098, -.079)
@@ -182,7 +191,7 @@ func _print(file: String, size_m: Vector2, center: Vector3, flat: bool, glow := 
 
 
 func focus_label(action: String) -> String:
-	if data.has("plate"):action = "%s   /   %s" % [data.plate,action]
+	if data.has("plate"):action = "Exhibit %s — %s" % [data.plate,action]
 	if not is_instance_valid(ticket): return action
 	var title := String(data.get("title","")).strip_edges().get_slice("\n",0)
 	if title.is_empty() or title.contains("item."): return action
@@ -246,6 +255,7 @@ func interact(_player: Node) -> void:
 			_busy = true
 			var held: Node3D = scene.get("held_model") if scene and scene.has_method("_equip") else get_meta("practice_grip",null) if has_meta("practice_grip") else null
 			var contact := Vector3(.073,.045,.023) if fibres else Vector3(.02,.048,0)
+			if data.get("supplement",false):contact=Vector3(0,.005,0)
 			var tip:=_contact_anchor(tool,held)
 			tip.rotation_degrees = Vector3(156,0,12)
 			tip.position = contact + Vector3(.025,.075,.04)
@@ -306,8 +316,7 @@ func interact(_player: Node) -> void:
 			await ft.finished
 			flash.queue_free()
 			if scene and scene.has_method("store_photo") and DisplayServer.get_name()!="headless":
-				await RenderingServer.frame_post_draw
-				scene.store_photo(evidence_id)
+				await scene.capture_field(evidence_id)
 			if is_instance_valid(grip):
 				grip.change_tool(restore)
 				scene.item_transition=false

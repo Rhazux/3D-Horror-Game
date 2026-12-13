@@ -2,16 +2,17 @@ extends VBoxContainer
 ## The draft and its exhibits still live in CaseFile. This view never grades a choice.
 signal navigate(step: int, question: String, focus_key: String)
 signal inspect(id: String)
+const Glass := preload("res://scripts/cases/terminal_palette.gd")
 const Result := preload("res://scripts/cases/result_text.gd")
 const Bold := preload("res://assets/fonts/LiberationSans-Bold.ttf")
 const Sans := preload("res://assets/fonts/LiberationSans-Regular.ttf")
 const Mono := preload("res://assets/fonts/LiberationMono-Regular.ttf")
-const WHITE := Color("#f1fff6")
-const MINT := Color("#93efbf")
-const MUTED := Color("#b8d7ca")
-const GOLD := Color("#ffda94")
-const LIGHT := Color("#b9f4cd")
-const BLACK := Color("#08271c")
+const WHITE := Glass.WHITE
+const MINT := Glass.SEA
+const MUTED := Glass.SOFT
+const GOLD := Glass.GOLD
+const LIGHT := Glass.SEA
+const BLACK := Glass.INK
 const TITLES := {"who":"Accused", "item":"Object", "place":"Location", "window":"Time", "dispute":"Dispute", "sync":"Camera clocks"}
 const TIPS := {
 	"who":"Check the timeline and compare accounts in People. Choose the person your evidence supports.",
@@ -51,28 +52,12 @@ func action(parent: Control, key: String, value: String, cb: Callable, active :=
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.custom_minimum_size.y = 48
+	b.custom_minimum_size.y = 53
 	b.set_meta("report_action", key)
 	b.add_theme_font_override("font", Bold)
 	b.add_theme_font_size_override("font_size", points + plus)
-	for state in ["normal","hover","pressed","focus"]:
-		var box := StyleBoxFlat.new()
-		box.set_corner_radius_all(5)
-		box.set_content_margin_all(10)
-		box.content_margin_left = 16
-		box.border_color = Color("#427862")
-		box.set_border_width_all(1)
-		box.bg_color = LIGHT if active else Color("#112e26")
-		if state == "focus":
-			box.bg_color = Color.TRANSPARENT
-			box.border_color = GOLD
-			box.set_border_width_all(3)
-		elif state != "normal":
-			box.bg_color = Color("#e0ffe9") if active else Color("#22533f")
-			box.border_color = MINT
-		b.add_theme_stylebox_override(state, box)
-	for prop in ["font_color","font_hover_color","font_focus_color","font_pressed_color"]:
-		b.add_theme_color_override(prop, BLACK if active else WHITE)
+	Glass.key(b,active,key=="next" or key.begins_with("page/"))
+	if key=="next":Glass.key(b,true,true)
 	parent.add_child(b)
 	b.pressed.connect(cb)
 	if key == want: focus_target = b
@@ -87,14 +72,15 @@ func column(parent: Control, width: int) -> VBoxContainer:
 	parent.add_child(sc)
 	scrolls.append(sc)
 	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 10)
+	sc.add_theme_stylebox_override("panel",Glass.panel(Glass.DECK,Glass.LINE,16,14))
+	col.add_theme_constant_override("separation", 13)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.add_child(col)
 	return col
 
 func build(file, page: int, q: String, options: Dictionary, labels: Dictionary, keys: Array, focus_key: String, offsets: Vector2i) -> void:
 	f = file
-	plus = 5 if GameState.text_large else 2
+	plus = 6 if GameState.text_large else 3
 	step = page
 	order = keys
 	opts = options
@@ -122,7 +108,7 @@ func build(file, page: int, q: String, options: Dictionary, labels: Dictionary, 
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 24)
 	add_child(body)
-	var left := column(body, 435)
+	var left := column(body, 425)
 	var right := column(body, 0)
 	if step == 0:
 		answers(left, right)
@@ -161,16 +147,16 @@ func value_for(k: String) -> String:
 	return "Review selection"
 
 func answers(left: VBoxContainer, right: VBoxContainer) -> void:
-	line(left, "YOUR ANSWERS   /   AUTOSAVED", 19, MINT, Mono)
+	line(left, "YOUR DRAFT     /     SAVED", 19, GOLD, Bold)
 	for k: String in order:
 		var row := action(left, "question/"+k, TITLES[k]+"   /   "+value_for(k), go.bind(0,k,"question/"+k), k == question)
 		row.set_meta("question",k)
 	if not f.c.get("known_facts",{}).is_empty():
-		line(left, "ALREADY ESTABLISHED", 19, MINT, Mono)
+		line(left, "ALREADY ESTABLISHED", 19, GOLD, Bold)
 		for k: String in f.c.known_facts:
 			var value := Result.answer(f.c,k,str(f.c.known_facts[k]))
 			line(left, TITLES.get(k,k)+"   ·   "+value, 22, WHITE, Bold)
-	line(right, prompts[question], 31, WHITE, Bold)
+	line(right, prompts[question], 34, WHITE, Bold)
 	line(right, TIPS[question], 22, MUTED)
 	var grid := GridContainer.new()
 	grid.columns = 2 if question == "who" or question == "item" else 1
@@ -214,8 +200,8 @@ func exhibits(left: VBoxContainer, right: VBoxContainer) -> void:
 	records = cited + available
 	if records.is_empty(): line(right, "Collect evidence in the building first. Your records will appear here.",23,GOLD)
 	for e: Dictionary in records:
-		if not cited.is_empty() and e == cited[0]: line(right, tr("Attached to your draft"), 19, MINT, Mono)
-		if not available.is_empty() and e == available[0]: line(right, tr("Other collected records"), 19, MINT, Mono)
+		if not cited.is_empty() and e == cited[0]: line(right, tr("Attached to your draft"), 19, GOLD, Bold)
+		if not available.is_empty() and e == available[0]: line(right, tr("Other collected records"), 19, GOLD, Bold)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation",8)
 		right.add_child(row)
@@ -236,7 +222,7 @@ func attach_pins(pins: Array) -> void:
 	go(1,question,"pins")
 
 func review(left: VBoxContainer, right: VBoxContainer) -> void:
-	line(left, "BEFORE YOU LEAVE", 19, MINT, Mono)
+	line(left, "BEFORE YOU LEAVE", 19, GOLD, Bold)
 	var missing: Array[String] = []
 	for k in order:
 		if str(f.draft.get(k,"")) == "": missing.append(TITLES[k])

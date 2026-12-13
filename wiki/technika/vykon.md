@@ -7,6 +7,12 @@ aliases: [Optimalizace, Performance, FPS]
 
 # Výkon a optimalizace
 
+## 0.16.2-dev · Úseky nálezu a průchody
+
+[Úplná tabulka](../../docs/atlas-0.16.2/vykon.md) · [Data](../../docs/atlas-0.16.2/data/metrics.json) · [[vyvoj/stav-0-16-2|Stav verze]]
+
+Test větších dávek stínů v nemocnici zvýšil počet zpracovaných trojúhelníků v chodbě. Nepřinesl spolehlivou úsporu času, proto zůstalo původní dělení. Nové detaily využívají sloučené statické modely, sdílené textury, materiál s průhlednou maskou, sdílený atlas portrétů a již existující dávkování připínáčků. Měření výjezdů nepotvrdilo souvislých 120 FPS.
+
 ## 0.16.1-dev · Interakce
 
 [Časy snímků na High](../../docs/atlas-0.16.1/vykon.md) · Na čtyřech trasách se nejhorší snímek během interakce zkrátil o 40 až 55 %. Rozpočet 8,33 ms pro 120 FPS zůstává překročený. [[vyvoj/stav-0-16-1|Ověření verze]]

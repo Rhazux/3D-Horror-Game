@@ -36,7 +36,7 @@ static func snapshot(f) -> Dictionary:
 	return h
 
 func build(attempts:Array) -> void:
-	thread.albedo_color=Color("#a01c13")
+	thread.albedo_color=Color("#bc271a")
 	thread.roughness=.91
 	wall=Geo.node(self,Vector3(2.73,2.184,4.127),180)
 	dry=Geo.node(self,Vector3(-.2,2.036,4.127),180)
@@ -56,11 +56,30 @@ func build(attempts:Array) -> void:
 		if a.get("status")=="uzavřený":content.append(a)
 	refresh()
 
+const Faces=preload("res://assets/unit16/directory.png")
+const People=preload("res://scripts/cases/nc_data_v3.gd").PEOPLE
+
+func portrait(person:Dictionary)->Texture2D:
+	var i:=People.find_custom(func(card):return card.name==person.name)
+	if i<0:i=(10 if person.gender=="f" else 0)+absi(String(person.name).hash())%10
+	var tile:=AtlasTexture.new()
+	tile.atlas=Faces
+	var span:=Faces.get_size()/Vector2(5,4)
+	tile.region=Rect2(span*Vector2(i%5,i/5)+Vector2(7,5),span-Vector2(14,10))
+	return tile
+
 func image(n:Node3D,tex:Texture2D,span:Vector2,at:Vector3,matte:=false) -> void:
 	var q:=QuadMesh.new()
 	q.size=span
 	var mat:=StandardMaterial3D.new()
-	mat.albedo_texture=tex
+	if tex is AtlasTexture:
+		mat.albedo_texture=tex.atlas
+		var sz:Vector2=tex.atlas.get_size()
+		var ratio:Vector2=tex.region.size/sz
+		var offset:Vector2=tex.region.position/sz
+		mat.uv1_scale=Vector3(ratio.x,ratio.y,1.)
+		mat.uv1_offset=Vector3(offset.x,offset.y,0.)
+	else:mat.albedo_texture=tex
 	mat.roughness=.76
 	if matte:
 		mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -99,10 +118,23 @@ func slip(x:float,y:float,w:float,h:float,tilt:float,title:String,tint:Color,tex
 	pins.append(Transform3D(Basis.IDENTITY,p))
 	return p+Vector3.BACK*.024
 
+# Side pins route related sources through the margins, away from copy.
 func tie(a:Vector3,b:Vector3) -> void:
+	if absf(a.y-b.y)>.112:
+		var margin:float=-.64 if minf(a.x,b.x)<-.64 else (.855 if maxf(a.x,b.x)>.864 else (.218 if b.x>0 else -.518))
+		var via:=Vector3(margin,a.y,.033)
+		var lower:=Vector3(via.x,b.y,.034)
+		for point in [via,lower]:pins.append(Transform3D(Basis.IDENTITY,point-Vector3.BACK*.024))
+		strand(a,via)
+		strand(via,lower)
+		strand(lower,b)
+	else:strand(a,b)
+
+func strand(a:Vector3,b:Vector3) -> void:
+	if a.distance_squared_to(b)<.00001:return
 	var mesh:=CylinderMesh.new()
-	mesh.top_radius=.0024
-	mesh.bottom_radius=.0024
+	mesh.top_radius=.0031
+	mesh.bottom_radius=.0031
 	mesh.height=a.distance_to(b)
 	mesh.radial_segments=6
 	mesh.rings=0
@@ -126,23 +158,42 @@ func refresh() -> void:
 	var site:String=data.get("site","")
 	var texture:Texture2D
 	if site in ["prijem","provoz","zasobovani","hudba"]:texture=load("res://assets/ui/pavilon_"+site+".jpg")
+	# Back copies, cross streets and the file jacket sit behind the active records.
+	var map_card:=Geo.node(papers,Vector3(-.066,.087,.0018))
+	map_card.rotation.z=-.048
+	image(map_card,preload("res://assets/unit16/district.jpg"),Vector2(1.104,.815),Vector3.ZERO)
+	for i in 7:
+		var paper:=Geo.node(papers,Vector3([-1.023,-.94,.452,.995,-.138,.996,-.996][i],[.441,-.46,.09,.38,.542,-.182,-.104][i],.0023+i*.00028))
+		paper.rotation.z=deg_to_rad([9,-11,6,9,4,-8,12][i])
+		Geo.box(paper,Vector3(.504,.343,.00024),Vector3.ZERO,Mats.solid(Color("#cab488") if i%2 else Color("#af9360"),.88),Vector3.ZERO,false)
+		var copy:=Geo.label(paper,"COUNTY GAZETTE   /   LOCAL NEWS" if i%2 else "COLD CASES     /     RECORDS UNIT",Vector3(0,.135,.0004),Vector3.ZERO,19,.0009,Ink)
+		copy.font=Mono
+		copy.outline_size=0
+		copy.shaded=true
 	var p:=slip(-1.03,.473,.68,.39,3,ctx.get("pav_name",""),Color("#ebdebb"),texture)
 	var top:=slip(-.19,.517,.82,.29,-2,ctx.code+"\n"+ctx.get("victim_name","")+"\n"+data.get("date",""),Color("#dfc294"))
 	tie(p,top)
 	var label:="TRAINING ONLY" if content.is_empty() else ("SOLVED" if ctx.result.get("solved",false) else "FILED   /   REVIEW")
 	tie(top,slip(.527,.56,.399,.194,4,label,Color("#e2b365"),null,true))
 	var focus:=slip(-.13,.052,.59,.429,2,"RECOVERY LOG\n"+("\n".join(items.slice(0,4)) if items.size() else "See archive"),Color("#e8d3ad"))
-	tie(top,focus)
+	var left_pin:=Vector3(-.451,.27,.03)
+	pins.append(Transform3D(Basis.IDENTITY,left_pin-Vector3.BACK*.024))
+	strand(top,Vector3(-.63,top.y,.033))
+	strand(Vector3(-.63,top.y,.033),Vector3(-.63,left_pin.y,.033))
+	strand(Vector3(-.63,left_pin.y,.033),left_pin)
+	strand(left_pin,focus)
 	for i in mini(2,witnesses.size()):
 		var who:Dictionary=witnesses[i]
-		var pic:Texture2D=load("res://assets/ui/portraits/%s_%d.png"%["f" if who.gender=="f" else "m",absi(str(who.name).hash())%8])
+		var pic:Texture2D=portrait(who)
 		var anchor:=slip(1.094,.43-i*.52,.338,.432,-4+i*8,who.name,Color("#f4e3bf"),pic)
-		tie(anchor,top)
+		if i==0:tie(anchor,Vector3(.723,.634,.03))
 		tie(anchor,slip(.562,.232-i*.443,.53,.322,3-i*5,who.quote,Color("#e6d6ad"),null,true))
 	for i in mini(3,items.size()):
 		var note:String=items[i]
 		var anchor:=slip(-1.04,.098-i*.296,.627,.207,-4+i*3,note,Color("#d6bd89"))
-		tie(anchor,focus)
+		if i==0:tie(anchor,focus)
+	if content.is_empty():
+		slip(-1.043,-.614,.476,.123,-3,"Who had the keys?",Color("#ead28b"),null,true)
 	var field:Texture2D
 	for shot:Dictionary in data.get("photos",[]):
 		var path:=Sheet.photo_path(shot.get("file",""))
@@ -154,10 +205,12 @@ func refresh() -> void:
 				break
 	if field:tie(focus,slip(-.184,-.465,.61,.388,-3,"FIELD CAMERA",Color("#eee2c9"),field))
 	else:tie(focus,slip(-.184,-.465,.55,.278,-3,"Check the source.\nWhich clock?\nWhich entrance?",Color("#edc872"),null,true))
+	if not field and content.is_empty():
+		slip(.996,-.515,.297,.245,-6,"47-A  /  MAP",Color("#dec9ab"),preload("res://assets/unit16/district.jpg"))
 	var work:Array=data.get("links",[])
 	if work.size():tie(focus,slip(.561,-.537,.61,.245,4,"HYPOTHESIS\n"+str(work[0]).left(76),Color("#edc872"),null,true))
 	if witnesses.is_empty() and data.get("victim","")!="":
-		var victim:Texture2D=load("res://assets/ui/portraits/%s_%d.png"%["f" if data.victim=="f" else "m",absi(str(ctx.victim_name).hash())%8])
+		var victim:Texture2D=portrait({"gender":data.victim,"name":ctx.victim_name})
 		tie(top,slip(1.027,.426,.407,.438,3,ctx.victim_name,Color("#efe0c2"),victim))
 		tie(focus,slip(.55,.114,.52,.436,-3,"FILE INVENTORY\n"+str(ctx.get("found",0))+" exhibits\n"+str(ctx.result.get("ok",0))+" / "+str(ctx.result.get("of",0))+" findings supported",Color("#dec9ab")))
 	if witnesses.size()<2:
@@ -185,6 +238,15 @@ var last_point:=Vector2.ZERO
 func action(row:Container,title:String,job:Callable) -> Button:
 	var b:=Button.new()
 	b.text="  "+title+"  "
+	for style in ["normal","hover","pressed"]:
+		var panel:=StyleBoxFlat.new()
+		panel.bg_color=Color("#384644") if style=="normal" else Color("#845532")
+		panel.set_corner_radius_all(3)
+		panel.set_content_margin_all(4)
+		panel.border_width_bottom=2
+		panel.border_color=Color("#bf9860")
+		b.add_theme_stylebox_override(style,panel)
+	b.add_theme_color_override("font_color",Color("#fff0cf"))
 	b.pressed.connect(job)
 	row.add_child(b)
 	b.focus_mode=Control.FOCUS_NONE

@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+READY 11891 (1920.0, 1080.0) scale 1.0 preset 2
+SETTINGS native (1920.0, 1080.0) ratio 1.0 FOV 75.0 vsync false cap 0 MSAA 2 fog true SSR true SDFGI true
+CAMERA_START true /root/CaseGame/Player/@Node3D@9311/@Camera3D@9312
+BEGIN_UNIX 1797177348.14
+ROOM 1 Street entrance
+ROOM 242 Parcel acceptance
+ROOM 540 Parcel concourse
+LAYOUT_END [3011,0,0,536,0,0]
+CAMERA_END 0 0
+END_UNIX 1797177371.16
+END 1381 rendered_count 3551 m 35.6847720759688 events 12 collected 2

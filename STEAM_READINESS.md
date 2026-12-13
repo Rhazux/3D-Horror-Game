@@ -1,5 +1,13 @@
 # Odložené spisy / Shelved Files · 0.16-dev
 
+## 0.16.2-dev · Windows evaluation · 2026-12-13
+
+Internal playtest build [c036b2b](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/c036b2bdec2e5ae66050815f7784363254e4cd4a/Odlozene-spisy-0.16.2-dev-UI-Windows.zip), verified after download. The previous 0.16.1-dev build remains available. No Steam submission or public store launch.
+
+- 17 technical cases passed again after the field kit and workstation update. One additional hospital attempt on d56f625 led to a wrong accusation despite a fingerprint match. The new comparison view distinguishes contact from the time of a handover. Four first attempts using only player-visible clues produced three substantiated accusations and two fully supported reports. The first three runs used 6b6ff3d. The chapel resumed from its existing save in d56f625.
+- Outstanding checks include a second investigation demonstrably dependent on laboratory comparison, an unaided human test, review of evidence visibility, physical Alt+Tab and mixed DPI, desktop 1440p High and Ultra, and sustained frame pacing. Reported averages do not establish a 120 FPS floor.
+- [Windows results and limitations](docs/atlas-0.16.2/README.md) · [Performance](docs/atlas-0.16.2/vykon.md) · [Asset notes and portrait provenance](assets-raw/blender/unit16/NightDesk.md). Review the generated portrait sheet and applicable disclosure requirements before any store submission.
+
 Internal Windows testing. No store upload or submission. Keep 0.15.4 available.
 
 [ZIP](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/c9f61d63ce9b9c0124eec2e8f2b1326819cf703e/Odlozene-spisy-0.16-dev-Windows.zip) · [Gallery](docs/atlas-0.16/README.md) · [Measurements](docs/atlas-0.16/vykon.md) · [QA notes](wiki/vyvoj/stav-0-16.md) · [Art sources and licences](assets-raw/blender/unit16/README.md)

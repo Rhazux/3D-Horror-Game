@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+READY 4180
+OFFICE 01-spawn 3.00799989700317 1151.0
+SHOT 01-spawn (1920, 1080)
+WINDOW (0, 0) size (1920, 1080) screen 0 borderless true display (0, 0) (1920, 1080) dpi 96
+FOCUS away false other true
+RESIZE (1280, 720) viewport (1280.0, 720.0) focus true
+RESIZE (1920, 1080) viewport (1920.0, 1080.0) focus true
+FOCUS CHECK END
+BOARD_MS 14.898
+OFFICE 02-board 2.40400004386902 445.0
+SHOT 02-board (1920, 1080)
+OFFICE 02-selection 2.40599989891052 445.0
+SHOT 02-selection (1920, 1080)
+OFFICE 02-order 2.28200006484985 295.0
+SHOT 02-order (1920, 1080)
+OFFICE 03-book 3.14499998092651 1177.0
+SHOT 03-book (1920, 1080)
+OFFICE 09-returns 2.60999989509583 496.0
+SHOT 09-returns (1920, 1080)
+OFFICE 12-west 3.25 829.0
+SHOT 12-west (1920, 1080)
+OFFICE 13-bench 2.94899988174438 397.0
+SHOT 13-bench (1920, 1080)
+OFFICE 10-cork 1.95700001716614 245.0
+SHOT 10-cork (1920, 1080)
+LOADED 0
+SAVED 5 true
+OFFICE 11-notes 1.48500001430511 267.0
+SHOT 11-notes (1920, 1080)
+OFFICE INPUT PASS

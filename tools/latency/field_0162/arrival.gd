@@ -99,10 +99,11 @@ func run() -> void:
 	await action("field_kit")
 	await inspect("closed")
 	if game.kit.expanded: failed += 1
-	for size in [Vector2i(1280,720),Vector2i(1280,960),Vector2i(1600,900),Vector2i(1920,810),Vector2i(1920,1080)]:
+	for size in [Vector2i(1280,720),Vector2i(1280,960),Vector2i(1600,900),Vector2i(1920,810),Vector2i(1920,1080),Vector2i(2560,1440),Vector2i(3840,2160),Vector2i(1600,900)]:
 		win.size = size
 		await frames(6)
-		await inspect("resize"+str(size.x)+"x"+str(size.y),size == Vector2i(1280,720))
+		await inspect("resize"+str(size.x)+"x"+str(size.y),size in [Vector2i(1280,720),Vector2i(2560,1440),Vector2i(3840,2160)])
+		print("WINDOW ",size," observed ",win.size," scaled ",get_viewport().get_visible_rect().size)
 	gs.show_message("Exhibit recorded.",6.)
 	await frames(24)
 	await inspect("short")

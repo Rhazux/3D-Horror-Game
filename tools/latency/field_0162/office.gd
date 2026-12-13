@@ -137,7 +137,7 @@ func run() -> void:
 	await frames(6)
 	await shot("03-book")
 	await action("ui_cancel")
-	if "details" in args:
+	if "details" in args or "spin" not in args:
 		await inspect(Vector3(3.35,.02,-.42),Vector3(3.3,1.02,-1.45))
 		await shot("04-kit")
 		room.open_station("kit")
@@ -153,6 +153,8 @@ func run() -> void:
 		for i in points.size():
 			await inspect(Vector3(.34,.02,.17),points[i])
 			await shot("around"+str(i))
+		await inspect(Vector3(-.25,.02,.1),Vector3(-.4,.07,-.97))
+		await shot("around-floor")
 	await inspect(Vector3(2.42,.02,1.29),Vector3(2.72,1.78,4.24))
 	await shot("09-returns")
 	await inspect(Vector3(-.69,.02,.78),Vector3(-5.65,1.76,.596))

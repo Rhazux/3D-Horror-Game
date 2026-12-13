@@ -946,11 +946,19 @@ func _type_of(e: Dictionary) -> String:
 	if e.kind=="photo": return "Photos"
 	return "Documents"
 
+func _cards_left(trace: String) -> int:
+	var untested:Dictionary=f.references(f.trace_kind(trace))
+	for row:Dictionary in f.lab_results:
+		if row.trace==trace and row.result!="nedostatek":
+			untested.erase(row.pid)
+	return untested.size()
+
 func _evidence_state(e: Dictionary) -> String:
 	if f.unread.has(e.id): return "Unread"
 	if e.kind in ["sample","print"]:
 		if not (f.processed if f.is_new() else f.analysed).has(e.id): return "Needs lab"
 		if f.is_new() and not f.lab_results.any(func(r): return r.trace==e.id): return "Prepared"
+		if f.is_new() and _cards_left(e.id)>0:return "More cards"
 		return "Compared"
 	if e.get("trait","")!="": return "Compared" if f.recognised(e.id) else "Check trait"
 	return "Both sides" if _turned.has(e.id) else "Opened"
@@ -1017,7 +1025,7 @@ func _pending_checks(records: Array) -> Array:
 	var pending := []
 	for record: Dictionary in records:
 		if record.kind in ["sample","print"]:
-			if not f.processed.has(record.id) or not f.lab_results.any(func(result): return result.trace == record.id):
+			if not f.processed.has(record.id) or not f.lab_results.any(func(result): return result.trace == record.id) or _cards_left(record.id)>0:
 				pending.append(record)
 		elif record.get("trait","") != "" and not f.recognised(record.id):
 			pending.push_front(record)
@@ -2732,7 +2740,13 @@ func _page_people_v3() -> void:
 	var possible: Dictionary = f.possible_from_read_records()
 	if not possible.has("?"):
 		var remaining: int = matching.filter(func(profile): return possible.has(profile.id)).size()
-		rows.add_child(_para("%d fit both your filters and the records you read." % remaining, 19, INK_BLUE))
+		var fits:=PackedStringArray()
+		for profile:Dictionary in matching:
+			if possible.has(profile.id):fits.append(profile.name)
+		if remaining>0 and remaining<=3:
+			rows.add_child(_para("Consistent with the filters and records   ·   "+", ".join(fits),19,INK_BLUE))
+		else:
+			rows.add_child(_para("%d fit both your filters and the records you read." % remaining, 19, INK_BLUE))
 		if remaining == 0:
 			rows.add_child(_para("Check whether each trace belongs to this incident. Remove one filter and compare again.", 17, RED))
 	if _sfilter == "match" and not matching.is_empty() and not matching.any(func(p: Dictionary) -> bool: return p.id == _person):

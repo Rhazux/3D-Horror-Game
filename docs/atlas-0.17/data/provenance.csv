@@ -1,0 +1,565 @@
+asset,bytes,sha256,source_group
+src/assets/address_materials/brick_wall_005_color.jpg,920325,415017e21a9efc3ed5ab2a43a1c58855fadac8d4181c4bb84e4366a1cc0b687e,Poly Haven · CC0
+src/assets/address_materials/brick_wall_005_normal.jpg,1094594,d285084974c83cceae6ca4bc02e19fa96097c6eb1308480e0ae8bc7c947e3d29,Poly Haven · CC0
+src/assets/address_materials/brick_wall_005_roughness.jpg,366199,913f48389c66301ecc0a4fe678495583000e9aae4a7a69ff664f141e425e504c,Poly Haven · CC0
+src/assets/address_materials/dirty_carpet_color.jpg,978020,b0ef2b248cb7dfa1d33f1b2215fb3b83e815527d4091a2c3a423bdcd63bef60a,Poly Haven · CC0
+src/assets/address_materials/dirty_carpet_normal.jpg,1089297,ba96f6f098ac64456f4cc310469200ff702596a9070d2553f990da8f7b86d29f,Poly Haven · CC0
+src/assets/address_materials/dirty_carpet_roughness.jpg,434062,a2e13692bd7e5af9875150130ce9904c11879e693e70753d417b93121cf65be4,Poly Haven · CC0
+src/assets/address_materials/monastery_stone_floor_color.jpg,766525,8e52ec982469ce9da312cefe3126c1dff05b7150234971bc6dff6e31c3c584ae,Poly Haven · CC0
+src/assets/address_materials/monastery_stone_floor_normal.jpg,1063115,f2f1c3e8d52c1e3a49ef59695743872f2adaa57bc0d3f64b129ce988966162c1,Poly Haven · CC0
+src/assets/address_materials/monastery_stone_floor_roughness.jpg,477972,8d987222b727442c11c30cd4d8a32ed48f02e46683acd088d994baef5bf311a9,Poly Haven · CC0
+src/assets/address_materials/oak_wood_planks_color.jpg,696814,f715ed3e4346e94f971ef8dd61221ff6cc774886c20f65381e01e1dc0bb0a634,Poly Haven · CC0
+src/assets/address_materials/oak_wood_planks_normal.jpg,392213,b4272cb2818f8f33f2620a2dc093c962f34920e9d485a4e132eb6d69de1ba950,Poly Haven · CC0
+src/assets/address_materials/oak_wood_planks_roughness.jpg,845590,10ced559145df3c537bf1ccef6dc767ef6c47e134c21a9650bab261fa95ecacf,Poly Haven · CC0
+src/assets/address_materials/plaster_stone_wall_02_color.jpg,815971,e6d6ae8c9a536e0222c90f0b8027a085b3f96442d1f6bcbb31a8d50eb24fd09e,Poly Haven · CC0
+src/assets/address_materials/plaster_stone_wall_02_normal.jpg,1140205,9e1d2d908dfd22565700a1215dd71a4747f78de4b58ce738e476eb588e9e4c55,Poly Haven · CC0
+src/assets/address_materials/plaster_stone_wall_02_roughness.jpg,241744,c5f11a672bde2f02e01e5934fae75dd2e3d037c18b18563e4e02e7e3631c925a,Poly Haven · CC0
+src/assets/address_materials/plastered_wall_02_color.jpg,436395,0a316ffd3f953a902325c06afb5a5863bbf71d13a353f9d85378562adca79603,Poly Haven · CC0
+src/assets/address_materials/plastered_wall_02_normal.jpg,960241,0f1b4ea0c4707ea133f133c020923bddd8610a43a153281dad15d49f39ad9624,Poly Haven · CC0
+src/assets/address_materials/plastered_wall_02_roughness.jpg,173930,6c317c0e647b02259601690bd33501bbc825858c6d1715cd0f8f46a5b51f6db4,Poly Haven · CC0
+src/assets/address_materials/quatrefoil_jacquard_fabric_color.jpg,581799,674e9d4c2c116099b79ab364eb04e2101031745f2eb27e4a9e198a81e31c8cd7,Poly Haven · CC0
+src/assets/address_materials/quatrefoil_jacquard_fabric_normal.jpg,919702,9320e4ce8f986d26d30711dbb654e8d88371dc1ea28337f7bb373b243ea30286,Poly Haven · CC0
+src/assets/address_materials/quatrefoil_jacquard_fabric_roughness.jpg,909070,87f300df50b8819d067fe3dbd9c995b123b333b29f923fb1c5ad291e0d7fd395,Poly Haven · CC0
+src/assets/address_materials/rusty_painted_metal_color.jpg,471866,b086937b45c3628116a838363364a29bd3c5d2542cff906ec1d92d681ee80e15,Poly Haven · CC0
+src/assets/address_materials/rusty_painted_metal_normal.jpg,484158,f3372e2f60517df2d0e02c1472eb24071d95182d771c30b7ecd8e1b5142768bb,Poly Haven · CC0
+src/assets/address_materials/rusty_painted_metal_roughness.jpg,318766,2d1c355c793c5886ef9dcecfc06da354e30218a84a9fe28de37741d2f2ed5aaa,Poly Haven · CC0
+src/assets/address_materials/worn_concrete_floor_color.jpg,1037067,a2f71e7433f8e1ec62760f636f1b38a8da6d14f19761be32f130614b0e6e8e0b,Poly Haven · CC0
+src/assets/address_materials/worn_concrete_floor_normal.jpg,570814,403e03f0a0475c981eb711cb72658d62d3c4ef8ebec0a35df7dd3b2471b83b0d,Poly Haven · CC0
+src/assets/address_materials/worn_concrete_floor_roughness.jpg,801511,296146dbfa8af2bf65d514b8f74eb436252b8b283600472e71a41bec80e7c28f,Poly Haven · CC0
+src/assets/fonts/Anton-Regular.ttf,170812,a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab,OFL · Anton
+src/assets/fonts/CrimsonText-Italic.ttf,110216,4ed1699ac7c64e8b3d33f6bb8323c3d7206b0d7bacb9ee2d65c697e6014d29de,OFL · CrimsonText
+src/assets/fonts/CrimsonText-Regular.ttf,107200,48e6c5d5ad1d01599d374ecb817e15890d1feb3b8a3a88e527d44c90389e1f06,OFL · CrimsonText
+src/assets/fonts/CrimsonText-SemiBold.ttf,111176,802e84000740fec2a9fbe0ae09b6b6811bd86a78a0173b15d44450a1530e9410,OFL · CrimsonText
+src/assets/fonts/LiberationMono-Regular.ttf,319624,395fa5ab8d40c8eba390ced528744ea75a7f69aabf3e68b6f925ca0e39a27370,OFL · LiberationMono
+src/assets/fonts/LiberationSans-Bold.ttf,414568,3973aa5054fb467dd5627245d3dc82e37bf16fe075756156a570455871351582,OFL · LiberationSans
+src/assets/fonts/LiberationSans-Regular.ttf,410820,4659bc0c58c5028dd488ec928d41d9265db43d9b669fc14ca8b0832daca7b144,OFL · LiberationSans
+src/assets/fonts/LiberationSansNarrow-Bold.ttf,109868,4cd16b98cea43a9ce4471df068634fce71ab279dfc9b303b6b188bd96b35226a,Liberation 1 · GPL font exception
+src/assets/fonts/licence/Anton-OFL.txt,4484,ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4,Notice
+src/assets/fonts/licence/CrimsonText-OFL.txt,4393,50fd67cddc097377a5c871e8452b778bc5aedfa3480a705cb27c5e3a078218df,Notice
+src/assets/fonts/licence/TeXGyreCursor-GUST.txt,1456,2bd69affc3da00715116f713f57eab9707e96daf3562ad0215987b15b9c16f73,Notice
+src/assets/fonts/texgyrecursor-bold.otf,87288,95e9755bfa05759e8d1f8fba21a919ba46091e1275aeb5bf831dffd9c93b041e,GUST · TeX Gyre Cursor
+src/assets/fonts/texgyrecursor-regular.otf,84652,0667deb48aa0e88be8f499c4d308e8b9116f290e7f969b0f5a34ee15c9644272,GUST · TeX Gyre Cursor
+src/assets/investigation/carbon.png,205491,749e7b9f85fde521eee4aa321d525135d53d3cff3a8bc2e80e8fd8bfdc49e261,Project source group · verify ownership before release
+src/assets/investigation/ledger.png,210890,3b1d4188a67c675cda942705bbd9dfcd605d951a04f61d2e2093ec372412b776,Project source group · verify ownership before release
+src/assets/investigation/statement.png,210858,bf33a7430ecaa3442da0d10333c0e52cae84b64088edd1a4ca31ce2ec92f4439,Project source group · verify ownership before release
+src/assets/investigation/terminal.png,11223,952e689b600e978222aa09fa72e18cfe198b2ea660995a39f0cce76c7b6017ea,Project source group · verify ownership before release
+src/assets/investigation/trace.png,5138,1a99096ec32eb6bc47ab9278ff192231662badfc6cad51fa3ba251a6219ce4b8,Project source group · verify ownership before release
+src/assets/investigation/transfer.png,209435,f5adc8661d82ffbb1f59a4f61cbfed71b6fe9892b79e5b5810eaf1f69f91a6bf,Project source group · verify ownership before release
+src/assets/models/anesthesia_machine.glb,70532,fde56715a151a8f1c4729436e16b022296681eea66cc98d14ab58e399b8384e6,Project source group · verify ownership before release
+src/assets/models/autopsy_table.glb,35364,77281f53882f6ad38cf30ed211ee06ad860cf119f7bbd366b36e379f8efaaab9,Project source group · verify ownership before release
+src/assets/models/bed.glb,130200,5a70ad0fa7615a5ab9daa46d386141ac4b92e8bf3b1b6ee84e3a3e9fdece9c9a,Project source group · verify ownership before release
+src/assets/models/bed_bare.glb,108464,36fdc57b785843445daaebf7df74e8385ad2f13159f6af1c79652099f47e2b88,Project source group · verify ownership before release
+src/assets/models/bed_lump.glb,148624,c963cbefbd1ecd8455510ebd223486d339b70d0b3e08b9d93d4c9d932c5dda26,Project source group · verify ownership before release
+src/assets/models/bio_bin.glb,18116,732b2789db10234bf20c1797dbc39ba081bc150fdec046c611188e22d8f50379,Project source group · verify ownership before release
+src/assets/models/body_covered_lower.glb,259224,79a992df4366be76d73c99a68dfa31b21737dba42398e8c36a6c4d913e1a66f0,Project source group · verify ownership before release
+src/assets/models/body_covered_upper.glb,324676,559ad091fe831eeb58aeafbb10875da17c1c08683711b731e34f1c59cec7bff3,Project source group · verify ownership before release
+src/assets/models/bolt_cutters.glb,26176,c3d7342f0d74eca425c0ead9ad3ca772b426bd8a6423e5abf8ebaf7821c171c7,Project source group · verify ownership before release
+src/assets/models/broken_glass.glb,43884,00853f4ef0bf935f37a4bfbe11dcde462964deee6cd8d8d4eb6b2998a0f3028d,Project source group · verify ownership before release
+src/assets/models/call_panel.glb,17292,126080539d70bd42c9f8ca8a16d09d073756bbc4b11eb8bd23a11bb95fefd362,Project source group · verify ownership before release
+src/assets/models/cardboard_box.glb,8408,dbfa3f58d0295647e581d313d29b1e9997b465848d017dbd150aaf18d38f1687,Project source group · verify ownership before release
+src/assets/models/case_board.glb,7088,e9a2e0d19fd7efbb98728c87e13576fb3b3f5610049550dfcdd7c01fe6c044b5,Project source group · verify ownership before release
+src/assets/models/case_folio.glb,7088,ec8e7c4bab3d2b40132a8bfce108c726c3037c50be920fb48f472225405f5051,Project source group · verify ownership before release
+src/assets/models/case_recorder.glb,48976,1507d60625e598d51303255ba7a311fc90dfc16f6185bd8121eb7feb1c8ea96d,Project source group · verify ownership before release
+src/assets/models/case_terminal.glb,174088,204c5ac955c8a010766ba9704f2b4054eb9736b569b661346ea52fd551447a76,Project source group · verify ownership before release
+src/assets/models/ceiling_light.glb,24124,ce785efdae80d24ce7b9743eb3d66280d44c3ae455fd330e0475d9ff541f641a,Project source group · verify ownership before release
+src/assets/models/ceiling_light_hanging.glb,95864,b6270c69dac2360aac19639ce96052cce3e95c259c3ff23dca0ca80bb9f62c26,Project source group · verify ownership before release
+src/assets/models/ceiling_tile_fallen.glb,5716,6227da0f72118581b2f64fa655f001c048b0f0772c97af5184d882b7a478dd9f,Project source group · verify ownership before release
+src/assets/models/chain_lock.glb,661524,c01d43306313a3aae9eaf782242cd474c512050f792ed31ebcc293ecea410c91,Project source group · verify ownership before release
+src/assets/models/chair.glb,41896,cc0413271b250aa258cedad77d31018f8ea78c611259aa4ec36bfec7b79eade4,Project source group · verify ownership before release
+src/assets/models/chair_row.glb,48376,b917cd6ba0b0364625bc6a387240323a6666d06691c3eb111b80e88d32776612,Project source group · verify ownership before release
+src/assets/models/cork_board.glb,50568,18289a002d154bbf7e0f38256b8b1a851a02491ada27cef1422302c96fd239e8,Project source group · verify ownership before release
+src/assets/models/crt_monitor.glb,22324,dff319a028c717235d4ed5c4488719c645d169959609e2a37f3943e291e6e5ef,Project source group · verify ownership before release
+src/assets/models/crucifix.glb,5064,e453f788932774861650bfcb64c25e2a3a7d1aaac64342c4d2a2fb5c1c5dbd19,Project source group · verify ownership before release
+src/assets/models/debris_pile.glb,42348,dd3aa75808c7675d9c8334b8c533dff9002d4536ab7c4e9b898c7040fb78fb03,Project source group · verify ownership before release
+src/assets/models/desk.glb,24592,0c69a47bb15ad6e015f47815f8490a47a842a7bf459ad6fa8a4a5ad412db52f0,Project source group · verify ownership before release
+src/assets/models/desk_lamp.glb,18816,ff9fef58a1f4f20aff1bf97a0cbda7b58566bbc5c147933aea3c50b7aac78a63,Project source group · verify ownership before release
+src/assets/models/door_leaf.glb,95220,a8c6ade06937e7017bddffc2e1b26390c35d0053a7567ee30345b1cd592461c2,Project source group · verify ownership before release
+src/assets/models/door_leaf_wide.glb,99904,89102d3a20d0c0d8fc122d5c7d83fbb54ff2078dabd0ba04621a7d51cd1aebe5,Project source group · verify ownership before release
+src/assets/models/electric_panel.glb,62860,34ba06920d01acaf2705163bf8124f752a9823830bdf0336174c32f6ee2ec878,Project source group · verify ownership before release
+src/assets/models/elevator.glb,23984,75c0e8e5e3a2181311bf351d165f50adcfc8233244d7a104d800f3571246dff9,Project source group · verify ownership before release
+src/assets/models/emergency_light.glb,15296,f8410f4c70d2c7c9e9f74d9444e102068c9027b8a1b4e7808a425094f9ed305e,Project source group · verify ownership before release
+src/assets/models/exam_lamp.glb,28568,0459343d17d775f116a0b4d34a0cd8bbc693e38835a3c8b0bf4bee6d2d6e0eef,Project source group · verify ownership before release
+src/assets/models/exam_table.glb,25428,bdd21f6c27335659989054d1e6e27e43cd148e83871d0296c3158488f45d2709,Project source group · verify ownership before release
+src/assets/models/exit_sign.glb,6208,caeb87b2765c1444928c830c60ffb9e699fef5407dd9f91187ce778ceb7d5eec,Project source group · verify ownership before release
+src/assets/models/field_case.glb,197584,6f63cdb19ddae38c00323e1c32057df447150391332bf59cd2a4559a275f328f,Project source group · verify ownership before release
+src/assets/models/field_equipment/ap2.glb,1578996,6f1984a940d5eb471e66a3361aec0dc28d0569d02e942da88b33fda3369c9b1a,Project source group · verify ownership before release
+src/assets/models/field_equipment/camera.glb,697696,6af6a15c8a119868ae481348729b7e1edc984016dfb5a04f32858d55ff36694e,Project source group · verify ownership before release
+src/assets/models/field_equipment/cassette.glb,440292,ab98601e04bda276ec45f138e8eece1d43e1580b45f8c96e36555c38310b06dc,Project source group · verify ownership before release
+src/assets/models/field_equipment/folio.glb,319900,0b8629e4ee3c69687116a4063b5d90c7aef6fbfe1dd0461d2eebf00291d5eff8,Project source group · verify ownership before release
+src/assets/models/field_equipment/handset.glb,334008,549fe44ea20900a2eb6a7362cfdf02daf1f16d653c863e7b380188b330d1c752,Project source group · verify ownership before release
+src/assets/models/field_equipment/key.glb,135664,87334dc7acc2d7e5551531b23f62321a7f885bc2d379668ada214489cad8de3e,Project source group · verify ownership before release
+src/assets/models/field_equipment/ls3.glb,1383500,adad264960fd38a01067439750efd65d8df233dc912c417ce1ea9610bfbefee8,Project source group · verify ownership before release
+src/assets/models/field_equipment/photo.glb,29128,4e38e51f331439eee349120b00bf59c76b212e27a62d3ed82e14542322fbf124,Project source group · verify ownership before release
+src/assets/models/field_equipment/torch.glb,1960684,1fab1f118586b5073e61281cb8be51f918424f0b54c38a05915c66b0505347a7,Project source group · verify ownership before release
+src/assets/models/field_hand.res,1955326,c41f30f6f862c6fa33ce4e391e07b725693a3f284cd80da3f85849ab1680b58b,Check hand source · MakeHuman and Mindfront CC0 or original
+src/assets/models/filing_cabinet.glb,45112,58a52eaa4a1e7389e43140d298c48a4f180bcd373a49ceaaf9ed40cd2a0ca651,Project source group · verify ownership before release
+src/assets/models/fire_extinguisher.glb,62608,303fbd552f650bfc3813a85ae13ddd0317c62a0d6a1fc6d0c9f044b2993c18c2,Project source group · verify ownership before release
+src/assets/models/folding_screen.glb,65252,c610246e2dc1480c2a6e6e600f73f29946f5727c447890298974b75a15085ad8,Project source group · verify ownership before release
+src/assets/models/fridge.glb,42084,9427b306b210a5eaf7fb55a291d5f37c70abac6c285019eaef41da34fd7695b4,Project source group · verify ownership before release
+src/assets/models/fuse.glb,20452,329c69c0c78e46285521db7a495108cc4ab21349b0cc80fdd715e4f575cb4c6c,Project source group · verify ownership before release
+src/assets/models/fuse_box_body.glb,42452,249fcf06f4d0d72a6060739b665d8ee23c80f8111eea7b2823ad11823e8ab323,Project source group · verify ownership before release
+src/assets/models/fuse_box_door.glb,19956,471234b68aff9d9af24e44c6e19bc58d477ed1062e56b04114bcce0c47cb2e0d,Project source group · verify ownership before release
+src/assets/models/fuse_lever.glb,8964,42f002b87fc8fd735faed632a2bed516874a5eaec7bf76bf20b81d1b41fb76d4,Project source group · verify ownership before release
+src/assets/models/generator.glb,108844,127ba699add7cad4f2f4516bb7042ec6690196b869a4b458afcdc620a835d389,Project source group · verify ownership before release
+src/assets/models/ghost.glb,1466616,52b17c5c1e04456bf46e14fe9e14649aadf202027df62b0723712a9cd294b83e,Project source group · verify ownership before release
+src/assets/models/grip_lift_tape.res,419108,25c7e1b7999a06cab05bdccc790591ffd86ce74776dffef3c125dbda4a24ebe9,Project source group · verify ownership before release
+src/assets/models/grip_print.res,418427,317cb51623fce7114e0486fcc9ecb37686228e0f0f2ea8467de91538e5b62a01,Project source group · verify ownership before release
+src/assets/models/grip_sample.res,418448,41de0699eb9ee68d2d33f98334795df9b9620e92bb1c137560a6385799a25a48,Project source group · verify ownership before release
+src/assets/models/grip_tweezers.res,418452,064665ccfe07cf9c91e44bccc5cefdb8824f531ceefa8e3c5291fb510a76e142,Project source group · verify ownership before release
+src/assets/models/gurney.glb,57248,c6c5e9265f4e1dd8a54112a318cbc1efcbe86d4a8c8a2701236192ae1d2a44b0,Project source group · verify ownership before release
+src/assets/models/instrument_trolley.glb,76268,3b7c18282998a304561be7a939e4f8112747a2da4084f4eb19bb66f092a2aa7c,Project source group · verify ownership before release
+src/assets/models/iv_stand.glb,61624,55381f664c0c3e1fc386c4649309af3c7730e05212015f0d00e82a3a4a8c0e70,Project source group · verify ownership before release
+src/assets/models/janitor_shelf.glb,489208,7dabb4a4889a3111a007dd2879d7e0ada6330904515a61b8db7429d73b792706,Project source group · verify ownership before release
+src/assets/models/janitor_shelf_note.glb,398268,302841e32508f8986537533ccfc448a748e9681ae9417cae9b56d8a1ad10dfbc,Project source group · verify ownership before release
+src/assets/models/janitor_shelf_tools.glb,398232,ebfe9f785b6783af2274f09474f1755c8aff6ed9ce90fdff55a236caeadd1889,Project source group · verify ownership before release
+src/assets/models/key.glb,36044,c5e55d10f50a791eb81a5f1c1787bc3cf1f51478243fb48ab69f5c28f320905a,Project source group · verify ownership before release
+src/assets/models/keypad.glb,34604,f53841dde455ae6143b73e1ffeed3d1e55090e80f7498237e45419abafab6f27,Project source group · verify ownership before release
+src/assets/models/kitchen_counter.glb,52484,a0b45e67fce62f24a8266c7d1535fd15da86a3925ce047f69a36f975065f5e91,Project source group · verify ownership before release
+src/assets/models/light_switch.glb,5160,f2427f0ee77088508e60a5f2ec1f5848b8e20e01243e7146e091d244b99be5dc,Project source group · verify ownership before release
+src/assets/models/linen_cart.glb,88992,2534d82ced9d458f4eca082587072892a6e118021ac7076fd0e85ea6431860c1,Project source group · verify ownership before release
+src/assets/models/locker_bank.glb,254336,3babe7dcc583492b8ab58091d6755a8f8abca075ab34322812b443cf6c841df6,Project source group · verify ownership before release
+src/assets/models/mayo_stand.glb,21908,1df8bd40d8aca09dbf2dd17cc9263be1228308830acd6fe8bbe3966d8f929343,Project source group · verify ownership before release
+src/assets/models/med_cabinet.glb,108104,2b33068c18d5ab22b3f204a182d89ebcd5841a43ab061cdf6312ffc36dbd5fe6,Project source group · verify ownership before release
+src/assets/models/mop_bucket.glb,104928,96cde259bf32d437cee72d110f77ae4189e6e26b3508976b67deb58dc14e5f0a,Project source group · verify ownership before release
+src/assets/models/morgue_drawer.glb,27332,a7d4fd56300beac63544a0fdab314f704fa1a9e4af629f022ba25b8cc74b2ab9,Project source group · verify ownership before release
+src/assets/models/morgue_fridge.glb,62252,becc9195811deae6107441d516f766cd4e0f95d6e1dd331fe1efc378165a3afc,Project source group · verify ownership before release
+src/assets/models/nightstand.glb,20208,c3f88c71fbe4ecd2d0b1e0e961e8da6bcd34fd2240fad74a85842194eb5d9fa9,Project source group · verify ownership before release
+src/assets/models/office_chair.glb,62652,98f9fe90714e206b3c0e26f5e4015183d633383826850525abef8f7d3983f584,Project source group · verify ownership before release
+src/assets/models/oil_drum.glb,109756,d8f3a2e0db7514fac113bdfa583a72402a8e99942a919d3cc256369d19cfc1e8,Project source group · verify ownership before release
+src/assets/models/oil_drum_blue.glb,109736,f15ad538640250fcd3ea39c22b9c759ae04e89fe1e333ff54aad122c2a01b610,Project source group · verify ownership before release
+src/assets/models/or_door_leaf.glb,48848,3fbca700d11e0f54204d3f23fe40bb7aba3063f5cc1f2f0bb2a3aed6e0ca4995,Project source group · verify ownership before release
+src/assets/models/or_table.glb,33156,74d42368695a88533afcb33e35b371157278d79f2489fa6c57734b325ccb09dc,Project source group · verify ownership before release
+src/assets/models/photo_frame.glb,6232,847e5aaa009f5f214680891e1995f1b894b771c2459a554e5d47921d280c25ff,Project source group · verify ownership before release
+src/assets/models/plant_dead.glb,78148,733f6b1ece16e54b51f28d990c726f6f9479999d4943cc5012ee1a16fa27a6ac,Project source group · verify ownership before release
+src/assets/models/radiator.glb,46356,f426d452186d2dee79f5bf5c24285c1b6c3555edc06797ecf7535682d6dad0ae,Project source group · verify ownership before release
+src/assets/models/ramp_scale.glb,73400,4b228db96fc5eed42566d63443ab779407f5a95e28d9a96f4a169d90c4d37fea,Project source group · verify ownership before release
+src/assets/models/reception_counter.glb,57196,0a102f0fffa2680084a69c7773bd7868669fd05b3ea8958ac87a30c10b9b5254,Project source group · verify ownership before release
+src/assets/models/records_shelf.glb,293628,5779a508feca88931225bdb144d8ec7225499f892deb9810e5aef51573fece2e,Project source group · verify ownership before release
+src/assets/models/rubble.glb,75108,999a582096889a7077c697102f61a7bdc44d4009e7512cd03005a51fcd3b2315,Project source group · verify ownership before release
+src/assets/models/sanitizer.glb,12204,76bd1fcd3ad76d53aca0e5ac8192a3cd50825f3bbd2026b3f82ebf7a67a37f1d,Project source group · verify ownership before release
+src/assets/models/scale_weight.glb,21856,8271a5cf8c86e0a5843350e2fc5fdf8681fc1b6ae3daebbf2ecb0ee37a9238f4,Project source group · verify ownership before release
+src/assets/models/shelf_binders.glb,319908,9cfbf5a6a767042ea7a60566fb754356cf91c5de46de24b7d864b3c00fa91260,Project source group · verify ownership before release
+src/assets/models/sideboard.glb,37592,017b0bb20f9c439a8d36b69fbf8f4d82984a7d168b19c51977db9c37a62c15ab,Project source group · verify ownership before release
+src/assets/models/sink_mirror.glb,35300,089664be04d3cfb5b9d6864896572b068799833d96c1e4f84ffcd4ae8fb494c8,Project source group · verify ownership before release
+src/assets/models/smoke_detector.glb,16980,80bc1c97fc4370c2f306bce153f8004a23668405495b92fbd57df25091eb5236,Project source group · verify ownership before release
+src/assets/models/sofa.glb,36376,0717cb1340708087a86ff0657e3dc1bbf7cdd3da0a785dc535e30579c3bd9003,Project source group · verify ownership before release
+src/assets/models/splicing_bench.glb,63004,1074eab1ede65e30291a7efdf9120585d61e44a3cdbf8ad50393f1cd7dfef7cf,Project source group · verify ownership before release
+src/assets/models/sprinkler.glb,12252,262a77e2433a6b20a02783c3b3caba192275e34a156626c3688d7bda24697ad2,Project source group · verify ownership before release
+src/assets/models/surgical_lamp.glb,73460,21e5317a147aadea87b643b478444aa6911c7cf054b15a52e09670764a4ba7f6,Project source group · verify ownership before release
+src/assets/models/switchboard.glb,479736,6ca280c0e4719fb6c877e6ed500634524c3146545929bbc515ac29340119ca91,Project source group · verify ownership before release
+src/assets/models/table_dining.glb,28660,3624251fac45bb897266736aba0c79fc7b2eb3325d221f40422d187ec7353af4,Project source group · verify ownership before release
+src/assets/models/table_low.glb,33800,4f2163e5463d51fe8d9304e473f5f2ada91c7001a726f3e92d883b375d4dab0f,Project source group · verify ownership before release
+src/assets/models/tin_box.glb,17148,c569b3453a2c6e24c8dddbba9ab171ae98a1ca7ec6e90514a9c599d3892e370b,Project source group · verify ownership before release
+src/assets/models/trash_bin.glb,69648,99972eeafb0645676c1a979058662caf4908e0e7ef4297d1619fb4c8984d5c3c,Project source group · verify ownership before release
+src/assets/models/tv_wall.glb,46868,fa5a6f253d79d28b7eb8d1a9d1a74c9550fb1c4d95aaa893a958922cbb711fa5,Project source group · verify ownership before release
+src/assets/models/vending_machine.glb,285508,d0513275e5ac478b9198eec71f46bcca962b5ba37eeb0a81cadc8d3978597bf8,Project source group · verify ownership before release
+src/assets/models/vestry_press.glb,90080,2ebfd99efe26f1dff48f9fd30c9bbe271a7604308e767a5583e0a191cf51ee0e,Project source group · verify ownership before release
+src/assets/models/wall_clock.glb,48072,5fd01d9104a94a04bdca892be0c968df4ec95c6e4b1c7c32d73845e929fdc552,Project source group · verify ownership before release
+src/assets/models/wall_outlet.glb,15988,ec5709b7d9189bd2675ae646c90fc2e171c2771e25939ddc6e848bb53cae4506,Project source group · verify ownership before release
+src/assets/models/wall_vent.glb,50800,c2c640d48f26629f6a51cdb7472ef565037a1a4cf49d3d48677cf7734fdd32fb,Project source group · verify ownership before release
+src/assets/models/ward_door_leaf.glb,96556,d0cf263a094ddac02d9b0158c2ea044ce3ccdaaf56c06d8a46bcd66aa8a686fc,Project source group · verify ownership before release
+src/assets/models/wheelchair.glb,234704,5a78f7db02ff4a8258867bd2760b7d825fba693d2d4028cdf1ab90d27da60d89,Project source group · verify ownership before release
+src/assets/models/whiteboard.glb,13252,04bba7a5e61e5dcd8c4e8ce34322de527857af0d55d1817e55874b27c3035c8d,Project source group · verify ownership before release
+src/assets/models/workbench.glb,515668,bfe6051dab0d4e35d2f1538509b7f598075d1d6c309197a04e1ee0e9c20dfebd,Project source group · verify ownership before release
+src/assets/music/chase_theme.ogg,290753,1f82862e3b6710bbded071128e71f2d2195a7f03431f622fe4fab4fb67f7a675,Project · assets-raw/sounds/generate_sounds.py
+src/assets/music/end_theme.ogg,174676,d7ab1a85cfc71bcea0e32d7e6956db30b7029c0db4807d95fe00b20b4e843b70,Project · assets-raw/sounds/generate_sounds.py
+src/assets/music/menu_theme.ogg,758320,a963b403bb7c01c2e9d51f98348e92634a7f53d01f922857f41d40732fb1d66f,Project · assets-raw/sounds/generate_sounds.py
+src/assets/shaders/coat_weave.gdshader,843,228b7bf79c567f995eff8106f074c0f76de70d58c9615236570241bd00b8a42b,Project source group · verify ownership before release
+src/assets/shaders/field_film.gdshader,286,4faa2caafd47d3db74ca4cc1d0279ce34241920da69a140a87b32b107d1cbe84,Project source group · verify ownership before release
+src/assets/shaders/field_nitrile.gdshader,1143,07e1c41dba57a210f44e1924e11db0ccb07fd75f152b284473409f4f30aec6ca,Project source group · verify ownership before release
+src/assets/shaders/field_skin.gdshader,2880,e611338da2e002457ae3eb62aad2cb08bd42dc2849681f23395d142efe0ffdfd,Project source group · verify ownership before release
+src/assets/shaders/field_steel.gdshader,598,96b6010c1a63b35f12916f448dc61938232925ebb5a5edd31cd44bafda68d651,Project source group · verify ownership before release
+src/assets/shaders/flat_surface_palette.gdshader,519,3cc7672293757a2abb8b62d80508ee1185c464eece2c56dc349ca558e3608c70,Project source group · verify ownership before release
+src/assets/shaders/ls3_bezel.gdshader,267,5074a18b91ffa1746c12f6fb84c0413fb4a9723731acce002f8f1346c4629062,Project source group · verify ownership before release
+src/assets/shaders/ls3_grip.gdshader,266,86e72d4d80d5e50b5872e21e337d0c228e6b626e71430701862133872a2b3570,Project source group · verify ownership before release
+src/assets/shaders/post.gdshader,1584,72c40d25e9f5955005dc84edab009c5be9621599f1e30c0773229731ebd4b4af,Project source group · verify ownership before release
+src/assets/shaders/rain_glass.gdshader,1396,2ffc61e9d42f53d09233898164270f2403e1d96530dccc44f410db1ca5dce885,Project source group · verify ownership before release
+src/assets/sounds/admissions_clock.wav,352844,9c0d9446777c465b593e0cb622994408bf8c1d8d9138f382b53df383672bd4db,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/bar_hit_1.wav,141164,abfe9d0782caa7498342838249ba48325f0ae020208bda3a3edcb25b9096e2da,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/bar_hit_2.wav,141164,bd319eed7b5c9fcda160aa6fe5d71c59a94e718f8be046e62925ddf07fb109d7,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/bar_hit_3.wav,141164,44866b44a6bd55e472669f65acf56f1eefca6c9afc08867d45894a33b468eee8,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/bar_hit_4.wav,141164,4588672912324c80a51fa7d81dfbe7c5469e63e17a51cea630462a2f63451a23,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/breaker_on.wav,238184,4fdf41fef97eb2e5a05e998d3905ff5ae7e2918f1130b0d5f5b3ef02cdc5ffd9,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/breath.wav,396944,ee7c5b12d9636dd4a174ff58f125d831aff1d0c9fd041be5db6f5ef43457ac80,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/breath_fast_loop.ogg,47031,76639d56260006c716f7edd3c668ebeaa331f7604965e30981df8cdfe31f19c9,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/can_hit_1.wav,61782,07a01723474f198c8d7afc118207119d103c21259db58454eb8c2090a59a929f,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/can_hit_2.wav,61782,eba52a990d7fb8592eb9bf1a29d107cfffc2f2c3ac7351c6915c8f3148d61eda,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/chain_fall.wav,211722,1fd1521f7affcdefa73a3fd90dc9b7f81b5df5f6c9ba7c9c249cd9111c618f91,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/chain_snap.wav,176444,a847c7615eabeb8ca89e674b98fb794422d353ddaf0458db312c0937903863ea,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/chapel_air.wav,352844,a06d2486de7ac79fdea984aca4fe75d5e3cdf26ddb583c3147156c0ddda40291,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/creak_1.wav,229364,11360676a58754196a4999cc292040ce99c2305f261cfacc144f35c099581c13,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/creak_2.wav,158804,dd1979245636c0593dcf86faddc258656772ef1fbe5f924354adac4242857478,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/creak_3.wav,203962,e354d52c94ddc75a52be335534d50e1ab6165e5cb2e2e32dc1b664a6bb4d91e0,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/distant_fall.wav,211724,425e70db0db03ce533404e4d7d24f73f1134018f9ca649cc30b6a2c1640733d5,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/distant_metal.wav,529244,68015f12c8fa0b5b217a51c24154fcd4579036fe834774d6b0391def924c89a9,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/door_close.wav,194084,07730d56c6560b508506dc627abe93c0c57788d3d058ba51c86e2c648a74fe3f,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/door_creak_1.wav,146384,f0de893100b7bc67cefa97386386a10a1fd91069e8bbe2ccff8b47810913580c,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/door_creak_2.wav,144118,c9d0bc639219b722262b308093fc7a8c6bcb68a9acbb6e41a647f96ec898775f,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/door_locked.wav,142362,d73a02dd36b999685dbd0a3512e13ad866866246d88868e22d645a22d4f0b6cf,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/door_open.wav,209960,74388ca2a784723fe5f73c28baacc7c568ce3ffbd1b9f77cf343e7e041e5ef15,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/door_slam.wav,299924,8a4ab4edb9a1f3feb5675aeceb1b75a5afd5671a814106593c8b8ec00f9c4951,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/door_unlock.wav,158804,c437129a90aba196e1555ac230bc4c6355864ce2b6bcccb45265a4000493d7f2,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/drawer_slide.wav,423402,3965bc4209fe201ef72d7cae42423549126bb0b134d3c5cc81e120613472f207,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/drip_1.wav,163214,c7958f30dd69f13a43f2b742b148da12a3399a4354e810ce4475468f370c6daf,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/drip_2.wav,163214,00a9830b9d718673ed8a83d05e915526e127c41cf00f6fd65f34d7170859783b,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/drip_3.wav,163214,a73d29c1f338ceec0e36729734c1dee57a6dad0afdc23e62aa3289f4e401ea43,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/drone_loop.ogg,248139,51fbf3e6c7914ca6db10ae9f9c540fc660e6731fcbd6c1ff246a14ee5b2bfdfe,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/exchange_fan.wav,352844,a9e3079e10e44d0b56a740f34e3e697e36651616082fc16426195122bf049bdc,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/field_storm1.wav,1201292,1c9b467b7928871aac8a04ccecc2c02acb676d8243de26c379d91363a0e26bad,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/field_storm2.wav,1236688,8f09e3f31fcc23dae84ed6a0b9ce0a53d0667fad443b59ebec0257f0a9763035,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/field_storm3.wav,968552,25be1859b6c370b31963ea509941b3c49d25d9bb8e99bcf22bd7708605ebe435,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/field_tick1.wav,33560,8d3734c37ba58cdc53b28234f4f22c8ff9868dea8c2990e5480e5f19c136da2c,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/field_tick2.wav,45026,5f49e8f30e4f59cf5d1089b1fc73d32f2f214f9af7d533d9652583e8210912e3,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/field_tube1.wav,84582,47af75fb099921787cf29d7f5606d0d3c56cbdb197b613ad577bdd63a62c4cd9,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/field_tube2.wav,127926,c041c6d108cd49caee3cec9fabe297ea25c2cd1a69a2dab970698ddecb04543d,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/field_tube3.wav,93502,e33967aaa50170bb161379c81e11add40ed24ff26bcd0aa9cb227e9e7c9a53d3,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/flashlight_click.wav,11510,cce0623a40a61ab2eb9418d6a74cee9dfc0a75697766da1d1f7b6eba39d131ff,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/flashlight_die.wav,61782,f63b37a6cc57e8aa3a98d2eaff430175b65e4fcf971fa942e8770bdcbe913798,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_boards.wav,82178,421c5431be9e4fbbefcb3c473d16379eed5d7dac71c8d7e1a863a26359851146,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_boot1.wav,38542,08aec8147527319be4a02e3eea26465c18284006d134906197daae182801afb7,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_boot2.wav,39334,0e7854dcf400cf3f58a119830135b0a5da2d72d5f5497853258130f46760389c,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_boot3.wav,42232,338af1f1f7c8a3fdddfe4e46853163eaaafbc904816a3ec3bd6b69bf095d7182,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_boot4.wav,42154,93b981b7375f4ac65921360b5fd25d05884708620bed05c70e57539a28326142,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_box.wav,76770,bd8bd56680b21fdcfb25577d529f929e55ff6fed313496d6dc5f6796ded4ec2d,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_carpet1.wav,41056,c846514a809e4d49c5310cb4e1fa6c57d8d1d23f5a5aefc4ebc25aba5d4b47ec,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_carpet2.wav,41056,bcfbb8ff3cacda5fd158e435d6ab7f16083ba71ead5f3fd800b150b51c7501fe,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_carpet3.wav,40330,86942f794a7dd589504f42317a944c4f5a00f5e3ed5a41ff31a1c21f2f4420ba,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_carpet4.wav,40194,e92f0810d28abf2a208bf3d49684a54260e0c2eb7c24032b29f3c88eb0aec749,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_case.wav,145128,d7f70e3d820b056cf198cfa0b443f9d06a5c073e7a62927a48e57da2ff737f06,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_clang_a.wav,76410,4ff4c47cb184b6a177b3d8125d656e2f045c08e1fcd1411b45b8fbec1cf499d9,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_clang_b.wav,169198,9c166db19399e6df4ab05042ea02f701abfef8c91577511838257803d8049b9d,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_clang_c.wav,85472,583afbda5bbd28b80471bf5cdde75caad0418cba9231b5c6b620e9f2463a4500,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_frame_a.wav,158680,0765433f667b7b792b3e4885ccf2e73c0c9b71b8d13bb2300400e15d50674a79,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_frame_b.wav,196952,4d6564fe7a320ae96706ec193e77177cd3ef716bae7e9b26f1e43b548e634eea,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_frame_c.wav,209910,c61d996fce4d8f528177af18e7a46856395fe68e7613551384945e31ac7e0b3c,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_knock.wav,183106,ba929d1ec48a94c3ffeeb6c05ca02caa92633005c0abc10a5ac03ff9003aa922,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_panel.wav,69114,1ebd7def24a5489c47a5aa85a5bc104e69357e38dd8ea3eb22d684256f8cef5a,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_pipe_a.wav,124614,801a92cc4ac7723582aa8fd94bbb8454e89dab3e8d043e265cbd77cf21817389,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_pipe_b.wav,70626,10d0d60c0ccf3f855d132535b7785d24afb7f996b761ef945874978fb6c7ad18,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_pipe_c.wav,117432,9e0d04fda1c3f1eaabf80a2ec14da6ac4014b01eb6a3ee9e4ae6305ea4e30b8c,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_rattle.wav,177472,2ae55317c35772520d75e5ad064cd9ce3d93a47710b49b29c443fc913a738823,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_rod_a.wav,137704,8a26e67062c235ed18cabbe40c83ce6bf07e6633314f091b8f911844b94fff3e,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_rod_b.wav,41950,c12f09c37e9d6e62dba64e4127bb768f64baba27567a47802094241ef16de8ec,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_shoe1.wav,36244,ed7c4ef4dff7b2a19e3111512bcf4b5a51dacd3444f612e0a8304f46a607aef0,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_shoe2.wav,35718,c33fe1a14cb198bb9aeca66850a443a43ab131b377801032df7afa52ae53cea5,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_shoe3.wav,31698,92fb6b0356c1104526c7d4678ef2b556bf96eb32de2e44a8748624c19346ebb2,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_shoe4.wav,32538,a400103beb4dd5676170487b4e5b6654f8e2538fe0e52b9cd4c730f91679d425,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_slam.wav,61796,9344229836ebcd827d9984157dbf52c1a6acabb227bbc4d4226d75e12128594e,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_steel.wav,143188,2efc042191194a0a1b1f5a5b8229fda3477ff3e7b826d7488d225abb5c580941,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_swing_a.wav,75244,5e0adff453b43ba82eb3cea1637dceb01f619e95fe7a679b00e5a28c53d83209,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_swing_b.wav,120506,859515f6849cf514fd854317b30c4dbd64933531f5a278e2f1ee98a2999b9d1e,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_swing_c.wav,89368,f231d50bf540f0f88d6477a8741f35887aab5ddeb5e2923bea6ecec214f51636,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_tin_a.wav,35688,7c58a33c67d73946e586da4df4ef5a48a72917ba26284817b92063127b6e0f14,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_tin_b.wav,21404,f88d6351e228614c9ec9a08a0cfc896e2290b3266a4c5c00cb79ec8fbdcfe82a,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_tray.wav,153666,e261a807a8ea6cd6e9ee55d8104f35c1936e31c19e84e8b8cd450b87e2363f80,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_trolley.wav,169862,5da83f65331d09ef499daf7d630b8c713d4662c8e1e5de0c608dc74b1176a4e9,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_voice1.wav,198764,094bb29db78cf79c20c41b6053f111780ba5c333c95c7f26985a4a8db206fdfc,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_voice2.wav,199376,c352b030b3178722a75eecd5fe26255f083bce11defc74f21e69c8cce47e9509,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_voice3.wav,199376,5df0e6c50c2032e750276223371a3378eec0ff965428207a92f9be8b7345089e,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_voice4.wav,199376,2e815e980265a42da7d6b4025c95504250fef49f4083bc9a9320ccdcf0e791d7,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_wood1.wav,36206,a58732ff9b668f1f398d90a7b5231143aad58053e00b70ea1caa6a9a99bebfc9,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_wood2.wav,35638,09775124f63ffb1d10178b7961ca1d63794b0052c793816a7c43e77295063552,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_wood3.wav,36206,10e241b4eec30599a7618a4206db215c1d1a8132de462f61947b9ad6987a9a53,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/foley_wood4.wav,36206,64632c8b9d9be4b495624d1e8357e57b53000d2bad5604b747e52fdf6bc63ba1,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/fuse_insert.wav,112938,c04e4e95e0307e19c8a114c6a3dd65037bef48ce079aa6e294f45bbe3ee95f69,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/fusebox_open.wav,185262,1f90f3bfebaf6b7a438fb5a44bc5b80356825d9d94ce856cd4c5e15575045610,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/generator_loop.ogg,42674,34a909f3dd883cf132258f71f87b6be08fea4cc6959cc804603fc494f00a4164,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/generator_pull.wav,167624,d8c9e234b01ab52ecf728d56c4ff47d2265029df129212bc99ff16b3907c77b5,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/generator_sputter.wav,264642,7a2785ef714e304fc291e8fb442e3daafb2315f36ba9398b09c6e75b190e7eb0,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/generator_start.wav,326384,39c71724b6b81411ec78c9c21cf63a4a20ab2057e5ff84daa475fd4e22c53610,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/ghost_steps.wav,706074,cde0d57a39d0b369927354e9e9e919f621cabd420b1e614641a9d8bdf242c9ce,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/heartbeat_loop.ogg,27155,262ea5b3253bd5537d0bff4ed2ab17053110730f6e74fabd039d1894de91dcbe,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/hinge_metal.wav,106766,0e78bf7dcc2b40a7f71f48b28d4c4e503273f5ec052ea588a544bd8ef1d37431,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/hinge_wood.wav,119996,2856e85c4e53b0e5c8d1065bf0615c8d8be6cba3508fc6ca3fccc750df5d3ce9,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/impact.wav,308744,790819d26197c344a46f2b4ecaca546a9bcd78616d5b72075816f2be7eb1de19,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/keypad_beep.wav,7982,4816894299a897899b6bf08c0ed531dcc464bda03a1d7a058d6b1cf12788bac3,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/keypad_err.wav,39734,b9d37e53c0b1b56d3f23df713fc722053d0b05087cacfb716aa53f71d8f33be5,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/keypad_ok.wav,26858,7c26b31c36bb01249cf5962b05f9a9ed625b8c34ade29c7246f79648cb626f56,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/knock.wav,356372,3a2514aaa63ddaf59530238b832f9e8e169d3b53befee9c19873f1f627868985,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/lamp_creak.wav,458684,b7936c499d80e416782b2398d16ab921f4629fa7d87085b6865f434cfe559882,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/latch_close.wav,21212,69d91f7cf61fccf12449b8326cd52151a68a89ba41eb35cca43743a3ac0b173e,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/latch_press.wav,17684,499b86936bfe751bd20c41ce968ed9ae3a6d0e019e7b54d3fc8bd43562bb2812,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/light_buzz_loop.ogg,53874,77683a2f8b562513814f337c89e0b84c5df21c56039b4cbb6fd499f94d013059,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/light_crackle_1.wav,105884,d9b14e27740608d7ace2b6bc5d0d10c0ea8a6f2499cf03139396efae91c42c3d,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/light_crackle_2.wav,61782,1f357d1910b18859d3b95ae3c366bb30b13a340a45e6164b63a3a881ec4439d7,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/light_on.wav,226288,79df235c4df6d264b54265655397e3f7731f2d59b96140602851f5e89af45494,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/light_pop.wav,167624,db99dba6737e848334903844e4256f9a9f2593489bd5f999d95858acd9b006a9,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/metal_bang.wav,529244,fad48926c3c7e18f0e4edf26ffe0e30a3f4827c5c96a640dd9c86fb5dcb6dc53,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/nurse_bell.wav,449864,c25ea92b0554a5248ab5c701dcbe566848e0f7d413b9cb255c88ee5e81297eab,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/nurse_buzzer.wav,264644,ffc38a4b11919d0642643d2b9ffb222befd4eb04cfdb2e3393fa8f39c1322890,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/paper.wav,70604,a7de22c2091063b1f1e2b5126e34c2ebda1dbeff587bc38463db599a8a654fdf,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/phone_ring.wav,326384,47d13b64fb8f875cd40cfa3c53c3e86076f14f12a84b31d33a956d1b5383fa66,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/pickup_item.wav,44144,f71ea5de3ad621b60e11694fc7c3387937e57436d4f9c87f464b5348a16084af,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/pickup_key.wav,149984,41d409dc5d31aca14fc9c332bd75afabee7aa8f2c8b3eb9ce56be64ab2dddcb9,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/pipe_knock_1.wav,238184,178a530b1adae8fe2b1372aea812676b2cd69f01ed4d092c6ba3c3ef2ed9cc02,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/pipe_knock_2.wav,273464,3dcd1845604c20799d8694a9ff69e71343f77d2d8a4fb11f0a6dfac8b9ec166a,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/pipe_knock_3.wav,169386,a2da974790129f9fb7c28d27c4ed017275dde91e522a544ef34fbae246ee378c,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/power_hum_loop.ogg,30306,33d4eca4b6a2b213cca8fc662985092da2746b25d0812d0a8ecc4e73ad303c01,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/rain_loop.ogg,191699,fbd7a3e3c2e0b39f0c9a42522b4abd23594bc4c3cb1588b810d7d6eac096122d,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/sample_seal.wav,36206,f3d1f5fa551c25e0d5108d191df4fef4a1be1a66d9adcb1da56d330650aa5ed1,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/scream.wav,282284,58b9579653c44cb6eacddee2abbcb64371540b3fce68294f3a4a80cb3d2f5f32,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/sheet_rustle.wav,105884,211c807a7f85afb6a55ed32af0095d584528c0f7ccfc5d0561b55e573e81bc71,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/sliding_door.wav,326384,2432a61e9610257637109fd1a5548a5e4234e0587b916957a9359bdf84401106,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/spark.wav,132342,ba1b47a3b65afe4a73acc1adef909f0890752e7d60df9d5e4c91f85d2514a423,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/step_1.wav,44144,67caafb209c672642c05bfd516d64b9b9d7f465f513e41e626d491df73f68ddd,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/step_2.wav,44144,ac505f02105b6a106f32fd5d327ce3f828391404884d21f7f007a77b8fc61756,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/step_3.wav,44144,608d08767f2783fe1878eaa180432429348eb57ae65fb890dd98ed8474e6a89d,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/step_4.wav,44144,15fd5726b7f4e893db94d987e31943f26d775a4ae864024454548ef5bc479464,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/step_t_1.wav,52964,24d27f19c069b638ad482dfe4b592b63c8c62280a6bea3277b91c09e2144f918,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/step_t_2.wav,52964,7ade1f8105575cfdc4baf8c178d304507f9a73f0649705fcbd6d854677f7e57b,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/step_t_3.wav,52964,52483c8c452fead6664cd2806aee5fe11627341553ffbdb15fc1676ce43a379f,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/step_t_4.wav,52964,c0ce4d9517b732215a4f4a882f6ad8f61c18ace692d46b0b8193fab7c1e0262c,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/stinger.wav,546884,6531a9360e16e83f9374181532ea1c0997b2f3ed87ac33aaff90cb59ea083a0b,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/stores_vent.wav,352844,4e0887c8249b089851c958b7beb8628f9d00aa75b0ae01c60e901d1fa9e00ffe,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/switchboard_double_relay.wav,57374,07011c91c826077fa963803b9f01da4c4d4dc504334bb801a87bc1193b890f19,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/tape_start.wav,119114,ca8c33f44a06b0a123d2ed134f07705330be8514c5f0d6ae049bacbc309fa13b,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/thunder_1.wav,882044,0c38934dce40b7e3f3fec8d45d0990c4160a4ef2facc3b2517770e3e2dfb2ac1,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/thunder_2.wav,970244,424dde9bde7e0efe3da98ad8309f62c9f2e645f161236d15d5a7f1c658b2190c,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/thunder_3.wav,1058444,f16d39eec99ba6365c4c41bbd970c05db1c896a2bc24b937ad897889b2cdd634,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/ui_hover.wav,7100,6836700d00f101ccda88aebff38cdb86a3a09fb373447b6172c9ffec0a36ef2b,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/weather_rain.ogg,503481,38c197ae75baa9662b88779a53ec033317065395e029b44a48a19efe989be879,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/weather_wind.ogg,440609,637aa6764609aed2e712e6c843eb5736d7f267958887e517283de7132e64ae45,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/wheelchair_roll.wav,476324,516bbcbbe7897454ae23ac964fdb9cc9bec5a70b4c84029fa85776a1ac555fa1,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/whisper.wav,502784,cbc307d6626844dce060f5e51805761c3781f8fed43d0edf1e4b99a724a5b0e7,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/whisper_2.wav,200080,eccbc7a58815f753601966d9f4620294e3292bfa84b104fd5eeea966330bb120,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/whisper_3.wav,294716,51bea74fadb18075948890848da321b810d67da40b62154886ee8de92d24b0a7,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/whisper_4.wav,194436,0654220d4489f7f604576c66bf1f7ef0a486da59f71408dfc7c9ba63ced8300b,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/whisper_5.wav,242590,74500c0c2bea64bf828e142a51b7d66a0cab6e2be392a2c970a170c9c862ed53,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/whisper_6.wav,237740,80bd3a2e5fc86a930ebd820da9fae931da7d66088ab8944bebe23818c820ad20,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/wind_gust.wav,441044,7f25ea9d3d53107f2f2b584003e47d4b96baa688d60cba29bd88c9d1d6317df6,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/wind_loop.ogg,222771,87b2391968192e18e7df166aa5bed8149ee9e837b4818321d140b4649116524f,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/wood_thud_1.wav,44144,997f07bc9841827c6c63fafbac735c7588c1a26499dec32e5885179278ad4d57,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/sounds/wood_thud_2.wav,44144,f7995468473e56775148cdf02293ac9d6eaf90a5faab2248bc64de040bf9f872,Audio group · project synthesis or CC0 · tools/SOUND-SOURCES.md
+src/assets/textures/ceiling_albedo.png,254965,209ee992c14efcec137bfe529b52bf677cc5d6e64731a564d9f6968a15fdf4d1,Project source group · verify ownership before release
+src/assets/textures/ceiling_normal.png,247390,b24add8a949be9e8ac90f41bf9ad5bf76a183219de78c8a324ec451649a6f43c,Project source group · verify ownership before release
+src/assets/textures/ceiling_rough.png,30416,e1ec4a24fc9a3728608816ef793c3569acf20ae11ea8ca3d0723923d98b037d6,Project source group · verify ownership before release
+src/assets/textures/concrete_albedo.png,215711,75e75c11d37876cef90364b0caf9c99a05c89f6dc1f0a922f93d2bf2ee685d4d,Project source group · verify ownership before release
+src/assets/textures/concrete_normal.png,493941,cec8e89bd0f3ce2e312de6f8aa15f701e863350abe006e1f52ce0e92eebfd436,Project source group · verify ownership before release
+src/assets/textures/concrete_rough.png,127111,4e2773295ce3341270bc73644c734e51fe60b0ec39440559160b8e87b96bf682,Project source group · verify ownership before release
+src/assets/textures/decal_ceiling_hole.png,163478,ba60fae67b6ec5269cab0a24f599a0d141cab682970aabdb5a6bf7c89317b65a,Project source group · verify ownership before release
+src/assets/textures/decal_ceiling_stain.png,270638,8ee6ecb056fea9859074281f966a6b33b29f09f4cabf6c071ebb711cd094da39,Project source group · verify ownership before release
+src/assets/textures/decal_crack.png,28943,71295d235d170797834ce3f774ddb72a569d462c5ed95e7908cca121f418903f,Project source group · verify ownership before release
+src/assets/textures/decal_footprints.png,26483,2fd8b6b9ef92b6937d04c25819cc3c7425ba544d5c59bcab0cd65873250f0fdb,Project source group · verify ownership before release
+src/assets/textures/decal_grime.png,306809,5a660927bbfd514e22dc680f50a673942e583fe2c43253dcaa95c4d9c09d83c8,Project source group · verify ownership before release
+src/assets/textures/decal_handprint.png,20800,d5cc45ec06ada55008715a89b3c305ff6e4fd161380ae2bd7ca99f44d81d4dce,Project source group · verify ownership before release
+src/assets/textures/decal_leak.png,119184,f01ecea50e0d5ed5dd077a73c88ece4a38a49524a9416914880ec93fffed8780,Project source group · verify ownership before release
+src/assets/textures/decal_mold.png,454580,6848865c075f24a455bb22798aa973b49c8110cdad918758f656d69cb4a48157,Project source group · verify ownership before release
+src/assets/textures/decal_puddle.png,36400,0b4b143a1fcc7b34344f726789a76dbdf35bb26f92b2b10fb5713906fcbfcb05,Project source group · verify ownership before release
+src/assets/textures/decal_scratches.png,6415,4bb6a9dd933f12ca272647edb5ca043ddfefc9b85c9343a696381924ad5d2941,Project source group · verify ownership before release
+src/assets/textures/decal_scuff.png,50191,3feda8e2c66622713e9da1bed89d5ac5bd122593fe5e3db9c6f636ac68c85676,Project source group · verify ownership before release
+src/assets/textures/field_equipment_7e9c418354d4b078.png,71358,7e9c418354d4b0781628cf76bd7e39ea97f69440bc7e847e2e13ce91c4e8a6f0,Project source group · verify ownership before release
+src/assets/textures/flashlight_cookie.png,17603,31aa79d195c4dbae057b4466633e579829093140151b621719b972864b156e0b,Project source group · verify ownership before release
+src/assets/textures/floor_lino_albedo.png,1075100,9f297e1e0309446025f28e68b9099f254e63553e2be0373f9aa4cb4f980a9d26,Project source group · verify ownership before release
+src/assets/textures/floor_lino_normal.png,1037727,49509a445a80b686f21f3ceb11b8eb1f03c1870ce5f954d3c68f773fcc440363,Project source group · verify ownership before release
+src/assets/textures/floor_lino_rough.png,339739,600f8ee9b1a0728d24ab75100d0bcda2bfcea1808aed2fd1d3ab2ee10a1ff942,Project source group · verify ownership before release
+src/assets/textures/floor_tiles_albedo.png,907612,85035f35f85bdbcf4fefcf4e5f732945febb8043145cb4408b256d54d932e216,Project source group · verify ownership before release
+src/assets/textures/floor_tiles_normal.png,1066791,ceff2824c8ac4e7f86ba6231cc1f073ab56248f88b86249a799635759af2378f,Project source group · verify ownership before release
+src/assets/textures/floor_tiles_rough.png,448918,72d41162934cb7c628dc38060ad7a74c40faeb21d2561b641599e07288510a0b,Project source group · verify ownership before release
+src/assets/textures/glass_dirty.png,427707,0e735baf19931388c3167ff53b23954c767c26a3b3cb28d95720a813e785d65d,Project source group · verify ownership before release
+src/assets/textures/icon_cutters.png,942,a5b7730811857c7c921992fb63e39ae031e61d8f5d10a727cf22d28b8126a6f4,Project source group · verify ownership before release
+src/assets/textures/icon_fuse.png,393,bbcc4b4db5304dc6f2bca9d01fad8428983fdfcd4c70fe4fe83bf78646212a2e,Project source group · verify ownership before release
+src/assets/textures/icon_karta.png,615,157af3a52eae3378fd1210aa217c5e7aa1d9a9cc961337a3ddc49f3cda115c2f,Project source group · verify ownership before release
+src/assets/textures/icon_key.png,615,42691aa33edf5a87bd2158133bec5e4515da4da25d39addb43b1aa2df6a13fe9,Project source group · verify ownership before release
+src/assets/textures/icon_opis.png,615,f25c2b3f5101436c0dffc6e20b491e4ba2c9d59864cf18cadf18164bab385c07,Project source group · verify ownership before release
+src/assets/textures/icon_tech_key.png,686,45e58917a8974095165936f2969bd9b41b6b330fb25076ade43b4748ae249114,Project source group · verify ownership before release
+src/assets/textures/label_fire.png,4560,018fd9d2f75df1e1558cc8bdb907d020f97c74fd53b21092e8f8b93dbb3256ec,Project source group · verify ownership before release
+src/assets/textures/mattress_albedo.png,263551,b5431fe9424d4d0e62a361f80fb62d5148f23971da7ad8d60f84cfa537dc724c,Project source group · verify ownership before release
+src/assets/textures/mattress_normal.png,588795,8943311ae0baa9e3014a1f5faa1d662ed5a0d5e57d4cec032617236b1f5e3ba4,Project source group · verify ownership before release
+src/assets/textures/mattress_rough.png,47700,c15cb2de4b6c8dd27f577fbde2cc3ccec3ab0cab9973635bb3dfe5be78cd187d,Project source group · verify ownership before release
+src/assets/textures/menu_bg.png,219276,7bc5725e8e9c6a53e1e8490a1e92a0750bccce7f432e619cbe45338ab9c0a871,Project source group · verify ownership before release
+src/assets/textures/metal_cream_albedo.png,233336,87c56935bbfe4f02ebf15071ceb1d7431f22439bdbdbfb591bd7ed653a8866fc,Project source group · verify ownership before release
+src/assets/textures/metal_cream_normal.png,304916,fabbe57cce138ddbeec3e2417da7bdfbfc4ecb1f443e06f70c3fa28c89ea7219,Project source group · verify ownership before release
+src/assets/textures/metal_cream_rough.png,41816,62d47d1ab67c1a1769ff7c4a88c913c54675eef0e579a992ae6d0e13de82c76d,Project source group · verify ownership before release
+src/assets/textures/metal_green_albedo.png,203164,648773d06fd4c20160d8ff3df4f56b4d0c76b7aea6e513425ee8aab12df19eb0,Project source group · verify ownership before release
+src/assets/textures/metal_green_normal.png,300709,ceb77ac75b363140e49928de6c4f86413d8a14f8548c741ac5c8631166dbc82c,Project source group · verify ownership before release
+src/assets/textures/metal_green_rough.png,69537,c548e6dc3110ff608e69b51bd2c8382fc2169e90c590e001dbb17ef9a128b417,Project source group · verify ownership before release
+src/assets/textures/metal_white_albedo.png,185682,3fe873e6af4afdb5de699e88732c7d081a8e1e41cf805946f5c254a3dc6afc71,Project source group · verify ownership before release
+src/assets/textures/metal_white_normal.png,299100,6ff3e2e54c86aa48753c1d01ab5d75cb0be8087c32a902ee2888f7833c6c7ffb,Project source group · verify ownership before release
+src/assets/textures/metal_white_rough.png,36545,c21b3ec69713d5ef4516c04ff52bd03d6a96b19eb3892e6842d3ea64c8ec189c,Project source group · verify ownership before release
+src/assets/textures/note_paper.png,493029,55db28c05180bc37a6654e42e879575c352675ea38cab5f5eb1256e36ba54e79,Project source group · verify ownership before release
+src/assets/textures/paper_a.png,84769,d6e2e20be503ba25b44e2720fd5eaa771d429d6748ac3176dc3bac0641b3581c,Project source group · verify ownership before release
+src/assets/textures/paper_b.png,79946,abee1ffa9679430b54abf65a3599eaa753096914f9ee9f10a612b84b012f5780,Project source group · verify ownership before release
+src/assets/textures/poster_hands.png,304693,10b54fb4d09a96863bbdc82bc57a2ccbdda6611d5560d88c95af94dbd5d8ebbe,Project source group · verify ownership before release
+src/assets/textures/poster_quiet.png,338565,aef821e7c438aa82222b1db942e4f3379700707b6c71954123481602e3ede380,Project source group · verify ownership before release
+src/assets/textures/sheet_albedo.png,288692,2add9e949529cd9ddbd4ec3aaea6722b0e8d8ef08ab4db966df7342e36d4a056,Project source group · verify ownership before release
+src/assets/textures/sheet_normal.png,585801,ba1ee68667e26ad7845dbd4f097e40f75c06b87b7c8d9d526f863b916755bb34,Project source group · verify ownership before release
+src/assets/textures/sheet_rough.png,46020,33f9a23872b266081be2fd1de9c4eab8b2eb4a0fd140f06fc1a064d98f09faf6,Project source group · verify ownership before release
+src/assets/textures/wall_cream_albedo.png,684523,7f036a83f10009f812ac66dd2076634a8d0be0f9b2c43b205b540cf3364e0ec5,Project source group · verify ownership before release
+src/assets/textures/wall_cream_normal.png,1064061,634dda23088f45a81b1dc6f1f622b08f403a96ca09de78fc6848959b6fdf30e9,Project source group · verify ownership before release
+src/assets/textures/wall_cream_rough.png,215413,17cfcdf2d40b3b91c5ea8531f723f1604e9484923c95c9bb45fa3ee73bcbd3b2,Project source group · verify ownership before release
+src/assets/textures/wall_green_albedo.png,658875,181b00f86af1b29af6913c2f94bc690d62e4e0063497debbaa9db345636c7f76,Project source group · verify ownership before release
+src/assets/textures/wall_green_normal.png,1082278,b173608690d7ab546f75324726e96e864bec9e6468d26748380ea985286b3fd0,Project source group · verify ownership before release
+src/assets/textures/wall_green_rough.png,208235,fb5c21629f535d5b6dca4762f06545d206f232059b9c1d00008d7020606150d0,Project source group · verify ownership before release
+src/assets/textures/wall_tiles_albedo.png,944401,8ef8b099a1ce4b2e9aa7f5b752c22630b8febba95aad4695ccfde13875bfc197,Project source group · verify ownership before release
+src/assets/textures/wall_tiles_normal.png,1130491,acd7f14cb94d5266548b64d02da1fbff9d76a4017d06067f64bd0da93fdb1d21,Project source group · verify ownership before release
+src/assets/textures/wall_tiles_rough.png,175394,a0a0bc87e8ab05b2f237758c39d0be39e50b29b56c53d00ab609709bd30d457b,Project source group · verify ownership before release
+src/assets/textures/wood_albedo.png,224170,e75e446a0eb6439f07b2e3d8444490eef934c37af380c9a198abed2d1b6904db,Project source group · verify ownership before release
+src/assets/textures/wood_normal.png,341829,8a6317bb6ec64c1988979aaab0da8f9f2d0001c73c83750cd5ec0de09e5c6925,Project source group · verify ownership before release
+src/assets/textures/wood_rough.png,99354,329cf996e8e1e99412242c0d2dc96a23a1b660e77b06da4a2e3385371349ddae,Project source group · verify ownership before release
+src/assets/ui/county_survey.svg,54226,a598b3627650633d1c67a7c06476d0a0665bf8c08fdc3f2f6055e74878e08dad,CHECK · earlier graphic or photo
+src/assets/ui/field_grips.png,1325340,62ca6e992a0a4b9c40d66d38fff41eae4514acbb0338ca887513c4c4042a3f89,CHECK · earlier graphic or photo
+src/assets/ui/field_kit/camera.png,15276,7f43e352188742d869a048b33787bf920dfafce9f4ef94adc47224d773e56776,CHECK · earlier graphic or photo
+src/assets/ui/field_kit/lift_tape.png,14291,b211fce9b93f12e01118052073c44c1ec86ee6f2f643b257bbfa7747778419e1,CHECK · earlier graphic or photo
+src/assets/ui/field_kit/print.png,12269,6e0949708b595a8387d22619f173091e7280336e0158156e4f3bc6f677d39011,CHECK · earlier graphic or photo
+src/assets/ui/field_kit/rail.png,45409,567908b4b69a15563b75c4e700254c8e890cd7830e1c3732ca05bc18a1212c69,CHECK · earlier graphic or photo
+src/assets/ui/field_kit/sample.png,7001,4368b9382869358442b439b09cf3ecfa65c3d81dd7940247171647f937afc1a7,CHECK · earlier graphic or photo
+src/assets/ui/field_kit/torch.png,14532,9d4cefa59282f45c8ce1c3eb07aa79a120264e1e7fab677099ed3f3ce92b46c6,CHECK · earlier graphic or photo
+src/assets/ui/field_kit/tray_stock.png,29082,ca933537eda48b886d75abe7255516b0f65c16b38faa6d03e544171794579658,CHECK · earlier graphic or photo
+src/assets/ui/field_kit/tweezers.png,10123,e6cd9b4a278cdd7da22c0c2721da969a618e4b5b215660aa6ab6dcd36bb7a6c1,CHECK · earlier graphic or photo
+src/assets/ui/folder_manila.png,933052,ee26edcfac380e5ee66e582e3e2c3623e0d6199e5e64f06f265f82907a77ea6a,CHECK · earlier graphic or photo
+src/assets/ui/icon_case.png,482,c4acec6a39163fe40523f8aab4a2431757fd2f2da4222d96f3922d0c9989f472,CHECK · earlier graphic or photo
+src/assets/ui/icon_clock.png,1274,b990f3bf327618f7210f335219bbfb02c05a25c039ccabeb857052623b333989,CHECK · earlier graphic or photo
+src/assets/ui/icon_doc.png,602,4b4dd9dfcddbec8dd25ffa9fa24b71b6d62c6a57c72a816c319bd19863ee43ae,CHECK · earlier graphic or photo
+src/assets/ui/icon_lab.png,768,8de6f4a2000fa7d40ad681bca0c3ba7cb6989e1fd0cdbfca84feb271eee6a76e,CHECK · earlier graphic or photo
+src/assets/ui/icon_link.png,691,50359876aa496fec7a87f01de3a3ff0a1eb43785fda69e73d21e4334d98b6bf2,CHECK · earlier graphic or photo
+src/assets/ui/icon_overlay.png,560,02b948b9854474971c9bc233084d04681428bedc1495b67a0d5218e18bf787d4,CHECK · earlier graphic or photo
+src/assets/ui/icon_person.png,1027,cfcfbfd9ec657a7d66bc77588951b39f2ee6af02b773598cf2005f19eb7a1928,CHECK · earlier graphic or photo
+src/assets/ui/icon_phone.png,887,5b30b62b49dfaeffdcada8a81f6352bd60c27255cafdb0ee3ded8c10970d5ab3,CHECK · earlier graphic or photo
+src/assets/ui/icon_photo.png,656,e16ddddb58a13a8e01c173661d62847a33a9d10969213eb1062533fe1c45df39,CHECK · earlier graphic or photo
+src/assets/ui/icon_sample.png,646,33cd37800ced52cb7de89f447bd4216205cdabb11650611cbe1e9fa330ba492a,CHECK · earlier graphic or photo
+src/assets/ui/icon_seat.png,960,6df2035247555994a573ba72dd2922b36fdc1f494c272a5567345ec16657c51d,CHECK · earlier graphic or photo
+src/assets/ui/icon_tape.png,918,5fb4033fcd2c5428b4587ce29bb7b45ee66ecd6fe9d1aeabe0a6e5d94dbb70de,CHECK · earlier graphic or photo
+src/assets/ui/icon_verdict.png,1030,17eb75ca20f9ef10d7024d208e36b0d87e01206251d5172ebe192ed13bb83ec6,CHECK · earlier graphic or photo
+src/assets/ui/leather.png,1684636,a814501d4be014bd1b2fd7cadc477006528c3fb2272059b4451c72cd3da10415,CHECK · earlier graphic or photo
+src/assets/ui/office_cork.jpg,161161,013d1d2d04520f9222449f8f05f322d70045e42a1f8f24507ee258eeae0bc143,CHECK · earlier graphic or photo
+src/assets/ui/page_plain.png,944480,590f078728fc2adcfc5ac787a93338dfb9d11244b2a1d25ba7f51e155a860b90,CHECK · earlier graphic or photo
+src/assets/ui/page_ruled.png,951701,6c28db8d898f5d765b4efe68a983816889c6c93e1a98baf0db4cd930f12d4eec,CHECK · earlier graphic or photo
+src/assets/ui/pavilon_hudba.jpg,136260,d479f952ddf70b7a891b335de77c0b098fb2a3e3836039f3ea458b3702adee79,Windows capture · 0.17-dev
+src/assets/ui/pavilon_prijem.jpg,253593,a080eb8fc88e975cd4348f8d4d3a1e64de3cf99135e09d8d0e1e799dc6550415,Windows capture · 0.17-dev
+src/assets/ui/pavilon_provoz.jpg,80596,08cbaad831954924688612a4b8eab0e359832c33a0227b640ef245cbb4181bf4,Windows capture · 0.17-dev
+src/assets/ui/pavilon_zasobovani.jpg,140066,c457a7da8721132737feb117f648a55c3a427cddb0d9178aae9567131297fe86,Windows capture · 0.17-dev
+src/assets/ui/polaroid.png,82450,31768ea1cf06bbb575754fb0538261f08b0ebfe6f345d66df8633555aa161790,CHECK · earlier graphic or photo
+src/assets/ui/portraits/f_0.png,158927,115571fc738759f9401318f8709233bb6302f23e2ed23e5bc142763b04e60033,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/portraits/f_1.png,159044,5ffa95f88256a23b9773035d3bb4b8cc621b6c53fd3925002eb9a4dc83915dfd,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/portraits/f_2.png,159075,fae96e8c5367ad2d5345d82bc2ede41b6e6dcb65f239c216f9dcf522b0551df4,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/portraits/f_3.png,159048,635eb3cab85399fd3eb291c10ec19f7b095c99becdeff051fe74befdd9624d65,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/portraits/f_4.png,158641,11bd7480f26d86f1c4314248a296c8e04f4d4d40842b22024eb9d7b3391778f3,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/portraits/f_5.png,158882,5c382bdaae05847ebd787a6cc567546535c69d0755d1e41bff092bb36704ccda,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/portraits/f_6.png,158915,aabe15756e9822a5e6e031d2e2eeffa4224eef8b90abd696b5c4689deb30718f,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/portraits/f_7.png,158968,00e5e84f246c112966641f27261f2181f9b3d8200e6d8f935afc80ea5eabca35,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/portraits/m_0.png,159041,004245c9c92ab701a8369cff67af8fc6eef25b5633eb8bf730561b613a7c9bc3,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/portraits/m_1.png,159014,c519340ba1b16c4684dbfc23f679f1b43ddbd5068d7461ce779bdc6ad0919606,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/portraits/m_2.png,159135,a89a8108351f994704c4149a6a51d20bd9ed82d16dff0d8991e06acfb534eab1,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/portraits/m_3.png,159021,ff2291123abdd66c7dd48978349f4cf52a245d5bb9778401a350ee472fc21a73,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/portraits/m_4.png,159081,872f57a40a90383adb0ae7b75f30b6f99e4f3fec66d7b646d551a0f3658a5962,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/portraits/m_5.png,158842,a847a5f1ca2088d727ad44380b2c7c63d6d589d9593196c6f5e45ea7c7525189,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/portraits/m_6.png,159020,63c0e8b29df2421b32f5d354235f25142393a9b3f80aef309f63ec5ea1a4ba8a,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/portraits/m_7.png,159114,cd893ce0a25602c6caf3e5f1c482d06a359976fe8fff70152f5377c2c3db10a5,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/sheet_back.png,730736,756cd8f8802dfc30897270a5038e36ab5e91040ccc33f32938f2c42477385f99,CHECK · earlier graphic or photo
+src/assets/ui/sheet_typed.png,723184,98a9753035de9c9c532e1d02af07f686f04a8eb8f1348dae1c3d5b9e9bcb1673,CHECK · earlier graphic or photo
+src/assets/ui/sorting_pigeonholes.jpg,223477,4e3a6a1400b79f8039d86d371a12e930b8c9dd22322eb8c66a0029022a705a83,CHECK · earlier graphic or photo
+src/assets/ui/stamp_duverne.png,61071,6298c4159d987226ab04cc6acafc89da21d843a99cf328cd76bbc79f829d496f,CHECK · earlier graphic or photo
+src/assets/ui/stamp_nove.png,23689,937b3593ec54594991ac2c01b6041c0edf3a2ca9ed8addb29cfe317cdb76c7e9,CHECK · earlier graphic or photo
+src/assets/ui/stamp_podezrely.png,54071,156e1f400be9d430dd96564a346e0da9b727f6af349fd1f6a7028c0d9c553335,CHECK · earlier graphic or photo
+src/assets/ui/stamp_uzavreno.png,55466,1bf646105da472cc1a33f75bdb0ea109a5936fb71cfae333b2e7e673e9d239fa,CHECK · earlier graphic or photo
+src/assets/ui/stamp_vyloucen.png,64344,4cb9414cf2bad427457263ee5dcbb823488ea17c514d1a0770e0d571099323eb,CHECK · earlier graphic or photo
+src/assets/ui/tape.png,7842,5561d59c20c89645ac21f5cb76d6762c8440e28efe910e20683b1dbeeb20cd5a,CHECK · earlier graphic or photo
+src/assets/ui/vystava_1.png,53026,2918474bd8535d1c14cf53d2a4df76ea492b246aa5115a270fdb6bc2d2b94879,Project · generate_landmarks.py
+src/assets/ui/vystava_2.png,53078,24aee479b0eed6f2da6c26d789b01d17eee0df0d6f9a47a3bfa37342ca142fe7,Project · generate_landmarks.py
+src/assets/ui/vystava_3.png,52403,9206b633be3150a4c2538e6218ccf876c1d1808670554df05dbb3277006433da,Project · generate_landmarks.py
+src/assets/ui/vystava_4.png,49829,9359fd3cfb8fd9e41b82795d2269516da7f6cc475f1ce71f94264ec1d97fa32f,Project · generate_landmarks.py
+src/assets/ui/vystava_5.png,52487,d2fff3dec55d74c8e331b1cad7b52cb297939322ba2dd92417e341872f8c009c,Project · generate_landmarks.py
+src/assets/ui/vystava_6.png,53195,4c61c6e240c7f78126315cff093658bbecb547f3b75f2acc8f65adbda6617071,Project · generate_landmarks.py
+src/assets/ui/workstation_ls3.png,1650695,9d8f6b4b45012550fbf1193d621ba14b9cc71069168a876426a5488acef59bc3,CHECK · earlier graphic or photo
+src/assets/unit16/box.glb,35328,a1b0594d9cded4a714f7f4bd22f3e933abdf98800038a588acf99b7497037d96,Project source group · verify ownership before release
+src/assets/unit16/bureau.glb,178164,d9f193c763b42a5b4dfc1fbf4ecfb7b2e08d2d804ec2c86fc119855a3a9d412a,Project source group · verify ownership before release
+src/assets/unit16/cabinet.glb,108824,d14f5681bb93fa7479367675ef203a8cdeb45d4b7b3d0b4c7df928b4c0488a49,Project source group · verify ownership before release
+src/assets/unit16/calendar.glb,47552,0d63666ae2613c183c8db1db035ad8100beef3b03b8eab99bb197662258c1c1d,Project source group · verify ownership before release
+src/assets/unit16/caseboard.glb,74772,3323f281c8479ba58990e094abf7e41c626d7a3130827ebcff43c15bb6cb5b11,Project source group · verify ownership before release
+src/assets/unit16/caution.png,274382,bf46fdf7b95350d37ce462ca0db2a114907b108ac40986251a56a4d0ca446993,Project source group · verify ownership before release
+src/assets/unit16/context0.glb,41312,6a0de26a7ab113333d7e91a2c87c34c02e88f862b2b54641dd4edbde3f895904,Project source group · verify ownership before release
+src/assets/unit16/context1.glb,107172,26b5c157885b2daee2abd460047970ed917bcf26950137f62dc8b425d187f237,Project source group · verify ownership before release
+src/assets/unit16/context2.glb,22080,39267fd382f4bd5c07b0720f8c488fd6bcdd69bea45b6d074e64bcf54f96cd3a,Project source group · verify ownership before release
+src/assets/unit16/context3.glb,12840,6f080a9043ef71a61d51ad30731430b0a6033a17ce98b4c18caa5cd8f2e5a1b8,Project source group · verify ownership before release
+src/assets/unit16/copydesk.glb,156592,5181845ce1f5795b0f2b6bc3a04e6c46b80c9b65d1b715ef9308f363c58e2016,Project source group · verify ownership before release
+src/assets/unit16/directory.png,2938561,468a17516619a9f3ba463cc3c1ca7f4f27633ec3835d3b520886b2d5deb942c1,OpenAI · fictional people · review disclosure
+src/assets/unit16/district.jpg,481562,f67354c23990373cbaefb0253181aeadfe72eb9fe5f733198ffed666865968c0,Project source group · verify ownership before release
+src/assets/unit16/dryboard.glb,143496,4eb534699a6bd6119d62a05400e3db837f9ed4143a17c7f8109ad82b551c8bfa,Project source group · verify ownership before release
+src/assets/unit16/enamel.jpg,62440,348862453ffcf938cbf158b10ff6926694681706320351e19be29bef2f0e1efc,Project source group · verify ownership before release
+src/assets/unit16/fan.glb,142572,cd3bfdda02d2453bcffa8ba217940ae110d5942aee91d92d89c8156606471a9a,Project source group · verify ownership before release
+src/assets/unit16/fern.glb,143344,d510b457f022458fb0439aa21cef9aacf869a93ea542c98396cd0872b23e3d67,Project source group · verify ownership before release
+src/assets/unit16/fittings.png,1243594,678fd7ea20208097b5e3fdeb687c4187e60dd3e21484568394296604294b6aa4,Project source group · verify ownership before release
+src/assets/unit16/fittings_orm.jpg,188213,bf3d11fec6fac830b6ad11834bbdacc7138f79c317838d4d42c66b145ed34c53,Project source group · verify ownership before release
+src/assets/unit16/folders.glb,50692,5b4dce4f33c94e1c24568d089c6136d504de41e09918e7ed00050a442b26cfb8,Project source group · verify ownership before release
+src/assets/unit16/fray.glb,66516,f4410cbef445c67626564e1c4d35d0729e7fafac88f2503a05da5da77bd6cf70,Project source group · verify ownership before release
+src/assets/unit16/hangers.glb,119132,678819a3b7ca291b68089a34a6c1e698bbc1ed148a51817173e8b49d4b906083,Project source group · verify ownership before release
+src/assets/unit16/index.glb,197236,51c9db36a540d12dd59ed2e44b18c6352ec9fce6758869439f83415880ad148a,Project source group · verify ownership before release
+src/assets/unit16/lamp.glb,58628,8568a094efc2b9c41a2d5d8b8a5492209634275c4adcb9ede47a57eac39d8073,Project source group · verify ownership before release
+src/assets/unit16/latches.glb,149424,bc8cedff85e038cd36ed7bfa800f240c85ebb7f42d9fb6172fb00dcc4f4c85aa,Project source group · verify ownership before release
+src/assets/unit16/leaves.glb,361052,e6f4add838c9197e86a059bb998d859ff89786b4af9b1cf900509dbd9dd4e935,Project source group · verify ownership before release
+src/assets/unit16/lining.glb,117732,adc87101e0ae4701ad809d54d2faf40ad5a503f9e7dc6c3e4ab3d0e87c82affe,Project source group · verify ownership before release
+src/assets/unit16/lounge.glb,284836,b96577f5a1176465a671f83ac360ace5da31f36d87f2638a4fca46ccbeb31941,Project source group · verify ownership before release
+src/assets/unit16/mug.glb,32840,61641ddf71ef7f9573c973015368ef58dbe7907b7dc49f74a3a7a6dd88150adf,Project source group · verify ownership before release
+src/assets/unit16/notice17.png,414843,d2294b891ad7984c49551ad18840e10487a7adc817926c67cfc1be6cca9e20c5,Project source group · verify ownership before release
+src/assets/unit16/oak.jpg,69520,7ab1ea92ecc481de561651547294a2b5bd262dae03952c8859ec3300dca4d685,Project source group · verify ownership before release
+src/assets/unit16/pending.glb,32852,c2da54d36cee4f32f5afaada0da203b7c15767b194af3869775293817c3a44a8,Project source group · verify ownership before release
+src/assets/unit16/pin.glb,11132,c36ff9d9cb194a4d0e1f81195cfad9d7038a73d488801769832357a152c8f3be,Project source group · verify ownership before release
+src/assets/unit16/readinglight.glb,76124,5690623946d17aa33ef6e5d3c062a319cf62ccb42cc649cefcceb1a4d2a2ced7,Project source group · verify ownership before release
+src/assets/unit16/refills.glb,176100,8ce2975b30e7e4c757c8570ae5b2bac25fc9bcaf645494ab7b8f221b79b1ed23,Project source group · verify ownership before release
+src/assets/unit16/remnant0.glb,37544,5f30f6dbd8c13516af9ff5fe811200739a22a0e1b0094755b5777ff29616e4a7,Project source group · verify ownership before release
+src/assets/unit16/remnant1.glb,23172,45f6a72dca5ce96b5ea18aa74a926d538dbd9521ccdb81819acf116d8fa8c25e,Project source group · verify ownership before release
+src/assets/unit16/remnant2.glb,11372,a394d9d4cb38bd5125c973f7749aaf89628d2ff845bb80f2197a90df2a0ba91e,Project source group · verify ownership before release
+src/assets/unit16/remnant3.glb,49116,0730fa147122f654dd23b770750379ed25349b37fc7560c3ef52a2b656845f23,Project source group · verify ownership before release
+src/assets/unit16/residue.gdshader,2172,41e1b8e353e803c0838463d8cbef2c3b3756b8a9804be2277d41c36154d30740,Project source group · verify ownership before release
+src/assets/unit16/runner.jpg,707341,77c97fb5c775292908a83b3b89855542aa272f56faa03f7efa803c402616857d,Project source group · verify ownership before release
+src/assets/unit16/scales.png,170301,b3f0de35c6bafc12a30ba87981a36107e33ddd4145407b7134e3e7a9f47bc21a,Project source group · verify ownership before release
+src/assets/unit16/settee.glb,255372,ad5dbb32894078d461ef66b9f70a6a5bb64e8a8700cc3c80d6fc566b0044d95a,Project source group · verify ownership before release
+src/assets/unit16/shade.glb,74472,507c3ea389db3c465f55c6f6287f2a71d76c3ed046fc300b471cb44306bd36bb,Project source group · verify ownership before release
+src/assets/unit16/slots17.png,32048,44f73c9f2fafc47a9fd673830bbdc900140a492e2b8ac36ea79661c91edcc57a,Project source group · verify ownership before release
+src/assets/unit16/stacks0.glb,603028,e7b7514d8c58dcad4a742a1a4022f4ef926177b1e39e05c966021316a2e2f010,Project source group · verify ownership before release
+src/assets/unit16/stacks1.glb,600260,7e3ec6817e5db2c83f82daaeb9ef73f2288b67e017f327ecd3df2c71dac85f6a,Project source group · verify ownership before release
+src/assets/unit16/stock.jpg,62428,830931fa9e79f2fc225c46c82bac1e0662ba459c6021418dfa48499970d7a317,Project source group · verify ownership before release
+src/assets/unit16/tape0.glb,90148,4b65cba64d1b77844ec49a83bec4e3d66d45cf2eb77321051714af3a073de5f6,Project source group · verify ownership before release
+src/assets/unit16/tape1.glb,90148,bde736da00c17e9e63355853ee20584296fa91353c5e363072b301de1134bbba,Project source group · verify ownership before release
+src/assets/unit16/tape2.glb,90152,e233c2ddde5c721b01f69ef12e18256cf9e584cd1f890fe12f4168b3c9ac6edd,Project source group · verify ownership before release
+src/assets/unit16/telephone.glb,183964,65d0dab8fd8de6a2592078ba7d77870ab407a9a71f0fa7241d7d85285a401f04,Project source group · verify ownership before release
+src/assets/unit16/tent.glb,6412,b68e0b0db48aa276903aafdffacd69afb741124a7eab3ecec1c4425695675086,Project source group · verify ownership before release
+src/assets/unit16/thread.glb,175336,2a90908d3fd6bf3cb034b4a777302a2bcfbd95d642a7762288e37c454553f173,Project source group · verify ownership before release
+src/assets/unit16/token.glb,58568,b25cd94ba2199e2ff5c511bb6527f3d47d521f05e03f71bb31367cf86a08ec22,Project source group · verify ownership before release
+src/assets/unit16/trace00.webp,58016,4e25391a18d419361ac3e8819af3b1d2cb7d5007041a0f344b9d26c23496ecfe,Project source group · verify ownership before release
+src/assets/unit16/trace01.webp,46200,ddd734db09f7f98169586004d78a39935abb4c2137a086a8aa89b78caa5f599c,Project source group · verify ownership before release
+src/assets/unit16/trace02.webp,36976,151b216ed52a9f5dd42ead97048a4a4e79ed042d01ef9e581e18bae63a1cff52,Project source group · verify ownership before release
+src/assets/unit16/trace03.webp,37132,0177bb90edf492b393644dc6ae3b25bed233711f689248d1fe9ca8f0da561699,Project source group · verify ownership before release
+src/assets/unit16/trace04.webp,65048,a0e8e84f7b45880071d13eba12a8ff1cffb200a417637c5413b5321812b61534,Project source group · verify ownership before release
+src/assets/unit16/trace05.webp,46058,1774a6e4311f501b44c2c3d29a19f02331556217ad72e4c6fb7233d5e7af3e23,Project source group · verify ownership before release
+src/assets/unit16/trace06.webp,31528,b133b76a6b6f286793f32492682ffb6ca2f793ff638d6f5824e0ee396ab77dd6,Project source group · verify ownership before release
+src/assets/unit16/trace07.webp,38712,f93e0ed083f58a224d0fd17f091ccb8c1db595af07b70f4105fb5cf1adfaf696,Project source group · verify ownership before release
+src/assets/unit16/trace08.webp,60536,59dcc2c45891a378b731566580b89b11a09b55302c149b30c46460b860104710,Project source group · verify ownership before release
+src/assets/unit16/trace09.webp,46978,e74e12b1e9a5c3c53192b49c13d74cec2b6a2ab32e0d0402237cb2c61c2042e8,Project source group · verify ownership before release
+src/assets/unit16/trace10.webp,34998,5cb4662a31a806dc4781ab7b4363684523121d1e271c4097988a570cecd73f50,Project source group · verify ownership before release
+src/assets/unit16/trace11.webp,36426,2ccb0dff9db0b63ff8812e708f13aa682fdf02394ab9a8d5cd119458dd4aa510,Project source group · verify ownership before release
+src/assets/unit16/trace12.webp,61406,60e9ee89b46527e225c81f281ae36ba95abd732c062d8eb62909ac8025213a6c,Project source group · verify ownership before release
+src/assets/unit16/trace13.webp,45562,7f85545ad16d4b0eef745041ad8a478944cd82aae9a383603be110bf661766ac,Project source group · verify ownership before release
+src/assets/unit16/trace14.webp,36176,df9eb7e5f723a46d1a638af3a08cd7d5b85ac1819eb7cfa1ff4ca055c2a330b0,Project source group · verify ownership before release
+src/assets/unit16/trace15.webp,40094,89ab3b7b25a10704a333f511e40a926cc64b7e4d81ba9324b9a24052d1597bec,Project source group · verify ownership before release
+src/assets/unit16/w17_chair.glb,66748,ebf7f5eba85766bc429bbbb5a0a345db1d1c833adfef0b7ba8c83b1e4827835f,Project source group · verify ownership before release
+src/assets/unit16/w17_chair_row.glb,187632,f1fb73a95a391f88b9629b5c589747cc7ffa974e1fdca2448182aa9530bf57f6,Project source group · verify ownership before release
+src/assets/unit16/w17_desk.glb,147036,148cdb146d7cc523b11305cada875ed47f12c6a1dfae58909e286d3bb6229d5c,Project source group · verify ownership before release
+src/assets/unit16/w17_filing_cabinet.glb,158988,9449b0fdd1bae911d88ac9dbd5858dcb82e1440f4b24abcd3add26b599731492,Project source group · verify ownership before release
+src/assets/unit16/w17_house.glb,110432,36e21e92494f9f0898892a62cef91b952759f1e17bebe747c27871db471d1e63,Project source group · verify ownership before release
+src/assets/unit16/w17_issue.glb,269364,013ccb4c0fbb2fcb679dc163757177fe29ac8df13796254b182058208dc0eee5,Project source group · verify ownership before release
+src/assets/unit16/w17_locker_bank.glb,307480,4550dfd441f5cea2b03dc7a5cc4408d6f58023b0e1c9b070612f7d79b71d55ac,Project source group · verify ownership before release
+src/assets/unit16/w17_office_chair.glb,114392,c498ffac2dd93e3b84cc7a5acc29c0c65df79b8d5f32e045076f348c16066775,Project source group · verify ownership before release
+src/assets/unit16/w17_pew.glb,217816,8810efd63d4432cfb6ca706f7137f4f3fdde6959f94ebb3612f93e490ba5753a,Project source group · verify ownership before release
+src/assets/unit16/w17_plant_dead.glb,162580,1f000463347e3c3efe38a9802aba2f362de4ec79666b2ffcd9c77d11a6714e6a,Project source group · verify ownership before release
+src/assets/unit16/w17_prop0.glb,20084,4c3969b47c007c0ce714f5bc9ce87275b7d05cea1a0a11c6769621f14a0e7c4c,Project source group · verify ownership before release
+src/assets/unit16/w17_prop1.glb,33336,750e06327337fda619c61be92933fffee1229bde495dcc83c39fa525ec32e878,Project source group · verify ownership before release
+src/assets/unit16/w17_prop2.glb,21124,f9c3a13d6238c71b00ba967d627d98a5a54a19fc1759417166a147eb5c8376b9,Project source group · verify ownership before release
+src/assets/unit16/w17_prop3.glb,23008,aa3b6e792fed07eeb978a96e41147420e2a03cfe4a55d7a46434bd8d01ad8536,Project source group · verify ownership before release
+src/assets/unit16/w17_sideboard.glb,179404,7521ed3c7f6d9a8bbcaf3e55309965f60a42ed408af6d7f1d27323401d345c5d,Project source group · verify ownership before release
+src/assets/unit16/w17_slip0.glb,14012,3c819a9d8fd3c6b38ed93636171395b2ecc89a0b42ccdbaff97076ea3bbd0a25,Project source group · verify ownership before release
+src/assets/unit16/w17_slip1.glb,12652,210fee372af930c460e0d9339abc68c4eb3b04d667c005b5dce1e708463b8ba4,Project source group · verify ownership before release
+src/assets/unit16/w17_slip2.glb,15940,52cae731c14dedebd775af5d1c257af4c45427977ad14dff3e463fc874ae1af5,Project source group · verify ownership before release
+src/assets/unit16/w17_slip3.glb,10128,5f67642e55c40d6f26da85d09890df22c0c34c8d6083d4113652d939351e6a78,Project source group · verify ownership before release
+src/assets/unit16/w17_sofa.glb,244944,b1123012ca6f5dd04bba2ba2b46095d2a03cf95f6a777a0346fa38477baa109e,Project source group · verify ownership before release
+src/assets/unit16/w17_station0.glb,352808,4b4eee2dec3e13f3440ec6f264012128e699745fb82e9d29e03deda1074a6b12,Project source group · verify ownership before release
+src/assets/unit16/w17_station1.glb,258412,070839bdd4f07f16f453335373563cf95f112c9100f1016435532c94df446c8c,Project source group · verify ownership before release
+src/assets/unit16/w17_station2.glb,405300,409f6daab27278cab78a0e6e57d49a185de1f038600a5cb5c73ba0f8d3a95ab2,Project source group · verify ownership before release
+src/assets/unit16/w17_station3.glb,278428,c5fb21cad1c89c94300cbe67e2353b2b3619d2b03ad8b02a3dbd9baba0d9ebc4,Project source group · verify ownership before release
+src/assets/unit16/w17_table_dining.glb,79200,3aad969ed46d993b93ada6efdbad6d614049179bf372555d0dadefe165d33340,Project source group · verify ownership before release
+src/assets/unit16/w17_table_low.glb,82044,581af5c5f897d6e52e980b38b799b3aca342ea1f4aa25528ccc7bf871e578894,Project source group · verify ownership before release
+src/assets/unit16/w17_workbench.glb,82596,e03f73db44d95fa169d598df5b248332064baf2e42574764869f100dd2bac273,Project source group · verify ownership before release
+src/assets/unit16/waiting.glb,147232,9a74f0db13bf16039e67d3b5acd0fcc34e45d66fd56b14c2601e25eb23165eb9,Project source group · verify ownership before release
+src/assets/unit16/web0.glb,90148,f9ff786416d5a7268c03fd480921c6ef174ec0b3711cd20391a6c4f03e5b789b,Project source group · verify ownership before release
+src/assets/unit16/web1.glb,90148,301f9d0c5af61d4ad5d1695b46863d4dcd6ff52cb5c7572c7375b08c8091a7ff,Project source group · verify ownership before release
+src/assets/unit16/web2.glb,90148,a48bcd4ad3b5d6b476c80f0e2baaf4940d4035b17091d03026224e6753a62f8e,Project source group · verify ownership before release

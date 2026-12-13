@@ -64,6 +64,12 @@ static func augment(ctx: Dictionary, options: Dictionary) -> void:
 	var path: int = options.route
 	var key: Array = options.key
 	var topic: Array = PROPS[c.map]
+	# Physical traces in this edition are taken off the floor. Keep the
+	# examiner's source and the visible collection surface consistent.
+	if c.victim.role=="ward sister":c.victim.role="charge nurse"
+	if c.structure=="blood":
+		var exam:Dictionary=by_id.ohledani
+		exam.front=String(exam.front).replace("There is someone else’s blood on the victim’s sleeve. The attacker was cut in the struggle.","Separate drops on the floor belong to the same fresh trail left during the struggle. The attacker was cut. Compare the drops with the marker cards and check the attendance records.")
 	c.composition = options.composition
 	c.trail = ["dated","receipt","relay","unverified"][path]
 	c.scene_object = topic[1]
@@ -105,6 +111,7 @@ static func augment(ctx: Dictionary, options: Dictionary) -> void:
 		record.facts = record.facts.filter(func(f):return f.t != "item")
 		record.facts.append({"t":"recovered_tag","tag":recovered})
 		record.front = "The examiner retained the object recovered in %s. The description is illegible. The %s still reads %s.%s" % [c.room_names[c.truth.place],topic[1],recovered,stamp]
+		record.front += "  The reverse names the register to check."
 		record.back = "The ticket identifies the inventory entry. Check the duplicate at %s. It does not record who was present." % c.room_names.A
 		V3._ev(ctx,"returns","doc","A","link",topic[2],"Inventory attached to the %s.\n%s" % [topic[0],"\n".join(entries)],
 			"Match the full reference to the recovery slip. A previous holder may have returned the object.","returns_book",[{"t":"return_index","entries":lookup}])

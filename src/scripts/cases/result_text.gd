@@ -48,7 +48,11 @@ static func view(result: Dictionary, c: Dictionary) -> Dictionary:
 		d.answer_text = answer(c, k, d.answer)
 		d.truth_text = answer(c, k, c.truth.get("person" if k == "who" else k, ""))
 		d.why = Brief.message("result.explain." + String(STATES[d.state]))
-		if String(d.get("counter_t", "")).begins_with("sig:"):
+		if k=="item" and evidence.has("returns") and evidence.has("predmet"):
+			for fact: Dictionary in evidence.predmet.get("facts",[]):
+				if fact.get("t")=="recovered_tag":
+					d.why += " The property slip preserves %s. In %s, that number is listed against %s. The slip alone cannot identify the object."%[fact.tag,evidence.returns.title,d.truth_text]
+		elif String(d.get("counter_t", "")).begins_with("sig:"):
 			var code := String(d.counter_t).substr(4)
 			d.why += " " + Brief.message("result.sig", {"trait": String(preload("res://scripts/cases/nc_data_v3.gd").TRAITS.get(code, {}).get("name", code)), "person": d.answer_text})
 		elif d.get("counter_record", "") in evidence:

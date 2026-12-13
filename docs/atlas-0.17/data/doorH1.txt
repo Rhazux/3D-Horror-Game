@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+DOOR BOTH SIDES wing_-1_0
+DOOR BOTH SIDES wing_0_1
+DOOR BOTH SIDES wing_3_4
+DOOR BOTH SIDES wing_4_5
+DOOR BOTH SIDES wing_3_6
+DOOR BOTH SIDES service_hall
+DOORS AND SAVE PASS N214-AFUXF-A { "wing_-1_0": [true, -90.0], "wing_0_1": [true, 90.0], "wing_3_4": [true, 90.0], "wing_4_5": [true, 90.0], "wing_3_6": [false, 90.0], "service_hall": [true, -90.0] }

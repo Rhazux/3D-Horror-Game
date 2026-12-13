@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Detaily: vloženo 411, přeskočeno (nevešlo se) 46
+DOOR BOTH SIDES r104
+DOOR BOTH SIDES nurse
+DOOR BOTH SIDES exam
+DOOR BOTH SIDES r103
+BLOCK stuck at (5.645831, 0.000943, -21.4) toward (5.6, 0.0, -21.4) hit /root/CaseGame/CaseHospital/@MeshInstance3D@1033/@StaticBody3D@1035 control true desk false pause false get_tree().paused false exit false player_ui false
+DOOR BOTH SIDES staff
+DOOR BOTH SIDES janitor
+DOOR BOTH SIDES office
+BLOCK stuck at (17.0, 0.000797, 9.645843) toward (17.0, 0.0, 9.6) hit /root/CaseGame/CaseHospital/@MeshInstance3D@1065/@StaticBody3D@1067 control true desk false pause false get_tree().paused false exit false player_ui false
+DOOR BOTH SIDES records
+BLOCK stuck at (31.0, 0.000943, 9.645842) toward (31.0, 0.0, 9.6) hit /root/CaseGame/CaseHospital/@MeshInstance3D@1065/@StaticBody3D@1067 control true desk false pause false get_tree().paused false exit false player_ui false
+DOOR BOTH SIDES tech
+DOOR BOTH SIDES storage
+DOOR BOTH SIDES morgue
+DOOR BOTH SIDES or_l
+DOOR BOTH SIDES or_r
+DOOR BOTH SIDES b_left
+DOOR BOTH SIDES b_right
+Detaily: vloženo 411, přeskočeno (nevešlo se) 46
+DOORS AND SAVE PASS N114-AFUXB-A { "r104": [false, -90.0], "nurse": [true, 90.0], "exam": [false, 90.0], "r103": [true, -90.0], "staff": [false, -90.0], "janitor": [true, 90.0], "office": [false, 90.0], "stairs": [false, 0.0], "records": [true, 90.0], "tech": [true, 90.0], "storage": [true, -90.0], "morgue": [false, -90.0], "or_l": [true, 90.0], "or_r": [false, -90.0], "b_left": [true, 90.0], "b_right": [false, -90.0] }

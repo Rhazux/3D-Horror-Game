@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+SCREEN 0 (0, 0) (1920, 1080) DPI 96
+SCREEN 1 (1920, 0) (1680, 1050) DPI 96
+DISPLAY borderless 0 (0, 0) (1920, 1080) 4 true
+DISPLAY framed 0 (8, 31) (1280, 720) 0 false
+DISPLAY secondary 1 (1928, 31) (1280, 720) 0 false
+DISPLAY return 0 (0, 0) (1920, 1080) 4 true
+DISPLAY END 0

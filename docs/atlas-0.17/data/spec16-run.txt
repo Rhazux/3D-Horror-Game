@@ -1,0 +1,113 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+DISPLAY (1600.0, 900.0) true 75.0
+TURN 0 shut 187
+SHOT depth-0-shut-on.jpg
+OCC depth-0-shut-on 112 110 234174 default true
+SHOT depth-0-shut-off.jpg
+OCC depth-0-shut-off 702 630 724196 default true
+SHOT depth-0-shut-z.jpg
+TURN 0 open 110
+SHOT depth-0-open-on.jpg
+OCC depth-0-open-on 112 110 234174 default true
+SHOT depth-0-open-off.jpg
+OCC depth-0-open-off 702 630 724196 default true
+SHOT depth-0-open-z.jpg
+TURN 0 turn 78
+SHOT depth-0-turn-on.jpg
+OCC depth-0-turn-on 77 77 108166 default true
+SHOT depth-0-turn-off.jpg
+OCC depth-0-turn-off 418 384 421356 default true
+TURN 0 back 99
+SHOT depth-0-back-on.jpg
+OCC depth-0-back-on 112 110 234174 default true
+SHOT depth-0-back-off.jpg
+OCC depth-0-back-off 702 630 724196 default true
+SHOT specimen-chair.jpg
+SHOT specimen-chair_row.jpg
+SHOT specimen-office_chair.jpg
+SHOT specimen-desk.jpg
+SHOT specimen-table_dining.jpg
+SHOT specimen-table_low.jpg
+SHOT specimen-workbench.jpg
+SHOT specimen-sideboard.jpg
+SHOT specimen-filing_cabinet.jpg
+SHOT specimen-locker_bank.jpg
+SHOT specimen-sofa.jpg
+SHOT specimen-plant_dead.jpg
+SHOT specimen-radiator.jpg
+DISPLAY (1600.0, 900.0) true 75.0
+TURN 1 shut 274
+SHOT depth-1-shut-on.jpg
+OCC depth-1-shut-on 200 199 227704 default true
+SHOT depth-1-shut-off.jpg
+OCC depth-1-shut-off 607 569 540126 default true
+SHOT depth-1-shut-z.jpg
+TURN 1 open 199
+SHOT depth-1-open-on.jpg
+OCC depth-1-open-on 200 199 227704 default true
+SHOT depth-1-open-off.jpg
+OCC depth-1-open-off 607 569 540126 default true
+SHOT depth-1-open-z.jpg
+TURN 1 turn 48
+SHOT depth-1-turn-on.jpg
+OCC depth-1-turn-on 48 48 78760 default true
+SHOT depth-1-turn-off.jpg
+OCC depth-1-turn-off 50 50 78846 default true
+TURN 1 back 193
+SHOT depth-1-back-on.jpg
+OCC depth-1-back-on 200 199 227704 default true
+SHOT depth-1-back-off.jpg
+OCC depth-1-back-off 607 569 540126 default true
+DISPLAY (1600.0, 900.0) true 75.0
+TURN 2 shut 156
+SHOT depth-2-shut-on.jpg
+OCC depth-2-shut-on 161 158 194290 default true
+SHOT depth-2-shut-off.jpg
+OCC depth-2-shut-off 546 498 376894 default true
+SHOT depth-2-shut-z.jpg
+TURN 2 open 158
+SHOT depth-2-open-on.jpg
+OCC depth-2-open-on 161 158 194290 default true
+SHOT depth-2-open-off.jpg
+OCC depth-2-open-off 546 498 376894 default true
+SHOT depth-2-open-z.jpg
+TURN 2 turn 54
+SHOT depth-2-turn-on.jpg
+OCC depth-2-turn-on 54 54 55646 default true
+SHOT depth-2-turn-off.jpg
+OCC depth-2-turn-off 63 63 55948 default true
+TURN 2 back 156
+SHOT depth-2-back-on.jpg
+OCC depth-2-back-on 161 158 194290 default true
+SHOT depth-2-back-off.jpg
+OCC depth-2-back-off 546 498 376894 default true
+DISPLAY (1600.0, 900.0) true 75.0
+TURN 3 shut 241
+SHOT depth-3-shut-on.jpg
+OCC depth-3-shut-on 153 152 173606 default true
+SHOT depth-3-shut-off.jpg
+OCC depth-3-shut-off 619 527 487762 default true
+SHOT depth-3-shut-z.jpg
+TURN 3 open 152
+SHOT depth-3-open-on.jpg
+OCC depth-3-open-on 154 153 173608 default true
+SHOT depth-3-open-off.jpg
+OCC depth-3-open-off 619 527 487762 default true
+SHOT depth-3-open-z.jpg
+TURN 3 turn 97
+SHOT depth-3-turn-on.jpg
+OCC depth-3-turn-on 86 86 83450 default true
+SHOT depth-3-turn-off.jpg
+OCC depth-3-turn-off 208 199 175632 default true
+TURN 3 back 143
+SHOT depth-3-back-on.jpg
+OCC depth-3-back-on 153 152 173606 default true
+SHOT depth-3-back-off.jpg
+OCC depth-3-back-off 619 527 487762 default true
+OCC END
+WARNING: 8 RIDs of type "Texture" were leaked.
+   at: RenderingDevice::finalize (servers\rendering\rendering_device.cpp:8900)
+ERROR: 8 RID allocations of type 'class RendererRD::TextureStorage::Texture' were leaked at exit.

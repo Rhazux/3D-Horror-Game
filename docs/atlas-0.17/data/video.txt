@@ -1,0 +1,8 @@
+Duration: 00:01:42.83, start: 0.000000, bitrate: 4930 kb/s
+Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1600x900 [SAR 1:1 DAR 16:9], 4732 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 188 kb/s (default)
+Stream #0:0(und): Video: wrapped_avframe, yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1600x900 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
+Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+[Parsed_volumedetect_0 @ 0000022371692740] mean_volume: -33.0 dB
+[Parsed_volumedetect_0 @ 0000022371692740] max_volume: -9.9 dB
+SHA-256 fb5b2982d0326425513dfbe21ce771b5dc0908d2c71588b4668bcd29e69cece0

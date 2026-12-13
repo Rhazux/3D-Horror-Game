@@ -1,0 +1,10 @@
+{
+  "cases": 10100,
+  "changed": 0,
+  "invalid": 57,
+  "us_p50": 23169,
+  "us_p95": 51332,
+  "us_max": 1701443,
+  "history": 100,
+  "end": "PASS 303177"
+}

@@ -1,0 +1,848 @@
+[
+  {
+    "name": "ward",
+    "code": "N114-AFU7S-A",
+    "build": "7b6a54f3",
+    "step": 87,
+    "review": 100,
+    "brief_seconds": 15.6,
+    "first_interaction_seconds": 49.3,
+    "first_scene_prompt_seconds": 49.3,
+    "submission_seconds": 1257.2,
+    "supported": 0,
+    "questions": 2,
+    "found": 11,
+    "available": 24,
+    "attached": 8,
+    "prompts": [
+      [
+        66.29,
+        "Exhibit 04 — Swab blood"
+      ],
+      [
+        74.629,
+        "Exhibit 04 — Swab blood"
+      ],
+      [
+        136.662,
+        "Exhibit 03 — Read document"
+      ],
+      [
+        223.814,
+        "Exhibit 02 — Brush for prints"
+      ],
+      [
+        306.462,
+        "Exhibit 01 — Read document"
+      ],
+      [
+        526.135,
+        "Read document  ·  Fingerprint cards · folder 1"
+      ],
+      [
+        526.642,
+        "Read document  ·  Attendance list"
+      ],
+      [
+        527.796,
+        "Read document  ·  Contractors’ sign-out sheet"
+      ],
+      [
+        613.009,
+        "Read document  ·  Attendance list"
+      ],
+      [
+        662.938,
+        "Read document  ·  Pharmacy stock-take sheet"
+      ],
+      [
+        900.188,
+        "Read document  ·  Key return slip"
+      ],
+      [
+        980.548,
+        "Lift fibres with tape  ·  Fibres caught on the splintered door frame"
+      ],
+      [
+        1117.631,
+        "Inspect trace  ·  A copying-pencil note on a laundry list"
+      ]
+    ],
+    "keys": {
+      "plan": 82,
+      "handle": 17,
+      "scan": 23,
+      "hunt": 45,
+      "J": 28,
+      "E": 2
+    },
+    "button_attempts": {
+      "Take Case File": 1,
+      "02   /   Key case · Examination room": 1,
+      "Open Laboratory": 2,
+      "Next check  (2)   ·   04   /   Stain beside the ward equipment": 1,
+      "Process Trace": 2,
+      "Compare": 4,
+      "02  ·  O-01   /   Print": 1,
+      "Final Report": 4,
+      "Case": 1,
+      "Map & field guide": 5,
+      "People": 1,
+      "Turn Over": 7,
+      "Next check": 1,
+      "Next question": 1,
+      "Compare with the Field Guide reference": 1,
+      "Test this trait in People": 1,
+      "A steel drip stand": 1,
+      "Accused": 1,
+      "Daniel Brooks": 1,
+      "Next   /   Attach evidence": 1,
+      "Property recovery": 1,
+      "Key case": 3,
+      "Medical examiner": 1,
+      "Stain beside": 3,
+      "Fingerprint cards": 1,
+      "Attendance list": 1,
+      "Key return slip": 2,
+      "Pharmacy stock": 2,
+      "Next   /   Review report": 2,
+      "03    Review": 1,
+      "Review & leave": 1,
+      "Edit Final Report": 1,
+      "02    Evidence": 1,
+      "Submit Report and Leave": 1,
+      "Submit Report": 1
+    },
+    "closer": 15
+  },
+  {
+    "name": "wardB",
+    "code": "N124-AFVGA-A",
+    "build": "7b6a54f3",
+    "step": 59,
+    "review": null,
+    "brief_seconds": 19.5,
+    "first_interaction_seconds": 28.7,
+    "first_scene_prompt_seconds": 28.7,
+    "submission_seconds": 905.0,
+    "supported": 2,
+    "questions": 2,
+    "found": 13,
+    "available": 20,
+    "attached": 9,
+    "prompts": [
+      [
+        50.665,
+        "Exhibit 05 — Photograph detail"
+      ],
+      [
+        72.375,
+        "Exhibit 02 — Read document"
+      ],
+      [
+        132.42,
+        "Exhibit 03 — Swab blood"
+      ],
+      [
+        143.123,
+        "Exhibit 03 — Swab blood"
+      ],
+      [
+        187.007,
+        "Exhibit 04 — Read document"
+      ],
+      [
+        351.501,
+        "Exhibit 07 — Take cord with tweezers"
+      ],
+      [
+        382.734,
+        "Exhibit 01 — Read document"
+      ],
+      [
+        495.782,
+        "Read document  ·  Attendance list"
+      ],
+      [
+        513.691,
+        "Inspect photograph  ·  Inspection photographs · earlier visit"
+      ],
+      [
+        525.013,
+        "Read document  ·  Visitors’ book"
+      ],
+      [
+        692.234,
+        "Read document  ·  Ward linen counterfoils"
+      ],
+      [
+        748.101,
+        "Read document  ·  Pharmacy stock-take sheet · separate sheet"
+      ],
+      [
+        764.213,
+        "Read document  ·  Blood marker cards · folder 1"
+      ],
+      [
+        771.829,
+        "Read document  ·  Blood marker cards · folder 2"
+      ]
+    ],
+    "keys": {
+      "plan": 70,
+      "handle": 7,
+      "hunt": 30,
+      "J": 13,
+      "scan": 17,
+      "E": 1
+    },
+    "button_attempts": {
+      "Take Case File": 1,
+      "Compare with the Field Guide reference": 1,
+      "Test this trait in People": 1,
+      "Turn Over": 5,
+      "Open Laboratory": 1,
+      "Process Trace": 1,
+      "Next check": 1,
+      "Compare": 9,
+      "Case": 2,
+      "Use in report": 3,
+      "Hints": 1,
+      "People": 2,
+      "Field tools": 1,
+      "Laboratory": 1,
+      "Cite pair": 2,
+      "Final Report": 1,
+      "Oliver Hayes": 1,
+      "Next question": 1,
+      "A pipe wrench": 1,
+      "Next   /   Attach evidence": 1,
+      "Property recovery": 1,
+      "Medical examiner": 1,
+      "Attendance list": 1,
+      "Night meeting": 1,
+      "Next   /   Review report": 1,
+      "Submit Report and Leave": 1,
+      "Submit Report": 1
+    },
+    "closer": 11
+  },
+  {
+    "name": "cinema",
+    "code": "N214-AFUXF-A",
+    "build": "7b6a54f3",
+    "step": 108,
+    "review": null,
+    "brief_seconds": 18.7,
+    "first_interaction_seconds": 214.2,
+    "first_scene_prompt_seconds": 1211.8,
+    "submission_seconds": 1743.4,
+    "supported": 1,
+    "questions": 2,
+    "found": 10,
+    "available": 19,
+    "attached": 6,
+    "prompts": [
+      [
+        233.874,
+        "Read document  ·  Attendance list"
+      ],
+      [
+        566.623,
+        "Photograph detail  ·  Tape holding a spliced reel tin shut"
+      ],
+      [
+        617.027,
+        "Read document  ·  Blood marker cards · folder 1"
+      ],
+      [
+        1107.272,
+        "Read document  ·  Blood marker cards · folder 2"
+      ],
+      [
+        1231.434,
+        "Exhibit 01 — Read document"
+      ],
+      [
+        1239.695,
+        "Exhibit 03 — Read document"
+      ],
+      [
+        1447.969,
+        "Read document  ·  Visitors’ book"
+      ],
+      [
+        1459.89,
+        "Read document  ·  Undated property entry"
+      ],
+      [
+        1560.169,
+        "Read document  ·  Contractors’ sign-out sheet"
+      ]
+    ],
+    "keys": {
+      "plan": 186,
+      "handle": 22,
+      "hunt": 16,
+      "J": 20,
+      "E": 19,
+      "scan": 65,
+      "2": 1,
+      "1": 1
+    },
+    "button_attempts": {
+      "Take Case File": 1,
+      "Turn Over": 9,
+      "Case": 4,
+      "Map & field guide": 1,
+      "Compare with the Field Guide reference": 1,
+      "Test this trait in People": 1,
+      "Location": 5,
+      "Hints": 1,
+      "Question": 2,
+      "Continue Case  ·  N214-AFUXF-A": 2,
+      "Open Laboratory": 1,
+      "Process Trace": 1,
+      "Compare": 9,
+      "Final Report": 3,
+      "Laboratory": 1,
+      "Sophie Hughes": 2,
+      "Next question   /   Object": 2,
+      "Cite pair": 1,
+      "A brass stanchion post": 1,
+      "Next   /   Attach evidence": 1,
+      "+   Attach   /   02   /   Someone else’s blood drops · floor · southeast": 1,
+      "+   Attach   /   03   /   Property recovery report": 1,
+      "+   Attach   /   01   /   Medical examiner’s report": 1,
+      "+   Attach   /   Blood marker cards · folder 2": 1,
+      "+   Attach   /   Blood marker cards · folder 1": 1,
+      "+   Attach   /   Attendance list": 1,
+      "Next   /   Review report": 1,
+      "Submit Report and Leave": 1,
+      "Submit Report": 1
+    },
+    "closer": 28
+  },
+  {
+    "name": "cinemaB",
+    "code": "N224-AFVGE-A",
+    "build": "7b6a54f3",
+    "step": 71,
+    "review": null,
+    "brief_seconds": 73.3,
+    "first_interaction_seconds": 132.7,
+    "first_scene_prompt_seconds": 385.3,
+    "submission_seconds": 1349.8,
+    "supported": 1,
+    "questions": 2,
+    "found": 13,
+    "available": 22,
+    "attached": 10,
+    "prompts": [
+      [
+        208.409,
+        "Read document  ·  Shift assignments · evening show"
+      ],
+      [
+        336.623,
+        "Read document  ·  Attendance list"
+      ],
+      [
+        364.933,
+        "Read document  ·  Attendance list"
+      ],
+      [
+        365.181,
+        "Read document  ·  Contractors’ sign-out sheet"
+      ],
+      [
+        374.848,
+        "Read document  ·  Usher rota for the late showing"
+      ],
+      [
+        461.065,
+        "Exhibit 01 — Read document"
+      ],
+      [
+        474.572,
+        "Exhibit 03 — Swab blood"
+      ],
+      [
+        522.314,
+        "Exhibit 02 — Read document"
+      ],
+      [
+        715.622,
+        "Read document  ·  Box-office returns"
+      ],
+      [
+        800.455,
+        "Read document  ·  Store issue book · duty copy"
+      ],
+      [
+        927.564,
+        "Photograph detail  ·  Tape holding a spliced reel tin shut"
+      ],
+      [
+        1027.322,
+        "Inspect trace  ·  A clipped corner on a used ticket stub"
+      ],
+      [
+        1059.966,
+        "Read document  ·  Continuous attendance · Station 92"
+      ],
+      [
+        1088.316,
+        "Read document  ·  Store issue book · original"
+      ],
+      [
+        1220.868,
+        "Inspect photograph  ·  Inspection photographs · earlier visit"
+      ]
+    ],
+    "keys": {
+      "plan": 180,
+      "handle": 23,
+      "scan": 57,
+      "J": 23,
+      "E": 7,
+      "hunt": 4,
+      "1": 1
+    },
+    "button_attempts": {
+      "Take Case File": 1,
+      "Turn Over": 18,
+      "Open Laboratory": 1,
+      "Process Trace": 1,
+      "Compare": 1,
+      "06   Film store": 1,
+      "Case": 1,
+      "Question": 1,
+      "Location": 1,
+      "Comparison": 1,
+      "People": 3,
+      "○ Daniel Brooks — Courier": 1,
+      "○ George Foster — Security patrolman": 1,
+      "Open statements": 3,
+      "Compare with the Field Guide reference": 4,
+      "Test this trait in People": 1,
+      "George Foster": 2,
+      "Store issue book · duty copy": 2,
+      "Box-office returns": 1,
+      "02   /   Property recovery report": 1,
+      "Use in report": 1,
+      "Store issue book · original": 1,
+      "Final Report": 1,
+      "Next question   /   Object": 1,
+      "A heavy usher’s torch": 1,
+      "Next   /   Attach evidence": 1,
+      "+   Attach   /   02   /   Property recovery report": 2,
+      "+   Attach   /   Usher rota for the late showing": 1,
+      "+   Attach   /   Attendance list": 2,
+      "+   Attach   /   Shift assignments · evening show": 2,
+      "+   Attach   /   01   /   Medical examiner’s report": 2,
+      "+   Attach   /   Box-office returns": 1,
+      "+   Attach   /   Tape holding a spliced reel tin shut": 1,
+      "+   Attach   /   Continuous attendance · Station 92": 1,
+      "+   Attach   /   Store issue book · duty copy": 1,
+      "Next   /   Review report": 1,
+      "Submit Report and Leave": 1,
+      "Submit Report": 1
+    },
+    "closer": 31
+  },
+  {
+    "name": "post",
+    "code": "N314-AFU72-A",
+    "build": "7b6a54f3",
+    "step": 121,
+    "review": null,
+    "brief_seconds": 47.4,
+    "first_interaction_seconds": 139.8,
+    "first_scene_prompt_seconds": 139.8,
+    "submission_seconds": 1817.8,
+    "supported": 0,
+    "questions": 2,
+    "found": 11,
+    "available": 23,
+    "attached": 5,
+    "prompts": [
+      [
+        190.065,
+        "Exhibit 02 — Brush for prints"
+      ],
+      [
+        199.235,
+        "Exhibit 01 — Read document"
+      ],
+      [
+        251.743,
+        "Exhibit 02 — Brush for prints"
+      ],
+      [
+        547.594,
+        "Read document  ·  Attendance list"
+      ],
+      [
+        611.67,
+        "Inspect trace  ·  A clipped corner on the weighbill"
+      ],
+      [
+        746.173,
+        "Read document  ·  Fingerprint cards · folder 2"
+      ],
+      [
+        792.827,
+        "Read document  ·  Visitors’ book"
+      ],
+      [
+        872.662,
+        "Inspect photograph  ·  Scene photographs, 11 January 1999"
+      ],
+      [
+        1096.782,
+        "Read document  ·  Yard patrol log"
+      ],
+      [
+        1271.446,
+        "Read document  ·  Contractors’ sign-out sheet"
+      ],
+      [
+        1456.912,
+        "Exhibit 05 — Take cord with tweezers"
+      ],
+      [
+        1464.955,
+        "Exhibit 05 — Take cord with tweezers"
+      ],
+      [
+        1485.534,
+        "Exhibit 03 — Read document"
+      ]
+    ],
+    "keys": {
+      "plan": 121,
+      "handle": 16,
+      "hunt": 60,
+      "J": 28,
+      "E": 9,
+      "1": 2,
+      "scan": 3
+    },
+    "button_attempts": {
+      "Take Case File": 1,
+      "Open Laboratory": 3,
+      "Next check  (1)   ·   02   /   Key case · Sorting hall": 1,
+      "Field tools": 1,
+      "Laboratory": 2,
+      "Process Trace": 1,
+      "Case": 4,
+      "‹  Back to journal    [Backspace]": 1,
+      "People": 2,
+      "Map & field guide": 12,
+      "Turn Over": 3,
+      "Next check": 2,
+      "Alice Carter": 3,
+      "Compare": 1,
+      "Final Report": 4,
+      "Next question": 1,
+      "Cite pair": 1,
+      "Check current filing": 2,
+      "Compare with the Field": 1,
+      "Eleanor Blake": 1,
+      "Hannah Dawson": 3,
+      "George Foster": 1,
+      "William Mercer": 1,
+      "A cast-iron scale weight": 1,
+      "Accused": 1,
+      "Next   /   Attach evidence": 1,
+      "Scene photographs": 1,
+      "Attendance list": 1,
+      "Medical examiner": 3,
+      "Property recovery": 1,
+      "Yard patrol log": 1,
+      "Review report": 2,
+      "02    Evidence": 1,
+      "Evidence": 1,
+      "Use in report": 3,
+      "Review & leave": 1,
+      "Submit Report and Leave": 1,
+      "Submit Report": 1
+    },
+    "closer": 20
+  },
+  {
+    "name": "postB",
+    "code": "N324-AFVGJ-A",
+    "build": "7b6a54f3",
+    "step": 75,
+    "review": 78,
+    "brief_seconds": 43.2,
+    "first_interaction_seconds": 59.0,
+    "first_scene_prompt_seconds": 137.0,
+    "submission_seconds": 2686.1,
+    "supported": 2,
+    "questions": 2,
+    "found": 13,
+    "available": 20,
+    "attached": 12,
+    "prompts": [
+      [
+        105.942,
+        "Inspect photograph  ·  Inspection photographs · earlier visit"
+      ],
+      [
+        183.936,
+        "Exhibit 03 — Read document"
+      ],
+      [
+        210.81,
+        "Exhibit 04 — Photograph detail"
+      ],
+      [
+        258.76,
+        "Exhibit 01 — Read document"
+      ],
+      [
+        274.561,
+        "Exhibit 02 — Swab blood"
+      ],
+      [
+        1650.36,
+        "Take cord with tweezers  ·  A cord on a sealed mail bag"
+      ]
+    ],
+    "keys": {
+      "plan": 30,
+      "handle": 6,
+      "hunt": 12,
+      "J": 51,
+      "1": 2,
+      "scan": 63,
+      "E": 16,
+      "5": 1
+    },
+    "button_attempts": {
+      "Take Case File": 1,
+      "Turn Over": 7,
+      "Map & field guide": 6,
+      "Use in report": 11,
+      "Compare with the Field": 3,
+      "Use in profile filter": 2,
+      "Next check": 3,
+      "Process Trace": 1,
+      "Hints": 1,
+      "Location": 3,
+      "Field tools": 20,
+      "Field Guide": 19,
+      "People": 3,
+      "Matching": 2,
+      "Laboratory": 1,
+      "Final Report": 1,
+      "Henry Collins": 2,
+      "Next question": 1,
+      "A cast-iron scale weight": 1,
+      "02    Evidence": 1,
+      "Dispatch counterfoils": 1,
+      "+   Attach   /   Blood marker cards · folder 1": 1,
+      "+   Attach   /   Attendance list": 1,
+      "The hasp": 1,
+      "An altered entry": 1,
+      "Review & leave": 1,
+      "✓ Violet Copying Ink": 1,
+      "William Mercer": 1,
+      "Submit Report and Leave": 1,
+      "Submit Report": 1
+    },
+    "closer": 19
+  },
+  {
+    "name": "chapel",
+    "code": "N414-AFU76-A",
+    "build": "5afc43f8",
+    "step": 64,
+    "review": null,
+    "brief_seconds": 38.0,
+    "first_interaction_seconds": 103.8,
+    "first_scene_prompt_seconds": 390.0,
+    "submission_seconds": 1019.3,
+    "supported": 1,
+    "questions": 2,
+    "found": 8,
+    "available": 20,
+    "attached": 6,
+    "prompts": [
+      [
+        143.897,
+        "Read document  ·  Visitors’ book"
+      ],
+      [
+        253.602,
+        "Read document  ·  Attendance list"
+      ],
+      [
+        430.119,
+        "Exhibit 07 — Lift fibres with tape"
+      ],
+      [
+        479.769,
+        "Exhibit 05 — Brush for prints"
+      ],
+      [
+        508.323,
+        "Exhibit 05 — Brush for prints"
+      ],
+      [
+        530.162,
+        "Exhibit 05 — Brush for prints"
+      ],
+      [
+        625.629,
+        "Exhibit 01 — Read document"
+      ],
+      [
+        640.052,
+        "Exhibit 04 — Read document"
+      ],
+      [
+        740.587,
+        "Exhibit 03 — Swab blood"
+      ],
+      [
+        769.858,
+        "Exhibit 02 — Read document"
+      ]
+    ],
+    "keys": {
+      "plan": 73,
+      "handle": 17,
+      "hunt": 38,
+      "J": 12,
+      "scan": 3,
+      "1": 2,
+      "E": 1
+    },
+    "button_attempts": {
+      "Take Case File": 1,
+      "Turn Over": 9,
+      "Use in report": 6,
+      "People": 1,
+      "Compare records": 1,
+      "Field tools": 1,
+      "Open Laboratory": 2,
+      "Process Trace": 2,
+      "‹  Back to journal    [Backspace]": 1,
+      "Case": 3,
+      "Final Report": 2,
+      "Next question   /   Object": 2,
+      "Hints": 1,
+      "Map & field guide": 1,
+      "Facilities key register": 1,
+      "Victoria Lawson": 2,
+      "An organ tuning hammer": 1,
+      "Next   /   Attach evidence": 1,
+      "Accused   /   Choose an answer": 1,
+      "03    Review & leave": 1,
+      "Submit Report and Leave": 1,
+      "Submit Report": 1
+    },
+    "closer": 10
+  },
+  {
+    "name": "chapelB",
+    "code": "N424-AFUXQ-A",
+    "build": "5afc43f8",
+    "step": 77,
+    "review": null,
+    "brief_seconds": 31.3,
+    "first_interaction_seconds": 79.5,
+    "first_scene_prompt_seconds": 448.1,
+    "submission_seconds": 1277.1,
+    "supported": 1,
+    "questions": 2,
+    "found": 10,
+    "available": 25,
+    "attached": 6,
+    "prompts": [
+      [
+        113.692,
+        "Read document  ·  Attendance list"
+      ],
+      [
+        153.805,
+        "Read document  ·  Shift assignments · choir practice"
+      ],
+      [
+        450.878,
+        "Read document  ·  Parish council minutes"
+      ],
+      [
+        482.308,
+        "Exhibit 03 — Swab blood"
+      ],
+      [
+        613.805,
+        "Exhibit 06 — Lift fibres with tape"
+      ],
+      [
+        630.315,
+        "Exhibit 01 — Read document"
+      ],
+      [
+        684.964,
+        "Exhibit 02 — Read document"
+      ],
+      [
+        789.675,
+        "Read document  ·  Choir attendance book"
+      ],
+      [
+        956.511,
+        "Inspect photograph  ·  Inspection photographs · earlier visit"
+      ],
+      [
+        956.919,
+        "Read document  ·  Visitors’ book"
+      ],
+      [
+        1056.41,
+        "Photograph detail  ·  Tape on a repaired hymn board"
+      ]
+    ],
+    "keys": {
+      "plan": 111,
+      "handle": 18,
+      "hunt": 46,
+      "J": 14,
+      "E": 6,
+      "1": 2
+    },
+    "button_attempts": {
+      "Take Case File": 1,
+      "Turn Over": 8,
+      "Use in report": 6,
+      "Case": 4,
+      "Open Laboratory": 4,
+      "Process Trace": 3,
+      "Location": 2,
+      "Comparison": 2,
+      "Compare with the Field Guide reference": 1,
+      "Test this trait in People": 1,
+      "People": 2,
+      "✓ Diagonal Tape Cut": 1,
+      "All": 1,
+      "○ Edward Price — Solicitor’s clerk": 1,
+      "○ Samuel Bennett — Council auditor": 1,
+      "Next check  (1)   ·   03   /   Stain beside the chapel fitting": 1,
+      "Compare": 1,
+      "Final Report": 1,
+      "Edward Price": 1,
+      "Next question   /   Object": 1,
+      "An organ tuning hammer": 1,
+      "03    Review & leave": 1,
+      "Submit Report and Leave": 1,
+      "Submit Report": 1
+    },
+    "closer": 17
+  }
+]

@@ -1,0 +1,102 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Detaily: vloženo 411, přeskočeno (nevešlo se) 46
+DISPLAY (1600.0, 900.0) true 75.0
+TURN 0 shut 190
+SHOT depth-0-shut-on.jpg
+OCC depth-0-shut-on 105 103 195486 default true
+SHOT depth-0-shut-off.jpg
+OCC depth-0-shut-off 714 642 736234 default true
+TURN 0 open 101
+SHOT depth-0-open-on.jpg
+OCC depth-0-open-on 105 103 195486 default true
+SHOT depth-0-open-off.jpg
+OCC depth-0-open-off 714 642 736234 default true
+TURN 0 turn 75
+SHOT depth-0-turn-on.jpg
+OCC depth-0-turn-on 75 75 107744 default true
+SHOT depth-0-turn-off.jpg
+OCC depth-0-turn-off 415 381 437276 default true
+TURN 0 back 89
+SHOT depth-0-back-on.jpg
+OCC depth-0-back-on 105 103 195486 default true
+SHOT depth-0-back-off.jpg
+OCC depth-0-back-off 714 642 736234 default true
+SHOT specimen-chair.jpg
+SHOT specimen-chair_row.jpg
+SHOT specimen-office_chair.jpg
+SHOT specimen-desk.jpg
+SHOT specimen-table_dining.jpg
+SHOT specimen-table_low.jpg
+SHOT specimen-workbench.jpg
+SHOT specimen-sideboard.jpg
+SHOT specimen-filing_cabinet.jpg
+SHOT specimen-locker_bank.jpg
+SHOT specimen-sofa.jpg
+SHOT specimen-plant_dead.jpg
+SHOT specimen-radiator.jpg
+DISPLAY (1600.0, 900.0) true 75.0
+TURN 1 shut 274
+SHOT depth-1-shut-on.jpg
+OCC depth-1-shut-on 202 201 210594 default true
+SHOT depth-1-shut-off.jpg
+OCC depth-1-shut-off 603 565 478430 default true
+TURN 1 open 195
+SHOT depth-1-open-on.jpg
+OCC depth-1-open-on 202 201 210594 default true
+SHOT depth-1-open-off.jpg
+OCC depth-1-open-off 603 565 478430 default true
+TURN 1 turn 51
+SHOT depth-1-turn-on.jpg
+OCC depth-1-turn-on 51 51 77324 default true
+SHOT depth-1-turn-off.jpg
+OCC depth-1-turn-off 53 53 77666 default true
+TURN 1 back 180
+SHOT depth-1-back-on.jpg
+OCC depth-1-back-on 202 201 210594 default true
+SHOT depth-1-back-off.jpg
+OCC depth-1-back-off 603 565 478430 default true
+DISPLAY (1600.0, 900.0) true 75.0
+TURN 2 shut 151
+SHOT depth-2-shut-on.jpg
+OCC depth-2-shut-on 156 153 203326 default true
+SHOT depth-2-shut-off.jpg
+OCC depth-2-shut-off 550 502 416862 default true
+TURN 2 open 151
+SHOT depth-2-open-on.jpg
+OCC depth-2-open-on 156 153 203326 default true
+SHOT depth-2-open-off.jpg
+OCC depth-2-open-off 550 502 416862 default true
+TURN 2 turn 55
+SHOT depth-2-turn-on.jpg
+OCC depth-2-turn-on 55 55 62380 default true
+SHOT depth-2-turn-off.jpg
+OCC depth-2-turn-off 64 64 62682 default true
+TURN 2 back 138
+SHOT depth-2-back-on.jpg
+OCC depth-2-back-on 156 153 203326 default true
+SHOT depth-2-back-off.jpg
+OCC depth-2-back-off 550 502 416862 default true
+DISPLAY (1600.0, 900.0) true 75.0
+TURN 3 shut 246
+SHOT depth-3-shut-on.jpg
+OCC depth-3-shut-on 160 159 199800 default true
+SHOT depth-3-shut-off.jpg
+OCC depth-3-shut-off 629 539 510682 default true
+TURN 3 open 146
+SHOT depth-3-open-on.jpg
+OCC depth-3-open-on 161 160 199802 default true
+SHOT depth-3-open-off.jpg
+OCC depth-3-open-off 629 539 510682 default true
+TURN 3 turn 79
+SHOT depth-3-turn-on.jpg
+OCC depth-3-turn-on 80 80 86362 default true
+SHOT depth-3-turn-off.jpg
+OCC depth-3-turn-off 209 200 186494 default true
+TURN 3 back 157
+SHOT depth-3-back-on.jpg
+OCC depth-3-back-on 160 159 199800 default true
+SHOT depth-3-back-off.jpg
+OCC depth-3-back-off 629 539 510682 default true
+OCC END

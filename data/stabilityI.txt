@@ -1,0 +1,110 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+USAGE 0 viewports 3 vram 769160336 tex 601023488 draws 1136
+CYCLE 0 office streams 2 nodes 1197 resources 481.0
+Detaily: vloženo 411, přeskočeno (nevešlo se) 46
+RETURN 0
+USAGE 1 viewports 3 vram 1657593136 tex 1353865728 draws 1145
+CYCLE 1 office streams 2 nodes 1203 resources 651.0
+RETURN 1
+USAGE 2 viewports 3 vram 1700423600 tex 1395959296 draws 1145
+CYCLE 2 office streams 2 nodes 1203 resources 661.0
+RETURN 2
+USAGE 3 viewports 3 vram 1717630368 tex 1412741632 draws 1145
+CYCLE 3 office streams 2 nodes 1203 resources 665.0
+RETURN 3
+USAGE 4 viewports 3 vram 1718690176 tex 1412741632 draws 1145
+CYCLE 4 office streams 2 nodes 1203 resources 666.0
+Detaily: vloženo 411, přeskočeno (nevešlo se) 46
+RETURN 4
+USAGE 5 viewports 3 vram 1718690176 tex 1412741632 draws 1145
+CYCLE 5 office streams 2 nodes 1203 resources 667.0
+RETURN 5
+USAGE 6 viewports 3 vram 1718746368 tex 1412741632 draws 1145
+CYCLE 6 office streams 2 nodes 1203 resources 667.0
+RETURN 6
+USAGE 7 viewports 3 vram 1718760736 tex 1412741632 draws 1145
+CYCLE 7 office streams 2 nodes 1203 resources 667.0
+RETURN 7
+USAGE 8 viewports 3 vram 1718853392 tex 1412741632 draws 1145
+CYCLE 8 office streams 2 nodes 1203 resources 667.0
+Detaily: vloženo 411, přeskočeno (nevešlo se) 46
+RETURN 8
+USAGE 9 viewports 3 vram 1718853392 tex 1412741632 draws 1145
+CYCLE 9 office streams 2 nodes 1203 resources 667.0
+RETURN 9
+USAGE 10 viewports 3 vram 1718905232 tex 1412741632 draws 1145
+CYCLE 10 office streams 2 nodes 1203 resources 667.0
+RETURN 10
+USAGE 11 viewports 3 vram 1718942080 tex 1412741632 draws 1145
+CYCLE 11 office streams 2 nodes 1203 resources 667.0
+RETURN 11
+USAGE 12 viewports 3 vram 1718942080 tex 1412741632 draws 1145
+CYCLE 12 office streams 2 nodes 1203 resources 667.0
+Detaily: vloženo 411, přeskočeno (nevešlo se) 46
+RETURN 12
+USAGE 13 viewports 3 vram 1718942080 tex 1412741632 draws 1145
+CYCLE 13 office streams 2 nodes 1203 resources 668.0
+RETURN 13
+USAGE 14 viewports 3 vram 1718993920 tex 1412741632 draws 1145
+CYCLE 14 office streams 2 nodes 1203 resources 668.0
+RETURN 14
+USAGE 15 viewports 3 vram 1719023552 tex 1412741632 draws 1145
+CYCLE 15 office streams 2 nodes 1203 resources 668.0
+RETURN 15
+USAGE 16 viewports 3 vram 1719023552 tex 1412741632 draws 1145
+CYCLE 16 office streams 2 nodes 1203 resources 668.0
+Detaily: vloženo 411, přeskočeno (nevešlo se) 46
+RETURN 16
+USAGE 17 viewports 3 vram 1719023552 tex 1412741632 draws 1145
+CYCLE 17 office streams 2 nodes 1203 resources 668.0
+RETURN 17
+USAGE 18 viewports 3 vram 1719023552 tex 1412741632 draws 1145
+CYCLE 18 office streams 2 nodes 1203 resources 668.0
+RETURN 18
+USAGE 19 viewports 3 vram 1719049872 tex 1412741632 draws 1145
+CYCLE 19 office streams 2 nodes 1203 resources 668.0
+RETURN 19
+USAGE 20 viewports 3 vram 1719049872 tex 1412741632 draws 1145
+CYCLE 20 office streams 2 nodes 1203 resources 668.0
+Detaily: vloženo 411, přeskočeno (nevešlo se) 46
+RETURN 20
+USAGE 21 viewports 3 vram 1719049872 tex 1412741632 draws 1145
+CYCLE 21 office streams 2 nodes 1203 resources 668.0
+RETURN 21
+USAGE 22 viewports 3 vram 1719049872 tex 1412741632 draws 1145
+CYCLE 22 office streams 2 nodes 1203 resources 668.0
+RETURN 22
+USAGE 23 viewports 3 vram 1719055136 tex 1412741632 draws 1145
+CYCLE 23 office streams 2 nodes 1203 resources 668.0
+RETURN 23
+USAGE 24 viewports 3 vram 1719055136 tex 1412741632 draws 1145
+CYCLE 24 office streams 2 nodes 1203 resources 668.0
+Detaily: vloženo 411, přeskočeno (nevešlo se) 46
+RETURN 24
+USAGE 25 viewports 3 vram 1720496928 tex 1412741632 draws 1145
+CYCLE 25 office streams 2 nodes 1203 resources 668.0
+RETURN 25
+USAGE 26 viewports 3 vram 1720496928 tex 1412741632 draws 1145
+CYCLE 26 office streams 2 nodes 1203 resources 668.0
+RETURN 26
+USAGE 27 viewports 3 vram 1720533776 tex 1412741632 draws 1145
+CYCLE 27 office streams 2 nodes 1203 resources 668.0
+RETURN 27
+USAGE 28 viewports 3 vram 1720533776 tex 1412741632 draws 1145
+CYCLE 28 office streams 2 nodes 1203 resources 668.0
+Detaily: vloženo 411, přeskočeno (nevešlo se) 46
+RETURN 28
+USAGE 29 viewports 3 vram 1720533776 tex 1412741632 draws 1145
+CYCLE 29 office streams 2 nodes 1203 resources 668.0
+RETURN 29
+USAGE 30 viewports 3 vram 1720533776 tex 1412741632 draws 1145
+CYCLE 30 office streams 2 nodes 1203 resources 668.0
+RETURN 30
+USAGE 31 viewports 3 vram 1720560096 tex 1412741632 draws 1145
+CYCLE 31 office streams 2 nodes 1203 resources 668.0
+RETURN 31
+USAGE 32 viewports 3 vram 1720560096 tex 1412741632 draws 1145
+CYCLE 32 office streams 2 nodes 1203 resources 668.0
+LIFECYCLE PASS [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]

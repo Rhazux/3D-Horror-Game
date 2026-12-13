@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Detaily: vloženo 411, přeskočeno (nevešlo se) 46
+READY 8665 (1920.0, 1080.0) scale 1.0 preset 2
+DISPLAY (1920.0, 1080.0) 1.0 2
+trait_C Lift fibres with tape -> Exhibit 03 — Lift fibres with tape
+PICTURES 1
+USED trait_C 1
+unit16_sample Swab blood -> Exhibit 04 — Swab blood
+USED unit16_sample 1
+unit16_print Brush for prints -> Exhibit 05 — Brush for prints
+USED unit16_print 1
+unit16_B Take cord with tweezers -> Exhibit 06 — Take cord with tweezers
+USED unit16_B 1
+RECORDED 3468
+KIT { "6": true, "2": true, "3": true, "5": true }

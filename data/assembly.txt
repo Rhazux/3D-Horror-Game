@@ -1,0 +1,1255 @@
+CODE N114-AFUXB-A clock dated X
+CODE N114-AFU7S-A chain receipt O
+CODE N114-AFVF9-A blood unverified X
+CODE N124-AFUXC-A witness relay X
+CODE N124-AFU7T-A copy unverified X
+CODE N124-AFVGA-A blood receipt X
+CODE N134-AFUXD-A copy receipt X
+CODE N134-AFU7U-A blood relay X
+CODE N134-AFVGB-A chain receipt A
+CODE N144-AFUXE-A copy dated X
+CODE N144-AFU7V-A copy dated O
+CODE N144-AFVGC-A chain relay A
+CODE N214-AFUXF-A blood unverified X
+CODE N214-AFU7W-A chain receipt X
+CODE N214-AFVGD-A chain relay X
+CODE N224-AFUXG-A clock receipt O
+CODE N224-AFU7X-A clock receipt X
+CODE N224-AFVGE-A copy relay X
+CODE N234-AFUXH-A copy unverified O
+CODE N234-AFU7Y-A chain unverified O
+CODE N234-AFVGF-A copy unverified O
+CODE N244-AFUXJ-A blood dated X
+CODE N244-AFU7Z-A blood relay X
+CODE N244-AFVGG-A witness dated A
+CODE N314-AFUXK-A chain unverified X
+CODE N314-AFU72-A chain receipt O
+CODE N314-AFVGH-A chain receipt X
+CODE N324-AFUXL-A witness unverified O
+CODE N324-AFU73-A clock unverified X
+CODE N324-AFVGJ-A blood receipt X
+CODE N334-AFUXM-A chain receipt O
+CODE N334-AFU74-A blood relay T
+CODE N334-AFVGK-A clock receipt O
+CODE N344-AFUXN-A chain dated A
+CODE N344-AFU75-A copy receipt A
+CODE N344-AFVGL-A witness dated O
+CODE N414-AFUXP-A clock relay X
+CODE N414-AFU76-A blood unverified X
+CODE N414-AFVGM-A clock unverified O
+CODE N424-AFUXQ-A witness relay O
+CODE N424-AFU77-A blood unverified O
+CODE N424-AFVGN-A copy dated X
+CODE N434-AFUXR-A witness dated O
+CODE N434-AFU78-A witness dated X
+CODE N434-AFVGP-A chain dated X
+CODE N444-AFUXS-A clock receipt O
+CODE N444-AFU79-A witness unverified O
+CODE N444-AFVGQ-A clock receipt A
+VALIDATED 48 distinct layout keys 48
+PLACE N114-AFUXB-A ohledani (4.095, 0.4405, 2.081053) table_low
+PLACE N114-AFUXB-A predmet (4.01, 0.7505, -5.0052) desk
+PLACE N114-AFUXB-A alibi0 (19.69111, 0.9105, 11.9) sideboard
+PLACE N114-AFUXB-A alibi1 (13.595, 0.4405, -1.115468) table_low
+PLACE N114-AFUXB-A zaznam_mista (12.58546, 0.7605, 3.22) table_dining
+PLACE N114-AFUXB-A zaznam_recepce (7.095, 0.4405, -16.91815) table_low
+PLACE N114-AFUXB-A vypadky (14.49, 0.7505, 3.582495) desk
+PLACE N114-AFUXB-A serizeni (14.49, 0.7505, 3.282495) desk
+PLACE N114-AFUXB-A trait_F (7.99, 0.7505, -2.406) desk
+PLACE N114-AFUXB-A trait_B (2.2758, 0.9105, -6.6) sideboard
+PLACE N114-AFUXB-A trait_E (20.595, 0.4405, 13.16189) table_low
+PLACE N114-AFUXB-A scene_photos (12.19546, 0.7605, 3.25) table_dining
+PLACE N114-AFUXB-A evidence_log (19.22, 0.7605, 6.2756) table_dining
+PLACE N114-AFUXB-A ambient_C (10.5032, 0.9105, 4.4) sideboard
+PLACE N114-AFUXB-A neuplna (4.99, 0.7505, -13.59154) desk
+PLACE N114-AFUXB-A soupis (4.99, 0.7505, -13.89154) desk
+PLACE N114-AFUXB-A absent (6.88, 0.8015, -7.61) gurney
+PLACE N114-AFUXB-A unit16_sample (2.967011, 0.0, -3.065054) 
+PLACE N114-AFUXB-A unit16_print (4.074, 0.7505, -3.8052) 
+PLACE N114-AFUXB-A unit16_C (4.074, 0.7505, -4.4052) 
+SITE N114-AFUXB-A X 1 doors 6/6 [&"doors", &"count"] OK
+PLACE N124-AFUXC-A ohledani (4.095, 0.4405, -0.471999) table_low
+PLACE N124-AFUXC-A predmet (3.72, 0.7605, -4.9374) table_dining
+PLACE N124-AFUXC-A alibi0 (20.595, 0.4405, 12.57603) table_low
+PLACE N124-AFUXC-A alibi1 (19.23759, 0.9105, 11.9) sideboard
+PLACE N124-AFUXC-A alibi2 (7.095, 0.4405, -18.19906) table_low
+PLACE N124-AFUXC-A svedek (13.595, 0.4405, -1.531173) table_low
+PLACE N124-AFUXC-A pohled (12.387, 0.9105, 3.6) sideboard
+PLACE N124-AFUXC-A alibi_svedek (3.75, 0.7605, -4.5474) table_dining
+PLACE N124-AFUXC-A desk_log (14.49, 0.7505, 3.594585) desk
+PLACE N124-AFUXC-A trait_F (4.1, 0.7605, -4.4974) table_dining
+PLACE N124-AFUXC-A trait_D (7.99, 0.7505, -9.639601) desk
+PLACE N124-AFUXC-A trait_E (12.0383, 0.9105, -11.6) sideboard
+PLACE N124-AFUXC-A scene_photos (7.9, 0.9105, -2.811) sideboard
+PLACE N124-AFUXC-A evidence_log (19.6, 0.9105, 6.4272) sideboard
+PLACE N124-AFUXC-A ambient_C (14.49, 0.7505, 3.294585) desk
+PLACE N124-AFUXC-A neuplna (7.99, 0.7505, 1.929467) desk
+PLACE N124-AFUXC-A soupis (6.88, 0.8015, -7.61) gurney
+PLACE N124-AFUXC-A absent (4.865, 0.748, -3.7332) nightstand
+PLACE N124-AFUXC-A returns (14.49, 0.7505, 2.994586) desk
+PLACE N124-AFUXC-A duty_copy (4.99, 0.7505, -6.321248) desk
+PLACE N124-AFUXC-A unit16_sample (-1.739839, 0.0, 1.325846) 
+PLACE N124-AFUXC-A unit16_print (4.044, 0.7605, -4.1374) 
+PLACE N124-AFUXC-A unit16_B (-1.710424, 0.0, -4.630692) 
+PLACE N124-AFUXC-A unit16_C (-0.533752, 0.0, 2.479462) 
+SITE N124-AFUXC-A X 1 doors 8/8 [&"doors", &"count"] OK
+PLACE N134-AFUXD-A ohledani (2.136245, 0.9105, -6.6) sideboard
+PLACE N134-AFUXD-A predmet (4.01, 0.7505, 0.5972) desk
+PLACE N134-AFUXD-A hovor_obeti (4.9, 0.9105, -18.9604) sideboard
+PLACE N134-AFUXD-A alibi0 (7.99, 0.7505, 1.980586) desk
+PLACE N134-AFUXD-A alibi1 (7.095, 0.4405, -18.93877) table_low
+PLACE N134-AFUXD-A alibi2 (15.91913, 0.7605, 17.22) table_dining
+PLACE N134-AFUXD-A alibi3 (7.99, 0.7505, 1.680586) desk
+PLACE N134-AFUXD-A alibi4 (15.52913, 0.7605, 17.25) table_dining
+PLACE N134-AFUXD-A vydejka (15.47913, 0.7605, 17.6) table_dining
+PLACE N134-AFUXD-A kopie (4.01, 0.7505, 0.8972) desk
+PLACE N134-AFUXD-A kody (19.595, 0.4405, 6.584005) table_low
+PLACE N134-AFUXD-A trait_C (19.595, 0.4405, 4.574635) table_low
+PLACE N134-AFUXD-A trait_A (20.595, 0.4405, 12.724) table_low
+PLACE N134-AFUXD-A trait_F (7.99, 0.7505, 1.380586) desk
+PLACE N134-AFUXD-A scene_photos (7.99, 0.7505, 1.080586) desk
+PLACE N134-AFUXD-A evidence_log (14.49, 0.7505, 3.60622) desk
+PLACE N134-AFUXD-A ambient_D (22.98874, 0.9105, -0.6) sideboard
+PLACE N134-AFUXD-A neuplna (6.88, 0.8015, -7.61) gurney
+PLACE N134-AFUXD-A soupis (7.095, 0.4405, -4.894565) table_low
+PLACE N134-AFUXD-A absent (4.99, 0.7505, -5.197681) desk
+PLACE N134-AFUXD-A returns (14.49, 0.7505, 3.30622) desk
+PLACE N134-AFUXD-A unit16_sample (-1.676861, 0.0, -0.619536) 
+PLACE N134-AFUXD-A unit16_print (4.074, 0.7505, 1.7972) 
+PLACE N134-AFUXD-A unit16_B (-0.845826, 0.0, -3.877182) 
+PLACE N134-AFUXD-A unit16_C (4.074, 0.7505, 1.4972) 
+SITE N134-AFUXD-A X 1 doors 7/7 [&"doors", &"count"] OK
+PLACE N144-AFUXE-A ohledani (3.72, 0.7605, 1.276) table_dining
+PLACE N144-AFUXE-A predmet (3.75, 0.7605, 1.666) table_dining
+PLACE N144-AFUXE-A hovor_obeti (7.99, 0.7505, 2.306152) desk
+PLACE N144-AFUXE-A skupina0 (20.595, 0.4405, 12.7583) table_low
+PLACE N144-AFUXE-A skupina1 (14.49, 0.7505, 3.9114) desk
+PLACE N144-AFUXE-A rozpis (4.99, 0.7505, -18.91) desk
+PLACE N144-AFUXE-A alibi0 (19.25973, 0.9105, 11.9) sideboard
+PLACE N144-AFUXE-A alibi1 (20.595, 0.4405, 14.01719) table_low
+PLACE N144-AFUXE-A alibi2 (4.99, 0.7505, -19.21) desk
+PLACE N144-AFUXE-A alibi3 (15.85202, 0.7605, 17.22) table_dining
+PLACE N144-AFUXE-A vydejka (14.49, 0.7505, 3.6114) desk
+PLACE N144-AFUXE-A kopie (4.99, 0.7505, -19.51) desk
+PLACE N144-AFUXE-A kody (7.99, 0.7505, 2.006152) desk
+PLACE N144-AFUXE-A trait_D (12.06424, 0.9105, -11.6) sideboard
+PLACE N144-AFUXE-A trait_E (7.99, 0.7505, 1.706152) desk
+PLACE N144-AFUXE-A trait_A (7.99, 0.7505, 1.406152) desk
+PLACE N144-AFUXE-A scene_photos (7.99, 0.7505, 1.106152) desk
+PLACE N144-AFUXE-A evidence_log (14.49, 0.7505, 3.3114) desk
+PLACE N144-AFUXE-A ambient_C (20.34, 0.9665, 1.2852) instrument_trolley
+PLACE N144-AFUXE-A neuplna (6.88, 0.8015, -7.61) gurney
+PLACE N144-AFUXE-A soupis (4.99, 0.7505, -19.81) desk
+PLACE N144-AFUXE-A unit16_sample (-1.937546, 0.0, -6.122355) 
+PLACE N144-AFUXE-A unit16_print (4.044, 0.7605, 2.076) 
+PLACE N144-AFUXE-A unit16_B (-0.729625, 0.0, -4.008474) 
+PLACE N144-AFUXE-A unit16_C (4.164, 0.7605, 1.716) 
+SITE N144-AFUXE-A X 1 doors 6/6 [&"doors", &"count"] OK
+PLACE N214-AFUXF-A ohledani (25.15, 0.9105, 6.1666) sideboard
+PLACE N214-AFUXF-A predmet (27.08055, 0.7605, 7.47) table_dining
+PLACE N214-AFUXF-A alibi0 (-2.17, 0.873, 9.505) desk
+PLACE N214-AFUXF-A krev_utocnika (30.71709, 0.0, 6.148592) 
+PLACE N214-AFUXF-A karty_krev1 (23.97, 0.7605, 21.96725) table_dining
+PLACE N214-AFUXF-A karty_krev2 (16.9, 0.9105, 14.6161) sideboard
+PLACE N214-AFUXF-A alibi_krev (16.9, 0.9105, 18.6766) sideboard
+PLACE N214-AFUXF-A trait_D (18.47035, 0.9105, 16.9) sideboard
+PLACE N214-AFUXF-A trait_F (22.4462, 0.4405, 8.655) table_low
+PLACE N214-AFUXF-A trait_C (26.594, 0.9105, 0.4) sideboard
+PLACE N214-AFUXF-A scene_photos (23.246, 0.4405, 16.095) table_low
+PLACE N214-AFUXF-A evidence_log (30.64315, 0.9005, 8.58) kitchen_counter
+PLACE N214-AFUXF-A ambient_B (25.09, 0.9665, 10.3933) instrument_trolley
+PLACE N214-AFUXF-A neuplna (30.94315, 0.9005, 8.58) kitchen_counter
+PLACE N214-AFUXF-A soupis (8.74, 0.7505, 10.5171) desk
+PLACE N214-AFUXF-A absent (24.345, 0.4405, 14.49281) table_low
+PLACE N214-AFUXF-A duty_copy (10.32985, 0.748, 8.615) nightstand
+PLACE N214-AFUXF-A unit16_print (26.64055, 0.7605, 7.914) 
+PLACE N214-AFUXF-A unit16_B (29.64102, 0.0, 3.970738) 
+SITE N214-AFUXF-A X 1 doors 6/6 [&"doors", &"count"] OK
+PLACE N224-AFUXG-A ohledani (8.650001, 0.9105, 14.5895) sideboard
+PLACE N224-AFUXG-A predmet (13.67355, 0.7505, 8.74) desk
+PLACE N224-AFUXG-A alibi0 (6.995, 0.873, -2.17) sideboard
+PLACE N224-AFUXG-A alibi1 (1.6169, 0.9055, 24.27) workbench
+PLACE N224-AFUXG-A alibi2 (0.48, 0.9055, 22.1867) workbench
+PLACE N224-AFUXG-A zaznam_mista (22.1536, 0.4405, 8.655) table_low
+PLACE N224-AFUXG-A zaznam_recepce (2.1264, 0.748, 8.615) nightstand
+PLACE N224-AFUXG-A vypadky (8.650001, 0.9105, 2.43595) sideboard
+PLACE N224-AFUXG-A serizeni (16.01, 0.7505, 1.46015) desk
+PLACE N224-AFUXG-A trait_A (18.39065, 0.9105, 16.1) sideboard
+PLACE N224-AFUXG-A trait_B (1.65097, 0.9105, 16.9) sideboard
+PLACE N224-AFUXG-A trait_D (26.4429, 0.7505, 0.49) desk
+PLACE N224-AFUXG-A scene_photos (16.905, 0.4405, 10.6336) table_low
+PLACE N224-AFUXG-A evidence_log (9.03, 0.7605, 6.62645) table_dining
+PLACE N224-AFUXG-A ambient_F (32.67, 0.9005, 9.947) kitchen_counter
+PLACE N224-AFUXG-A neuplna (25.08, 0.9005, 14.936) kitchen_counter
+PLACE N224-AFUXG-A soupis (7.85, 0.9105, 10.1472) sideboard
+PLACE N224-AFUXG-A absent (0.4, 0.9105, 14.21045) sideboard
+PLACE N224-AFUXG-A returns (14.17045, 0.9105, 0.4) sideboard
+PLACE N224-AFUXG-A unit16_sample (13.93658, 0.0, 15.14397) 
+PLACE N224-AFUXG-A unit16_print (14.57355, 0.7505, 8.804) 
+PLACE N224-AFUXG-A unit16_B (12.45397, 0.0, 12.38232) 
+PLACE N224-AFUXG-A unit16_C (14.27355, 0.7505, 8.804) 
+SITE N224-AFUXG-A O 3 doors 6/6 [&"doors", &"count"] OK
+PLACE N234-AFUXH-A ohledani (24.35, 0.9105, 6.26625) sideboard
+PLACE N234-AFUXH-A predmet (16.9, 0.9105, 2.23645) sideboard
+PLACE N234-AFUXH-A hovor_obeti (-2.17, 0.873, 9.505) sideboard
+PLACE N234-AFUXH-A alibi0 (10.22035, 0.9105, 0.4) sideboard
+PLACE N234-AFUXH-A alibi1 (8.655, 0.4405, 2.224) table_low
+PLACE N234-AFUXH-A alibi2 (8.650001, 0.9105, 10.53965) sideboard
+PLACE N234-AFUXH-A alibi3 (21.95015, 0.7505, 8.74) desk
+PLACE N234-AFUXH-A alibi4 (16.1, 0.9105, 2.3095) sideboard
+PLACE N234-AFUXH-A vydejka (14.17045, 0.9105, 0.4) sideboard
+PLACE N234-AFUXH-A kopie (26.66725, 0.9105, 7.85) sideboard
+PLACE N234-AFUXH-A kody (22.8262, 0.9105, 16.1) sideboard
+PLACE N234-AFUXH-A trait_C (24.345, 0.4405, 13.7174) table_low
+PLACE N234-AFUXH-A trait_B (18.14365, 0.4405, 0.405) table_low
+PLACE N234-AFUXH-A trait_D (16.905, 0.4405, 4.485) table_low
+PLACE N234-AFUXH-A scene_photos (16.135, 0.748, 10.03725) nightstand
+PLACE N234-AFUXH-A evidence_log (27.6629, 0.7505, 16.01) desk
+PLACE N234-AFUXH-A ambient_F (10.6261, 0.9105, 7.85) sideboard
+PLACE N234-AFUXH-A neuplna (16.99, 0.7505, 10.90355) desk
+PLACE N234-AFUXH-A soupis (13.74005, 0.7505, 8.74) desk
+PLACE N234-AFUXH-A absent (14.04005, 0.7505, 8.74) desk
+PLACE N234-AFUXH-A duty_copy (10.2168, 0.748, 8.615) nightstand
+PLACE N234-AFUXH-A unit16_sample (17.82226, 0.0, 3.76836) 
+PLACE N234-AFUXH-A unit16_print (22.9628, 0.7605, 7.914) 
+PLACE N234-AFUXH-A unit16_C (22.9488, 0.7605, 7.5) 
+SITE N234-AFUXH-A O 1 doors 7/7 [&"doors", &"count"] OK
+PLACE N244-AFUXJ-A ohledani (25.53, 0.7605, 6.806) table_dining
+PLACE N244-AFUXJ-A predmet (30.97645, 0.9105, 7.85) sideboard
+PLACE N244-AFUXJ-A hovor_obeti (23.4694, 0.7505, 16.01) desk
+PLACE N244-AFUXJ-A alibi0 (16.095, 0.4405, 1.9695) table_low
+PLACE N244-AFUXJ-A alibi1 (11.0166, 0.7505, 16.01) desk
+PLACE N244-AFUXJ-A alibi2 (-2.17, 0.873, 9.505) desk
+PLACE N244-AFUXJ-A alibi3 (10.61935, 0.9105, 8.650001) sideboard
+PLACE N244-AFUXJ-A alibi4 (14.216, 0.9055, 7.77) workbench
+PLACE N244-AFUXJ-A krev_utocnika (28.71, 0.0, 1.74075) 
+PLACE N244-AFUXJ-A karty_krev1 (23.97, 0.7605, 18.33635) table_dining
+PLACE N244-AFUXJ-A karty_krev2 (26.4603, 0.9005, 8.58) kitchen_counter
+PLACE N244-AFUXJ-A alibi_krev (18.2632, 0.7605, 17.28) table_dining
+PLACE N244-AFUXJ-A trait_D (9.825638, 0.9105, 0.4) sideboard
+PLACE N244-AFUXJ-A trait_C (22.63325, 0.9105, 0.4) sideboard
+PLACE N244-AFUXJ-A trait_F (24.26, 0.7505, 1.6264) desk
+PLACE N244-AFUXJ-A scene_photos (17.8205, 0.7505, 8.74) desk
+PLACE N244-AFUXJ-A evidence_log (26.7603, 0.9005, 8.58) kitchen_counter
+PLACE N244-AFUXJ-A ambient_B (1.94955, 0.4405, 8.655) table_low
+PLACE N244-AFUXJ-A neuplna (24.345, 0.4405, 10.2195) table_low
+PLACE N244-AFUXJ-A soupis (14.746, 0.748, 16.135) nightstand
+PLACE N244-AFUXJ-A unit16_print (25.5, 0.7605, 6.48) 
+PLACE N244-AFUXJ-A unit16_B (25.77182, 0.0, 2.741773) 
+PLACE N244-AFUXJ-A unit16_C (25.214, 0.7605, 6.366) 
+SITE N244-AFUXJ-A X 1 doors 6/6 [&"doors", &"count"] OK
+PLACE N314-AFUXK-A ohledani (16.9, 0.9105, 18.5835) sideboard
+PLACE N314-AFUXK-A predmet (18.93695, 0.7605, 23.97) table_dining
+PLACE N314-AFUXK-A alibi0 (18.81045, 0.4405, 16.095) table_low
+PLACE N314-AFUXK-A alibi1 (6.18645, 0.9105, 0.4) sideboard
+PLACE N314-AFUXK-A pouzdro (23.97, 0.7605, 18.5026) table_dining
+PLACE N314-AFUXK-A vydejka_klic (24.27, 0.9055, 15.056) workbench
+PLACE N314-AFUXK-A vraceni (22.0271, 0.7605, 0.78) table_dining
+PLACE N314-AFUXK-A kontrola_tabule (23.97, 0.7605, 1.444) table_dining
+PLACE N314-AFUXK-A predani (16.9, 0.9105, 2.07685) sideboard
+PLACE N314-AFUXK-A karty_otisk1 (6.0202, 0.9105, 8.650001) sideboard
+PLACE N314-AFUXK-A karty_otisk2 (24.35, 0.9105, 5.834) sideboard
+PLACE N314-AFUXK-A trait_E (22.77965, 0.9105, 7.85) sideboard
+PLACE N314-AFUXK-A trait_D (0.4, 0.9105, 2.2963) sideboard
+PLACE N314-AFUXK-A trait_B (13.9834, 0.4405, 8.655) table_low
+PLACE N314-AFUXK-A scene_photos (7.85, 0.9105, 14.616) sideboard
+PLACE N314-AFUXK-A evidence_log (18.1036, 0.7605, 0.78) table_dining
+PLACE N314-AFUXK-A ambient_C (16.99, 0.7505, 15.31362) desk
+PLACE N314-AFUXK-A neuplna (0.4, 0.9105, 14.5363) sideboard
+PLACE N314-AFUXK-A soupis (2.1101, 0.9105, 16.1) sideboard
+PLACE N314-AFUXK-A absent (1.255, 0.873, 26.92) desk
+PLACE N314-AFUXK-A duty_copy (0.49, 0.7505, 10.63015) desk
+PLACE N314-AFUXK-A unit16_sample (20.23336, 0.0, 20.05333) 
+PLACE N314-AFUXK-A unit16_B (19.76906, 0.0, 21.01967) 
+PLACE N314-AFUXK-A unit16_C (18.49695, 0.7605, 24.286) 
+SITE N314-AFUXK-A X 1 doors 6/6 [&"doors", &"count"] OK
+PLACE N324-AFUXL-A ohledani (0.4, 0.9105, 14.2171) sideboard
+PLACE N324-AFUXL-A predmet (2.243, 0.9105, 8.650001) sideboard
+PLACE N324-AFUXL-A alibi0 (14.65685, 0.4405, 16.095) table_low
+PLACE N324-AFUXL-A alibi1 (22.58005, 0.9105, 16.9) sideboard
+PLACE N324-AFUXL-A alibi2 (10.5462, 0.9105, 16.9) sideboard
+PLACE N324-AFUXL-A svedek (8.655, 0.4405, 10.79985) table_low
+PLACE N324-AFUXL-A pohled (18.12355, 0.7605, 17.28) table_dining
+PLACE N324-AFUXL-A alibi_svedek (9.03, 0.7605, 2.68965) table_dining
+PLACE N324-AFUXL-A desk_log (16.135, 0.748, 22.68955) nightstand
+PLACE N324-AFUXL-A trait_A (6.36695, 0.4405, 16.095) table_low
+PLACE N324-AFUXL-A trait_D (2.36945, 0.9105, 16.1) sideboard
+PLACE N324-AFUXL-A trait_F (16.1, 0.9105, 14.2303) sideboard
+PLACE N324-AFUXL-A scene_photos (8.74, 0.7505, 23.1635) desk
+PLACE N324-AFUXL-A evidence_log (19.25995, 0.7505, 16.01) desk
+PLACE N324-AFUXL-A ambient_C (23.1594, 0.9005, 16.17) kitchen_counter
+PLACE N324-AFUXL-A neuplna (9.505, 0.873, 35.17) desk
+PLACE N324-AFUXL-A soupis (8.74, 0.7505, 19.33975) desk
+PLACE N324-AFUXL-A absent (9.590609, 0.9105, 8.650001) sideboard
+PLACE N324-AFUXL-A duty_copy (10.60305, 0.748, 24.385) nightstand
+PLACE N324-AFUXL-A unit16_sample (4.24567, 0.0, 12.41665) 
+PLACE N324-AFUXL-A unit16_print (4.81, 0.9105, 16.036) 
+PLACE N324-AFUXL-A unit16_B (4.464134, 0.0, 11.91417) 
+PLACE N324-AFUXL-A unit16_C (2.851125, 0.0, 9.718982) 
+SITE N324-AFUXL-A O 1 doors 8/8 [&"doors", &"count"] OK
+PLACE N334-AFUXM-A ohledani (6.69675, 0.7505, 16.01) desk
+PLACE N334-AFUXM-A predmet (7.76, 0.7505, 9.80325) desk
+PLACE N334-AFUXM-A hovor_obeti (14.41745, 0.4405, 16.095) table_low
+PLACE N334-AFUXM-A alibi0 (1.71665, 0.9055, 24.27) workbench
+PLACE N334-AFUXM-A alibi1 (7.85, 0.9105, 18.56345) sideboard
+PLACE N334-AFUXM-A alibi2 (22.87375, 0.7605, 23.97) table_dining
+PLACE N334-AFUXM-A alibi3 (8.655, 0.4405, 11.01265) table_low
+PLACE N334-AFUXM-A pouzdro (6.39675, 0.7505, 16.01) desk
+PLACE N334-AFUXM-A vydejka_klic (6.02695, 0.9105, 24.35) sideboard
+PLACE N334-AFUXM-A vraceni (18.6433, 0.9665, 8.59) instrument_trolley
+PLACE N334-AFUXM-A kontrola_tabule (14.5629, 0.9105, 7.85) sideboard
+PLACE N334-AFUXM-A predani (15.72, 0.7605, 1.66345) table_dining
+PLACE N334-AFUXM-A karty_otisk1 (8.615, 0.748, 22.8098) nightstand
+PLACE N334-AFUXM-A karty_otisk2 (9.505, 0.873, 35.17) nightstand
+PLACE N334-AFUXM-A trait_E (8.650001, 0.9105, 1.93055) sideboard
+PLACE N334-AFUXM-A trait_B (22.48375, 0.7605, 24.0) table_dining
+PLACE N334-AFUXM-A trait_F (10.534, 0.7605, 7.47) table_dining
+PLACE N334-AFUXM-A scene_photos (16.01, 0.7505, 9.756701) desk
+PLACE N334-AFUXM-A evidence_log (24.41, 0.9665, 10.36005) instrument_trolley
+PLACE N334-AFUXM-A ambient_C (6.04015, 0.9105, 16.9) sideboard
+PLACE N334-AFUXM-A neuplna (21.8504, 0.7505, 8.74) desk
+PLACE N334-AFUXM-A soupis (9.696851, 0.7505, 16.99) desk
+PLACE N334-AFUXM-A absent (8.650001, 0.9105, 14.656) sideboard
+PLACE N334-AFUXM-A returns (8.650001, 0.9105, 6.18655) sideboard
+PLACE N334-AFUXM-A unit16_sample (1.513181, 0.0, 10.00076) 
+PLACE N334-AFUXM-A unit16_B (1.42158, 0.0, 13.70891) 
+PLACE N334-AFUXM-A unit16_C (5.49675, 0.7505, 15.946) 
+SITE N334-AFUXM-A O 1 doors 6/6 [&"doors", &"count"] OK
+PLACE N344-AFUXN-A ohledani (16.9, 0.9105, 2.38275) sideboard
+PLACE N344-AFUXN-A predmet (24.26, 0.7505, 22.01) desk
+PLACE N344-AFUXN-A hovor_obeti (1.255, 0.873, 26.92) desk
+PLACE N344-AFUXN-A krev_obeti (22.473, 0.0, 18.80175) 
+PLACE N344-AFUXN-A skupina0 (16.9, 0.9105, 14.4565) sideboard
+PLACE N344-AFUXN-A skupina1 (1.74685, 0.7505, 8.74) desk
+PLACE N344-AFUXN-A rozpis (22.42045, 0.9105, 16.9) sideboard
+PLACE N344-AFUXN-A alibi0 (16.9, 0.9105, 10.28695) sideboard
+PLACE N344-AFUXN-A alibi1 (18.3973, 0.9105, 24.35) sideboard
+PLACE N344-AFUXN-A alibi2 (0.405, 0.4405, 2.6363) table_low
+PLACE N344-AFUXN-A alibi3 (7.885, 0.748, 14.25335) nightstand
+PLACE N344-AFUXN-A alibi4 (7.76, 0.7505, 1.3072) desk
+PLACE N344-AFUXN-A pouzdro (17.28, 0.7605, 19.0633) table_dining
+PLACE N344-AFUXN-A vydejka_klic (24.345, 0.4405, 10.01335) table_low
+PLACE N344-AFUXN-A vraceni (14.12395, 0.9665, 7.91) instrument_trolley
+PLACE N344-AFUXN-A predani (17.28, 0.7605, 6.37375) table_dining
+PLACE N344-AFUXN-A pozorovani (14.45645, 0.9665, 0.34) instrument_trolley
+PLACE N344-AFUXN-A karty_otisk1 (0.4, 0.9105, 14.56955) sideboard
+PLACE N344-AFUXN-A karty_otisk2 (8.74, 0.7505, 6.970768) desk
+PLACE N344-AFUXN-A trait_D (5.49005, 0.7505, 0.49) desk
+PLACE N344-AFUXN-A trait_E (17.25, 0.7605, 5.98375) table_dining
+PLACE N344-AFUXN-A trait_A (10.094, 0.9105, 8.650001) sideboard
+PLACE N344-AFUXN-A scene_photos (6.746, 0.4405, 7.845) table_low
+PLACE N344-AFUXN-A evidence_log (16.9, 0.7605, 5.93375) table_dining
+PLACE N344-AFUXN-A ambient_C (23.97, 0.7605, 1.50385) table_dining
+PLACE N344-AFUXN-A neuplna (2.26295, 0.9105, 0.4) sideboard
+PLACE N344-AFUXN-A soupis (7.85, 0.9105, 10.30015) sideboard
+PLACE N344-AFUXN-A unit16_sample (23.26196, 0.0, 3.038949) 
+PLACE N344-AFUXN-A unit16_print (16.956, 0.7605, 5.57375) 
+PLACE N344-AFUXN-A unit16_B (18.52764, 0.0, 5.497641) 
+SITE N344-AFUXN-A A 2 doors 8/8 [&"doors", &"count"] OK
+PLACE N414-AFUXP-A ohledani (24.35, 0.9105, 22.64655) sideboard
+PLACE N414-AFUXP-A predmet (17.28, 0.7605, 23.306) table_dining
+PLACE N414-AFUXP-A alibi0 (17.25, 0.7605, 22.916) table_dining
+PLACE N414-AFUXP-A alibi1 (9.505, 0.873, 35.17) sideboard
+PLACE N414-AFUXP-A alibi2 (16.9, 0.7605, 22.866) table_dining
+PLACE N414-AFUXP-A alibi3 (7.85, 0.9105, 22.866) sideboard
+PLACE N414-AFUXP-A zaznam_mista (6.5666, 0.7605, 15.72) table_dining
+PLACE N414-AFUXP-A zaznam_recepce (14.1239, 0.9105, 16.9) sideboard
+PLACE N414-AFUXP-A vypadky (16.095, 0.4405, 5.71345) table_low
+PLACE N414-AFUXP-A serizeni (14.996, 0.4405, 7.845) table_low
+PLACE N414-AFUXP-A trait_B (17.02, 0.7605, 22.506) table_dining
+PLACE N414-AFUXP-A trait_C (10.15385, 0.9105, 0.4) sideboard
+PLACE N414-AFUXP-A trait_D (16.1, 0.9105, 1.9105) sideboard
+PLACE N414-AFUXP-A scene_photos (0.49, 0.7505, 23.36965) desk
+PLACE N414-AFUXP-A evidence_log (16.095, 0.4405, 2.818338) table_low
+PLACE N414-AFUXP-A ambient_A (18.5768, 0.9665, 8.59) instrument_trolley
+PLACE N414-AFUXP-A neuplna (11.48393, 0.9105, 16.9) sideboard
+PLACE N414-AFUXP-A soupis (14.56458, 0.7605, 23.97) table_dining
+PLACE N414-AFUXP-A absent (0.405, 0.4405, 19.1097) table_low
+PLACE N414-AFUXP-A returns (6.1766, 0.7605, 15.75) table_dining
+PLACE N414-AFUXP-A duty_copy (14.17458, 0.7605, 24.0) table_dining
+PLACE N414-AFUXP-A unit16_sample (18.07363, 0.0, 21.76824) 
+PLACE N414-AFUXP-A unit16_print (20.195, 0.7605, 20.591) 
+PLACE N414-AFUXP-A unit16_C (20.225, 0.7605, 20.981) 
+SITE N414-AFUXP-A X 2 doors 8/8 [&"doors", &"count"] OK
+PLACE N424-AFUXQ-A ohledani (8.655, 0.4405, 14.65685) table_low
+PLACE N424-AFUXQ-A predmet (13.06, 0.9105, 16.1) sideboard
+PLACE N424-AFUXQ-A alibi0 (7.47, 0.7605, 14.0963) table_dining
+PLACE N424-AFUXQ-A alibi1 (7.5, 0.7605, 14.4863) table_dining
+PLACE N424-AFUXQ-A alibi2 (23.32975, 0.7505, 24.26) desk
+PLACE N424-AFUXQ-A alibi3 (7.85, 0.7605, 14.5363) table_dining
+PLACE N424-AFUXQ-A svedek (24.26, 0.7505, 22.00335) desk
+PLACE N424-AFUXQ-A pohled (7.76, 0.7505, 21.95015) desk
+PLACE N424-AFUXQ-A alibi_svedek (8.655, 0.4405, 6.4135) table_low
+PLACE N424-AFUXQ-A desk_log (10.36365, 0.748, 24.385) nightstand
+PLACE N424-AFUXQ-A trait_A (7.76, 0.7505, 22.25015) desk
+PLACE N424-AFUXQ-A trait_C (7.76, 0.7505, 22.55015) desk
+PLACE N424-AFUXQ-A trait_E (6.597, 0.7505, 24.26) desk
+PLACE N424-AFUXQ-A scene_photos (16.01, 0.7505, 22.01665) desk
+PLACE N424-AFUXQ-A evidence_log (16.095, 0.4405, 5.67355) table_low
+PLACE N424-AFUXQ-A ambient_D (24.42, 0.9005, 9.814) kitchen_counter
+PLACE N424-AFUXQ-A neuplna (16.01, 0.7505, 22.31665) desk
+PLACE N424-AFUXQ-A soupis (9.703501, 0.7505, 16.99) desk
+PLACE N424-AFUXQ-A absent (9.505, 0.873, 35.17) sideboard
+PLACE N424-AFUXQ-A returns (0.4, 0.9105, 14.5097) sideboard
+PLACE N424-AFUXQ-A duty_copy (14.0871, 0.748, 16.865) nightstand
+PLACE N424-AFUXQ-A unit16_sample (11.69344, 0.0, 10.76996) 
+PLACE N424-AFUXQ-A unit16_print (10.56037, 0.7605, 16.036) 
+PLACE N424-AFUXQ-A unit16_B (12.48141, 0.0, 12.36713) 
+PLACE N424-AFUXQ-A unit16_C (10.67437, 0.7605, 15.75) 
+SITE N424-AFUXQ-A O 3 doors 6/6 [&"doors", &"count"] OK
+PLACE N434-AFUXR-A ohledani (8.74, 0.7505, 15.8558) desk
+PLACE N434-AFUXR-A predmet (8.74, 0.7505, 15.5558) desk
+PLACE N434-AFUXR-A hovor_obeti (22.8262, 0.9105, 7.85) sideboard
+PLACE N434-AFUXR-A alibi0 (-2.17, 0.873, 1.255) nightstand
+PLACE N434-AFUXR-A alibi1 (8.615, 0.748, 6.13025) nightstand
+PLACE N434-AFUXR-A alibi2 (16.9, 0.9105, 14.5097) sideboard
+PLACE N434-AFUXR-A alibi3 (17.6606, 0.9105, 8.650001) sideboard
+PLACE N434-AFUXR-A alibi4 (0.78, 0.7605, 14.79) table_dining
+PLACE N434-AFUXR-A alibi5 (18.5759, 0.4405, 0.405) table_low
+PLACE N434-AFUXR-A svedek (10.64295, 0.748, 7.885) nightstand
+PLACE N434-AFUXR-A pohled (0.75, 0.7605, 14.4) table_dining
+PLACE N434-AFUXR-A alibi_svedek (14.6437, 0.7605, 23.97) table_dining
+PLACE N434-AFUXR-A desk_log (14.38325, 0.9105, 0.4) sideboard
+PLACE N434-AFUXR-A trait_A (1.9504, 0.9105, 8.650001) sideboard
+PLACE N434-AFUXR-A trait_C (23.49617, 0.9105, 8.650001) sideboard
+PLACE N434-AFUXR-A trait_E (22.67304, 0.9105, 0.4) sideboard
+PLACE N434-AFUXR-A scene_photos (24.345, 0.4405, 4.15001) table_low
+PLACE N434-AFUXR-A evidence_log (9.03, 0.7605, 23.306) table_dining
+PLACE N434-AFUXR-A ambient_D (3.95405, 0.9105, 0.4) sideboard
+PLACE N434-AFUXR-A neuplna (12.55217, 0.7605, 7.47) table_dining
+PLACE N434-AFUXR-A soupis (12.16217, 0.7605, 7.5) table_dining
+PLACE N434-AFUXR-A absent (24.345, 0.4405, 1.729475) table_low
+PLACE N434-AFUXR-A unit16_sample (11.92096, 0.0, 13.06624) 
+PLACE N434-AFUXR-A unit16_print (8.804, 0.7505, 14.6558) 
+PLACE N434-AFUXR-A unit16_B (12.92332, 0.0, 12.10617) 
+PLACE N434-AFUXR-A unit16_C (8.804, 0.7505, 14.9558) 
+SITE N434-AFUXR-A O 3 doors 6/6 [&"doors", &"count"] OK
+PLACE N444-AFUXS-A ohledani (14.1962, 0.4405, 8.655) table_low
+PLACE N444-AFUXS-A predmet (11.03925, 0.4405, 16.095) table_low
+PLACE N444-AFUXS-A skupina0 (23.46275, 0.7505, 24.26) desk
+PLACE N444-AFUXS-A skupina1 (8.655, 0.4405, 2.41685) table_low
+PLACE N444-AFUXS-A rozpis (9.505, 0.873, 35.17) desk
+PLACE N444-AFUXS-A alibi0 (23.16275, 0.7505, 24.26) desk
+PLACE N444-AFUXS-A alibi1 (5.84065, 0.9105, 8.650001) sideboard
+PLACE N444-AFUXS-A alibi2 (7.845, 0.4405, 22.0073) table_low
+PLACE N444-AFUXS-A alibi3 (7.85, 0.9105, 14.616) sideboard
+PLACE N444-AFUXS-A alibi4 (1.254, 0.7505, 8.74) desk
+PLACE N444-AFUXS-A zaznam_mista (6.39935, 0.9105, 24.35) sideboard
+PLACE N444-AFUXS-A zaznam_recepce (0.49, 0.7505, 23.54969) desk
+PLACE N444-AFUXS-A vypadky (14.87645, 0.9055, 0.48) workbench
+PLACE N444-AFUXS-A serizeni (13.9367, 0.9055, 7.77) workbench
+PLACE N444-AFUXS-A trait_C (1.554, 0.7505, 8.74) desk
+PLACE N444-AFUXS-A trait_A (13.06, 0.9105, 16.1) sideboard
+PLACE N444-AFUXS-A trait_B (15.5918, 0.7605, 15.72) table_dining
+PLACE N444-AFUXS-A scene_photos (1.854, 0.7505, 8.74) desk
+PLACE N444-AFUXS-A evidence_log (10.094, 0.9105, 0.4) sideboard
+PLACE N444-AFUXS-A ambient_E (24.41, 0.9665, 14.2104) instrument_trolley
+PLACE N444-AFUXS-A neuplna (23.20947, 0.9105, 8.650001) sideboard
+PLACE N444-AFUXS-A soupis (8.74, 0.7505, 22.8635) desk
+PLACE N444-AFUXS-A returns (0.78, 0.7605, 11.11255) table_dining
+PLACE N444-AFUXS-A unit16_sample (10.52538, 0.0, 14.0062) 
+PLACE N444-AFUXS-A unit16_print (14.7918, 0.7605, 15.916) 
+PLACE N444-AFUXS-A unit16_C (15.1518, 0.7605, 16.036) 
+SITE N444-AFUXS-A O 3 doors 7/7 [&"doors", &"count"] OK
+PLACE N114-AFU7S-A ohledani (13.6, 0.9105, -6.927) sideboard
+PLACE N114-AFU7S-A predmet (11.53443, 0.9105, -11.6) sideboard
+PLACE N114-AFU7S-A alibi0 (7.99, 0.7505, 2.164976) desk
+PLACE N114-AFU7S-A alibi1 (6.88, 0.8015, -7.61) gurney
+PLACE N114-AFU7S-A pouzdro (7.99, 0.7505, -9.01351) desk
+PLACE N114-AFU7S-A vydejka_klic (20.595, 0.4405, 13.0327) table_low
+PLACE N114-AFU7S-A vraceni (19.595, 0.4405, 4.6259) table_low
+PLACE N114-AFU7S-A kontrola_tabule (19.6, 0.9105, 6.681) sideboard
+PLACE N114-AFU7S-A predani (26.176, 0.9665, 8.16) instrument_trolley
+PLACE N114-AFU7S-A karty_otisk1 (4.99, 0.7505, -5.333897) desk
+PLACE N114-AFU7S-A karty_otisk2 (22.09509, 0.9105, -0.6) sideboard
+PLACE N114-AFU7S-A trait_A (19.61241, 0.9105, 11.9) sideboard
+PLACE N114-AFU7S-A trait_D (14.49, 0.7505, 3.8844) desk
+PLACE N114-AFU7S-A trait_C (15.50577, 0.7605, 17.22) table_dining
+PLACE N114-AFU7S-A scene_photos (12.3576, 0.9105, 3.6) sideboard
+PLACE N114-AFU7S-A evidence_log (14.49, 0.7505, 3.5844) desk
+PLACE N114-AFU7S-A ambient_E (0.024809, 0.7605, 13.22) table_dining
+PLACE N114-AFU7S-A neuplna (7.99, 0.7505, 1.864976) desk
+PLACE N114-AFU7S-A soupis (4.99, 0.7505, -5.633897) desk
+PLACE N114-AFU7S-A absent (4.99, 0.7505, -5.933897) desk
+PLACE N114-AFU7S-A returns (14.49, 0.7505, 3.2844) desk
+PLACE N114-AFU7S-A unit16_sample (9.895608, 0.0, -6.792063) 
+PLACE N114-AFU7S-A unit16_B (8.538011, 0.0, -7.908571) 
+PLACE N114-AFU7S-A unit16_C (8.054, 0.7505, -9.613509) 
+SITE N114-AFU7S-A O 1 doors 6/6 [&"doors", &"count"] OK
+PLACE N124-AFU7T-A ohledani (4.095, 0.4405, -4.433893) table_low
+PLACE N124-AFU7T-A predmet (1.478651, 0.9105, -6.6) sideboard
+PLACE N124-AFU7T-A alibi0 (13.595, 0.4405, -1.015575) table_low
+PLACE N124-AFU7T-A alibi1 (4.1, 0.9105, 1.676) sideboard
+PLACE N124-AFU7T-A alibi2 (4.99, 0.7505, -13.8331) desk
+PLACE N124-AFU7T-A vydejka (18.9274, 0.4405, 11.905) table_low
+PLACE N124-AFU7T-A kopie (12.46487, 0.7605, 3.22) table_dining
+PLACE N124-AFU7T-A kody (4.99, 0.7505, -14.1331) desk
+PLACE N124-AFU7T-A trait_D (14.49, 0.7505, 6.074819) desk
+PLACE N124-AFU7T-A trait_F (12.07487, 0.7605, 3.25) table_dining
+PLACE N124-AFU7T-A trait_A (13.595, 0.4405, -7.374889) table_low
+PLACE N124-AFU7T-A scene_photos (12.02487, 0.7605, 3.6) table_dining
+PLACE N124-AFU7T-A evidence_log (14.78, 0.7605, 4.07) table_dining
+PLACE N124-AFU7T-A ambient_B (1.552927, 0.9105, 4.4) sideboard
+PLACE N124-AFU7T-A neuplna (4.99, 0.7505, -14.4331) desk
+PLACE N124-AFU7T-A soupis (6.88, 0.8015, -7.61) gurney
+PLACE N124-AFU7T-A absent (4.99, 0.7505, -14.7331) desk
+PLACE N124-AFU7T-A duty_copy (4.99, 0.7505, -15.0331) desk
+PLACE N124-AFU7T-A unit16_sample (-1.075074, 0.0, -3.85333) 
+PLACE N124-AFU7T-A unit16_print (-2.12898, 0.0, 2.859792) 
+PLACE N124-AFU7T-A unit16_B (-2.179748, 0.0, -4.148831) 
+PLACE N124-AFU7T-A unit16_C (0.861345, 0.0, -5.964293) 
+SITE N124-AFU7T-A X 1 doors 7/7 [&"doors", &"count"] OK
+PLACE N134-AFU7U-A ohledani (4.095, 0.4405, 0.848383) table_low
+PLACE N134-AFU7U-A predmet (4.095, 0.4405, -4.115752) table_low
+PLACE N134-AFU7U-A hovor_obeti (7.99, 0.7505, 2.080897) desk
+PLACE N134-AFU7U-A alibi0 (19.64535, 0.9105, 11.9) sideboard
+PLACE N134-AFU7U-A alibi1 (7.99, 0.7505, 1.780897) desk
+PLACE N134-AFU7U-A krev_utocnika (-0.4875, 0.0, 0.689) 
+PLACE N134-AFU7U-A karty_krev1 (7.99, 0.7505, 1.480897) desk
+PLACE N134-AFU7U-A karty_krev2 (19.595, 0.4405, 5.255816) table_low
+PLACE N134-AFU7U-A alibi_krev (19.595, 0.4405, 6.416672) table_low
+PLACE N134-AFU7U-A trait_C (20.595, 0.4405, 14.02745) table_low
+PLACE N134-AFU7U-A trait_D (12.776, 0.4405, 3.595) table_low
+PLACE N134-AFU7U-A trait_A (12.0775, 0.9105, -11.6) sideboard
+PLACE N134-AFU7U-A scene_photos (4.99, 0.7505, -14.00235) desk
+PLACE N134-AFU7U-A evidence_log (22.3296, 0.9665, -0.66) instrument_trolley
+PLACE N134-AFU7U-A ambient_E (14.49, 0.7505, 3.782051) desk
+PLACE N134-AFU7U-A neuplna (4.99, 0.7505, -14.30235) desk
+PLACE N134-AFU7U-A soupis (6.88, 0.8015, -7.61) gurney
+PLACE N134-AFU7U-A absent (4.99, 0.7505, -14.60235) desk
+PLACE N134-AFU7U-A returns (14.49, 0.7505, 3.482051) desk
+PLACE N134-AFU7U-A duty_copy (4.99, 0.7505, -14.90235) desk
+PLACE N134-AFU7U-A unit16_print (-0.157902, 0.0, 0.164913) 
+PLACE N134-AFU7U-A unit16_B (3.31549, 0.0, -3.501341) 
+PLACE N134-AFU7U-A unit16_C (3.276598, 0.0, -2.942865) 
+SITE N134-AFU7U-A X 1 doors 6/6 [&"doors", &"count"] OK
+PLACE N144-AFU7V-A ohledani (11.07669, 0.9105, -11.6) sideboard
+PLACE N144-AFU7V-A predmet (12.39364, 0.9105, -11.6) sideboard
+PLACE N144-AFU7V-A hovor_obeti (4.99, 0.7505, -14.539) desk
+PLACE N144-AFU7V-A skupina0 (2.03636, 0.9105, -6.6) sideboard
+PLACE N144-AFU7V-A skupina1 (4.1, 0.9105, -3.9076) sideboard
+PLACE N144-AFU7V-A rozpis (13.23712, 0.7605, 3.22) table_dining
+PLACE N144-AFU7V-A alibi0 (20.595, 0.4405, 12.59495) table_low
+PLACE N144-AFU7V-A alibi1 (12.84712, 0.7605, 3.25) table_dining
+PLACE N144-AFU7V-A alibi2 (6.88, 0.8015, -7.61) gurney
+PLACE N144-AFU7V-A alibi3 (20.595, 0.4405, 13.91967) table_low
+PLACE N144-AFU7V-A vydejka (19.595, 0.4405, 5.414144) table_low
+PLACE N144-AFU7V-A kopie (12.79712, 0.7605, 3.6) table_dining
+PLACE N144-AFU7V-A kody (7.905, 0.4405, 1.7914) table_low
+PLACE N144-AFU7V-A trait_C (13.595, 0.4405, -7.297814) table_low
+PLACE N144-AFU7V-A trait_F (14.78, 0.7605, 3.7622) table_dining
+PLACE N144-AFU7V-A trait_E (12.43712, 0.7605, 3.48) table_dining
+PLACE N144-AFU7V-A scene_photos (4.99, 0.7505, -14.83899) desk
+PLACE N144-AFU7V-A evidence_log (22.2144, 0.9665, 8.16) instrument_trolley
+PLACE N144-AFU7V-A ambient_A (14.75, 0.7605, 3.3722) table_dining
+PLACE N144-AFU7V-A neuplna (22.30106, 0.9105, -0.6) sideboard
+PLACE N144-AFU7V-A soupis (4.99, 0.7505, -15.139) desk
+PLACE N144-AFU7V-A unit16_sample (12.66823, 0.0, -10.0732) 
+PLACE N144-AFU7V-A unit16_print (9.976073, 0.7605, -7.441243) 
+PLACE N144-AFU7V-A unit16_B (8.459128, 0.0, -7.174687) 
+SITE N144-AFU7V-A O 1 doors 6/6 [&"doors", &"count"] OK
+PLACE N214-AFU7W-A ohledani (32.6, 0.9105, 2.03685) sideboard
+PLACE N214-AFU7W-A predmet (25.53, 0.7605, 6.7927) table_dining
+PLACE N214-AFU7W-A alibi0 (8.650001, 0.9105, 5.94715) sideboard
+PLACE N214-AFU7W-A alibi1 (16.095, 0.4405, 5.99275) table_low
+PLACE N214-AFU7W-A pouzdro (31.116, 0.9105, 0.4) sideboard
+PLACE N214-AFU7W-A vydejka_klic (16.1, 0.9105, 1.94375) sideboard
+PLACE N214-AFU7W-A vraceni (23.97, 0.7605, 22.2) table_dining
+PLACE N214-AFU7W-A predani (27.12605, 0.9665, 8.59) instrument_trolley
+PLACE N214-AFU7W-A karty_otisk1 (18.7164, 0.9105, 16.9) sideboard
+PLACE N214-AFU7W-A karty_otisk2 (16.99, 0.7505, 23.23665) desk
+PLACE N214-AFU7W-A trait_F (16.905, 0.4405, 11.0193) table_low
+PLACE N214-AFU7W-A trait_B (24.345, 0.4405, 1.504) table_low
+PLACE N214-AFU7W-A trait_D (25.5, 0.7605, 6.4027) table_dining
+PLACE N214-AFU7W-A scene_photos (14.5332, 0.748, 16.135) nightstand
+PLACE N214-AFU7W-A evidence_log (27.224, 0.7505, 16.01) desk
+PLACE N214-AFU7W-A ambient_A (14.22023, 0.9105, 0.4) sideboard
+PLACE N214-AFU7W-A neuplna (32.66, 0.9665, 10.26695) instrument_trolley
+PLACE N214-AFU7W-A soupis (16.135, 0.748, 10.51605) nightstand
+PLACE N214-AFU7W-A absent (-2.17, 0.873, 9.505) sideboard
+PLACE N214-AFU7W-A returns (22.9336, 0.7605, 23.97) table_dining
+PLACE N214-AFU7W-A unit16_sample (29.37096, 0.0, 2.949318) 
+PLACE N214-AFU7W-A unit16_B (26.05441, 0.0, 3.243773) 
+PLACE N214-AFU7W-A unit16_C (25.334, 0.7605, 5.9927) 
+SITE N214-AFU7W-A X 1 doors 7/7 [&"doors", &"count"] OK
+PLACE N224-AFU7X-A ohledani (26.4999, 0.7605, 0.78) table_dining
+PLACE N224-AFU7X-A predmet (31.116, 0.9105, 0.4) sideboard
+PLACE N224-AFU7X-A alibi0 (24.35, 0.9105, 14.23695) sideboard
+PLACE N224-AFU7X-A alibi1 (0.4, 0.9105, 18.45715) sideboard
+PLACE N224-AFU7X-A alibi2 (16.9, 0.9105, 14.48975) sideboard
+PLACE N224-AFU7X-A zaznam_mista (16.9, 0.9105, 10.2138) sideboard
+PLACE N224-AFU7X-A zaznam_recepce (7.85, 0.9105, 10.3999) sideboard
+PLACE N224-AFU7X-A vypadky (8.74, 0.7505, 6.67015) desk
+PLACE N224-AFU7X-A serizeni (16.01, 0.7505, 5.7494) desk
+PLACE N224-AFU7X-A trait_F (25.53, 0.7605, 2.5367) table_dining
+PLACE N224-AFU7X-A trait_A (26.8899, 0.7605, 0.75) table_dining
+PLACE N224-AFU7X-A trait_D (7.845, 0.4405, 18.1503) table_low
+PLACE N224-AFU7X-A scene_photos (17.754, 0.7505, 8.74) desk
+PLACE N224-AFU7X-A evidence_log (15.72, 0.7605, 1.6568) table_dining
+PLACE N224-AFU7X-A ambient_C (7.845, 0.4405, 1.7168) table_low
+PLACE N224-AFU7X-A neuplna (6.995, 0.873, -2.17) sideboard
+PLACE N224-AFU7X-A soupis (0.365, 0.748, 14.5199) nightstand
+PLACE N224-AFU7X-A absent (7.845, 0.4405, 14.50511) table_low
+PLACE N224-AFU7X-A returns (10.68695, 0.7605, 7.47) table_dining
+PLACE N224-AFU7X-A unit16_sample (29.59535, 0.0, 2.935684) 
+PLACE N224-AFU7X-A unit16_print (27.2999, 0.7605, 0.584) 
+PLACE N224-AFU7X-A unit16_B (30.64677, 0.0, 6.499207) 
+PLACE N224-AFU7X-A unit16_C (26.9399, 0.7605, 0.464) 
+SITE N224-AFU7X-A X 1 doors 8/8 [&"doors", &"count"] OK
+PLACE N234-AFU7Y-A ohledani (14.597, 0.4405, 16.095) table_low
+PLACE N234-AFU7Y-A predmet (14.1771, 0.9105, 8.650001) sideboard
+PLACE N234-AFU7Y-A hovor_obeti (22.276, 0.7505, 8.74) desk
+PLACE N234-AFU7Y-A alibi0 (24.345, 0.4405, 13.9036) table_low
+PLACE N234-AFU7Y-A alibi1 (7.845, 0.4405, 21.994) table_low
+PLACE N234-AFU7Y-A alibi2 (7.85, 0.9105, 18.41715) sideboard
+PLACE N234-AFU7Y-A alibi3 (2.80255, 0.4405, 24.345) table_low
+PLACE N234-AFU7Y-A alibi4 (16.9, 0.9105, 10.134) sideboard
+PLACE N234-AFU7Y-A pouzdro (16.01, 0.7505, 13.7733) desk
+PLACE N234-AFU7Y-A vydejka_klic (5.58695, 0.9055, 24.27) workbench
+PLACE N234-AFU7Y-A vraceni (15.72, 0.7605, 5.7532) table_dining
+PLACE N234-AFU7Y-A kontrola_tabule (8.74, 0.7505, 6.8364) desk
+PLACE N234-AFU7Y-A predani (27.00045, 0.9005, 16.17) kitchen_counter
+PLACE N234-AFU7Y-A karty_otisk1 (16.1, 0.9105, 2.1632) sideboard
+PLACE N234-AFU7Y-A karty_otisk2 (6.995, 0.873, -2.17) sideboard
+PLACE N234-AFU7Y-A trait_C (7.845, 0.4405, 20.41071) table_low
+PLACE N234-AFU7Y-A trait_F (9.530601, 0.7505, 0.49) desk
+PLACE N234-AFU7Y-A trait_B (8.655, 0.4405, 14.7433) table_low
+PLACE N234-AFU7Y-A scene_photos (6.34305, 0.748, 16.135) nightstand
+PLACE N234-AFU7Y-A evidence_log (10.72685, 0.7605, 7.47) table_dining
+PLACE N234-AFU7Y-A ambient_A (32.66, 0.9665, 14.636) instrument_trolley
+PLACE N234-AFU7Y-A neuplna (25.09, 0.9665, 10.2869) instrument_trolley
+PLACE N234-AFU7Y-A soupis (6.276, 0.748, 8.615) nightstand
+PLACE N234-AFU7Y-A absent (2.2696, 0.9105, 8.650001) sideboard
+PLACE N234-AFU7Y-A duty_copy (7.76, 0.7505, 13.6935) desk
+PLACE N234-AFU7Y-A unit16_sample (11.40595, 0.0, 15.20858) 
+PLACE N234-AFU7Y-A unit16_C (15.946, 0.7505, 14.3733) 
+SITE N234-AFU7Y-A O 3 doors 6/6 [&"doors", &"count"] OK
+PLACE N244-AFU7Z-A ohledani (30.86995, 0.9105, 0.4) sideboard
+PLACE N244-AFU7Z-A predmet (32.51, 0.7505, 5.76935) desk
+PLACE N244-AFU7Z-A hovor_obeti (16.9, 0.9105, 14.19715) sideboard
+PLACE N244-AFU7Z-A alibi0 (14.01935, 0.7505, 8.74) desk
+PLACE N244-AFU7Z-A alibi1 (-2.17, 0.873, 9.505) nightstand
+PLACE N244-AFU7Z-A alibi2 (10.60305, 0.748, 16.135) nightstand
+PLACE N244-AFU7Z-A alibi3 (8.650001, 0.9105, 2.3495) sideboard
+PLACE N244-AFU7Z-A krev_utocnika (30.28575, 0.0, 2.1905) 
+PLACE N244-AFU7Z-A karty_krev1 (22.276, 0.7505, 8.74) desk
+PLACE N244-AFU7Z-A karty_krev2 (25.09, 0.9665, 10.33345) instrument_trolley
+PLACE N244-AFU7Z-A alibi_krev (32.51, 0.7505, 6.06935) desk
+PLACE N244-AFU7Z-A trait_C (26.004, 0.7505, 0.49) desk
+PLACE N244-AFU7Z-A trait_D (18.7696, 0.9105, 0.4) sideboard
+PLACE N244-AFU7Z-A trait_F (24.26, 0.7505, 22.09645) desk
+PLACE N244-AFU7Z-A scene_photos (16.1, 0.9105, 14.26355) sideboard
+PLACE N244-AFU7Z-A evidence_log (24.26, 0.7505, 22.39645) desk
+PLACE N244-AFU7Z-A ambient_A (7.85, 0.9105, 14.39655) sideboard
+PLACE N244-AFU7Z-A neuplna (23.23935, 0.4405, 16.095) table_low
+PLACE N244-AFU7Z-A soupis (16.1, 0.9105, 10.39325) sideboard
+PLACE N244-AFU7Z-A returns (16.9, 0.9105, 22.5203) sideboard
+PLACE N244-AFU7Z-A duty_copy (8.615, 0.748, 14.746) nightstand
+PLACE N244-AFU7Z-A unit16_print (32.446, 0.7505, 6.36935) 
+PLACE N244-AFU7Z-A unit16_B (27.40789, 0.0, 5.520709) 
+SITE N244-AFU7Z-A X 1 doors 7/7 [&"doors", &"count"] OK
+PLACE N314-AFU72-A ohledani (1.8631, 0.4405, 8.655) table_low
+PLACE N314-AFU72-A predmet (5.93385, 0.9105, 16.1) sideboard
+PLACE N314-AFU72-A alibi0 (9.505, 0.873, 35.17) sideboard
+PLACE N314-AFU72-A alibi1 (16.1, 0.9105, 18.65655) sideboard
+PLACE N314-AFU72-A pouzdro (0.405, 0.4405, 12.735) table_low
+PLACE N314-AFU72-A vydejka_klic (2.2164, 0.9105, 16.9) sideboard
+PLACE N314-AFU72-A vraceni (15.72, 0.7605, 5.5005) table_dining
+PLACE N314-AFU72-A predani (8.74, 0.7505, 6.94945) desk
+PLACE N314-AFU72-A karty_otisk1 (14.216, 0.7605, 0.78) table_dining
+PLACE N314-AFU72-A karty_otisk2 (8.74, 0.7505, 19.0139) desk
+PLACE N314-AFU72-A trait_D (8.74, 0.7505, 2.7134) desk
+PLACE N314-AFU72-A trait_B (18.37364, 0.9105, 16.9) sideboard
+PLACE N314-AFU72-A trait_F (6.673, 0.9055, 16.98) workbench
+PLACE N314-AFU72-A scene_photos (8.655, 0.4405, 14.57705) table_low
+PLACE N314-AFU72-A evidence_log (16.99, 0.7505, 10.7772) desk
+PLACE N314-AFU72-A ambient_C (14.8736, 0.7505, 7.76) desk
+PLACE N314-AFU72-A neuplna (16.01, 0.7505, 13.9462) desk
+PLACE N314-AFU72-A soupis (8.74, 0.7505, 18.7139) desk
+PLACE N314-AFU72-A absent (16.1, 0.9105, 22.44705) sideboard
+PLACE N314-AFU72-A returns (9.9068, 0.7605, 0.78) table_dining
+PLACE N314-AFU72-A unit16_sample (5.471161, 0.0, 13.11404) 
+PLACE N314-AFU72-A unit16_B (5.972951, 0.0, 11.41041) 
+PLACE N314-AFU72-A unit16_C (0.554, 0.7505, 10.2906) 
+SITE N314-AFU72-A O 1 doors 6/6 [&"doors", &"count"] OK
+PLACE N324-AFU73-A ohledani (18.77635, 0.9105, 24.35) sideboard
+PLACE N324-AFU73-A predmet (16.9, 0.9105, 18.73645) sideboard
+PLACE N324-AFU73-A alibi0 (5.7095, 0.7505, 0.49) desk
+PLACE N324-AFU73-A alibi1 (0.405, 0.4405, 2.49665) table_low
+PLACE N324-AFU73-A alibi2 (2.11665, 0.9105, 8.650001) sideboard
+PLACE N324-AFU73-A zaznam_mista (1.254, 0.7505, 0.49) desk
+PLACE N324-AFU73-A zaznam_recepce (0.405, 0.4405, 6.48) table_low
+PLACE N324-AFU73-A vypadky (22.43275, 0.7605, 0.78) table_dining
+PLACE N324-AFU73-A serizeni (22.82275, 0.7605, 0.75) table_dining
+PLACE N324-AFU73-A trait_F (10.74, 0.4405, 16.095) table_low
+PLACE N324-AFU73-A trait_D (2.70675, 0.7505, 7.76) desk
+PLACE N324-AFU73-A trait_A (23.29935, 0.9055, 8.73) workbench
+PLACE N324-AFU73-A scene_photos (7.845, 0.4405, 1.81655) table_low
+PLACE N324-AFU73-A evidence_log (14.4498, 0.9665, 0.34) instrument_trolley
+PLACE N324-AFU73-A ambient_B (6.878949, 0.9105, 16.9) sideboard
+PLACE N324-AFU73-A neuplna (14.636, 0.9665, 7.91) instrument_trolley
+PLACE N324-AFU73-A soupis (0.365, 0.748, 10.6363) nightstand
+PLACE N324-AFU73-A absent (1.255, 0.873, 26.92) nightstand
+PLACE N324-AFU73-A duty_copy (0.4, 0.9105, 14.1639) sideboard
+PLACE N324-AFU73-A unit16_sample (23.3567, 0.0, 23.0543) 
+PLACE N324-AFU73-A unit16_print (20.95466, 0.0, 21.15392) 
+PLACE N324-AFU73-A unit16_B (17.78743, 0.0, 19.42763) 
+PLACE N324-AFU73-A unit16_C (18.016, 0.0, 21.88838) 
+SITE N324-AFU73-A X 1 doors 6/6 [&"doors", &"count"] OK
+PLACE N334-AFU74-A ohledani (16.905, 0.4405, 10.56045) table_low
+PLACE N334-AFU74-A predmet (19.264, 0.7605, 23.97) table_dining
+PLACE N334-AFU74-A hovor_obeti (0.49, 0.7505, 6.98935) desk
+PLACE N334-AFU74-A krev_obeti (19.239, 0.0, 21.96975) 
+PLACE N334-AFU74-A alibi0 (7.85, 0.9105, 2.11665) sideboard
+PLACE N334-AFU74-A alibi1 (24.345, 0.4405, 9.980101) table_low
+PLACE N334-AFU74-A krev_utocnika (20.66625, 0.0, 18.45525) 
+PLACE N334-AFU74-A karty_krev1 (0.49, 0.7505, 6.68935) desk
+PLACE N334-AFU74-A karty_krev2 (14.21705, 0.9665, 7.91) instrument_trolley
+PLACE N334-AFU74-A alibi_krev (18.8893, 0.9105, 0.4) sideboard
+PLACE N334-AFU74-A trait_D (22.4404, 0.9105, 8.650001) sideboard
+PLACE N334-AFU74-A trait_F (0.4, 0.9105, 2.46255) sideboard
+PLACE N334-AFU74-A trait_E (10.26025, 0.9105, 8.650001) sideboard
+PLACE N334-AFU74-A scene_photos (6.01935, 0.4405, 0.405) table_low
+PLACE N334-AFU74-A evidence_log (22.81955, 0.9105, 7.85) sideboard
+PLACE N334-AFU74-A ambient_C (7.845, 0.4405, 18.004) table_low
+PLACE N334-AFU74-A neuplna (1.99395, 0.748, 16.135) nightstand
+PLACE N334-AFU74-A soupis (5.39695, 0.7505, 8.74) desk
+PLACE N334-AFU74-A absent (1.255, 0.873, 26.92) sideboard
+PLACE N334-AFU74-A returns (20.205, 0.7605, 5.575) table_dining
+PLACE N334-AFU74-A duty_copy (5.69695, 0.7505, 8.74) desk
+PLACE N334-AFU74-A unit16_sample (22.00352, 0.0, 13.34104) 
+PLACE N334-AFU74-A unit16_print (19.72421, 0.0, 11.8889) 
+PLACE N334-AFU74-A unit16_B (23.29564, 0.0, 14.17617) 
+PLACE N334-AFU74-A unit16_C (23.47589, 0.0, 11.82393) 
+SITE N334-AFU74-A T 3 doors 7/7 [&"doors", &"count"] OK
+PLACE N344-AFU75-A ohledani (15.72, 0.7605, 5.49385) table_dining
+PLACE N344-AFU75-A predmet (0.405, 0.4405, 14.6768) table_low
+PLACE N344-AFU75-A hovor_obeti (9.7833, 0.7505, 8.74) desk
+PLACE N344-AFU75-A krev_obeti (2.706, 0.0, 13.695) 
+PLACE N344-AFU75-A skupina0 (8.650001, 0.9105, 14.54295) sideboard
+PLACE N344-AFU75-A skupina1 (14.2569, 0.9105, 16.9) sideboard
+PLACE N344-AFU75-A rozpis (9.505, 0.873, 35.17) desk
+PLACE N344-AFU75-A alibi0 (14.20735, 0.748, 24.385) nightstand
+PLACE N344-AFU75-A alibi1 (7.845, 0.4405, 22.37305) table_low
+PLACE N344-AFU75-A alibi2 (14.656, 0.9105, 16.1) sideboard
+PLACE N344-AFU75-A vydejka (10.1871, 0.9105, 0.4) sideboard
+PLACE N344-AFU75-A kopie (10.474, 0.4405, 16.095) table_low
+PLACE N344-AFU75-A kody (10.3703, 0.748, 24.385) nightstand
+PLACE N344-AFU75-A trait_F (15.72, 0.7605, 1.61025) table_dining
+PLACE N344-AFU75-A trait_D (9.03, 0.7605, 2.53005) table_dining
+PLACE N344-AFU75-A trait_C (16.1, 0.9105, 14.3899) sideboard
+PLACE N344-AFU75-A scene_photos (10.07715, 0.748, 16.865) nightstand
+PLACE N344-AFU75-A evidence_log (13.9329, 0.7505, 0.49) desk
+PLACE N344-AFU75-A ambient_A (9.03, 0.7605, 6.7927) table_dining
+PLACE N344-AFU75-A neuplna (24.41, 0.9665, 14.636) instrument_trolley
+PLACE N344-AFU75-A soupis (16.1, 0.9105, 22.67315) sideboard
+PLACE N344-AFU75-A returns (14.86315, 0.7605, 7.47) table_dining
+PLACE N344-AFU75-A unit16_sample (11.51878, 0.0, 1.344173) 
+PLACE N344-AFU75-A unit16_print (16.036, 0.7605, 5.93385) 
+PLACE N344-AFU75-A unit16_B (10.84839, 0.0, 1.47256) 
+PLACE N344-AFU75-A unit16_C (15.75, 0.7605, 5.94785) 
+SITE N344-AFU75-A A 1 doors 11/11 [&"doors", &"count"] OK
+PLACE N414-AFU76-A ohledani (0.4, 0.9105, 10.134) sideboard
+PLACE N414-AFU76-A predmet (2.34275, 0.9105, 8.650001) sideboard
+PLACE N414-AFU76-A alibi0 (5.94715, 0.9105, 16.1) sideboard
+PLACE N414-AFU76-A krev_utocnika (5.98125, 0.0, 14.2725) 
+PLACE N414-AFU76-A karty_krev1 (18.4296, 0.4405, 0.405) table_low
+PLACE N414-AFU76-A karty_krev2 (8.650001, 0.9105, 18.41725) sideboard
+PLACE N414-AFU76-A alibi_krev (15.1795, 0.7505, 24.26) desk
+PLACE N414-AFU76-A trait_B (24.35, 0.9105, 6.21305) sideboard
+PLACE N414-AFU76-A trait_E (16.095, 0.4405, 14.16295) table_low
+PLACE N414-AFU76-A trait_D (24.345, 0.4405, 1.539128) table_low
+PLACE N414-AFU76-A scene_photos (18.48544, 0.7605, 7.47) table_dining
+PLACE N414-AFU76-A evidence_log (24.26, 0.7505, 18.06655) desk
+PLACE N414-AFU76-A ambient_A (3.262098, 0.9105, 0.4) sideboard
+PLACE N414-AFU76-A neuplna (10.8703, 0.7505, 7.76) desk
+PLACE N414-AFU76-A soupis (10.5703, 0.7505, 7.76) desk
+PLACE N414-AFU76-A absent (-2.17, 0.873, 1.255) nightstand
+PLACE N414-AFU76-A duty_copy (10.094, 0.9105, 0.4) sideboard
+PLACE N414-AFU76-A unit16_print (3.695, 0.7605, 12.341) 
+PLACE N414-AFU76-A unit16_B (5.336195, 0.0, 9.975273) 
+PLACE N414-AFU76-A unit16_C (3.725, 0.7605, 12.731) 
+SITE N414-AFU76-A X 1 doors 7/7 [&"doors", &"count"] OK
+PLACE N424-AFU77-A ohledani (10.91685, 0.7505, 16.01) desk
+PLACE N424-AFU77-A predmet (10.61685, 0.7505, 16.01) desk
+PLACE N424-AFU77-A alibi0 (0.78, 0.7605, 10.7202) table_dining
+PLACE N424-AFU77-A krev_utocnika (13.7775, 0.0, 14.34675) 
+PLACE N424-AFU77-A karty_krev1 (2.32955, 0.9105, 24.35) sideboard
+PLACE N424-AFU77-A karty_krev2 (5.7095, 0.7505, 16.99) desk
+PLACE N424-AFU77-A alibi_krev (14.8231, 0.4405, 7.845) table_low
+PLACE N424-AFU77-A trait_B (6.0095, 0.7505, 16.99) desk
+PLACE N424-AFU77-A trait_D (23.97, 0.7605, 21.95395) table_dining
+PLACE N424-AFU77-A trait_E (16.99, 0.7505, 23.4827) desk
+PLACE N424-AFU77-A scene_photos (6.58655, 0.7605, 15.72) table_dining
+PLACE N424-AFU77-A evidence_log (8.73, 0.9055, 5.89285) workbench
+PLACE N424-AFU77-A ambient_C (9.961239, 0.7605, 32.22) table_dining
+PLACE N424-AFU77-A neuplna (9.505, 0.873, 35.17) nightstand
+PLACE N424-AFU77-A soupis (10.845, 1.0905, 19.575) reception_counter
+PLACE N424-AFU77-A absent (6.3095, 0.7505, 16.99) desk
+PLACE N424-AFU77-A duty_copy (11.145, 1.0905, 19.575) reception_counter
+PLACE N424-AFU77-A unit16_print (10.01685, 0.7505, 15.946) 
+PLACE N424-AFU77-A unit16_B (12.49553, 0.0, 15.24186) 
+PLACE N424-AFU77-A unit16_C (9.71685, 0.7505, 15.946) 
+SITE N424-AFU77-A O 3 doors 6/6 [&"doors", &"count"] OK
+PLACE N434-AFU78-A ohledani (7.85, 0.9105, 14.29015) sideboard
+PLACE N434-AFU78-A predmet (5.56035, 0.7605, 9.03) table_dining
+PLACE N434-AFU78-A hovor_obeti (24.345, 0.4405, 1.93625) table_low
+PLACE N434-AFU78-A alibi0 (16.9, 0.9105, 14.34345) sideboard
+PLACE N434-AFU78-A alibi1 (23.16635, 0.9055, 8.73) workbench
+PLACE N434-AFU78-A alibi2 (5.95035, 0.7605, 9.0) table_dining
+PLACE N434-AFU78-A alibi3 (11.11635, 0.7505, 7.76) desk
+PLACE N434-AFU78-A alibi4 (14.37005, 0.9105, 7.85) sideboard
+PLACE N434-AFU78-A svedek (-2.17, 0.873, 1.255) desk
+PLACE N434-AFU78-A pohled (18.31655, 0.4405, 0.405) table_low
+PLACE N434-AFU78-A alibi_svedek (10.57955, 0.9105, 24.35) sideboard
+PLACE N434-AFU78-A desk_log (8.650001, 0.9105, 18.916) sideboard
+PLACE N434-AFU78-A trait_D (23.2361, 0.7605, 15.72) table_dining
+PLACE N434-AFU78-A trait_C (23.09305, 0.4405, 7.845) table_low
+PLACE N434-AFU78-A trait_B (6.48015, 0.7605, 15.72) table_dining
+PLACE N434-AFU78-A scene_photos (24.345, 0.4405, 6.707594) table_low
+PLACE N434-AFU78-A evidence_log (16.1, 0.9105, 22.44705) sideboard
+PLACE N434-AFU78-A ambient_E (2.7294, 0.4405, 7.845) table_low
+PLACE N434-AFU78-A neuplna (16.99, 0.7505, 1.932459) desk
+PLACE N434-AFU78-A soupis (16.135, 0.748, 1.7939) nightstand
+PLACE N434-AFU78-A absent (16.99, 0.7505, 1.632459) desk
+PLACE N434-AFU78-A unit16_sample (4.496903, 0.0, 13.38022) 
+PLACE N434-AFU78-A unit16_print (6.36035, 0.7605, 8.834) 
+PLACE N434-AFU78-A unit16_C (6.00035, 0.7605, 8.714) 
+SITE N434-AFU78-A X 1 doors 7/7 [&"doors", &"count"] OK
+PLACE N444-AFU79-A ohledani (8.74, 0.7505, 14.9933) desk
+PLACE N444-AFU79-A predmet (8.74, 0.7505, 14.6933) desk
+PLACE N444-AFU79-A hovor_obeti (22.00065, 0.4405, 0.405) table_low
+PLACE N444-AFU79-A skupina0 (16.905, 0.4405, 14.63025) table_low
+PLACE N444-AFU79-A skupina1 (24.26, 0.7505, 5.4302) desk
+PLACE N444-AFU79-A rozpis (9.86975, 0.7505, 0.49) desk
+PLACE N444-AFU79-A alibi0 (6.01355, 0.9105, 8.650001) sideboard
+PLACE N444-AFU79-A alibi1 (24.35, 0.9105, 14.3633) sideboard
+PLACE N444-AFU79-A alibi2 (24.345, 0.4405, 12.39472) table_low
+PLACE N444-AFU79-A alibi3 (24.26, 0.7505, 5.7302) desk
+PLACE N444-AFU79-A alibi4 (6.7528, 0.7605, 15.72) table_dining
+PLACE N444-AFU79-A svedek (10.16975, 0.7505, 0.49) desk
+PLACE N444-AFU79-A pohled (16.99, 0.7505, 6.6236) desk
+PLACE N444-AFU79-A alibi_svedek (10.2271, 0.9105, 24.35) sideboard
+PLACE N444-AFU79-A desk_log (24.26, 0.7505, 6.0302) desk
+PLACE N444-AFU79-A trait_C (8.74, 0.7505, 14.3933) desk
+PLACE N444-AFU79-A trait_F (13.81035, 0.7605, 17.28) table_dining
+PLACE N444-AFU79-A trait_A (14.20035, 0.7605, 17.25) table_dining
+PLACE N444-AFU79-A scene_photos (16.1, 0.9105, 6.3394) sideboard
+PLACE N444-AFU79-A evidence_log (18.4571, 0.9665, 24.41) instrument_trolley
+PLACE N444-AFU79-A ambient_D (16.01, 0.7505, 18.054) desk
+PLACE N444-AFU79-A neuplna (-2.17, 0.873, 1.255) sideboard
+PLACE N444-AFU79-A soupis (8.615, 0.748, 6.496) nightstand
+PLACE N444-AFU79-A duty_copy (13.71345, 0.7505, 0.49) desk
+PLACE N444-AFU79-A unit16_sample (12.92244, 0.0, 12.89398) 
+PLACE N444-AFU79-A unit16_print (8.804, 0.7505, 13.7933) 
+PLACE N444-AFU79-A unit16_B (15.14664, 0.0, 13.91339) 
+SITE N444-AFU79-A O 3 doors 6/6 [&"doors", &"count"] OK
+PLACE N114-AFVF9-A ohledani (0.713562, 0.9105, -6.6) sideboard
+PLACE N114-AFVF9-A predmet (4.095, 0.4405, 0.343174) table_low
+PLACE N114-AFVF9-A alibi0 (4.99, 0.7505, -6.630738) desk
+PLACE N114-AFVF9-A alibi1 (12.776, 0.4405, 3.595) table_low
+PLACE N114-AFVF9-A krev_utocnika (-0.9375, 0.0, 0.48) 
+PLACE N114-AFVF9-A karty_krev1 (21.5688, 0.9005, -0.67) kitchen_counter
+PLACE N114-AFVF9-A karty_krev2 (14.49, 0.7505, 6.166426) desk
+PLACE N114-AFVF9-A alibi_krev (14.49, 0.7505, 5.866426) desk
+PLACE N114-AFVF9-A trait_B (20.595, 0.4405, 13.82552) table_low
+PLACE N114-AFVF9-A trait_E (14.49, 0.7505, 5.566426) desk
+PLACE N114-AFVF9-A trait_F (12.27007, 0.9105, -11.6) sideboard
+PLACE N114-AFVF9-A scene_photos (4.99, 0.7505, -6.930738) desk
+PLACE N114-AFVF9-A evidence_log (14.4, 0.9105, 3.2434) sideboard
+PLACE N114-AFVF9-A ambient_A (15.75609, 0.7605, 17.22) table_dining
+PLACE N114-AFVF9-A neuplna (13.595, 0.4405, -1.127387) table_low
+PLACE N114-AFVF9-A soupis (6.88, 0.8015, -7.61) gurney
+PLACE N114-AFVF9-A absent (4.99, 0.7505, -7.230738) desk
+PLACE N114-AFVF9-A duty_copy (4.99, 0.7505, -7.530738) desk
+PLACE N114-AFVF9-A unit16_print (3.354965, 0.0, -5.930487) 
+PLACE N114-AFVF9-A unit16_B (-1.247584, 0.0, 1.003935) 
+PLACE N114-AFVF9-A unit16_C (-0.017754, 0.0, -1.633067) 
+SITE N114-AFVF9-A X 1 doors 6/6 [&"doors", &"count"] OK
+PLACE N124-AFVGA-A ohledani (2.3053, 0.9105, -6.6) sideboard
+PLACE N124-AFVGA-A predmet (4.095, 0.4405, 1.630523) table_low
+PLACE N124-AFVGA-A alibi0 (0.957243, 0.9105, -6.6) sideboard
+PLACE N124-AFVGA-A krev_utocnika (-0.735, 0.0, -3.557) 
+PLACE N124-AFVGA-A karty_krev1 (14.78, 0.7605, 3.5948) table_dining
+PLACE N124-AFVGA-A karty_krev2 (14.75, 0.7605, 3.2048) table_dining
+PLACE N124-AFVGA-A alibi_krev (14.4, 0.7605, 3.1548) table_dining
+PLACE N124-AFVGA-A trait_B (12.964, 0.7605, 3.25) table_dining
+PLACE N124-AFVGA-A trait_A (4.095, 0.4405, -4.183676) table_low
+PLACE N124-AFVGA-A trait_D (20.595, 0.4405, 13.14143) table_low
+PLACE N124-AFVGA-A scene_photos (4.99, 0.7505, -7.325429) desk
+PLACE N124-AFVGA-A evidence_log (22.52837, 0.9105, -0.6) sideboard
+PLACE N124-AFVGA-A ambient_E (21.19463, 0.9105, -0.6) sideboard
+PLACE N124-AFVGA-A neuplna (4.99, 0.7505, -7.62543) desk
+PLACE N124-AFVGA-A soupis (6.88, 0.8015, -7.61) gurney
+PLACE N124-AFVGA-A absent (4.99, 0.7505, -7.925429) desk
+PLACE N124-AFVGA-A returns (19.6, 0.9105, 6.6162) sideboard
+PLACE N124-AFVGA-A unit16_print (0.363277, 0.0, -5.550441) 
+PLACE N124-AFVGA-A unit16_B (3.331002, 0.0, -5.956626) 
+PLACE N124-AFVGA-A unit16_C (-0.524894, 0.0, -1.401368) 
+SITE N124-AFVGA-A X 1 doors 8/8 [&"doors", &"count"] OK
+PLACE N134-AFVGB-A ohledani (14.78, 0.7605, 3.8486) table_dining
+PLACE N134-AFVGB-A predmet (1.515781, 0.9105, -6.6) sideboard
+PLACE N134-AFVGB-A hovor_obeti (13.02638, 0.7605, 3.22) table_dining
+PLACE N134-AFVGB-A krev_obeti (2.55, 0.0, 0.293) 
+PLACE N134-AFVGB-A alibi0 (20.6, 0.9105, 13.3874) sideboard
+PLACE N134-AFVGB-A alibi1 (15.8488, 0.7605, 17.22) table_dining
+PLACE N134-AFVGB-A alibi2 (15.4588, 0.7605, 17.25) table_dining
+PLACE N134-AFVGB-A alibi3 (15.4088, 0.7605, 17.6) table_dining
+PLACE N134-AFVGB-A alibi4 (7.095, 0.4405, -5.157073) table_low
+PLACE N134-AFVGB-A alibi5 (15.0488, 0.7605, 17.48) table_dining
+PLACE N134-AFVGB-A pouzdro (4.01, 0.7505, -5.306) desk
+PLACE N134-AFVGB-A vydejka_klic (19.36457, 0.9105, 11.9) sideboard
+PLACE N134-AFVGB-A vraceni (14.75, 0.7605, 3.4586) table_dining
+PLACE N134-AFVGB-A kontrola_tabule (14.4, 0.7605, 3.4086) table_dining
+PLACE N134-AFVGB-A predani (24.53836, 0.9105, -0.6) sideboard
+PLACE N134-AFVGB-A karty_otisk1 (14.52, 0.7605, 3.0486) table_dining
+PLACE N134-AFVGB-A karty_otisk2 (19.595, 0.4405, 5.658122) table_low
+PLACE N134-AFVGB-A trait_E (4.01, 0.7505, -5.006) desk
+PLACE N134-AFVGB-A trait_B (3.75, 0.7605, 1.1772) table_dining
+PLACE N134-AFVGB-A trait_D (7.99, 0.7505, -9.457298) desk
+PLACE N134-AFVGB-A scene_photos (12.63638, 0.7605, 3.25) table_dining
+PLACE N134-AFVGB-A evidence_log (23.03974, 0.9105, -0.6) sideboard
+PLACE N134-AFVGB-A ambient_A (0.6586, 0.4405, 4.405) table_low
+PLACE N134-AFVGB-A neuplna (7.095, 0.4405, -11.17937) table_low
+PLACE N134-AFVGB-A soupis (6.88, 0.8015, -7.61) gurney
+PLACE N134-AFVGB-A absent (4.99, 0.7505, -6.692825) desk
+PLACE N134-AFVGB-A returns (14.49, 0.7505, 6.047528) desk
+PLACE N134-AFVGB-A unit16_sample (16.20403, 0.0, 5.269659) 
+PLACE N134-AFVGB-A unit16_print (14.554, 0.7505, 5.447528) 
+PLACE N134-AFVGB-A unit16_B (18.87062, 0.0, 3.907009) 
+PLACE N134-AFVGB-A unit16_C (14.554, 0.7505, 5.747528) 
+SITE N134-AFVGB-A A 1 doors 10/10 [&"doors", &"count"] OK
+PLACE N144-AFVGC-A ohledani (14.49, 0.7505, 6.092197) desk
+PLACE N144-AFVGC-A predmet (0.962649, 0.7605, 3.22) table_dining
+PLACE N144-AFVGC-A hovor_obeti (7.095, 0.4405, -19.23659) table_low
+PLACE N144-AFVGC-A krev_obeti (2.535, 0.0, -4.019) 
+PLACE N144-AFVGC-A skupina0 (4.01, 0.7505, -5.2026) desk
+PLACE N144-AFVGC-A skupina1 (4.99, 0.7505, -5.569544) desk
+PLACE N144-AFVGC-A skupina2 (19.74755, 0.9105, 11.9) sideboard
+PLACE N144-AFVGC-A rozpis (6.88, 0.8015, -7.61) gurney
+PLACE N144-AFVGC-A alibi0 (20.595, 0.4405, 14.13206) table_low
+PLACE N144-AFVGC-A alibi1 (15.81593, 0.7605, 17.22) table_dining
+PLACE N144-AFVGC-A pouzdro (0.572649, 0.7605, 3.25) table_dining
+PLACE N144-AFVGC-A vydejka_klic (15.42593, 0.7605, 17.25) table_dining
+PLACE N144-AFVGC-A vraceni (21.75947, 0.9105, -0.6) sideboard
+PLACE N144-AFVGC-A predani (14.49, 0.7505, 5.792197) desk
+PLACE N144-AFVGC-A pozorovani (14.49, 0.7505, 5.492197) desk
+PLACE N144-AFVGC-A karty_otisk1 (4.99, 0.7505, -5.869545) desk
+PLACE N144-AFVGC-A karty_otisk2 (19.595, 0.4405, 6.166935) table_low
+PLACE N144-AFVGC-A trait_C (14.49, 0.7505, 4.010081) desk
+PLACE N144-AFVGC-A trait_D (0.52265, 0.7605, 3.6) table_dining
+PLACE N144-AFVGC-A trait_A (15.37593, 0.7605, 17.6) table_dining
+PLACE N144-AFVGC-A scene_photos (4.99, 0.7505, -6.169544) desk
+PLACE N144-AFVGC-A evidence_log (26.25172, 0.7605, 7.72) table_dining
+PLACE N144-AFVGC-A ambient_F (14.49, 0.7505, 3.710081) desk
+PLACE N144-AFVGC-A neuplna (25.86172, 0.7605, 7.75) table_dining
+PLACE N144-AFVGC-A soupis (4.99, 0.7505, -6.469544) desk
+PLACE N144-AFVGC-A returns (14.49, 0.7505, 3.410081) desk
+PLACE N144-AFVGC-A duty_copy (4.99, 0.7505, -6.769545) desk
+PLACE N144-AFVGC-A unit16_sample (16.06588, 0.0, 2.76322) 
+PLACE N144-AFVGC-A unit16_print (14.554, 0.7505, 3.110081) 
+PLACE N144-AFVGC-A unit16_B (16.15375, 0.0, 5.089904) 
+SITE N144-AFVGC-A A 1 doors 10/10 [&"doors", &"count"] OK
+PLACE N214-AFVGD-A ohledani (30.40345, 0.7605, 0.78) table_dining
+PLACE N214-AFVGD-A predmet (30.79345, 0.7605, 0.75) table_dining
+PLACE N214-AFVGD-A alibi0 (16.9, 0.9105, 14.21045) sideboard
+PLACE N214-AFVGD-A alibi1 (1.663258, 0.7605, 23.97) table_dining
+PLACE N214-AFVGD-A pouzdro (30.84345, 0.7605, 0.4) table_dining
+PLACE N214-AFVGD-A vydejka_klic (1.273258, 0.7605, 24.0) table_dining
+PLACE N214-AFVGD-A vraceni (16.01, 0.7505, 1.68625) desk
+PLACE N214-AFVGD-A predani (9.03, 0.7605, 2.60985) table_dining
+PLACE N214-AFVGD-A karty_otisk1 (32.67, 0.9005, 9.8938) kitchen_counter
+PLACE N214-AFVGD-A karty_otisk2 (32.67, 0.9005, 10.1938) kitchen_counter
+PLACE N214-AFVGD-A trait_F (24.26, 0.7505, 14.01935) desk
+PLACE N214-AFVGD-A trait_B (16.01, 0.7505, 5.70285) desk
+PLACE N214-AFVGD-A trait_C (27.0861, 0.9105, 0.4) sideboard
+PLACE N214-AFVGD-A scene_photos (24.26, 0.7505, 9.8897) desk
+PLACE N214-AFVGD-A evidence_log (9.03, 0.7605, 6.73285) table_dining
+PLACE N214-AFVGD-A ambient_D (30.49275, 0.7505, 8.74) desk
+PLACE N214-AFVGD-A neuplna (6.995, 0.873, -2.17) sideboard
+PLACE N214-AFVGD-A soupis (0.49, 0.7505, 15.06856) desk
+PLACE N214-AFVGD-A absent (21.9701, 0.7505, 8.74) desk
+PLACE N214-AFVGD-A returns (14.216, 0.7605, 0.78) table_dining
+PLACE N214-AFVGD-A duty_copy (0.49, 0.7505, 14.76856) desk
+PLACE N214-AFVGD-A unit16_sample (27.14671, 0.0, 2.830003) 
+PLACE N214-AFVGD-A unit16_B (26.51923, 0.0, 4.778824) 
+SITE N214-AFVGD-A X 1 doors 6/6 [&"doors", &"count"] OK
+PLACE N224-AFVGE-A ohledani (25.24, 0.7505, 6.94945) desk
+PLACE N224-AFVGE-A predmet (26.77355, 0.9105, 0.4) sideboard
+PLACE N224-AFVGE-A alibi0 (10.56725, 0.9055, 0.48) workbench
+PLACE N224-AFVGE-A alibi1 (14.26365, 0.9105, 16.1) sideboard
+PLACE N224-AFVGE-A vydejka (10.5405, 0.4405, 7.845) table_low
+PLACE N224-AFVGE-A kopie (16.99, 0.7505, 14.9667) desk
+PLACE N224-AFVGE-A kody (-2.17, 0.873, 9.505) nightstand
+PLACE N224-AFVGE-A trait_C (18.15965, 0.7505, 0.49) desk
+PLACE N224-AFVGE-A trait_A (24.26, 0.7505, 5.26395) desk
+PLACE N224-AFVGE-A trait_D (16.99, 0.7505, 14.6667) desk
+PLACE N224-AFVGE-A scene_photos (10.36675, 0.9105, 16.1) sideboard
+PLACE N224-AFVGE-A evidence_log (26.0439, 0.7505, 8.74) desk
+PLACE N224-AFVGE-A ambient_F (14.81645, 0.4405, 7.845) table_low
+PLACE N224-AFVGE-A neuplna (26.3439, 0.7505, 8.74) desk
+PLACE N224-AFVGE-A soupis (16.01, 0.7505, 13.6935) desk
+PLACE N224-AFVGE-A absent (16.01, 0.7505, 13.9935) desk
+PLACE N224-AFVGE-A returns (23.97, 0.7605, 21.90075) table_dining
+PLACE N224-AFVGE-A duty_copy (9.7833, 0.7505, 8.74) desk
+PLACE N224-AFVGE-A unit16_sample (32.1649, 0.0, 4.833803) 
+PLACE N224-AFVGE-A unit16_print (25.304, 0.7505, 6.34945) 
+PLACE N224-AFVGE-A unit16_B (25.94364, 0.0, 1.981474) 
+PLACE N224-AFVGE-A unit16_C (25.304, 0.7505, 6.64945) 
+SITE N224-AFVGE-A X 1 doors 6/6 [&"doors", &"count"] OK
+PLACE N234-AFVGF-A ohledani (16.905, 0.4405, 2.224) table_low
+PLACE N234-AFVGF-A predmet (24.35, 0.9105, 2.18315) sideboard
+PLACE N234-AFVGF-A hovor_obeti (-2.17, 0.873, 9.505) sideboard
+PLACE N234-AFVGF-A alibi0 (8.650001, 0.9105, 6.406) sideboard
+PLACE N234-AFVGF-A alibi1 (10.534, 0.9055, 0.48) workbench
+PLACE N234-AFVGF-A alibi2 (22.58005, 0.9105, 8.650001) sideboard
+PLACE N234-AFVGF-A alibi3 (16.1, 0.9105, 14.2835) sideboard
+PLACE N234-AFVGF-A alibi4 (16.905, 0.4405, 14.5704) table_low
+PLACE N234-AFVGF-A alibi5 (17.89365, 0.7505, 8.74) desk
+PLACE N234-AFVGF-A vydejka (13.8968, 0.9055, 7.77) workbench
+PLACE N234-AFVGF-A kopie (14.1639, 0.9105, 16.1) sideboard
+PLACE N234-AFVGF-A kody (18.783, 0.9105, 24.35) sideboard
+PLACE N234-AFVGF-A trait_C (18.19365, 0.7505, 8.74) desk
+PLACE N234-AFVGF-A trait_F (16.1, 0.9105, 2.39595) sideboard
+PLACE N234-AFVGF-A trait_E (16.99, 0.7505, 6.5172) desk
+PLACE N234-AFVGF-A scene_photos (24.26, 0.7505, 13.67355) desk
+PLACE N234-AFVGF-A evidence_log (31.00965, 0.9665, 16.16) instrument_trolley
+PLACE N234-AFVGF-A ambient_A (7.845, 0.4405, 9.946851) table_low
+PLACE N234-AFVGF-A neuplna (25.24, 0.7505, 10.13662) desk
+PLACE N234-AFVGF-A soupis (14.3797, 0.748, 8.615) nightstand
+PLACE N234-AFVGF-A absent (10.134, 0.9105, 16.1) sideboard
+PLACE N234-AFVGF-A duty_copy (8.74, 0.7505, 15.30946) desk
+PLACE N234-AFVGF-A unit16_sample (23.18141, 0.0, 3.872777) 
+PLACE N234-AFVGF-A unit16_print (17.054, 0.7505, 5.6172) 
+PLACE N234-AFVGF-A unit16_B (21.95702, 0.0, 1.672333) 
+PLACE N234-AFVGF-A unit16_C (17.054, 0.7505, 5.9172) 
+SITE N234-AFVGF-A O 1 doors 7/7 [&"doors", &"count"] OK
+PLACE N244-AFVGG-A ohledani (14.35, 0.9105, 0.4) sideboard
+PLACE N244-AFVGG-A predmet (30.25715, 0.7605, 0.78) table_dining
+PLACE N244-AFVGG-A hovor_obeti (7.76, 0.7505, 9.6237) desk
+PLACE N244-AFVGG-A krev_obeti (30.95868, 0.0, 6.043685) 
+PLACE N244-AFVGG-A skupina0 (30.64715, 0.7605, 0.75) table_dining
+PLACE N244-AFVGG-A skupina1 (7.76, 0.7505, 9.923699) desk
+PLACE N244-AFVGG-A skupina2 (15.2327, 0.7505, 7.76) desk
+PLACE N244-AFVGG-A rozpis (7.85, 0.9105, 14.23695) sideboard
+PLACE N244-AFVGG-A alibi0 (16.99, 0.7505, 15.2327) desk
+PLACE N244-AFVGG-A alibi1 (24.26, 0.7505, 14.01935) desk
+PLACE N244-AFVGG-A svedek (16.99, 0.7505, 14.9327) desk
+PLACE N244-AFVGG-A pohled (22.1696, 0.7505, 8.74) desk
+PLACE N244-AFVGG-A alibi_svedek (30.69715, 0.7605, 0.4) table_dining
+PLACE N244-AFVGG-A desk_log (8.74, 0.7505, 6.43075) desk
+PLACE N244-AFVGG-A trait_E (16.9, 0.9105, 10.4266) sideboard
+PLACE N244-AFVGG-A trait_C (8.655, 0.4405, 10.64025) table_low
+PLACE N244-AFVGG-A trait_B (23.196, 0.7505, 16.01) desk
+PLACE N244-AFVGG-A scene_photos (18.88275, 0.9105, 16.1) sideboard
+PLACE N244-AFVGG-A evidence_log (8.74, 0.7505, 2.5272) desk
+PLACE N244-AFVGG-A ambient_F (30.6365, 0.9005, 8.58) kitchen_counter
+PLACE N244-AFVGG-A neuplna (6.995, 0.873, -2.17) desk
+PLACE N244-AFVGG-A soupis (6.0468, 0.9105, 8.650001) sideboard
+PLACE N244-AFVGG-A unit16_sample (11.75649, 0.0, 3.20597) 
+PLACE N244-AFVGG-A unit16_print (14.9327, 0.7505, 7.824) 
+PLACE N244-AFVGG-A unit16_B (10.83541, 0.0, 6.821656) 
+PLACE N244-AFVGG-A unit16_C (14.6327, 0.7505, 7.824) 
+SITE N244-AFVGG-A A 1 doors 8/8 [&"doors", &"count"] OK
+PLACE N314-AFVGH-A ohledani (24.35, 0.9105, 22.6133) sideboard
+PLACE N314-AFVGH-A predmet (18.7164, 0.9105, 16.9) sideboard
+PLACE N314-AFVGH-A alibi0 (14.69945, 0.748, 24.385) nightstand
+PLACE N314-AFVGH-A alibi1 (18.91035, 0.7605, 23.97) table_dining
+PLACE N314-AFVGH-A pouzdro (18.52035, 0.7605, 24.0) table_dining
+PLACE N314-AFVGH-A vydejka_klic (6.55315, 0.4405, 24.345) table_low
+PLACE N314-AFVGH-A vraceni (18.43715, 0.9665, 8.59) instrument_trolley
+PLACE N314-AFVGH-A kontrola_tabule (8.74, 0.7505, 6.9029) desk
+PLACE N314-AFVGH-A predani (14.13065, 0.9105, 7.85) sideboard
+PLACE N314-AFVGH-A karty_otisk1 (24.26, 0.7505, 9.530601) desk
+PLACE N314-AFVGH-A karty_otisk2 (9.505, 0.873, 35.17) nightstand
+PLACE N314-AFVGH-A trait_A (15.72, 0.7605, 1.444) table_dining
+PLACE N314-AFVGH-A trait_B (14.94945, 0.4405, 16.095) table_low
+PLACE N314-AFVGH-A trait_D (7.85, 0.9105, 22.7995) sideboard
+PLACE N314-AFVGH-A scene_photos (14.35, 0.9105, 8.650001) sideboard
+PLACE N314-AFVGH-A evidence_log (18.8428, 0.9665, 16.16) instrument_trolley
+PLACE N314-AFVGH-A ambient_F (16.1, 0.9105, 6.366) sideboard
+PLACE N314-AFVGH-A neuplna (8.655, 0.4405, 10.474) table_low
+PLACE N314-AFVGH-A soupis (16.1, 0.9105, 22.7729) sideboard
+PLACE N314-AFVGH-A absent (8.650001, 0.9105, 22.58015) sideboard
+PLACE N314-AFVGH-A returns (14.026, 0.7505, 0.49) desk
+PLACE N314-AFVGH-A unit16_sample (20.61279, 0.0, 20.1435) 
+PLACE N314-AFVGH-A unit16_B (20.61747, 0.0, 23.22435) 
+PLACE N314-AFVGH-A unit16_C (18.47035, 0.7605, 24.286) 
+SITE N314-AFVGH-A X 1 doors 7/7 [&"doors", &"count"] OK
+PLACE N324-AFVGJ-A ohledani (21.85705, 0.7505, 16.99) desk
+PLACE N324-AFVGJ-A predmet (18.11975, 0.7505, 16.99) desk
+PLACE N324-AFVGJ-A alibi0 (14.40685, 0.748, 24.385) nightstand
+PLACE N324-AFVGJ-A krev_utocnika (22.4895, 0.0, 18.95025) 
+PLACE N324-AFVGJ-A karty_krev1 (8.650001, 0.9105, 14.27695) sideboard
+PLACE N324-AFVGJ-A karty_krev2 (14.07635, 0.7605, 0.78) table_dining
+PLACE N324-AFVGJ-A alibi_krev (8.74, 0.7505, 6.96275) desk
+PLACE N324-AFVGJ-A trait_B (14.46635, 0.7605, 0.75) table_dining
+PLACE N324-AFVGJ-A trait_A (17.28, 0.7605, 19.08325) table_dining
+PLACE N324-AFVGJ-A trait_E (7.76, 0.7505, 13.8531) desk
+PLACE N324-AFVGJ-A scene_photos (16.1, 0.9105, 22.6532) sideboard
+PLACE N324-AFVGJ-A evidence_log (18.9433, 0.9005, 16.17) kitchen_counter
+PLACE N324-AFVGJ-A ambient_D (18.09315, 0.7505, 8.74) desk
+PLACE N324-AFVGJ-A neuplna (22.63405, 0.9005, 16.17) kitchen_counter
+PLACE N324-AFVGJ-A soupis (10.1104, 0.748, 16.865) nightstand
+PLACE N324-AFVGJ-A absent (9.505, 0.873, 35.17) sideboard
+PLACE N324-AFVGJ-A returns (8.74, 0.7505, 2.57375) desk
+PLACE N324-AFVGJ-A unit16_print (22.45705, 0.7505, 17.054) 
+PLACE N324-AFVGJ-A unit16_B (20.04368, 0.0, 20.87431) 
+PLACE N324-AFVGJ-A unit16_C (22.15705, 0.7505, 17.054) 
+SITE N324-AFVGJ-A X 1 doors 7/7 [&"doors", &"count"] OK
+PLACE N334-AFVGK-A ohledani (0.4, 0.9105, 14.22375) sideboard
+PLACE N334-AFVGK-A predmet (7.85, 0.9105, 10.2802) sideboard
+PLACE N334-AFVGK-A alibi0 (23.0134, 0.7605, 23.97) table_dining
+PLACE N334-AFVGK-A alibi1 (6.5533, 0.9055, 16.98) workbench
+PLACE N334-AFVGK-A alibi2 (10.5033, 0.748, 24.385) nightstand
+PLACE N334-AFVGK-A alibi3 (8.615, 0.748, 18.7134) nightstand
+PLACE N334-AFVGK-A alibi4 (23.97, 0.7605, 17.944) table_dining
+PLACE N334-AFVGK-A zaznam_mista (8.74, 0.7505, 10.94345) desk
+PLACE N334-AFVGK-A zaznam_recepce (9.63035, 0.7505, 8.74) desk
+PLACE N334-AFVGK-A vypadky (16.01, 0.7505, 1.5466) desk
+PLACE N334-AFVGK-A serizeni (13.6574, 0.7605, 0.78) table_dining
+PLACE N334-AFVGK-A trait_E (9.03, 0.7605, 2.284) table_dining
+PLACE N334-AFVGK-A trait_A (8.650001, 0.9105, 14.13065) sideboard
+PLACE N334-AFVGK-A trait_B (2.474, 0.7505, 16.01) desk
+PLACE N334-AFVGK-A scene_photos (16.135, 0.748, 22.64965) nightstand
+PLACE N334-AFVGK-A evidence_log (10.55285, 0.9105, 0.4) sideboard
+PLACE N334-AFVGK-A ambient_D (19.0139, 0.7505, 16.01) desk
+PLACE N334-AFVGK-A neuplna (14.464, 0.4405, 16.095) table_low
+PLACE N334-AFVGK-A soupis (14.60192, 0.7605, 23.97) table_dining
+PLACE N334-AFVGK-A absent (9.505, 0.873, 35.17) table_dining
+PLACE N334-AFVGK-A returns (16.01, 0.7505, 5.776) desk
+PLACE N334-AFVGK-A unit16_sample (2.877132, 0.0, 9.808701) 
+PLACE N334-AFVGK-A unit16_print (1.874, 0.7505, 15.946) 
+PLACE N334-AFVGK-A unit16_C (1.574, 0.7505, 15.946) 
+SITE N334-AFVGK-A O 1 doors 6/6 [&"doors", &"count"] OK
+PLACE N344-AFVGL-A ohledani (0.4, 0.9105, 10.64605) sideboard
+PLACE N344-AFVGL-A predmet (6.08005, 0.9105, 8.650001) sideboard
+PLACE N344-AFVGL-A hovor_obeti (9.505, 0.873, 35.17) sideboard
+PLACE N344-AFVGL-A skupina0 (22.4271, 0.9105, 16.9) sideboard
+PLACE N344-AFVGL-A skupina1 (15.72, 0.7605, 1.7632) table_dining
+PLACE N344-AFVGL-A skupina2 (0.48, 0.9055, 22.27315) workbench
+PLACE N344-AFVGL-A rozpis (16.135, 0.748, 18.254) nightstand
+PLACE N344-AFVGL-A alibi0 (0.405, 0.4405, 18.98335) table_low
+PLACE N344-AFVGL-A alibi1 (1.167438, 0.9105, 16.9) sideboard
+PLACE N344-AFVGL-A svedek (16.1, 0.9105, 10.19375) sideboard
+PLACE N344-AFVGL-A pohled (16.095, 0.4405, 13.9435) table_low
+PLACE N344-AFVGL-A alibi_svedek (16.01, 0.7505, 5.67625) desk
+PLACE N344-AFVGL-A desk_log (9.929601, 0.7505, 0.49) desk
+PLACE N344-AFVGL-A trait_D (8.650001, 0.9105, 6.1001) sideboard
+PLACE N344-AFVGL-A trait_A (6.2672, 0.4405, 16.095) table_low
+PLACE N344-AFVGL-A trait_F (10.5006, 0.4405, 16.095) table_low
+PLACE N344-AFVGL-A scene_photos (8.655, 0.4405, 14.76325) table_low
+PLACE N344-AFVGL-A evidence_log (18.78295, 0.9665, 16.16) instrument_trolley
+PLACE N344-AFVGL-A ambient_C (16.84, 0.9665, 10.53295) instrument_trolley
+PLACE N344-AFVGL-A neuplna (9.754001, 0.4405, 8.655) table_low
+PLACE N344-AFVGL-A soupis (10.34315, 0.748, 16.865) nightstand
+PLACE N344-AFVGL-A unit16_sample (1.637825, 0.0, 14.56292) 
+PLACE N344-AFVGL-A unit16_print (6.900653, 0.0, 15.1646) 
+PLACE N344-AFVGL-A unit16_B (2.758522, 0.0, 12.21199) 
+PLACE N344-AFVGL-A unit16_C (4.157238, 0.0, 9.202658) 
+SITE N344-AFVGL-A O 1 doors 7/7 [&"doors", &"count"] OK
+PLACE N414-AFVGM-A ohledani (8.655, 0.4405, 14.996) table_low
+PLACE N414-AFVGM-A predmet (14.05075, 0.9105, 8.650001) sideboard
+PLACE N414-AFVGM-A alibi0 (-2.17, 0.873, 1.255) sideboard
+PLACE N414-AFVGM-A alibi1 (16.99, 0.7505, 15.23949) desk
+PLACE N414-AFVGM-A zaznam_mista (24.345, 0.4405, 2.1025) table_low
+PLACE N414-AFVGM-A zaznam_recepce (16.905, 0.4405, 6.3071) table_low
+PLACE N414-AFVGM-A vypadky (9.03, 0.7605, 19.2495) table_dining
+PLACE N414-AFVGM-A serizeni (8.74, 0.7505, 23.32975) desk
+PLACE N414-AFVGM-A trait_F (3.725, 0.7605, 12.795) table_dining
+PLACE N414-AFVGM-A trait_E (14.2171, 0.9105, 16.1) sideboard
+PLACE N414-AFVGM-A trait_C (18.1769, 0.4405, 0.405) table_low
+PLACE N414-AFVGM-A scene_photos (14.026, 0.7505, 0.49) desk
+PLACE N414-AFVGM-A evidence_log (22.6067, 0.9665, 24.41) instrument_trolley
+PLACE N414-AFVGM-A ambient_D (14.98, 0.7505, 24.26) desk
+PLACE N414-AFVGM-A neuplna (18.797, 0.9005, 24.42) kitchen_counter
+PLACE N414-AFVGM-A soupis (16.1, 0.9105, 5.9005) sideboard
+PLACE N414-AFVGM-A absent (24.345, 0.4405, 3.246748) table_low
+PLACE N414-AFVGM-A duty_copy (14.326, 0.7505, 0.49) desk
+PLACE N414-AFVGM-A unit16_sample (12.46125, 0.0, 11.38457) 
+PLACE N414-AFVGM-A unit16_print (8.804, 0.7505, 9.870349) 
+PLACE N414-AFVGM-A unit16_B (12.90427, 0.0, 12.0594) 
+PLACE N414-AFVGM-A unit16_C (8.804, 0.7505, 9.570349) 
+SITE N414-AFVGM-A O 3 doors 7/7 [&"doors", &"count"] OK
+PLACE N424-AFVGN-A ohledani (6.2996, 0.9105, 16.1) sideboard
+PLACE N424-AFVGN-A predmet (5.6335, 0.7605, 9.03) table_dining
+PLACE N424-AFVGN-A alibi0 (16.1, 0.9105, 6.23965) sideboard
+PLACE N424-AFVGN-A alibi1 (21.8371, 0.7505, 0.49) desk
+PLACE N424-AFVGN-A alibi2 (10.9501, 0.7505, 7.76) desk
+PLACE N424-AFVGN-A alibi3 (-2.17, 0.873, 1.255) desk
+PLACE N424-AFVGN-A vydejka (16.01, 0.7505, 18.1131) desk
+PLACE N424-AFVGN-A kopie (6.0235, 0.7605, 9.0) table_dining
+PLACE N424-AFVGN-A kody (16.01, 0.7505, 18.4131) desk
+PLACE N424-AFVGN-A trait_D (6.0735, 0.7605, 8.65) table_dining
+PLACE N424-AFVGN-A trait_A (10.1073, 0.9105, 8.650001) sideboard
+PLACE N424-AFVGN-A trait_F (14.74997, 0.7605, 15.72) table_dining
+PLACE N424-AFVGN-A scene_photos (8.650001, 0.9105, 6.0868) sideboard
+PLACE N424-AFVGN-A evidence_log (16.01, 0.7505, 18.7131) desk
+PLACE N424-AFVGN-A ambient_C (2.09015, 0.9105, 7.85) sideboard
+PLACE N424-AFVGN-A neuplna (22.1371, 0.7505, 0.49) desk
+PLACE N424-AFVGN-A soupis (10.51295, 0.9105, 0.4) sideboard
+PLACE N424-AFVGN-A absent (22.4371, 0.7505, 0.49) desk
+PLACE N424-AFVGN-A unit16_sample (1.066519, 0.0, 10.73772) 
+PLACE N424-AFVGN-A unit16_print (3.725, 0.7605, 12.731) 
+PLACE N424-AFVGN-A unit16_B (1.803949, 0.0, 10.16686) 
+PLACE N424-AFVGN-A unit16_C (6.4335, 0.7605, 8.834) 
+SITE N424-AFVGN-A X 1 doors 8/8 [&"doors", &"count"] OK
+PLACE N434-AFVGP-A ohledani (24.26, 0.7505, 22.09645) desk
+PLACE N434-AFVGP-A predmet (16.9, 0.9105, 22.6932) sideboard
+PLACE N434-AFVGP-A hovor_obeti (6.63295, 0.4405, 24.345) table_low
+PLACE N434-AFVGP-A alibi0 (0.4, 0.9105, 22.62005) sideboard
+PLACE N434-AFVGP-A alibi1 (9.505, 0.873, 35.17) sideboard
+PLACE N434-AFVGP-A alibi2 (7.845, 0.4405, 23.05445) table_low
+PLACE N434-AFVGP-A alibi3 (7.85, 0.9105, 14.616) sideboard
+PLACE N434-AFVGP-A pouzdro (24.35, 0.9105, 18.6499) sideboard
+PLACE N434-AFVGP-A vydejka_klic (3.705, 0.7605, 13.825) table_dining
+PLACE N434-AFVGP-A vraceni (8.655, 0.4405, 6.3071) table_low
+PLACE N434-AFVGP-A kontrola_tabule (16.095, 0.4405, 5.132208) table_low
+PLACE N434-AFVGP-A predani (15.03283, 0.9105, 0.4) sideboard
+PLACE N434-AFVGP-A karty_otisk1 (16.84, 0.9665, 14.6227) instrument_trolley
+PLACE N434-AFVGP-A karty_otisk2 (14.347, 0.748, 24.385) nightstand
+PLACE N434-AFVGP-A trait_E (13.91025, 0.4405, 8.655) table_low
+PLACE N434-AFVGP-A trait_D (24.26, 0.7505, 22.39645) desk
+PLACE N434-AFVGP-A trait_B (4.095, 0.7605, 13.795) table_dining
+PLACE N434-AFVGP-A scene_photos (23.4029, 0.7505, 16.01) desk
+PLACE N434-AFVGP-A evidence_log (8.74, 0.7505, 2.330499) desk
+PLACE N434-AFVGP-A ambient_A (24.41, 0.9665, 10.114) instrument_trolley
+PLACE N434-AFVGP-A neuplna (0.49, 0.7505, 19.24499) desk
+PLACE N434-AFVGP-A soupis (14.1505, 0.9105, 16.9) sideboard
+PLACE N434-AFVGP-A absent (10.004, 0.748, 16.865) nightstand
+PLACE N434-AFVGP-A unit16_sample (21.27911, 0.0, 19.59007) 
+PLACE N434-AFVGP-A unit16_B (22.55359, 0.0, 17.98997) 
+PLACE N434-AFVGP-A unit16_C (24.196, 0.7505, 22.69645) 
+SITE N434-AFVGP-A X 2 doors 7/7 [&"doors", &"count"] OK
+PLACE N444-AFVGQ-A ohledani (8.74, 0.7505, 19.02055) desk
+PLACE N444-AFVGQ-A predmet (0.4, 0.9105, 14.2304) sideboard
+PLACE N444-AFVGQ-A krev_obeti (5.89875, 0.0, 14.293) 
+PLACE N444-AFVGQ-A skupina0 (17.98675, 0.7505, 0.49) desk
+PLACE N444-AFVGQ-A skupina1 (22.5867, 0.9105, 0.4) sideboard
+PLACE N444-AFVGQ-A rozpis (16.905, 0.4405, 6.2007) table_low
+PLACE N444-AFVGQ-A alibi0 (22.526, 0.4405, 8.655) table_low
+PLACE N444-AFVGQ-A alibi1 (10.5595, 0.9105, 0.4) sideboard
+PLACE N444-AFVGQ-A alibi2 (14.81375, 0.7505, 7.76) desk
+PLACE N444-AFVGQ-A alibi3 (-2.17, 0.873, 1.255) desk
+PLACE N444-AFVGQ-A alibi4 (6.7965, 0.7505, 16.01) desk
+PLACE N444-AFVGQ-A alibi5 (24.35, 0.9105, 2.20975) sideboard
+PLACE N444-AFVGQ-A alibi6 (17.71939, 0.9105, 8.650001) sideboard
+PLACE N444-AFVGQ-A zaznam_mista (22.59345, 0.9105, 7.85) sideboard
+PLACE N444-AFVGQ-A zaznam_recepce (16.135, 0.748, 6.08315) nightstand
+PLACE N444-AFVGQ-A vypadky (8.74, 0.7505, 18.72055) desk
+PLACE N444-AFVGQ-A serizeni (14.46305, 0.9105, 16.9) sideboard
+PLACE N444-AFVGQ-A trait_C (6.4965, 0.7505, 16.01) desk
+PLACE N444-AFVGQ-A trait_E (8.74, 0.7505, 23.496) desk
+PLACE N444-AFVGQ-A trait_F (13.9595, 0.7505, 8.74) desk
+PLACE N444-AFVGQ-A scene_photos (14.21375, 0.7505, 7.76) desk
+PLACE N444-AFVGQ-A evidence_log (14.92015, 0.7505, 24.26) desk
+PLACE N444-AFVGQ-A ambient_D (16.9, 0.9105, 22.3075) sideboard
+PLACE N444-AFVGQ-A neuplna (10.70945, 0.748, 7.885) nightstand
+PLACE N444-AFVGQ-A soupis (13.91375, 0.7505, 7.76) desk
+PLACE N444-AFVGQ-A returns (16.1, 0.9105, 18.65655) sideboard
+PLACE N444-AFVGQ-A unit16_sample (13.90531, 0.0, 21.92678) 
+PLACE N444-AFVGQ-A unit16_print (8.804, 0.7505, 18.12055) 
+PLACE N444-AFVGQ-A unit16_B (11.30238, 0.0, 20.07289) 
+PLACE N444-AFVGQ-A unit16_C (8.804, 0.7505, 18.42055) 
+SITE N444-AFVGQ-A A 1 doors 10/10 [&"doors", &"count"] OK
+SCENES 48 misses 0

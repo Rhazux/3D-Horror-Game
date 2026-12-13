@@ -64,7 +64,7 @@ func build_async(progress: Callable, menu_mode: bool = false) -> void:
 func room_name_at(p: Vector3) -> String:
 	if public_hall and public_hall.contains(p):
 		var room := public_hall.public_room(p)
-		return room if room!="" else String({"hudba":"Main nave","provoz":"Main auditorium","zasobovani":"Public sorting floor"}[case_data.pavilion])
+		return room if room!="" else String({"hudba":"Public sanctuary","provoz":"Public cinema","zasobovani":"Parcel concourse"}[case_data.pavilion])
 	for r: String in room_rects:
 		var rect: Rect2 = room_rects[r]
 		if rect.has_point(Vector2(p.x, p.z)):
@@ -1388,6 +1388,7 @@ func _case_evidence() -> void:
 				hall_record = candidate.id
 				candidate.field_location = "hall.record."+case_data.pavilion
 				break
+	var manifest := preload("res://scripts/cases/scene_manifest.gd").build(case_data)
 	for e: Dictionary in case_data["evidence"]:
 		var role: String = e["room"]
 		# Old saves may retain the display annotation from a prior hall layout.
@@ -1451,6 +1452,16 @@ func _case_evidence() -> void:
 			var ew: String = "west" if relative.x<.35 else ("east" if relative.x>.65 else "")
 			e.field_sector=ns+ew if ns+ew!="" else "centre"
 			node.data=preload("res://scripts/cases/evidence_text.gd").view(case_data,e)
+		var sheet=preload("res://scripts/cases/scene_manifest.gd")
+		if e.kind=="sample":
+			node.data=node.data.duplicate()
+			node.data.variant=sheet.sequence(case_data,e.id)%16
+			node.data.site=int(case_data.get("map",0))
+		if role==case_data.get("find_place",""):
+			var marks:Dictionary=manifest.get("marks",{})
+			if marks.has(e.id):
+				node.data=node.data.duplicate()
+				node.data.plate=marks[e.id]
 		add_child(node)
 		evidence_nodes[e["id"]] = node
 	# klíčové předměty dispozice

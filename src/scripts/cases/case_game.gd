@@ -96,6 +96,7 @@ func _ready() -> void:
 		level.set_meta("detail_cells",stream)
 	add_child(level)
 	await level.build_async(func(p: float, t: String) -> void: loading.set_progress(0.05 + p * 0.85, "Stavím mapu: " + t))
+	preload("res://scripts/cases/recovery_scene.gd").install(level,file)
 	loading.set_progress(0.92, "Připravuji dveře a stopy")
 	for id: String in level.evidence_nodes:
 		var n = level.evidence_nodes[id]
@@ -503,7 +504,7 @@ func _on_intro_taken() -> void:
 	var brief := Brief.view(file.c)
 	hud.show_title(brief.title.to_upper(), tr("brief.enter").format({"pavilion": brief.pav_name, "difficulty": Brief.Terms.difficulty(brief.diff), "code": brief.code}))
 	GameState.set_objective(brief.open)
-	var task:String=tr("brief.task_hud").format({"task": brief.first_task,"key":Brief.key_name("journal")})
+	var task:String=tr("brief.task_hud").format({"task": file.Survey.start(file.c) if not file.survey.is_empty() else brief.first_task,"key":Brief.key_name("journal")})
 	if int(file.c.get("diff",file.c.get("level",0)))==0 and GameState.field_hints:
 		task += "\n"+tr("Look at a find and press %s.   %s shows your field kit.")%[Brief.key_name("interact"),Brief.key_name("field_kit")]
 	GameState.show_message(task,8.0)
@@ -547,6 +548,7 @@ func _submit() -> void:
 	var r: Dictionary = file.submit()
 	r["reward"] = Career.compute(r, file, String(file.c.get("code", "")))
 	var d: Dictionary = file.to_dict()
+	d["board"]=preload("res://scripts/cases/unit_wall.gd").snapshot(file)
 	var ok: bool = CaseSession.archive_put(d, "uzavřený", r)
 	if ok and not "--crash-before-profile" in OS.get_cmdline_user_args() and not report.get("crash_before_profile", false):
 		r["career"] = Career.claim(file.run_id, r["reward"])
@@ -737,13 +739,20 @@ func _field_exposure()->void:
 	if not is_inside_tree():return
 	GameState.play_2d("flashlight_click",-15.)
 	await RenderingServer.frame_post_draw
-	var folder:="user://field_photos"
+	store_photo("")
+
+func store_photo(subject:String) -> void:
+	var folder:=DataDir.p("field_photos")
 	var err:=DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
 	if err==OK:
 		var photo:=get_viewport().get_texture().get_image()
-		err=photo.save_jpg(folder.path_join("%s-%d-%d.jpg"%[file.c.code,int(Time.get_unix_time_from_system()),Time.get_ticks_msec()]),.94)
+		var filename := "%s-%d-%d.jpg"%[file.c.code,int(Time.get_unix_time_from_system()),Time.get_ticks_msec()]
+		err=photo.save_jpg(folder.path_join(filename),.94)
+		if err==OK:
+			file.field_photos.append({"file":filename,"id":subject,"room":level.room_name_at(player.global_position)})
+			_autosave()
 	GameState.show_message(tr("Field photograph saved") if err==OK else tr("Unable to save photograph"),2.)
-	item_transition=false
+	if subject.is_empty(): item_transition=false
 
 func _key_turn(unlock:=true,door:HingedDoor=null)->void:
 	if not is_instance_valid(held_model) or not _can_act():return

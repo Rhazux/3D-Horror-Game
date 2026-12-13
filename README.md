@@ -2,7 +2,19 @@
 
 **Shelved Files** je anglický název hry Odložené spisy. V téhle detektivce z pohledu první osoby se vracíš k neuzavřeným případům. Co svědek opravdu viděl, komu patří nalezený předmět a která část výpovědi se dá doložit? Závěry i důkazy do protokolu vybíráš sám.
 
-## Windows · 0.15.4-dev
+## Windows · 0.16-dev · Noční služba
+
+[**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/c9f61d63ce9b9c0124eec2e8f2b1326819cf703e/Odlozene-spisy-0.16-dev-Windows.zip) · [Snímky](docs/atlas-0.16/README.md) · [Interaktivní galerie ZIP](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/de39f1eb49e60556524420d48422aa9c672cf3d5/Odlozene-spisy-0.16-dev-Galerie.zip) · [Video s herním zvukem](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/development/astra-0.16/docs/atlas-0.16/vyjezd.mp4) · [Výkon](docs/atlas-0.16/vykon.md) · [Vývojový deník](wiki/vyvoj/stav-0-16.md)
+
+![Služebna ve Windows 0.16-dev](docs/atlas-0.16/images/office-12-west.jpg)
+
+Rozbal celý ZIP a spusť `Odlozene-spisy.exe`. Ve služebně otevři výjezdové tabule mezerníkem. **B** tě vezme k uzavřeným spisům a bílé tabuli. V terénu použij **1** pro svítilnu, **F** pro světlo, **E** pro nález a **J** pro deník. V místnosti označené páskou zaměř stopu vedle žlutého čísla. Protokol odevzdáš u východu.
+
+První adresou zůstává původní nemocnice sv. Anny. Všechny čtyři adresy mají vlastní místa nálezu. Nález těla sám o sobě neprokazuje, kde došlo k útoku. [Návod bez řešení](wiki/hra/navod-pro-hrace.md) · [Editovatelné modely Blenderu](assets-raw/blender/unit16/README.md)
+
+Vývojové sestavení. SHA-256 ZIPu `fc17005686442b6636b8f4fa22668ac0a9cf4c4536f17a360e1b467ab0707b99`.
+
+## Předchozí Windows · 0.15.4-dev
 
 [**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/4ac137b02cfde318948a9ba20146ceddc20e412b/Odlozene-spisy-0.15.4-dev-Windows.zip) · [Galerie a případy](docs/atlas-0.15.4/README.md) · [Výkon](docs/atlas-0.15.4/vykon.md) · [Deník](wiki/vyvoj/stav-0-15-4.md)
 

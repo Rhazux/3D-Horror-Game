@@ -14,7 +14,7 @@ var collected := false:
 	set(value):
 		collected = value
 		if is_instance_valid(ticket):
-			ticket.text = "✓  FILED" if value else "◆  RECORD"
+			ticket.text = str(data.get("plate","◆")) + ("  FILED" if value else "  RECORD")
 			ticket.modulate = Color("#344039") if value else Color("#761e15")
 var _busy := false
 var receiver:Node3D
@@ -49,11 +49,8 @@ func _ready() -> void:
 			Props.spawn(self, "case_recorder", Vector3.ZERO, 0, false)
 			_hit(Vector3(0.3, 0.12, 0.22), Vector3(0, 0.05, 0))
 		"sample":
-			_print("trace", Vector2(0.24, 0.12), Vector3(0, 0.006, 0), true, false, true)
-			# žlutý stanovací štítek s kódem vzorku
-			Geo.box(self, Vector3(0.07, 0.05, 0.003), Vector3(0.22, 0.025, 0.0), Mats.solid(Color(0.95, 0.78, 0.12), 0.6), Vector3(-25, 0, 0))
-			Geo.label(self, String(data.get("code", "A")), Vector3(0.22, 0.03, 0.012), Vector3(-25, 0, 0), 48, 0.0012, Color(0.1, 0.1, 0.1))
-			_hit(Vector3(0.6, 0.16, 0.4), Vector3(0.05, 0.06, 0))
+			preload("res://scripts/cases/stain_16.gd").stain(self,int(data.get("variant",0)),int(data.get("site",0)),data.get("supplement",false))
+			_hit(Vector3(.29,.09,.19),Vector3(0,.035,0))
 		"seat":
 			Geo.label(self, tr("interact.seat_sign"), Vector3(0, 0.95, 0), Vector3(0, 0, 0), 40, 0.0014, Color(0.95, 0.8, 0.3)).billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 			_hit(Vector3(0.6, 1.0, 0.6), Vector3(0, 0.5, 0))
@@ -67,11 +64,9 @@ func _ready() -> void:
 			# kovové pouzdro služebního klíče se štítkem otisku
 			Geo.box(self, Vector3(0.11, 0.025, 0.06), Vector3(0, 0.0125, 0), Mats.chrome(), Vector3.ZERO, false)
 			Geo.box(self, Vector3(0.05, 0.006, 0.018), Vector3(0.075, 0.006, 0), Mats.solid(Color(0.7, 0.6, 0.3), 0.4, 0.8), Vector3.ZERO, false)
-			Geo.box(self, Vector3(0.05, 0.035, 0.003), Vector3(-0.1, 0.02, 0.0), Mats.solid(Color(0.85, 0.85, 0.8), 0.6), Vector3(-25, 0, 0))
-			Geo.label(self, String(data.get("code", "O")), Vector3(-0.1, 0.024, 0.004), Vector3(-25, 0, 0), 40, 0.0011, Color(0.1, 0.1, 0.1))
 			_hit(Vector3(0.3, 0.1, 0.22), Vector3(0, 0.03, 0))
 		"trait":
-			_trait_model(String(data.get("trait", "A")))
+			_trait_model(String(data.get("control_tool",data.get("trait","A"))))
 		"overlay":
 			Geo.paper(self, Vector3(0, 0.002, 0), 0.0, "paper_a.png", 0.24)
 			_hit(Vector3(0.3, 0.06, 0.34), Vector3(0, 0.02, 0))
@@ -99,6 +94,7 @@ func _ready() -> void:
 	if kind in ["doc", "photo", "overlay", "trait", "tape", "sample", "print"]:
 		add_to_group("field_records")
 		# Folded stock, not a billboard. Keep the short tab inside the pick volume.
+		if data.get("supplement",false):return
 		var xy := Vector2(.092, -.112)
 		if kind == "photo": xy = Vector2(.062, -.05)
 		if kind in ["trait", "tape", "print"]: xy = Vector2(.098, -.079)
@@ -186,6 +182,7 @@ func _print(file: String, size_m: Vector2, center: Vector3, flat: bool, glow := 
 
 
 func focus_label(action: String) -> String:
+	if data.has("plate"):action = "%s   /   %s" % [data.plate,action]
 	if not is_instance_valid(ticket): return action
 	var title := String(data.get("title","")).strip_edges().get_slice("\n",0)
 	if title.is_empty() or title.contains("item."): return action
@@ -210,7 +207,7 @@ func get_prompt() -> String:
 		"trait":
 			match String(data.get("method","")):
 				"photo": return "Photograph detail"
-				"sample": return "Lift fibres with tape" if data.get("trait") == "C" else "Take cord with tweezers"
+				"sample": return "Lift fibres with tape" if data.get("control_tool",data.get("trait")) == "C" else "Take cord with tweezers"
 			return "Inspect trace"
 		"terminal": return ""
 	return "Read document"
@@ -227,7 +224,7 @@ func interact(_player: Node) -> void:
 	if kind == "trait" and not collected:
 		var method := String(data.get("method", ""))
 		if method == "sample":
-			var fibres: bool = data.get("trait") == "C"
+			var fibres: bool = data.get("control_tool",data.get("trait")) == "C"
 			var tool := "lift_tape" if fibres else "tweezers"
 			var scene := get_tree().current_scene
 			if scene and scene.has_method("_equip") and scene.file.held_tool != tool:
@@ -298,6 +295,9 @@ func interact(_player: Node) -> void:
 			ft.tween_property(flash, "light_energy", 0.0, 0.18)
 			await ft.finished
 			flash.queue_free()
+			if scene and scene.has_method("store_photo") and DisplayServer.get_name()!="headless":
+				await RenderingServer.frame_post_draw
+				scene.store_photo(evidence_id)
 			if is_instance_valid(grip):
 				grip.change_tool(restore)
 				scene.item_transition=false

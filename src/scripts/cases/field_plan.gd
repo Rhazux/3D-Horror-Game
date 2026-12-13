@@ -29,7 +29,10 @@ func add_area(title: String, area: Rect2) -> void:
 	rooms.append(area)
 	extent = area if rooms.size()==1 else extent.merge(area)
 
+var recovery:=""
 func survey(site, actor: Node3D) -> void:
+	if site.case_data.get("gen_version")==3 and int(site.case_data.level)==1:
+		recovery=Terms.room(site.case_data,site.case_data.find_place)
 	custom_minimum_size = Vector2(590,398)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	position_on_plan = xz(actor.global_position)
@@ -154,7 +157,7 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO,size),Color("#4c462810"))
 	for i in rooms.size():
 		var area := Rect2(screen(rooms[i].position),rooms[i].size*scale_m)
-		draw_rect(area,paper)
+		draw_rect(area,Color("#dfad54") if names[i]==recovery else paper)
 		draw_rect(area,ink,false,2.2)
 		draw_string(ThemeDB.fallback_font,area.get_center()+Vector2(-12,5),"%02d"%(i+1),HORIZONTAL_ALIGNMENT_CENTER,24,14,ink)
 	for point in openings:

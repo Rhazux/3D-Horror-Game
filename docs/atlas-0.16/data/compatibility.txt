@@ -1,0 +1,8 @@
+latestB-legacy_english   ·   LEGACY CASES 141 families 6 variants 16 failures 0
+latestB-legacy_outcomes   ·   RARE CASES 12 states 4 hints 72 comparisons 24 failures 0
+latestB-nc_career_test   ·   KARIÉRA: PASS
+latestB-nc_placement_test   ·   ROZMÍSTĚNÍ: PASS
+latestB-nc_v1_codes_test   ·   V1KÓDY: PASS
+latestB-nc_v3_registry_test   ·   V3 REGISTRY: PASS
+latest-legacy_archive_restart   ·   RESTART HISTORICAL ARCHIVE PASS attempts 2
+latest-investigation_ui_test   ·   PASS: vyšetřovací rozhraní

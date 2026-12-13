@@ -100,7 +100,7 @@ func build(id: String, wall_mat: Material) -> void:
 		var normal := Vector3.RIGHT if side_wall else Vector3.BACK
 		var tangent := Vector3.BACK if side_wall else Vector3.RIGHT
 		if float(link[2 if side_wall else 3]) == float(a[0 if side_wall else 1]): normal = -normal
-		var other := String(ROOMS[id][link[0]][0]) if link[0] >= 0 else {"hudba":"Main nave","provoz":"Main auditorium","zasobovani":"Public sorting floor"}[id] as String
+		var other := String(ROOMS[id][link[0]][0]) if link[0] >= 0 else {"hudba":"Public sanctuary","provoz":"Public cinema","zasobovani":"Parcel concourse"}[id] as String
 		for side: float in [1.0,-1.0]:
 			var face := normal*side
 			var where := frame.position+Vector3.UP*1.55+tangent*1.245+face*(.147 if link[0]==-1 and side>0 else .111)

@@ -1,4 +1,14 @@
-# Odložené spisy / Shelved Files · 0.15.4-dev
+# Odložené spisy / Shelved Files · 0.16-dev
+
+Internal Windows testing. No store upload or submission. Keep 0.15.4 available.
+
+[ZIP](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/c9f61d63ce9b9c0124eec2e8f2b1326819cf703e/Odlozene-spisy-0.16-dev-Windows.zip) · [Gallery](docs/atlas-0.16/README.md) · [Measurements](docs/atlas-0.16/vykon.md) · [QA notes](wiki/vyvoj/stav-0-16.md) · [Art sources and licences](assets-raw/blender/unit16/README.md)
+
+The GitHub download was checked against SHA-256 `fc17005686442b6636b8f4fa22668ac0a9cf4c4536f17a360e1b467ab0707b99`. The CRC and contents of all 17 entries were verified. The downloaded executable started on Windows. The 1080p laptop shortcut uses a borderless window on the primary display. The official editor exported the PCK for the existing custom Windows runtime. Do not silently substitute a different executable for profiling.
+
+17 scripted case completions, 262 historical code checks and a 32-scene placement sample passed. Agent sessions on pre-release candidates informed the last revisions. Still open for release review are human onboarding, a listening session, extended GPU stress, frame pacing, accessibility and full spatial inspection across seeds. No independent 1440p desktop results. No public release recommendation.
+
+## Previous Windows build · 0.15.4-dev
 
 Windows development build only. No Steam release, demo or submission. Store publication requires the owner's separate approval.
 

@@ -1,0 +1,1588 @@
+{
+  "Nemocnice": {
+    "before": {
+      "frames": 6945,
+      "fps": 133.578,
+      "low1": 85.291,
+      "low01": 57.15,
+      "p95": 9.603,
+      "p99": 10.618,
+      "max": 27.565,
+      "over16": 3,
+      "over33": 0,
+      "root_render_cpu_ms": 1.212,
+      "root_gpu_ms": 6.417,
+      "hand_gpu_ms": 0.2,
+      "process_ms": 9.414,
+      "physics_ms": 0.938,
+      "draws": 709.0,
+      "objects": 1328.0,
+      "triangles": 945154.0,
+      "vram_MiB": 1960.921,
+      "tex_MiB": 1690.688,
+      "load_ms": 8761,
+      "RAM_MiB": 2365.1,
+      "meters": 65.96,
+      "pipelines": 27,
+      "temperature.gpu": 79.43,
+      "clocks.current.graphics": 2440.29,
+      "power.draw": 87.78,
+      "utilization.gpu": 98.77,
+      "memory.used": 3311.93,
+      "worst": [
+        {
+          "tick": "1588",
+          "action": "input_interact",
+          "room": "Medical records",
+          "wall_ms": "27.565",
+          "root_gpu_ms": "5.741",
+          "hand_gpu_ms": "0.000",
+          "draws": "1027",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "1372",
+          "action": "input_interact",
+          "room": "Medical records",
+          "wall_ms": "21.702",
+          "root_gpu_ms": "6.166",
+          "hand_gpu_ms": "0.000",
+          "draws": "967",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "3042",
+          "action": "input_interact",
+          "room": "Nurses’ station",
+          "wall_ms": "19.610",
+          "root_gpu_ms": "7.116",
+          "hand_gpu_ms": "0.000",
+          "draws": "1376",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "1451",
+          "action": "input_journal",
+          "room": "Medical records",
+          "wall_ms": "13.684",
+          "root_gpu_ms": "6.213",
+          "hand_gpu_ms": "0.000",
+          "draws": "1014",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "144",
+          "action": "walk",
+          "room": "Reception",
+          "wall_ms": "13.509",
+          "root_gpu_ms": "6.500",
+          "hand_gpu_ms": "0.106",
+          "draws": "242",
+          "tool": "tweezers",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "1338",
+          "action": "input_interact",
+          "room": "Medical records",
+          "wall_ms": "13.326",
+          "root_gpu_ms": "5.956",
+          "hand_gpu_ms": "0.114",
+          "draws": "855",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "3105",
+          "action": "input_ui_accept",
+          "room": "Nurses’ station",
+          "wall_ms": "13.088",
+          "root_gpu_ms": "7.442",
+          "hand_gpu_ms": "0.226",
+          "draws": "1250",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "2401",
+          "action": "sprint",
+          "room": "Reception",
+          "wall_ms": "12.838",
+          "root_gpu_ms": "11.019",
+          "hand_gpu_ms": "0.195",
+          "draws": "1027",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        }
+      ],
+      "selected": {
+        "action:sprint": {
+          "frames": 976,
+          "fps": 127.849,
+          "p99": 11.284,
+          "max": 12.838,
+          "over16": 0
+        },
+        "action:rapid_turn": {
+          "frames": 67,
+          "fps": 124.572,
+          "p99": 9.44,
+          "max": 9.44,
+          "over16": 0
+        },
+        "action:door": {
+          "frames": 876,
+          "fps": 136.973,
+          "p99": 9.723,
+          "max": 11.575,
+          "over16": 0
+        },
+        "action:walk": {
+          "frames": 3878,
+          "fps": 132.692,
+          "p99": 10.375,
+          "max": 13.509,
+          "over16": 0
+        },
+        "action:input_interact": {
+          "frames": 706,
+          "fps": 136.249,
+          "p99": 9.951,
+          "max": 27.565,
+          "over16": 3
+        },
+        "action:input_ui_accept": {
+          "frames": 34,
+          "fps": 118.538,
+          "p99": 13.088,
+          "max": 13.088,
+          "over16": 0
+        },
+        "action:input_journal": {
+          "frames": 408,
+          "fps": 149.408,
+          "p99": 8.33,
+          "max": 13.684,
+          "over16": 0
+        },
+        "room:Reception": {
+          "frames": 2246,
+          "fps": 127.552,
+          "p99": 10.516,
+          "max": 13.509,
+          "over16": 0
+        },
+        "room:Medical records": {
+          "frames": 1885,
+          "fps": 152.209,
+          "p99": 8.461,
+          "max": 27.565,
+          "over16": 2
+        },
+        "room:Corridor A": {
+          "frames": 727,
+          "fps": 109.599,
+          "p99": 11.394,
+          "max": 12.035,
+          "over16": 0
+        },
+        "room:Nurses’ station": {
+          "frames": 607,
+          "fps": 115.137,
+          "p99": 10.888,
+          "max": 19.61,
+          "over16": 1
+        }
+      },
+      "mean_ms": 7.486
+    },
+    "after": {
+      "frames": 7646,
+      "fps": 147.078,
+      "low1": 91.81,
+      "low01": 63.812,
+      "p95": 8.766,
+      "p99": 9.842,
+      "max": 24.433,
+      "over16": 2,
+      "over33": 0,
+      "root_render_cpu_ms": 1.072,
+      "root_gpu_ms": 5.734,
+      "hand_gpu_ms": 0.198,
+      "process_ms": 8.428,
+      "physics_ms": 0.878,
+      "draws": 746.0,
+      "objects": 1367.0,
+      "triangles": 949556.0,
+      "vram_MiB": 2017.414,
+      "tex_MiB": 1732.375,
+      "load_ms": 9151,
+      "RAM_MiB": 2395.5,
+      "meters": 65.96,
+      "pipelines": 26,
+      "temperature.gpu": 84.53,
+      "clocks.current.graphics": 2416.18,
+      "power.draw": 93.46,
+      "utilization.gpu": 98.38,
+      "memory.used": 3142.19,
+      "worst": [
+        {
+          "tick": "1588",
+          "action": "input_interact",
+          "room": "Medical records",
+          "wall_ms": "24.433",
+          "root_gpu_ms": "5.425",
+          "hand_gpu_ms": "0.000",
+          "draws": "1073",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "1372",
+          "action": "input_interact",
+          "room": "Medical records",
+          "wall_ms": "23.071",
+          "root_gpu_ms": "5.492",
+          "hand_gpu_ms": "0.000",
+          "draws": "1005",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "3042",
+          "action": "input_interact",
+          "room": "Nurses’ station",
+          "wall_ms": "15.201",
+          "root_gpu_ms": "7.197",
+          "hand_gpu_ms": "0.000",
+          "draws": "1419",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "918",
+          "action": "door",
+          "room": "",
+          "wall_ms": "14.966",
+          "root_gpu_ms": "14.269",
+          "hand_gpu_ms": "0.199",
+          "draws": "523",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "1338",
+          "action": "input_interact",
+          "room": "Medical records",
+          "wall_ms": "12.522",
+          "root_gpu_ms": "5.332",
+          "hand_gpu_ms": "0.112",
+          "draws": "895",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "3105",
+          "action": "input_ui_accept",
+          "room": "Nurses’ station",
+          "wall_ms": "11.868",
+          "root_gpu_ms": "7.201",
+          "hand_gpu_ms": "0.212",
+          "draws": "1293",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "2600",
+          "action": "sprint",
+          "room": "Corridor A",
+          "wall_ms": "11.795",
+          "root_gpu_ms": "10.826",
+          "hand_gpu_ms": "0.192",
+          "draws": "1892",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "2397",
+          "action": "sprint",
+          "room": "Reception",
+          "wall_ms": "11.513",
+          "root_gpu_ms": "9.957",
+          "hand_gpu_ms": "0.192",
+          "draws": "1020",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        }
+      ],
+      "selected": {
+        "action:sprint": {
+          "frames": 1074,
+          "fps": 140.767,
+          "p99": 10.427,
+          "max": 11.795,
+          "over16": 0
+        },
+        "action:rapid_turn": {
+          "frames": 71,
+          "fps": 132.322,
+          "p99": 11.015,
+          "max": 11.015,
+          "over16": 0
+        },
+        "action:door": {
+          "frames": 963,
+          "fps": 150.268,
+          "p99": 8.919,
+          "max": 14.966,
+          "over16": 0
+        },
+        "action:walk": {
+          "frames": 4271,
+          "fps": 146.18,
+          "p99": 9.38,
+          "max": 11.067,
+          "over16": 0
+        },
+        "action:input_interact": {
+          "frames": 778,
+          "fps": 150.061,
+          "p99": 8.86,
+          "max": 24.433,
+          "over16": 2
+        },
+        "action:input_ui_accept": {
+          "frames": 36,
+          "fps": 129.435,
+          "p99": 11.868,
+          "max": 11.868,
+          "over16": 0
+        },
+        "action:input_journal": {
+          "frames": 453,
+          "fps": 165.866,
+          "p99": 7.098,
+          "max": 11.334,
+          "over16": 0
+        },
+        "room:Reception": {
+          "frames": 2468,
+          "fps": 140.166,
+          "p99": 9.66,
+          "max": 11.513,
+          "over16": 0
+        },
+        "room:Medical records": {
+          "frames": 2095,
+          "fps": 169.173,
+          "p99": 7.425,
+          "max": 24.433,
+          "over16": 2
+        },
+        "room:Corridor A": {
+          "frames": 782,
+          "fps": 117.88,
+          "p99": 10.951,
+          "max": 11.795,
+          "over16": 0
+        },
+        "room:Nurses’ station": {
+          "frames": 656,
+          "fps": 124.694,
+          "p99": 10.457,
+          "max": 15.201,
+          "over16": 0
+        }
+      },
+      "mean_ms": 6.799
+    }
+  },
+  "Kino": {
+    "before": {
+      "frames": 3226,
+      "fps": 140.314,
+      "low1": 75.948,
+      "low01": 32.777,
+      "p95": 8.323,
+      "p99": 9.816,
+      "max": 51.637,
+      "over16": 5,
+      "over33": 1,
+      "root_render_cpu_ms": 1.295,
+      "root_gpu_ms": 6.39,
+      "hand_gpu_ms": 0.199,
+      "process_ms": 9.716,
+      "physics_ms": 0.885,
+      "draws": 709.0,
+      "objects": 1374.0,
+      "triangles": 1249391.0,
+      "vram_MiB": 1318.275,
+      "tex_MiB": 1096.972,
+      "load_ms": 12044,
+      "RAM_MiB": 2284.5,
+      "meters": 31.98,
+      "pipelines": 26,
+      "temperature.gpu": 84.38,
+      "clocks.current.graphics": 2430.0,
+      "power.draw": 91.04,
+      "utilization.gpu": 98.89,
+      "memory.used": 2604.02,
+      "worst": [
+        {
+          "tick": "980",
+          "action": "walk",
+          "room": "Main auditorium",
+          "wall_ms": "51.637",
+          "root_gpu_ms": "6.078",
+          "hand_gpu_ms": "0.235",
+          "draws": "602",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "1246",
+          "action": "input_journal",
+          "room": "Main auditorium",
+          "wall_ms": "27.323",
+          "root_gpu_ms": "5.903",
+          "hand_gpu_ms": "0.000",
+          "draws": "638",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "703",
+          "action": "walk",
+          "room": "Main auditorium",
+          "wall_ms": "22.929",
+          "root_gpu_ms": "6.338",
+          "hand_gpu_ms": "0.197",
+          "draws": "471",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "1328",
+          "action": "input_journal",
+          "room": "Main auditorium",
+          "wall_ms": "20.149",
+          "root_gpu_ms": "6.488",
+          "hand_gpu_ms": "0.000",
+          "draws": "425",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "1008",
+          "action": "sprint",
+          "room": "Main auditorium",
+          "wall_ms": "19.172",
+          "root_gpu_ms": "6.368",
+          "hand_gpu_ms": "0.193",
+          "draws": "580",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "975",
+          "action": "walk",
+          "room": "Main auditorium",
+          "wall_ms": "14.505",
+          "root_gpu_ms": "6.916",
+          "hand_gpu_ms": "0.205",
+          "draws": "605",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "262",
+          "action": "walk",
+          "room": "Foyer",
+          "wall_ms": "12.557",
+          "root_gpu_ms": "11.153",
+          "hand_gpu_ms": "0.202",
+          "draws": "730",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "135",
+          "action": "walk",
+          "room": "Foyer",
+          "wall_ms": "11.027",
+          "root_gpu_ms": "8.523",
+          "hand_gpu_ms": "0.226",
+          "draws": "841",
+          "tool": "tweezers",
+          "journal": "0",
+          "storm": ""
+        }
+      ],
+      "selected": {
+        "action:sprint": {
+          "frames": 311,
+          "fps": 143.499,
+          "p99": 8.155,
+          "max": 19.172,
+          "over16": 1
+        },
+        "action:door": {
+          "frames": 281,
+          "fps": 131.391,
+          "p99": 8.926,
+          "max": 10.411,
+          "over16": 0
+        },
+        "action:walk": {
+          "frames": 2029,
+          "fps": 139.63,
+          "p99": 10.045,
+          "max": 51.637,
+          "over16": 2
+        },
+        "action:input_interact": {
+          "frames": 249,
+          "fps": 144.877,
+          "p99": 7.665,
+          "max": 7.86,
+          "over16": 0
+        },
+        "action:input_journal": {
+          "frames": 356,
+          "fps": 146.177,
+          "p99": 9.401,
+          "max": 27.323,
+          "over16": 2
+        },
+        "room:Foyer": {
+          "frames": 864,
+          "fps": 136.383,
+          "p99": 10.03,
+          "max": 12.557,
+          "over16": 0
+        },
+        "room:Main auditorium": {
+          "frames": 2106,
+          "fps": 140.396,
+          "p99": 9.844,
+          "max": 51.637,
+          "over16": 5
+        },
+        "room:Ticket lobby": {
+          "frames": 256,
+          "fps": 154.614,
+          "p99": 9.198,
+          "max": 9.938,
+          "over16": 0
+        }
+      },
+      "mean_ms": 7.127
+    },
+    "after": {
+      "frames": 3596,
+      "fps": 156.418,
+      "low1": 101.747,
+      "low01": 62.377,
+      "p95": 7.286,
+      "p99": 8.619,
+      "max": 24.831,
+      "over16": 1,
+      "over33": 0,
+      "root_render_cpu_ms": 1.025,
+      "root_gpu_ms": 5.775,
+      "hand_gpu_ms": 0.2,
+      "process_ms": 8.538,
+      "physics_ms": 0.759,
+      "draws": 737.0,
+      "objects": 1340.0,
+      "triangles": 1253096.0,
+      "vram_MiB": 1381.122,
+      "tex_MiB": 1135.606,
+      "load_ms": 10756,
+      "RAM_MiB": 2322.5,
+      "meters": 34.57,
+      "pipelines": 24,
+      "temperature.gpu": 86.49,
+      "clocks.current.graphics": 2396.0,
+      "power.draw": 94.9,
+      "utilization.gpu": 98.38,
+      "memory.used": 2411.24,
+      "worst": [
+        {
+          "tick": "1167",
+          "action": "input_interact",
+          "room": "Public cinema",
+          "wall_ms": "24.831",
+          "root_gpu_ms": "5.456",
+          "hand_gpu_ms": "0.000",
+          "draws": "613",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "774",
+          "action": "walk",
+          "room": "Public cinema",
+          "wall_ms": "14.415",
+          "root_gpu_ms": "14.180",
+          "hand_gpu_ms": "0.205",
+          "draws": "763",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "1246",
+          "action": "input_journal",
+          "room": "Public cinema",
+          "wall_ms": "13.512",
+          "root_gpu_ms": "5.436",
+          "hand_gpu_ms": "0.000",
+          "draws": "678",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "1133",
+          "action": "input_interact",
+          "room": "Public cinema",
+          "wall_ms": "11.368",
+          "root_gpu_ms": "5.385",
+          "hand_gpu_ms": "0.106",
+          "draws": "621",
+          "tool": "",
+          "journal": "0",
+          "storm": "storm"
+        },
+        {
+          "tick": "943",
+          "action": "walk",
+          "room": "Public cinema",
+          "wall_ms": "9.930",
+          "root_gpu_ms": "6.265",
+          "hand_gpu_ms": "0.208",
+          "draws": "662",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "135",
+          "action": "walk",
+          "room": "Foyer",
+          "wall_ms": "9.901",
+          "root_gpu_ms": "7.790",
+          "hand_gpu_ms": "0.210",
+          "draws": "877",
+          "tool": "tweezers",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "225",
+          "action": "walk",
+          "room": "Foyer",
+          "wall_ms": "9.665",
+          "root_gpu_ms": "8.708",
+          "hand_gpu_ms": "0.107",
+          "draws": "730",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "223",
+          "action": "walk",
+          "room": "Foyer",
+          "wall_ms": "9.643",
+          "root_gpu_ms": "8.653",
+          "hand_gpu_ms": "0.115",
+          "draws": "727",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        }
+      ],
+      "selected": {
+        "action:sprint": {
+          "frames": 334,
+          "fps": 154.489,
+          "p99": 8.392,
+          "max": 8.746,
+          "over16": 0
+        },
+        "action:door": {
+          "frames": 311,
+          "fps": 145.893,
+          "p99": 7.516,
+          "max": 9.009,
+          "over16": 0
+        },
+        "action:walk": {
+          "frames": 2271,
+          "fps": 156.138,
+          "p99": 8.76,
+          "max": 14.415,
+          "over16": 0
+        },
+        "action:input_interact": {
+          "frames": 276,
+          "fps": 160.742,
+          "p99": 8.74,
+          "max": 24.831,
+          "over16": 1
+        },
+        "action:input_journal": {
+          "frames": 404,
+          "fps": 165.97,
+          "p99": 7.011,
+          "max": 13.512,
+          "over16": 0
+        },
+        "room:Public cinema": {
+          "frames": 2352,
+          "fps": 156.808,
+          "p99": 8.642,
+          "max": 24.831,
+          "over16": 1
+        },
+        "room:Foyer": {
+          "frames": 959,
+          "fps": 151.516,
+          "p99": 8.597,
+          "max": 9.901,
+          "over16": 0
+        },
+        "room:Ticket lobby": {
+          "frames": 285,
+          "fps": 171.571,
+          "p99": 7.867,
+          "max": 8.293,
+          "over16": 0
+        }
+      },
+      "mean_ms": 6.393
+    }
+  },
+  "Třídírna": {
+    "before": {
+      "frames": 3364,
+      "fps": 146.325,
+      "low1": 91.758,
+      "low01": 59.144,
+      "p95": 8.325,
+      "p99": 9.568,
+      "max": 24.461,
+      "over16": 2,
+      "over33": 0,
+      "root_render_cpu_ms": 1.216,
+      "root_gpu_ms": 6.026,
+      "hand_gpu_ms": 0.199,
+      "process_ms": 9.467,
+      "physics_ms": 1.126,
+      "draws": 586.0,
+      "objects": 1212.0,
+      "triangles": 711240.0,
+      "vram_MiB": 1326.887,
+      "tex_MiB": 1121.105,
+      "load_ms": 10989,
+      "RAM_MiB": 2293.4,
+      "meters": 35.68,
+      "pipelines": 27,
+      "temperature.gpu": 85.6,
+      "clocks.current.graphics": 2430.0,
+      "power.draw": 91.45,
+      "utilization.gpu": 98.64,
+      "memory.used": 2790.24,
+      "worst": [
+        {
+          "tick": "940",
+          "action": "input_interact",
+          "room": "Public sorting floor",
+          "wall_ms": "24.461",
+          "root_gpu_ms": "5.784",
+          "hand_gpu_ms": "0.000",
+          "draws": "557",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "49",
+          "action": "walk",
+          "room": "Street entrance",
+          "wall_ms": "19.015",
+          "root_gpu_ms": "5.779",
+          "hand_gpu_ms": "0.171",
+          "draws": "590",
+          "tool": "sample",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "1019",
+          "action": "input_journal",
+          "room": "Public sorting floor",
+          "wall_ms": "12.748",
+          "root_gpu_ms": "5.531",
+          "hand_gpu_ms": "0.000",
+          "draws": "620",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "906",
+          "action": "input_interact",
+          "room": "Public sorting floor",
+          "wall_ms": "11.407",
+          "root_gpu_ms": "5.464",
+          "hand_gpu_ms": "0.117",
+          "draws": "563",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "1308",
+          "action": "door",
+          "room": "Public sorting floor",
+          "wall_ms": "11.391",
+          "root_gpu_ms": "9.454",
+          "hand_gpu_ms": "0.215",
+          "draws": "763",
+          "tool": "",
+          "journal": "0",
+          "storm": "storm"
+        },
+        {
+          "tick": "9",
+          "action": "walk",
+          "room": "Street entrance",
+          "wall_ms": "11.236",
+          "root_gpu_ms": "11.097",
+          "hand_gpu_ms": "0.200",
+          "draws": "587",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "1281",
+          "action": "sprint",
+          "room": "Public sorting floor",
+          "wall_ms": "10.900",
+          "root_gpu_ms": "9.644",
+          "hand_gpu_ms": "0.203",
+          "draws": "471",
+          "tool": "",
+          "journal": "0",
+          "storm": "storm"
+        },
+        {
+          "tick": "288",
+          "action": "walk",
+          "room": "Parcel acceptance",
+          "wall_ms": "10.690",
+          "root_gpu_ms": "8.987",
+          "hand_gpu_ms": "0.201",
+          "draws": "656",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        }
+      ],
+      "selected": {
+        "action:sprint": {
+          "frames": 376,
+          "fps": 141.129,
+          "p99": 9.722,
+          "max": 10.9,
+          "over16": 0
+        },
+        "action:door": {
+          "frames": 507,
+          "fps": 149.907,
+          "p99": 8.768,
+          "max": 11.391,
+          "over16": 0
+        },
+        "action:walk": {
+          "frames": 1830,
+          "fps": 143.03,
+          "p99": 9.784,
+          "max": 19.015,
+          "over16": 1
+        },
+        "action:input_interact": {
+          "frames": 264,
+          "fps": 153.641,
+          "p99": 8.031,
+          "max": 24.461,
+          "over16": 1
+        },
+        "action:input_journal": {
+          "frames": 387,
+          "fps": 159.207,
+          "p99": 7.906,
+          "max": 12.748,
+          "over16": 0
+        },
+        "room:Public sorting floor": {
+          "frames": 2052,
+          "fps": 146.448,
+          "p99": 9.514,
+          "max": 24.461,
+          "over16": 1
+        },
+        "room:Street entrance": {
+          "frames": 610,
+          "fps": 152.05,
+          "p99": 9.803,
+          "max": 19.015,
+          "over16": 1
+        },
+        "room:Parcel acceptance": {
+          "frames": 702,
+          "fps": 141.352,
+          "p99": 9.377,
+          "max": 10.69,
+          "over16": 0
+        }
+      },
+      "mean_ms": 6.834
+    },
+    "after": {
+      "frames": 3701,
+      "fps": 160.958,
+      "low1": 105.619,
+      "low01": 68.499,
+      "p95": 7.356,
+      "p99": 8.388,
+      "max": 23.365,
+      "over16": 1,
+      "over33": 0,
+      "root_render_cpu_ms": 0.971,
+      "root_gpu_ms": 5.475,
+      "hand_gpu_ms": 0.202,
+      "process_ms": 8.306,
+      "physics_ms": 0.676,
+      "draws": 613.0,
+      "objects": 1262.0,
+      "triangles": 713289.0,
+      "vram_MiB": 1384.469,
+      "tex_MiB": 1162.542,
+      "load_ms": 9964,
+      "RAM_MiB": 2338.9,
+      "meters": 35.68,
+      "pipelines": 28,
+      "temperature.gpu": 86.39,
+      "clocks.current.graphics": 2367.67,
+      "power.draw": 91.6,
+      "utilization.gpu": 97.53,
+      "memory.used": 2434.8,
+      "worst": [
+        {
+          "tick": "940",
+          "action": "input_interact",
+          "room": "Parcel concourse",
+          "wall_ms": "23.365",
+          "root_gpu_ms": "5.210",
+          "hand_gpu_ms": "0.000",
+          "draws": "571",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "1019",
+          "action": "input_journal",
+          "room": "Parcel concourse",
+          "wall_ms": "14.157",
+          "root_gpu_ms": "5.179",
+          "hand_gpu_ms": "0.000",
+          "draws": "638",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "906",
+          "action": "input_interact",
+          "room": "Parcel concourse",
+          "wall_ms": "10.827",
+          "root_gpu_ms": "5.114",
+          "hand_gpu_ms": "0.109",
+          "draws": "580",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "1280",
+          "action": "sprint",
+          "room": "Parcel concourse",
+          "wall_ms": "10.046",
+          "root_gpu_ms": "9.019",
+          "hand_gpu_ms": "0.197",
+          "draws": "464",
+          "tool": "",
+          "journal": "0",
+          "storm": "storm"
+        },
+        {
+          "tick": "1281",
+          "action": "sprint",
+          "room": "Parcel concourse",
+          "wall_ms": "9.831",
+          "root_gpu_ms": "8.936",
+          "hand_gpu_ms": "0.193",
+          "draws": "468",
+          "tool": "",
+          "journal": "0",
+          "storm": "storm"
+        },
+        {
+          "tick": "288",
+          "action": "walk",
+          "room": "Parcel acceptance",
+          "wall_ms": "9.682",
+          "root_gpu_ms": "8.515",
+          "hand_gpu_ms": "0.204",
+          "draws": "686",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "297",
+          "action": "walk",
+          "room": "Parcel acceptance",
+          "wall_ms": "9.502",
+          "root_gpu_ms": "8.517",
+          "hand_gpu_ms": "0.203",
+          "draws": "685",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "329",
+          "action": "walk",
+          "room": "Parcel acceptance",
+          "wall_ms": "9.399",
+          "root_gpu_ms": "8.472",
+          "hand_gpu_ms": "0.204",
+          "draws": "646",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        }
+      ],
+      "selected": {
+        "action:sprint": {
+          "frames": 410,
+          "fps": 153.83,
+          "p99": 8.704,
+          "max": 10.046,
+          "over16": 0
+        },
+        "action:door": {
+          "frames": 561,
+          "fps": 165.685,
+          "p99": 7.898,
+          "max": 9.314,
+          "over16": 0
+        },
+        "action:walk": {
+          "frames": 2020,
+          "fps": 157.919,
+          "p99": 8.469,
+          "max": 9.682,
+          "over16": 0
+        },
+        "action:input_interact": {
+          "frames": 288,
+          "fps": 167.709,
+          "p99": 6.852,
+          "max": 23.365,
+          "over16": 1
+        },
+        "action:input_journal": {
+          "frames": 422,
+          "fps": 173.4,
+          "p99": 6.775,
+          "max": 14.157,
+          "over16": 0
+        },
+        "room:Street entrance": {
+          "frames": 697,
+          "fps": 173.896,
+          "p99": 7.53,
+          "max": 8.545,
+          "over16": 0
+        },
+        "room:Parcel acceptance": {
+          "frames": 767,
+          "fps": 154.414,
+          "p99": 8.675,
+          "max": 9.682,
+          "over16": 0
+        },
+        "room:Parcel concourse": {
+          "frames": 2237,
+          "fps": 159.578,
+          "p99": 8.389,
+          "max": 23.365,
+          "over16": 1
+        }
+      },
+      "mean_ms": 6.213
+    }
+  },
+  "Kaple": {
+    "before": {
+      "frames": 3106,
+      "fps": 135.066,
+      "low1": 88.365,
+      "low01": 57.989,
+      "p95": 8.743,
+      "p99": 10.004,
+      "max": 26.775,
+      "over16": 1,
+      "over33": 0,
+      "root_render_cpu_ms": 1.211,
+      "root_gpu_ms": 6.63,
+      "hand_gpu_ms": 0.199,
+      "process_ms": 9.691,
+      "physics_ms": 1.296,
+      "draws": 655.0,
+      "objects": 1212.0,
+      "triangles": 763872.0,
+      "vram_MiB": 1276.38,
+      "tex_MiB": 1068.743,
+      "load_ms": 12319,
+      "RAM_MiB": 2302.0,
+      "meters": 38.03,
+      "pipelines": 27,
+      "temperature.gpu": 83.1,
+      "clocks.current.graphics": 2430.0,
+      "power.draw": 90.76,
+      "utilization.gpu": 98.42,
+      "memory.used": 2581.09,
+      "worst": [
+        {
+          "tick": "821",
+          "action": "input_interact",
+          "room": "Main nave",
+          "wall_ms": "26.775",
+          "root_gpu_ms": "6.612",
+          "hand_gpu_ms": "0.000",
+          "draws": "728",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "900",
+          "action": "input_journal",
+          "room": "Main nave",
+          "wall_ms": "15.718",
+          "root_gpu_ms": "6.338",
+          "hand_gpu_ms": "0.000",
+          "draws": "779",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "788",
+          "action": "input_interact",
+          "room": "Main nave",
+          "wall_ms": "14.291",
+          "root_gpu_ms": "6.542",
+          "hand_gpu_ms": "0.112",
+          "draws": "723",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "584",
+          "action": "walk",
+          "room": "Main nave",
+          "wall_ms": "12.195",
+          "root_gpu_ms": "6.848",
+          "hand_gpu_ms": "0.199",
+          "draws": "671",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "1170",
+          "action": "sprint",
+          "room": "Main nave",
+          "wall_ms": "11.698",
+          "root_gpu_ms": "10.612",
+          "hand_gpu_ms": "0.192",
+          "draws": "433",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "732",
+          "action": "walk",
+          "room": "Main nave",
+          "wall_ms": "11.389",
+          "root_gpu_ms": "9.967",
+          "hand_gpu_ms": "0.201",
+          "draws": "278",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "1306",
+          "action": "sprint",
+          "room": "Main nave",
+          "wall_ms": "11.128",
+          "root_gpu_ms": "9.976",
+          "hand_gpu_ms": "0.191",
+          "draws": "204",
+          "tool": "",
+          "journal": "0",
+          "storm": "storm"
+        },
+        {
+          "tick": "734",
+          "action": "walk",
+          "room": "Main nave",
+          "wall_ms": "11.054",
+          "root_gpu_ms": "9.866",
+          "hand_gpu_ms": "0.206",
+          "draws": "354",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        }
+      ],
+      "selected": {
+        "action:sprint": {
+          "frames": 651,
+          "fps": 127.271,
+          "p99": 10.281,
+          "max": 11.698,
+          "over16": 0
+        },
+        "action:door": {
+          "frames": 106,
+          "fps": 134.229,
+          "p99": 9.503,
+          "max": 9.675,
+          "over16": 0
+        },
+        "action:walk": {
+          "frames": 1779,
+          "fps": 137.425,
+          "p99": 10.004,
+          "max": 12.195,
+          "over16": 0
+        },
+        "action:input_interact": {
+          "frames": 231,
+          "fps": 134.92,
+          "p99": 8.642,
+          "max": 26.775,
+          "over16": 1
+        },
+        "action:input_journal": {
+          "frames": 339,
+          "fps": 139.275,
+          "p99": 8.735,
+          "max": 15.718,
+          "over16": 0
+        },
+        "room:Main nave": {
+          "frames": 2425,
+          "fps": 132.5,
+          "p99": 10.185,
+          "max": 26.775,
+          "over16": 1
+        },
+        "room:Narthex": {
+          "frames": 391,
+          "fps": 142.234,
+          "p99": 9.103,
+          "max": 10.388,
+          "over16": 0
+        },
+        "room:West porch": {
+          "frames": 290,
+          "fps": 149.075,
+          "p99": 9.547,
+          "max": 10.085,
+          "over16": 0
+        }
+      },
+      "mean_ms": 7.404
+    },
+    "after": {
+      "frames": 3416,
+      "fps": 148.583,
+      "low1": 96.671,
+      "low01": 64.748,
+      "p95": 7.835,
+      "p99": 9.031,
+      "max": 22.511,
+      "over16": 1,
+      "over33": 0,
+      "root_render_cpu_ms": 1.049,
+      "root_gpu_ms": 6.079,
+      "hand_gpu_ms": 0.199,
+      "process_ms": 8.579,
+      "physics_ms": 1.146,
+      "draws": 676.5,
+      "objects": 1246.0,
+      "triangles": 765114.0,
+      "vram_MiB": 1333.959,
+      "tex_MiB": 1110.179,
+      "load_ms": 11344,
+      "RAM_MiB": 2339.0,
+      "meters": 38.03,
+      "pipelines": 26,
+      "temperature.gpu": 86.27,
+      "clocks.current.graphics": 2410.0,
+      "power.draw": 95.58,
+      "utilization.gpu": 98.62,
+      "memory.used": 2178.78,
+      "worst": [
+        {
+          "tick": "821",
+          "action": "input_interact",
+          "room": "Public sanctuary",
+          "wall_ms": "22.511",
+          "root_gpu_ms": "5.984",
+          "hand_gpu_ms": "0.000",
+          "draws": "748",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "900",
+          "action": "input_journal",
+          "room": "Public sanctuary",
+          "wall_ms": "13.962",
+          "root_gpu_ms": "5.911",
+          "hand_gpu_ms": "0.000",
+          "draws": "808",
+          "tool": "",
+          "journal": "1",
+          "storm": ""
+        },
+        {
+          "tick": "787",
+          "action": "input_interact",
+          "room": "Public sanctuary",
+          "wall_ms": "12.706",
+          "root_gpu_ms": "5.935",
+          "hand_gpu_ms": "0.109",
+          "draws": "775",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "584",
+          "action": "walk",
+          "room": "Public sanctuary",
+          "wall_ms": "12.599",
+          "root_gpu_ms": "7.577",
+          "hand_gpu_ms": "0.199",
+          "draws": "686",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "1170",
+          "action": "sprint",
+          "room": "Public sanctuary",
+          "wall_ms": "11.211",
+          "root_gpu_ms": "10.252",
+          "hand_gpu_ms": "0.197",
+          "draws": "439",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "589",
+          "action": "walk",
+          "room": "Public sanctuary",
+          "wall_ms": "11.169",
+          "root_gpu_ms": "9.902",
+          "hand_gpu_ms": "0.201",
+          "draws": "681",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "587",
+          "action": "walk",
+          "room": "Public sanctuary",
+          "wall_ms": "11.071",
+          "root_gpu_ms": "9.917",
+          "hand_gpu_ms": "0.199",
+          "draws": "656",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        },
+        {
+          "tick": "590",
+          "action": "walk",
+          "room": "Public sanctuary",
+          "wall_ms": "11.018",
+          "root_gpu_ms": "9.906",
+          "hand_gpu_ms": "0.199",
+          "draws": "683",
+          "tool": "",
+          "journal": "0",
+          "storm": ""
+        }
+      ],
+      "selected": {
+        "action:sprint": {
+          "frames": 714,
+          "fps": 139.589,
+          "p99": 9.133,
+          "max": 11.211,
+          "over16": 0
+        },
+        "action:door": {
+          "frames": 114,
+          "fps": 146.053,
+          "p99": 8.385,
+          "max": 9.089,
+          "over16": 0
+        },
+        "action:walk": {
+          "frames": 1964,
+          "fps": 151.703,
+          "p99": 9.058,
+          "max": 12.599,
+          "over16": 0
+        },
+        "action:input_interact": {
+          "frames": 253,
+          "fps": 147.538,
+          "p99": 7.964,
+          "max": 22.511,
+          "over16": 1
+        },
+        "action:input_journal": {
+          "frames": 371,
+          "fps": 152.437,
+          "p99": 7.661,
+          "max": 13.962,
+          "over16": 0
+        },
+        "room:Public sanctuary": {
+          "frames": 2659,
+          "fps": 145.34,
+          "p99": 9.113,
+          "max": 22.511,
+          "over16": 1
+        },
+        "room:Narthex": {
+          "frames": 434,
+          "fps": 157.832,
+          "p99": 8.035,
+          "max": 8.766,
+          "over16": 0
+        },
+        "room:West porch": {
+          "frames": 323,
+          "fps": 166.01,
+          "p99": 8.38,
+          "max": 10.02,
+          "over16": 0
+        }
+      },
+      "mean_ms": 6.73
+    }
+  },
+  "Služebna": {
+    "before": {
+      "frames": 6276,
+      "fps": 523.014,
+      "low1": 378.424,
+      "low01": 277.568,
+      "p95": 2.308,
+      "p99": 2.469,
+      "max": 6.816,
+      "over16": 0,
+      "over33": 0,
+      "load_ms": 3144,
+      "temperature.gpu": 72.739,
+      "clocks.current.graphics": 2445.0,
+      "power.draw": 76.637,
+      "utilization.gpu": 95.957,
+      "memory.used": 1355.087,
+      "RAM_MiB": 1128.137,
+      "mean_ms": 1.912
+    },
+    "after": {
+      "frames": 4184,
+      "fps": 348.704,
+      "low1": 272.522,
+      "low01": 254.518,
+      "p95": 3.468,
+      "p99": 3.586,
+      "max": 4.279,
+      "over16": 0,
+      "over33": 0,
+      "load_ms": 3741,
+      "temperature.gpu": 76.545,
+      "clocks.current.graphics": 2431.25,
+      "power.draw": 81.59,
+      "utilization.gpu": 94.292,
+      "memory.used": 1358.75,
+      "RAM_MiB": 1160.027,
+      "mean_ms": 2.868
+    }
+  }
+}

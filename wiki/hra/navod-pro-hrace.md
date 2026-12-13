@@ -7,6 +7,20 @@ aliases: [Návod, Jak hrát]
 
 # První výjezd bez vyzrazení řešení
 
+## 0.16-dev · Od žluté pásky k vlastnímu závěru
+
+**Když ti chybí nahrávka**, zkontroluj v Case druhý stupeň nápovědy po přečtení zprávy a prezenční listiny. Jakmile máš obě, najdi stejný zvuk. Hodiny s pozdějším údajem v ten samý okamžik jdou napřed. Před porovnáním výpovědí převeď časy na jedny hodiny.
+
+**Ve služebně** se mezerníkem přibliž k tabulím. Fotografie vybírá adresu, na další tabuli zvol obtížnost a Depart. Klávesou J si před odjezdem můžeš vyzkoušet cvičení. B otevře zeď s uzavřenými spisy. Na Whiteboard můžeš psát, kreslit nebo si přes Pin from file připnout údaj. Po zadání textu stiskni Enter a klikni, kam jej chceš umístit. Poznámky se ukládají zvlášť pro každý pokus.
+
+**Na místě** si zapamatuj, kde byla oběť nalezena. V J otevři Case a Map & field guide. Na Beginner má místo nálezu zlatou výplň. Zelená čára vede přes dveře. Když je zamčeno, pod plánem najdeš seznam míst, kde hledat klíče. V kině odliš veřejný sál Public cinema od menšího služebního Auditorium.
+
+**Za páskou** kontroluj podlahu i nábytek. Žluté číslo propojuje nález, kartu Evidence a označení vzorku. Zaměř přímo předmět vedle čísla a použij E. Číslo není pořadí vyšetřování. Nález těla ještě neurčuje místo útoku. Srovnávací materiály zajištěné při převozu mohou ukázat běžný přenos. K obvinění potřebuješ další nezávislý záznam.
+
+**Časová osa** nabízí Compare original times. Zvol dvě pozorování stejné události a uprav čas druhého v sekundách. Původní čas zůstává u zdroje, přepočet je tvoje pracovní hypotéza. U fotografie si v Evidence otevři Field photographs. Do protokolu přilož původní záznam.
+
+**Návrat** přes Save Case and Return uloží rozehraný spis. Pro uzavření vyber ve Final Report odpovědi a podklady, dojdi k východu a odevzdej protokol. Teprve uzavřené případy se objeví na stěně B.
+
 Ve služebně stiskni **Mezerník**, vyber fotografii místa a na sousední tabuli zvol **Beginner** a **Depart**. V prvním spisu stačí zjistit, koho obviníš a jaký předmět byl použit. Poznamenej si čas a místnost z úvodního spisu. Úvodní vodítko tě nasměruje k prvnímu místu, které stojí za to prohledat.
 
 Chceš si nejdřív vyzkoušet odběr? Ve služebně otevři **J** a zvol praktický nácvik. Na stole rozsviť baterku, přečti služební list, vyzkoušej tyčinku a štětec a porovnej vzorky. Cvičení můžeš přeskočit.

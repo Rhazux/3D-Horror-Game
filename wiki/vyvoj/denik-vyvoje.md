@@ -7,6 +7,12 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-13 · 0.16-dev
+
+[[stav-0-16|Noční služba]] přidává 27 modelů z Blenderu, spisy a archivní fotografie na nástěnce, kresbu uloženou podle pokusu a výjezdy k označenému místu nálezu. V nemocnici se při samostatném průchodu minuly dvě kazety na stole sesterny. Na druhém stupni nápovědy je proto skutečný nábytek i část místnosti. Deník a verdikt nyní používají stejné počítadlo. V kině a třídírně jsme opravili rekonstrukci převzetí klíče, která chybně předpokládala odpolední vznik otisku.
+
+[Galerie](../../docs/atlas-0.16/README.md) · [Výkon](../../docs/atlas-0.16/vykon.md) · [Měření a testy](../../docs/atlas-0.16/data/)
+
 ## 2026-12-13 · 0.15.4-dev
 
 [[stav-0-15-4|Výkon, světlo a čtyři vyšetřování]] · [Galerie](../../docs/atlas-0.15.4/README.md) · [Výsledky](../../docs/atlas-0.15.4/vykon.md)

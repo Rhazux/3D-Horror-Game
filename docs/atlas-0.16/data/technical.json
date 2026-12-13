@@ -1,0 +1,206 @@
+[
+  {
+    "code": "N113-AAG6L-A",
+    "map": 1,
+    "level": 1,
+    "metres": 648.92,
+    "score": [
+      2,
+      2
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N123-AAG6M-A",
+    "map": 1,
+    "level": 2,
+    "metres": 394.68,
+    "score": [
+      2,
+      2
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N133-AAG6N-A",
+    "map": 1,
+    "level": 3,
+    "metres": 623.62,
+    "score": [
+      3,
+      3
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N143-AAG6P-A",
+    "map": 1,
+    "level": 4,
+    "metres": 574.85,
+    "score": [
+      3,
+      3
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N213-AAG6Q-A",
+    "map": 2,
+    "level": 1,
+    "metres": 355.79,
+    "score": [
+      2,
+      2
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N223-AAG6R-A",
+    "map": 2,
+    "level": 2,
+    "metres": 392.16,
+    "score": [
+      3,
+      3
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N223-AD5JS-A",
+    "map": 2,
+    "level": 2,
+    "metres": 368.18,
+    "score": [
+      2,
+      2
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N233-AAG6S-A",
+    "map": 2,
+    "level": 3,
+    "metres": 323.21,
+    "score": [
+      3,
+      3
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N243-AAG6T-A",
+    "map": 2,
+    "level": 4,
+    "metres": 317.59,
+    "score": [
+      4,
+      4
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N313-AAG6U-A",
+    "map": 3,
+    "level": 1,
+    "metres": 423.22,
+    "score": [
+      2,
+      2
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N323-AAG6V-A",
+    "map": 3,
+    "level": 2,
+    "metres": 346.81,
+    "score": [
+      2,
+      2
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N333-AAG6W-A",
+    "map": 3,
+    "level": 3,
+    "metres": 395.42,
+    "score": [
+      4,
+      4
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N343-AAG6X-A",
+    "map": 3,
+    "level": 4,
+    "metres": 404.57,
+    "score": [
+      3,
+      3
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N413-AAG6Y-A",
+    "map": 4,
+    "level": 1,
+    "metres": 307.96,
+    "score": [
+      3,
+      3
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N423-AAG6Z-A",
+    "map": 4,
+    "level": 2,
+    "metres": 356.8,
+    "score": [
+      2,
+      2
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N433-AAG62-A",
+    "map": 4,
+    "level": 3,
+    "metres": 471.81,
+    "score": [
+      4,
+      4
+    ],
+    "archive": true,
+    "errors": 0
+  },
+  {
+    "code": "N443-AAG63-A",
+    "map": 4,
+    "level": 4,
+    "metres": 409.02,
+    "score": [
+      3,
+      3
+    ],
+    "archive": true,
+    "errors": 0
+  }
+]

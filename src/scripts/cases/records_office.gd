@@ -175,6 +175,9 @@ func refit_board() -> void:
 		board.refresh_surface()
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(world) and is_instance_valid(page) and page==world.review.tools:
+		if world.review.touch(event):get_viewport().set_input_as_handled()
+		return
 	if not is_instance_valid(board) or page != board:
 		return
 	# Esc steps back one level: dispatch order -> addresses -> office.
@@ -224,6 +227,7 @@ func update_hint(label: String) -> void:
 		hint.text = key_for("interact") + "   " + label
 	else:
 		hint.text = tr("office.hint").format({"board":key_for("planning_board"),"book":key_for("journal")})
+		hint.text+="   ·   B   Evidence wall"
 		if File.has_save():
 			hint.text += "   ·   " + tr("menu.continue")
 
@@ -237,7 +241,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	var focus := get_viewport().gui_get_focus_owner()
 	if focus is LineEdit or focus is TextEdit:
 		return
-	if event.is_action_pressed("planning_board"):
+	if event is InputEventKey and event.pressed and event.keycode==KEY_B:
+		if is_instance_valid(page):close_page()
+		else:open_station("wall")
+	elif event.is_action_pressed("planning_board"):
 		if is_instance_valid(page): close_page()
 		else: open_station("board")
 	elif event.is_action_pressed("journal"):
@@ -278,6 +285,10 @@ func open_station(id: String) -> void:
 	if is_instance_valid(page):
 		return
 	enable_desk()
+	if id in ["wall","dry"]:
+		page=world.review.show_board(self,id)
+		PerfGovernor.reading=true
+		return
 	if id in ["locations","dispatch","board"]:
 		if board.current_large != GameState.text_large:
 			install_board()

@@ -7,6 +7,10 @@ aliases: [Optimalizace, Performance, FPS]
 
 # Výkon a optimalizace
 
+## 0.16-dev · Noční služba
+
+[Srovnání stejných tras před a po, 1 % a 0,1 % low, čas snímků a načítání](../../docs/atlas-0.16/vykon.md). Samostatná kontrola otočení v kanceláři zachovává rozlišení i profil map. [[stav-0-16|Stav a limity ověření]].
+
 ## 0.14.1-dev · srovnání exe na notebooku
 
 [Časy a postup](../../docs/atlas-0.14.1/VYKON.md) · [Data po snímcích](../../docs/atlas-0.14.1/data/benchmark/)

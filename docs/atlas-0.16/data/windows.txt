@@ -1,0 +1,33 @@
+cyclesB
+CYCLE 0 office streams 2 nodes 1082 resources 419.0
+HINT Look for a cassette at Nurses’ station · table · southeast. Aim at the cassette itself and press E. TOTAL 20
+RETURN 0
+CYCLE 1 office streams 2 nodes 1089 resources 586.0
+RETURN 1
+CYCLE 2 office streams 2 nodes 1090 resources 596.0
+RETURN 2
+CYCLE 3 office streams 2 nodes 1091 resources 600.0
+RETURN 3
+CYCLE 4 office streams 2 nodes 1092 resources 601.0
+LIFECYCLE PASS [2, 2, 2, 2, 2]
+
+gearD
+PICTURES 1
+USED pouzdro 1
+USED unit16_sample 1
+USED unit16_B 1
+USED unit16_C 1
+KIT { "3": true, "2": true, "5": true, "6": true }
+
+filedB
+LOADED 0
+SAVED 5 true
+OFFICE INPUT PASS
+
+reloadB
+LOADED 5
+SAVED 5 true
+OFFICE INPUT PASS
+
+historyB
+HISTORY N313-AFUXK-A

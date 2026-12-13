@@ -7,6 +7,10 @@ aliases: [Wiki, Rozcestník wiki]
 
 # Odložené spisy – wiki projektu
 
+## 2026-12-13 · 0.16-dev
+
+[[stav-0-16|Noční služba, místa nálezu a agentní testy]] · [[navod-pro-hrace|První výjezd]] · [Galerie](../docs/atlas-0.16/README.md)
+
 ## 2026-12-13 · 0.15.4-dev
 
 [[stav-0-15-4|Výkon, světlo a čtyři vyšetřování]] · [Galerie](../docs/atlas-0.15.4/README.md) · [Výsledky](../docs/atlas-0.15.4/vykon.md)

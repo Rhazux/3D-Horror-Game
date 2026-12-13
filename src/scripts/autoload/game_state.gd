@@ -29,7 +29,7 @@ var master_volume := 0.8
 var music_volume := 0.7
 var mouse_sensitivity := 1.0
 var sfx_volume := 1.0
-var fullscreen := false
+var fullscreen := true
 const PRESETS := [[false, false, false, false, 0], [true, false, false, true, 1], [true, true, true, true, 2], [true, true, true, true, 3]]
 var multisample := 2
 var frame_limit := 0
@@ -332,10 +332,28 @@ func apply_settings() -> void:
 		if bi >= 0:
 			AudioServer.set_bus_volume_db(bi, linear_to_db(maxf(sfx_volume, 0.0001)))
 	if DisplayServer.get_name() != "headless":
-		var want := DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
+		# Non-exclusive fullscreen follows the primary desktop, even after moving
+		# the window between monitors. Isolated QA may request the same mode.
+		var borderless := fullscreen or ("--primary-borderless" in OS.get_cmdline_user_args() and not DataDir.is_default())
+		var primary := DisplayServer.get_primary_screen()
+		if borderless and DisplayServer.window_get_current_screen() != primary:
+			DisplayServer.window_set_current_screen(primary)
+		var exact := OS.get_name() == "Windows" and borderless
+		var want := DisplayServer.WINDOW_MODE_FULLSCREEN if borderless and not exact else DisplayServer.WINDOW_MODE_WINDOWED
 		if DisplayServer.window_get_mode() != want:
 			DisplayServer.window_set_mode(want)
-		if not fullscreen and window_resolution.x > 0 and window_resolution.y > 0 and DisplayServer.window_get_size() != window_resolution:
+		if OS.get_name() == "Windows":
+			if DisplayServer.window_get_flag(DisplayServer.WINDOW_FLAG_BORDERLESS) != exact:
+				DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS,exact)
+			if exact:
+				var origin := DisplayServer.screen_get_position(primary)
+				var extent := DisplayServer.screen_get_size(primary)
+				if DisplayServer.window_get_size() != extent: DisplayServer.window_set_size(extent)
+				if DisplayServer.window_get_position() != origin: DisplayServer.window_set_position(origin)
+			elif DisplayServer.window_get_size() == DisplayServer.screen_get_size(primary):
+				DisplayServer.window_set_size(Vector2i(1280,720))
+				DisplayServer.window_set_position(DisplayServer.screen_get_position(primary) + (DisplayServer.screen_get_size(primary)-Vector2i(1280,720))/2)
+		if not borderless and window_resolution.x > 0 and window_resolution.y > 0 and DisplayServer.window_get_size() != window_resolution:
 			DisplayServer.window_set_size(window_resolution)
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
 	get_tree().call_group("quality_listeners", "apply_quality", high_quality)

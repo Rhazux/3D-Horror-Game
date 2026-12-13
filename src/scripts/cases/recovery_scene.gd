@@ -1,0 +1,150 @@
+extends RefCounted
+## Once per dispatch. Visual RNG is independent from scenario RNG.
+const Dir = "res://assets/unit16/"
+const Evidence = preload("res://scripts/cases/case_evidence.gd")
+const Sheet = preload("res://scripts/cases/scene_manifest.gd")
+const Tent = preload("res://assets/unit16/tent.glb")
+const Scale = preload("res://assets/unit16/scales.png")
+
+static func prop(parent: Node3D, key:String, position:Vector3, yaw:float=0.) -> Node3D:
+	var asset := load(Dir+key+".glb") as PackedScene
+	var item := asset.instantiate() as Node3D
+	item.position = position
+	item.rotation.y = yaw
+	parent.add_child(item)
+	return item
+
+static func marker(parent:Node3D, number:int, at:Vector3, yaw:float, id:String) -> void:
+	var tent := Tent.instantiate() as Node3D
+	tent.name="Exhibit%02d"%number
+	tent.set_meta("record",id)
+	parent.add_child(tent)
+	tent.position=at
+	tent.rotation.y=yaw
+	for model: MeshInstance3D in tent.find_children("*","MeshInstance3D",true,false):
+		for i in model.mesh.get_surface_count():
+			var base := model.mesh.surface_get_material(i) as StandardMaterial3D
+			if not base or not base.resource_name.begins_with("Number plate"):continue
+			var mat := base.duplicate() as StandardMaterial3D
+			mat.albedo_texture = Scale
+			mat.albedo_color=Color("#b0843f")
+			mat.metallic_specular=.13
+			mat.roughness=.66
+			mat.uv1_offset = Vector3((number-1)%4,(number-1)/4,0)*.25
+			mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			model.set_surface_override_material(i,mat)
+			tent.set_meta("printed",true)
+
+static func vacant(level,role:String,at:Vector3,half:float,avoid:Array,strict:=true) -> bool:
+	var point := Vector2(at.x,at.z)
+	var rect := Rect2(point-Vector2.ONE*half,Vector2.ONE*half*2)
+	if not level.room_rects[role].grow(-.09).encloses(rect):return false
+	for box:Rect2 in level._blocked[role]:
+		if box.intersects(rect):return false
+	if strict:
+		for box:Rect2 in level._access[role]:
+			if box.intersects(rect):return false
+	for d:Vector3 in level.room_doors[role]:
+		if d.distance_to(at)<1.17+half:return false
+	for old:Rect2 in avoid:
+		if rect.intersects(old):return false
+	return true
+
+static func nearest(level,role:String,base:Vector3,avoid:Array,half:float,offset:float) -> Vector3:
+	for ring in 17:
+		for j in 20:
+			var spot:=base+Vector3.RIGHT.rotated(Vector3.UP,offset+j*PI*.1)*(.28+ring*.13)
+			if vacant(level,role,spot,half,avoid,ring<9):return spot
+	return Vector3.INF
+
+static func install(level,file) -> void:
+	if file.survey.is_empty():return
+	var survey:Dictionary=file.survey
+	var role:String=survey.role
+	var root:=Node3D.new()
+	root.name="Discovery"
+	level.add_child(root)
+	var bounds:Rect2=level.room_rects[role]
+	var mid:=Vector3(bounds.get_center().x,0,bounds.get_center().y)
+	var doors:Array=level.room_doors[role]
+	var entry:Vector3=doors.front() if doors.size() else mid
+	var avoid: Array=[]
+	for node:Node3D in level.evidence_nodes.values():
+		if node.position.y<.3:avoid.append(Rect2(node.position.x-.26,node.position.z-.2,.52,.4))
+	var points: Array=[]
+	for d:Vector3 in doors:
+		var dir:=d-mid
+		var side:=Vector3(signf(dir.x),0,0) if absf(dir.x)/bounds.size.x>absf(dir.z)/bounds.size.y else Vector3(0,0,signf(dir.z))
+		var pos:=Vector3(d.x,2.14,d.z)+side*.155
+		if points.any(func(o):return o.distance_to(pos)<1.):continue
+		points.append(pos)
+		prop(root,"tape"+str(survey.web),pos,atan2(side.x,side.z))
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=survey.layout
+	var axis:=rng.randf_range(0,TAU)
+	var exhibits:Array=[]
+	for id:String in survey.marks:
+		if survey.extra.has(id):continue
+		var n:Node3D=level.evidence_nodes[id]
+		var floor_pos:=Vector3(n.position.x,0,n.position.z)
+		var a:=nearest(level,role,floor_pos,avoid,.096,axis)
+		if a==Vector3.INF:
+			root.set_meta("unplaced_"+id,true)
+			continue
+		avoid.append(Rect2(a.x-.099,a.z-.099,.198,.198))
+		exhibits.append([id,a])
+	# Flat removable sheets with a reserved strip for a tent. No solid walls
+	# or furniture are introduced in routes, nav clearance or swing arcs.
+	var pos0:=mid
+	for id:String in survey.extra:
+		var record:Dictionary=survey.extra[id].duplicate()
+		var base:=nearest(level,role,pos0,avoid,.32,axis)
+		if base==Vector3.INF:base=nearest(level,role,mid,avoid,.297,axis+.9)
+		if base==Vector3.INF:
+			root.set_meta("unplaced_"+id,true)
+			continue
+		avoid.append(Rect2(base.x-.299,base.z-.299,.598,.598))
+		var yaw:=atan2(entry.x-base.x,entry.z-base.z)+rng.randf_range(-.26,.26)
+		var sheet:=Geo.node(root,base)
+		sheet.rotation.y=yaw
+		Geo.box(sheet,Vector3(.462,.002,.279),Vector3.UP*.001,Mats.sheet(),Vector3.ZERO,false)
+		Geo.box(sheet,Vector3(.45,.0006,.009),Vector3(0,.0025,.12),Mats.leather(Color("#873f2a")),Vector3.ZERO,false)
+		var object:=Evidence.new()
+		record.plate=survey.marks[id]
+		record.variant=Sheet.sequence(file.c,id)%16
+		record.site=int(file.c.map)
+		object.configure(record)
+		object.position=base+Vector3(-.065,.002,0).rotated(Vector3.UP,yaw)
+		object.rotation.y=yaw
+		level.add_child(object)
+		level.evidence_nodes[id]=object
+		exhibits.append([id,base+Vector3(.151,.002,0).rotated(Vector3.UP,yaw)])
+		axis+=2.4
+	for pair:Array in exhibits:
+		var spot:Vector3=pair[1]
+		marker(root,int(survey.marks[pair[0]]),spot,atan2(entry.x-spot.x,entry.z-spot.z),pair[0])
+	var theme:=nearest(level,role,mid,avoid,.165,axis)
+	if theme!=Vector3.INF:prop(root,"context"+str(int(file.c.map)),theme,axis)
+	if file.c.pavilion=="provoz":
+		_screening_room(level,root)
+	root.set_meta("doors",points.size())
+	root.set_meta("count",exhibits.size())
+
+# The small staff auditorium is distinct from the public cinema.
+# Test the remaining wall span after generating all furniture, apertures and records.
+static func _screening_room(level,root:Node3D) -> void:
+	if not level.room_rects.has("X"):return
+	var room:Rect2=level.room_rects.X
+	for side:Vector2 in [Vector2.UP,Vector2.DOWN,Vector2.LEFT,Vector2.RIGHT]:
+		for t:float in [.5,.32,.68]:
+			var p:=room.get_center()+room.size*side*.5-side*.21+side.orthogonal()*room.size*(t-.5)
+			var ext:=side.abs()*.102+side.orthogonal().abs()*.918
+			var rect:=Rect2(p-ext,ext*2.)
+			if not room.encloses(rect) or not level._free_wall("X",rect) or level._window_hit("X",rect,2.52):continue
+			if level.room_doors.X.any(func(d:Vector3):return Vector2(d.x,d.z).distance_to(p)<1.86):continue
+			var frame:=Geo.node(root,Vector3(p.x,1.98,p.y),rad_to_deg(atan2(-side.x,-side.y)))
+			Geo.box(frame,Vector3(1.71,.977,.036),Vector3.ZERO,Mats.rubber())
+			Geo.box(frame,Vector3(1.643,.914,.005),Vector3.BACK*.022,Mats.solid(Color("#cec9b5"),.92))
+			for y in [-.504,.504]:Geo.cyl(frame,.028,1.78,Vector3(0,y,0),Mats.dark_metal(),Vector3(0,0,90))
+			Geo.sign_plate(frame,"STAFF SCREENING",Vector3(0,.633,.015),0,.76,.101)
+			return

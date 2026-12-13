@@ -411,8 +411,14 @@ func _redraw() -> void:
 				var plan := preload("res://scripts/cases/field_plan.gd").new()
 				plan.survey(field_level,field_actor)
 				_right.add_child(plan)
-				_right.add_child(_para("North ↑     Blue · you     Red · street exit     Gaps · doorways",17,INK_BLUE))
+				_right.add_child(_para("North ↑    Blue · you    Red · exit    Gaps · doors",17,INK_BLUE))
 				var doors := _para("Select a room below to trace its doorways on the plan. A locked door still needs its key.",17,INK_BLUE)
+				if plan.recovery!="":
+					var site:=plan.names.find(plan.recovery)
+					if site>=0:
+						_right.add_child(_para("Gold   /   %02d   %s   ·   place of discovery"%[site+1,plan.recovery],19,RED))
+						doors.text=plan.directions(site)
+						plan.queue_redraw()
 				_right.add_child(doors)
 				var key := GridContainer.new()
 				key.columns = 3
@@ -517,7 +523,7 @@ func _page_tools() -> void:
 		_book_link(_left, entry[1], entry[0])
 		_left.add_child(_para(tr(entry[2]), 18, INK_SOFT))
 	_right.add_child(_heading(tr("Current lead"), 34))
-	_right.add_child(_hand(_next_lead() if not f.display_evidence().is_empty() else Brief.view(f.c).first_task, 25, INK_BLUE))
+	_right.add_child(_hand(_next_lead() if f.is_v3() or not f.display_evidence().is_empty() else Brief.view(f.c).first_task, 25, INK_BLUE))
 
 # ------------------------------------------------------------ stránka SPIS
 const FIELD_GUIDE_V3 := "1   {kit} shows the kit. Use the wheel or pick a slot. {torch} flashlight · {light} switch · {camera} camera (left click). Aim until you see {use}. Move closer if the key disappears.\n\n2   {swab} swab · {brush} brush · {tweezers} tweezers · {tape} fibre tape. Press {use} at the mark. Open Evidence in {journal} and pick Next check. Use Laboratory for blood and prints.\n\n3   Compare a characteristic. Test it in People. Check the time against records and alibis. Remove a filter to test another idea.\n\n4   Use in report cites a record. Support each answer in Final Report and submit at the exit."
@@ -641,6 +647,8 @@ func _page_spis() -> void:
 
 ## The next step that follows from what the player has, without naming an answer.
 func _next_lead() -> String:
+	if f.is_v3() and not f.has("ohledani"):
+		return f.Survey.start(f.c)
 	if f.is_v3() and not f.has("soupis"):
 		return "Check the attendance list in the %s. Follow the staff door at the far end of the main hall. Use the floor plan in Field Guide." % Brief.Terms.room(f.c,"R") if f.c.pavilion!="prijem" else "Check the attendance list in Corridor A. Use Field Guide for the floor plan."
 	if f.is_new() and f.draft_filled()==f.dims().size():
@@ -667,17 +675,14 @@ func _next_lead() -> String:
 func _overview() -> void:
 	_right.add_child(_heading(tr("overview.heading"), 28))
 	var found: Array = f.display_evidence()
-	var total := 0
-	for e: Dictionary in f.c["evidence"]:
-		if not e.kind in ["terminal", "phone","intro"]:
-			total += 1
+	var total: int = f.record_total()
 	var waiting := 0
 	for e: Dictionary in found:
 		if e.kind in ["print","sample"] and not (f.processed if f.is_new() else f.analysed).has(e.id):
 			waiting += 1
 	var tiles := HBoxContainer.new()
 	tiles.add_theme_constant_override("separation", 12)
-	tiles.add_child(_tile(tr("overview.records"), "%d / %d" % [found.filter(func(e: Dictionary) -> bool: return not e["kind"] in ["terminal", "phone"]).size(), total], INK))
+	tiles.add_child(_tile(tr("overview.records"), "%d / %d" % [found.size(), total], INK))
 	tiles.add_child(_tile(tr("overview.unread"), str(f.unread.size()), RED if f.unread.size() > 0 else INK_SOFT))
 	tiles.add_child(_tile(tr("overview.samples"), str(waiting), RED if waiting > 0 else INK_SOFT))
 	_right.add_child(tiles)
@@ -826,18 +831,37 @@ func _page_suspects() -> void:
 # ------------------------------------------------------------ stránka DŮKAZY
 func _where(e: Dictionary) -> String:
 	if e.has("field_location"):
-		return String({"hudba":"Main nave","provoz":"Main auditorium","zasobovani":"Public sorting floor"}.get(f.c.pavilion,Brief.Terms.room(f.c,e.room)))
+		return String({"hudba":"Public sanctuary","provoz":"Public cinema","zasobovani":"Parcel concourse"}.get(f.c.pavilion,Brief.Terms.room(f.c,e.room)))
 	return Brief.Terms.room(f.c,e.room)
 
 func _field_hint(stage: int) -> String:
 	f.hints_used += 1
 	var guidance := _next_lead()
+	if not f.has("ohledani"):
+		return guidance+(" Open Field Guide and select the room where the victim was found. Aim at the numbered exhibits, then follow the tool prompt." if stage>1 else "")
 	var first := String(Brief.view(f.c).first_task)
 	if f.display_evidence().is_empty() or not f.has("soupis"):
 		if stage == 1: return first
 		var route := String(ROUTE_NOTES.get(f.c.pavilion,""))
 		if stage == 2: return route
 		return first + "  " + ("Follow the chequered floor to Corridor A." if f.c.pavilion=="prijem" else "Cross the large public hall. Use the staff door near the far right corner, then follow the side plates.") + " Sweep the desk and shelves with your torch. Look for the red stripe on a buff tab. Aim at the paper until Read document appears."
+	# A location request should use the physical shelf, even for an unread tape.
+	# Never read the offset, which statement is correct or the solution here.
+	var recordings := 0
+	var missing := ""
+	for e: Dictionary in f.c.evidence:
+		if e.kind != "tape": continue
+		recordings += 1
+		if missing.is_empty() and not f.has(e.id): missing = e.id
+	if recordings >= 2:
+		if not missing.is_empty():
+			if stage == 1: return "Which recordings cover the same event? Check the two clocks independently."
+			var tape: Dictionary = f.display_ev(missing)
+			var spot := String(tape.get("spot_label",""))
+			if spot.is_empty(): spot = _where(tape)
+			return "Look for a cassette at %s. Aim at the cassette itself and press E." % spot if stage == 2 else "Open the collected tapes in Evidence. Mark the same distinctive sound on both clocks and put both times on Timeline."
+		if stage == 3:
+			return "Compare one shared sound on Timeline. The clock showing the later time at that instant is ahead. Use the same clock for both alibis."
 	if stage == 1: return guidance
 	if _has_unanalysed():
 		return guidance + (" Compare like with like. Blood cards cannot identify a print." if stage==2 else " Open Evidence, choose Samples and select the record. Open Laboratory, prepare it, then choose Compare beside a name. A question mark is unreadable. Check more than one reference.")
@@ -914,6 +938,10 @@ func _pending_checks(records: Array) -> Array:
 func _page_evidence() -> void:
 	var list: Array = f.display_evidence()
 	_left.add_child(_heading(tr("journal.tab.dukazy"), 52))
+	if f.field_photos.size():
+		var album:=_ink_button("Field photographs  (%d)"%f.field_photos.size(),18)
+		album.pressed.connect(_photo_sheet.bind(f.field_photos.size()-1))
+		_left.add_child(album)
 	if list.is_empty():
 		_left.add_child(_hand(tr("journal.empty_evidence"), 28, INK_BLUE))
 		_right.add_child(_hand(tr("journal.torch"), 26, INK_SOFT))
@@ -1996,7 +2024,7 @@ func _page_timeline_new() -> void:
 			var rec: Dictionary = e["recording"]
 			for index in rec.events.size():
 				var ev: Dictionary = rec.events[index]
-				if ev.get("common", false) or String(ev["text"]).begins_with("Postava se rozmáchne") or String(ev["text"]).begins_with("The figure swings") or ev.has("set") and (String(ev["text"]).begins_with("K pultu") or String(ev["text"]).ends_with("sits down at the desk.")):
+				if not String(shown.recording.events[index].text).strip_edges().is_empty():
 					rows.append([int(rec["start"]) + int(ev["t"]), String(shown.recording.events[index].text), shown.title, tr("timeline.camera").format({"clock": shown.recording.clock}), found_t, e["id"], -1])
 			continue
 		if e["kind"] in ["sample", "print"]:
@@ -2049,6 +2077,7 @@ func _page_timeline_new() -> void:
 		if float(r[4]) >= 0.0:
 			v.add_child(_para(tr("timeline.collected") % (int(float(r[4]) / 60.0) + 1), 14, INK_SOFT))
 	_left.add_child(sc)
+	_compare_times(rows)
 	_right.add_child(_heading(tr("timeline.hypotheses"), 28))
 	_right.add_child(_para(tr("timeline.hypotheses_help"), 17, INK_SOFT))
 	var sources := OptionButton.new()
@@ -2712,3 +2741,103 @@ func _person_page_v3(pid: String) -> void:
 			f.pin_drafts.erase(pid)
 			_redraw())
 		_right.add_child(pb)
+
+func _compare_times(rows:Array) -> void:
+	var choices:=rows.filter(func(r:Array):return r[5]!="" and r[0]!=NOTIME and r[6]==-1)
+	if choices.size()<2:return
+	var toggle:=_ink_button("Compare original times   /   test a correction",18)
+	_right.add_child(toggle)
+	var box:=VBoxContainer.new()
+	box.visible=f.terminal_view.get("comparing",false)
+	_right.add_child(box)
+	toggle.pressed.connect(func():
+		box.visible=not box.visible
+		f.terminal_view.comparing=box.visible)
+	var pair:=HBoxContainer.new()
+	pair.add_theme_constant_override("separation",12)
+	box.add_child(pair)
+	var selectors: Array[OptionButton]=[]
+	var description:Array[Label]=[]
+	for i in 2:
+		var col:=VBoxContainer.new()
+		col.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		pair.add_child(col)
+		var select:=OptionButton.new()
+		select.theme=_paper_theme()
+		select.fit_to_longest_item=false
+		select.add_item("Choose "+("A" if i==0 else "B")+"…")
+		var key:="event_"+str(i)
+		for r:Array in choices:
+			var id:String=str(r[5])+"@"+str(r[0])+"@"+str(r[1])
+			select.add_item(NG.tstr(int(r[0]),true).replace(".",":")+"  "+String(r[2]).left(19)+" · "+String(r[1]).left(29))
+			select.set_item_metadata(select.item_count-1,id)
+			if f.terminal_view.get(key,"")==id:select.select(select.item_count-1)
+		col.add_child(select)
+		selectors.append(select)
+		var details:=Label.new()
+		details.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		details.add_theme_font_size_override("font_size",16)
+		details.add_theme_color_override("font_color",INK)
+		col.add_child(details)
+		description.append(details)
+	var line:=HBoxContainer.new()
+	box.add_child(line)
+	line.add_child(_para("Adjust B (seconds)",17,INK_BLUE))
+	var change:=SpinBox.new()
+	change.min_value=-3600
+	change.max_value=3600
+	change.value=f.terminal_view.get("delta_b",0)
+	change.theme=_paper_theme()
+	line.add_child(change)
+	var result:=Label.new()
+	result.add_theme_color_override("font_color",RED)
+	result.add_theme_font_size_override("font_size",16)
+	result.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(result)
+	var update:=func(_arg):
+		result.text="Pick two observations of the same event."
+		for i in 2:
+			var sel:=selectors[i]
+			description[i].text=""
+			f.terminal_view["event_"+str(i)]=sel.get_item_metadata(sel.selected) if sel.selected>0 else ""
+			if sel.selected>0:
+				var entry:Array=choices[sel.selected-1]
+				description[i].text="%s · %s\n%s"%[entry[2],entry[3],entry[1]]
+		f.terminal_view.delta_b=change.value
+		if selectors[0].selected>0 and selectors[1].selected>0:
+			var a:int=choices[selectors[0].selected-1][0]
+			var b:int=choices[selectors[1].selected-1][0]+int(change.value)
+			result.text="Your hypothesis   ·   B %s   ·   B minus A: %+d s\nMatching times alone do not prove a connection."%[NG.tstr(b,true).replace(".",":"),b-a]
+	update.call(0)
+	for select in selectors:select.item_selected.connect(func(i:int):update.call(i);edited.emit())
+	change.value_changed.connect(func(value:float):update.call(value);edited.emit())
+
+func _photo_sheet(i:int) -> void:
+	for child in _right.get_children():
+		_right.remove_child(child)
+		child.queue_free()
+	var item:Dictionary=f.field_photos[i]
+	_right.add_child(_heading("Field camera   /   %02d"%[i+1],32))
+	_right.add_child(_para(item.get("room",""),20,INK_BLUE))
+	var path:=preload("res://scripts/cases/scene_manifest.gd").photo_path(item.file)
+	if path!="" and FileAccess.file_exists(path):
+		var pic:=Image.load_from_file(path)
+		if pic:
+			var frame:=TextureRect.new()
+			frame.texture=ImageTexture.create_from_image(pic)
+			frame.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+			frame.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			frame.custom_minimum_size.y=348
+			_right.add_child(frame)
+	else:_right.add_child(_para("This photograph is missing from this profile.",18,RED))
+	_right.add_child(_para("Field note only. Attach the original record to support a finding.",17,INK_SOFT))
+	var row:=HBoxContainer.new()
+	_right.add_child(row)
+	for step in [-1,1]:
+		var move:=_ink_button("Previous" if step<0 else "Next",18)
+		move.disabled=i+step<0 or i+step>=f.field_photos.size()
+		move.pressed.connect(_photo_sheet.bind(i+step))
+		row.add_child(move)
+	var leave:=_ink_button("Back to records",18)
+	leave.pressed.connect(_redraw)
+	row.add_child(leave)

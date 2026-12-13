@@ -47,17 +47,22 @@ func open(f) -> void:
 		v.add_child(P.lbl("Legacy Case: issued under earlier rules. The people are the original cast of this file, not the twenty-person register, and their names are kept as they were recorded.", 15, P.INK_SOFT, "italic", true))
 	v.add_child(P.lbl(String(c["title"]).to_upper(), 46, P.INK, "title"))
 	v.add_child(P.rule())
-	v.add_child(P.lbl(c["report"], 24, P.INK, "body", true))
-	if String(c.get("original", "")) != "":
-		v.add_child(P.lbl(String(c["original"]), 21, P.INK_SOFT, "italic", true))
-	v.add_child(P.lbl(tr("brief.unit"), 18, P.RED, "type"))
-	v.add_child(P.lbl(c["known"], 21, P.INK_BLUE, "body", true))
-	v.add_child(P.lbl(tr("brief.ask"), 18, P.RED, "type"))
-	v.add_child(P.lbl(c["open"], 26, P.INK, "semi", true))
 	if f.is_v3():
-		v.add_child(P.lbl(String(c.first_task) + "  ·  " + Brief.key_name("journal") + " / Field Guide for the floor plan. Look for buff record tabs with a red stripe.",18,P.RED,"semi",true))
-	var names: Array = (c["persons"] as Array).map(func(p: Dictionary) -> String: return p["name"])
-	v.add_child(P.lbl(tr("brief.duty").format({"count": names.size(), "names": ", ".join(names)}), 17, P.INK_SOFT, "italic", true))
+		v.add_child(P.lbl("%s was found at %s   ·   %s" % [c.victim.name,Brief.Terms.room(c,c.find_place),Brief.clock_text(c.found_time)],26,P.INK,"semi",true))
+		v.add_child(P.lbl(String(c.known).trim_prefix("Time of discovery: "+Brief.clock_text(c.found_time)+". "),22,P.INK_BLUE,"body",true))
+		v.add_child(P.lbl(c.open,23,P.INK,"body",true))
+		v.add_child(P.lbl("FIRST VISIT   /   "+f.Survey.start(f.c),22,P.RED,"semi",true))
+		v.add_child(P.lbl("Yellow numbers match entries in Evidence. "+Brief.key_name("journal")+" opens the full file and floor plan.",18,P.INK_SOFT,"italic",true))
+	else:
+		v.add_child(P.lbl(c["report"], 24, P.INK, "body", true))
+		if String(c.get("original", "")) != "":
+			v.add_child(P.lbl(String(c["original"]), 21, P.INK_SOFT, "italic", true))
+		v.add_child(P.lbl(tr("brief.unit"), 18, P.RED, "type"))
+		v.add_child(P.lbl(c["known"], 21, P.INK_BLUE, "body", true))
+		v.add_child(P.lbl(tr("brief.ask"), 18, P.RED, "type"))
+		v.add_child(P.lbl(c["open"], 26, P.INK, "semi", true))
+		var names: Array = (c["persons"] as Array).map(func(p: Dictionary) -> String: return p["name"])
+		v.add_child(P.lbl(tr("brief.duty").format({"count": names.size(), "names": ", ".join(names)}), 17, P.INK_SOFT, "italic", true))
 	v.add_child(P.rule())
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER

@@ -57,11 +57,17 @@ var intro_seen := false          # úvodní spis převzat po vstupu do mapy
 var trait_filter := {}           # v3: id stopy charakteristiky -> true (hráčova pracovní hypotéza)
 
 
+const Survey = preload("res://scripts/cases/scene_manifest.gd")
+var survey := {}
+var field_photos: Array = []
 var _records_by_id := {}
 var _persons_by_id := {}
 
 func _init(case_data: Dictionary = {}) -> void:
 	c = case_data
+	survey = Survey.build(c)
+	for id: String in survey.get("extra",{}):
+		_records_by_id[id] = survey.extra[id]
 	for record: Dictionary in c.get("evidence", []):
 		_records_by_id[record.id] = record
 	for entry: Dictionary in c.get("persons", []):
@@ -95,7 +101,12 @@ func display_ev(id: String) -> Dictionary:
 		_display_cache.clear()
 		_display_locale = locale
 	if not _display_cache.has(id):
-		_display_cache[id] = EvidenceText.view(c, ev(id))
+		var view: Dictionary = ev(id).duplicate() if ev(id).get("supplement",false) else EvidenceText.view(c, ev(id)).duplicate()
+		if survey.get("marks",{}).has(id):
+			view.title = "%s   /   %s" % [survey.marks[id],view.title]
+			if view.kind in ["print","sample"] and not view.get("supplement",false):
+				view.code = "%s  ·  %s" % [survey.marks[id],view.code]
+		_display_cache[id] = view
 	return _display_cache[id]
 
 func display_evidence() -> Array:
@@ -114,6 +125,7 @@ func room_name(role: String) -> String:
 
 
 func display_origin(e: Dictionary) -> String:
+	if e.get("supplement",false): return "Recovery log"
 	var key := "origin." + String(e.origin)
 	if tr(key) != key:
 		return tr(key)
@@ -146,6 +158,11 @@ func known_persons() -> Array:
 
 
 ## Stopy, které nesou fakta pro závěr (bez zařízení).
+func record_total() -> int:
+	# Count the same material on both sides of the desk, including reference swatches.
+	return survey.get("extra",{}).size() + _all_clues().filter(func(e: Dictionary) -> bool: return e.kind != "intro").size()
+
+
 func found_evidence() -> Array:
 	return found.map(func(id: String) -> Dictionary: return ev(id)).filter(func(e: Dictionary) -> bool: return not e["kind"] in ["terminal", "phone", "intro"])
 
@@ -160,7 +177,7 @@ func known_for_solver() -> Array:
 				continue
 			if e["kind"] in ["sample", "print", "trait"] and not processed.has(id):
 				continue   # znaky se čtou až v laboratoři / po porovnání s příručkou
-			out.append(e)
+			if not e.get("supplement",false): out.append(e)
 		return out
 	for e: Dictionary in found_evidence():
 		if e["kind"] == "sample":
@@ -263,6 +280,8 @@ func lab_compare(sample_id: String, who: String) -> Dictionary:
 ## Reference, které hráč opravdu našel (karty, ohledání): {pid/victim: znaky}.
 func references(kind: String) -> Dictionary:
 	var out := {}
+	if kind=="otisk" and has("unit16_print") and not ev("unit16_print").is_empty():
+		out["victim"] = ev("unit16_print").marks.duplicate()
 	for id: String in found:
 		var e := ev(id)
 		for fa: Dictionary in e.get("facts", []):
@@ -1041,7 +1060,7 @@ func grade() -> Dictionary:
 	for id: String in draft["support"]:
 		sup_list.append(ev(id).get("title", id))
 	var out := {"dims": dims_out, "ok": ok_n, "solved": ok_n == dims().size(), "support": sup_list, "found": found_evidence().size(), "evidence_counts": true,
-		"total": _all_clues().filter(func(e: Dictionary) -> bool: return e.kind != "intro").size(), "answered": draft_filled(), "date": Time.get_datetime_string_from_system(false, true),
+		"total": record_total(), "answered": draft_filled(), "date": Time.get_datetime_string_from_system(false, true),
 		"story": c["story"], "consequence": c["consequence"], "decisive_text": c.get("decisive", ""), "known": c.get("known", ""), "report": c.get("report", "")}
 	if is_new():
 		out["of"] = dims().size()
@@ -1072,7 +1091,7 @@ func evaluate(who: String, place: String, window: String, dispute: String, suppo
 
 # ------------------------------------------------------------ uložení
 func to_dict() -> Dictionary:
-	return {"schema": SCHEMA, "case": c, "found": found, "found_info": found_info, "unread": unread, "analysed": analysed,
+	return {"schema": SCHEMA, "field_photos":field_photos, "case": c, "found": found, "found_info": found_info, "unread": unread, "analysed": analysed,
 		"lab_log": lab_log, "heard": heard, "asked": asked, "links": links, "notes": notes, "hints_used": hints_used,
 		"attempts": attempts, "solved": solved, "played_events": played_events, "opened_doors": opened_doors, "door_open": door_open,
 		"map_revision": map_revision, "held_tool":held_tool, "field_camera_active":field_camera_active, "packed_deck":packed_deck, "terminal_view":terminal_view, "pin_drafts":pin_drafts, "instrument_power": instrument_power, "player": [player_pos.x, player_pos.y, player_pos.z, player_yaw], "play_time": play_time, "last_room": last_room, "marks": marks,
@@ -1118,6 +1137,7 @@ static func from_dict(d: Dictionary):
 			f.draft[k] = dr[k]
 	f.result = d.get("result", {})
 	f.run_id = String(d.get("run_id", ""))
+	f.field_photos = d.get("field_photos",[])
 	f.pins = d.get("pins", {})
 	f.lab_results = d.get("lab_results", [])
 	f.processed = d.get("processed", {})

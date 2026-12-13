@@ -7,6 +7,14 @@ aliases: [Generátor, Řešič, case_generator]
 
 # Generátor a řešič případů
 
+## 0.16-dev · Vrstva nálezů
+
+`scene_manifest.gd` vytváří pro spisy V3 rejstřík značek podle veřejného místa nálezu a ID původního záznamu. Kód souboru a samostatné pojmenované kanály SHA-256 určují vzhled pásky, úhel rozmístění a volbu syntetické stopy. Rejstřík vzniká znovu i při načtení. Původní výběr osob a výsledky starších verzí zůstávají v generátoru.
+
+`recovery_scene.gd` prochází volné plochy po sestavení vybavení. Kontroluje hranice, rezervace a odstup od dveří. Při nedostatku místa připouští nízké průchozí značky v přístupové zóně. Neumístěnou značku ohlásí v metadatech. `tools/latency/field_016/audit.gd` kontroluje 1 024 kódů a u 32 fyzických místností porovnává počet instancí, odstupy, číslování a vazby.
+
+`unit16_*` doplňují kontrolní odběry. Nemají povinná fakta pro řešič. Rozšiřují počet dostupných nálezů, takže počet nálezů na starém otevřeném spisu může vzrůst. Kód případu ani starý výsledek se nepřepisuje. Poznámky k tabuli a snímky z terénu patří do profilu mimo repozitář.
+
 Soubor `src/scripts/cases/case_generator.gd` (verze generátoru 3).
 
 ## Jak vzniká spis

@@ -151,7 +151,10 @@ func _ready() -> void:
 			_photo_slots[key] = photo
 			set_process(true)
 		var title_text := Terms.pavilion(ND.MAPS[idx].id)
-		ink(card,title_text,Rect2(23,251,565,59),43,BODY)
+		ink(card,title_text,Rect2(23,251,565,59),42,BODY)
+		var label:String=["01  /  Admission ward","02  /  Projection room","03  /  Parcel depot","04  /  Parish records"][idx]
+		rect(card,Rect2(14,13,388,46),Color("#181611cd"))
+		ink(card,label,Rect2(25,11,380,47),26,TYPEWRITER,STOCK)
 		var stamp := ink(card,"SELECTED",Rect2(391,194,190,49),31,TYPEWRITER,Color.WHITE)
 		stamp.add_theme_color_override("font_outline_color",SEAL)
 		stamp.add_theme_constant_override("outline_size",10)

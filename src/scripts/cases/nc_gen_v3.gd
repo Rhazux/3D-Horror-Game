@@ -693,9 +693,9 @@ static func _mech_chain(ctx: Dictionary, culprit: String, alt: String, W: Array)
 	pa["claim"] = "I had the %s key for work in the afternoon, then I returned it. In the evening I was on my own and nobody saw me." % rn
 	pc["claim"] = "I never had the key to the %s that evening." % rn
 	c["theory_person"] = alt
-	c["links"] = ["The print on the case is %s’s. %s touched it, and the register shows %s had the key from %s." % [pa["name"], cap(he(pa["gender"])), him(pa["gender"]), ck(t_out)],
-		("The return slip shows the key back on the board at %s, long before the attack. The print is from the afternoon." % ck(t_back)) if alt_paths != 1 else
-			("The key was returned at %s and was on its hook at %s. The print is from the afternoon." % [ck(t_back), ck(t_k)]),
+	c["links"] = ["The print on the case is %s’s. %s touched it, and the register shows %s had the key from %s." % [pa["name"], cap(he(pa["gender"])), he(pa["gender"]), ck(t_out)],
+		("The return slip shows the key back on the board at %s, long before the attack. The print alone cannot establish when the case was touched." % ck(t_back)) if alt_paths != 1 else
+			("The key was returned at %s and was on its hook at %s. The print alone cannot establish when the case was touched." % [ck(t_back), ck(t_k)]),
 		"At %s %s took the key from the board (porter’s notebook). At the relevant time only %s held it." % [ck(t_hand), pc["name"], he(pc["gender"])]]
 	c["decisive_ids"] = ["vraceni", "predani"]
 	c["decisive"] = "A print proves contact with the case, not when. The register makes a strong theory, the return slip breaks it and the porter’s notebook shows who held the key at the relevant time."

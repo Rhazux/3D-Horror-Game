@@ -1,4 +1,6 @@
 extends Node3D
+const Unit = preload("res://scripts/cases/recovery_scene.gd")
+var review:=preload("res://scripts/cases/unit_wall.gd").new()
 signal station_selected(id: String)
 var props: Dictionary = {}
 var board_camera := Transform3D.IDENTITY
@@ -30,7 +32,7 @@ func target(id: String, title: String, point: Vector3, size: Vector3, _room: int
 
 func build_room() -> void:
 	Geo.solid_box(self, Vector3(12,.20,9), Vector3.DOWN*.1, Mats.floor_lino())
-	Geo.box(self, Vector3(12,.15,9), Vector3.UP*3.86, Mats.solid(Color("#aaa79c"),.95))
+	Geo.box(self, Vector3(12,.15,9), Vector3.UP*3.86, Mats.solid(Color("#898575"),.95))
 	for side in [-1,1]:
 		if side==1:
 			Geo.solid_box(self, Vector3(12,3.8,.18), Vector3(0,1.9,4.5), Mats.wall_cream())
@@ -49,6 +51,18 @@ func rear_windows() -> void:
 		Geo.solid_box(self,Vector3(left-edge,top-sill,.30),Vector3((left+edge)*.5,2.4,-4.5),wall)
 		edge=x+.95
 		var bay:=Geo.node(self,Vector3(x,sill,-4.55))
+		var slats:=MultiMesh.new()
+		var blade:=BoxMesh.new()
+		blade.size=Vector3(1.92,.005,.056)
+		blade.material=Mats.metal_cream()
+		slats.transform_format=MultiMesh.TRANSFORM_3D
+		slats.mesh=blade
+		slats.instance_count=13
+		for i in 13:slats.set_instance_transform(i,Transform3D(Basis(Vector3.RIGHT,-.39+.024*sin(i)),Vector3(0,1.05-.049*i,.253)))
+		var shades:=MultiMeshInstance3D.new()
+		shades.multimesh=slats
+		bay.add_child(shades)
+		for a in [-.67,.67]:Geo.box(bay,Vector3(.007,.67,.003),Vector3(a,.755,.287),Mats.skirting())
 		Geo.box(bay,Vector3(1.98,.058,.38),Vector3(0,0,.042),Mats.metal_cream())
 		Geo.box(bay,Vector3(1.90,1.08,.018),Vector3(0,.54,-.055),Mats.glass())
 		for j in 4:
@@ -77,9 +91,13 @@ func environment() -> void:
 	env.background_mode=Environment.BG_COLOR
 	env.background_color=Color("#262e31")
 	env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color=Color("#9aadb8")
-	env.ambient_light_energy=0.23*GameState.brightness
+	env.ambient_light_color=Color("#8297ad")
+	env.ambient_light_energy=0.174*GameState.brightness
 	env.tonemap_mode=Environment.TONE_MAPPER_FILMIC
+	env.ssao_enabled=GameState.high_quality
+	env.ssao_radius=.52
+	env.ssao_intensity=2.24
+	env.ssao_power=1.38
 	var we:=WorldEnvironment.new()
 	we.environment=env
 	add_child(we)
@@ -95,7 +113,7 @@ func environment() -> void:
 	particles.gravity=Vector3(.007,-.009,.002)
 	particles.scale_min=.45;particles.scale_max=1.0
 	density.process_material=particles
-	var fleck:=QuadMesh.new();fleck.size=Vector2(.009,.009)
+	var fleck:=QuadMesh.new();fleck.size=Vector2(.004,.004)
 	var dust:=StandardMaterial3D.new();dust.billboard_mode=BaseMaterial3D.BILLBOARD_ENABLED
 	dust.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;dust.albedo_color=Color(.75,.72,.63,.36)
 	fleck.material=dust;density.draw_pass_1=fleck;density.position=Vector3(0,1.7,-1)
@@ -145,16 +163,17 @@ func office(attempts: Array) -> void:
 	environment()
 	build_room()
 	rear_windows()
-	architecture()
+	architecture(attempts)
 	planning_wall()
 	reference_desk()
 	issue_counter()
 	filing_wall(attempts)
 	departure()
+	preload("res://scripts/cases/office_interior.gd").furnish(self)
 	sound("rain_loop.ogg",Vector3(-4.6,2.4,-4.63),-20)
 	sound("light_buzz_loop.ogg",Vector3(.1,3.32,-3.78),-33)
 
-func architecture() -> void:
+func architecture(attempts) -> void:
 	var paint := Mats.wall_green()
 	for side in [-1,1]:
 		Geo.box(self,Vector3(.045,1.36,8.85),Vector3(side*5.88,.68,0),paint)
@@ -172,18 +191,12 @@ func architecture() -> void:
 		Geo.box(self,Vector3(.14,.20,8.83),Vector3(x,3.72,0),Mats.wood())
 	Geo.box(self,Vector3(.55,.65,.08),Vector3(5.41,1.73,-4.22),Mats.metal_green())
 	for x in [-4.6,4.6]:
-		var wash := Geo.omni(self,Vector3(x,2.4,-4.10),Color("#8eaec6"),.44,3.8,false)
+		var wash := Geo.omni(self,Vector3(x,2.4,-4.10),Color("#70acce"),.76,4.2,false)
 		wash.light_specular=.22
-	# Old lino was patched where the intake counter used to stand.
-	for x in [-3.65,3.4]:
-		Geo.box(self,Vector3(1.48,.002,2.08),Vector3(x,.002,-.04),Mats.rubber())
-	prop("chair_row",Vector3(-3.9,0,3.77),180,.8)
-	Geo.collider(self,Vector3(1.95,.85,.58),Vector3(-3.9,.425,3.77))
-	prop("trash_bin",Vector3(-5.3,0,3.45))
 	prop("radiator",Vector3(-4.6,0,-4.00))
-	records_return()
+	records_return(attempts)
 
-func records_return() -> void:
+func records_return(attempts) -> void:
 	# Working files behind the spawn. No furniture protrudes into the
 	# entrance, board zoom or the standing area beside the issue counter.
 	var casework:=Geo.node(self,Vector3(2.73,0,4.01),180)
@@ -199,27 +212,20 @@ func records_return() -> void:
 			Geo.box(casework,Vector3(.162,.034,.044),Vector3(x,y+.076,.32),dark)
 			Geo.box(casework,Vector3(.119,.059,.012),Vector3(x,y-.014,.309),Mats.chrome())
 			Geo.box(casework,Vector3(.105,.045,.004),Vector3(x,y-.014,.317),Mats.sheet())
-	for i in 3:
-		var x:float=(i-1)*1.09
-		Geo.box(casework,Vector3(1.055,.72,.039),Vector3(x,1.71,-.318),oak)
-		Geo.box(casework,Vector3(1.015,.68,.012),Vector3(x,1.71,-.293),Mats.fabric_double(Color("#716049")))
-		for k in 4:
-			var paper:=Geo.node(casework,Vector3(x+(k-1.5)*.237,1.66+.05*cos(i+k),-.275))
-			paper.rotation.z=sin(float(i*4+k))*.046
-			Geo.box(paper,Vector3(.205,.29,.003),Vector3.ZERO,Mats.sheet())
-			Geo.cyl(paper,.009,.009,Vector3(0,.129,.007),Mats.metal_green(),Vector3(90,0,0),10)
-			for j in 7:
-				Geo.box(paper,Vector3(.148 if j<6 else .08,.003,.001),Vector3(0,.076-j*.023,.002),dark)
-		Geo.sign_plate(casework,["RETURNS","TRANSFERS","ON DUTY"][i],Vector3(x,1.967,-.271),0,.47,.075)
+	add_child(review)
+	review.build(attempts)
+	target("wall","Evidence wall",review.wall.position,Vector3(2.92,1.58,.15),0)
+	target("dry","Whiteboard",review.dry.position,Vector3(1.91,1.26,.15),0)
+	Unit.prop(casework,"folders",Vector3(.32,.911,0),.15)
+	Unit.prop(casework,"box",Vector3(-1.32,.911,0),.06)
 	for j in 3:
 		var tray:=Geo.node(casework,Vector3(1.272,.912+j*.089,0))
 		Geo.box(tray,Vector3(.31,.012,.4),Vector3.ZERO,dark)
 		Geo.box(tray,Vector3(.245,.019,.345),Vector3.UP*.016,Mats.sheet())
 		for x in [-.15,.15]: Geo.box(tray,Vector3(.01,.088,.394),Vector3(x,.038,0),metal)
 	prop("case_folio",casework.to_global(Vector3(-.42,.912,.04)),14)
-	prop("desk_lamp",casework.to_global(Vector3(-1.26,.912,.04)),162,.85)
-	work_light(casework.to_global(Vector3(-1.22,1.38,.04)),casework.to_global(Vector3(-.85,.92,.03)),Color("#ffddae"),.85,52)
-	prop("wall_clock",Vector3(-3.83,2.31,4.33),180)
+	work_light(Vector3(2.44,3.24,2.77),review.wall.position,Color("#ffddae"),1.52,54)
+	prop("wall_clock",Vector3(-3.78,2.843,4.33),180)
 
 func planning_wall() -> void:
 	for side in 2:
@@ -253,7 +259,7 @@ func planning_wall() -> void:
 		else:
 			Geo.box(frame,Vector3(BOARD_SIZE.x,.043,.15),Vector3(0,-BOARD_SIZE.y*.5-.061,.02),trim)
 	lamp(Vector3(1.33,3.39,-3.56),true,4.7)
-	work_light(Vector3(.34,3.37,-2.66),Vector3(.05,1.9,-4.0),Color("#ffddae"),2.65,64)
+	work_light(Vector3(.34,3.37,-2.66),Vector3(.05,1.9,-4.0),Color("#ffddae"),1.76,64)
 
 func set_board_texture(texture:Texture2D) -> void:
 	for side in 2:
@@ -284,12 +290,16 @@ func work_light(at: Vector3, aim: Vector3, col: Color, energy: float, cone: floa
 
 func reference_desk() -> void:
 	var at:=Vector3(-3.48,0,-.58)
-	prop("desk",at,90,1.22)
-	Geo.collider(self,Vector3(.88,.9,1.80),at+Vector3.UP*.45)
+	Unit.prop(self,"bureau",at,PI*.5)
+	Geo.collider(self,Vector3(.82,.8,1.80),at+Vector3.UP*.40)
 	prop("office_chair",at+Vector3(-1.04,0,.20),-74)
-	prop("desk_lamp",at+Vector3(-.14,.924,-.59),-50,.90)
-	work_light(at+Vector3(-.15,1.43,-.50),at+Vector3(.05,.94,.04),Color("#ffd7a3"),1.24,49)
-	var book:=Geo.node(self,at+Vector3(.02,.931,.08))
+	var reading:=Unit.prop(self,"lamp",at+Vector3(-.17,.794,-.69),-.34)
+	Geo.cyl(reading,.111,.004,Vector3(.15,.303,.14),Mats.emissive(Color("#ffd28d"),2.21))
+	Geo.omni(self,at+Vector3(-.076,1.073,-.513),Color("#ffce88"),.215,1.034,false)
+	Unit.prop(self,"telephone",at+Vector3(-.19,.794,.68),PI*.45)
+	Unit.prop(self,"mug",at+Vector3(-.22,.801,-.35),1.14)
+	work_light(at+Vector3(-.08,1.073,-.515),at+Vector3(.01,.805,-.27),Color("#ffd7a3"),1.24,49)
+	var book:=Geo.node(self,at+Vector3(.02,.818,.08))
 	book.rotation_degrees.y=78
 	Geo.box(book,Vector3(.53,.033,.34),Vector3.ZERO,Mats.leather(Color("#4b3428")))
 	for side in [-1,1]:
@@ -304,7 +314,7 @@ func reference_desk() -> void:
 	Geo.box(book,Vector3(.012,.001,.383),Vector3(.016,.033,.025),Mats.leather(Color("#823c35")))
 	for z in [-.093,.093]:
 		Geo.cyl(book,.003,.032,Vector3(-.006,.035,z),Mats.chrome(),Vector3(90,0,0),10)
-	var tray:=Geo.node(self,at+Vector3(.265,.924,-.39),-7)
+	var tray:=Geo.node(self,at+Vector3(.265,.803,-.39),-7)
 	Geo.box(tray,Vector3(.135,.012,.274),Vector3.UP*.006,Mats.wood())
 	for side in [-1,1]:
 		Geo.box(tray,Vector3(.009,.027,.27),Vector3(side*.063,.014,0),Mats.wood())
@@ -313,7 +323,7 @@ func reference_desk() -> void:
 		Geo.cyl(pen,.007,.145,Vector3.ZERO,Mats.dark_metal(),Vector3(90,0,0),12)
 		Geo.cyl(pen,.008,.032,Vector3(0,0,-.059),Mats.chrome(),Vector3(90,0,0),12)
 		Geo.box(pen,Vector3(.003,.004,.043),Vector3(0,.008,-.049),Mats.chrome())
-	prop("case_folio",at+Vector3(-.07,.929,.62),12)
+	Unit.prop(self,"folders",at+Vector3(.174,.794,.667),1.52)
 	target("practice","Investigation book",at+Vector3(.12,1.02,.08),Vector3(.82,.43,1.62),0)
 
 func issue_counter() -> void:
@@ -366,16 +376,28 @@ func issue_counter() -> void:
 	kit_player=prop("case_recorder",at+Vector3(.76,.899,.02),-14,.85)
 	for i in 3:
 		prop("tin_box",at+Vector3(-.87,.90+i*.055,-.03),i*3,.37)
-	var rack:=Vector3(4.02,1.91,-3.99)
-	Geo.box(self,Vector3(2.07,1.28,.074),rack,Mats.wood())
+	var rack:=Vector3(3.765,1.91,-3.99)
+	Geo.box(self,Vector3(1.698,1.28,.074),rack,Mats.wood())
 	for i in 4:
-		var x:float= rack.x-.69+i*.45
+		var x:float= rack.x-.594+i*.396
 		Geo.box(self,Vector3(.029,.78,.045),Vector3(x,1.95,rack.z+.08),Mats.dark_metal())
 		for y in [1.73,2.12]:
 			Geo.box(self,Vector3(.12,.026,.13),Vector3(x,y,rack.z+.12),Mats.chrome())
+	for j in 4:
+		var device:Node3D=load("res://assets/models/field_equipment/"+["torch","camera","ap2","ls3"][j]+".glb").instantiate()
+		add_child(device)
+		var bounds:=AABB()
+		for mesh:MeshInstance3D in device.find_children("*","MeshInstance3D",true,false):
+			var part:AABB=(device.global_transform.affine_inverse()*mesh.global_transform)*mesh.get_aabb()
+			bounds=part if not bounds.has_volume() else bounds.merge(part)
+		var factor:=minf(.352/maxf(.001,bounds.size.x),.366/maxf(.001,bounds.size.y))
+		factor=minf(factor,.198/maxf(.001,bounds.size.z))
+		device.scale*=factor
+		device.position=Vector3(rack.x-.594+j*.396,1.745+bounds.size.y*factor*.5,rack.z+.113+bounds.size.z*factor*.5)-bounds.get_center()*factor
+		Geo.sign_plate(self,["LIGHT","CAMERA","AUDIO","FIELD PC"][j],Vector3(rack.x-.594+j*.396,1.573,rack.z+.06),0,.36,.076)
 	Geo.sign_plate(self,"FIELD EQUIPMENT",rack+Vector3(0,.49,.055),0,1.24,.15)
 	prop("field_case",Vector3(3.36,.02,-3.64),-5,.84)
-	prop("shelf_binders",Vector3(5.05,0,-3.63),-12)
+	Unit.prop(self,"stacks1",Vector3(5.197,0,-3.647),-.015)
 	target("kit","Equipment counter",at+Vector3(0,1.04,0),Vector3(2.2,.72,.76),0)
 	lamp(Vector3(3.38,2.70,-1.93),true,3.6)
 	work_light(Vector3(3.40,2.59,-1.98),at+Vector3.UP*.96,Color("#ffdda1"),1.45,46)
@@ -383,8 +405,9 @@ func issue_counter() -> void:
 func filing_wall(attempts: Array) -> void:
 	for i in 3:
 		var at:=Vector3(-4.80+i*.64,0,-3.55)
-		prop("filing_cabinet",at)
-		Geo.collider(self,Vector3(.56,1.20,.59),at+Vector3.UP*.60)
+		Unit.prop(self,"cabinet",at)
+		if i<2:Unit.prop(self,"box",at+Vector3.UP*1.32,.04*i)
+		Geo.collider(self,Vector3(.51,1.32,.60),at+Vector3.UP*.66)
 		for j in 3:
 			Geo.sign_plate(self,["A – H","I – P","Q – Z"][j],at+Vector3(0,.32+j*.35,.32),0,.22,.07)
 	var tray:=Vector3(-3.52,.83,-3.09)
@@ -398,7 +421,7 @@ func filing_wall(attempts: Array) -> void:
 		Geo.box(self,Vector3(.406,.21,.024),tray+Vector3(0,.133,-.21+i*.047),Mats.sheet())
 	if not attempts.is_empty():
 		Geo.sign_plate(self,str(attempts[0].code),tray+Vector3(0,.213,.297),0,.37,.075)
-	prop("records_shelf",Vector3(-5.40,0,-1.93),90)
+	Unit.prop(self,"box",Vector3(-4.52,0,-2.962),.14)
 	Geo.sign_plate(self,"CASE ARCHIVE",Vector3(-4.14,1.75,-3.73),0,1.12,.15)
 	target("archive","Case archive",Vector3(-4.15,.88,-3.27),Vector3(2.02,1.58,.85),0)
 	work_light(Vector3(-3.48,2.79,-2.61),tray,Color("#efd6aa"),1.4,48)

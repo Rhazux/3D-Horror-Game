@@ -1,0 +1,50 @@
+CODE N113-AFUXB-A
+CODE N123-AFUXC-A
+CODE N133-AFUXD-A
+CODE N143-AFUXE-A
+CODE N213-AFUXF-A
+CODE N223-AFUXG-A
+CODE N233-AFUXH-A
+CODE N243-AFUXJ-A
+CODE N313-AFUXK-A
+CODE N323-AFUXL-A
+CODE N333-AFUXM-A
+CODE N343-AFUXN-A
+CODE N413-AFUXP-A
+CODE N423-AFUXQ-A
+CODE N433-AFUXR-A
+CODE N443-AFUXS-A
+VALIDATED 1024 distinct layout keys 1023
+SITE N113-AFUXB-A X 1 doors 6/6 [&"doors", &"count"] OK
+SITE N123-AFUXC-A O 1 doors 6/6 [&"doors", &"count"] OK
+SITE N133-AFUXD-A X 1 doors 7/7 [&"doors", &"count"] OK
+SITE N143-AFUXE-A X 1 doors 8/8 [&"doors", &"count"] OK
+SITE N213-AFUXF-A X 1 doors 8/8 [&"doors", &"count"] OK
+SITE N223-AFUXG-A X 1 doors 6/6 [&"doors", &"count"] OK
+SITE N233-AFUXH-A S 4 doors 10/10 [&"doors", &"count"] OK
+SITE N243-AFUXJ-A A 1 doors 8/8 [&"doors", &"count"] OK
+SITE N313-AFUXK-A O 3 doors 6/6 [&"doors", &"count"] OK
+SITE N323-AFUXL-A X 1 doors 7/7 [&"doors", &"count"] OK
+SITE N333-AFUXM-A O 1 doors 7/7 [&"doors", &"count"] OK
+SITE N343-AFUXN-A X 1 doors 8/8 [&"doors", &"count"] OK
+SITE N413-AFUXP-A O 3 doors 6/6 [&"doors", &"count"] OK
+SITE N423-AFUXQ-A X 2 doors 8/8 [&"doors", &"count"] OK
+SITE N433-AFUXR-A O 3 doors 6/6 [&"doors", &"count"] OK
+SITE N443-AFUXS-A O 3 doors 7/7 [&"doors", &"count"] OK
+SITE N113-AFU7S-A X 1 doors 6/6 [&"doors", &"count"] OK
+SITE N123-AFU7T-A X 1 doors 6/6 [&"doors", &"count"] OK
+SITE N133-AFU7U-B X 1 doors 6/6 [&"doors", &"count"] OK
+SITE N143-AFU7V-A X 1 doors 9/9 [&"doors", &"count"] OK
+SITE N213-AFU7W-A O 3 doors 6/6 [&"doors", &"count"] OK
+SITE N223-AFU7X-A X 1 doors 7/7 [&"doors", &"count"] OK
+SITE N233-AFU7Y-A X 1 doors 6/6 [&"doors", &"count"] OK
+SITE N243-AFU7Z-A X 1 doors 6/6 [&"doors", &"count"] OK
+SITE N313-AFU72-A O 1 doors 6/6 [&"doors", &"count"] OK
+SITE N323-AFU73-A X 1 doors 7/7 [&"doors", &"count"] OK
+SITE N333-AFU74-A X 1 doors 7/7 [&"doors", &"count"] OK
+SITE N343-AFU75-A T 3 doors 8/8 [&"doors", &"count"] OK
+SITE N413-AFU76-A O 3 doors 7/7 [&"doors", &"count"] OK
+SITE N423-AFU77-A O 3 doors 7/7 [&"doors", &"count"] OK
+SITE N433-AFU78-A X 1 doors 9/9 [&"doors", &"count"] OK
+SITE N443-AFU79-A X 1 doors 7/7 [&"doors", &"count"] OK
+SCENES 32 misses 0

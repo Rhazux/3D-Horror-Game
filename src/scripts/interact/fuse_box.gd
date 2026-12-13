@@ -51,14 +51,14 @@ func get_prompt() -> String:
 	if _busy:
 		return ""
 	if not door_open:
-		return "Otevřít rozvodnou skříň"
+		return "Open fuse box"
 	if powered:
 		return ""
 	if has_fuse:
-		return "Zapnout hlavní jistič"
+		return "Switch on the main breaker"
 	if GameState.has_item("fuse"):
-		return "Vložit pojistku"
-	return "Prohlédnout rozvodnou skříň"
+		return "Insert fuse"
+	return "Inspect fuse box"
 
 
 func interact(_player: Node) -> void:
@@ -88,7 +88,7 @@ func interact(_player: Node) -> void:
 func _after_open_check() -> void:
 	if has_fuse or GameState.has_item("fuse"):
 		return
-	GameState.show_message("V jedné patici chybí pojistka. Bez ní dveře nedostanou proud.", 4.0)
+	GameState.show_message("One socket is empty. The door circuit needs a fuse.", 4.0)
 	checked.emit()
 
 
@@ -97,7 +97,7 @@ func _insert_fuse() -> void:
 	has_fuse = true
 	_fuse_node.visible = true
 	GameState.play_3d("fuse_insert", _fuse_node.global_position, -2.0)
-	GameState.show_message("Pojistka zapadla na své místo.")
+	GameState.show_message("Fuse fitted.")
 	fuse_inserted.emit()
 
 

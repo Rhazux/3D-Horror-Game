@@ -7,6 +7,10 @@ aliases: [Optimalizace, Performance, FPS]
 
 # Výkon a optimalizace
 
+## 0.16.1-dev · Interakce
+
+[Časy snímků na High](../../docs/atlas-0.16.1/vykon.md) · Na čtyřech trasách se nejhorší snímek během interakce zkrátil o 40 až 55 %. Rozpočet 8,33 ms pro 120 FPS zůstává překročený. [[vyvoj/stav-0-16-1|Ověření verze]]
+
 ## 0.16-dev · Noční služba
 
 [Srovnání stejných tras před a po, 1 % a 0,1 % low, čas snímků a načítání](../../docs/atlas-0.16/vykon.md). Samostatná kontrola otočení v kanceláři zachovává rozlišení i profil map. [[stav-0-16|Stav a limity ověření]].

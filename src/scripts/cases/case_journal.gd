@@ -157,6 +157,7 @@ func _ready() -> void:
 	carrier.add_child(_root)
 	_build_book()
 	_build_crt()
+	_prepare_filters()
 	resized.connect(_fit)
 	_fit()
 
@@ -260,8 +261,15 @@ func _build_crt() -> void:
 
 
 # ------------------------------------------------------------ otevření a zavření
-func open_desk(m: String, focus := "") -> void:
-	var opening := not visible
+# Layout while hidden. Selecting twice would overwrite the user's return tab.
+var _primed := false
+func prime_journal(focus:String) -> void:
+	if visible:return
+	_select_page("journal",focus)
+	_primed=true
+	if _tab=="help" or _dirty or _drawn_page!=_page_key():_redraw()
+
+func _select_page(m:String,focus:String) -> void:
 	if motion: motion.kill()
 	stowing = false
 	if mode == "journal" and _tab not in ["lab", "zaver"]:
@@ -286,9 +294,15 @@ func open_desk(m: String, focus := "") -> void:
 		mode = "journal"
 		_tab = _book_tab
 		_status_text = ""
-	show()
-	if _tab=="help" or _dirty or _drawn_page != _page_key():
+
+func open_desk(m: String, focus := "") -> void:
+	var opening := not visible
+	if not _primed or m!="journal":
+		_select_page(m,focus)
+	if (_tab=="help" and not _primed) or _dirty or _drawn_page != _page_key():
 		_redraw()
+	_primed=false
+	show()
 	if opening:
 		GameState.play_2d("paper", -12.0, 0.9)
 		carrier.position.y = size.y*.80 if not GameState.calm_motion else 0.0
@@ -364,8 +378,8 @@ func _has_unanalysed() -> bool:
 
 func _clear(box: Container) -> void:
 	for ch in box.get_children():
-		if ch == _people_scroll:
-			_people_scroll.hide()
+		if ch == _people_scroll or ch == _filter_bar:
+			ch.hide()
 			continue
 		box.remove_child(ch)
 		ch.queue_free()
@@ -900,22 +914,55 @@ func _evidence_state(e: Dictionary) -> String:
 	if e.get("trait","")!="": return "Compared" if f.recognised(e.id) else "Check trait"
 	return "Both sides" if _turned.has(e.id) else "Opened"
 
-func _filters(values: Array, current: String, field: String) -> OptionButton:
+# PopupMenu creation registers a Window. Keep these three attached to the
+# journal rather than allocating and tearing down native menu resources per find.
+var _filter_bar: HFlowContainer
+var _filter_choices := {}
+var _filter_style := []
+
+func _make_filter(field: String) -> void:
 	var pick := OptionButton.new()
-	pick.theme = _paper_theme()
-	pick.add_theme_font_size_override("font_size",_sz(18))
 	pick.fit_to_longest_item=false
 	pick.custom_minimum_size.x = 175 if field!="_filter" else 216
-	for s: String in values:
-		pick.add_item(s if s!="" else "All rooms")
-		if s==current: pick.select(pick.item_count-1)
+	_filter_bar.add_child(pick)
 	pick.item_selected.connect(func(idx:int):
-		set(field,values[idx])
+		set(field,_filter_choices[field][idx])
 		_escroll=0
 		_opened=false
 		_sel=""
 		_redraw())
-	return pick
+
+func _prepare_filters() -> void:
+	if _filter_bar:return
+	_filter_bar=HFlowContainer.new()
+	_filter_bar.hide()
+	_left.add_child(_filter_bar)
+	for field: String in ["_category","_state","_filter"]:
+		_make_filter(field)
+
+func _set_filters(categories: Array,states: Array,rooms: Array) -> void:
+	_prepare_filters()
+	var style := [GameState.text_large,TranslationServer.get_locale()]
+	var restyle := _filter_style!=style
+	if restyle:
+		_filter_style=style
+		_filter_choices.clear()
+	var i:=0
+	for field: String in ["_category","_state","_filter"]:
+		var pick:=_filter_bar.get_child(i) as OptionButton
+		var values:Array=[categories,states,rooms][i]
+		if restyle:
+			pick.theme=theme if not GameState.text_large else _paper_theme()
+			pick.add_theme_font_size_override("font_size",_sz(18))
+		if _filter_choices.get(field,[])!=values:
+			pick.clear()
+			for s: String in values:
+				pick.add_item(s if not s.is_empty() else "All rooms")
+			_filter_choices[field]=values
+		pick.select(maxi(0,values.find(get(field))))
+		i+=1
+	_left.move_child(_filter_bar,-1)
+	_filter_bar.show()
 
 func _open_check(record: Dictionary) -> void:
 	_read_source(record.id)
@@ -963,11 +1010,7 @@ func _page_evidence() -> void:
 		if _evidence_state(e) not in states: states.append(_evidence_state(e))
 	if _state not in states: _state="All states"
 	if _filter not in rooms: _filter=""
-	var chips := HFlowContainer.new()
-	chips.add_child(_filters(categories,_category,"_category"))
-	chips.add_child(_filters(states,_state,"_state"))
-	chips.add_child(_filters(rooms,_filter,"_filter"))
-	_left.add_child(chips)
+	_set_filters(categories,states,rooms)
 	var n_new := 0
 	var filtered := []
 	for record:Dictionary in list:

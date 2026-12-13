@@ -1,0 +1,7 @@
+READY 12551 (1920.0, 1080.0) scale 1.0 preset 2
+PICTURES 1
+USED pouzdro 1
+USED unit16_sample 1
+USED unit16_B 1
+USED unit16_C 1
+KIT { "3": true, "2": true, "5": true, "6": true }

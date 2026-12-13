@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 13. 12. 2026 · 0.16.1-dev
+
+[[vyvoj/stav-0-16-1|Dveře, dosah a plynulost]] · V kapli 4/4 průchodů a 32/32 shod výzvy s dosahem. Připravené filtry a postupné otevření spisu i magnetofonu. V nemocnici klesl nejdelší snímek při E z 26,7 na 12,4 ms.
+
 ## 2026-12-13 · 0.16-dev
 
 [[stav-0-16|Noční služba]] přidává 27 modelů z Blenderu, spisy a archivní fotografie na nástěnce, kresbu uloženou podle pokusu a výjezdy k označenému místu nálezu. V nemocnici se při samostatném průchodu minuly dvě kazety na stole sesterny. Na druhém stupni nápovědy je proto skutečný nábytek i část místnosti. Deník a verdikt nyní používají stejné počítadlo. V kině a třídírně jsme opravili rekonstrukci převzetí klíče, která chybně předpokládala odpolední vznik otisku.

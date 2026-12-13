@@ -62,8 +62,11 @@ func warm_document() -> void:
 	var previous_update := view.render_target_update_mode
 	set_process(false)
 	art.hide()
-	rig.inscription = "Aa"
-	rig.abstract = "Aa"
+	# Populate both font sizes in the actual 3D atlas before the first
+	# document. Two test letters left a burst of glyph uploads at pickup.
+	const GLYPHS := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,:;!?()–—‘’'-/ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽáčďéěíňóřšťúůýž"
+	rig.inscription = GLYPHS
+	rig.abstract = GLYPHS
 	rig.equip("folio")
 	rig.pose(1.0, 0.0, 0.0, Vector2.ZERO, exposure)
 	if rig.camera.projection == Camera3D.PROJECTION_FRUSTUM:
@@ -154,9 +157,10 @@ func clearance(from:Vector3,motion:Vector3)->bool:
 	var sweep:=actor.get_world_3d().direct_space_state.cast_motion(q)
 	return sweep.size()==2 and sweep[0]>.999
 
-func plan(mark:Node3D)->bool:
-	if not actor:return true
-	if moving:return false
+# Preview and commit use the same head, world geometry and contact point.
+# An invalid path must not switch equipment or start the arm animation.
+func sample_offset(mark:Node3D)->Vector3:
+	if moving:return Vector3.INF
 	var eye:=actor.head.global_position
 	var goal:=mark.global_position
 	var line:=goal-eye
@@ -170,13 +174,26 @@ func plan(mark:Node3D)->bool:
 	var destination:=goal-direction*minf(line.length(),distance)
 	if wall:destination=destination.lerp(goal+normal*distance,.12)
 	var travel:=destination-eye
-	if flat>1.17 or line.length()>2.07 or travel.y< -1.18 or travel.y>.24 or Vector2(travel.x,travel.z).length()>.82 or not clearance(eye,travel):
-		GameState.show_message(tr("Move closer"),1.8)
-		return false
+	# On the floor the knees can travel a little further forward. Keep
+	# the original wrist-to-contact distance and check the whole lean.
+	var low := level < .28 and not wall
+	if flat > (1.29 if low else 1.17) or line.length() > (2.16 if low else 2.07):
+		return Vector3.INF
+	if travel.y < -1.18 or travel.y > .24 or Vector2(travel.x,travel.z).length() > (.92 if low else .82):
+		return Vector3.INF
+	if not clearance(eye,travel):return Vector3.INF
 	var sight:=PhysicsRayQueryParameters3D.create(destination,goal-direction*.058,1,[actor.get_rid()])
-	if not actor.get_world_3d().direct_space_state.intersect_ray(sight).is_empty():
+	if not actor.get_world_3d().direct_space_state.intersect_ray(sight).is_empty():return Vector3.INF
+	return travel
+
+func plan(mark:Node3D)->bool:
+	if not actor:return true
+	var travel:=sample_offset(mark)
+	if not travel.is_finite():
 		GameState.show_message(tr("Move closer"),1.8)
 		return false
+	var wall:=absf(mark.global_basis.y.y)<.55
+	var level:=mark.global_position.y-actor.global_position.y
 	posture="wall" if wall else ("kneel" if level<.28 else ("crouch" if level<.66 else "lean"))
 	offset=travel
 	stance=actor.global_position

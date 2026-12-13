@@ -2,6 +2,14 @@
 
 **Shelved Files** je anglický název hry Odložené spisy. V téhle detektivce z pohledu první osoby se vracíš k neuzavřeným případům. Co svědek opravdu viděl, komu patří nalezený předmět a která část výpovědi se dá doložit? Závěry i důkazy do protokolu vybíráš sám.
 
+## Windows · 0.16.1-dev · Dveře a odběry
+
+[**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/912bda0f80f8a48c51c898576b0459e834370555/Odlozene-spisy-0.16.1-dev-Windows.zip) · [Galerie před a po](docs/atlas-0.16.1/README.md) · [Měření výkonu](docs/atlas-0.16.1/vykon.md) · [Deník](wiki/vyvoj/stav-0-16-1.md)
+
+V kapli se dveře otevírají až ke stěně. Při odběru tě hra vyzve k použití nástroje, až když na stopu dosáhneš. Deník i přehrávač se při nálezu otevírají plynuleji. V nemocnici se nejdelší snímek při interakci zkrátil z 26,7 na 12,4 ms. Stabilních 120 FPS na High zatím testy nepotvrdily.
+
+![Volný průchod v kapli](docs/atlas-0.16.1/images/after-east-return.jpg)
+
 ## Windows · 0.16-dev · Noční služba
 
 [**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/c9f61d63ce9b9c0124eec2e8f2b1326819cf703e/Odlozene-spisy-0.16-dev-Windows.zip) · [Snímky](docs/atlas-0.16/README.md) · [Interaktivní galerie ZIP](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/de39f1eb49e60556524420d48422aa9c672cf3d5/Odlozene-spisy-0.16-dev-Galerie.zip) · [Video s herním zvukem](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/development/astra-0.16/docs/atlas-0.16/vyjezd.mp4) · [Výkon](docs/atlas-0.16/vykon.md) · [Vývojový deník](wiki/vyvoj/stav-0-16.md)

@@ -29,6 +29,11 @@ var prompt_override := ""
 var is_open := false
 ## Dveře se otevírají od hráče (ne proti němu) – křídlo ho nikdy nevtlačí do kouta.
 @export var swing_away := false
+# A wide-throw hinge sits on the face of the frame. The closed leaf
+# stays centred in the reveal. Other door models keep their own pivot.
+var wide_throw := false
+const PARK_ANGLE := 171.0
+const JAMB_OFFSET := .127
 var swing := 0.0                 # skutečný úhel otevření (znaménko podle strany hráče)
 var _pivot: Node3D
 var _body: AnimatableBody3D
@@ -48,7 +53,7 @@ func slab() -> Vector2:
 func _set_axis(angle_deg: float) -> void:
 	if not is_instance_valid(_pivot) or absf(_pivot.rotation.y) > 0.001 or not SLAB.has(model):
 		return
-	var z := -HALF_THICK * signf(angle_deg) if angle_deg != 0.0 else 0.0
+	var z := -(JAMB_OFFSET if wide_throw else HALF_THICK) * signf(angle_deg) if angle_deg != 0.0 else 0.0
 	_pivot.position.z = z
 	_body.position.z = -z
 
@@ -156,7 +161,7 @@ func set_open(v: bool, speed: float = 1.0, sound: bool = true) -> void:
 		swing = open_angle
 	if v:
 		_set_axis(swing)
-	_tween.tween_property(_pivot, "rotation:y", deg_to_rad(swing if v else 0.0), 1.2 / speed)
+	_tween.tween_property(_pivot, "rotation:y", deg_to_rad(swing if v else 0.0), (1.49 if wide_throw else 1.2) / speed)
 	_tween.tween_callback(func() -> void:
 		_busy=false
 		if _occlusion:_occlusion.show()
@@ -195,6 +200,8 @@ func restore_open(angle := 0.0) -> void:
 	is_open = true
 	_busy = false
 	swing = angle if angle != 0.0 else open_angle
+	# Upgrade a saved square opening without changing its handing.
+	if wide_throw: swing = signf(swing) * PARK_ANGLE
 	_pivot.rotation.y = 0.0
 	_set_axis(swing)
 	_pivot.rotation.y = deg_to_rad(swing)

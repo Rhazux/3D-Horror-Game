@@ -452,6 +452,12 @@ func _near_record() -> Node:
 		var query := PhysicsRayQueryParameters3D.create(eye,centre,3,[get_rid()])
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
 		if hit.get("collider") != item: continue
+		# The nearest off-axis exhibit may be beyond the physical tool's
+		# travel. Still allow a reachable neighbour to win the tie.
+		if not distant and item.has_method("in_tool_range") and not item.in_tool_range():
+			distant=true
+			score+=1.0
+			if score>=best:continue
 		best = score
 		out_of_reach = distant
 		choice = item
@@ -463,7 +469,8 @@ func _update_focus() -> void:
 	out_of_reach = false
 	if controls_enabled and ray.is_colliding():
 		found = _find_interactable(ray.get_collider())
-		out_of_reach = found != null and ray.global_position.distance_to(ray.get_collision_point()) > REACH
+		if found != null:
+			out_of_reach = ray.global_position.distance_to(ray.get_collision_point()) > REACH or (found.has_method("in_tool_range") and not found.in_tool_range())
 	if controls_enabled and found == null and not field_records.is_empty():
 		found = _near_record()
 	var prompt := ""

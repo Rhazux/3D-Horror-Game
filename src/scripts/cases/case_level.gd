@@ -268,6 +268,12 @@ func _edge(r: String, cell: Vector2i, d: Vector2i, other: String) -> void:
 			for lf: Rect2 in [leaf_a, leaf_b]:
 				if (room_rects[rr] as Rect2).intersects(lf):
 					_blocked[rr].append(lf)
+		if case_data.pavilion=="hudba":
+			# Preserve both swept sectors of the chapel's return path. Use
+			# clearance, not a solid blocker: the player can walk through it.
+			var sweep:=Rect2(dp.x-1.74,dp.z-1.29,2.4,2.58) if along_x else Rect2(dp.x-1.29,dp.z-1.74,2.58,2.4)
+			for room in [r,other]:
+				_access[room].append(sweep)
 		_door_record.append([dp, along_x, lk])
 	elif exterior and r != "V":
 		window_positions.append(Vector3(mid.x, 1.6, mid.y))
@@ -307,6 +313,9 @@ func _case_doors() -> void:
 				_room_plates.append({"node":plate, "door":dp, "face":face, "axis":tangent, "room":from_role})
 		hd.consume_key = false
 		hd.swing_away = true
+		if case_data.pavilion=="hudba":
+			hd.wide_throw = true
+			hd.open_angle = signf(hd.open_angle)*HingedDoor.PARK_ANGLE
 		if locked:
 			# zámek s kartou nebo klíčem: malá čtečka vedle dveří (z obou stran)
 			for s in [-1.0, 1.0]:
@@ -402,6 +411,9 @@ func _free(role: String, rect: Rect2) -> bool:
 
 ## Na zeď (telefon): stačí, aby nebyl u dveří ani v okně.
 func _free_wall(role: String, rect: Rect2) -> bool:
+	if case_data.pavilion=="hudba":
+		for clearance: Rect2 in _access[role]:
+			if clearance.intersects(rect):return false
 	for dp: Vector3 in room_doors[role]:
 		if Rect2(dp.x - 1.1, dp.z - 1.1, 2.2, 2.2).intersects(rect):
 			return false

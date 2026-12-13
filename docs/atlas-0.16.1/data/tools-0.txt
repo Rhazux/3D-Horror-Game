@@ -1,0 +1,11 @@
+READY 14975 (1920.0, 1080.0) scale 1.0 preset 2
+PICTURES 1
+REOPEN unit16_sample true true true true
+USED unit16_sample 1
+REOPEN unit16_print true true true true
+USED unit16_print 1
+REOPEN unit16_B true true true true
+USED unit16_B 1
+REOPEN unit16_C true true true true
+USED unit16_C 1
+KIT { "2": true, "3": true, "5": true, "6": true }

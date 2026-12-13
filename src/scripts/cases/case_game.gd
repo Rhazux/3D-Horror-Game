@@ -515,8 +515,7 @@ const DiffName := {0: "Začátečník", 1: "Vyšetřovatel", 2: "Specialista", 3
 
 
 func open_player(focus := "") -> void:
-	_pause_for_ui()
-	_player_ui.open_player(focus)
+	_open("recording",focus)
 
 
 ## Venkovní dveře: rozhodnutí o odchodu (bez okamžitého vyhodnocení).
@@ -677,10 +676,42 @@ func _on_used(id: String) -> void:
 
 
 func _open(mode: String, focus := "") -> void:
-	_pause_for_ui()
-	hud.hide()
-	if is_instance_valid(held_model): held_model.hide()
-	desk.open_desk(mode, focus)
+	# Menu paths can already be suspended, for instance on the way back
+	# from the archive recorder. They must not re-enter the field transition.
+	var recorder := mode=="recording"
+	if (mode=="journal" or recorder) and DisplayServer.get_name()!="headless" and not get_tree().paused:
+		# Acquisition is committed synchronously before this point. Lock input
+		# immediately and distribute scene suspension, cursor capture, layout
+		# and showing the completed surface over successive idle frames.
+		item_transition=true
+		player.set_controls(false)
+		if not focus.is_empty():
+			await get_tree().process_frame
+			if not is_inside_tree() or GameState._quitting:return
+		GameState.reading_case=true
+		get_tree().paused=true
+		await get_tree().process_frame
+		if not is_inside_tree() or GameState._quitting:return
+		if is_instance_valid(kit):kit.collapse()
+		if is_instance_valid(held_model):held_model.hide()
+		GameState.free_cursor()
+		if not recorder:hud.hide()
+		await get_tree().process_frame
+		if not is_inside_tree() or GameState._quitting:return
+		if not recorder:
+			desk.prime_journal(focus)
+			await get_tree().process_frame
+			if not is_inside_tree() or GameState._quitting:return
+		item_transition=false
+	else:
+		_pause_for_ui()
+		if not recorder:hud.hide()
+	if recorder:
+		_player_ui.open_player(focus)
+	else:
+		desk.open_desk(mode,focus)
+		# mark_read can run while the page is still hidden.
+		if not focus.is_empty():terminal_save.start()
 
 func _desk_closed() -> void:
 	if return_to_exit:

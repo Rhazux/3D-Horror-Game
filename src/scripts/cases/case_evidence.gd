@@ -192,6 +192,16 @@ func focus_label(action: String) -> String:
 		title = title.left(cut if cut > 24 else 39).strip_edges() + "…"
 	return action + "  ·  " + title
 
+func needs_contact() -> bool:
+	return not collected and (kind in ["sample","print"] or (kind=="trait" and data.get("method","")=="sample"))
+
+func in_tool_range() -> bool:
+	if not needs_contact():return true
+	var scene:=get_tree().current_scene
+	if not scene or not scene.has_method("_equip"):return true
+	var arm=scene.get("held_model")
+	return not is_instance_valid(arm) or arm.actor==null or arm.sample_offset(self).is_finite()
+
 func get_prompt() -> String:
 	if _busy:
 		return ""
@@ -218,7 +228,7 @@ func interact(_player: Node) -> void:
 		return
 	var owner_scene:=get_tree().current_scene
 	if owner_scene and owner_scene.has_method("_taking_sample") and owner_scene._taking_sample():return
-	var working:bool=not collected and (kind in ["sample","print"] or (kind=="trait" and data.get("method","")=="sample"))
+	var working:=needs_contact()
 	var arm=owner_scene.get("held_model") if working and owner_scene and owner_scene.has_method("_equip") else null
 	if is_instance_valid(arm) and arm.actor==null:arm=null
 	if kind == "trait" and not collected:

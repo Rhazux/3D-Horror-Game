@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+CLOSED TEST · NO EVIDENCE · RELATIVE HITBOXES ONLY
+CONTROL true contact true paused false
+PLAYER (0.6, 1.75, 0.6)
+OBSTACLE @StaticBody3D@1064 @MeshInstance3D@1062 (-1.05, -0.05, 0.24) (8.25, 0.1, 8.25) 0
+OBSTACLE @StaticBody3D@6993 @Node3D@6991 (0.55, 0.45, -0.76) (0.48, 0.9, 0.5) -90
+OBSTACLE @StaticBody3D@6996 @Node3D@6994 (0.55, 0.45, 0.24) (0.48, 0.9, 0.5) -90
+OBSTACLE @StaticBody3D@6999 @Node3D@6997 (0.55, 0.45, 1.24) (0.48, 0.9, 0.5) -90
+STROKE move_back 0.01897528581321 contacts 2
+TOUCH @StaticBody3D@6996 @Node3D@6994 (-1.0, 0.0, 0.0)
+TOUCH @StaticBody3D@6996 @Node3D@6994 (-1.0, 0.0, 0.0)
+STROKE move_left 0.32260501384735 contacts 1
+TOUCH @StaticBody3D@1064 @MeshInstance3D@1062 (0.0, 1.0, 0.0)
+STROKE move_right 0.28517064452171 contacts 1
+TOUCH @StaticBody3D@1064 @MeshInstance3D@1062 (0.0, 1.0, 0.0)
+STROKE move_forward 0.27896305918694 contacts 1
+TOUCH @StaticBody3D@1064 @MeshInstance3D@1062 (0.0, 1.0, 0.0)

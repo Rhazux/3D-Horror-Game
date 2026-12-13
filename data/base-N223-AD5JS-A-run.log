@@ -1,0 +1,90 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+DESK true found 2 at (-3.800914, 0.000067, 10.13647) walked 32.9541909683612
+DESK false found 2 at (-3.800914, 0.000067, 10.13647) walked 32.9541909683612
+INSPECT N223-AD5JS-A karty_otisk1 2
+DESK true found 3 at (8.801583, 0.000935, 7.846769) walked 64.0994001030631
+DESK false found 3 at (8.801583, 0.000935, 7.846769) walked 64.0994001030631
+INSPECT N223-AD5JS-A vydejka_klic 3
+INSPECT N223-AD5JS-A key 3
+DESK true found 4 at (14.56507, 0.000935, 14.40261) walked 78.4861471583135
+DESK false found 4 at (14.56507, 0.000935, 14.40261) walked 78.4861471583135
+INSPECT N223-AD5JS-A soupis 4
+DESK true found 5 at (16.91571, 0.000935, 15.60347) walked 86.9910962447029
+DESK false found 5 at (16.91571, 0.000935, 15.60347) walked 86.9910962447029
+INSPECT N223-AD5JS-A alibi2 5
+DESK true found 6 at (18.04999, 0.000935, 11.86233) walked 91.4582784802624
+DESK false found 6 at (18.04999, 0.000935, 11.86233) walked 91.4582784802624
+INSPECT N223-AD5JS-A absent 6
+NEAR DOOR R_S open true locked false key  at (16.5, 0.0, 11.827)
+NEAR DOOR S_A open false locked true key opis at (20.077, 0.0, 16.5)
+NEAR DOOR S_O open false locked false key  at (20.077, 0.0, 8.25)
+ACTOR AT (18.04999, 0.000935, 11.86233) room Projection booth
+MISS Stopa_vraceni (90, 59) target (86, 115) stances 84 no path from (90, 59) (blocked false)
+MISS Stopa_ambient_F (90, 59) target (93, 84) stances 85 no path from (90, 59) (blocked false)
+DESK true found 7 at (18.0, 0.000935, 14.86235) walked 94.1469836698816
+DESK false found 7 at (18.0, 0.000935, 14.86235) walked 94.1469836698816
+INSPECT N223-AD5JS-A scene_photos 7
+INSPECT N223-AD5JS-A key 7
+DESK true found 8 at (18.6, 0.000854, 23.28631) walked 128.895913999106
+DESK false found 8 at (18.6, 0.000854, 23.28631) walked 128.895913999106
+INSPECT N223-AD5JS-A trait_C 8
+DESK true found 9 at (18.60076, 0.000854, 9.932705) walked 145.050203427076
+DESK false found 9 at (18.60076, 0.000854, 9.932705) walked 145.050203427076
+INSPECT N223-AD5JS-A alibi0 9
+DESK true found 10 at (20.76293, 0.000854, 9.39772) walked 147.915340049993
+DESK false found 10 at (20.76293, 0.000854, 9.39772) walked 147.915340049993
+INSPECT N223-AD5JS-A alibi1 10
+DESK true found 11 at (23.25705, 0.000854, 20.83433) walked 160.59833776344
+DESK false found 11 at (23.25705, 0.000854, 20.83433) walked 160.59833776344
+INSPECT N223-AD5JS-A trait_A 11
+DESK true found 12 at (23.44973, 0.000854, 19.461) walked 161.878406836637
+DESK false found 12 at (23.44973, 0.000854, 19.461) walked 161.878406836637
+INSPECT N223-AD5JS-A predani 12
+DESK true found 13 at (22.70486, 0.000854, 1.29516) walked 182.278277215097
+DESK false found 13 at (22.70486, 0.000854, 1.29516) walked 182.278277215097
+INSPECT N223-AD5JS-A trait_B 13
+DESK true found 14 at (25.15003, -0.000012, 1.199949) walked 213.996553827303
+DESK false found 14 at (25.15003, -0.000012, 1.199949) walked 213.996553827303
+INSPECT N223-AD5JS-A predmet 14
+DESK true found 15 at (25.15003, -0.000012, 1.199949) walked 213.996553827303
+DESK false found 15 at (25.15003, -0.000012, 1.199949) walked 213.996553827303
+INSPECT N223-AD5JS-A unit16_C 15
+DESK true found 16 at (25.5816, 0.00094, 8.810456) walked 229.488911197455
+DESK false found 16 at (25.5816, 0.00094, 8.810456) walked 229.488911197455
+INSPECT N223-AD5JS-A pozorovani 16
+DESK true found 17 at (25.71866, 0.000825, 5.330371) walked 239.376653661595
+DESK false found 17 at (25.71866, 0.000825, 5.330371) walked 239.376653661595
+INSPECT N223-AD5JS-A unit16_sample 17
+DESK true found 18 at (26.60158, 0.000934, 3.866867) walked 241.58349662611
+DESK false found 18 at (26.60158, 0.000934, 3.866867) walked 241.58349662611
+INSPECT N223-AD5JS-A unit16_B 18
+DESK true found 19 at (30.09164, 0.000934, 14.42346) walked 254.023414578049
+DESK false found 19 at (30.09164, 0.000934, 14.42346) walked 254.023414578049
+INSPECT N223-AD5JS-A neuplna 19
+DESK true found 20 at (31.2583, 0.000934, 14.4) walked 254.870078941101
+DESK false found 20 at (31.2583, 0.000934, 14.4) walked 254.870078941101
+INSPECT N223-AD5JS-A karty_otisk2 20
+DESK true found 21 at (31.84992, 0.000934, 11.75361) walked 257.403073059155
+DESK false found 21 at (31.84992, 0.000934, 11.75361) walked 257.403073059155
+INSPECT N223-AD5JS-A evidence_log 21
+DESK true found 22 at (32.19667, 0.000934, 7.575519) walked 268.097469548571
+DESK false found 22 at (32.19667, 0.000934, 7.575519) walked 268.097469548571
+INSPECT N223-AD5JS-A ohledani 22
+DESK true found 23 at (31.60238, 0.00094, 2.582394) walked 273.901248229951
+DESK false found 23 at (31.60238, 0.00094, 2.582394) walked 273.901248229951
+INSPECT N223-AD5JS-A pouzdro 23
+DESK true found 24 at (19.6, 0.00094, 16.90394) walked 299.980784533829
+DESK false found 24 at (19.6, 0.00094, 16.90394) walked 299.980784533829
+INSPECT N223-AD5JS-A ambient_F 24
+DESK true found 25 at (18.05795, 0.00094, 21.40157) walked 306.915124650863
+DESK false found 25 at (18.05795, 0.00094, 21.40157) walked 306.915124650863
+INSPECT N223-AD5JS-A vraceni 25
+DESK true found 25 at (18.05795, 0.00094, 21.40157) walked 306.915124650863
+LAB N223-AD5JS-A unit16_sample shoda
+LAB N223-AD5JS-A pouzdro rozpor
+FILTER N223-AD5JS-A ["A", "B", "C"] matching ["James Parker"]
+DESK false found 25 at (18.05795, 0.00094, 21.40157) walked 306.915124650863
+ENGLISH N223-AD5JS-A result counts Evidence found: 24 of 24 · Attached: 24 · Questions answered: 2 of 2
+ENGLISH N223-AD5JS-A result counts Evidence found: 24 of 24 · Attached: 24 · Questions answered: 2 of 2
+SOLVED {"code":"N223-AD5JS-A","dimensions":[{"answer":"person_01","answer_text":"James Parker","counter_record":"","counter_t":"","decisive":[{"excerpt":"Minutes taken by Norman Tate. A cleaner from the next corridor said that at 22:26 she saw James Parker unlock the Auditorium with the key from the board.","id":"pozorovani","room":"Rewind room","status":"cited","title":"Morning meeting minutes","where":"Rewind room · instrument trolley · northwest"},{"excerpt":"Examination in the Auditorium. Irene Holloway suffered a single blow from a blunt object. The victim’s blood markers: E · 36 · Q. The Auditorium was locked that night…","id":"ohledani","room":"Auditorium","status":"cited","title":"01   /   Medical examiner’s report","where":"Auditorium · cabinet · southeast"}],"key":"who","name":"Who did it","possible_ids":["person_01"],"proves":"Tvé přílohy samy dokazují: James Parker.","state":"Správně doloženo","truth_text":"James Parker","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"canister","answer_text":"a steel film canister","counter_record":"","counter_t":"","decisive":[{"excerpt":"Recovered in the Auditorium: a steel film canister, with the victim’s blood on it. The wound matches its shape.","id":"predmet","room":"Auditorium","status":"cited","title":"03   /   Property recovery report","where":"Auditorium · table · northwest"}],"key":"item","name":"With what","possible_ids":["canister"],"proves":"Tvé přílohy samy dokazují: a steel film canister.","state":"Správně doloženo","truth_text":"a steel film canister","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."}],"evidence":["Fingerprint cards · folder 1","Key issue register","Attendance list","Box-office telephone log","Contractors’ sign-out sheet","Scene photographs, 3 November 1994","Fibres caught on a broken seat spring","Fire watch log","Staff meeting minutes","The lock of the projection-booth door","Out-of-hours key issue · porter’s notebook","A cord tying a bundle of letters","03   /   Property recovery report","06   /   Seat threads","Morning meeting minutes","04   /   Stain on the cinema floor","05   /   Frayed film-can tie","Visitors’ book","Fingerprint cards · folder 2","Evidence log of the first inquiry","01   /   Medical examiner’s report","02   /   Key case · Auditorium","A clipped corner on a used ticket stub","Key return slip"],"metres":374.597800292388,"mode":"standard","run_id":"1797190583-68979","score":[2,2]}

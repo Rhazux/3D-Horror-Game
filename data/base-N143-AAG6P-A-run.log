@@ -1,0 +1,95 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+ACTOR AT (6.0, 0.0, 12.4) room Reception
+DESK true found 2 at (3.466735, 0.00094, 3.312002) walked 21.8646169950953
+DESK false found 2 at (3.466735, 0.00094, 3.312002) walked 21.8646169950953
+INSPECT N143-AAG6P-A predmet 2
+DESK true found 3 at (10.81466, 0.00094, 2.52303) walked 39.2245450543705
+DESK false found 3 at (10.81466, 0.00094, 2.52303) walked 39.2245450543705
+INSPECT N143-AAG6P-A alibi1 3
+DESK true found 4 at (10.81466, 0.00094, 2.52303) walked 39.2245450543705
+DESK false found 4 at (10.81466, 0.00094, 2.52303) walked 39.2245450543705
+INSPECT N143-AAG6P-A alibi0 4
+DESK true found 5 at (14.95485, 0.000943, 15.84768) walked 75.1906164252869
+DESK false found 5 at (14.95485, 0.000943, 15.84768) walked 75.1906164252869
+INSPECT N143-AAG6P-A trait_A 5
+DESK true found 6 at (1.19865, 0.000943, 3.066249) walked 114.024032542176
+DESK false found 6 at (1.19865, 0.000943, 3.066249) walked 114.024032542176
+INSPECT N143-AAG6P-A trait_E 6
+DESK true found 7 at (10.81384, 0.000943, 2.519059) walked 132.38739312235
+DESK false found 7 at (10.81384, 0.000943, 2.519059) walked 132.38739312235
+INSPECT N143-AAG6P-A skupina0 7
+DESK true found 8 at (1.32147, 0.000943, 2.144239) walked 148.138159600538
+DESK false found 8 at (1.32147, 0.000943, 2.144239) walked 148.138159600538
+INSPECT N143-AAG6P-A trait_F 8
+DESK true found 9 at (0.462187, 0.000943, 2.601515) walked 149.684997477088
+DESK false found 9 at (0.462187, 0.000943, 2.601515) walked 149.684997477088
+INSPECT N143-AAG6P-A unit16_C 9
+DESK true found 10 at (14.95488, 0.000943, 15.84846) walked 186.826950342322
+DESK false found 10 at (14.95488, 0.000943, 15.84846) walked 186.826950342322
+INSPECT N143-AAG6P-A vydejka_klic 10
+DESK true found 11 at (13.59989, 0.000797, 3.599893) walked 227.22226190893
+DESK false found 11 at (13.59989, 0.000797, 3.599893) walked 227.22226190893
+INSPECT N143-AAG6P-A hovor_obeti 11
+DESK true found 12 at (3.601492, 0.000943, 1.664497) walked 247.580591384904
+DESK false found 12 at (3.601492, 0.000943, 1.664497) walked 247.580591384904
+INSPECT N143-AAG6P-A skupina1 12
+DESK true found 13 at (3.16103, 0.000943, 1.109329) walked 248.879816105939
+DESK false found 13 at (3.16103, 0.000943, 1.109329) walked 248.879816105939
+INSPECT N143-AAG6P-A unit16_B 13
+DESK true found 14 at (-1.047296, 0.000943, 1.2) walked 252.793880506768
+DESK false found 14 at (-1.047296, 0.000943, 1.2) walked 252.793880506768
+INSPECT N143-AAG6P-A unit16_sample 14
+DESK true found 15 at (17.99936, 0.000825, 11.89564) walked 284.43452705926
+DESK false found 15 at (17.99936, 0.000825, 11.89564) walked 284.43452705926
+INSPECT N143-AAG6P-A alibi2 15
+DESK true found 16 at (18.40826, 0.000825, 7.206084) walked 290.647037293471
+DESK false found 16 at (18.40826, 0.000825, 7.206084) walked 290.647037293471
+INSPECT N143-AAG6P-A ambient_D 16
+DESK true found 17 at (9.814118, 0.000923, -1.700496) walked 318.416288931505
+DESK false found 17 at (9.814118, 0.000923, -1.700496) walked 318.416288931505
+INSPECT N143-AAG6P-A scene_photos 17
+DESK true found 18 at (21.01903, 0.000934, 0.420783) walked 361.078904065231
+DESK false found 18 at (21.01903, 0.000934, 0.420783) walked 361.078904065231
+INSPECT N143-AAG6P-A vraceni 18
+DESK true found 19 at (21.01903, 0.000934, 0.420783) walked 361.078904065231
+DESK false found 19 at (21.01903, 0.000934, 0.420783) walked 361.078904065231
+INSPECT N143-AAG6P-A predani 19
+DESK true found 20 at (21.01903, 0.000934, 0.420783) walked 361.078904065231
+DESK false found 20 at (21.01903, 0.000934, 0.420783) walked 361.078904065231
+INSPECT N143-AAG6P-A evidence_log 20
+DESK true found 21 at (3.472136, 0.00094, -5.227036) walked 407.466875573224
+DESK false found 21 at (3.472136, 0.00094, -5.227036) walked 407.466875573224
+INSPECT N143-AAG6P-A pouzdro 21
+DESK true found 22 at (5.6, 0.00094, -5.872689) walked 417.435147283668
+DESK false found 22 at (5.6, 0.00094, -5.872689) walked 417.435147283668
+INSPECT N143-AAG6P-A soupis 22
+DESK true found 23 at (2.8, 0.00094, -6.053425) walked 428.481855428672
+DESK false found 23 at (2.8, 0.00094, -6.053425) walked 428.481855428672
+INSPECT N143-AAG6P-A ohledani 23
+DESK true found 24 at (5.120995, 0.00094, -7.02535) walked 439.797481623256
+DESK false found 24 at (5.120995, 0.00094, -7.02535) walked 439.797481623256
+INSPECT N143-AAG6P-A skupina2 24
+INSPECT N143-AAG6P-A key 24
+INSPECT N143-AAG6P-A key 24
+DESK true found 25 at (5.978963, 0.000796, -17.16677) walked 487.470378468523
+DESK false found 25 at (5.978963, 0.000796, -17.16677) walked 487.470378468523
+INSPECT N143-AAG6P-A rozpis 25
+DESK true found 26 at (6.191463, 0.000796, -17.74603) walked 488.065057715645
+DESK false found 26 at (6.191463, 0.000796, -17.74603) walked 488.065057715645
+INSPECT N143-AAG6P-A karty_otisk1 26
+DESK true found 27 at (5.988963, 0.000796, -17.79611) walked 488.191696544887
+DESK false found 27 at (5.988963, 0.000796, -17.79611) walked 488.191696544887
+INSPECT N143-AAG6P-A karty_otisk2 27
+DESK true found 28 at (5.762631, 0.00093, -18.06083) walked 488.558890012802
+DESK false found 28 at (5.762631, 0.00093, -18.06083) walked 488.558890012802
+INSPECT N143-AAG6P-A neuplna 28
+DESK true found 28 at (5.762631, 0.00093, -18.06083) walked 488.558890012802
+LAB N143-AAG6P-A unit16_sample shoda
+LAB N143-AAG6P-A pouzdro rozpor
+FILTER N143-AAG6P-A ["A", "E", "F"] matching ["Edward Price"]
+DESK false found 28 at (5.762631, 0.00093, -18.06083) walked 488.558890012802
+ENGLISH N143-AAG6P-A result counts Evidence found: 27 of 27 · Attached: 27 · Questions answered: 3 of 3
+ENGLISH N143-AAG6P-A result counts Evidence found: 27 of 27 · Attached: 27 · Questions answered: 3 of 3
+SOLVED {"code":"N143-AAG6P-A","dimensions":[{"answer":"person_10","answer_text":"Edward Price","counter_record":"","counter_t":"","decisive":[{"excerpt":"Extension in Room 104: the victim’s call started at 22:31 and was cut off mid-sentence at 22:33. No further connection.","id":"hovor_obeti","room":"Nurses’ station","status":"cited","title":"Switchboard log · last call","where":"Nurses’ station · table · southeast"},{"excerpt":"22:27 · Edward Price took Room 104 key from the board. “Just for a minute. I’ll bring it back.” Issued by Ivy Sutcliffe. Return column blank.","id":"predani","room":"Theatre annexe","status":"cited","title":"Out-of-hours key issue · porter’s notebook","where":"Theatre annexe · desk · northwest"},{"excerpt":"Examination in Room 104. Stanley Cartwright suffered a single blow from a blunt object. The victim’s blood markers: E · 37 · Q. Room 104 was locked that night and the…","id":"ohledani","room":"Room 104","status":"cited","title":"01   /   Medical examiner’s report","where":"Room 104 · cabinet · north"}],"key":"who","name":"Who did it","possible_ids":["person_10"],"proves":"Tvé přílohy samy dokazují: Edward Price.","state":"Správně doloženo","truth_text":"Edward Price","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"wrench","answer_text":"a pipe wrench","counter_record":"","counter_t":"","decisive":[{"excerpt":"Recovered in Room 104: a pipe wrench, with the victim’s blood on it. The wound matches its shape.","id":"predmet","room":"Room 104","status":"cited","title":"03   /   Property recovery report","where":"Room 104 · side table · southeast"}],"key":"item","name":"With what","possible_ids":["wrench"],"proves":"Tvé přílohy samy dokazují: a pipe wrench.","state":"Správně doloženo","truth_text":"a pipe wrench","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"22.33 až 22.43","answer_text":"22.33 až 22.43","counter_record":"","counter_t":"","decisive":[{"excerpt":"Extension in Room 104: the victim’s call started at 22:31 and was cut off mid-sentence at 22:33. No further connection.","id":"hovor_obeti","room":"Nurses’ station","status":"cited","title":"Switchboard log · last call","where":"Nurses’ station · table · southeast"}],"key":"window","name":"When it happened","possible_ids":["22.33 až 22.43"],"proves":"Tvé přílohy samy dokazují: 22.33 až 22.43.","state":"Správně doloženo","truth_text":"22.33 až 22.43","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."}],"evidence":["03   /   Property recovery report","Works department job sheet","Basement patrol log","The latch of the drug cabinet","05   /   An altered entry in the night book","Night meeting attendance · whole group","06   /   A clipped corner on the handover sheet","09   /   Blanket threads","Key issue register","Switchboard log · last call","04   /   Pharmacy stock-take sheet · whole group","08   /   Frayed laundry tie","07   /   Stain beside the ward equipment","Ambulance run sheet","Tape on a repaired light switch cover","Scene photographs, 14 October 1996","Key return slip","Out-of-hours key issue · porter’s notebook","Evidence log of the first inquiry","02   /   Key case · Room 104","Attendance list","01   /   Medical examiner’s report","Switchboard call log · whole group","Visitors’ roster","Fingerprint cards · folder 1","Fingerprint cards · folder 2","Visitors’ book"],"metres":518.97311689729,"mode":"standard","run_id":"1797190534-38642","score":[3,3]}

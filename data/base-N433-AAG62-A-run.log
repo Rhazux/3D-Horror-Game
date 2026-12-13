@@ -1,0 +1,83 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+DESK true found 2 at (-3.802811, 0.000934, 1.999018) walked 27.9888339480967
+DESK false found 2 at (-3.802811, 0.000934, 1.999018) walked 27.9888339480967
+INSPECT N433-AAG62-A alibi2 2
+DESK true found 3 at (0.413085, 0.00094, 9.19951) walked 88.8590512447408
+DESK false found 3 at (0.413085, 0.00094, 9.19951) walked 88.8590512447408
+INSPECT N433-AAG62-A alibi3 3
+DESK true found 4 at (1.053085, 0.00094, 9.199997) walked 89.1990548946778
+DESK false found 4 at (1.053085, 0.00094, 9.199997) walked 89.1990548946778
+INSPECT N433-AAG62-A trait_C 4
+DESK true found 5 at (1.891521, 0.00094, 15.41887) walked 96.0331404059543
+DESK false found 5 at (1.891521, 0.00094, 15.41887) walked 96.0331404059543
+INSPECT N433-AAG62-A trait_B 5
+DESK true found 6 at (5.071079, 0.00094, 9.962948) walked 103.5417375908
+DESK false found 6 at (5.071079, 0.00094, 9.962948) walked 103.5417375908
+INSPECT N433-AAG62-A alibi0 6
+INSPECT N433-AAG62-A key 6
+DESK true found 7 at (8.674296, 0.00094, 7.845666) walked 142.251744676294
+DESK false found 7 at (8.674296, 0.00094, 7.845666) walked 142.251744676294
+INSPECT N433-AAG62-A soupis 7
+NEAR DOOR V_R open true locked false key  at (8.25, 0.0, 3.577)
+NEAR DOOR O_X open true locked false key  at (8.25, 0.0, 11.827)
+ACTOR AT (8.674296, 0.00094, 7.845666) room Vestry
+INSPECT N433-AAG62-A key 7
+DESK true found 8 at (8.962458, 0.00094, 7.846646) walked 214.720337646577
+DESK false found 8 at (8.962458, 0.00094, 7.846646) walked 214.720337646577
+INSPECT N433-AAG62-A absent 8
+DESK true found 9 at (10.28681, 0.00094, 13.0004) walked 247.279054569924
+DESK false found 9 at (10.28681, 0.00094, 13.0004) walked 247.279054569924
+INSPECT N433-AAG62-A unit16_print 9
+DESK true found 10 at (9.147434, 0.00094, 17.58284) walked 256.786694678653
+DESK false found 10 at (9.147434, 0.00094, 17.58284) walked 256.786694678653
+INSPECT N433-AAG62-A vypadky 10
+DESK true found 11 at (11.95001, 0.00094, 13.74186) walked 263.865547666268
+DESK false found 11 at (11.95001, 0.00094, 13.74186) walked 263.865547666268
+INSPECT N433-AAG62-A unit16_B 11
+DESK true found 12 at (13.72168, 0.00094, 10.27897) walked 268.650049019372
+DESK false found 12 at (13.72168, 0.00094, 10.27897) walked 268.650049019372
+INSPECT N433-AAG62-A unit16_sample 12
+DESK true found 13 at (13.51534, 0.00094, 2.000391) walked 292.320131394517
+DESK false found 13 at (13.51534, 0.00094, 2.000391) walked 292.320131394517
+INSPECT N433-AAG62-A scene_photos 13
+DESK true found 14 at (14.0841, 0.000854, 9.276934) walked 317.266311416955
+DESK false found 14 at (14.0841, 0.000854, 9.276934) walked 317.266311416955
+INSPECT N433-AAG62-A unit16_C 14
+DESK true found 15 at (14.0841, 0.000854, 9.276934) walked 317.266311416955
+DESK false found 15 at (14.0841, 0.000854, 9.276934) walked 317.266311416955
+INSPECT N433-AAG62-A ohledani 15
+DESK true found 16 at (15.87359, 0.000854, 13.23728) walked 322.594636810099
+DESK false found 16 at (15.87359, 0.000854, 13.23728) walked 322.594636810099
+INSPECT N433-AAG62-A predmet 16
+DESK true found 17 at (15.85229, 0.000943, 16.91521) walked 334.102238907741
+DESK false found 17 at (15.85229, 0.000943, 16.91521) walked 334.102238907741
+INSPECT N433-AAG62-A evidence_log 17
+INSPECT N433-AAG62-A zaznam_recepce 18
+DESK true found 19 at (15.60909, 0.000826, 22.865) walked 393.705997194833
+DESK false found 19 at (15.60909, 0.000826, 22.865) walked 393.705997194833
+INSPECT N433-AAG62-A serizeni 19
+DESK true found 20 at (17.79739, 0.000826, 20.25654) walked 421.840051015897
+DESK false found 20 at (17.79739, 0.000826, 20.25654) walked 421.840051015897
+INSPECT N433-AAG62-A neuplna 20
+DESK true found 21 at (21.41546, 0.00094, 1.539893) walked 443.370678223728
+DESK false found 21 at (21.41546, 0.00094, 1.539893) walked 443.370678223728
+INSPECT N433-AAG62-A alibi4 21
+DESK true found 22 at (20.98275, 0.00094, 8.538634) walked 451.792600445158
+DESK false found 22 at (20.98275, 0.00094, 8.538634) walked 451.792600445158
+INSPECT N433-AAG62-A ambient_A 22
+INSPECT N433-AAG62-A zaznam_mista 23
+DESK true found 24 at (23.66022, 0.00094, 3.078267) walked 459.654060459987
+DESK false found 24 at (23.66022, 0.00094, 3.078267) walked 459.654060459987
+INSPECT N433-AAG62-A trait_F 24
+DESK true found 25 at (23.6, 0.00094, 4.661598) walked 460.932877802115
+DESK false found 25 at (23.6, 0.00094, 4.661598) walked 460.932877802115
+INSPECT N433-AAG62-A alibi1 25
+DESK true found 25 at (23.6, 0.00094, 4.661598) walked 460.932877802115
+LAB N433-AAG62-A unit16_print rozpor
+LAB N433-AAG62-A unit16_sample shoda
+FILTER N433-AAG62-A ["B", "C", "F"] matching ["Eleanor Blake"]
+DESK false found 25 at (23.6, 0.00094, 4.661598) walked 460.932877802115
+ENGLISH N433-AAG62-A result counts Evidence found: 24 of 24 · Attached: 24 · Questions answered: 4 of 4
+ENGLISH N433-AAG62-A result counts Evidence found: 24 of 24 · Attached: 24 · Questions answered: 4 of 4
+SOLVED {"code":"N433-AAG62-A","dimensions":[{"answer":"person_13","answer_text":"Eleanor Blake","counter_record":"","counter_t":"","decisive":[{"excerpt":"Fibres caught on the pew end. Found as fibres kept in a sealed 1994 evidence bag. Lift the fibres with tape, magnify them and compare the scale pattern with the refere…","id":"trait_C","room":"Nave","status":"cited","title":"Fibres caught on the pew end","where":"Nave · table · northwest"},{"excerpt":"That night there was a single double dip in the lights, when the switchboard relay changed over (two buzzes). There were several single short dips during the night, no…","id":"vypadky","room":"Parish archive","status":"cited","title":"Electrical log book","where":"Parish archive · desk · northwest"},{"excerpt":"Period photographs taken in the Side chapel the same night. Frames 4–9 show the cord at the time of the attack and the page at the time of the attack, already there wh…","id":"scene_photos","room":"Vestry","status":"cited","title":"Scene photographs, 3 November 1994","where":"Vestry · bedside cabinet · northeast"},{"excerpt":"Entry by Winifred Hale: The fibres recorded and secured on the night of the attack, as part of the scene in the Side chapel. Chain of custody signed at each handover.","id":"evidence_log","room":"Parish archive","status":"cited","title":"Evidence log of the first inquiry","where":"Parish archive · desk · northeast"},{"excerpt":"Videotape with sound from the Vestry desk. The desk clock runs in the corner of the picture.","id":"zaznam_recepce","room":"Choir room","status":"cited","title":"Camera tape · Vestry desk","where":"Choir room · side table · northwest"},{"excerpt":"At 21:00 Bernard Croft set the Vestry desk clock by the radio time signal. The camera clocks in the building are never set.","id":"serizeni","room":"Parish archive","status":"cited","title":"Porter’s book · clock setting","where":"Parish archive · desk · southeast"},{"excerpt":"Videotape from the camera in the Side chapel. The camera has its own clock, bottom left of the picture, and a microphone.","id":"zaznam_mista","room":"Choir room","status":"cited","title":"Camera tape · Side chapel","where":"Choir room · side table · southeast"},{"excerpt":"A clipped corner on the register page. Found as the original sheet. Turn the document over, look at the edge on both sides and compare it with the reference.","id":"trait_F","room":"Choir room","status":"cited","title":"A clipped corner on the register page","where":"Choir room · desk · northeast"},{"excerpt":"The vestry line was engaged from 22:22 to 23:16. On the line: Daniel Brooks. The exchange confirms the call.","id":"alibi1","room":"Choir room","status":"cited","title":"Vicarage telephone log","where":"Choir room · cabinet · southeast"}],"key":"who","name":"Who did it","possible_ids":["person_13"],"proves":"Tvé přílohy samy dokazují: Eleanor Blake.","state":"Správně doloženo","truth_text":"Eleanor Blake","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"candlestick","answer_text":"a brass altar candlestick","counter_record":"","counter_t":"","decisive":[{"excerpt":"Recovered in the Side chapel: a brass altar candlestick, with the victim’s blood on it. The wound matches its shape.","id":"predmet","room":"Side chapel","status":"cited","title":"02   /   Property recovery report","where":"Side chapel · side table · southeast"}],"key":"item","name":"With what","possible_ids":["candlestick"],"proves":"Tvé přílohy samy dokazují: a brass altar candlestick.","state":"Správně doloženo","truth_text":"a brass altar candlestick","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"22.36 až 22.46","answer_text":"22.36 až 22.46","counter_record":"","counter_t":"","decisive":[{"excerpt":"That night there was a single double dip in the lights, when the switchboard relay changed over (two buzzes). There were several single short dips during the night, no…","id":"vypadky","room":"Parish archive","status":"cited","title":"Electrical log book","where":"Parish archive · desk · northwest"},{"excerpt":"Videotape with sound from the Vestry desk. The desk clock runs in the corner of the picture.","id":"zaznam_recepce","room":"Choir room","status":"cited","title":"Camera tape · Vestry desk","where":"Choir room · side table · northwest"},{"excerpt":"At 21:00 Bernard Croft set the Vestry desk clock by the radio time signal. The camera clocks in the building are never set.","id":"serizeni","room":"Parish archive","status":"cited","title":"Porter’s book · clock setting","where":"Parish archive · desk · southeast"},{"excerpt":"Videotape from the camera in the Side chapel. The camera has its own clock, bottom left of the picture, and a microphone.","id":"zaznam_mista","room":"Choir room","status":"cited","title":"Camera tape · Side chapel","where":"Choir room · side table · southeast"}],"key":"window","name":"When it happened","possible_ids":["22.36 až 22.46"],"proves":"Tvé přílohy samy dokazují: 22.36 až 22.46.","state":"Správně doloženo","truth_text":"22.36 až 22.46","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"spravne","answer_text":"The Side chapel camera runs 2 min 56 s ahead of the desk clock","decisive":[{"excerpt":"Videotape from the camera in the Side chapel. The camera has its own clock, bottom left of the picture, and a microphone.","id":"zaznam_mista","room":"Choir room","status":"cited","title":"Camera tape · Side chapel","where":"Choir room · side table by the bottom wall"},{"excerpt":"Videotape with sound from the Vestry desk. The desk clock runs in the corner of the picture.","id":"zaznam_recepce","room":"Choir room","status":"cited","title":"Camera tape · Vestry desk","where":"Choir room · side table by the top wall"},{"excerpt":"That night there was a single double dip in the lights, when the switchboard relay changed over (two buzzes). There were several single short dips during the night, no…","id":"vypadky","room":"Parish archive","status":"cited","title":"Electrical log book","where":"Parish archive · desk by the left wall"}],"key":"sync","name":"The two camera clocks","state":"Správně doloženo","truth_text":"The Side chapel camera runs 2 min 56 s ahead of the desk clock","why":"Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 22:32:45 a na recepci v 22:29:49, takže kamera jde o 2 min 56 s napřed."}],"evidence":["Parish council minutes","Choir practice register","Fibres caught on the pew end","A cord on the bundle of offering envelopes","Hospital visiting book","Attendance list","Contractors’ sign-out sheet","04   /   Cloakroom tag 38","Electrical log book","05   /   Loose binding cord","03   /   Stain beside the chapel fittings","Scene photographs, 3 November 1994","06   /   Kneeler threads","01   /   Medical examiner’s report","02   /   Property recovery report","Evidence log of the first inquiry","Camera tape · Vestry desk","Porter’s book · clock setting","Visitors’ book","Bell-ringing log","An old lock on the coke store","Camera tape · Side chapel","A clipped corner on the register page","Vicarage telephone log"],"metres":517.937756030507,"mode":"standard","run_id":"1797190667-25983","score":[4,4]}

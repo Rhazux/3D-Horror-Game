@@ -1,0 +1,82 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+DESK true found 2 at (-3.800892, 0.000249, 10.13572) walked 32.9541501214844
+DESK false found 2 at (-3.800892, 0.000249, 10.13572) walked 32.9541501214844
+INSPECT N233-AAG6S-A neuplna 2
+NEAR DOOR V_R open true locked false key  at (8.25, 0.0, 11.827)
+NEAR DOOR R_T open false locked false key  at (11.827, 0.0, 8.25)
+ACTOR AT (7.589751, 0.000249, 12.2) room Staff entrance
+DESK true found 3 at (8.802124, 0.000859, 9.803271) walked 56.8532150505926
+DESK false found 3 at (8.802124, 0.000859, 9.803271) walked 56.8532150505926
+INSPECT N233-AAG6S-A absent 3
+DESK true found 4 at (8.802124, 0.000859, 9.803271) walked 56.8532150505926
+DESK false found 4 at (8.802124, 0.000859, 9.803271) walked 56.8532150505926
+INSPECT N233-AAG6S-A scene_photos 4
+DESK true found 5 at (10.27086, 0.000938, 14.63651) walked 63.1216528961668
+DESK false found 5 at (10.27086, 0.000938, 14.63651) walked 63.1216528961668
+INSPECT N233-AAG6S-A soupis 5
+INSPECT N233-AAG6S-A key 5
+DESK true found 6 at (11.39796, 0.000943, 7.830947) walked 74.8090770864219
+DESK false found 6 at (11.39796, 0.000943, 7.830947) walked 74.8090770864219
+INSPECT N233-AAG6S-A alibi0 6
+DESK true found 7 at (16.89959, 0.000943, 9.152515) walked 95.3530523038062
+DESK false found 7 at (16.89959, 0.000943, 9.152515) walked 95.3530523038062
+INSPECT N233-AAG6S-A hovor_obeti 7
+MISS Stopa_ambient_E (84, 46) target (86, 115) stances 82 no path from (85, 46) (blocked false)
+DESK true found 8 at (16.90002, 0.000198, 7.849078) walked 105.916486742208
+DESK false found 8 at (16.90002, 0.000198, 7.849078) walked 105.916486742208
+INSPECT N233-AAG6S-A predmet 8
+INSPECT N233-AAG6S-A key 8
+DESK true found 9 at (15.26608, 0.000937, 3.772042) walked 132.991803185068
+DESK false found 9 at (15.26608, 0.000937, 3.772042) walked 132.991803185068
+INSPECT N233-AAG6S-A alibi1 9
+DESK true found 10 at (17.66817, 0.000937, 5.546359) walked 158.856142699267
+DESK false found 10 at (17.66817, 0.000937, 5.546359) walked 158.856142699267
+INSPECT N233-AAG6S-A unit16_C 10
+DESK true found 11 at (17.66817, 0.000937, 5.546359) walked 158.856142699267
+DESK false found 11 at (17.66817, 0.000937, 5.546359) walked 158.856142699267
+INSPECT N233-AAG6S-A unit16_print 11
+DESK true found 12 at (17.55198, 0.000937, 14.65975) walked 173.280648253291
+DESK false found 12 at (17.55198, 0.000937, 14.65975) walked 173.280648253291
+INSPECT N233-AAG6S-A karty_krev1 12
+DESK true found 13 at (17.77575, 0.000937, 9.577735) walked 183.648259954192
+DESK false found 13 at (17.77575, 0.000937, 9.577735) walked 183.648259954192
+INSPECT N233-AAG6S-A trait_B 13
+DESK true found 14 at (17.82472, 0.000937, 4.398174) walked 193.290107471999
+DESK false found 14 at (17.82472, 0.000937, 4.398174) walked 193.290107471999
+INSPECT N233-AAG6S-A trait_A 14
+DESK true found 15 at (18.51355, 0.000937, 5.119824) walked 194.062905777842
+DESK false found 15 at (18.51355, 0.000937, 5.119824) walked 194.062905777842
+INSPECT N233-AAG6S-A krev_utocnika 15
+DESK true found 16 at (18.37261, 0.000937, 3.750661) walked 195.85275771156
+DESK false found 16 at (18.37261, 0.000937, 3.750661) walked 195.85275771156
+INSPECT N233-AAG6S-A unit16_B 16
+DESK true found 17 at (21.30479, 0.000937, 6.704792) walked 199.79034572294
+DESK false found 17 at (21.30479, 0.000937, 6.704792) walked 199.79034572294
+INSPECT N233-AAG6S-A ohledani 17
+DESK true found 18 at (23.93235, -0.00001, 16.89963) walked 214.473252864453
+DESK false found 18 at (23.93235, -0.00001, 16.89963) walked 214.473252864453
+INSPECT N233-AAG6S-A alibi_krev 18
+DESK true found 19 at (24.0035, 0.00094, 15.99893) walked 223.836787836874
+DESK false found 19 at (24.0035, 0.00094, 15.99893) walked 223.836787836874
+INSPECT N233-AAG6S-A alibi2 19
+DESK true found 20 at (25.80068, 0.00094, 10.28386) walked 232.245526347382
+DESK false found 20 at (25.80068, 0.00094, 10.28386) walked 232.245526347382
+INSPECT N233-AAG6S-A evidence_log 20
+DESK true found 21 at (26.2, 0.00094, 14.85876) walked 237.12303238509
+DESK false found 21 at (26.2, 0.00094, 14.85876) walked 237.12303238509
+INSPECT N233-AAG6S-A karty_krev2 21
+DESK true found 22 at (31.6142, 0.00094, 6.449217) walked 250.548072943362
+DESK false found 22 at (31.6142, 0.00094, 6.449217) walked 250.548072943362
+INSPECT N233-AAG6S-A trait_C 22
+DESK true found 23 at (18.39841, 0.00094, 21.57122) walked 276.720702446488
+DESK false found 23 at (18.39841, 0.00094, 21.57122) walked 276.720702446488
+INSPECT N233-AAG6S-A ambient_E 23
+DESK true found 23 at (18.39841, 0.00094, 21.57122) walked 276.720702446488
+LAB N233-AAG6S-A unit16_print rozpor
+LAB N233-AAG6S-A krev_utocnika rozpor
+FILTER N233-AAG6S-A ["A", "B", "C"] matching ["James Parker"]
+DESK false found 23 at (18.39841, 0.00094, 21.57122) walked 276.720702446488
+ENGLISH N233-AAG6S-A result counts Evidence found: 22 of 22 · Attached: 22 · Questions answered: 3 of 3
+ENGLISH N233-AAG6S-A result counts Evidence found: 22 of 22 · Attached: 22 · Questions answered: 3 of 3
+SOLVED {"code":"N233-AAG6S-A","dimensions":[{"answer":"person_01","answer_text":"James Parker","counter_record":"","counter_t":"","decisive":[{"excerpt":"Extension in the Manager’s office: the victim’s call started at 22:01 and was cut off mid-sentence at 22:03. No further connection.","id":"hovor_obeti","room":"Projection booth","status":"cited","title":"Switchboard log · last call","where":"Projection booth · side table · northwest"},{"excerpt":"Reference cards: Oliver Hayes: A · 11 · Q; Hannah Dawson: C · 18 · Q; George Foster: C · 13 · R; William Mercer: B · 12 · R; Sophie Hughes: D · 19 · S; Emma Wilson: E…","id":"karty_krev1","room":"Projection booth","status":"cited","title":"Blood marker cards · folder 1","where":"Projection booth · cabinet · southwest"},{"excerpt":"Dried bloodstain on the floor of the Manager’s office (southwest). A sample can be taken.","id":"krev_utocnika","room":"Manager’s office","status":"cited","title":"02   /   Someone else’s blood drops · floor · southwest","where":"Manager’s office · floor · southwest"},{"excerpt":"Examination in the Manager’s office. Mabel Fairbrother suffered a single blow from a blunt object. The victim’s blood markers: E · 34 · Q. There is someone else’s bloo…","id":"ohledani","room":"Manager’s office","status":"cited","title":"01   /   Medical examiner’s report","where":"Manager’s office · cabinet · southeast"},{"excerpt":"The box-office line was engaged from 21:38 to 22:29. On the line: Oliver Hayes. The exchange confirms the call.","id":"alibi_krev","room":"Film store","status":"cited","title":"Box-office telephone log · separate sheet","where":"Film store · cabinet · northeast"},{"excerpt":"Reference cards: Amelia Reed: A · 16 · S; Charlotte Mason: A · 16 · R; Samuel Bennett: C · 13 · S; Edward Price: E · 15 · R; James Parker: A · 11 · P; Victoria Lawson:…","id":"karty_krev2","room":"Rewind room","status":"cited","title":"Blood marker cards · folder 2","where":"Rewind room · worktop · southwest"}],"key":"who","name":"Who did it","possible_ids":["person_01"],"proves":"Tvé přílohy samy dokazují: James Parker.","state":"Správně doloženo","truth_text":"James Parker","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"stanchion","answer_text":"a brass stanchion post","counter_record":"","counter_t":"","decisive":[{"excerpt":"Recovered in the Manager’s office: a brass stanchion post, with the victim’s blood on it. The wound matches its shape.","id":"predmet","room":"Manager’s office","status":"cited","title":"03   /   Property recovery report","where":"Manager’s office · desk · southwest"}],"key":"item","name":"With what","possible_ids":["stanchion"],"proves":"Tvé přílohy samy dokazují: a brass stanchion post.","state":"Správně doloženo","truth_text":"a brass stanchion post","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"22.03 až 22.13","answer_text":"22.03 až 22.13","counter_record":"","counter_t":"","decisive":[{"excerpt":"Extension in the Manager’s office: the victim’s call started at 22:01 and was cut off mid-sentence at 22:03. No further connection.","id":"hovor_obeti","room":"Projection booth","status":"cited","title":"Switchboard log · last call","where":"Projection booth · side table · northwest"}],"key":"window","name":"When it happened","possible_ids":["22.03 až 22.13"],"proves":"Tvé přílohy samy dokazují: 22.03 až 22.13.","state":"Správně doloženo","truth_text":"22.03 až 22.13","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."}],"evidence":["Visitors’ book","Contractors’ sign-out sheet","Scene photographs, 3 November 1994","Attendance list","Staff meeting minutes","Switchboard log · last call","03   /   Property recovery report","Café till roll","07   /   Seat threads","05   /   Admission token 35","Blood marker cards · folder 1","A cord tying a bundle of letters","04   /   The lock of the projection-booth door","02   /   Someone else’s blood drops · floor · southwest","06   /   Frayed film-can tie","01   /   Medical examiner’s report","Box-office telephone log · separate sheet","Usher rota for the late showing","Evidence log of the first inquiry","Blood marker cards · folder 2","Fibres caught on a broken seat spring","A copying-pencil note on a stock list"],"metres":344.55133598734,"mode":"standard","run_id":"1797190596-37190","score":[3,3]}

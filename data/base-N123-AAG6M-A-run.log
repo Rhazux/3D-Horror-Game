@@ -1,0 +1,82 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+DESK true found 2 at (8.55, 0.000937, 3.594771) walked 19.9693918725243
+DESK false found 2 at (8.55, 0.000937, 3.594771) walked 19.9693918725243
+INSPECT N123-AAG6M-A svedek 2
+DESK true found 3 at (15.15093, 0.00093, 5.280733) walked 51.8713506584463
+DESK false found 3 at (15.15093, 0.00093, 5.280733) walked 51.8713506584463
+INSPECT N123-AAG6M-A trait_D 3
+DESK true found 4 at (15.15093, 0.00093, 5.280733) walked 51.8713506584463
+DESK false found 4 at (15.15093, 0.00093, 5.280733) walked 51.8713506584463
+INSPECT N123-AAG6M-A evidence_log 4
+DESK true found 5 at (9.466501, 0.000854, 2.796487) walked 84.5871264344751
+DESK false found 5 at (9.466501, 0.000854, 2.796487) walked 84.5871264344751
+INSPECT N123-AAG6M-A desk_log 5
+DESK true found 6 at (0.75001, 0.000938, 3.28693) walked 102.592035065798
+DESK false found 6 at (0.75001, 0.000938, 3.28693) walked 102.592035065798
+INSPECT N123-AAG6M-A unit16_print 6
+DESK true found 7 at (0.75001, 0.000938, 3.28693) walked 102.592035065798
+DESK false found 7 at (0.75001, 0.000938, 3.28693) walked 102.592035065798
+INSPECT N123-AAG6M-A alibi1 7
+DESK true found 8 at (0.75001, 0.000938, 3.28693) walked 102.592035065798
+DESK false found 8 at (0.75001, 0.000938, 3.28693) walked 102.592035065798
+INSPECT N123-AAG6M-A unit16_C 8
+DESK true found 9 at (7.944803, 0.000943, 2.797917) walked 120.737813082698
+DESK false found 9 at (7.944803, 0.000943, 2.797917) walked 120.737813082698
+INSPECT N123-AAG6M-A scene_photos 9
+DESK true found 10 at (7.944803, 0.000943, 2.797917) walked 120.737813082698
+DESK false found 10 at (7.944803, 0.000943, 2.797917) walked 120.737813082698
+INSPECT N123-AAG6M-A absent 10
+DESK true found 11 at (19.47423, 0.000938, 12.0) walked 149.830649406402
+DESK false found 11 at (19.47423, 0.000938, 12.0) walked 149.830649406402
+INSPECT N123-AAG6M-A alibi3 11
+DESK true found 12 at (19.01983, -0.00001, 7.200008) walked 159.478274734676
+DESK false found 12 at (19.01983, -0.00001, 7.200008) walked 159.478274734676
+INSPECT N123-AAG6M-A alibi_svedek 12
+DESK true found 13 at (1.048892, 0.00094, -1.546515) walked 191.757845884698
+DESK false found 13 at (1.048892, 0.00094, -1.546515) walked 191.757845884698
+INSPECT N123-AAG6M-A unit16_B 13
+DESK true found 14 at (2.910537, 0.00094, -3.510535) walked 194.251535275995
+DESK false found 14 at (2.910537, 0.00094, -3.510535) walked 194.251535275995
+INSPECT N123-AAG6M-A ohledani 14
+DESK true found 15 at (1.094432, 0.00094, -5.505567) walked 196.758373003962
+DESK false found 15 at (1.094432, 0.00094, -5.505567) walked 196.758373003962
+INSPECT N123-AAG6M-A unit16_sample 15
+DESK true found 16 at (1.094432, 0.00094, -5.505567) walked 196.758373003962
+DESK false found 16 at (1.094432, 0.00094, -5.505567) walked 196.758373003962
+INSPECT N123-AAG6M-A predmet 16
+DESK true found 17 at (5.129621, 0.00094, -7.03678) walked 210.424823933005
+DESK false found 17 at (5.129621, 0.00094, -7.03678) walked 210.424823933005
+INSPECT N123-AAG6M-A alibi0 17
+DESK true found 18 at (21.84251, 0.000796, -0.597161) walked 257.812119321519
+DESK false found 18 at (21.84251, 0.000796, -0.597161) walked 257.812119321519
+INSPECT N123-AAG6M-A ambient_F 18
+DESK true found 19 at (9.521935, 0.000943, -9.225348) walked 310.733921331441
+DESK false found 19 at (9.521935, 0.000943, -9.225348) walked 310.733921331441
+INSPECT N123-AAG6M-A trait_A 19
+INSPECT N123-AAG6M-A key 19
+DESK true found 20 at (11.9204, 0.000943, -11.07334) walked 314.988097339687
+DESK false found 20 at (11.9204, 0.000943, -11.07334) walked 314.988097339687
+INSPECT N123-AAG6M-A trait_C 20
+DESK true found 21 at (6.672723, 0.000511, -13.62692) walked 343.035552608133
+DESK false found 21 at (6.672723, 0.000511, -13.62692) walked 343.035552608133
+INSPECT N123-AAG6M-A pohled 21
+DESK true found 22 at (6.602538, 0.000511, -13.82942) walked 343.170351902772
+DESK false found 22 at (6.602538, 0.000511, -13.82942) walked 343.170351902772
+INSPECT N123-AAG6M-A neuplna 22
+DESK true found 23 at (6.60007, 0.000511, -14.03193) walked 343.282967526749
+DESK false found 23 at (6.60007, 0.000511, -14.03193) walked 343.282967526749
+INSPECT N123-AAG6M-A soupis 23
+INSPECT N123-AAG6M-A key 23
+DESK true found 24 at (6.6, 0.000511, -22.48351) walked 351.337885908833
+DESK false found 24 at (6.6, 0.000511, -22.48351) walked 351.337885908833
+INSPECT N123-AAG6M-A alibi2 24
+DESK true found 24 at (6.6, 0.000511, -22.48351) walked 351.337885908833
+LAB N123-AAG6M-A unit16_print rozpor
+LAB N123-AAG6M-A unit16_sample shoda
+FILTER N123-AAG6M-A ["A", "C", "D"] matching ["George Foster"]
+DESK false found 24 at (6.6, 0.000511, -22.48351) walked 351.337885908833
+ENGLISH N123-AAG6M-A result counts Evidence found: 23 of 23 · Attached: 23 · Questions answered: 2 of 2
+ENGLISH N123-AAG6M-A result counts Evidence found: 23 of 23 · Attached: 23 · Questions answered: 2 of 2
+SOLVED {"code":"N123-AAG6M-A","dimensions":[{"answer":"person_05","answer_text":"George Foster","counter_record":"","counter_t":"","decisive":[{"excerpt":"Night staff meeting in the boardroom, 21:21 to 21:52, door locked from inside. Present: Charlotte Mason, Arthur Wells.","id":"alibi1","room":"Room 104","status":"cited","title":"02   /   Night meeting attendance","where":"Room 104 · table · south"},{"excerpt":"Line 12 was engaged from 21:00 to 21:51. Caller or callers: Amelia Reed. The operator confirms the voices against the names.","id":"alibi3","room":"Linen store","status":"cited","title":"Switchboard call log","where":"Linen store · side table · northeast"},{"excerpt":"Eleanor Blake signed in at the Linen store at 21:27 and worked there without a break until 21:50, checked by Reginald Moss.","id":"alibi_svedek","room":"Medical records","status":"cited","title":"Linen store work sheet","where":"Medical records · side table · southeast"},{"excerpt":"Stock-take in the locked pharmacy, 21:10 to 21:59. Counted by: Oliver Hayes, James Parker.","id":"alibi0","room":"Corridor A","status":"cited","title":"Pharmacy stock-take sheet","where":"the transport trolley in Corridor A"},{"excerpt":"21:19 to 21:46: treatment of a cut hand in casualty. Patients: Lucy Morgan. Signed by the attending doctor.","id":"alibi2","room":"Corridor A","status":"cited","title":"Casualty treatment record","where":"Corridor A · side table · northeast"}],"key":"who","name":"Who did it","possible_ids":["person_05"],"proves":"Tvé přílohy samy dokazují: George Foster.","state":"Správně doloženo","truth_text":"George Foster","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"case","answer_text":"a metal key case","counter_record":"","counter_t":"","decisive":[{"excerpt":"Recovered in Room 104: a metal key case, with the victim’s blood on it. The wound matches its shape.","id":"predmet","room":"Room 104","status":"cited","title":"03   /   Property recovery report","where":"Room 104 · cabinet · north"}],"key":"item","name":"With what","possible_ids":["case"],"proves":"Tvé přílohy samy dokazují: a metal key case.","state":"Správně doloženo","truth_text":"a metal key case","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."}],"evidence":["Statement of Norman Tate","Tape resealing the property envelope","Evidence log of the first inquiry","Corridor A desk log","05   /   Ward tag 51","02   /   Night meeting attendance","07   /   Blanket threads","Scene photographs, 17 March 1997","Contractors’ sign-out sheet","Switchboard call log","Linen store work sheet","06   /   Frayed laundry tie","01   /   Medical examiner’s report","04   /   Stain beside the ward equipment","03   /   Property recovery report","Pharmacy stock-take sheet","A clipped corner on an old timetable","The latch of the drug cabinet","Fibres caught on the splintered door frame","Corridor plan with the sightline","Visitors’ book","Attendance list","Casualty treatment record"],"metres":386.534736398426,"mode":"standard","run_id":"1797190500-11147","score":[2,2]}

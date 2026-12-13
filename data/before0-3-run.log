@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+READY 12926 (1920.0, 1080.0) scale 1.0 preset 2
+SETTINGS native (1920.0, 1080.0) ratio 1.0 FOV 75.0 vsync false cap 0 MSAA 2 fog true SSR true SDFGI true
+CAMERA_START true /root/CaseGame/Player/@Node3D@12777/@Camera3D@12778
+BEGIN_UNIX 1797175593.404
+ROOM 1 West porch
+ROOM 118 Narthex
+ROOM 283 Public sanctuary
+LAYOUT_END [2789,0,0,477,0,0]
+CAMERA_END 0 0
+END_UNIX 1797175616.422
+END 1381 rendered_count 3270 m 38.0261521521898 events 11 collected 2

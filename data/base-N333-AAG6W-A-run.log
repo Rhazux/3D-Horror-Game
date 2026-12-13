@@ -1,0 +1,92 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+DESK true found 2 at (1.907556, 0.000827, 28.38151) walked 28.006401471328
+DESK false found 2 at (1.907556, 0.000827, 28.38151) walked 28.006401471328
+INSPECT N333-AAG6W-A hovor_obeti 2
+DESK true found 3 at (21.48901, 0.000827, 24.33109) walked 71.2733763090218
+DESK false found 3 at (21.48901, 0.000827, 24.33109) walked 71.2733763090218
+INSPECT N333-AAG6W-A predmet 3
+DESK true found 4 at (23.02875, 0.000827, 22.96132) walked 73.590282976802
+DESK false found 4 at (23.02875, 0.000827, 22.96132) walked 73.590282976802
+INSPECT N333-AAG6W-A alibi4 4
+DESK true found 5 at (20.92444, 0.000827, 19.37393) walked 78.9952465602546
+DESK false found 5 at (20.92444, 0.000827, 19.37393) walked 78.9952465602546
+INSPECT N333-AAG6W-A krev_obeti 5
+DESK true found 6 at (7.849889, 0.000208, 16.0779) walked 102.106460640556
+DESK false found 6 at (7.849889, 0.000208, 16.0779) walked 102.106460640556
+INSPECT N333-AAG6W-A soupis 6
+DESK true found 7 at (3.57459, 0.000854, 15.00038) walked 107.735192411521
+DESK false found 7 at (3.57459, 0.000854, 15.00038) walked 107.735192411521
+INSPECT N333-AAG6W-A alibi0 7
+DESK true found 8 at (1.741254, 0.000854, 15.0) walked 109.241863959876
+DESK false found 8 at (1.741254, 0.000854, 15.0) walked 109.241863959876
+INSPECT N333-AAG6W-A neuplna 8
+DESK true found 9 at (16.99862, 0.000938, 13.4598) walked 127.249739043647
+DESK false found 9 at (16.99862, 0.000938, 13.4598) walked 127.249739043647
+INSPECT N333-AAG6W-A trait_C 9
+INSPECT N333-AAG6W-A key 9
+DESK true found 10 at (22.88581, 0.000825, 13.75051) walked 167.971137977089
+DESK false found 10 at (22.88581, 0.000825, 13.75051) walked 167.971137977089
+INSPECT N333-AAG6W-A alibi3 10
+DESK true found 11 at (7.901217, 0.000934, 12.00077) walked 184.721405532211
+DESK false found 11 at (7.901217, 0.000934, 12.00077) walked 184.721405532211
+INSPECT N333-AAG6W-A absent 11
+DESK true found 12 at (16.90808, 0.00094, 11.40007) walked 197.863580798963
+DESK false found 12 at (16.90808, 0.00094, 11.40007) walked 197.863580798963
+INSPECT N333-AAG6W-A vydejka 12
+INSPECT N333-AAG6W-A key 12
+DESK true found 13 at (3.600718, 0.00094, 9.166909) walked 221.569244672894
+DESK false found 13 at (3.600718, 0.00094, 9.166909) walked 221.569244672894
+INSPECT N333-AAG6W-A kopie 13
+DESK true found 14 at (22.75692, 0.00094, 9.598815) walked 247.273860758865
+DESK false found 14 at (22.75692, 0.00094, 9.598815) walked 247.273860758865
+INSPECT N333-AAG6W-A trait_D 14
+NEAR DOOR R_O open true locked false key  at (8.25, 0.0, 11.827)
+NEAR DOOR O_T open true locked false key  at (16.5, 0.0, 11.827)
+NEAR DOOR O_L open true locked false key karta at (11.827, 0.0, 8.25)
+ACTOR AT (12.60225, 0.00094, 8.802247) room Sorting hall
+DESK true found 15 at (11.68741, 0.00094, 6.734398) walked 263.281829115931
+DESK false found 15 at (11.68741, 0.00094, 6.734398) walked 263.281829115931
+INSPECT N333-AAG6W-A ambient_E 15
+DESK true found 16 at (11.68741, 0.00094, 6.734398) walked 263.281829115931
+DESK false found 16 at (11.68741, 0.00094, 6.734398) walked 263.281829115931
+INSPECT N333-AAG6W-A evidence_log 16
+DESK true found 17 at (3.89654, 0.000854, 7.249996) walked 273.480693655987
+DESK false found 17 at (3.89654, 0.000854, 7.249996) walked 273.480693655987
+INSPECT N333-AAG6W-A alibi1 17
+DESK true found 18 at (16.90251, 0.000826, 7.450003) walked 293.810548340054
+DESK false found 18 at (16.90251, 0.000826, 7.450003) walked 293.810548340054
+INSPECT N333-AAG6W-A ohledani 18
+DESK true found 19 at (16.90251, 0.000826, 7.450003) walked 293.810548340054
+DESK false found 19 at (16.90251, 0.000826, 7.450003) walked 293.810548340054
+INSPECT N333-AAG6W-A unit16_C 19
+DESK true found 20 at (16.99724, 0.000826, 7.180002) walked 294.032463801643
+DESK false found 20 at (16.99724, 0.000826, 7.180002) walked 294.032463801643
+INSPECT N333-AAG6W-A unit16_print 20
+DESK true found 21 at (18.18649, 0.000825, 5.936606) walked 297.356106644813
+DESK false found 21 at (18.18649, 0.000825, 5.936606) walked 297.356106644813
+INSPECT N333-AAG6W-A unit16_B 21
+DESK true found 22 at (19.4024, 0.000825, 4.615302) walked 299.626019637883
+DESK false found 22 at (19.4024, 0.000825, 4.615302) walked 299.626019637883
+INSPECT N333-AAG6W-A unit16_sample 22
+DESK true found 23 at (18.519, 0.000825, 3.718837) walked 300.692000521663
+DESK false found 23 at (18.519, 0.000825, 3.718837) walked 300.692000521663
+INSPECT N333-AAG6W-A trait_F 23
+DESK true found 24 at (7.850176, -0.000012, 3.200386) walked 317.403014544016
+DESK false found 24 at (7.850176, -0.000012, 3.200386) walked 317.403014544016
+INSPECT N333-AAG6W-A kody 24
+DESK true found 25 at (6.998574, 0.000825, 2.003468) walked 319.909865759862
+DESK false found 25 at (6.998574, 0.000825, 2.003468) walked 319.909865759862
+INSPECT N333-AAG6W-A alibi2 25
+DESK true found 26 at (2.952404, 0.000825, 1.142493) walked 323.872592594093
+DESK false found 26 at (2.952404, 0.000825, 1.142493) walked 323.872592594093
+INSPECT N333-AAG6W-A scene_photos 26
+DESK true found 26 at (2.952404, 0.000825, 1.142493) walked 323.872592594093
+LAB N333-AAG6W-A krev_obeti shoda
+LAB N333-AAG6W-A unit16_print rozpor
+LAB N333-AAG6W-A unit16_sample shoda
+FILTER N333-AAG6W-A ["C", "D", "F"] matching ["Sophie Hughes"]
+DESK false found 26 at (2.952404, 0.000825, 1.142493) walked 323.872592594093
+ENGLISH N333-AAG6W-A result counts Evidence found: 25 of 25 · Attached: 25 · Questions answered: 4 of 4
+ENGLISH N333-AAG6W-A result counts Evidence found: 25 of 25 · Attached: 25 · Questions answered: 4 of 4
+SOLVED {"code":"N333-AAG6W-A","dimensions":[{"answer":"person_18","answer_text":"Sophie Hughes","counter_record":"","counter_t":"","decisive":[{"excerpt":"Fibres caught on the sack trolley handle. Found as fibres kept in a sealed 1995 evidence bag. Lift the fibres with tape, magnify them and compare the scale pattern wit…","id":"trait_C","room":"Tool store","status":"cited","title":"Fibres caught on the sack trolley handle","where":"Tool store · cabinet · southwest"},{"excerpt":"Tape resealing a registered packet. Found as the original object, never opened since. Photograph both tape ends and compare the cut and the overlap with the reference.","id":"trait_D","room":"Tool store","status":"cited","title":"Tape resealing a registered packet","where":"Tool store · side table · northeast"},{"excerpt":"Entry by Winifred Hale: The tape recorded and secured on the night of the attack, as part of the scene in the Loading bay. Chain of custody signed at each handover.","id":"evidence_log","room":"Registered-mail cage","status":"cited","title":"Evidence log of the first inquiry","where":"Registered-mail cage · table · southwest"},{"excerpt":"A clipped corner on the weighbill. Found as the original sheet. Turn the document over, look at the edge on both sides and compare it with the reference.","id":"trait_F","room":"Delivery records","status":"cited","title":"02   /   A clipped corner on the weighbill","where":"Delivery records · table · northwest"},{"excerpt":"Period photographs taken in the Loading bay the same night. Frames 4–9 show the fibres at the time of the attack and the weighbill at the time of the attack, already t…","id":"scene_photos","room":"Supervisor’s office","status":"cited","title":"Scene photographs, 9 December 1995","where":"Supervisor’s office · desk · northwest"}],"key":"who","name":"Who did it","possible_ids":["person_18"],"proves":"Tvé přílohy samy dokazují: Sophie Hughes.","state":"Správně doloženo","truth_text":"Sophie Hughes","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"torch","answer_text":"a heavy service torch","counter_record":"","counter_t":"","decisive":[{"excerpt":"Recovered in the Loading bay: a heavy service torch, stamped no. 19, with the victim’s blood on it. The wound matches its shape.","id":"predmet","room":"Loading bay","status":"cited","title":"Property recovery report","where":"Loading bay · table · southeast"}],"key":"item","name":"With what","possible_ids":["torch"],"proves":"Tvé přílohy samy dokazují: a heavy service torch.","state":"Správně doloženo","truth_text":"a heavy service torch","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"X","answer_text":"Loading bay","counter_record":"","counter_t":"","decisive":[{"excerpt":"Dried bloodstain on the floor of the Loading bay (north). A sample can be taken.","id":"krev_obeti","room":"Loading bay","status":"cited","title":"Bloodstain on the floor · floor · north","where":"Loading bay · floor · north"},{"excerpt":"Examination in the Delivery records. Stanley Cartwright suffered a single blow from a blunt object. The victim’s blood markers: E · 37 · Q. There is little blood aroun…","id":"ohledani","room":"Delivery records","status":"cited","title":"01   /   Medical examiner’s report","where":"Delivery records · desk · southwest"}],"key":"place","name":"Where it happened","possible_ids":["X"],"proves":"Tvé přílohy samy dokazují: Loading bay.","state":"Správně doloženo","truth_text":"Loading bay","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"21.34 až 21.44","answer_text":"21.34 až 21.44","counter_record":"","counter_t":"","decisive":[{"excerpt":"Extension in the Loading bay: the victim’s call started at 21:32 and was cut off mid-sentence at 21:34. No further connection.","id":"hovor_obeti","room":"Goods reception","status":"cited","title":"Switchboard log · last call","where":"On the docket shelf beside the dispatch scale, near the loading shutter"}],"key":"window","name":"When it happened","possible_ids":["21.34 až 21.44"],"proves":"Tvé přílohy samy dokazují: 21.34 až 21.44.","state":"Správně doloženo","truth_text":"21.34 až 21.44","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."}],"evidence":["Switchboard log · last call","Property recovery report","Van run sheet","Bloodstain on the floor · floor · north","Attendance list","Canteen till roll","Visitors’ book","Fibres caught on the sack trolley handle","Union meeting attendance","Contractors’ sign-out sheet","Store issue book · original","Store issue book · duty copy","Tape resealing a registered packet","A copying-pencil note on a canteen list","Evidence log of the first inquiry","Weighbridge ticket book","01   /   Medical examiner’s report","06   /   Canvas threads","04   /   Counter token 65","05   /   Split mailbag tie","03   /   Stain on the sorting floor","02   /   A clipped corner on the weighbill","Visitor pass list","Switchboard call log","Scene photographs, 9 December 1995"],"metres":384.737937264461,"mode":"standard","run_id":"1797190633-36563","score":[4,4]}

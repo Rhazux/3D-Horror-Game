@@ -1,0 +1,71 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+DESK true found 2 at (10.12497, 0.000937, 36.80221) walked 28.1554180202074
+DESK false found 2 at (10.12497, 0.000937, 36.80221) walked 28.1554180202074
+INSPECT N413-AAG6Y-A absent 2
+DESK true found 3 at (12.78042, 0.000937, 24.40478) walked 47.997040339993
+DESK false found 3 at (12.78042, 0.000937, 24.40478) walked 47.997040339993
+INSPECT N413-AAG6Y-A scene_photos 3
+DESK true found 4 at (21.15473, 0.000942, 23.65898) walked 60.7930323921755
+DESK false found 4 at (21.15473, 0.000942, 23.65898) walked 60.7930323921755
+INSPECT N413-AAG6Y-A trait_F 4
+DESK true found 5 at (1.728714, 0.000942, 23.6) walked 84.2496426529979
+DESK false found 5 at (1.728714, 0.000942, 23.6) walked 84.2496426529979
+INSPECT N413-AAG6Y-A neuplna 5
+DESK true found 6 at (19.41833, 0.000942, 21.48385) walked 103.567249213476
+DESK false found 6 at (19.41833, 0.000942, 21.48385) walked 103.567249213476
+INSPECT N413-AAG6Y-A trait_B 6
+INSPECT N413-AAG6Y-A key 6
+DESK true found 7 at (12.11351, 0.000942, 20.59994) walked 111.441083389989
+DESK false found 7 at (12.11351, 0.000942, 20.59994) walked 111.441083389989
+INSPECT N413-AAG6Y-A soupis 7
+DESK true found 8 at (7.0, 0.000942, 17.72187) walked 120.27985653661
+DESK false found 8 at (7.0, 0.000942, 17.72187) walked 120.27985653661
+INSPECT N413-AAG6Y-A alibi0 8
+DESK true found 9 at (11.40003, 0.000942, 16.09581) walked 134.825353495849
+DESK false found 9 at (11.40003, 0.000942, 16.09581) walked 134.825353495849
+INSPECT N413-AAG6Y-A predmet 9
+DESK true found 10 at (13.67013, 0.000942, 15.4) walked 137.392530970348
+DESK false found 10 at (13.67013, 0.000942, 15.4) walked 137.392530970348
+INSPECT N413-AAG6Y-A ohledani 10
+DESK true found 11 at (21.09468, 0.000942, 16.87178) walked 148.659952596892
+DESK false found 11 at (21.09468, 0.000942, 16.87178) walked 148.659952596892
+INSPECT N413-AAG6Y-A alibi1 11
+DESK true found 12 at (14.99876, 0.000826, 13.73845) walked 158.674377098941
+DESK false found 12 at (14.99876, 0.000826, 13.73845) walked 158.674377098941
+INSPECT N413-AAG6Y-A unit16_sample 12
+INSPECT N413-AAG6Y-A key 12
+DESK true found 13 at (9.797379, 0.000826, 10.6224) walked 167.018204112577
+DESK false found 13 at (9.797379, 0.000826, 10.6224) walked 167.018204112577
+INSPECT N413-AAG6Y-A unit16_C 13
+DESK true found 14 at (9.53224, 0.000826, 10.3199) walked 167.249167210928
+DESK false found 14 at (9.53224, 0.000826, 10.3199) walked 167.249167210928
+INSPECT N413-AAG6Y-A unit16_print 14
+DESK true found 15 at (14.02804, 0.000826, 9.332596) walked 171.775123228359
+DESK false found 15 at (14.02804, 0.000826, 9.332596) walked 171.775123228359
+INSPECT N413-AAG6Y-A unit16_B 15
+DESK true found 16 at (7.55, 0.000934, 9.329547) walked 182.997952244867
+DESK false found 16 at (7.55, 0.000934, 9.329547) walked 182.997952244867
+INSPECT N413-AAG6Y-A ambient_E 16
+INSPECT N413-AAG6Y-A zaznam_mista 17
+DESK true found 18 at (12.79697, 0.00094, 7.906594) walked 194.59876896055
+DESK false found 18 at (12.79697, 0.00094, 7.906594) walked 194.59876896055
+INSPECT N413-AAG6Y-A serizeni 18
+INSPECT N413-AAG6Y-A zaznam_recepce 19
+DESK true found 20 at (14.65444, 0.00094, 7.2) walked 225.881329056148
+DESK false found 20 at (14.65444, 0.00094, 7.2) walked 225.881329056148
+INSPECT N413-AAG6Y-A vypadky 20
+DESK true found 21 at (10.17481, 0.00094, 6.521439) walked 230.279507383977
+DESK false found 21 at (10.17481, 0.00094, 6.521439) walked 230.279507383977
+INSPECT N413-AAG6Y-A trait_A 21
+DESK true found 22 at (9.598316, 0.00094, 1.732043) walked 235.437447555636
+DESK false found 22 at (9.598316, 0.00094, 1.732043) walked 235.437447555636
+INSPECT N413-AAG6Y-A evidence_log 22
+DESK true found 22 at (9.598316, 0.00094, 1.732043) walked 235.437447555636
+LAB N413-AAG6Y-A unit16_sample shoda
+LAB N413-AAG6Y-A unit16_print rozpor
+FILTER N413-AAG6Y-A ["A", "B", "F"] matching ["William Mercer"]
+DESK false found 22 at (9.598316, 0.00094, 1.732043) walked 235.437447555636
+ENGLISH N413-AAG6Y-A result counts Evidence found: 21 of 21 · Attached: 21 · Questions answered: 3 of 3
+ENGLISH N413-AAG6Y-A result counts Evidence found: 21 of 21 · Attached: 21 · Questions answered: 3 of 3
+SOLVED {"code":"N413-AAG6Y-A","dimensions":[{"answer":"person_04","answer_text":"William Mercer","counter_record":"","counter_t":"","decisive":[{"excerpt":"Practice on the bells, 21:04 to 22:07, the tower door locked behind the band. Ringing: James Parker, Lucy Morgan, Eleanor Blake.","id":"alibi0","room":"Choir room","status":"cited","title":"Bell-ringing log","where":"Choir room · side table · northeast"},{"excerpt":"The vestry line was engaged from 21:24 to 22:09. On the line: Grace Turner. The exchange confirms the call.","id":"alibi1","room":"Nave","status":"cited","title":"Vicarage telephone log","where":"Nave · cabinet · northeast"},{"excerpt":"Videotape from the camera in the Side chapel. The camera has its own clock, bottom left of the picture, and a microphone.","id":"zaznam_mista","room":"Parish archive","status":"cited","title":"Camera tape · Side chapel","where":"Parish archive · table · northeast"},{"excerpt":"Videotape with sound from the Vestry desk. The desk clock runs in the corner of the picture.","id":"zaznam_recepce","room":"Parish archive","status":"cited","title":"Camera tape · Vestry desk","where":"Parish archive · desk · northwest"},{"excerpt":"That night there was a single double dip in the lights, when the switchboard relay changed over (two buzzes). There were several single short dips during the night, no…","id":"vypadky","room":"Organ loft","status":"cited","title":"Electrical log book","where":"Organ loft · workbench · southeast"}],"key":"who","name":"Who did it","possible_ids":["person_04"],"proves":"Tvé přílohy samy dokazují: William Mercer.","state":"Správně doloženo","truth_text":"William Mercer","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"hammer","answer_text":"an organ tuning hammer","counter_record":"","counter_t":"","decisive":[{"excerpt":"Recovered in the Side chapel: an organ tuning hammer, with the victim’s blood on it. The wound matches its shape.","id":"predmet","room":"Side chapel","status":"cited","title":"02   /   Property recovery report","where":"Side chapel · cabinet · south"}],"key":"item","name":"With what","possible_ids":["hammer"],"proves":"Tvé přílohy samy dokazují: an organ tuning hammer.","state":"Správně doloženo","truth_text":"an organ tuning hammer","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"spravne","answer_text":"The Side chapel camera runs 5 min 05 s behind the desk clock","decisive":[{"excerpt":"Videotape from the camera in the Side chapel. The camera has its own clock, bottom left of the picture, and a microphone.","id":"zaznam_mista","room":"Parish archive","status":"cited","title":"Camera tape · Side chapel","where":"Parish archive · records table by the top wall"},{"excerpt":"Videotape with sound from the Vestry desk. The desk clock runs in the corner of the picture.","id":"zaznam_recepce","room":"Parish archive","status":"cited","title":"Camera tape · Vestry desk","where":"Parish archive · desk by the top wall"},{"excerpt":"That night there was a single double dip in the lights, when the switchboard relay changed over (two buzzes). There were several single short dips during the night, no…","id":"vypadky","room":"Organ loft","status":"cited","title":"Electrical log book","where":"Organ loft · workbench by the right wall"}],"key":"sync","name":"The two camera clocks","state":"Správně doloženo","truth_text":"The Side chapel camera runs 5 min 05 s behind the desk clock","why":"Posun i jeho směr sedí a přiložené záznamy s provozní knihou ho dokládají. Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v 21:17:19 a na recepci v 21:22:24, takže kamera jde o 5 min 05 s pozadu."}],"evidence":["Contractors’ sign-out sheet","Scene photographs, 14 October 1996","A clipped corner on the register page","Visitors’ book","A cord on the bundle of offering envelopes","Attendance list","Bell-ringing log","02   /   Property recovery report","01   /   Medical examiner’s report","Vicarage telephone log","03   /   Stain beside the chapel fittings","06   /   Kneeler threads","04   /   Cloakroom tag 34","05   /   Loose binding cord","A copying-pencil note on a flower rota","Camera tape · Side chapel","Porter’s book · clock setting","Camera tape · Vestry desk","Electrical log book","The lock of the vestry safe","Evidence log of the first inquiry"],"metres":311.784954758925,"mode":"standard","run_id":"1797190651-99357","score":[3,3]}

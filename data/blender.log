@@ -1,0 +1,4 @@
+BLEND 5.3.0 19 25202 polygons 19 materials 19 UV
+TEXTURES [('caution.png', True), ('enamel.jpg', True), ('oak.jpg', True), ('scales.png', True), ('stock.jpg', True)]
+MESHES ['token', 'fray', 'thread', 'web0', 'web1', 'web2', 'remnant0', 'remnant1', 'remnant2', 'remnant3', 'hangers', 'latches', 'refills', 'waiting', 'lounge', 'leaves', 'pending', 'calendar', 'copydesk']
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)

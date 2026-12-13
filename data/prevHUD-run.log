@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+TAKE N313-AD885-A large false text Press J for your field computer. Go beyond the public hall. Look for yellow tape at Loading bay. Read the examiner’s report, then the attendance list. | Look at a find and press E.   Tab shows your field kit.
+HUD arrival (1920, 1080) lines 3/3 notice [P: (128.0, 703.0), S: (1344.0, 114.0)] kit [P: (406.0, 796.0), S: (788.0, 88.0)] case [P: (48.0, 828.0), S: (612.0, 21.0)] gap -21.0 ok false
+HUD open (1920, 1080) lines 3/3 notice [P: (128.0, 703.0), S: (1344.0, 114.0)] kit [P: (444.0, 486.0), S: (711.0, 398.0)] case [P: (48.0, 828.0), S: (612.0, 21.0)] gap -331.0 ok false
+HUD closed (1920, 1080) lines 3/3 notice [P: (128.0, 703.0), S: (1344.0, 114.0)] kit [P: (406.0, 796.0), S: (788.0, 88.0)] case [P: (48.0, 828.0), S: (612.0, 21.0)] gap -21.0 ok false
+HUD resize1280x720 (1280, 720) lines 3/3 notice [P: (128.0, 703.0), S: (1344.0, 114.0)] kit [P: (406.0, 796.0), S: (788.0, 88.0)] case [P: (48.0, 828.0), S: (612.0, 21.0)] gap -21.0 ok false
+HUD resize1280x960 (1280, 960) lines 3/3 notice [P: (128.0, 1003.0), S: (1344.0, 114.0)] kit [P: (406.0, 1096.0), S: (788.0, 88.0)] case [P: (48.0, 1128.0), S: (612.0, 21.0)] gap -21.0 ok false
+HUD resize1600x900 (1600, 900) lines 3/3 notice [P: (128.0, 703.0), S: (1344.0, 114.0)] kit [P: (406.0, 796.0), S: (788.0, 88.0)] case [P: (48.0, 828.0), S: (612.0, 21.0)] gap -21.0 ok false
+HUD resize1920x810 (1920, 810) lines 2/2 notice [P: (170.64, 703.0), S: (1791.72, 103.0)] kit [P: (672.0, 796.0), S: (788.0, 88.0)] case [P: (48.0, 828.0), S: (612.0, 21.0)] gap -10.0 ok false
+HUD resize1920x1080 (1920, 1080) lines 3/3 notice [P: (128.0, 703.0), S: (1344.0, 114.0)] kit [P: (406.0, 796.0), S: (788.0, 88.0)] case [P: (48.0, 828.0), S: (612.0, 21.0)] gap -21.0 ok false
+HUD short (1920, 1080) lines 1/1 notice [P: (128.0, 703.0), S: (1344.0, 103.0)] kit [P: (406.0, 796.0), S: (788.0, 88.0)] case [P: (48.0, 828.0), S: (612.0, 21.0)] gap -10.0 ok false
+HUD long (1920, 1080) lines 4/4 notice [P: (128.0, 703.0), S: (1344.0, 153.0)] kit [P: (406.0, 796.0), S: (788.0, 88.0)] case [P: (48.0, 828.0), S: (612.0, 21.0)] gap -60.0 ok false
+ARRIVAL 10 failed 10

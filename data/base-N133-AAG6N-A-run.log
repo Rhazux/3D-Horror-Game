@@ -1,0 +1,91 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+DESK true found 2 at (4.599998, 0.0, 5.733949) walked 8.01292159367586
+DESK false found 2 at (4.599998, 0.0, 5.733949) walked 8.01292159367586
+INSPECT N133-AAG6N-A ambient_D 2
+DESK true found 3 at (3.650001, 0.000827, 3.266579) walked 24.850302215491
+DESK false found 3 at (3.650001, 0.000827, 3.266579) walked 24.850302215491
+INSPECT N133-AAG6N-A unit16_sample 3
+DESK true found 4 at (14.95485, 0.000942, 15.84768) walked 61.4843411020302
+DESK false found 4 at (14.95485, 0.000942, 15.84768) walked 61.4843411020302
+INSPECT N133-AAG6N-A alibi2 4
+DESK true found 5 at (13.24078, 0.00094, 3.599747) walked 101.394750353636
+DESK false found 5 at (13.24078, 0.00094, 3.599747) walked 101.394750353636
+INSPECT N133-AAG6N-A absent 5
+DESK true found 6 at (14.92511, 0.00021, 16.22699) walked 140.924132749835
+DESK false found 6 at (14.92511, 0.00021, 16.22699) walked 140.924132749835
+INSPECT N133-AAG6N-A alibi3 6
+DESK true found 7 at (14.92511, 0.00021, 16.22699) walked 140.924132749835
+DESK false found 7 at (14.92511, 0.00021, 16.22699) walked 140.924132749835
+INSPECT N133-AAG6N-A alibi1 7
+DESK true found 8 at (13.24363, 0.000943, 3.599899) walked 180.852568844803
+DESK false found 8 at (13.24363, 0.000943, 3.599899) walked 180.852568844803
+INSPECT N133-AAG6N-A scene_photos 8
+DESK true found 9 at (4.080314, 0.000943, 3.483993) walked 202.653432126757
+DESK false found 9 at (4.080314, 0.000943, 3.483993) walked 202.653432126757
+INSPECT N133-AAG6N-A predmet 9
+DESK true found 10 at (0.794983, 0.000826, 3.588688) walked 208.727433768061
+DESK false found 10 at (0.794983, 0.000826, 3.588688) walked 208.727433768061
+INSPECT N133-AAG6N-A unit16_C 10
+DESK true found 11 at (0.794983, 0.000826, 3.588688) walked 208.727433768061
+DESK false found 11 at (0.794983, 0.000826, 3.588688) walked 208.727433768061
+INSPECT N133-AAG6N-A alibi0 11
+DESK true found 12 at (10.8093, 0.00094, 2.493358) walked 227.500716360712
+DESK false found 12 at (10.8093, 0.00094, 2.493358) walked 227.500716360712
+INSPECT N133-AAG6N-A trait_E 12
+DESK true found 13 at (0.999999, 0.000825, 3.083661) walked 245.520179739939
+DESK false found 13 at (0.999999, 0.000825, 3.083661) walked 245.520179739939
+INSPECT N133-AAG6N-A pouzdro 13
+DESK true found 14 at (14.40001, 0.000825, 5.015018) walked 282.961523459928
+DESK false found 14 at (14.40001, 0.000825, 5.015018) walked 282.961523459928
+INSPECT N133-AAG6N-A karty_otisk2 14
+DESK true found 15 at (15.16619, 0.000934, 4.0) walked 290.656788048038
+DESK false found 15 at (15.16619, 0.000934, 4.0) walked 290.656788048038
+INSPECT N133-AAG6N-A trait_C 15
+NEAR DOOR records open true locked false key  at (16.452, 0.0, 8.5)
+NEAR DOOR b_left open true locked false key  at (14.0, 0.0, 8.965)
+ACTOR AT (15.16619, 0.000934, 4.0) room Medical records
+MISS Stopa_unit16_B (76, 20) target (-11, 14) stances 14 no path from (76, 20) (blocked false)
+DESK true found 16 at (17.79976, 0.00094, 11.88142) walked 301.460197726899
+DESK false found 16 at (17.79976, 0.00094, 11.88142) walked 301.460197726899
+INSPECT N133-AAG6N-A vydejka_klic 16
+DESK true found 17 at (18.40935, 0.00094, 7.203853) walked 308.10066296148
+DESK false found 17 at (18.40935, 0.00094, 7.203853) walked 308.10066296148
+INSPECT N133-AAG6N-A karty_otisk1 17
+DESK true found 18 at (20.40006, -0.000012, 7.2) walked 324.80595844349
+DESK false found 18 at (20.40006, -0.000012, 7.2) walked 324.80595844349
+INSPECT N133-AAG6N-A evidence_log 18
+DESK true found 19 at (20.65006, 0.000825, 7.2) walked 324.943593725964
+DESK false found 19 at (20.65006, 0.000825, 7.2) walked 324.943593725964
+INSPECT N133-AAG6N-A predani 19
+DESK true found 20 at (2.132636, 0.000943, -5.840441) walked 365.388697321318
+DESK false found 20 at (2.132636, 0.000943, -5.840441) walked 365.388697321318
+INSPECT N133-AAG6N-A ohledani 20
+DESK true found 21 at (20.40178, 0.000943, -0.076615) walked 413.948925790954
+DESK false found 21 at (20.40178, 0.000943, -0.076615) walked 413.948925790954
+INSPECT N133-AAG6N-A vraceni 21
+DESK true found 22 at (7.071839, 0.000943, -6.227088) walked 458.586819981103
+DESK false found 22 at (7.071839, 0.000943, -6.227088) walked 458.586819981103
+INSPECT N133-AAG6N-A hovor_obeti 22
+DESK true found 23 at (5.943265, 0.000943, -7.482471) walked 460.698872646661
+DESK false found 23 at (5.943265, 0.000943, -7.482471) walked 460.698872646661
+INSPECT N133-AAG6N-A neuplna 23
+INSPECT N133-AAG6N-A key 23
+DESK true found 24 at (6.199978, 0.000943, -8.067903) walked 499.963910986606
+DESK false found 24 at (6.199978, 0.000943, -8.067903) walked 499.963910986606
+INSPECT N133-AAG6N-A soupis 24
+INSPECT N133-AAG6N-A key 24
+DESK true found 25 at (11.45163, 0.000943, -11.11387) walked 522.554193167418
+DESK false found 25 at (11.45163, 0.000943, -11.11387) walked 522.554193167418
+INSPECT N133-AAG6N-A trait_B 25
+MISS Stopa_unit16_B (57, -56) target (-11, 14) stances 14 no path from (57, -55) (blocked false)
+REMAIN ["unit16_B"]
+DESK true found 25 at (11.45163, 0.000943, -11.11387) walked 522.554193167418
+LAB N133-AAG6N-A unit16_sample shoda
+LAB N133-AAG6N-A pouzdro rozpor
+FILTER N133-AAG6N-A ["B", "C", "E"] matching ["Amelia Reed"]
+DESK false found 25 at (11.45163, 0.000943, -11.11387) walked 522.554193167418
+ENGLISH N133-AAG6N-A result counts Evidence found: 24 of 25 · Attached: 24 · Questions answered: 3 of 3
+ENGLISH N133-AAG6N-A result counts Evidence found: 24 of 25 · Attached: 24 · Questions answered: 3 of 3
+SOLVED {"code":"N133-AAG6N-A","dimensions":[{"answer":"person_12","answer_text":"Amelia Reed","counter_record":"","counter_t":"","decisive":[{"excerpt":"21:14 · Amelia Reed took Room 104 key from the board. “Just for a minute. I’ll bring it back.” Issued by Phyllis Garnett. Return column blank.","id":"predani","room":"Theatre annexe","status":"cited","title":"Out-of-hours key issue · porter’s notebook","where":"Theatre annexe · table · southwest"},{"excerpt":"Examination in Room 104. Percy Wainwright suffered a single blow from a blunt object. The victim’s blood markers: E · 37 · Q. Room 104 was locked that night and the lo…","id":"ohledani","room":"Room 104","status":"cited","title":"01   /   Medical examiner’s report","where":"Room 104 · cabinet · north"}],"key":"who","name":"Who did it","possible_ids":["person_12"],"proves":"Tvé přílohy samy dokazují: Amelia Reed.","state":"Správně doloženo","truth_text":"Amelia Reed","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"wrench","answer_text":"a pipe wrench","counter_record":"","counter_t":"","decisive":[{"excerpt":"Recovered in Room 104: a pipe wrench, with the victim’s blood on it. The wound matches its shape.","id":"predmet","room":"Room 104","status":"cited","title":"04   /   Property recovery report","where":"Room 104 · side table · southeast"}],"key":"item","name":"With what","possible_ids":["wrench"],"proves":"Tvé přílohy samy dokazují: a pipe wrench.","state":"Správně doloženo","truth_text":"a pipe wrench","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."},{"answer":"21.31 až 21.41","answer_text":"21.31 až 21.41","counter_record":"","counter_t":"","decisive":[{"excerpt":"Extension in Room 104: the victim’s call started at 21:29 and was cut off mid-sentence at 21:31. No further connection.","id":"hovor_obeti","room":"Corridor A","status":"cited","title":"Switchboard log · last call","where":"the transport trolley in Corridor A"}],"key":"window","name":"When it happened","possible_ids":["21.31 až 21.41"],"proves":"Tvé přílohy samy dokazují: 21.31 až 21.41.","state":"Správně doloženo","truth_text":"21.31 až 21.41","why":"Přiložené podklady tuto odpověď samy prokazují a jiné vysvětlení nepřipouštějí."}],"evidence":["Tape on a repaired light switch cover","05   /   Stain beside the ward equipment","Pharmacy stock-take sheet","Contractors’ sign-out sheet","Ambulance run sheet","Night meeting attendance","Scene photographs, 21 February 1998","04   /   Property recovery report","07   /   Blanket threads","02   /   Switchboard call log","An altered entry in the night book","03   /   Key case · Room 104","Fingerprint cards · folder 2","Fibres caught on the splintered door frame","Key issue register","Fingerprint cards · folder 1","Evidence log of the first inquiry","Out-of-hours key issue · porter’s notebook","01   /   Medical examiner’s report","Key return slip","Switchboard log · last call","Visitors’ book","Attendance list","A cord tying the bundle of drug cards"],"metres":550.328324762342,"mode":"standard","run_id":"1797190518-25658","score":[3,3]}

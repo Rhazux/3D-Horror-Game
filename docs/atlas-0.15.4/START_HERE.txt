@@ -1,0 +1,40 @@
+Odložené spisy / Shelved Files     0.15.4-dev     Windows x64
+
+Extract the entire ZIP into one folder. Run Odlozene-spisy.exe.
+
+YOUR FIRST SHIFT
+In the records office, Space brings the boards into view. Choose an address,
+Beginner and Depart. J in the office offers an optional practice exercise.
+Read the opening file. Look for the landmark or room it mentions. You can
+reopen the case on J. Start with one record. You can come back for the rest.
+
+FIELD CONTROLS
+WASD move   Shift sprint   Mouse look   E interact   Esc pause
+Wheel cycle tools   Tab field kit   F light on/off   J field computer
+1 flashlight    2 blood swab    3 fingerprint brush    4 camera (left click)
+5 tweezers (cord)    6 fibre lift tape
+Existing custom controls take priority. Check your bindings in Settings.
+
+Look for a small paper tab. A gold ring and an action show what you can reach.
+If Move closer appears, step towards the object. Aim again after opening a
+door. Press E at the mark. On Beginner the right tool can be prepared
+automatically. If it is only ready, use E once more. A filed record can be
+opened again. Turn photographs over and check dates and clocks.
+
+FROM A FIND TO A CASE
+J > Evidence. Open a card or use To analyse and Next check. For blood or
+fingerprints, prepare the trace in Laboratory and compare a reference of the
+same type. Backspace returns to the journal. X closes the recorder.
+For a characteristic, compare it with the Field Guide reference. Select
+Test this trait in People. Add or remove filters to test an idea. A mismatch
+can disprove your theory. A dated record can establish an alibi. Check
+whether each characteristic was present when the incident happened.
+Field tools also contains the floor plan, Statements, Connections and Timeline.
+
+CLOSING A FILE
+Use in report marks supporting records. In Final Report answer the open
+questions and review each answer's sources. Include the records that connect
+traces to the incident and rule out alternatives. The exit submits your
+report. Save and return lets you continue later instead of submitting.
+Review the explanation and XP, return to the office and open the archive.
+Your next assignment starts at the boards. Keep the case code for a replay.

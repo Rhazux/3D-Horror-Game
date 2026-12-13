@@ -41,7 +41,53 @@ func recordings() -> Array:
 	return f.display_evidence().filter(func(e: Dictionary) -> bool: return e.has("recording"))
 
 
+# Prepare only the display hardware at load time. No case data is opened.
+func warm_hardware() -> void:
+	if not is_instance_valid(_shell):
+		_mount_shell()
+		show()
+		await get_tree().process_frame
+		hide()
+
+
+func _mount_shell() -> void:
+	_shell=preload("res://scripts/cases/field_terminal_shell.gd").new()
+	_shell.recorder=true
+	_shell.dual_deck=upgraded
+	add_child(_shell)
+
+
+var _preparing := 0
+var _ready_id := ""
+
+func cancel_prepare() -> void:
+	_preparing += 1
+	_ready_id = ""
+
+
+# Spend two different frames of the existing lift on layout and deck UI.
+# No inventory, read flags, clock, playback or save changes before collection.
+func prepare_lift(id: String) -> void:
+	cancel_prepare()
+	var token := _preparing
+	await get_tree().process_frame
+	if token != _preparing or visible: return
+	_show_sound = GameState.subtitles
+	_build(id)
+	await get_tree().process_frame
+	if token != _preparing or visible: return
+	_load_deck(0, id, false)
+	_ready_id = id
+
+
 func open_player(focus := "") -> void:
+	var use_ready: bool = focus != "" and _ready_id == focus and f.has(focus) and _show_sound == GameState.subtitles
+	cancel_prepare()
+	if use_ready:
+		f.mark_read(focus)
+		_fit_shell()
+		show()
+		return
 	_show_sound = GameState.subtitles
 	_build()
 	var recs := recordings()
@@ -52,7 +98,7 @@ func open_player(focus := "") -> void:
 	show()
 
 
-func _build() -> void:
+func _build(incoming := "") -> void:
 	for ch in get_children():
 		if ch==_shell:continue
 		remove_child(ch)
@@ -64,10 +110,7 @@ func _build() -> void:
 	add_child(shade)
 	move_child(shade,0)
 	if not is_instance_valid(_shell):
-		_shell=preload("res://scripts/cases/field_terminal_shell.gd").new()
-		_shell.recorder=true
-		_shell.dual_deck=upgraded
-		add_child(_shell)
+		_mount_shell()
 	var m := MarginContainer.new()
 	_layout=m
 	for side: String in ["left", "right", "top", "bottom"]:
@@ -105,6 +148,8 @@ func _build() -> void:
 	body.add_child(_list)
 	_list.add_child(P.lbl(tr("deck.list"), 20, Color("#f0e5cc"), "type"))
 	var recs := recordings()
+	if not incoming.is_empty() and not f.has(incoming):
+		recs.append(f.display_ev(incoming))
 	if recs.is_empty():
 		_list.add_child(P.lbl(tr("deck.empty"), 18, Color("#f0e5cc"), "semi", true))
 	for e: Dictionary in recs:
@@ -167,13 +212,13 @@ func _next_change(d: Dictionary) -> void:
 	_cross(d, target, target, true)
 	_refresh(d)
 
-func _load_deck(i: int, id: String) -> void:
+func _load_deck(i: int, id: String, mark := true) -> void:
 	if i == 1 and not upgraded:
 		return
 	while _decks.size() <= i:
 		_decks.append({})
 	var e: Dictionary = f.display_ev(id)
-	f.mark_read(id)
+	if mark: f.mark_read(id)
 	var d := {"id": id, "t": 0.0, "playing": false, "speed": 1.0, "a": -1.0, "b": -1.0, "loop": false, "rec": _playback_copy(id, e["recording"]), "title": e["title"],
 		"flash": 0.0, "cue_epoch": 0, "dark": 0}
 	if not _decks[i].is_empty() and _decks[i].has("ui"):

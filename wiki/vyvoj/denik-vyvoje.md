@@ -7,6 +7,12 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-13 · 0.15.4-dev
+
+[[stav-0-15-4|Výkon, světlo a čtyři vyšetřování]] · [Galerie](../../docs/atlas-0.15.4/README.md) · [Výsledky](../../docs/atlas-0.15.4/vykon.md)
+
+Přehrávač AP-2 se připravuje už při zvedání. Menší dávky geometrie pomohly na třech mapách za cenu delšího načtení. V sesterně zmizely v měřených jízdách snímky nad 33 ms. První protokoly měly 9/12 odpovědí doložených, po třech opravách 12/12.
+
 ## 2026-12-12 · 0.15.3-dev
 
 V [[stav-0-15-3|0.15.3]] jsme změnili způsob, jakým hráč dosáhne na stopu. U krve na podlaze dříve stačilo, že špička na obraze překrývá stopu, i když prostorově chybělo 59,3 cm. Teď se nejdřív sníží pohled a vpřed se posune rameno. Při otočení během přiblížení se nález předčasně nezapíše. Změnu ukazuje [film z vyšetřovny](../../docs/atlas-0.15.3/prace-v-nemocnici.mp4).

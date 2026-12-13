@@ -1045,6 +1045,15 @@ func _unreachable(r: String) -> Array:
 ## příjem = skleněná přepážka a výstava fotografií, provoz = ústředna a kabelové lávky,
 ## zásobování = výdejní okno, značené trasy a regály, hudba = lavice, kůr a sloupy.
 ## Each loop is environmental room tone. Investigative recordings use a separate player.
+var _room_ambience: AudioStreamPlayer3D
+
+func _exit_tree() -> void:
+	# Leave the reusable WAV in GameState, never its position-dependent voice.
+	if is_instance_valid(_room_ambience):
+		_room_ambience.stop()
+		_room_ambience.stream = null
+		_room_ambience = null
+
 func _pavilion_sound(role: String, sound_name: String, height: float) -> void:
 	if not room_rects.has(role):
 		return
@@ -1054,6 +1063,7 @@ func _pavilion_sound(role: String, sound_name: String, height: float) -> void:
 	if not stream:
 		source.free()
 		return
+	_room_ambience = source
 	source.stream = stream
 	source.bus = "Ambient"
 	source.unit_size = 1.5
@@ -1689,6 +1699,14 @@ func _case_batch() -> void:
 	if "--no-batch" in OS.get_cmdline_user_args() or OS.get_environment("NO_BATCH") == "1":
 		return
 	var t0 := Time.get_ticks_msec()
+	# Only the solid slabs made in _case_shell are guaranteed to cover
+	# their entire footprint. Never assume a roof over the public hall.
+	var slabs := {}
+	for role: String in room_rects:
+		var r: Rect2 = room_rects[role]
+		slabs[role] = [r.position.x, r.position.y, r.end.x, r.end.y]
+	var roof := preload("res://scripts/level/hospital_roof_shadows.gd").new(slabs, H, moon)
+	moon.shadow_caster_mask &= ~roof.UNDER_ROOF_LAYER
 	batch_stats = StaticBatcher.merge(self, func(p: Vector3) -> String:
 		if public_hall and public_hall.contains(p):
 			var room: String = public_hall.public_room(p)
@@ -1696,7 +1714,7 @@ func _case_batch() -> void:
 			var local: Vector3 = public_hall.to_local(p)
 			return "hall/%d" % floori(local.z/6.0)
 		var r := role_at(p)
-		return r if r != "" else "venku")
+		return r if r != "" else "venku", roof.covered)
 	batch_stats["ms"] = Time.get_ticks_msec() - t0
 	build_log.append("Sloučení: %s" % str(batch_stats))
 

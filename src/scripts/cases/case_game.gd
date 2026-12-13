@@ -227,6 +227,8 @@ func _ready() -> void:
 	dread = DreadAtmosphere.new()
 	add_child(dread)
 	dread.setup(level, player, file.c)
+	if is_instance_valid(held_model):
+		held_model.bind_lighting(level,dread.storm)
 	_ambience.setup(level, player, dread.storm.windows)
 	loading.set_progress(0.97, "Hotovo")
 	await _prewarm()
@@ -605,11 +607,14 @@ func _on_used(id: String) -> void:
 		lifted_carrier=node.receiver if carrier=="handset" else node
 		if is_instance_valid(lifted_carrier):lifted_carrier.hide()
 		held_model.change_tool(carrier)
+		if e.has("recording"):
+			_player_ui.prepare_lift(id)
 		await get_tree().create_timer(.69,true).timeout
 		if not is_inside_tree() or not is_instance_valid(held_model):return
 		held_model.change_tool(restore)
 		item_transition=false
 		if not _can_act():
+			_player_ui.cancel_prepare()
 			_return_carrier()
 			return
 	match String(e["kind"]):
@@ -795,6 +800,10 @@ func _prewarm() -> void:
 	desk._t("sheet_back.png")
 	if is_instance_valid(held_model):
 		await held_model.warm_document()
+	for record: Dictionary in file.c.evidence:
+		if record.has("recording"):
+			await _player_ui.warm_hardware()
+			break
 	# The player camera warms the arrival view. Do not render four hidden
 	# viewpoints per room while the loading screen covers the whole scene.
 	if "--qa-eager" in OS.get_cmdline_user_args():

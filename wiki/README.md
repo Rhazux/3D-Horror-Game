@@ -7,6 +7,10 @@ aliases: [Wiki, Rozcestník wiki]
 
 # Odložené spisy – wiki projektu
 
+## 2026-12-13 · 0.15.4-dev
+
+[[stav-0-15-4|Výkon, světlo a čtyři vyšetřování]] · [Galerie](../docs/atlas-0.15.4/README.md) · [Výsledky](../docs/atlas-0.15.4/vykon.md)
+
 ## 0.15.3-dev · 12. prosince 2026
 
 [[stav-0-15-3|Ruka, dosah a kontrola případu]] · [Galerie a video](../docs/atlas-0.15.3/README.md) · [Časy snímků](../docs/atlas-0.15.3/vykon.md)

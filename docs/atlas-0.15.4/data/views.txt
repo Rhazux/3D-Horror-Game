@@ -1,0 +1,845 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+BATCH { "source": 1879, "batches": 347, "candidates": 2000, "instanced": 8, "planar": 80, "shadow_batches_saved": 7, "solid_palette": 37 }
+DISPLAY (1920.0, 1080.0) true 75.0
+ROOM 0-lobby Recepce [P: (-3.0, 4.0), S: (17.0, 10.0)]
+VIEW 0-lobby-a 7.22300004959106 1122 1480066 1262
+SHOT 0-lobby-a.jpg
+VIEW 0-lobby-b 7.47200012207031 958 1530506 1046
+SHOT 0-lobby-b.jpg
+STATION 0-lobby records (9.92, 0.0, 4.603)
+VIEW 0-lobby-station 7.0939998626709 1164 1571816 1302
+SHOT 0-lobby-station.jpg
+VIEW 0-lobby-detail 4.81300020217896 843 1130442 970
+SHOT 0-lobby-detail.jpg
+ROOM 0-corrA Chodba A [P: (4.5, -26.0), S: (3.0, 30.0)]
+VIEW 0-corrA-a 8.3430004119873 1630 2156422 1777
+SHOT 0-corrA-a.jpg
+VIEW 0-corrA-b 6.73099994659424 968 1325654 1113
+SHOT 0-corrA-b.jpg
+VIEW 0-corrA-detail 5.85799980163574 652 871768 787
+SHOT 0-corrA-detail.jpg
+ROOM 0-r104 Pokoj 104 [P: (-3.0, -7.0), S: (7.5, 11.0)]
+VIEW 0-r104-a 7.68100023269653 1047 1334524 1159
+SHOT 0-r104-a.jpg
+VIEW 0-r104-b 6.41900014877319 1083 1572816 1159
+SHOT 0-r104-b.jpg
+STATION 0-r104 medical (3.897, 0.0, -4.36)
+VIEW 0-r104-station 7.1729998588562 1018 1508092 1099
+SHOT 0-r104-station.jpg
+VIEW 0-r104-detail 5.42500019073486 595 797034 720
+SHOT 0-r104-detail.jpg
+VIEW 0-r104-bed 6.76700019836426 495 655386 598
+SHOT 0-r104-bed.jpg
+ROOM 0-r103 Pokoj 103 [P: (-3.0, -17.0), S: (7.5, 10.0)]
+VIEW 0-r103-a 7.05000019073486 646 851992 779
+SHOT 0-r103-a.jpg
+VIEW 0-r103-b 6.52799987792969 841 1080136 949
+SHOT 0-r103-b.jpg
+VIEW 0-r103-detail 4.84600019454956 568 741528 687
+SHOT 0-r103-detail.jpg
+VIEW 0-r103-bed 6.85400009155273 220 389526 230
+SHOT 0-r103-bed.jpg
+ROOM 0-staff Denní místnost [P: (-3.0, -26.0), S: (7.5, 9.0)]
+VIEW 0-staff-a 5.36399984359741 546 696062 669
+SHOT 0-staff-a.jpg
+VIEW 0-staff-b 5.2960000038147 848 1162970 996
+SHOT 0-staff-b.jpg
+VIEW 0-staff-detail 4.64300012588501 525 719474 660
+SHOT 0-staff-detail.jpg
+ROOM 0-nurse Sesterna [P: (7.5, -5.0), S: (6.5, 9.0)]
+VIEW 0-nurse-a 7.68100023269653 1006 1337398 1165
+SHOT 0-nurse-a.jpg
+VIEW 0-nurse-b 7.62799978256226 735 1252348 805
+SHOT 0-nurse-b.jpg
+STATION 0-nurse medical (12.44, 0.0, 3.397)
+VIEW 0-nurse-station 7.95300006866455 568 1045544 625
+SHOT 0-nurse-station.jpg
+VIEW 0-nurse-detail 6.83799982070923 857 1106186 984
+SHOT 0-nurse-detail.jpg
+ROOM 0-exam Vyšetřovna [P: (7.5, -12.0), S: (6.5, 7.0)]
+VIEW 0-exam-a 7.24399995803833 901 1185308 1043
+SHOT 0-exam-a.jpg
+VIEW 0-exam-b 7.13600015640259 804 1159674 896
+SHOT 0-exam-b.jpg
+VIEW 0-exam-detail 5.89099979400635 774 1120014 923
+SHOT 0-exam-detail.jpg
+ROOM 0-janitor Údržba [P: (7.5, -17.0), S: (3.0, 5.0)]
+VIEW 0-janitor-a 6.07000017166138 780 1129960 910
+SHOT 0-janitor-a.jpg
+VIEW 0-janitor-b 6.32399988174438 675 1099228 768
+SHOT 0-janitor-b.jpg
+VIEW 0-janitor-detail 5.86100006103516 767 1056776 889
+SHOT 0-janitor-detail.jpg
+ROOM 0-office Kancelář primáře [P: (7.5, -26.0), S: (6.5, 9.0)]
+VIEW 0-office-a 6.5 749 991410 899
+SHOT 0-office-a.jpg
+VIEW 0-office-b 6.56199979782104 591 902754 676
+SHOT 0-office-b.jpg
+VIEW 0-office-detail 5.86800003051758 652 903972 787
+SHOT 0-office-detail.jpg
+ROOM 0-corrB Chodba B [P: (14.0, 8.5), S: (20.0, 3.0)]
+VIEW 0-corrB-a 5.53800010681152 895 1361770 1073
+SHOT 0-corrB-a.jpg
+VIEW 0-corrB-b 5.32200002670288 440 817254 459
+SHOT 0-corrB-b.jpg
+VIEW 0-corrB-detail 6.43499994277954 580 895580 652
+SHOT 0-corrB-detail.jpg
+ROOM 0-records Kartotéka [P: (14.0, 1.5), S: (6.0, 7.0)]
+VIEW 0-records-a 5.82999992370605 1002 1530818 1163
+SHOT 0-records-a.jpg
+VIEW 0-records-b 5.50099992752075 569 1138316 631
+SHOT 0-records-b.jpg
+VIEW 0-records-detail 6.67899990081787 984 1445334 1168
+SHOT 0-records-detail.jpg
+ROOM 0-or Operační sál [P: (20.0, -1.0), S: (8.0, 9.5)]
+VIEW 0-or-a 6.375 845 1181192 1011
+SHOT 0-or-a.jpg
+VIEW 0-or-b 5.84299993515015 504 877174 556
+SHOT 0-or-b.jpg
+VIEW 0-or-detail 5.74599981307983 778 1088534 945
+SHOT 0-or-detail.jpg
+VIEW 0-or-theatre 6.46400022506714 853 1150566 1022
+SHOT 0-or-theatre.jpg
+ROOM 0-tech Technická místnost [P: (28.0, 2.0), S: (6.0, 6.5)]
+VIEW 0-tech-a 5.06699991226196 734 1130850 885
+SHOT 0-tech-a.jpg
+VIEW 0-tech-b 4.84999990463257 205 499306 206
+SHOT 0-tech-b.jpg
+VIEW 0-tech-detail 4.6230001449585 735 1059926 885
+SHOT 0-tech-detail.jpg
+ROOM 0-storage Sklad [P: (14.0, 11.5), S: (7.0, 6.5)]
+VIEW 0-storage-a 5.67500019073486 917 1488268 1091
+SHOT 0-storage-a.jpg
+VIEW 0-storage-b 5.22100019454956 205 563462 205
+SHOT 0-storage-b.jpg
+STATION 0-storage medical (20.397, 0.0, 14.75)
+VIEW 0-storage-station 5.00099992752075 324 702548 344
+SHOT 0-storage-station.jpg
+VIEW 0-storage-detail 5.75400018692017 802 1151366 945
+SHOT 0-storage-detail.jpg
+ROOM 0-morgue Márnice [P: (21.0, 11.5), S: (13.0, 6.5)]
+VIEW 0-morgue-a 5.61899995803833 811 1331128 971
+SHOT 0-morgue-a.jpg
+VIEW 0-morgue-b 5.97399997711182 160 460698 163
+SHOT 0-morgue-b.jpg
+VIEW 0-morgue-detail 5.85500001907349 775 1161618 932
+SHOT 0-morgue-detail.jpg
+BATCH { "source": 7569, "batches": 455, "candidates": 7696, "instanced": 358, "planar": 150, "shadow_batches_saved": 91, "solid_palette": 42, "ms": 4522 }
+DISPLAY (1920.0, 1080.0) true 75.0
+ROOM 1-hall Main auditorium [P: (-7.2, 0.0), S: (14.4, 19.8)]
+VIEW 1-hall-a 6.67199993133545 814 1597498 895
+SHOT 1-hall-a.jpg
+VIEW 1-hall-b 6.75 759 1346902 854
+SHOT 1-hall-b.jpg
+VIEW 1-hall-detail 5.69399976730347 557 1078642 631
+SHOT 1-hall-detail.jpg
+VIEW 1-hall-aisle 6.40700006484985 753 1433376 830
+SHOT 1-hall-aisle.jpg
+ROOM 1-foyer Foyer [P: (1.0, 0.0), S: (7.5, 8.0)]
+VIEW 1-foyer-a 5.9539999961853 818 1573960 918
+SHOT 1-foyer-a.jpg
+VIEW 1-foyer-b 6.40799999237061 477 811752 520
+SHOT 1-foyer-b.jpg
+STATION 1-foyer poster (-3.8, 0.0, -21.88)
+VIEW 1-foyer-station 5.3769998550415 165 352350 167
+SHOT 1-foyer-station.jpg
+STATION 1-foyer tickets (2.55, 0.0, -25.72)
+VIEW 1-foyer-station2 5.56199979782104 290 599200 305
+SHOT 1-foyer-station2.jpg
+VIEW 1-foyer-detail 5.85500001907349 588 1226476 661
+SHOT 1-foyer-detail.jpg
+ROOM 1-coat Cloakroom [P: (8.5, 2.0), S: (4.8, 6.0)]
+VIEW 1-coat-a 5.58599996566772 594 1121296 684
+SHOT 1-coat-a.jpg
+VIEW 1-coat-b 5.16699981689453 416 763486 481
+SHOT 1-coat-b.jpg
+STATION 1-coat cloakroom (-6.775, 0.0, -27.24)
+VIEW 1-coat-station 5.19399976730347 371 675144 405
+SHOT 1-coat-station.jpg
+STATION 1-coat bench (-6.235, 0.0, -22.76)
+VIEW 1-coat-station2 5.24599981307983 449 925144 529
+SHOT 1-coat-station2.jpg
+VIEW 1-coat-detail 5.68599987030029 472 991544 552
+SHOT 1-coat-detail.jpg
+VIEW 1-coat-tags 5.2350001335144 430 919758 512
+SHOT 1-coat-tags.jpg
+ROOM 1-ticket Ticket lobby [P: (1.0, 8.0), S: (7.5, 4.8)]
+VIEW 1-ticket-a 5.63399982452393 779 1449082 877
+SHOT 1-ticket-a.jpg
+VIEW 1-ticket-b 5.25600004196167 397 738178 446
+SHOT 1-ticket-b.jpg
+STATION 1-ticket tickets (-3.8, 0.0, -29.048)
+VIEW 1-ticket-station 5.10799980163574 230 440376 231
+SHOT 1-ticket-station.jpg
+VIEW 1-ticket-detail 5.77899980545044 519 1082062 588
+SHOT 1-ticket-detail.jpg
+ROOM 1-lounge Interval lounge [P: (-6.0, 0.0), S: (7.0, 8.0)]
+VIEW 1-lounge-a 5.62599992752075 556 1184696 640
+SHOT 1-lounge-a.jpg
+VIEW 1-lounge-b 5.95900011062622 578 1047908 650
+SHOT 1-lounge-b.jpg
+STATION 1-lounge poster (9.55, 0.0, -25.72)
+VIEW 1-lounge-station 4.88199996948242 182 598726 189
+SHOT 1-lounge-station.jpg
+STATION 1-lounge bench (5.645, 0.0, -20.375)
+VIEW 1-lounge-station2 5.38100004196167 454 973942 530
+SHOT 1-lounge-station2.jpg
+VIEW 1-lounge-detail 5.22800016403198 405 933860 488
+SHOT 1-lounge-detail.jpg
+ROOM 1-cans Public film library [P: (-11.0, 0.0), S: (5.0, 4.0)]
+VIEW 1-cans-a 4.89599990844727 258 640646 298
+SHOT 1-cans-a.jpg
+VIEW 1-cans-b 5.24599981307983 693 1325530 802
+SHOT 1-cans-b.jpg
+STATION 1-cans films (14.605, 0.0, -22.74)
+VIEW 1-cans-station 4.75699996948242 100 406954 100
+SHOT 1-cans-station.jpg
+VIEW 1-cans-detail 4.61399984359741 170 500194 206
+SHOT 1-cans-detail.jpg
+ROOM 1-rewind Preview room [P: (-11.0, 4.0), S: (5.0, 4.0)]
+VIEW 1-rewind-a 4.83599996566772 316 744298 350
+SHOT 1-rewind-a.jpg
+VIEW 1-rewind-b 5.0789999961853 583 1182892 688
+SHOT 1-rewind-b.jpg
+STATION 1-rewind splicer (10.7, 0.0, -24.84)
+VIEW 1-rewind-station 5.03000020980835 510 978330 591
+SHOT 1-rewind-station.jpg
+STATION 1-rewind films (13.825, 0.0, -27.225)
+VIEW 1-rewind-station2 4.80999994277954 443 941456 524
+SHOT 1-rewind-station2.jpg
+VIEW 1-rewind-detail 4.74599981307983 242 628626 272
+SHOT 1-rewind-detail.jpg
+ROOM 1-ushers Usher's office [P: (-6.0, 8.0), S: (7.0, 4.8)]
+VIEW 1-ushers-a 5.06199979782104 494 1089720 568
+SHOT 1-ushers-a.jpg
+VIEW 1-ushers-b 4.91099977493286 451 862802 520
+SHOT 1-ushers-b.jpg
+STATION 1-ushers tickets (3.7, 0.0, -29.048)
+VIEW 1-ushers-station 4.90799999237061 388 697400 425
+SHOT 1-ushers-station.jpg
+STATION 1-ushers films (9.55, 0.0, -31.352)
+VIEW 1-ushers-station2 4.90100002288818 95 457588 95
+SHOT 1-ushers-station2.jpg
+VIEW 1-ushers-detail 4.78599977493286 386 883044 438
+SHOT 1-ushers-detail.jpg
+ROOM 1-V Staff entrance [P: (0.0, 0.0), S: (8.25, 8.25)]
+VIEW 1-V-a 6.98999977111816 648 1136528 730
+SHOT 1-V-a.jpg
+VIEW 1-V-b 7.01700019836426 666 1180468 751
+SHOT 1-V-b.jpg
+STATION 1-V poster (7.647, 0.0, 4.125)
+VIEW 1-V-station 5.48600006103516 387 748976 416
+SHOT 1-V-station.jpg
+STATION 1-V bench (0.603, 0.0, 6.27)
+VIEW 1-V-station2 5.71500015258789 111 324760 111
+SHOT 1-V-station2.jpg
+VIEW 1-V-detail 5.37099981307983 431 903562 481
+SHOT 1-V-detail.jpg
+ROOM 1-R Box office [P: (0.0, 8.25), S: (8.25, 8.25)]
+VIEW 1-R-a 7.1710000038147 750 1318180 827
+SHOT 1-R-a.jpg
+VIEW 1-R-b 7.27199983596802 582 1155310 662
+SHOT 1-R-b.jpg
+STATION 1-R tickets (0.603, 0.0, 14.52)
+VIEW 1-R-station 6.47800016403198 106 357180 106
+SHOT 1-R-station.jpg
+STATION 1-R poster (7.647, 0.0, 10.23)
+VIEW 1-R-station2 6.44899988174438 465 926116 491
+SHOT 1-R-station2.jpg
+VIEW 1-R-detail 5.94799995422363 631 1176500 699
+SHOT 1-R-detail.jpg
+ROOM 1-S Projection booth [P: (16.5, 8.25), S: (8.25, 8.25)]
+VIEW 1-S-a 7.04400014877319 986 1837238 1057
+SHOT 1-S-a.jpg
+VIEW 1-S-b 5.89900016784668 365 870960 379
+SHOT 1-S-b.jpg
+STATION 1-S projector (18.48, 0.0, 8.853)
+VIEW 1-S-station 5.26200008392334 667 1336302 735
+SHOT 1-S-station.jpg
+STATION 1-S splicer (24.147, 0.0, 10.23)
+VIEW 1-S-station2 5.56199979782104 289 649674 299
+SHOT 1-S-station2.jpg
+STATION 1-S rectifier (22.77, 0.0, 8.853)
+VIEW 1-S-station3 6.28999996185303 674 1398510 747
+SHOT 1-S-station3.jpg
+STATION 1-S projection (18.985, 0.0, 10.805)
+VIEW 1-S-station4 6.08900022506714 561 983776 608
+SHOT 1-S-station4.jpg
+STATION 1-S films (22.265, 0.0, 10.805)
+VIEW 1-S-station5 7.02699995040894 816 1659846 897
+SHOT 1-S-station5.jpg
+STATION 1-S splicer (18.985, 0.0, 13.795)
+VIEW 1-S-station6 6.67700004577637 834 1631352 910
+SHOT 1-S-station6.jpg
+VIEW 1-S-detail 5.17399978637695 302 664162 321
+SHOT 1-S-detail.jpg
+ROOM 1-O Manager’s office [P: (8.25, 8.25), S: (8.25, 8.25)]
+VIEW 1-O-a 6.05700016021729 818 1582852 910
+SHOT 1-O-a.jpg
+VIEW 1-O-b 6.13899993896484 467 978660 495
+SHOT 1-O-b.jpg
+STATION 1-O poster (14.52, 0.0, 15.897)
+VIEW 1-O-station 5.11100006103516 103 298698 103
+SHOT 1-O-station.jpg
+STATION 1-O tickets (8.853, 0.0, 14.52)
+VIEW 1-O-station2 5.43300008773804 298 695254 302
+SHOT 1-O-station2.jpg
+VIEW 1-O-detail 4.91400003433228 358 840160 377
+SHOT 1-O-detail.jpg
+ROOM 1-L Rewind room [P: (24.75, 8.25), S: (8.25, 8.25)]
+VIEW 1-L-a 6.92399978637695 795 1644860 905
+SHOT 1-L-a.jpg
+VIEW 1-L-b 6.91599988937378 189 518446 226
+SHOT 1-L-b.jpg
+STATION 1-L splicer (25.353, 0.0, 14.52)
+VIEW 1-L-station 6.46099996566772 463 999916 515
+SHOT 1-L-station.jpg
+STATION 1-L films (26.73, 0.0, 15.897)
+VIEW 1-L-station2 6.44799995422363 88 313844 88
+SHOT 1-L-station2.jpg
+STATION 1-L filmcart (27.235, 0.0, 10.805)
+VIEW 1-L-station3 6.83599996566772 666 1311068 748
+SHOT 1-L-station3.jpg
+VIEW 1-L-detail 5.63399982452393 62 209064 62
+SHOT 1-L-detail.jpg
+ROOM 1-A Film store [P: (8.25, 0.0), S: (8.25, 8.25)]
+VIEW 1-A-a 6.36600017547607 689 1408024 782
+SHOT 1-A-a.jpg
+VIEW 1-A-b 6.12200021743774 580 1172996 627
+SHOT 1-A-b.jpg
+STATION 1-A films (8.853, 0.0, 4.125)
+VIEW 1-A-station 5.49599981307983 366 688250 384
+SHOT 1-A-station.jpg
+STATION 1-A films (14.52, 0.0, 7.647)
+VIEW 1-A-station2 5.51399993896484 441 1016014 478
+SHOT 1-A-station2.jpg
+STATION 1-A filmcart (10.735, 0.0, 2.555)
+VIEW 1-A-station3 5.97200012207031 665 1394858 753
+SHOT 1-A-station3.jpg
+VIEW 1-A-detail 4.875 211 537516 232
+SHOT 1-A-detail.jpg
+ROOM 1-T Plant room [P: (0.0, 16.5), S: (8.25, 8.25)]
+VIEW 1-T-a 6.08500003814697 652 1396978 750
+SHOT 1-T-a.jpg
+VIEW 1-T-b 5.97399997711182 216 697154 227
+SHOT 1-T-b.jpg
+STATION 1-T rectifier (1.98, 0.0, 17.103)
+VIEW 1-T-station 5.78499984741211 655 1293838 749
+SHOT 1-T-station.jpg
+STATION 1-T films (0.603, 0.0, 18.48)
+VIEW 1-T-station2 5.79199981689453 86 335360 86
+SHOT 1-T-station2.jpg
+STATION 1-T rectifier (7.647, 0.0, 22.77)
+VIEW 1-T-station3 5.31099987030029 430 922856 470
+SHOT 1-T-station3.jpg
+STATION 1-T splicer (2.485, 0.0, 19.055)
+VIEW 1-T-station4 6.10699987411499 727 1373906 810
+SHOT 1-T-station4.jpg
+STATION 1-T filmcart (5.765, 0.0, 19.055)
+VIEW 1-T-station5 6.41099977493286 721 1453742 797
+SHOT 1-T-station5.jpg
+STATION 1-T filmcart (2.485, 0.0, 22.045)
+VIEW 1-T-station6 5.96000003814697 726 1442722 801
+SHOT 1-T-station6.jpg
+VIEW 1-T-detail 4.68300008773804 62 262716 62
+SHOT 1-T-detail.jpg
+ROOM 1-X Auditorium [P: (24.75, 0.0), S: (8.25, 8.25)]
+VIEW 1-X-a 6.2189998626709 656 1295310 744
+SHOT 1-X-a.jpg
+VIEW 1-X-b 5.73699998855591 355 612002 386
+SHOT 1-X-b.jpg
+STATION 1-X poster (31.02, 0.0, 7.647)
+VIEW 1-X-station 5.38600015640259 268 608248 286
+SHOT 1-X-station.jpg
+STATION 1-X bench (25.353, 0.0, 6.27)
+VIEW 1-X-station2 5.96700000762939 561 1210058 627
+SHOT 1-X-station2.jpg
+VIEW 1-X-detail 5.97399997711182 413 974450 457
+SHOT 1-X-detail.jpg
+BATCH { "source": 6130, "batches": 409, "candidates": 6263, "instanced": 113, "planar": 129, "shadow_batches_saved": 101, "solid_palette": 43, "ms": 3912 }
+DISPLAY (1920.0, 1080.0) true 75.0
+ROOM 2-hall Public sorting floor [P: (-7.1, 0.0), S: (14.2, 17.6)]
+VIEW 2-hall-a 6.26200008392334 713 844386 816
+SHOT 2-hall-a.jpg
+VIEW 2-hall-b 6.30499982833862 310 486486 332
+SHOT 2-hall-b.jpg
+VIEW 2-hall-detail 5.27600002288818 513 697986 610
+SHOT 2-hall-detail.jpg
+VIEW 2-hall-aisle 6.65399980545044 714 851840 799
+SHOT 2-hall-aisle.jpg
+ROOM 2-counter Parcel acceptance [P: (-4.0, 0.0), S: (10.0, 7.0)]
+VIEW 2-counter-a 6.69299983978271 614 803002 701
+SHOT 2-counter-a.jpg
+VIEW 2-counter-b 6.42399978637695 310 432020 312
+SHOT 2-counter-b.jpg
+STATION 2-counter weighing (5.125, 0.0, 48.775)
+VIEW 2-counter-station 5.98000001907349 225 420844 237
+SHOT 2-counter-station.jpg
+STATION 2-counter mail (5.125, 0.0, 42.925)
+VIEW 2-counter-station2 6.05200004577637 506 705550 604
+SHOT 2-counter-station2.jpg
+VIEW 2-counter-detail 5.53499984741211 585 775196 691
+SHOT 2-counter-detail.jpg
+ROOM 2-pigeon Lost mail [P: (-11.0, 2.0), S: (7.0, 5.0)]
+VIEW 2-pigeon-a 5.01999998092651 473 740304 588
+SHOT 2-pigeon-a.jpg
+VIEW 2-pigeon-b 5.18699979782104 383 655222 433
+SHOT 2-pigeon-b.jpg
+STATION 2-pigeon mail (-6.3, 0.0, 48.05)
+VIEW 2-pigeon-station 4.42500019073486 95 280206 95
+SHOT 2-pigeon-station.jpg
+STATION 2-pigeon sacks (-1.695, 0.0, 44.925)
+VIEW 2-pigeon-station2 5.11800003051758 477 747130 588
+SHOT 2-pigeon-station2.jpg
+VIEW 2-pigeon-detail 4.42000007629395 394 664314 502
+SHOT 2-pigeon-detail.jpg
+ROOM 2-claims Claims office [P: (-11.0, 7.0), S: (7.0, 5.0)]
+VIEW 2-claims-a 4.89099979400635 503 729286 598
+SHOT 2-claims-a.jpg
+VIEW 2-claims-b 5.05100011825562 299 509970 311
+SHOT 2-claims-b.jpg
+STATION 2-claims weighing (-6.3, 0.0, 53.05)
+VIEW 2-claims-station 4.31400012969971 49 176796 49
+SHOT 2-claims-station.jpg
+STATION 2-claims mail (-4.355, 0.0, 53.775)
+VIEW 2-claims-station2 4.67199993133545 79 222598 79
+SHOT 2-claims-station2.jpg
+VIEW 2-claims-detail 4.51300001144409 410 656762 504
+SHOT 2-claims-detail.jpg
+ROOM 2-cage Secure store [P: (-4.0, 7.0), S: (6.0, 5.0)]
+VIEW 2-cage-a 5.42399978637695 578 852084 707
+SHOT 2-cage-a.jpg
+VIEW 2-cage-b 5.35500001907349 164 350446 164
+SHOT 2-cage-b.jpg
+STATION 2-cage cage (5.55, 0.0, 50.65)
+VIEW 2-cage-station 5.58199977874756 274 445132 285
+SHOT 2-cage-station.jpg
+VIEW 2-cage-detail 5.47399997711182 616 879164 736
+SHOT 2-cage-detail.jpg
+ROOM 2-pallet Weighing bay [P: (6.0, 0.0), S: (8.0, 7.0)]
+VIEW 2-pallet-a 5.40999984741211 536 739644 642
+SHOT 2-pallet-a.jpg
+VIEW 2-pallet-b 5.13100004196167 90 232050 90
+SHOT 2-pallet-b.jpg
+STATION 2-pallet freight (17.55, 0.0, 45.85)
+VIEW 2-pallet-station 4.36299991607666 48 176492 48
+SHOT 2-pallet-station.jpg
+STATION 2-pallet roller (14.125, 0.0, 48.775)
+VIEW 2-pallet-station2 4.54699993133545 85 237712 85
+SHOT 2-pallet-station2.jpg
+STATION 2-pallet sacks (14.125, 0.0, 42.925)
+VIEW 2-pallet-station3 5.10599994659424 440 702182 546
+SHOT 2-pallet-station3.jpg
+VIEW 2-pallet-detail 5.7519998550415 520 728612 629
+SHOT 2-pallet-detail.jpg
+ROOM 2-lockers Street entrance [P: (2.0, 7.0), S: (7.0, 5.0)]
+VIEW 2-lockers-a 5.30000019073486 604 776468 713
+SHOT 2-lockers-a.jpg
+VIEW 2-lockers-b 5.05700016021729 117 253942 117
+SHOT 2-lockers-b.jpg
+STATION 2-lockers sacks (6.7, 0.0, 53.05)
+VIEW 2-lockers-station 4.84000015258789 173 400018 185
+SHOT 2-lockers-station.jpg
+VIEW 2-lockers-detail 5.61499977111816 573 775268 678
+SHOT 2-lockers-detail.jpg
+ROOM 2-V Staff entrance [P: (0.0, 16.5), S: (8.25, 8.25)]
+VIEW 2-V-a 6.15000009536743 658 892308 763
+SHOT 2-V-a.jpg
+VIEW 2-V-b 6.0460000038147 449 615918 483
+SHOT 2-V-b.jpg
+STATION 2-V bench (0.603, 0.0, 20.625)
+VIEW 2-V-station 4.9229998588562 310 508594 360
+SHOT 2-V-station.jpg
+STATION 2-V sacks (0.603, 0.0, 18.48)
+VIEW 2-V-station2 5.38000011444092 342 531974 386
+SHOT 2-V-station2.jpg
+VIEW 2-V-detail 4.64799976348877 182 361776 207
+SHOT 2-V-detail.jpg
+ROOM 2-R Goods reception [P: (0.0, 8.25), S: (8.25, 8.25)]
+VIEW 2-R-a 6.87400007247925 633 859658 725
+SHOT 2-R-a.jpg
+VIEW 2-R-b 7.1230001449585 821 1098812 922
+SHOT 2-R-b.jpg
+STATION 2-R roller (7.647, 0.0, 14.52)
+VIEW 2-R-station 5.61499977111816 484 718498 529
+SHOT 2-R-station.jpg
+STATION 2-R freight (2.485, 0.0, 10.805)
+VIEW 2-R-station2 6.29500007629395 456 622928 524
+SHOT 2-R-station2.jpg
+VIEW 2-R-detail 5.93599987030029 431 658770 468
+SHOT 2-R-detail.jpg
+ROOM 2-S Supervisor’s office [P: (0.0, 0.0), S: (8.25, 8.25)]
+VIEW 2-S-a 6.57499980926514 511 681064 605
+SHOT 2-S-a.jpg
+VIEW 2-S-b 6.67399978637695 946 1239612 1082
+SHOT 2-S-b.jpg
+STATION 2-S dispatch (0.603, 0.0, 6.27)
+VIEW 2-S-station 5.31799983978271 213 388124 243
+SHOT 2-S-station.jpg
+STATION 2-S mail (7.647, 0.0, 1.98)
+VIEW 2-S-station2 5.88000011444092 416 641470 446
+SHOT 2-S-station2.jpg
+STATION 2-S weighing (0.603, 0.0, 1.98)
+VIEW 2-S-station3 4.68100023269653 237 389810 268
+SHOT 2-S-station3.jpg
+STATION 2-S weighing (2.485, 0.0, 2.555)
+VIEW 2-S-station4 5.23899984359741 394 563126 476
+SHOT 2-S-station4.jpg
+STATION 2-S sacks (5.765, 0.0, 2.555)
+VIEW 2-S-station5 5.99399995803833 470 613482 545
+SHOT 2-S-station5.jpg
+VIEW 2-S-detail 5.72100019454956 363 492202 427
+SHOT 2-S-detail.jpg
+ROOM 2-O Sorting hall [P: (8.25, 8.25), S: (8.25, 8.25)]
+VIEW 2-O-a 6.39499998092651 771 1112404 908
+SHOT 2-O-a.jpg
+VIEW 2-O-b 6.30800008773804 542 762460 555
+SHOT 2-O-b.jpg
+STATION 2-O mail (10.23, 0.0, 8.853)
+VIEW 2-O-station 6.09100008010864 647 934630 764
+SHOT 2-O-station.jpg
+STATION 2-O roller (15.897, 0.0, 10.23)
+VIEW 2-O-station2 5.35900020599365 375 618784 383
+SHOT 2-O-station2.jpg
+STATION 2-O sacks (8.853, 0.0, 10.23)
+VIEW 2-O-station3 6.19000005722046 539 758314 588
+SHOT 2-O-station3.jpg
+STATION 2-O weighing (15.897, 0.0, 14.52)
+VIEW 2-O-station4 5.31699991226196 391 587426 401
+SHOT 2-O-station4.jpg
+STATION 2-O roller (10.735, 0.0, 10.805)
+VIEW 2-O-station5 6.40700006484985 687 1026432 819
+SHOT 2-O-station5.jpg
+STATION 2-O sacks (10.735, 0.0, 13.795)
+VIEW 2-O-station6 6.09700012207031 781 1113282 914
+SHOT 2-O-station6.jpg
+VIEW 2-O-detail 5.21199989318848 417 652930 464
+SHOT 2-O-detail.jpg
+ROOM 2-L Registered-mail cage [P: (8.25, 0.0), S: (8.25, 8.25)]
+VIEW 2-L-a 7.05200004577637 576 872060 694
+SHOT 2-L-a.jpg
+VIEW 2-L-b 7.15500020980835 777 1042130 879
+SHOT 2-L-b.jpg
+STATION 2-L cage (8.853, 0.0, 6.27)
+VIEW 2-L-station 6.80900001525879 485 725380 545
+SHOT 2-L-station.jpg
+STATION 2-L mail (15.897, 0.0, 1.98)
+VIEW 2-L-station2 6.03499984741211 266 464860 268
+SHOT 2-L-station2.jpg
+STATION 2-L cage (10.735, 0.0, 2.555)
+VIEW 2-L-station3 6.61100006103516 447 674332 545
+SHOT 2-L-station3.jpg
+STATION 2-L freight (14.015, 0.0, 2.555)
+VIEW 2-L-station4 6.73400020599365 494 734056 578
+SHOT 2-L-station4.jpg
+VIEW 2-L-detail 6.07399988174438 521 771006 559
+SHOT 2-L-detail.jpg
+ROOM 2-A Delivery records [P: (16.5, 0.0), S: (8.25, 8.25)]
+VIEW 2-A-a 5.7810001373291 666 1006252 777
+SHOT 2-A-a.jpg
+VIEW 2-A-b 5.52899980545044 456 698948 484
+SHOT 2-A-b.jpg
+STATION 2-A mail (17.103, 0.0, 6.27)
+VIEW 2-A-station 5.97800016403198 716 940300 801
+SHOT 2-A-station.jpg
+STATION 2-A wrap (24.147, 0.0, 1.98)
+VIEW 2-A-station2 4.90100002288818 52 215356 52
+SHOT 2-A-station2.jpg
+VIEW 2-A-detail 4.75299978256226 290 491794 298
+SHOT 2-A-detail.jpg
+ROOM 2-T Tool store [P: (16.5, 8.25), S: (8.25, 8.25)]
+VIEW 2-T-a 5.67799997329712 832 1256346 977
+SHOT 2-T-a.jpg
+VIEW 2-T-b 5.89499998092651 337 543130 343
+SHOT 2-T-b.jpg
+STATION 2-T controls (17.103, 0.0, 14.52)
+VIEW 2-T-station 5.27799987792969 618 826740 680
+SHOT 2-T-station.jpg
+STATION 2-T wrap (18.48, 0.0, 15.897)
+VIEW 2-T-station2 5.08199977874756 345 577130 380
+SHOT 2-T-station2.jpg
+STATION 2-T cage (17.103, 0.0, 10.23)
+VIEW 2-T-station3 5.63800001144409 682 915646 757
+SHOT 2-T-station3.jpg
+STATION 2-T freight (18.985, 0.0, 10.805)
+VIEW 2-T-station4 5.51900005340576 674 1046036 806
+SHOT 2-T-station4.jpg
+STATION 2-T controls (22.265, 0.0, 10.805)
+VIEW 2-T-station5 5.36399984359741 655 1015328 785
+SHOT 2-T-station5.jpg
+VIEW 2-T-detail 4.66300010681152 209 435348 212
+SHOT 2-T-detail.jpg
+ROOM 2-X Loading bay [P: (16.5, 16.5), S: (8.25, 8.25)]
+VIEW 2-X-a 5.83400011062622 801 1192794 958
+SHOT 2-X-a.jpg
+VIEW 2-X-b 5.59800004959106 174 329374 180
+SHOT 2-X-b.jpg
+STATION 2-X cage (24.147, 0.0, 18.48)
+VIEW 2-X-station 5.34600019454956 87 309690 87
+SHOT 2-X-station.jpg
+STATION 2-X sacks (24.147, 0.0, 22.77)
+VIEW 2-X-station2 4.82200002670288 73 226438 74
+SHOT 2-X-station2.jpg
+STATION 2-X cage (22.265, 0.0, 19.055)
+VIEW 2-X-station3 5.70800018310547 793 1185300 937
+SHOT 2-X-station3.jpg
+STATION 2-X freight (18.985, 0.0, 22.045)
+VIEW 2-X-station4 5.34800004959106 450 640710 498
+SHOT 2-X-station4.jpg
+STATION 2-X freight (20.625, 0.0, 22.505)
+VIEW 2-X-station5 5.78000020980835 570 735518 616
+SHOT 2-X-station5.jpg
+VIEW 2-X-detail 5.15000009536743 690 1043260 820
+SHOT 2-X-detail.jpg
+BATCH { "source": 9712, "batches": 413, "candidates": 9897, "instanced": 73, "planar": 182, "shadow_batches_saved": 87, "solid_palette": 35, "ms": 5676 }
+DISPLAY (1920.0, 1080.0) true 75.0
+ROOM 3-hall Main nave [P: (-6.2, 0.0), S: (12.4, 19.5)]
+VIEW 3-hall-a 6.55000019073486 778 909290 873
+SHOT 3-hall-a.jpg
+VIEW 3-hall-b 6.59499979019165 413 441378 433
+SHOT 3-hall-b.jpg
+VIEW 3-hall-detail 6.41800022125244 656 807458 754
+SHOT 3-hall-detail.jpg
+VIEW 3-hall-aisle 6.35599994659424 787 874430 877
+SHOT 3-hall-aisle.jpg
+ROOM 3-porch Narthex [P: (-6.2, 0.0), S: (12.4, 5.0)]
+VIEW 3-porch-a 6.06199979782104 598 652024 682
+SHOT 3-porch-a.jpg
+VIEW 3-porch-b 6.00699996948242 320 418532 329
+SHOT 3-porch-b.jpg
+STATION 3-porch hymns (9.399, 0.0, 56.925)
+VIEW 3-porch-station 5.73199987411499 219 382414 219
+SHOT 3-porch-station.jpg
+STATION 3-porch votive (15.351, 0.0, 53.075)
+VIEW 3-porch-station2 5.64699983596802 573 661076 653
+SHOT 3-porch-station2.jpg
+VIEW 3-porch-detail 5.48099994659424 476 528842 507
+SHOT 3-porch-detail.jpg
+ROOM 3-font Baptistery [P: (-11.8, 0.0), S: (5.6, 5.0)]
+VIEW 3-font-a 4.80000019073486 498 638476 589
+SHOT 3-font-a.jpg
+VIEW 3-font-b 5.11700010299683 429 528990 451
+SHOT 3-font-b.jpg
+STATION 3-font votive (1.15, 0.0, 56.2)
+VIEW 3-font-station 4.39200019836426 94 206212 94
+SHOT 3-font-station.jpg
+VIEW 3-font-detail 4.66099977493286 467 602272 563
+SHOT 3-font-detail.jpg
+ROOM 3-choir Choir rehearsal room [P: (6.2, 0.0), S: (8.2, 5.0)]
+VIEW 3-choir-a 5.09899997711182 669 756490 765
+SHOT 3-choir-a.jpg
+VIEW 3-choir-b 4.77299976348877 119 266756 119
+SHOT 3-choir-b.jpg
+STATION 3-choir harmonium (22.675, 0.0, 56.925)
+VIEW 3-choir-station 4.52699995040894 120 277216 120
+SHOT 3-choir-station.jpg
+STATION 3-choir hymns (26.2, 0.0, 53.8)
+VIEW 3-choir-station2 4.57299995422363 42 175884 42
+SHOT 3-choir-station2.jpg
+STATION 3-choir score (24.643, 0.0, 53.075)
+VIEW 3-choir-station3 4.55600023269653 491 629226 581
+SHOT 3-choir-station3.jpg
+VIEW 3-choir-detail 4.93900012969971 636 734566 726
+SHOT 3-choir-detail.jpg
+ROOM 3-register Parish registry [P: (-11.8, 5.0), S: (7.8, 6.0)]
+VIEW 3-register-a 5.13600015640259 560 675006 659
+SHOT 3-register-a.jpg
+VIEW 3-register-b 4.91200017929077 298 436362 313
+SHOT 3-register-b.jpg
+STATION 3-register parish (4.475, 0.0, 62.925)
+VIEW 3-register-station 4.65299987792969 64 230860 64
+SHOT 3-register-station.jpg
+STATION 3-register hymns (1.15, 0.0, 61.94)
+VIEW 3-register-station2 4.30000019073486 42 172112 42
+SHOT 3-register-station2.jpg
+VIEW 3-register-detail 4.54099988937378 487 630308 592
+SHOT 3-register-detail.jpg
+ROOM 3-entry West porch [P: (-4.0, 5.0), S: (7.0, 6.0)]
+VIEW 3-entry-a 5.83099985122681 765 917994 883
+SHOT 3-entry-a.jpg
+VIEW 3-entry-b 5.3899998664856 186 329510 186
+SHOT 3-entry-b.jpg
+STATION 3-entry hymns (14.8, 0.0, 60.5)
+VIEW 3-entry-station 5.22900009155273 192 345492 211
+SHOT 3-entry-station.jpg
+STATION 3-entry votive (10.195, 0.0, 62.925)
+VIEW 3-entry-station2 4.60300016403198 84 231648 84
+SHOT 3-entry-station2.jpg
+VIEW 3-entry-detail 5.44199991226196 565 699466 671
+SHOT 3-entry-detail.jpg
+ROOM 3-robes Robing room [P: (3.0, 5.0), S: (7.0, 6.0)]
+VIEW 3-robes-a 5.2039999961853 632 764596 737
+SHOT 3-robes-a.jpg
+VIEW 3-robes-b 4.80000019073486 91 257700 91
+SHOT 3-robes-b.jpg
+STATION 3-robes vestments (21.8, 0.0, 60.5)
+VIEW 3-robes-station 4.73099994659424 90 241436 90
+SHOT 3-robes-station.jpg
+STATION 3-robes linen (15.95, 0.0, 61.94)
+VIEW 3-robes-station2 4.98199987411499 211 348306 211
+SHOT 3-robes-station2.jpg
+STATION 3-robes parish (17.895, 0.0, 62.925)
+VIEW 3-robes-station3 4.81799983978271 57 214032 57
+SHOT 3-robes-station3.jpg
+VIEW 3-robes-detail 5.28000020980835 586 730168 686
+SHOT 3-robes-detail.jpg
+ROOM 3-V Porch [P: (8.25, 24.75), S: (8.25, 8.25)]
+VIEW 3-V-a 7.08300018310547 810 1070024 918
+SHOT 3-V-a.jpg
+VIEW 3-V-b 7.13199996948242 413 505928 438
+SHOT 3-V-b.jpg
+STATION 3-V hymns (8.853, 0.0, 31.02)
+VIEW 3-V-station 6.03999996185303 234 336384 246
+SHOT 3-V-station.jpg
+STATION 3-V votive (8.853, 0.0, 26.73)
+VIEW 3-V-station2 6.11800003051758 288 458292 299
+SHOT 3-V-station2.jpg
+VIEW 3-V-detail 6.14200019836426 232 329410 244
+SHOT 3-V-detail.jpg
+ROOM 3-R Vestry [P: (8.25, 16.5), S: (8.25, 8.25)]
+VIEW 3-R-a 7.35500001907349 826 1107420 922
+SHOT 3-R-a.jpg
+VIEW 3-R-b 7.23799991607666 746 850476 819
+SHOT 3-R-b.jpg
+STATION 3-R vestments (12.375, 0.0, 17.103)
+VIEW 3-R-station 6.73799991607666 702 957298 803
+SHOT 3-R-station.jpg
+STATION 3-R linen (14.52, 0.0, 24.147)
+VIEW 3-R-station2 6.22200012207031 446 585478 472
+SHOT 3-R-station2.jpg
+STATION 3-R parish (8.853, 0.0, 22.77)
+VIEW 3-R-station3 6.48799991607666 403 579012 405
+SHOT 3-R-station3.jpg
+STATION 3-R votive (15.897, 0.0, 22.77)
+VIEW 3-R-station4 6.25500011444092 355 551418 368
+SHOT 3-R-station4.jpg
+STATION 3-R reading (10.735, 0.0, 19.055)
+VIEW 3-R-station5 6.76999998092651 575 711652 600
+SHOT 3-R-station5.jpg
+STATION 3-R kneeler (14.015, 0.0, 19.055)
+VIEW 3-R-station6 7.04699993133545 683 866690 738
+SHOT 3-R-station6.jpg
+VIEW 3-R-detail 6.37599992752075 512 647458 533
+SHOT 3-R-detail.jpg
+ROOM 3-S Choir room [P: (0.0, 16.5), S: (8.25, 8.25)]
+VIEW 3-S-a 6.48099994659424 635 815912 715
+SHOT 3-S-a.jpg
+VIEW 3-S-b 6.71799993515015 847 1006560 908
+SHOT 3-S-b.jpg
+STATION 3-S harmonium (1.98, 0.0, 17.103)
+VIEW 3-S-station 4.94500017166138 603 774920 683
+SHOT 3-S-station.jpg
+STATION 3-S score (0.603, 0.0, 22.77)
+VIEW 3-S-station2 4.8439998626709 140 275804 140
+SHOT 3-S-station2.jpg
+STATION 3-S hymns (0.603, 0.0, 18.48)
+VIEW 3-S-station3 5.13299989700317 176 313760 177
+SHOT 3-S-station3.jpg
+STATION 3-S choir_set (2.485, 0.0, 19.055)
+VIEW 3-S-station4 5.8600001335144 639 830094 720
+SHOT 3-S-station4.jpg
+STATION 3-S choir_set (5.765, 0.0, 19.055)
+VIEW 3-S-station5 6.6399998664856 732 927622 820
+SHOT 3-S-station5.jpg
+STATION 3-S score (2.485, 0.0, 22.045)
+VIEW 3-S-station6 6.32299995422363 683 883808 772
+SHOT 3-S-station6.jpg
+VIEW 3-S-detail 5.73299980163574 604 812802 631
+SHOT 3-S-detail.jpg
+ROOM 3-O Side chapel [P: (8.25, 8.25), S: (8.25, 8.25)]
+VIEW 3-O-a 6.94000005722046 656 940814 776
+SHOT 3-O-a.jpg
+VIEW 3-O-b 6.74599981307983 746 896852 826
+SHOT 3-O-b.jpg
+STATION 3-O votive (10.23, 0.0, 8.853)
+VIEW 3-O-station 5.16400003433228 467 719562 571
+SHOT 3-O-station.jpg
+STATION 3-O hymns (14.52, 0.0, 15.897)
+VIEW 3-O-station2 6.22300004959106 617 779500 674
+SHOT 3-O-station2.jpg
+VIEW 3-O-detail 5.68499994277954 517 637980 566
+SHOT 3-O-detail.jpg
+ROOM 3-L Sacristy [P: (16.5, 8.25), S: (8.25, 8.25)]
+VIEW 3-L-a 7.04899978637695 720 1116144 837
+SHOT 3-L-a.jpg
+VIEW 3-L-b 6.8439998626709 468 622040 488
+SHOT 3-L-b.jpg
+STATION 3-L vestments (18.48, 0.0, 8.853)
+VIEW 3-L-station 6.47200012207031 468 724652 553
+SHOT 3-L-station.jpg
+STATION 3-L linen (17.103, 0.0, 14.52)
+VIEW 3-L-station2 6.41699981689453 725 922498 811
+SHOT 3-L-station2.jpg
+STATION 3-L votive (24.147, 0.0, 10.23)
+VIEW 3-L-station3 5.84000015258789 57 232322 57
+SHOT 3-L-station3.jpg
+STATION 3-L parish (24.147, 0.0, 14.52)
+VIEW 3-L-station4 6.13299989700317 79 254296 79
+SHOT 3-L-station4.jpg
+STATION 3-L cope_chest (18.985, 0.0, 10.805)
+VIEW 3-L-station5 6.63500022888184 517 827202 608
+SHOT 3-L-station5.jpg
+STATION 3-L kneeler (22.265, 0.0, 10.805)
+VIEW 3-L-station6 6.67199993133545 513 811970 612
+SHOT 3-L-station6.jpg
+VIEW 3-L-detail 6.10200023651123 771 1029362 874
+SHOT 3-L-detail.jpg
+ROOM 3-A Parish archive [P: (0.0, 8.25), S: (8.25, 8.25)]
+VIEW 3-A-a 5.99499988555908 492 699230 588
+SHOT 3-A-a.jpg
+VIEW 3-A-b 5.85300016403198 955 1205318 1102
+SHOT 3-A-b.jpg
+STATION 3-A parish (6.27, 0.0, 15.897)
+VIEW 3-A-station 5.76800012588501 675 859612 742
+SHOT 3-A-station.jpg
+STATION 3-A parish (0.603, 0.0, 14.52)
+VIEW 3-A-station2 5.47599983215332 193 313834 203
+SHOT 3-A-station2.jpg
+STATION 3-A reading (2.485, 0.0, 10.805)
+VIEW 3-A-station3 5.22599983215332 409 619044 510
+SHOT 3-A-station3.jpg
+VIEW 3-A-detail 5.51200008392334 660 878650 720
+SHOT 3-A-detail.jpg
+ROOM 3-T Organ loft [P: (8.25, 0.0), S: (8.25, 8.25)]
+VIEW 3-T-a 5.72399997711182 467 718430 581
+SHOT 3-T-a.jpg
+VIEW 3-T-b 5.97100019454956 735 1076312 826
+SHOT 3-T-b.jpg
+STATION 3-T score (10.23, 0.0, 0.603)
+VIEW 3-T-station 4.88000011444092 337 538432 430
+SHOT 3-T-station.jpg
+STATION 3-T harmonium (14.52, 0.0, 7.647)
+VIEW 3-T-station2 5.79899978637695 761 994792 859
+SHOT 3-T-station2.jpg
+STATION 3-T hymns (8.853, 0.0, 1.98)
+VIEW 3-T-station3 5.23000001907349 418 566502 463
+SHOT 3-T-station3.jpg
+STATION 3-T choir_set (10.735, 0.0, 2.555)
+VIEW 3-T-station4 5.32299995422363 374 612410 468
+SHOT 3-T-station4.jpg
+VIEW 3-T-detail 4.73299980163574 216 430058 258
+SHOT 3-T-detail.jpg
+ROOM 3-X Nave [P: (16.5, 16.5), S: (8.25, 8.25)]
+VIEW 3-X-a 6.36199998855591 901 1231828 1056
+SHOT 3-X-a.jpg
+VIEW 3-X-b 5.95599985122681 329 440932 345
+SHOT 3-X-b.jpg
+STATION 3-X votive (18.48, 0.0, 17.103)
+VIEW 3-X-station 6.16300010681152 660 995624 786
+SHOT 3-X-station.jpg
+STATION 3-X hymns (24.147, 0.0, 18.48)
+VIEW 3-X-station2 5.14900016784668 84 239076 84
+SHOT 3-X-station2.jpg
+STATION 3-X kneeler (18.985, 0.0, 19.055)
+VIEW 3-X-station3 6.36399984359741 739 1077974 868
+SHOT 3-X-station3.jpg
+VIEW 3-X-detail 5.0 184 275238 185
+SHOT 3-X-detail.jpg
+VIEW 3-lancet 5.95699977874756 229 296896 239
+SHOT 3-lancet.jpg
+VIEW 3-dark 5.72399997711182 184 273344 194
+SHOT 3-dark.jpg
+ATLAS PASS 321

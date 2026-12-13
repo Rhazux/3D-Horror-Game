@@ -15,6 +15,9 @@ static func surface(id: String, metres: float, tint: Color = Color.WHITE, relief
 	m.albedo_color = tint
 	m.uv1_triplanar = true
 	m.uv1_world_triplanar = true
+	# Only a verified flat, axis-aligned batch can skip two projections.
+	# Diagonals, carved trim and curved surfaces keep all three.
+	m.set_meta("axis_projection", true)
 	m.uv1_scale = Vector3.ONE/metres
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	surfaces[key] = m

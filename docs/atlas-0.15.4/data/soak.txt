@@ -1,0 +1,23 @@
+SOURCE N413-AED43-A res://assets/sounds/chapel_air.wav -9223371673024059423 playback true
+CYCLE 0 N413-AED43-A 2533 voices 0 nodes 905.0 resources 489.0 orphans 0.0 process 0.985268
+CYCLE 1 N113-AAA8T-A 1707 voices 0 nodes 905.0 resources 506.0 orphans 0.0 process 0.05967
+SOURCE N413-AED43-A res://assets/sounds/chapel_air.wav -9223371673024059423 playback true
+CYCLE 2 N413-AED43-A 1816 voices 0 nodes 905.0 resources 506.0 orphans 0.0 process 0.985975
+SOURCE N213-AD4CK-A res://assets/sounds/exchange_fan.wav -9223370518869031204 playback true
+CYCLE 3 N213-AD4CK-A 1781 voices 0 nodes 905.0 resources 513.0 orphans 0.0 process 0.979134
+SOURCE N413-AED43-A res://assets/sounds/chapel_air.wav -9223371673024059423 playback true
+CYCLE 4 N413-AED43-A 1309 voices 0 nodes 905.0 resources 513.0 orphans 0.0 process 0.129253
+SOURCE N313-AD885-A res://assets/sounds/stores_vent.wav -9223369761847495880 playback true
+CYCLE 5 N313-AD885-A 1585 voices 0 nodes 905.0 resources 517.0 orphans 0.0 process 0.786571
+SOURCE N413-AED43-A res://assets/sounds/chapel_air.wav -9223371673024059423 playback true
+CYCLE 6 N413-AED43-A 2424 voices 0 nodes 905.0 resources 517.0 orphans 0.0 process 0.000581
+CYCLE 7 N113-AAA8T-A 1610 voices 0 nodes 905.0 resources 517.0 orphans 0.0 process 0.000718
+SOURCE N413-AED43-A res://assets/sounds/chapel_air.wav -9223371673024059423 playback true
+CYCLE 8 N413-AED43-A 2272 voices 0 nodes 905.0 resources 517.0 orphans 0.0 process 1.417397
+SOURCE N213-AD4CK-A res://assets/sounds/exchange_fan.wav -9223370518869031204 playback true
+CYCLE 9 N213-AD4CK-A 2499 voices 0 nodes 905.0 resources 517.0 orphans 0.0 process 1.502853
+SOURCE N413-AED43-A res://assets/sounds/chapel_air.wav -9223371673024059423 playback true
+CYCLE 10 N413-AED43-A 2041 voices 0 nodes 905.0 resources 517.0 orphans 0.0 process 1.263302
+SOURCE N313-AD885-A res://assets/sounds/stores_vent.wav -9223369761847495880 playback true
+CYCLE 11 N313-AD885-A 1472 voices 0 nodes 905.0 resources 517.0 orphans 0.0 process 0.774462
+SOAK errors 0

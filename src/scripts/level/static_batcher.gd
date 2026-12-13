@@ -158,7 +158,7 @@ static func merge(root: Node3D, chunk_of: Callable, roof_cover: Callable = Calla
 	var batches := []
 	for g: Dictionary in groups.values():
 		if depth_cells:
-			for parts: Array in preload("res://scripts/level/hospital_batch_partition.gd").partition(g.parts, 12000, 3.5):
+			for parts: Array in preload("res://scripts/level/hospital_batch_partition.gd").partition(g.parts, 8500, 2.9):
 				var draw := g.duplicate()
 				draw.parts = parts
 				batches.append(draw)

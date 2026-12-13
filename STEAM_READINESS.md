@@ -1,18 +1,25 @@
-# St. Anne’s Case Files · Steam readiness
+# Odložené spisy / Shelved Files · 0.15.4-dev
 
-This is the Windows 0.13 beta. The owner will decide on the final commercial title. No public Steam demo has been submitted.
+Windows development build only. No Steam release, demo or submission. Store publication requires the owner's separate approval.
 
-| Store claim | Evidence and state |
+[Windows build](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/4ac137b02cfde318948a9ba20146ceddc20e412b/Odlozene-spisy-0.15.4-dev-Windows.zip) · [Package manifest](docs/atlas-0.15.4/package.json) · [Runtime file list](docs/atlas-0.15.4/data/pack-files.txt) · [Credits and asset links](docs/atlas-0.15.4/THIRD_PARTY.txt)
+
+## Checks completed
+
+- Downloaded the distribution ZIP, checked SHA-256 and ZIP integrity, compared each file to the local release, and launched the extracted executable on a clean Windows profile. The pack inventory contained 1,131 paths. No test directory, player profile, saved game or developer override was found. This is a package inspection, not a penetration test.
+- [Technical and player-facing results](docs/atlas-0.15.4/README.md) distinguish the automated matrix, first attempts and attempts made after receiving feedback. These runs did not involve an independent English-speaking player.
+- [Hardware coverage](docs/atlas-0.15.4/vykon.md) is limited to the tested laptop. Do not promise stable 120 FPS or extrapolate to desktop hardware.
+
+## Distribution inventory
+
+| Family | Basis and follow-up |
 |---|---|
-| English interface | The game selects English on a Czech system. Public evidence supported a complete report in a historical S case and a current N case. Coverage includes 141 historical cases across six families and 16 variants, plus 278 current cases. Independent first-play feedback remains open. |
-| English subtitles | Paired camera events and A–B repetition matched their English captions in the runtime. Four ambient loops and both tapes were captured from the Windows mix. Subjective listening remains open. |
-| English full audio | No verified English voice cast or full spoken interviews. Written witness statements and synthesised environmental sound are present. |
-| Accessibility | Large text, captions, sensitivity, inverted look, brightness and reduced motion are present. The 20-person journal and terminal passed layout checks at 720p, 1080p and 1440p with large text. Full input and screen-reader coverage is unverified. |
-| Graphics and minimum system | Forward+ with Vulkan on a laptop RTX 4060. No validated minimum specification or measured RTX 5070 Ti desktop result. |
-| Saves | The development build keeps the original user directory. A synthetic profile written by 0.12 retained the note, pinned evidence and reason, open door, draft, two archive attempts and 20 XP after restart. A real long-running career still needs a compatibility check. |
-| Release packaging | Godot 4.7.2, Windows x64, external PCK. The build manifest records source revision and binary SHA-256. A stock EXE from the verified 0.12 export supplies the matching runtime. Test on a second Windows installation before distributing. |
-| Rights and attribution | Project licence and historical attribution are retained. The ZIP includes Godot notices and the licences for Anton, Crimson Text, TeX Gyre Cursor and both Liberation generations. New model, sound and document sources are part of the repository. No paid assets were added. |
-| Privacy and repository | Local test profiles, saves and benchmark caches were excluded from the development commits. The repository already contains school-project author credit. The owner should review the full existing history, promotional artwork and any personal credits intended for the storefront. |
-| Public demo | Pending English-only blind play, complete UI and audio acceptance, verified minimum hardware, a second-machine launch and the owner's decision. |
+| Game scripts, procedural models and generated content | Keep [project license](LICENSE) and verify ownership of contributions before shipping. |
+| Hand mesh and skin | [Build notes](assets-raw/blender/field_hand.md). MakeHuman bundled base and Mindfront Aksel skin, CC0. Source notices included. |
+| Materials, fonts and sound | Keep the exact source list in the shipped credits, including Poly Haven and sampled audio. Review [audio ledger](tools/SOUND-SOURCES.md). Retain OFL, GUST and older Liberation font notices including the GPL font exception. |
+| Runtime | Modified Godot 4.7.2. Keep the MIT and third-party notices and renderer patches shipped in Licence. |
+| Development references | Screenshots and reference photographs kept outside the game have no implied store marketing clearance. |
 
-The included player guide and first-play form are in `docs/distribution`. Project-specific test results and the remaining conditions are in the [developer handover](wiki/vyvoj/predani-v0-13-dev.md). Official references cover the [Godot licence](https://godotengine.org/license/) and [Steam language support](https://partner.steamgames.com/doc/store/localization/languages).
+## Open before beta
+
+Review the complete asset chain and store artwork with the rights holder. Test the final depot on clean machines, controller and focus behavior, saves and rollback, accessibility, English-only prompts, long sessions and a blind first play. Legacy hospital interactions still showed Czech prompts. Check display and audio settings, age rating, privacy and system requirements before deciding on a store submission.

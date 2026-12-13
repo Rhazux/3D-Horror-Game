@@ -38,7 +38,7 @@ func finish(parent: Node3D) -> int:
 	var inverse := parent.global_transform.affine_inverse()
 	var count := 0
 	for key: Array in cells:
-		for parts: Array in preload("res://scripts/level/hospital_batch_partition.gd").partition(cells[key], 4000, 2.5):
+		for parts: Array in preload("res://scripts/level/hospital_batch_partition.gd").partition(cells[key], 2800, 1.8):
 			var builder := SurfaceTool.new()
 			builder.begin(Mesh.PRIMITIVE_TRIANGLES)
 			for part: Array in parts:

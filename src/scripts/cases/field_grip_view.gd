@@ -13,6 +13,16 @@ var lock_lean:=Vector3.ZERO
 var sway:=Vector2.ZERO
 var previous:=Vector3.ZERO
 var exposure:=.69
+var environment_light: RefCounted
+
+func bind_lighting(level: Node3D, storm: StormWindows) -> void:
+	environment_light = preload("res://scripts/cases/field_radiance.gd").new()
+	environment_light.bind(level,actor,storm)
+
+func _physics_process(delta: float) -> void:
+	if environment_light and art.visible and is_instance_valid(camera):
+		environment_light.sample(camera,delta)
+
 var actor:Player
 var phase:=0.
 var breath:=0.
@@ -286,6 +296,9 @@ func _process(delta:float)->void:
 	if actor and lit:
 		brightness+=.29*sqrt(clampf(actor.flashlight.light_energy/maxf(.01,actor._flash_energy),0.,1.))+.11*clampf(actor.bounce.light_energy*12.,0.,1.)
 	elif actor==null:brightness=.77
+	if environment_light:
+		var reflected := clampf(actor.bounce.light_energy * 12.,0.,1.) if lit else 0.
+		brightness += environment_light.apply(rig,camera,delta,reflected)
 	exposure=lerpf(exposure,brightness,1.-exp(-delta*10.))
 	art.modulate=Color(exposure,exposure*.98,exposure*.94)
 	var mass:float=MASS.get(rig.kind,1.)

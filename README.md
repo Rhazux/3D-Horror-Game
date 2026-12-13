@@ -2,6 +2,18 @@
 
 **Shelved Files** je anglický název hry Odložené spisy. V téhle detektivce z pohledu první osoby se vracíš k neuzavřeným případům. Co svědek opravdu viděl, komu patří nalezený předmět a která část výpovědi se dá doložit? Závěry i důkazy do protokolu vybíráš sám.
 
+## Windows · 0.15.4-dev
+
+[**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/4ac137b02cfde318948a9ba20146ceddc20e412b/Odlozene-spisy-0.15.4-dev-Windows.zip) · [Galerie a případy](docs/atlas-0.15.4/README.md) · [Výkon](docs/atlas-0.15.4/vykon.md) · [Deník](wiki/vyvoj/stav-0-15-4.md)
+
+Rozbal celý ZIP a spusť `Odlozene-spisy.exe`. Ve služebně otevřeš tabule mezerníkem. V terénu použij **1** pro baterku, **F** pro světlo, **E** pro nález a **J** pro deník. Protokol odevzdáš u východu.
+
+Při převzetí nahrávky v sesterně klesl typický vrchol ze 42,9 na 16,8 ms. Na RTX 4060 Laptop se průměry pohybují od 132 do 145 FPS. V nejpomalejším procentu snímků je to 81–93 FPS. Kino, třídírna a kaple se déle načítají.
+
+SHA-256 `af3f181e144a61869e2f4175afe568c2aabba966bd064e182c52e716fd95022d`
+
+[![Recepce sv. Anny](docs/atlas-0.15.4/B-0-lobby-a.jpg)](docs/atlas-0.15.4/README.md)
+
 ## Windows · 0.15.3-dev
 
 [**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/f464bd2fd01b4ad6c84a96dfdff81843b0426497/Odlozene-spisy-0.15.3-dev-Windows.zip) · [12 úchopů před a po](docs/atlas-0.15.3/README.md) · [38 sekund v nemocnici](docs/atlas-0.15.3/prace-v-nemocnici.mp4) · [Výkon](docs/atlas-0.15.3/vykon.md) · [Deník](wiki/vyvoj/stav-0-15-3.md)

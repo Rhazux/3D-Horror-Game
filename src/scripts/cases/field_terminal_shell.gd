@@ -29,6 +29,43 @@ func _visible()->void:
 		set_process(false)
 		if is_instance_valid(view):view.render_target_update_mode=SubViewport.UPDATE_DISABLED
 		return
+	_assemble()
+	age=1. if GameState.calm_motion else 0.
+	set_process(true)
+	_process(0.)
+
+func _process(dt:float)->void:
+	age+=dt
+	for i in arms.size():arms[i][0].grip_terminal(smoothstep(0.,.32,age-i*.042))
+	mount.rotation.x=-.042*(1.-smoothstep(0.,.34,age))
+	view.render_target_update_mode=SubViewport.UPDATE_ONCE
+	if age>.39:set_process(false)
+
+func fit_to(vp:Vector2,content:Control,terminal:bool)->void:
+	var ratio:=minf(vp.x/FRAME.x,vp.y/FRAME.y)
+	size=FRAME*ratio
+	holder.scale=Vector2.ONE*ratio
+	position=(vp-size)*.5
+	var page:=Vector2(1380,820) if terminal else Vector2(1750,1000)
+	var centre:=Vector2(860,480) if terminal else Vector2(875,500)
+	if recorder:
+		page=Vector2(1580,890) if dual_deck else Vector2(1240,722)
+		centre=page*.5
+		content.size=page
+	var k:=minf(GLASS.x/page.x,GLASS.y/page.y)*ratio
+	content.scale=Vector2.ONE*k
+	content.position=position+CENTRE*ratio-centre*k
+
+
+# Allocate the LS-3 once behind the loading screen. Do not animate, play a
+# transition or keep updating the hidden viewport while the officer is walking.
+func prepare_office() -> void:
+	if DisplayServer.get_name()=="headless" or not arms.is_empty():return
+	_assemble()
+	_process(0.)
+	set_process(false)
+
+func _assemble() -> void:
 	if arms.is_empty():
 		view=SubViewport.new()
 		mount=Node3D.new()
@@ -71,28 +108,3 @@ func _visible()->void:
 				r.key_light.light_energy=.94
 				r.fill_light.light_energy=.69
 			arms.append([r,view])
-	age=1. if GameState.calm_motion else 0.
-	set_process(true)
-	_process(0.)
-
-func _process(dt:float)->void:
-	age+=dt
-	for i in arms.size():arms[i][0].grip_terminal(smoothstep(0.,.32,age-i*.042))
-	mount.rotation.x=-.042*(1.-smoothstep(0.,.34,age))
-	view.render_target_update_mode=SubViewport.UPDATE_ONCE
-	if age>.39:set_process(false)
-
-func fit_to(vp:Vector2,content:Control,terminal:bool)->void:
-	var ratio:=minf(vp.x/FRAME.x,vp.y/FRAME.y)
-	size=FRAME*ratio
-	holder.scale=Vector2.ONE*ratio
-	position=(vp-size)*.5
-	var page:=Vector2(1380,820) if terminal else Vector2(1750,1000)
-	var centre:=Vector2(860,480) if terminal else Vector2(875,500)
-	if recorder:
-		page=Vector2(1580,890) if dual_deck else Vector2(1240,722)
-		centre=page*.5
-		content.size=page
-	var k:=minf(GLASS.x/page.x,GLASS.y/page.y)*ratio
-	content.scale=Vector2.ONE*k
-	content.position=position+CENTRE*ratio-centre*k

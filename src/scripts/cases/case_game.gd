@@ -779,20 +779,56 @@ func capture_field(subject:String) -> void:
 	if not is_inside_tree():return
 	for layer in overlays:
 		if is_instance_valid(layer):layer.show()
-	store_photo(subject)
+	await store_photo(subject)
+
+# The worker owns a detached image only. Keep the scene, save and feedback
+# on the main thread. Finishing a shot must precede saving or leaving a case.
+var _photo_thread:Thread
+var _pending_photo:Dictionary={}
 
 func store_photo(subject:String) -> void:
 	var folder:=DataDir.p("field_photos")
 	var err:=DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
-	if err==OK:
+	if err==OK and _photo_thread==null:
 		var photo:=get_viewport().get_texture().get_image()
-		var filename := "%s-%d-%d.jpg"%[file.c.code,int(Time.get_unix_time_from_system()),Time.get_ticks_msec()]
-		err=photo.save_jpg(folder.path_join(filename),.94)
-		if err==OK:
-			file.field_photos.append({"file":filename,"id":subject,"room":level.room_name_at(player.global_position)})
-			_autosave()
-	GameState.show_message(tr("Field photograph saved") if err==OK else tr("Unable to save photograph"),2.)
-	if subject.is_empty(): item_transition=false
+		if photo!=null and not photo.is_empty():
+			var filename := "%s-%d-%d.jpg"%[file.c.code,int(Time.get_unix_time_from_system()),Time.get_ticks_msec()]
+			var path:=ProjectSettings.globalize_path(folder.path_join(filename))
+			_pending_photo={"file":filename,"id":subject,"room":level.room_name_at(player.global_position)}
+			var worker:=Thread.new()
+			if worker.start(photo.save_jpg.bind(path,.94))==OK:
+				_photo_thread=worker
+				while worker.is_alive():
+					await get_tree().process_frame
+				if not is_inside_tree() or worker!=_photo_thread:return
+				_finish_photo()
+			else:
+				_record_photo(photo.save_jpg(path,.94)==OK)
+			return
+	GameState.show_message(tr("Unable to save photograph"),2.)
+	if subject.is_empty():item_transition=false
+
+func _finish_photo() -> void:
+	if _photo_thread==null:return
+	var success:bool=_photo_thread.wait_to_finish()==OK
+	_photo_thread=null
+	_record_photo(success)
+
+func _record_photo(success:bool)->void:
+	var manual:bool=str(_pending_photo["id"]).is_empty()
+	if success:
+		file.field_photos.append(_pending_photo)
+		_autosave()
+	_pending_photo={}
+	GameState.show_message(tr("Field photograph saved") if success else tr("Unable to save photograph"),2.)
+	if manual:item_transition=false
+
+func _exit_tree() -> void:
+	# A forced scene change can outlive the camera or the UI. Never touch
+	# freed nodes, and never leave the JPEG encoder running after shutdown.
+	if _photo_thread!=null:
+		_photo_thread.wait_to_finish()
+		_photo_thread=null
 
 func _key_turn(unlock:=true,door:HingedDoor=null)->void:
 	if not is_instance_valid(held_model) or not _can_act():return
@@ -976,6 +1012,7 @@ func _stand_up() -> void:
 func _notification(what: int) -> void:
 	# Closing the window (title bar X, Alt+F4) keeps the case: save before the engine quits.
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and _ready_done and file != null and file.intro_seen:
+		_finish_photo()
 		_autosave()
 
 

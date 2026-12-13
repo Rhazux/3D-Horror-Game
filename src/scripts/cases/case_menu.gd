@@ -654,6 +654,7 @@ func prepare_handbook() -> void:
 		add_child(handbook_shell)
 		move_child(handbook_shell,_root.get_index())
 		handbook_shell.hide()
+		handbook_shell.prepare_office()
 
 func show_handbook() -> void:
 	_language_page = show_handbook

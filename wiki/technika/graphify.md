@@ -1,5 +1,9 @@
 # Projekt Odložené spisy v Graphify
 
+## Kam se podívat pro 0.17
+
+Začni u [[../vyvoj/stav-0-17|spisů V4]]. V grafu vyhledej `nc_gen_v4.gd` pro losování a historii, `case_game.gd` pro průchod, `workshop.gd` pro vybavení a `docs/atlas-0.17/README.md` pro měření a vizuální kontrolu. Graf se obnovuje po přípravě souborů v indexu Git. Neobsahuje osobní hráčské profily.
+
 Místní graf propojuje adresáře a soubory hry s jejich revizemi v Gitu, GDScriptem, scénami, modely, zvukem, dokumentací a výsledky kontrol. Názvy tříd, deklarace funkcí a signálů, doslovné cesty `res://` a cíle odkazů pocházejí ze zdrojů. Dynamicky sestavované cesty mohou vyžadovat dohledání v kódu. Obrázky, zvuk a objemné herní assety mají uzel s cestou a identifikátorem konkrétního obsahu. Originál otevři na uvedené cestě.
 
 ## Rozhodnutí pro další vývoj

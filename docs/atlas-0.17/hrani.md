@@ -1,6 +1,6 @@
 # První odevzdání · obsahuje řešení
 
-**Osm samostatných agentních průchodů.** Dvě obtížnosti na každé adrese. Všechny relace začínaly otevřeným úvodním spisem ve vykresleném exportu Windows. Agenti četli viditelné texty, obrazovku a herní plán. [Ovladač](../../tools/latency/field_017/reader.gd) předával vstupy, snímky a umožnil zaměřit interakci otáčením. Neměli klíč k řešení. Část ovládání byla dávkovaná, včetně prohledání směru a výběru podle textu. To mění obtížnost hledání i ovládání. Test člověkem zůstává otevřený.
+**Osm samostatných agentních průchodů.** Dvě obtížnosti na každé adrese. Všechny relace začínaly otevřeným úvodním spisem ve vykresleném exportu Windows. Agenti četli viditelné texty, obrazovku a herní plán. [Ovladač](https://github.com/Rhazux/3D-Horror-Game/blob/feccc0adb66b70ecdaa1d3baa86e4a29a65f9774/tools/latency/field_017/reader.gd) předával vstupy, snímky a umožnil zaměřit interakci otáčením. Neměli klíč k řešení. Část ovládání byla dávkovaná, včetně prohledání směru a výběru podle textu. To mění obtížnost hledání i ovládání. Test člověkem zůstává otevřený.
 
 **Dva z osmi** prvních protokolů měly doložené obě odpovědi. Správný odhad nemá stejnou hodnotu jako závěr s doklady. Na obou výjezdech do kina byly zvolené odpovědi správné a přesto zůstala jedna nedoložená. Po odevzdání nelze v témže pokusu upravovat přílohy.
 

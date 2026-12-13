@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Detaily: vloženo 402, přeskočeno (nevešlo se) 47
+BRIEF 14150
+DISPLAY (1920, 1080) large false
+RESP Field tools -> Laboratory press_ms 8.534 release_ms 8.346
+RESP Laboratory -> SAMPLES press_ms 15.682 release_ms 15.396
+RESP 02   -> Fingerprint press_ms 15.984 release_ms 15.832
+RESP Compare -> No match press_ms 17.091 release_ms 16.935
+RESP Review -> Alice Carter press_ms 14.743 release_ms 14.593
+RESP Cite pair -> Cited press_ms 14.389 release_ms 14.24
+RESP Open Both Records -> Evidence press_ms 19.349 release_ms 19.207
+RESP Field tools -> Laboratory press_ms 7.626 release_ms 7.446
+RESP Laboratory -> SAMPLES press_ms 15.573 release_ms 15.337
+RESP Final Report -> Answers press_ms 10.267 release_ms 10.116
+RESP 02    Evidence -> Attached to your draft press_ms 17.062 release_ms 16.908
+CLICK PASS (1920, 1080) records 3

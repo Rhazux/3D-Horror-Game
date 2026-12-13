@@ -7,6 +7,14 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 13.–14. 12. 2026 · Spisy V4 a první samostatná vyšetřování
+
+[[stav-0-17|0.17-dev]] pokračuje z uložené 0.16.2. Po opravě polohy úvodních textů a kontrole barevných záložek jsem oddělil výběr nových spisů od přehrávání historických kódů. Kontrola 10 000 kombinací ukázala dva opakované podpisy, proto se při novém výjezdu zohledňuje i nedávná historie. Do Blenderu přibyla sada nábytku a pracovišť. Kontrola dveří v kroku 1° odhalila další kontakty u těsnění. Po úpravě pohybu čepu a výšky pásky prošla i rozšířená zkouška.
+
+První samostatné hry ukázaly rozpor v docházce i problém s přikládáním dokladů. Upravené znění počítá také s pochůzkami. Vznikla zkratka k plánu a přesnější informace o klíčích. Dva z osmi prvních protokolů agentů byly celé doložené. Všechny jejich kódy prošly závěrečnou technickou kontrolou, z níž nelze odvodit úspěch nových hráčů.
+
+[Windows](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/a09ff830407ef81e1347dd9d3371b8e1bd7ebf44) prošel zpětným stažením, ověřením souborů, startem a obnovou obrazu. Dvě samostatné zkoušky před úpravou a po ní sledovaly vždy 32 návratů do kanceláře v jednom procesu. Po prvním měření jsem přesunul kompresi fotografie na pracovní vlákno a nechal připravit přístroj před prvním otevřením příručky. [Měření](../../docs/atlas-0.17/vykon.md) porovnává třicet jízd a zachovává i pomalé snímky. [Galerie](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/2aeeaff52b14e3ee4cd2382456776a1bba30384f) obsahuje srovnání, důkazy i video s herním zvukem.
+
 ## 13. 12. 2026 · uzavření měření 0.16.2
 
 [[stav-0-16-2|Před přechodem na 0.17]] jsem zopakoval překrytí v třídírně a ověřil rozložení se zvukovými titulky na všech čtyřech adresách. V kartotéce zůstává v datech snímek 137,8 ms. Medián 1% low nemocnice je po třech spuštěních 77,3 FPS. Jeden první běh s 88 FPS vystihoval jen část problému.

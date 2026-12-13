@@ -1,0 +1,7 @@
+Odložené spisy · Windows ZIP @ a09ff830407ef81e1347dd9d3371b8e1bd7ebf44
+PCK 3b02e5e61b2afdf3b856330f7efdecb7c79eb7592eb224130ed6174126a44525
+--quit-after 300  /  ['--safe-video']
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Exit 0

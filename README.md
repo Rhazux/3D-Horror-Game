@@ -2,7 +2,27 @@
 
 **Shelved Files** je anglický název hry Odložené spisy. V téhle detektivce z pohledu první osoby se vracíš k neuzavřeným případům. Co svědek opravdu viděl, komu patří nalezený předmět a která část výpovědi se dá doložit? Závěry i důkazy do protokolu vybíráš sám.
 
-## Windows · 0.16.2-dev · Výbava, laboratoř a noční služba
+## Windows · 0.17-dev · Noční služba
+
+[**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/a09ff830407ef81e1347dd9d3371b8e1bd7ebf44) · [Galerie a grafy v ZIPu](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/2aeeaff52b14e3ee4cd2382456776a1bba30384f) · [Video s herním zvukem](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/2aeeaff52b14e3ee4cd2382456776a1bba30384f/sluzba.mp4) · [Návod](wiki/hra/navod-pro-hrace.md) · [Měření](docs/atlas-0.17/vykon.md)
+
+![Příprava výjezdu](docs/atlas-0.17/images/hq-02-board.jpg)
+
+Rozbal celý ZIP a ve složce spusť `Odlozene-spisy.exe`. Ve služebně použij **Space**, vyber fotografii a na druhé tabuli zvol obtížnost. Pro první hru doporučuji **Beginner**. Na místě otevře **M** plán a **J** přenosný počítač s poznámkami, laboratoří a závěrečným protokolem.
+
+| Původní nemocnice, pokoj 104 | Pracoviště detektiva |
+|---|---|
+| ![Nemocnice](docs/atlas-0.17/images/audit-0-r104-a.jpg) | ![Služebna](docs/atlas-0.17/images/hq-07-desk.jpg) |
+
+**Kdo měl předmět v rozhodnou chvíli?** Najdi štítek, porovnej označení na lístcích a zjisti, jestli někdo věc mezitím vrátil. Otisk sám o sobě neříká, kdy vznikl. Při dalším výjezdu ovlivňují výběr spisu i tvoje předchozí vyšetřování. Starší kódy si zachovávají původní pravidla.
+
+[Průvodce atlasem](docs/atlas-0.17/README.md) · [Nové spisy](docs/atlas-0.17/generator.md) · [Změny a omezení](wiki/vyvoj/stav-0-17.md) · [Kontrolní součty](docs/atlas-0.17/data/windows.json)
+
+Galerii prohlížej po rozbalení přes `index.html`. Součástí je 193 dvojic před a po, pohledy do 61 místností i časové průběhy všech pěti tras. Snímky a záznamy obsahují herní stopy. Pro samostatné první hraní si [záznamy s výsledky](docs/atlas-0.17/hrani.md) nech až na návrat do archivu.
+
+Vývojová verze prošla kontrolou souborů a spuštěním po zpětném stažení. Zatím chybí nezávislý lidský test a výsledky na starších grafických kartách. Na RTX 4060 Laptop nedrží všechna místa 120 FPS.
+
+## Předchozí Windows · 0.16.2-dev · Výbava, laboratoř a noční služba
 
 [**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/c036b2bdec2e5ae66050815f7784363254e4cd4a/Odlozene-spisy-0.16.2-dev-UI-Windows.zip) · [Galerie s videem v ZIPu](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/4b6547dd70f4feddda776db425618d04f9a317b2) · [Video z nemocnice](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/4b6547dd70f4feddda776db425618d04f9a317b2/sluzba.mp4)
 

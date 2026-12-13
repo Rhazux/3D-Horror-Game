@@ -1,6 +1,6 @@
 # Dílna okresního archivu
 
-[Inventura při převzetí](modely.md) · [Blender](../../assets-raw/blender/unit16/Workshop17.blend) · [Výrobní skript](../../assets-raw/blender/unit16/workshop.py) · [Tisk](../../assets-raw/blender/unit16/workshop_prints.py)
+[Inventura při převzetí](modely.md) · [Blender](https://github.com/Rhazux/3D-Horror-Game/blob/feccc0adb66b70ecdaa1d3baa86e4a29a65f9774/assets-raw/blender/unit16/Workshop17.blend) · [Výrobní skript](https://github.com/Rhazux/3D-Horror-Game/blob/feccc0adb66b70ecdaa1d3baa86e4a29a65f9774/assets-raw/blender/unit16/workshop.py) · [Tisk](https://github.com/Rhazux/3D-Horror-Game/blob/feccc0adb66b70ecdaa1d3baa86e4a29a65f9774/assets-raw/blender/unit16/workshop_prints.py)
 
 Sada obsahuje 27 nových GLB. Dvanáct sdílených kusů v Props pokrývá pohovku, židle, spojená sedadla, pracoviště, dva typy stolu, skříně, kartotéku a rostlinu. Další modely patří do řad sedadel, k lavicím, přepážce, místním pracovištím a výstavním předmětům. Měřítko a styčné plochy vycházejí z původního umístění a bodů, na které se pokládají důkazy. Blender exportuje UV pro společný barevný atlas. Textura fittings_orm používá zelenou pro drsnost a modrou pro kov. Statické díly lze sloučit po místnostech. Opakovaná sedadla využívají instance. Zůstávají i starší předměty, zejména drobné dekorace, okna a konstrukce budov.
 

@@ -1,0 +1,986 @@
+{
+  "officebefore0": {
+    "setup": {
+      "frames": 11,
+      "first": 3.44,
+      "median": 3.355,
+      "peak": 3.621,
+      "over16": 0,
+      "over33": 0
+    },
+    "open_board": {
+      "frames": 164,
+      "first": 3.721,
+      "median": 3.0015,
+      "peak": 3.909,
+      "over16": 0,
+      "over33": 0
+    },
+    "map": {
+      "frames": 8,
+      "first": 2.719,
+      "median": 2.7615,
+      "peak": 3.629,
+      "over16": 0,
+      "over33": 0
+    },
+    "order": {
+      "frames": 189,
+      "first": 2.675,
+      "median": 2.676,
+      "peak": 2.93,
+      "over16": 0,
+      "over33": 0
+    },
+    "difficulty": {
+      "frames": 16,
+      "first": 2.65,
+      "median": 2.6719999999999997,
+      "peak": 4.104,
+      "over16": 0,
+      "over33": 0
+    },
+    "close_board": {
+      "frames": 4,
+      "first": 2.645,
+      "median": 3.372,
+      "peak": 3.874,
+      "over16": 0,
+      "over33": 0
+    },
+    "journal": {
+      "frames": 39,
+      "first": 153.22,
+      "median": 3.392,
+      "peak": 153.22,
+      "over16": 1,
+      "over33": 1
+    }
+  },
+  "officebefore1": {
+    "setup": {
+      "frames": 11,
+      "first": 3.34,
+      "median": 3.337,
+      "peak": 3.435,
+      "over16": 0,
+      "over33": 0
+    },
+    "open_board": {
+      "frames": 163,
+      "first": 3.376,
+      "median": 3.02,
+      "peak": 3.818,
+      "over16": 0,
+      "over33": 0
+    },
+    "map": {
+      "frames": 8,
+      "first": 2.787,
+      "median": 2.7615,
+      "peak": 2.964,
+      "over16": 0,
+      "over33": 0
+    },
+    "order": {
+      "frames": 188,
+      "first": 2.756,
+      "median": 2.6885000000000003,
+      "peak": 3.053,
+      "over16": 0,
+      "over33": 0
+    },
+    "difficulty": {
+      "frames": 16,
+      "first": 2.757,
+      "median": 2.6784999999999997,
+      "peak": 3.876,
+      "over16": 0,
+      "over33": 0
+    },
+    "close_board": {
+      "frames": 4,
+      "first": 2.598,
+      "median": 3.2664999999999997,
+      "peak": 3.663,
+      "over16": 0,
+      "over33": 0
+    },
+    "journal": {
+      "frames": 39,
+      "first": 159.555,
+      "median": 3.41,
+      "peak": 159.555,
+      "over16": 1,
+      "over33": 1
+    }
+  },
+  "officebefore2": {
+    "setup": {
+      "frames": 11,
+      "first": 3.352,
+      "median": 3.352,
+      "peak": 3.439,
+      "over16": 0,
+      "over33": 0
+    },
+    "open_board": {
+      "frames": 164,
+      "first": 3.715,
+      "median": 3.0035,
+      "peak": 3.793,
+      "over16": 0,
+      "over33": 0
+    },
+    "map": {
+      "frames": 8,
+      "first": 2.741,
+      "median": 2.7445000000000004,
+      "peak": 2.983,
+      "over16": 0,
+      "over33": 0
+    },
+    "order": {
+      "frames": 187,
+      "first": 2.741,
+      "median": 2.707,
+      "peak": 3.153,
+      "over16": 0,
+      "over33": 0
+    },
+    "difficulty": {
+      "frames": 16,
+      "first": 2.785,
+      "median": 2.637,
+      "peak": 3.829,
+      "over16": 0,
+      "over33": 0
+    },
+    "close_board": {
+      "frames": 4,
+      "first": 2.623,
+      "median": 3.2800000000000002,
+      "peak": 3.64,
+      "over16": 0,
+      "over33": 0
+    },
+    "journal": {
+      "frames": 39,
+      "first": 159.026,
+      "median": 3.417,
+      "peak": 159.026,
+      "over16": 1,
+      "over33": 1
+    }
+  },
+  "officeafter0": {
+    "setup": {
+      "frames": 11,
+      "first": 3.448,
+      "median": 3.386,
+      "peak": 3.528,
+      "over16": 0,
+      "over33": 0
+    },
+    "open_board": {
+      "frames": 164,
+      "first": 3.332,
+      "median": 2.9805,
+      "peak": 3.926,
+      "over16": 0,
+      "over33": 0
+    },
+    "map": {
+      "frames": 8,
+      "first": 2.757,
+      "median": 2.7835,
+      "peak": 3.064,
+      "over16": 0,
+      "over33": 0
+    },
+    "order": {
+      "frames": 188,
+      "first": 2.745,
+      "median": 2.6745,
+      "peak": 3.203,
+      "over16": 0,
+      "over33": 0
+    },
+    "difficulty": {
+      "frames": 16,
+      "first": 2.659,
+      "median": 2.652,
+      "peak": 4.342,
+      "over16": 0,
+      "over33": 0
+    },
+    "close_board": {
+      "frames": 4,
+      "first": 2.627,
+      "median": 3.4085,
+      "peak": 3.981,
+      "over16": 0,
+      "over33": 0
+    },
+    "journal": {
+      "frames": 39,
+      "first": 151.316,
+      "median": 3.425,
+      "peak": 151.316,
+      "over16": 1,
+      "over33": 1
+    }
+  },
+  "officeafter1": {
+    "setup": {
+      "frames": 11,
+      "first": 3.359,
+      "median": 3.373,
+      "peak": 3.572,
+      "over16": 0,
+      "over33": 0
+    },
+    "open_board": {
+      "frames": 164,
+      "first": 3.459,
+      "median": 2.947,
+      "peak": 3.932,
+      "over16": 0,
+      "over33": 0
+    },
+    "map": {
+      "frames": 8,
+      "first": 2.728,
+      "median": 2.7355,
+      "peak": 3.316,
+      "over16": 0,
+      "over33": 0
+    },
+    "order": {
+      "frames": 188,
+      "first": 2.877,
+      "median": 2.6875,
+      "peak": 3.479,
+      "over16": 0,
+      "over33": 0
+    },
+    "difficulty": {
+      "frames": 16,
+      "first": 2.69,
+      "median": 2.6805,
+      "peak": 3.285,
+      "over16": 0,
+      "over33": 0
+    },
+    "close_board": {
+      "frames": 4,
+      "first": 2.703,
+      "median": 3.4455,
+      "peak": 3.716,
+      "over16": 0,
+      "over33": 0
+    },
+    "journal": {
+      "frames": 39,
+      "first": 151.251,
+      "median": 3.428,
+      "peak": 151.251,
+      "over16": 1,
+      "over33": 1
+    }
+  },
+  "officeafter2": {
+    "setup": {
+      "frames": 11,
+      "first": 3.366,
+      "median": 3.378,
+      "peak": 3.615,
+      "over16": 0,
+      "over33": 0
+    },
+    "open_board": {
+      "frames": 162,
+      "first": 3.441,
+      "median": 3.0404999999999998,
+      "peak": 3.908,
+      "over16": 0,
+      "over33": 0
+    },
+    "map": {
+      "frames": 8,
+      "first": 2.722,
+      "median": 2.7555,
+      "peak": 3.009,
+      "over16": 0,
+      "over33": 0
+    },
+    "order": {
+      "frames": 187,
+      "first": 2.827,
+      "median": 2.698,
+      "peak": 2.978,
+      "over16": 0,
+      "over33": 0
+    },
+    "difficulty": {
+      "frames": 16,
+      "first": 2.789,
+      "median": 2.6795,
+      "peak": 4.133,
+      "over16": 0,
+      "over33": 0
+    },
+    "close_board": {
+      "frames": 4,
+      "first": 2.654,
+      "median": 3.338,
+      "peak": 3.787,
+      "over16": 0,
+      "over33": 0
+    },
+    "journal": {
+      "frames": 39,
+      "first": 158.689,
+      "median": 3.413,
+      "peak": 158.689,
+      "over16": 1,
+      "over33": 1
+    }
+  },
+  "toolsbefore0": {
+    "frame_evidence": {
+      "frames": 51,
+      "first": 7.147,
+      "median": 6.98,
+      "peak": 18.551,
+      "over16": 1,
+      "over33": 0
+    },
+    "light": {
+      "frames": 125,
+      "first": 6.825,
+      "median": 6.948,
+      "peak": 8.622,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_camera": {
+      "frames": 140,
+      "first": 6.829,
+      "median": 6.91,
+      "peak": 7.173,
+      "over16": 0,
+      "over33": 0
+    },
+    "photograph": {
+      "frames": 77,
+      "first": 6.917,
+      "median": 6.961,
+      "peak": 46.935,
+      "over16": 1,
+      "over33": 1
+    },
+    "select_6": {
+      "frames": 146,
+      "first": 6.979,
+      "median": 6.9275,
+      "peak": 7.26,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_6": {
+      "frames": 419,
+      "first": 7.2,
+      "median": 6.928,
+      "peak": 10.902,
+      "over16": 0,
+      "over33": 0
+    },
+    "journal": {
+      "frames": 731,
+      "first": 6.871,
+      "median": 7.004,
+      "peak": 10.76,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_2": {
+      "frames": 148,
+      "first": 6.909,
+      "median": 6.823,
+      "peak": 7.131,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_2": {
+      "frames": 410,
+      "first": 6.783,
+      "median": 6.8405000000000005,
+      "peak": 524.073,
+      "over16": 1,
+      "over33": 1
+    },
+    "select_3": {
+      "frames": 133,
+      "first": 7.255,
+      "median": 7.449,
+      "peak": 10.367,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_3": {
+      "frames": 383,
+      "first": 7.453,
+      "median": 7.304,
+      "peak": 257.699,
+      "over16": 1,
+      "over33": 1
+    },
+    "select_5": {
+      "frames": 145,
+      "first": 7.204,
+      "median": 6.95,
+      "peak": 7.24,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_5": {
+      "frames": 424,
+      "first": 6.968,
+      "median": 6.830500000000001,
+      "peak": 8.727,
+      "over16": 0,
+      "over33": 0
+    }
+  },
+  "toolsbefore1": {
+    "frame_evidence": {
+      "frames": 51,
+      "first": 7.084,
+      "median": 6.884,
+      "peak": 18.348,
+      "over16": 2,
+      "over33": 0
+    },
+    "light": {
+      "frames": 128,
+      "first": 6.682,
+      "median": 6.7385,
+      "peak": 8.881,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_camera": {
+      "frames": 143,
+      "first": 6.719,
+      "median": 6.788,
+      "peak": 7.187,
+      "over16": 0,
+      "over33": 0
+    },
+    "photograph": {
+      "frames": 78,
+      "first": 6.781,
+      "median": 6.8075,
+      "peak": 46.171,
+      "over16": 1,
+      "over33": 1
+    },
+    "select_6": {
+      "frames": 150,
+      "first": 7.061,
+      "median": 6.757,
+      "peak": 7.133,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_6": {
+      "frames": 430,
+      "first": 6.751,
+      "median": 6.774,
+      "peak": 10.987,
+      "over16": 0,
+      "over33": 0
+    },
+    "journal": {
+      "frames": 750,
+      "first": 6.698,
+      "median": 6.862500000000001,
+      "peak": 7.773,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_2": {
+      "frames": 149,
+      "first": 6.775,
+      "median": 6.73,
+      "peak": 6.884,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_2": {
+      "frames": 426,
+      "first": 6.791,
+      "median": 6.738,
+      "peak": 9.851,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_3": {
+      "frames": 145,
+      "first": 7.066,
+      "median": 6.938,
+      "peak": 7.131,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_3": {
+      "frames": 421,
+      "first": 6.999,
+      "median": 6.888,
+      "peak": 8.722,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_5": {
+      "frames": 145,
+      "first": 7.031,
+      "median": 6.934,
+      "peak": 7.215,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_5": {
+      "frames": 425,
+      "first": 7.006,
+      "median": 6.81,
+      "peak": 8.747,
+      "over16": 0,
+      "over33": 0
+    }
+  },
+  "toolsbefore2": {
+    "frame_evidence": {
+      "frames": 51,
+      "first": 7.146,
+      "median": 6.976,
+      "peak": 18.391,
+      "over16": 2,
+      "over33": 0
+    },
+    "light": {
+      "frames": 126,
+      "first": 6.845,
+      "median": 6.840999999999999,
+      "peak": 8.468,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_camera": {
+      "frames": 141,
+      "first": 6.752,
+      "median": 6.856,
+      "peak": 7.069,
+      "over16": 0,
+      "over33": 0
+    },
+    "photograph": {
+      "frames": 78,
+      "first": 6.862,
+      "median": 6.859,
+      "peak": 46.065,
+      "over16": 1,
+      "over33": 1
+    },
+    "select_6": {
+      "frames": 149,
+      "first": 6.9,
+      "median": 6.807,
+      "peak": 7.043,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_6": {
+      "frames": 429,
+      "first": 6.775,
+      "median": 6.786,
+      "peak": 10.475,
+      "over16": 0,
+      "over33": 0
+    },
+    "journal": {
+      "frames": 735,
+      "first": 6.624,
+      "median": 6.96,
+      "peak": 10.263,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_2": {
+      "frames": 146,
+      "first": 6.965,
+      "median": 6.899,
+      "peak": 7.118,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_2": {
+      "frames": 423,
+      "first": 6.894,
+      "median": 6.865,
+      "peak": 8.756,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_3": {
+      "frames": 142,
+      "first": 7.221,
+      "median": 7.123,
+      "peak": 7.472,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_3": {
+      "frames": 403,
+      "first": 7.122,
+      "median": 7.181,
+      "peak": 9.189,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_5": {
+      "frames": 145,
+      "first": 7.113,
+      "median": 6.896,
+      "peak": 7.886,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_5": {
+      "frames": 426,
+      "first": 6.884,
+      "median": 6.806,
+      "peak": 8.734,
+      "over16": 0,
+      "over33": 0
+    }
+  },
+  "toolsafter0": {
+    "frame_evidence": {
+      "frames": 51,
+      "first": 7.181,
+      "median": 6.929,
+      "peak": 18.812,
+      "over16": 1,
+      "over33": 0
+    },
+    "light": {
+      "frames": 126,
+      "first": 6.798,
+      "median": 6.8765,
+      "peak": 8.799,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_camera": {
+      "frames": 140,
+      "first": 6.841,
+      "median": 6.912,
+      "peak": 7.218,
+      "over16": 0,
+      "over33": 0
+    },
+    "photograph": {
+      "frames": 77,
+      "first": 6.907,
+      "median": 6.959,
+      "peak": 45.604,
+      "over16": 1,
+      "over33": 1
+    },
+    "select_6": {
+      "frames": 147,
+      "first": 7.088,
+      "median": 6.889,
+      "peak": 7.121,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_6": {
+      "frames": 422,
+      "first": 6.905,
+      "median": 6.890000000000001,
+      "peak": 11.602,
+      "over16": 0,
+      "over33": 0
+    },
+    "journal": {
+      "frames": 744,
+      "first": 6.783,
+      "median": 6.8725000000000005,
+      "peak": 7.835,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_2": {
+      "frames": 147,
+      "first": 7.028,
+      "median": 6.868,
+      "peak": 7.028,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_2": {
+      "frames": 424,
+      "first": 6.925,
+      "median": 6.833,
+      "peak": 8.644,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_3": {
+      "frames": 142,
+      "first": 7.135,
+      "median": 7.0985,
+      "peak": 7.296,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_3": {
+      "frames": 400,
+      "first": 7.234,
+      "median": 7.2065,
+      "peak": 10.179,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_5": {
+      "frames": 148,
+      "first": 6.73,
+      "median": 6.816000000000001,
+      "peak": 7.309,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_5": {
+      "frames": 431,
+      "first": 7.033,
+      "median": 6.697,
+      "peak": 8.565,
+      "over16": 0,
+      "over33": 0
+    }
+  },
+  "toolsafter1": {
+    "frame_evidence": {
+      "frames": 51,
+      "first": 7.096,
+      "median": 7.025,
+      "peak": 18.628,
+      "over16": 2,
+      "over33": 0
+    },
+    "light": {
+      "frames": 127,
+      "first": 6.767,
+      "median": 6.787,
+      "peak": 8.808,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_camera": {
+      "frames": 142,
+      "first": 6.762,
+      "median": 6.808999999999999,
+      "peak": 6.997,
+      "over16": 0,
+      "over33": 0
+    },
+    "photograph": {
+      "frames": 79,
+      "first": 6.828,
+      "median": 6.83,
+      "peak": 43.744,
+      "over16": 1,
+      "over33": 1
+    },
+    "select_6": {
+      "frames": 149,
+      "first": 6.768,
+      "median": 6.798,
+      "peak": 6.981,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_6": {
+      "frames": 427,
+      "first": 6.9,
+      "median": 6.826,
+      "peak": 12.257,
+      "over16": 0,
+      "over33": 0
+    },
+    "journal": {
+      "frames": 732,
+      "first": 6.801,
+      "median": 7.036,
+      "peak": 8.421,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_2": {
+      "frames": 144,
+      "first": 6.914,
+      "median": 6.991,
+      "peak": 7.272,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_2": {
+      "frames": 418,
+      "first": 6.992,
+      "median": 6.9695,
+      "peak": 8.835,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_3": {
+      "frames": 134,
+      "first": 7.163,
+      "median": 7.346500000000001,
+      "peak": 10.793,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_3": {
+      "frames": 398,
+      "first": 7.448,
+      "median": 7.323,
+      "peak": 9.237,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_5": {
+      "frames": 143,
+      "first": 7.036,
+      "median": 7.039,
+      "peak": 7.205,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_5": {
+      "frames": 417,
+      "first": 6.932,
+      "median": 6.962,
+      "peak": 8.701,
+      "over16": 0,
+      "over33": 0
+    }
+  },
+  "toolsafter2": {
+    "frame_evidence": {
+      "frames": 51,
+      "first": 7.188,
+      "median": 6.84,
+      "peak": 18.491,
+      "over16": 2,
+      "over33": 0
+    },
+    "light": {
+      "frames": 127,
+      "first": 6.716,
+      "median": 6.792,
+      "peak": 9.006,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_camera": {
+      "frames": 142,
+      "first": 6.763,
+      "median": 6.831,
+      "peak": 6.994,
+      "over16": 0,
+      "over33": 0
+    },
+    "photograph": {
+      "frames": 78,
+      "first": 6.844,
+      "median": 6.865,
+      "peak": 45.205,
+      "over16": 1,
+      "over33": 1
+    },
+    "select_6": {
+      "frames": 149,
+      "first": 6.982,
+      "median": 6.823,
+      "peak": 7.042,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_6": {
+      "frames": 427,
+      "first": 6.78,
+      "median": 6.81,
+      "peak": 10.25,
+      "over16": 0,
+      "over33": 0
+    },
+    "journal": {
+      "frames": 745,
+      "first": 6.805,
+      "median": 6.864,
+      "peak": 7.591,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_2": {
+      "frames": 148,
+      "first": 6.864,
+      "median": 6.7895,
+      "peak": 6.994,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_2": {
+      "frames": 432,
+      "first": 6.73,
+      "median": 6.698,
+      "peak": 8.673,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_3": {
+      "frames": 142,
+      "first": 7.106,
+      "median": 7.0975,
+      "peak": 7.375,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_3": {
+      "frames": 398,
+      "first": 7.19,
+      "median": 7.2524999999999995,
+      "peak": 10.376,
+      "over16": 0,
+      "over33": 0
+    },
+    "select_5": {
+      "frames": 148,
+      "first": 6.957,
+      "median": 6.8395,
+      "peak": 7.126,
+      "over16": 0,
+      "over33": 0
+    },
+    "sample_5": {
+      "frames": 426,
+      "first": 6.789,
+      "median": 6.8004999999999995,
+      "peak": 8.768,
+      "over16": 0,
+      "over33": 0
+    }
+  }
+}

@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.custom_build.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+Detaily: vloženo 411, přeskočeno (nevešlo se) 46
+PROBE rig 4951
+PROBE rig 4828
+PROBE shell 10354
+PROBE rig 8002
+PROBE rig 6325
+PROBE shell 17202
+READY 8556 (1920.0, 1080.0) scale 1.0 preset 2
+DISPLAY (1920.0, 1080.0) 1.0 2
+trait_C Lift fibres with tape -> Exhibit 03 — Lift fibres with tape
+PROBE photograph readback 14879 jpg 19998 record 1581
+PICTURES 1
+PROBE shell 52
+USED trait_C 1
+unit16_sample Swab blood -> Exhibit 04 — Swab blood
+PROBE shell 51
+USED unit16_sample 1
+unit16_print Brush for prints -> Exhibit 05 — Brush for prints
+PROBE shell 69
+USED unit16_print 1
+unit16_B Take cord with tweezers -> Exhibit 06 — Take cord with tweezers
+PROBE shell 51
+USED unit16_B 1
+RECORDED 3358
+KIT { "6": true, "2": true, "3": true, "5": true }

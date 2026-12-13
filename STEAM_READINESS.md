@@ -1,8 +1,8 @@
 # Odložené spisy / Shelved Files · 0.17-dev
 
-## Windows playtest · 2026-12-13
+## Windows playtest · 0.17-dev I
 
-**Hold for review.** [Windows build](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/7d06a0189f81371424923963f4aa0367404debf9) · [Manifest](docs/atlas-0.17/data/windows.json) · [First launch](docs/atlas-0.17/data/startH.txt) · [Display recovery](docs/atlas-0.17/data/recoveryH.txt). This is a development branch. No Steam submission, store page or paid asset purchase.
+**Hold for review.** [Windows build](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/a09ff830407ef81e1347dd9d3371b8e1bd7ebf44) · [Manifest](docs/atlas-0.17/data/windows.json) · [First launch](docs/atlas-0.17/data/startI.txt) · [Display recovery](docs/atlas-0.17/data/recoveryI.txt). This is a development branch. No Steam submission, store page or paid asset purchase.
 
 | Configuration | Evidence | Status |
 | --- | --- | --- |

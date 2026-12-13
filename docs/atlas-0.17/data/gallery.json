@@ -1,0 +1,27 @@
+{
+  "groups": {
+    "V dílně": 13,
+    "Kancelář": 22,
+    "Nemocnice": 54,
+    "Kino": 94,
+    "Třídírna": 91,
+    "Kaple": 99,
+    "Stopy · Nemocnice": 132,
+    "Stopy · Kino": 127,
+    "Stopy · Třídírna": 127,
+    "Stopy · Kaple": 129,
+    "Výjezd a výstroj": 17,
+    "Terminál": 40,
+    "Vykreslování": 40,
+    "Terén": 17,
+    "Rozbor · spoilery": 10
+  },
+  "pairs": 193,
+  "photos": 1189,
+  "rooms": [
+    15,
+    16,
+    15,
+    15
+  ]
+}

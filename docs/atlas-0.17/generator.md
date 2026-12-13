@@ -15,3 +15,9 @@ Při sto dalších vyšetřováních na stejné obtížnosti ve stejné nemocnic
 [Výsledky podle obtížnosti a mapy](data/diversity.json) · [První kontrola sestavení 48 scén a značek](data/assembly.txt)
 
 Prostorová kontrola načítá skutečné scény. Zkouška dosažitelnosti v grafu místností sama nestačí k ověření, že se hráč dostane s nástrojem na dosah. Vlastní vyšetřování a průchody mají oddělený protokol.
+
+## Regresní sada 9047fbe3
+
+Po zpřesnění významu registru prošlo dalších [10 100 stejných vstupů](data/register-test.json). Porovnání zahrnulo zaznamenané osoby, motiv, časy, předmět, strukturu, umístění a druh důkazní cesty. Nezměnila se žádná z těchto položek. Texty se naopak změnily záměrně. Souhrn 57 odmítnutých kandidátů zahrnuje i historii jednoho hráče, z toho 50 připadá na základních deset tisíc. U základního souboru vyšel medián času generování 23,169 ms, P95 51,332 ms a maximum 1 701,443 ms. Tato zkouška dat probíhala současně s jinými testy. Jde o čas generování, nikoli délku herního snímku. U nového výjezdu běží příprava mimo hlavní vlákno.
+
+[48 ověřených umístění ve Windows](data/sitesH.csv) tvoří tři průchody všemi kombinacemi. Každý vykreslený spis má svůj kód. Rozdílný klíč ještě nemusí znamenat jiný hráčský zážitek. Nadále se opakují typy dokladů, půdorysy, rodiny mechanismů i jména napříč spisy.

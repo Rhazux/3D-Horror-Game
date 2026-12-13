@@ -129,6 +129,10 @@ static func merge(root: Node3D, chunk_of: Callable, roof_cover: Callable = Calla
 			var slot := palette.slot(mats[s]) if use_palette else -1
 			var batch_mat: Material = palette.material if slot >= 0 else mats[s]
 			var k := [chunk, batch_mat.get_instance_id(), shadow, under_roof]
+			# Preserve repeated imported seat meshes instead of baking their vertices
+			# together with the other objects using the upholstery atlas.
+			if batch_mat.resource_name=="County Workshop" and mi.mesh.resource_name in ["pew","house"]:
+				k.append(mi.mesh.get_rid())
 			if not groups.has(k):
 				groups[k] = {"mat": batch_mat, "palette": slot >= 0, "under_roof": under_roof, "shadow": shadow, "chunk": chunk, "parts": []}
 			var triangles := 0
@@ -170,7 +174,7 @@ static func merge(root: Node3D, chunk_of: Callable, roof_cover: Callable = Calla
 		# opaque mesh with its original vertex buffer and instance transforms.
 		# Keep singletons, mirrored bases, multi-surface GLBs and animated objects
 		# on the original path. Do not split a batch into many draw calls.
-		if allow_instances and not g.palette and parts.size()>=8:
+		if allow_instances and not g.palette and (parts.size()>=8 or (g.mat.resource_name=="County Workshop" and parts.size()>=3)):
 			var source:Mesh=parts[0][0].mesh
 			var same:=source.get_surface_count()==1
 			if same:
@@ -248,7 +252,7 @@ static func merge(root: Node3D, chunk_of: Callable, roof_cover: Callable = Calla
 		if mi.get_child_count()!=0 or mi.get_script()!=null or mi.has_meta("no_batch"):continue
 		var parent:=mi.get_parent()
 		while parent!=null and parent!=root:
-			if parent.has_meta("station"):
+			if parent.has_meta("station") or parent.has_meta("shop_fitting"):
 				# Never invalidate a key during iteration over the merged set.
 				mi.queue_free()
 				removed+=1

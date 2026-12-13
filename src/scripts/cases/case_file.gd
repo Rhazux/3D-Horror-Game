@@ -453,7 +453,18 @@ func _next_need_new() -> Dictionary:
 			return {"q": "Open Laboratory in your field computer and prepare the collected trace.", "portable": true}
 	for e: Dictionary in found_evidence():
 		if e["kind"] in ["sample", "print"] and not lab_results.any(func(r: Dictionary) -> bool: return r["trace"] == e["id"]):
+			if references(trace_kind(e.id)).is_empty():
+				return {"q":"Find the examiner’s report for the victim’s reference, or the attendance list for staff cards. Then return to Laboratory.","portable":true}
 			return {"q": "In Laboratory, select a prepared trace and a reference card you have collected.", "portable": true}
+	if c.get("gen_version")==4:
+		if has("predmet") and c.trail in ["receipt","relay"] and not has("returns"):
+			return {"q":"The recovery ticket has a reference number. Look for its duplicate at %s." % c.room_names.A,"portable":true}
+		if has("returns") and not has("predmet"):
+			return {"q":"An inventory lists everything on the shelves. Look for the report describing what the examiner recovered.","portable":true}
+		if not has("duty_copy"):
+			for e: Dictionary in found_evidence():
+				if e.facts.any(func(fact):return fact.t=="group_alibi"):
+					return {"q":"Check which station was covered, then look for the duty copy at %s." % c.room_names.R,"portable":true}
 	if draft_filled() < dims().size():
 		return {"q":"Review your timeline and the people named in your records. When you have an account, choose your answers in Final Report and attach the records that establish them.","portable":true}
 	return {"q":"Review the attachments in Final Report, then return to the building exit to submit.","portable":true}

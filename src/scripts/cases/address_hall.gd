@@ -480,7 +480,11 @@ func auditorium() -> void:
 					cloth=Finish.surface("quatrefoil_jacquard_fabric",.62,Color("#986151"))
 				elif wear in [1,8]:
 					cloth=Finish.surface("quatrefoil_jacquard_fabric",.62,Color("#643436"))
-				Fittings.cinema_seat(chair,Vector3.ZERO,cloth,walnut)
+				if wear in [1,2,3,5,7,8,16]:
+					Fittings.cinema_seat(chair,Vector3.ZERO,cloth,walnut)
+				else:
+					preload("res://scripts/cases/workshop.gd").attach(chair,"house")
+					Geo.collider(chair,Vector3(.56,.86,.54),Vector3(0,.43,0))
 				if wear in [3,16]:
 					# Split seam, exposed wadding and short parallel repair stitches.
 					var seam:=Geo.node(chair,Vector3(-.056,.493,.13),-22 if wear==3 else 33)

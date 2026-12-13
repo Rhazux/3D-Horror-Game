@@ -148,11 +148,11 @@ func lamp(p: Vector3, warm: bool, radius: float=7.0) -> void:
 	Geo.box(self,Vector3(.92,.03,.13),p-Vector3.UP*.052,Mats.emissive(colour,.85))
 	Geo.omni(self,p-Vector3.UP*.19,colour,.68,radius,false)
 
-func desk(p: Vector3, width:=1.3) -> void:
-	Geo.solid_box(self,Vector3(width,.085,.72),p+Vector3.UP*.85,Mats.wood())
-	for x in [-1,1]:
-		for z in [-1,1]:
-			Geo.box(self,Vector3(.065,.82,.075),p+Vector3(x*(width/2-.08),.41,z*.28),Mats.metal_green())
+func desk(p: Vector3, width:=2.25) -> void:
+	var piece:=preload("res://scripts/cases/workshop.gd").attach(self,"issue",p)
+	piece.scale.x=width/2.25
+	Geo.collider(self,Vector3(width,.085,.72),p+Vector3.UP*.85)
+
 
 const BOARD_SIZE := Vector2(2.80,1.575)
 const BOARD_CENTER := Vector3(-1.61,2.0,-3.76)
@@ -296,7 +296,7 @@ func reference_desk() -> void:
 	var at:=Vector3(-3.48,0,-.58)
 	Unit.prop(self,"bureau",at,PI*.5)
 	Geo.collider(self,Vector3(.82,.8,1.80),at+Vector3.UP*.40)
-	prop("office_chair",at+Vector3(-1.04,0,.20),-74)
+	preload("res://scripts/cases/workshop.gd").attach(self,"office_chair",at+Vector3(-1.04,0,.20),deg_to_rad(-74))
 	var reading:=Unit.prop(self,"lamp",at+Vector3(-.17,.794,-.69),-.34)
 	Geo.cyl(reading,.111,.004,Vector3(.15,.303,.14),Mats.emissive(Color("#ffd28d"),2.21))
 	Geo.omni(self,at+Vector3(-.076,1.073,-.513),Color("#ffce88"),.215,1.034,false)

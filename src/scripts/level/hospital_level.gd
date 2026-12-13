@@ -255,7 +255,7 @@ func apply_quality(hq: bool) -> void:
 	if env == null:
 		return
 	var gi_active := _forward_plus and GameState.gi
-	env.volumetric_fog_enabled = _forward_plus and hq
+	env.volumetric_fog_enabled = _forward_plus and GameState.volume_mist
 	if env.volumetric_fog_enabled and not _menu_background and not _fog_built:
 		_fog_volumes()
 	env.ssao_enabled = _forward_plus and hq
@@ -274,7 +274,7 @@ func apply_quality(hq: bool) -> void:
 	env.adjustment_brightness = GameState.brightness
 	for p in _probes:
 		p.visible = GameState.reflections
-	get_tree().call_group("ceiling_lights", "apply_quality", hq)
+	get_tree().call_group("ceiling_lights", "apply_quality", GameState.local_shadows)
 
 
 # ================================================================ zdi z mřížky

@@ -82,6 +82,8 @@ static func install(level,file) -> void:
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=survey.layout
 	var axis:=rng.randf_range(0,TAU)
+	var composition:=int(file.c.get("composition",-1))
+	if composition>=0: axis=TAU*(float(composition)+rng.randf_range(-.42,.42))/12.
 	var exhibits:Array=[]
 	for id:String in survey.marks:
 		if survey.extra.has(id):continue
@@ -107,7 +109,11 @@ static func install(level,file) -> void:
 		var edge:=inside+normal*(.42+.5*(absf(normal.x)*box.size.x+absf(normal.y)*box.size.y))
 		anchors.append(Vector3(edge.x,0,edge.y))
 	var zone:=mid
-	if anchors.size():zone=anchors[rng.randi_range(0,anchors.size()-1)]
+	if composition>=0 and anchors.size():
+		var target:=mid+Vector3.RIGHT.rotated(Vector3.UP,axis)*minf(bounds.size.x,bounds.size.y)*.45
+		anchors.sort_custom(func(a,b):return a.distance_squared_to(target)<b.distance_squared_to(target))
+		zone=anchors.front()
+	elif anchors.size():zone=anchors[rng.randi_range(0,anchors.size()-1)]
 	else:zone+=Vector3.RIGHT.rotated(Vector3.UP,axis)*minf(bounds.size.x,bounds.size.y)*.21
 	var site:=int(file.c.map)
 	for id:String in survey.extra:
@@ -172,10 +178,12 @@ static func install(level,file) -> void:
 		marker(root,int(survey.marks[pair[0]]),spot,atan2(entry.x-spot.x,entry.z-spot.z)+rng.randf_range(-.38,.38),pair[0])
 	var theme:=nearest(level,role,zone,avoid,.192,axis)
 	if theme!=Vector3.INF:
-		prop(root,"context"+str(site),theme,axis)
+		if composition>=0 and (file.c.trail in ["receipt","relay"] or composition%3==2):
+			preload("res://scripts/cases/workshop.gd").attach(root,"prop"+str(site),theme,axis)
+		else:prop(root,"context"+str(site),theme,axis)
 		avoid.append(Rect2(theme.x-.2,theme.z-.2,.4,.4))
 	var detail:=nearest(level,role,zone,avoid,.229,axis+.7)
-	if detail!=Vector3.INF:prop(root,"remnant"+str(site),detail,axis-1.6)
+	if detail!=Vector3.INF and (composition<0 or composition%3!=0):prop(root,"remnant"+str(site),detail,axis-1.6)
 	if file.c.pavilion=="provoz":
 		_screening_room(level,root)
 	root.set_meta("doors",points.size())

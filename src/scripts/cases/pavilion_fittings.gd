@@ -178,14 +178,8 @@ static func cinema_seat(parent:Node3D, at:Vector3, cover:Material=null, wood:Mat
 	Geo.mesh(foot,cushion(),cloth,Vector3(0,.70,-.19),Vector3(-8,0,0)).scale=Vector3(.46,.51,.115)
 	Geo.collider(foot,Vector3(.56,.86,.54),Vector3(0,.43,0))
 
-static func prayer_bench(parent:Node3D, at:Vector3, timber:Material=null) -> void:
-	var pew:=Geo.node(parent,at)
-	var oak:=timber if timber else Mats.pbr("wood",1.3,true,Color("#8d7458"))
-	for side in [-1,1]:
-		Geo.box(pew,Vector3(.085,.78,.42),Vector3(side*.76,.39,0),oak)
-	Geo.box(pew,Vector3(1.56,.082,.39),Vector3(0,.46,.015),oak)
-	Geo.box(pew,Vector3(1.54,.34,.06),Vector3(0,.70,-.16),oak,Vector3(-8,0,0))
-	Geo.box(pew,Vector3(1.34,.075,.19),Vector3(0,.12,.27),Mats.leather(Color("#493d32")))
+static func prayer_bench(parent:Node3D, at:Vector3, _timber:Material=null) -> void:
+	var pew:=preload("res://scripts/cases/workshop.gd").attach(parent,"pew",at)
 	Geo.collider(pew,Vector3(1.60,.84,.50),Vector3(0,.42,0))
 
 

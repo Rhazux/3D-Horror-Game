@@ -35,6 +35,15 @@ var multisample := 2
 var frame_limit := 0
 var window_resolution := Vector2i.ZERO
 var high_quality := true
+const RENDER_SCALE := [1.0, .90, .80, .67]
+const DETAIL := [2.4,1.55,1.0,.62]
+const LOD_BIAS := [0.65,0.,-.35]
+var render_scale_index:=0
+var detail_index:=2
+var texture_index:=1
+var local_shadows:=true
+var volume_mist:=true
+var safe_video:=false
 var gi := true            # globální osvětlení (SDFGI) – světlo se odráží od stěn
 var reflections := true   # odrazy na podlaze (SSR) a odrazové sondy
 var dust := true          # prach poletující ve světle
@@ -72,6 +81,13 @@ func _ready() -> void:
 	_match_physics_to_display()
 	_migrate_user_data()
 	load_settings()
+	safe_video = "--safe-video" in OS.get_cmdline_user_args()
+	if safe_video:
+		set_preset(0)
+		fullscreen=false
+		window_resolution=Vector2i(1280,720)
+		auto_resolution=false
+		frame_limit=60
 	apply_settings()
 
 
@@ -264,6 +280,12 @@ func load_settings() -> void:
 	dust = cfg.get_value("video", "dust", dust)
 	sfx_volume = cfg.get_value("audio", "sfx", sfx_volume)
 	vsync = cfg.get_value("video", "vsync", vsync)
+	local_shadows=bool(cfg.get_value("video","local_shadows",high_quality))
+	volume_mist=bool(cfg.get_value("video","volume_mist",high_quality))
+	var inherited:=PRESETS.find([high_quality,gi,reflections,dust,multisample])
+	detail_index=clampi(int(cfg.get_value("video","detail_index",inherited if inherited>=0 else 2)),0,3)
+	texture_index=clampi(int(cfg.get_value("video","texture_index",1)),0,2)
+	render_scale_index=clampi(int(cfg.get_value("video","render_scale_index",0)),0,3)
 	fov = cfg.get_value("video", "fov", fov)
 	brightness = cfg.get_value("video", "brightness", brightness)
 	invert_y = cfg.get_value("input", "invert_y", invert_y)
@@ -276,6 +298,8 @@ func load_settings() -> void:
 
 
 func save_settings() -> void:
+	# A recovery boot must leave the saved display configuration intact.
+	if safe_video:return
 	var cfg := ConfigFile.new()
 	for action in custom_keys:cfg.set_value("bindings",action,custom_keys[action])
 	cfg.set_value("access","dim_field_kit",dim_field_kit)
@@ -295,6 +319,8 @@ func save_settings() -> void:
 	cfg.set_value("video", "dust", dust)
 	cfg.set_value("audio", "sfx", sfx_volume)
 	cfg.set_value("video", "vsync", vsync)
+	for property in ["local_shadows","volume_mist","detail_index","texture_index","render_scale_index"]:
+		cfg.set_value("video",property,get(property))
 	cfg.set_value("video", "fov", fov)
 	cfg.set_value("video", "brightness", brightness)
 	cfg.set_value("input", "invert_y", invert_y)
@@ -309,7 +335,9 @@ func save_settings() -> void:
 
 func preset_index() -> int:
 	var idx := PRESETS.find([high_quality, gi, reflections, dust, multisample])
-	return idx if idx >= 0 else PRESETS.size()
+	if idx<0 or render_scale_index!=0 or local_shadows!=high_quality or volume_mist!=high_quality or texture_index!=1 or detail_index!=idx:
+		return PRESETS.size()
+	return idx
 
 func set_preset(index: int) -> void:
 	if index < 0 or index >= PRESETS.size():
@@ -320,9 +348,28 @@ func set_preset(index: int) -> void:
 	reflections = profile[2]
 	dust = profile[3]
 	multisample = profile[4]
+	local_shadows=high_quality
+	volume_mist=high_quality
+	detail_index=index
+	texture_index=1
+	render_scale_index=0
+
+func video_advice() -> String:
+	var name_:=RenderingServer.get_video_adapter_name()
+	var method:=RenderingServer.get_current_rendering_method()
+	if method!="forward_plus":return name_+"  /  "+method+"  ·  Try Low first"
+	var hint:="Medium"
+	for family in ["GTX 9","GTX 10","Intel(R) UHD","Intel(R) HD","Vega 8","Radeon(TM) Graphics"]:
+		if name_.contains(family):hint="Low"
+	for family in ["RTX 30","RTX 40","RTX 50","RX 67","RX 68","RX 69","RX 77","RX 78","RX 79"]:
+		if name_.contains(family):hint="High"
+	return name_.replace("NVIDIA GeForce ","")+"  ·  Suggested starting point: "+hint
 
 func apply_settings() -> void:
 	Engine.max_fps = frame_limit
+	var vp:=get_viewport()
+	vp.mesh_lod_threshold=DETAIL[detail_index]
+	vp.texture_mipmap_bias=LOD_BIAS[texture_index]
 	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(master_volume, 0.0001)))
 	var mi := AudioServer.get_bus_index("Music")
 	if mi >= 0:
@@ -549,6 +596,11 @@ func prepare_case_scene()->void:
 	_kit_ready=true
 	for n in ["ls3","ap2","torch","camera","folio","key","handset","cassette","photo"]:
 		var path:="res://assets/models/field_equipment/"+str(n)+".glb"
+		if not ResourceLoader.has_cached(path) and ResourceLoader.load_threaded_request(path)==OK:_kit_requests.append(path)
+
+	# Stream common furniture during the transition. Specific wings remain demand loaded.
+	for n in preload("res://scripts/cases/workshop.gd").FITTINGS:
+		var path:=preload("res://scripts/cases/workshop.gd").DIRECTORY+str(n)+".glb"
 		if not ResourceLoader.has_cached(path) and ResourceLoader.load_threaded_request(path)==OK:_kit_requests.append(path)
 
 func _poll_kit()->void:

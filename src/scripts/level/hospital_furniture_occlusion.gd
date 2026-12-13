@@ -1,7 +1,7 @@
 extends RefCounted
 ## Only the actual opaque faces of permanently batched furniture can occlude.
 ## In particular, keep the legroom under desks and the gaps between shelves.
-const MODELS := ["reception_counter", "desk", "filing_cabinet", "shelf_binders", "fridge", "vending_machine", "cupboard"]
+const MODELS := ["reception_counter", "desk", "filing_cabinet", "shelf_binders", "fridge", "vending_machine", "cupboard", "locker_bank", "sideboard", "records_shelf", "sofa"]
 const MIN_DOUBLE_AREA := 0.24
 
 static func build(root: Node3D, meshes: Array, inverse: Transform3D) -> int:

@@ -44,6 +44,7 @@ var played := []                    # [time, kind] for tests and tuning
 var bus := "Ambient"
 
 const KINDS := {
+	"after_hours": {"strong":false},
 	"echo": {"strong": true}, # The story chooses its own sound and caption.
 	"pipes": {"clips": ["foley_pipe_a", "foley_pipe_b", "foley_pipe_c"], "strong": false, "caption": "Pipes knock inside the wall."},
 	"creak": {"clips": ["foley_frame_a", "foley_frame_b", "foley_frame_c"], "strong": false, "caption": "The old structure creaks."},
@@ -58,6 +59,18 @@ const KINDS := {
 }
 
 
+# Events come from installed workstations. Do not invent a sound in a room
+# with no corresponding fixture, and never seek or alter an evidence recording.
+const AFTER_HOURS := [
+	[["medical","station0","records"],"foley_trolley","foley_tray","A trolley rattles. Metal rings against a tray."],
+	[["projection","projector","filmcart","splicer","station1","films"],"foley_case","foley_tin_a","A case shuts. A thin metal can rattles."],
+	[["cage","station2","roller","freight","dispatch"],"foley_rattle","foley_box","A frame shakes. A parcel drops."],
+	[["choir_set","kneeler","hymns","station3","reading","score"],"foley_boards","foley_frame_b","Wood knocks twice in the chapel."]
+]
+var _after_hours:Array[Vector3]=[]
+var _last_origin:=Vector3.INF
+var _room_rest:=0.
+
 func setup(l: HospitalLevel, p: Node3D, c: Dictionary) -> void:
 	level = l
 	player = p
@@ -69,6 +82,12 @@ func setup(l: HospitalLevel, p: Node3D, c: Dictionary) -> void:
 	_lights()
 	_place_props()
 	_rng.randomize()
+	if c.has("atmosphere_seed"):
+		var props:Array=AFTER_HOURS[int(c.map)][0]
+		for station:Node3D in level.find_children("*","Node3D",true,false):
+			if station.has_meta("station") and station.get_meta("station") in props:
+				_after_hours.append(station.global_position+Vector3.UP*.83)
+		_room_rest=12.+float(int(c.atmosphere_seed)%31)
 	storm = StormWindows.new()
 	add_child(storm)
 	storm.setup(level)
@@ -588,6 +607,7 @@ func _process(delta: float) -> void:
 	_flicker(delta)
 	if not _quiet_play():
 		return
+	_room_rest-=delta
 	_whisper_rest -= delta
 	_near_rest -= delta
 	_scare_rest -= delta
@@ -629,6 +649,8 @@ func _pick_kind() -> String:
 			pool["whisper"] = 1.6
 		if _phase == "tension" and _story_ready():
 			pool["echo"] = 1.2
+	if _room_rest<=0. and not _after_hours.is_empty():
+		pool.after_hours=3.1 if _phase=="tension" else 1.65
 	pool.erase(_last_kind)
 	var total := 0.0
 	for k: String in pool: total += pool[k]
@@ -751,6 +773,25 @@ func _play(kind: String) -> bool:
 	var done := false
 	var p: AudioStreamPlayer3D = null
 	match kind:
+		"after_hours":
+			var candidates:=_after_hours.filter(func(p_:Vector3):
+				var distance:=p_.distance_squared_to(player.global_position)
+				return p_!=_last_origin and distance>=5.0 and distance<256.)
+			if candidates.is_empty():
+				_last_origin=Vector3.INF
+				_room_rest=18.
+				return false
+			var at:Vector3=candidates[_rng.randi()%candidates.size()]
+			var layer:Array=AFTER_HOURS[int(case_data.map)]
+			var first:=_sound(layer[1],at,-7.,10.,32.)
+			if not is_instance_valid(first):return false
+			_room_rest=_rng.randf_range(70.,154.)
+			_last_origin=at
+			await get_tree().create_timer(_rng.randf_range(.24,.59),false).timeout
+			if _quiet_play():
+				p=_sound(layer[2],at+Vector3.DOWN*.29,-6.,10.,32.)
+				if is_instance_valid(p):_caption(layer[3],at)
+			done=true
 		"pipes":
 			var pts := _room_points(5.0, 21.0, 2.7)
 			if pts.is_empty(): pts = _fall_points(2.7)

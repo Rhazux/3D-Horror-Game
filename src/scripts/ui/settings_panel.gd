@@ -16,7 +16,7 @@ func _ready() -> void:
 	var video := _page(tabs, tr("settings.video"))
 	_preset = _options(video, tr("settings.preset"), [tr("settings.low"), tr("settings.medium"), tr("settings.high_preset"), tr("settings.ultra"), tr("settings.custom")], GameState.preset_index(), _choose_preset)
 	_preset.set_item_disabled(4, true)
-	var sizes := [Vector2i(1280,720), Vector2i(1600,900), Vector2i(1920,1080), Vector2i(2560,1440)]
+	var sizes := [Vector2i(1280,720), Vector2i(1600,900), Vector2i(1920,1080), Vector2i(2560,1440),Vector2i(3840,2160)]
 	var current := DisplayServer.window_get_size()
 	if current not in sizes:
 		sizes.append(current)
@@ -26,9 +26,21 @@ func _ready() -> void:
 	_profile_controls["multisample"] = _options(video, tr("settings.aa"), [tr("settings.off"), "2×", "4×", "8×"], GameState.multisample, func(index: int) -> void: GameState.multisample = index)
 	_check(video, tr("settings.fullscreen"), GameState.fullscreen, func(v: bool) -> void: GameState.fullscreen = v)
 	_check(video, tr("settings.vsync"), GameState.vsync, func(v: bool) -> void: GameState.vsync = v)
-	_check(video, tr("settings.scale"), GameState.auto_resolution, func(v: bool) -> void: GameState.auto_resolution = v)
-	_profile_controls["high_quality"] = _check(video, tr("settings.high"), GameState.high_quality, func(v: bool) -> void: GameState.high_quality = v)
-	_profile_controls["gi"] = _check(video, tr("settings.gi"), GameState.gi, func(v: bool) -> void: GameState.gi = v)
+	var fsr:=RenderingServer.get_current_rendering_method()=="forward_plus"
+	_profile_controls["render_scale_index"] = _options(video, "3D resolution"+(" · FSR 2" if fsr else ""), ["Native / Auto","90%","80%","67%"], GameState.render_scale_index, func(i:int) -> void: GameState.render_scale_index=i)
+	if fsr:
+		_check(video, "Automatic scaling when set to Native / Auto", GameState.auto_resolution, func(v: bool) -> void: GameState.auto_resolution = v)
+	_profile_controls["detail_index"] = _options(video, "Mesh detail", ["Low","Medium","High","Ultra"], GameState.detail_index, func(i:int) -> void: GameState.detail_index=i)
+	_profile_controls["texture_index"] = _options(video,"Texture sampling", ["Soft","Standard","Sharp"], GameState.texture_index, func(i:int) -> void: GameState.texture_index=i)
+	_profile_controls["local_shadows"] = _check(video, "Ceiling light shadows", GameState.local_shadows, func(v:bool) -> void: GameState.local_shadows=v)
+	if fsr:
+		_profile_controls["volume_mist"] = _check(video, "Volumetric fog", GameState.volume_mist, func(v:bool) -> void: GameState.volume_mist=v)
+	var advice:=UITheme.label(GameState.video_advice(),17)
+	advice.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	video.add_child(advice)
+	_profile_controls["high_quality"] = _check(video, "Ambient shading and effects", GameState.high_quality, func(v: bool) -> void: GameState.high_quality = v)
+	if fsr:
+		_profile_controls["gi"] = _check(video, tr("settings.gi"), GameState.gi, func(v: bool) -> void: GameState.gi = v)
 	_profile_controls["reflections"] = _check(video, tr("settings.reflections"), GameState.reflections, func(v: bool) -> void: GameState.reflections = v)
 	_profile_controls["dust"] = _check(video, tr("settings.dust"), GameState.dust, func(v: bool) -> void: GameState.dust = v)
 	_slider(video, tr("settings.fov"), GameState.fov, 60.0, 100.0, 1.0, func(v: float) -> void: GameState.fov = v, "%d°")

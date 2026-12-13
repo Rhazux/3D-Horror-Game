@@ -12,7 +12,7 @@ const WING = {
 }
 const SERVICE = {
 	"hudba":{"V":["hymns","votive"],"R":["vestments","linen","parish","votive"],"S":["harmonium","score","hymns","score"],"O":["votive","hymns"],"L":["vestments","linen","votive","parish"],"A":["parish","parish"],"T":["score","harmonium","hymns"],"X":["votive","hymns"]},
-	"provoz":{"V":["poster","bench"],"R":["tickets","poster"],"S":["projector","splicer","rectifier","films","projector"],"O":["poster","tickets"],"L":["splicer","films"],"A":["films","films"],"T":["rectifier","splicer","films","rectifier"],"X":["poster","bench"]},
+	"provoz":{"V":["poster","bench"],"R":["tickets","poster","bench"],"S":["projector","splicer","rectifier","films","projector"],"O":["poster","tickets"],"L":["splicer","films"],"A":["films","films"],"T":["rectifier","splicer","films","rectifier"],"X":["poster","bench"]},
 	"zasobovani":{"V":["bench","sacks"],"R":["roller","mail"],"S":["dispatch","mail","weighing","wrap"],"O":["mail","roller","sacks","weighing"],"L":["cage","mail"],"A":["mail","wrap"],"T":["controls","wrap","cage"],"X":["cage","roller","sacks","cage","freight"]},
 	"prijem":{"V":["records"],"S":["medical"],"O":["medical"],"X":["medical"],"A":["records"],"T":["medical"]}
 }
@@ -35,6 +35,10 @@ func install(parent: Node3D, at: Vector3, yaw: float, style: String, seed_value:
 	n.set_meta("station",style)
 	var h := 1.95
 	match style:
+		"station0","station1","station2","station3":
+			preload("res://scripts/cases/workshop.gd").attach(n,style)
+			if style=="station2":preload("res://scripts/cases/workshop.gd").route_cards(n)
+			h=1.77
 		"choir_set":choir_set(n);return n
 		"projection":projection(n);return n
 		"filmcart":filmcart(n);h=1.14
@@ -398,7 +402,9 @@ func trolley(n: Node3D) -> void:
 func service(level: Node3D) -> void:
 	var address:String = level.case_data.pavilion
 	for role: String in level.room_rects:
-		var pieces:Array = SERVICE[address].get(role,[])
+		var pieces:Array = SERVICE[address].get(role,[]).duplicate()
+		if role in [["A","T","S"],["L","T","S","A"],["S","R","A","V","O"],["L","V","O","R"]][int(level.case_data.map)]:
+			pieces.push_front("station"+str(level.case_data.map))
 		for i in pieces.size():
 			var key:String = pieces[i]
 			var rect:Rect2 = level.room_rects[role]
@@ -426,7 +432,9 @@ func service(level: Node3D) -> void:
 				if placed:break
 
 func wing(rooms: Node3D, index: int, rect: Rect2, use: String) -> void:
-	var pieces:Array = WING[use]
+	var pieces:Array = WING[use].duplicate()
+	if use in ["pigeon","claims","counter","choir","entry","register","rewind","cans","ushers"]:
+		pieces.push_front("station"+str({"provoz":1,"zasobovani":2,"hudba":3}[rooms.address]))
 	var occupied: Array[Rect2] = []
 	# Keep the original working corner, the window-side furniture and both
 	# approaches to each door clear. Slots are local to this particular wing.

@@ -29,7 +29,7 @@ func _ready() -> void:
 
 
 func enabled() -> bool:
-	return active and GameState.auto_resolution and not DisplayServer.get_name() == "headless"
+	return active and GameState.render_scale_index==0 and GameState.auto_resolution and RenderingServer.get_current_rendering_method()=="forward_plus" and not DisplayServer.get_name() == "headless"
 
 
 func _process(delta: float) -> void:
@@ -41,8 +41,7 @@ func _process(delta: float) -> void:
 		_n = 0
 		_t = 0.0
 	if not needs_timing:
-		if scale != 1.0:
-			scale = 1.0
+		scale = 1.0 if reading or not active else GameState.RENDER_SCALE[GameState.render_scale_index]
 		_apply()
 		return
 	var gpu := RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())
@@ -72,10 +71,10 @@ func _process(delta: float) -> void:
 func _apply() -> void:
 	var vp := get_viewport()
 	var want_msaa := GameState.multisample
-	if scale < 0.999:
+	if scale < 0.999 and RenderingServer.get_current_rendering_method()=="forward_plus":
 		want_msaa = Viewport.MSAA_DISABLED   # FSR 2 vyhlazuje sám
 	if absf(scale - _applied_scale) > 0.001:
-		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if scale < 0.999 else Viewport.SCALING_3D_MODE_BILINEAR
+		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if scale < 0.999 and RenderingServer.get_current_rendering_method()=="forward_plus" else Viewport.SCALING_3D_MODE_BILINEAR
 		vp.scaling_3d_scale = scale
 		_applied_scale = scale
 	if want_msaa != _applied_msaa or vp.msaa_3d != want_msaa:

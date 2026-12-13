@@ -79,6 +79,17 @@ func _ready() -> void:
 		"overlay":
 			Geo.paper(self, Vector3(0, 0.002, 0), 0.0, "paper_a.png", 0.24)
 			_hit(Vector3(0.3, 0.06, 0.34), Vector3(0, 0.02, 0))
+		"doc" when data.has("counterfoil"):
+			var site:=int(data.site)
+			preload("res://scripts/cases/workshop.gd").attach(self,"slip"+str(site))
+			var label:=Geo.label(self,str(data.counterfoil),Vector3(.01,.016,.072),Vector3(-90,0,0),45,.00071,Color("#241b15") if site in [0,2] else Color("#ffeece"))
+			label.outline_size=0
+			var memo:=Geo.label(self,"PROPERTY    /    RECOVERY\n"+str(data.front),Vector3(-.004,.0125,-.05),Vector3(-90,0,0),24,.00029,Color("#261e17"))
+			memo.width=570
+			memo.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
+			memo.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+			memo.outline_size=0
+			_hit(Vector3(.28,.07,.34),Vector3(0,.03,0))
 		_:
 			Props.spawn(self, "case_folio", Vector3.ZERO, 0, false)
 			var cover := Mats.solid(Color(0.21,0.24,0.23),0.97)

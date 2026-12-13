@@ -6,6 +6,9 @@ static func stain(parent: Node3D, variant:int, site:int, support:String, archive
 	mat.shader=Film
 	var tex=load("res://assets/unit16/trace%02d.webp"%(variant%16))
 	mat.set_shader_parameter("pattern",tex)
+	var partner:=((variant%16)+1+(variant/149)%15)%16
+	mat.set_shader_parameter("transfer",load("res://assets/unit16/trace%02d.webp"%partner))
+	mat.set_shader_parameter("family",int(variant/257)%5)
 	mat.set_shader_parameter("key",float(variant%8081))
 	mat.set_shader_parameter("soak",.93 if support in ["carpet","gurney","cloth"] else (.67 if support in ["wood","wall"] else [.24,.8,.44,.63][site]))
 	mat.set_shader_parameter("age",.16+float((variant/37)%47)*.014)

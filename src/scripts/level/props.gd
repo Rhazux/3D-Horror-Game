@@ -170,6 +170,8 @@ static func spawn(parent: Node, pname: String, pos: Vector3, rot_y: float = 0.0,
 	root.position = pos
 	root.rotation_degrees = Vector3(extra_rot.x, rot_y, extra_rot.z)
 	var path := MODELS + pname + ".glb"
+	var craft:=preload("res://scripts/cases/workshop.gd")
+	if pname in craft.FITTINGS:path=craft.DIRECTORY+pname+".glb"
 	var info: Array = INFO.get(pname, [])
 	var library := _model_library(parent)
 	if not library.has(pname):
@@ -203,6 +205,7 @@ static func remap_materials(n: Node, overrides: Dictionary = {}) -> void:
 				# Godot může k názvu přidat příponu (".001")
 				mname = mname.get_slice(".", 0)
 				var repl: Material = overrides.get(mname, null)
+				if mname=="County Workshop":repl=preload("res://scripts/cases/workshop.gd").material()
 				if repl == null:
 					repl = material_for(mname)
 				if repl != null:

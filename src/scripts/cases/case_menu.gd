@@ -362,7 +362,14 @@ func _enter_new() -> void:
 	last_gen_log = []
 	var history := V4.load_history()
 	var starter: bool = sel_diff == 0 and history.get("recent", []).is_empty() and CaseSession.archive().is_empty() and not preload("res://scripts/cases/case_file.gd").has_save()
-	var c := V4.generate_new(sel_map, sel_diff, randi() % 33554432, history, last_gen_log, starter)
+	var recipe := V4.generate_new.bind(sel_map,sel_diff,randi()%33554432,history,last_gen_log,starter)
+	var job := Thread.new()
+	var c: Dictionary
+	if job.start(recipe)==OK:
+		while job.is_alive():await get_tree().process_frame
+		c=job.wait_to_finish()
+	else:
+		c=recipe.call()
 	CaseSession.gen_log = last_gen_log
 	if c.is_empty():
 		_busy = false

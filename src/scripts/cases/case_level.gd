@@ -1480,6 +1480,12 @@ func _case_evidence() -> void:
 			node.data.variant=sheet.sequence(case_data,e.id)
 			node.data.support=_floor_surface(role) if case_data.get("pavilion","")!="prijem" else "tile"
 			node.data.site=int(case_data.get("map",0))
+		if e.id=="predmet" and case_data.has("layout_seed"):
+			for fact: Dictionary in e.facts:
+				if fact.t=="recovered_tag":
+					node.data=node.data.duplicate()
+					node.data.counterfoil=fact.tag
+					node.data.site=case_data.map
 		if role==case_data.get("find_place",""):
 			var marks:Dictionary=manifest.get("marks",{})
 			if marks.has(e.id):

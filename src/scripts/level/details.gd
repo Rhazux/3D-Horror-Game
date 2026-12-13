@@ -54,6 +54,7 @@ func run(room_ids: Array) -> void:
 			_wall_side(id, side, corridor)
 		if not rooms_override.is_empty() and DECOR.has(id):
 			_room_decor(id, r)
+		_notice(id,_sides(r))
 		_ceiling(id, r, corridor)
 	# These coordinates belong to the historical hospital. Other addresses place their own clutter.
 	if rooms_override.is_empty():
@@ -154,6 +155,56 @@ func _rot_for(side: Dictionary) -> float:
 
 
 ## Vloží model na zeď, pokud je místo volné. Model má záda v z = 0 a míří do +Z.
+const NOTICE_ROLES:=["V","R","S","O","L","A","T","X"]
+const WARD_NOTICES:={"lobby":"V","nurse":"S","exam":"O","or":"L","records":"A","storage":"T","r104":"X"}
+var _notice_mat:StandardMaterial3D
+
+func _notice(id:String,sides:Array)->void:
+	var hospital:=rooms_override.is_empty()
+	if hospital and not WARD_NOTICES.has(id):return
+	var address:=0 if hospital else int(level.case_data.map)
+	var role:String=WARD_NOTICES[id] if hospital else id
+	var index:=NOTICE_ROLES.find(role)
+	if index<0:return
+	var w:float=[.78,1.19,1.24,.94][address]
+	var h:=w*.5
+	var y:=1.725 if index%3 else 1.94
+	# Keep room plates, exits, windows, furniture and the player's working space clear.
+	# This pass has no consumption of the placement RNG.
+	for fraction in [.50,.33,.67,.21,.79,.42,.58]:
+		for t in 4:
+			var side:Dictionary=sides[(t+index+address)%4]
+			var along:float=float(side.len)*fraction
+			if along<w*.5+.37 or side.len-along<w*.5+.37:continue
+			if not _clear_of_openings(_openings_on(side),along,w*.5+.58):continue
+			var volume:=_wall_box(side,along,y,w+.12,h+.18,.165)
+			if not _free(volume):continue
+			var pos:Vector3=side.a+side.dir*along+side.n*.003
+			pos.y=y
+			var mount:=Geo.node(level,pos,_rot_for(side))
+			mount.name="ShiftPrint_"+role
+			var trim:=Mats.metal_green() if address in [0,2] else Mats.wood()
+			Geo.box(mount,Vector3(w+.065,h+.065,.034),Vector3(0,0,.017),trim)
+			Geo.box(mount,Vector3(w+.016,h+.016,.005),Vector3(0,0,.0365),Mats.dark_metal())
+			if not _notice_mat:
+				_notice_mat=StandardMaterial3D.new()
+				_notice_mat.albedo_texture=preload("res://assets/unit16/notice17.png")
+				_notice_mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+				_notice_mat.roughness=.84
+			var tri:=SurfaceTool.new()
+			tri.begin(Mesh.PRIMITIVE_TRIANGLES)
+			for k:Vector2 in [Vector2(0,0),Vector2(1,0),Vector2(0,1),Vector2(0,1),Vector2(1,0),Vector2(1,1)]:
+				tri.set_normal(Vector3.BACK)
+				tri.set_uv((Vector2(index%4,address*2+index/4)+k*.98+Vector2.ONE*.01)/Vector2(4,8))
+				tri.add_vertex(Vector3((k.x-.5)*w,(.5-k.y)*h,.0394))
+			Geo.mesh(mount,tri.commit(),_notice_mat,Vector3.ZERO)
+			for x in [-1,1]:
+				for z in [-1,1]:
+					Geo.cyl(mount,.006,.003,Vector3(x*(w*.5+.018),z*(h*.5+.018),.035),Mats.chrome(),Vector3(90,0,0),8)
+			_reserve(volume)
+			placed+=1
+			return
+
 func _try_wall(side: Dictionary, model: String, t: float, y: float, w: float, h: float, d: float, origin_y := 0.0, collide := false, overrides: Dictionary = {}) -> bool:
 	if t - w * 0.5 < 0.05 or t + w * 0.5 > float(side["len"]) - 0.05:
 		skipped += 1

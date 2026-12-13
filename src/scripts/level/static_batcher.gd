@@ -9,6 +9,7 @@ extends RefCounted
 ## svítidla (mění emisi), průhledné materiály a materiály s lokálním triplanárním
 ## mapováním (posunul by se vzor textury).
 
+const MoonCover = preload("res://scripts/level/hospital_roof_shadows.gd")
 const SKIP_TYPES := ["HingedDoor", "Pickup", "CeilingLight", "EmergencyGlow", "ExitDoor", "FuseBox", "GeneratorProp", "KeypadLock", "PhoneProp", "NurseBell", "NoteItem", "Ghost"]
 
 
@@ -74,19 +75,23 @@ static func _collect(n: Node, out: Array) -> void:
 
 
 ## chunk_of(world_pos) -> String: klíč oblasti (místnost), aby fungovalo zakrývání.
-static func merge(root: Node3D, chunk_of: Callable, roof_cover: Callable = Callable()) -> Dictionary:
+static func merge(root: Node3D, chunk_of: Callable, roof_cover: MoonCover = null) -> Dictionary:
 	# Bound the cache of material variants to a single merge. The committed
 	# surfaces retain the materials they need after the level is unloaded.
 	_world_copies.clear()
 	var inverse:=root.global_transform.affine_inverse()
 	var meshes := []
 	_collect(root, meshes)
-	if roof_cover.is_valid():
+	if roof_cover != null:
 		preload("res://scripts/level/hospital_furniture_occlusion.gd").build(root, meshes, inverse)
 	var groups := {}
 	var materials := {}
 	var shadow_rooms := {}
-	var depth_cells := preload("res://scripts/level/hospital_shadow_cells.gd").new() if roof_cover.is_valid() else null
+	var depth_cells := preload("res://scripts/level/hospital_shadow_cells.gd").new() if roof_cover != null else null
+	if depth_cells:
+		depth_cells.cover = roof_cover
+		for item: MeshInstance3D in meshes:
+			roof_cover.register_slab(item)
 	var cell_sources := 0
 	var primitive_costs := {}
 	var palette := preload("res://scripts/level/solid_batch_palette.gd").new()
@@ -124,7 +129,7 @@ static func merge(root: Node3D, chunk_of: Callable, roof_cover: Callable = Calla
 		if world.size.length_squared()<16.0: boxes.append(world)
 		var chunk: String = chunk_of.call(center)
 		var shadow := mi.cast_shadow
-		var under_roof := roof_cover.is_valid() and shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON and bool(roof_cover.call(world))
+		var under_roof := roof_cover != null and shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON and roof_cover.covered(world)
 		for s in surfaces:
 			var slot := palette.slot(mats[s]) if use_palette else -1
 			var batch_mat: Material = palette.material if slot >= 0 else mats[s]
@@ -256,6 +261,6 @@ static func merge(root: Node3D, chunk_of: Callable, roof_cover: Callable = Calla
 			parent=parent.get_parent()
 	_world_copies.clear()
 	print_verbose("Merged station mesh nodes released: ",removed)
-	return {"source": merged_nodes, "batches": created, "candidates": meshes.size(), "instanced":instanced, "planar":planar_count, "shadow_batches_saved":shadow_draws_saved, "solid_palette":palette.indices.size()}
+	return {"source": merged_nodes, "batches": created, "candidates": meshes.size(), "instanced":instanced, "planar":planar_count, "shadow_batches_saved":shadow_draws_saved, "solid_palette":palette.indices.size(), "moon_sheltered":roof_cover.panel_hits if roof_cover else 0}
 
 

@@ -21,3 +21,15 @@ Apply zero-contribution-local-lights.patch after the reflection-atlas patch and 
 This change applies to the custom Windows release template. An unmodified official Godot editor uses its own renderer when pressing F6 or F5.
 
 Template SHA-256 `9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53`. Ship the source patch alongside the Godot notices. [Measurements and matched captures](../../docs/atlas-0.14.4.8/README.md)
+
+## 0.15.4-dev High test template
+
+Apply the following patch from the same Godot 4.7.2 checkout after both renderer changes above. Use the same SCons arguments and ship the patch with the engine notices.
+
+```text
+git apply --ignore-whitespace /path/to/shadow-atlas-version.patch
+```
+
+If an allocated light cannot move to its preferred quadrant, mark its old slot with the light version on a requested redraw. This matches the usual path when a slot is reused. Further changes to the light or a caster can still invalidate the shadow map. Resolution, filtering and the update of moving lights remain unchanged. The stock editor does not include this patch.
+
+Template SHA-256 `129d04c2d6aac27092280f9ad738f293d2411f6b55bd8378b5a6940bfa843e98`. [High measurements, limits and captures](../../docs/atlas-0.15.4-high/README.md)

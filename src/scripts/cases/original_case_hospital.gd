@@ -108,7 +108,7 @@ func build_async(progress: Callable, _preview: bool = false) -> void:
 	if not ("--no-batch" in OS.get_cmdline_user_args()):
 		var roof := preload("res://scripts/level/hospital_roof_shadows.gd").new(ROOMS, H, moon)
 		moon.shadow_caster_mask &= ~roof.UNDER_ROOF_LAYER
-		batch_stats = StaticBatcher.merge(self, _batch_region, roof.covered)
+		batch_stats = StaticBatcher.merge(self, _batch_region, roof)
 
 func _batch_region(point: Vector3) -> String:
 	var room := _room_at(point.x, point.z)

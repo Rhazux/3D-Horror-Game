@@ -4,6 +4,8 @@
 
 ## Windows · 0.15.4-dev
 
+[Porovnání stínů na čtyřech mapách](docs/atlas-0.15.4-high/README.md) · [Testovací ZIP High](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/ed3fc64d5b0e3e4fbd857d8ee7d1bb54b086dbe2/Odlozene-spisy-0.15.4-High-Windows.zip) má podobný výkon. Pro běžnou hru doporučuji původní sestavení níže.
+
 [**Stáhnout hru pro Windows x64**](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/4ac137b02cfde318948a9ba20146ceddc20e412b/Odlozene-spisy-0.15.4-dev-Windows.zip) · [Galerie a případy](docs/atlas-0.15.4/README.md) · [Výkon](docs/atlas-0.15.4/vykon.md) · [Deník](wiki/vyvoj/stav-0-15-4.md)
 
 Rozbal celý ZIP a spusť `Odlozene-spisy.exe`. Ve služebně otevřeš tabule mezerníkem. V terénu použij **1** pro baterku, **F** pro světlo, **E** pro nález a **J** pro deník. Protokol odevzdáš u východu.

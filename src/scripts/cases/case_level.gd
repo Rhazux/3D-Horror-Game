@@ -1714,7 +1714,7 @@ func _case_batch() -> void:
 			var local: Vector3 = public_hall.to_local(p)
 			return "hall/%d" % floori(local.z/6.0)
 		var r := role_at(p)
-		return r if r != "" else "venku", roof.covered)
+		return r if r != "" else "venku", roof)
 	batch_stats["ms"] = Time.get_ticks_msec() - t0
 	build_log.append("Sloučení: %s" % str(batch_stats))
 

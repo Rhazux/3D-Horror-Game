@@ -7,6 +7,12 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 2026-12-13 · Kontrola stínů v High
+
+[[high-0-15-4|Stíny při otáčení]] · [Porovnání 24 jízd a galerie](../../docs/atlas-0.15.4-high/README.md)
+
+Oprava atlasu a vynechání zakrytých objektů ze stínů měsíce snížily množství vykreslené geometrie. V chodbě A přetrvávají propady pod 120 FPS. Testovací sestavení zůstává oddělené.
+
 ## 2026-12-13 · 0.15.4-dev
 
 [[stav-0-15-4|Výkon, světlo a čtyři vyšetřování]] · [Galerie](../../docs/atlas-0.15.4/README.md) · [Výsledky](../../docs/atlas-0.15.4/vykon.md)

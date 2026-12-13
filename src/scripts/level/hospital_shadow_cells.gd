@@ -4,6 +4,8 @@ extends RefCounted
 const LARGE_PIECE := 5.25
 var surfaces := {}
 var cells := {}
+const Cover = preload("res://scripts/level/hospital_roof_shadows.gd")
+var cover: Cover
 
 func _depth_surface(mesh: Mesh, surface: int) -> ArrayMesh:
 	var key := [mesh.get_rid(), surface]
@@ -28,8 +30,12 @@ func _depth_surface(mesh: Mesh, surface: int) -> ArrayMesh:
 func add(parts: Array, room: String, covered: bool, inverse: Transform3D) -> void:
 	for part: Array in parts:
 		var node: MeshInstance3D = part[0]
-		var bounds := (inverse * node.global_transform) * node.get_aabb()
-		var key := [room, covered, bounds.get_longest_axis_size() > LARGE_PIECE]
+		var xf := node.global_transform
+		var local_bounds := node.get_aabb()
+		var bounds := (inverse * xf) * local_bounds
+		# Alter only the depth partition. Visible triangles and their order stay unchanged.
+		var sheltered := covered or (cover != null and cover.behind_slab(xf * local_bounds))
+		var key := [room, sheltered, bounds.get_longest_axis_size() > LARGE_PIECE]
 		if not cells.has(key):
 			cells[key] = []
 		cells[key].append(part)

@@ -7,6 +7,18 @@ aliases: [Návod, Jak hrát]
 
 # První výjezd bez vyzrazení řešení
 
+## Večer na služebně · 0.17-dev
+
+1. **Space** tě postaví před tabule. Na korku zvol adresu a vedle nastav obtížnost a výbavu. Pro první hru zvol **Beginner**. Po příjezdu převezmi spis pomocí **E**.
+2. **M** otevře plán. Podívej se, ve které místnosti byl nález, kudy k ní dojít a kde hledat klíč k zamčeným dveřím. Druhé M se vrací zpět. Uvnitř hledej žlutá čísla. Prozkoumej předmět nebo papír vedle čísla. Přívěsek klíče a dokument pod ním mají vlastní místa pro zaměření.
+3. **J → Evidence** vrátí nalezené doklady. Podívej se i na druhou stranu. U dvou podobných lístků porovnej celé označení a čas. Jméno na výdejce dokládá převzetí. O tom, co se stalo později, může mluvit jiný doklad.
+4. V **Laboratory** připrav vzorek. Chybí-li karty, ohledání přidá referenci oběti a docházka odkryje další jména. Po nalezení nových karet se ke stopě vrať. Částečná shoda ponechává více možností. Neshoda vyloučí člověka jako původce této stopy. Sama neříká, kdo spáchal čin.
+5. U časového alibi zkontroluj, zda pokrývá celý rozhodný interval. Jméno na rozpisu může patřit i člověku ve službě mimo budovu. Vedle rozpisu hledej doklad o skutečné přítomnosti.
+6. **Backspace** tě z laboratoře nebo protokolu vrátí do knihy. Ve **Final Report** vyber vlastní odpovědi a přilož zdroje, které vylučují i jiné možnosti. **J** přístroj schová. Hotový spis odevzdej u východu. Uložení na služebně nechá případ rozehraný. Při odevzdání se uzavře, takže přílohy si zkontroluj předem.
+7. V archivu rozlišuj správnost závěru a jeho doložení. Hledej konkrétní záznam, který by vyloučil druhé možné vysvětlení.
+
+Klávesy odpovídají výchozímu nastavení. Na vlastním profilu platí přemapované klávesy.
+
 ## 0.16.2-dev · Jak pracovat s označenou stopou
 
 Stiskni **Tab** a prohlédni si šest nástrojů. Tlačítko u názvu nástroje říká, jak ho použít. Svítilna zůstává na **1**, zapíná se přes **F**. Krevní stopy se odebírají tamponem **2**, otisky štětcem **3**. Fotoaparát má slot **4** a spoušť na levém tlačítku myši. Na šňůru použij pinzetu **5**, na vlákna pásku **6**. U odběru počkej na výzvu **E**.

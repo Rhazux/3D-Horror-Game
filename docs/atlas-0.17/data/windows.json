@@ -1,9 +1,9 @@
 {
   "build": "0.17-dev",
-  "url": "https://codeload.github.com/Rhazux/3D-Horror-Game/zip/50e1602de7240ffa6fdc865c2ff8a01d257c0838",
-  "rev": "50e1602de7240ffa6fdc865c2ff8a01d257c0838",
-  "sha256": "db253d39d2afe827c8cd16aab4a316993897de6403cb612b1172b50a84e0b33c",
-  "size": 111022081,
+  "url": "https://codeload.github.com/Rhazux/3D-Horror-Game/zip/7d06a0189f81371424923963f4aa0367404debf9",
+  "rev": "7d06a0189f81371424923963f4aa0367404debf9",
+  "sha256": "5e3d5954f1c0d9f9dba86a33511e696e44a0772c11280957d99c99872bc0a8f7",
+  "size": 111022609,
   "files": {
     "LICENSE.txt": "1020cd8c706eeb3d332517efa8a25c0f698e51f0d6f7d8adcb47b4e71fc036d5",
     "Licence/Anton-OFL.txt": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4",
@@ -19,7 +19,7 @@
     "Licence/reflection-atlas.patch": "60a2794576a0c70ff0f2de0c107daf2dd4858213198e55b8262ca9d2980eb5f6",
     "Licence/zero-contribution-local-lights.patch": "d8c12a4c632a535c93eb04da5bdb97217c1d9c76e2c6453ff835bce84bfc8a09",
     "Odlozene-spisy.exe": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
-    "Odlozene-spisy.pck": "54440de8e2294fc8cc81273cdb1d762afe59632f2a86835d7f4cdcd69066fe7a",
+    "Odlozene-spisy.pck": "9047fbe3d57442a23c8fab0db1436dee5f2f318d117dadc780b45341963a4d8b",
     "START_HERE.txt": "246f233c52a395509acc38ec3d2a776345f62ac1a6782414368895a6498b5e3e",
     "THIRD_PARTY.txt": "18f562c58eb1df83963bad83b4fc33345aaf03bea407c9e799fd13a9f446d5b3"
   }

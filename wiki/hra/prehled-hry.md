@@ -7,6 +7,8 @@ aliases: [O hře]
 
 # Přehled hry
 
+V [[stav-0-17|0.17-dev]] je první adresou původní nemocnice sv. Anny. Vedle ní slouží kino, poštovní třídírna a kaple. Nové případy používají kódy N??4. Číslo směny ani shoda otisku samy nezaručují doložené obvinění. [[navod-pro-hrace|První výjezd bez řešení]]
+
 **Odložené spisy** jsou český detektivní horor z pohledu první osoby pro Windows (Godot 4.7). Hráč je vyšetřovatel oddělení znovuotevřených spisů. Převezme starý nevyřešený případ, vstoupí do opuštěné nemocnice sv. Anny a z fyzických stop, záznamů a výslechů určí:
 
 | Otázka | Příklad odpovědi |

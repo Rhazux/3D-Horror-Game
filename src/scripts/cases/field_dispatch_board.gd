@@ -33,7 +33,7 @@ const ROWS := ["People involved", "Time of attack", "Scene of attack", "Investig
 ## Public rules of the version 3 generator (nc_gen_v3.gd DIFFS). No case is read here.
 const DIFF_TEXT := [
 	{"line": "Time and place on record.", "para": "The time and place of the attack are established. Follow clear leads and make straightforward comparisons.",
-		"rows": ["6 of the 20 profiles", "On record", "Where the body was found", "Find the three characteristics; check simple alibis", "First lead in the file, hints, Field Guide", "The issued field kit"],
+		"rows": ["6 of the 20 profiles", "On record", "Where the body was found", "Check the dates on clues and compare simple alibis", "First lead in the file, hints, Field Guide", "The issued field kit"],
 		"note": "The other 14 profiles signed out before the building closed. In People they stay greyed out as Not involved."},
 	{"line": "Time on record; more sources.", "para": "The time and place are established. Connect records, objects and independent sources to reconstruct who did what.",
 		"rows": ["8 of the 20 profiles", "On record", "Where the body was found", "More alibis to cross-check; some files compare an original with a copy", "First lead in the file, hints, Field Guide", "The issued field kit"],
@@ -41,9 +41,9 @@ const DIFF_TEXT := [
 	{"line": "Work out when and where.", "para": "Only the discovery is on record. Establish when the attack happened and whether it happened where the body was found.",
 		"rows": ["12 of the 20 profiles", "Reconstruct it; only the discovery is on record", "May differ from where the body was found", "Order events from timed records, then match the characteristics", "First lead in the file, hints, Field Guide", "The issued field kit"],
 		"note": "The other 8 profiles were not inside. In People they stay greyed out as Not involved."},
-	{"line": "All twenty inside.", "para": "All twenty people were inside. Reconcile records and alibis, sometimes for whole groups at once, and support each conclusion with the records that prove it.",
+	{"line": "All twenty in scope.", "para": "Check all twenty names on the register. Reconcile records and alibis, sometimes for whole groups at once, and support each conclusion with the records that prove it.",
 		"rows": ["All 20 profiles", "Reconstruct it; only the discovery is on record", "May differ from where the body was found", "Groups may share one alibi; reconcile every record", "First lead in the file, hints, Field Guide", "The issued field kit"],
-		"note": "Nobody is excluded in advance: every profile was inside the building."},
+		"note": "Check timed records for every profile, including anyone on outside duty."},
 ]
 
 func rect(parent:Control, at:Rect2, color:Color) -> ColorRect:

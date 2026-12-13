@@ -1,4 +1,26 @@
-# Odložené spisy / Shelved Files · 0.16-dev
+# Odložené spisy / Shelved Files · 0.17-dev
+
+## Windows playtest · 2026-12-13
+
+**Hold for review.** [Windows build](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/7d06a0189f81371424923963f4aa0367404debf9) · [Manifest](docs/atlas-0.17/data/windows.json) · [First launch](docs/atlas-0.17/data/startH.txt) · [Display recovery](docs/atlas-0.17/data/recoveryH.txt). This is a development branch. No Steam submission, store page or paid asset purchase.
+
+| Configuration | Evidence | Status |
+| --- | --- | --- |
+| Windows x64, RTX 4060 Laptop, Vulkan 1.4, Godot 4.7.2 custom Forward+ | Normal and recovery starts, recorded routes at native 1920 × 1080 High | Tested on one laptop. [Frame data](docs/atlas-0.17/vykon.md) |
+| Same device, Low, Medium, High, Ultra, Custom | Selection and values, including recovery | Functional settings checks. No certification of performance for each preset |
+| Older discrete GPU, e.g. GTX 1060 or RX 580 | Lower settings and 1280 × 720 are candidates for the next run | Untested. No guaranteed minimum |
+| Integrated graphics, limited VRAM, older CPUs | Check import and shader cache, peak resident memory, thermal stability, input latency and sustained lows | Untested |
+| Mobile and Compatibility renderers, Windows ARM, Linux, Steam Deck | Alternate renderers change lighting capabilities. Separate quality and gameplay validation needed | No supported build claimed |
+
+### Content and shipping checks
+
+- [Asset register](docs/atlas-0.17/data/provenance.csv) records runtime file sizes, source groups and SHA-256. Entries assigned to a project group are provisional. A file hash proves identity, not ownership.
+- Original Blender work and printed inserts are under assets-raw/blender/unit16. Check retained source rights for every inherited mesh. Reconcile the hand source against MakeHuman and Mindfront attribution before shipping.
+- 27 Poly Haven texture files matched the credited CC0 sources. [Audio list](tools/SOUND-SOURCES.md) covers generated audio and recordings. Confirm original URLs, author records, transformations and permissions for any inherited samples. The music uses the project generator.
+- The package retains licence notices for Godot and dependencies and the bundled fonts. Check the OFL families, GUST licence for TeX Gyre Cursor and font exception for Liberation Sans Narrow before final distribution.
+- Procedural portraits and paper graphics are distinct from the generated fictional directory sheet. Review the latter for content disclosure. Investigate the 13 CHECK entries, including the field kit, terminal frame, grips, cork and mail-slot images. External inspiration does not establish reuse rights.
+- The Windows payload has 17 files, including its notices. The downloaded files were compared to the staging directory and booted in an isolated profile. No player saves, QA overrides, private profiles or development tools ship in this package.
+- Still required before a public beta are independent [human sessions](docs/atlas-0.17/playtest.md), an accessibility pass with physical displays, older hardware data, a multi-hour run with archive growth, rights review and a release decision. Agent observations are separate from human outcomes.
 
 ## 0.16.2-dev · Windows evaluation · 2026-12-13
 

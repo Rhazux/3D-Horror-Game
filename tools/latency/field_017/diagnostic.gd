@@ -137,7 +137,7 @@ func run() -> void:
 				await shot(name_,at,towards)
 				print("OCC ",name_," ",vp.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_OBJECTS_IN_FRAME)," ",vp.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_DRAW_CALLS_IN_FRAME)," ",vp.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_PRIMITIVES_IN_FRAME)," default ",mode)
 			vp.use_occlusion_culling=mode
-			if stage in ["open","shut"]:
+			if stage in ["open","shut"] and "depth" in OS.get_cmdline_user_args():
 				vp.debug_draw=Viewport.DEBUG_DRAW_OCCLUDERS
 				await shot("depth-"+str(m)+"-"+stage+"-z",at,towards)
 				vp.debug_draw=Viewport.DEBUG_DRAW_DISABLED

@@ -393,10 +393,18 @@ static func build_case(map: int, diff: int, seed_v: int, attempt: int, edition: 
 		"A missing entry does not show that nobody was there. Later movements cannot be traced from this book.", "visitors", [], {"incomplete": true})
 	var names_all: Array = ids.map(func(x: String) -> String: return pmap[x]["name"])
 	var porter: Array = staff[0]
-	_ev(ctx, "soupis", "doc", "", "soupis", "Attendance list",
-		"%s recorded everyone inside when the %s was closed for the night (%d people): %s." % [cap(porter[2]), M["name"], names_all.size(), ", ".join(names_all)],
-		"“Nobody came in or went out after %s. I could see the only door the whole time.” Signed: %s." % [ck(W[0] - 1800), porter[0]], "attendance",
-		[{"t": "circle", "persons": ids.duplicate()}])
+	# A duty register includes off-site assignments. Preserve the wording of archived V3 codes.
+	ctx["duty_register"] = revised
+	if revised:
+		_ev(ctx, "soupis", "doc", "", "soupis", "Attendance list",
+			"Evening attendance · %d names still on the duty register, including outside duties. %s." % [names_all.size(), ", ".join(names_all)],
+			"I checked this list after the early sign-outs. For movements during the shift, check the timed records. Signed: %s." % porter[0], "attendance",
+			[{"t": "circle", "persons": ids.duplicate()}])
+	else:
+		_ev(ctx, "soupis", "doc", "", "soupis", "Attendance list",
+			"%s recorded everyone inside when the %s was closed for the night (%d people): %s." % [cap(porter[2]), M["name"], names_all.size(), ", ".join(names_all)],
+			"“Nobody came in or went out after %s. I could see the only door the whole time.” Signed: %s." % [ck(W[0] - 1800), porter[0]], "attendance",
+			[{"t": "circle", "persons": ids.duplicate()}])
 	if not inactive.is_empty():
 		var out_names: Array = inactive.map(func(x: String) -> String: return person(x)["name"])
 		_ev(ctx, "absent", "doc", "", "absent", "Contractors’ sign-out sheet",
@@ -910,7 +918,10 @@ static func _finish(ctx: Dictionary, culprit: String, alt: String, W: Array, ite
 		known_lines.append("The attack happened where the body was found: the %s." % rn[c["truth"]["place"]])
 	else:
 		known_lines.append("The body was found in the %s. Whether the attack happened there is not established." % rn[c["find_place"]])
-	known_lines.append("The building was locked for the night with %d people inside (attendance list at the %s)." % [(c["persons"] as Array).size(), rn["R"]])
+	if ctx.get("duty_register", false):
+		known_lines.append("The evening register lists %d people for enquiry. Find the attendance list at the %s." % [(c["persons"] as Array).size(), rn["R"]])
+	else:
+		known_lines.append("The building was locked for the night with %d people inside (attendance list at the %s)." % [(c["persons"] as Array).size(), rn["R"]])
 	c["title"] = "%s · %s" % [prem["title"], v["name"]]
 	c["reason_id"] = prem["id"]
 	c["original_id"] = prem["id"]
@@ -920,7 +931,10 @@ static func _finish(ctx: Dictionary, culprit: String, alt: String, W: Array, ite
 	c["known"] = " ".join(known_lines)
 	c["reason"] = reason
 	c["motive"] = motive
-	c["open"] = "Who among the %d people inside the %s was with %s at the decisive moment?" % [(c["persons"] as Array).size(), M["name"], v["first"]]
+	if ctx.get("duty_register", false):
+		c["open"] = "Who on the evening register was with %s at the decisive moment?" % v["first"]
+	else:
+		c["open"] = "Who among the %d people inside the %s was with %s at the decisive moment?" % [(c["persons"] as Array).size(), M["name"], v["first"]]
 	c["first_task"] = "Start where the body was found, in the %s, and with the attendance list at the %s." % [rn[c["find_place"]], rn["R"]]
 	var moved := " Then %s moved the body to the %s." % [he(cp["gender"]), rn[c["find_place"]]] if c["find_place"] != c["truth"]["place"] else ""
 	c["story"] = "%s met %s in the %s at %s and struck %s with %s.%s" % [cp["name"], v["name"], rn[c["truth"]["place"]], ck(int(c["attack"])), him(v["gender"]), item[1], moved]

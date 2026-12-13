@@ -406,29 +406,29 @@ src/assets/ui/field_kit/sample.png,7001,4368b9382869358442b439b09cf3ecfa65c3d81d
 src/assets/ui/field_kit/torch.png,14532,9d4cefa59282f45c8ce1c3eb07aa79a120264e1e7fab677099ed3f3ce92b46c6,CHECK · earlier graphic or photo
 src/assets/ui/field_kit/tray_stock.png,29082,ca933537eda48b886d75abe7255516b0f65c16b38faa6d03e544171794579658,CHECK · earlier graphic or photo
 src/assets/ui/field_kit/tweezers.png,10123,e6cd9b4a278cdd7da22c0c2721da969a618e4b5b215660aa6ab6dcd36bb7a6c1,CHECK · earlier graphic or photo
-src/assets/ui/folder_manila.png,933052,ee26edcfac380e5ee66e582e3e2c3623e0d6199e5e64f06f265f82907a77ea6a,CHECK · earlier graphic or photo
-src/assets/ui/icon_case.png,482,c4acec6a39163fe40523f8aab4a2431757fd2f2da4222d96f3922d0c9989f472,CHECK · earlier graphic or photo
-src/assets/ui/icon_clock.png,1274,b990f3bf327618f7210f335219bbfb02c05a25c039ccabeb857052623b333989,CHECK · earlier graphic or photo
-src/assets/ui/icon_doc.png,602,4b4dd9dfcddbec8dd25ffa9fa24b71b6d62c6a57c72a816c319bd19863ee43ae,CHECK · earlier graphic or photo
-src/assets/ui/icon_lab.png,768,8de6f4a2000fa7d40ad681bca0c3ba7cb6989e1fd0cdbfca84feb271eee6a76e,CHECK · earlier graphic or photo
-src/assets/ui/icon_link.png,691,50359876aa496fec7a87f01de3a3ff0a1eb43785fda69e73d21e4334d98b6bf2,CHECK · earlier graphic or photo
-src/assets/ui/icon_overlay.png,560,02b948b9854474971c9bc233084d04681428bedc1495b67a0d5218e18bf787d4,CHECK · earlier graphic or photo
-src/assets/ui/icon_person.png,1027,cfcfbfd9ec657a7d66bc77588951b39f2ee6af02b773598cf2005f19eb7a1928,CHECK · earlier graphic or photo
-src/assets/ui/icon_phone.png,887,5b30b62b49dfaeffdcada8a81f6352bd60c27255cafdb0ee3ded8c10970d5ab3,CHECK · earlier graphic or photo
-src/assets/ui/icon_photo.png,656,e16ddddb58a13a8e01c173661d62847a33a9d10969213eb1062533fe1c45df39,CHECK · earlier graphic or photo
-src/assets/ui/icon_sample.png,646,33cd37800ced52cb7de89f447bd4216205cdabb11650611cbe1e9fa330ba492a,CHECK · earlier graphic or photo
-src/assets/ui/icon_seat.png,960,6df2035247555994a573ba72dd2922b36fdc1f494c272a5567345ec16657c51d,CHECK · earlier graphic or photo
-src/assets/ui/icon_tape.png,918,5fb4033fcd2c5428b4587ce29bb7b45ee66ecd6fe9d1aeabe0a6e5d94dbb70de,CHECK · earlier graphic or photo
-src/assets/ui/icon_verdict.png,1030,17eb75ca20f9ef10d7024d208e36b0d87e01206251d5172ebe192ed13bb83ec6,CHECK · earlier graphic or photo
-src/assets/ui/leather.png,1684636,a814501d4be014bd1b2fd7cadc477006528c3fb2272059b4451c72cd3da10415,CHECK · earlier graphic or photo
+src/assets/ui/folder_manila.png,933052,ee26edcfac380e5ee66e582e3e2c3623e0d6199e5e64f06f265f82907a77ea6a,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/icon_case.png,482,c4acec6a39163fe40523f8aab4a2431757fd2f2da4222d96f3922d0c9989f472,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/icon_clock.png,1274,b990f3bf327618f7210f335219bbfb02c05a25c039ccabeb857052623b333989,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/icon_doc.png,602,4b4dd9dfcddbec8dd25ffa9fa24b71b6d62c6a57c72a816c319bd19863ee43ae,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/icon_lab.png,768,8de6f4a2000fa7d40ad681bca0c3ba7cb6989e1fd0cdbfca84feb271eee6a76e,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/icon_link.png,691,50359876aa496fec7a87f01de3a3ff0a1eb43785fda69e73d21e4334d98b6bf2,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/icon_overlay.png,560,02b948b9854474971c9bc233084d04681428bedc1495b67a0d5218e18bf787d4,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/icon_person.png,1027,cfcfbfd9ec657a7d66bc77588951b39f2ee6af02b773598cf2005f19eb7a1928,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/icon_phone.png,887,5b30b62b49dfaeffdcada8a81f6352bd60c27255cafdb0ee3ded8c10970d5ab3,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/icon_photo.png,656,e16ddddb58a13a8e01c173661d62847a33a9d10969213eb1062533fe1c45df39,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/icon_sample.png,646,33cd37800ced52cb7de89f447bd4216205cdabb11650611cbe1e9fa330ba492a,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/icon_seat.png,960,6df2035247555994a573ba72dd2922b36fdc1f494c272a5567345ec16657c51d,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/icon_tape.png,918,5fb4033fcd2c5428b4587ce29bb7b45ee66ecd6fe9d1aeabe0a6e5d94dbb70de,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/icon_verdict.png,1030,17eb75ca20f9ef10d7024d208e36b0d87e01206251d5172ebe192ed13bb83ec6,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/leather.png,1684636,a814501d4be014bd1b2fd7cadc477006528c3fb2272059b4451c72cd3da10415,Procedural · assets-raw/graphics/generate_ui.py
 src/assets/ui/office_cork.jpg,161161,013d1d2d04520f9222449f8f05f322d70045e42a1f8f24507ee258eeae0bc143,CHECK · earlier graphic or photo
-src/assets/ui/page_plain.png,944480,590f078728fc2adcfc5ac787a93338dfb9d11244b2a1d25ba7f51e155a860b90,CHECK · earlier graphic or photo
-src/assets/ui/page_ruled.png,951701,6c28db8d898f5d765b4efe68a983816889c6c93e1a98baf0db4cd930f12d4eec,CHECK · earlier graphic or photo
+src/assets/ui/page_plain.png,944480,590f078728fc2adcfc5ac787a93338dfb9d11244b2a1d25ba7f51e155a860b90,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/page_ruled.png,951701,6c28db8d898f5d765b4efe68a983816889c6c93e1a98baf0db4cd930f12d4eec,Procedural · assets-raw/graphics/generate_ui.py
 src/assets/ui/pavilon_hudba.jpg,136260,d479f952ddf70b7a891b335de77c0b098fb2a3e3836039f3ea458b3702adee79,Windows capture · 0.17-dev
 src/assets/ui/pavilon_prijem.jpg,253593,a080eb8fc88e975cd4348f8d4d3a1e64de3cf99135e09d8d0e1e799dc6550415,Windows capture · 0.17-dev
 src/assets/ui/pavilon_provoz.jpg,80596,08cbaad831954924688612a4b8eab0e359832c33a0227b640ef245cbb4181bf4,Windows capture · 0.17-dev
 src/assets/ui/pavilon_zasobovani.jpg,140066,c457a7da8721132737feb117f648a55c3a427cddb0d9178aae9567131297fe86,Windows capture · 0.17-dev
-src/assets/ui/polaroid.png,82450,31768ea1cf06bbb575754fb0538261f08b0ebfe6f345d66df8633555aa161790,CHECK · earlier graphic or photo
+src/assets/ui/polaroid.png,82450,31768ea1cf06bbb575754fb0538261f08b0ebfe6f345d66df8633555aa161790,Procedural · assets-raw/graphics/generate_ui.py
 src/assets/ui/portraits/f_0.png,158927,115571fc738759f9401318f8709233bb6302f23e2ed23e5bc142763b04e60033,Procedural · assets-raw/graphics/generate_ui.py
 src/assets/ui/portraits/f_1.png,159044,5ffa95f88256a23b9773035d3bb4b8cc621b6c53fd3925002eb9a4dc83915dfd,Procedural · assets-raw/graphics/generate_ui.py
 src/assets/ui/portraits/f_2.png,159075,fae96e8c5367ad2d5345d82bc2ede41b6e6dcb65f239c216f9dcf522b0551df4,Procedural · assets-raw/graphics/generate_ui.py
@@ -445,15 +445,15 @@ src/assets/ui/portraits/m_4.png,159081,872f57a40a90383adb0ae7b75f30b6f99e4f3fec6
 src/assets/ui/portraits/m_5.png,158842,a847a5f1ca2088d727ad44380b2c7c63d6d589d9593196c6f5e45ea7c7525189,Procedural · assets-raw/graphics/generate_ui.py
 src/assets/ui/portraits/m_6.png,159020,63c0e8b29df2421b32f5d354235f25142393a9b3f80aef309f63ec5ea1a4ba8a,Procedural · assets-raw/graphics/generate_ui.py
 src/assets/ui/portraits/m_7.png,159114,cd893ce0a25602c6caf3e5f1c482d06a359976fe8fff70152f5377c2c3db10a5,Procedural · assets-raw/graphics/generate_ui.py
-src/assets/ui/sheet_back.png,730736,756cd8f8802dfc30897270a5038e36ab5e91040ccc33f32938f2c42477385f99,CHECK · earlier graphic or photo
-src/assets/ui/sheet_typed.png,723184,98a9753035de9c9c532e1d02af07f686f04a8eb8f1348dae1c3d5b9e9bcb1673,CHECK · earlier graphic or photo
+src/assets/ui/sheet_back.png,730736,756cd8f8802dfc30897270a5038e36ab5e91040ccc33f32938f2c42477385f99,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/sheet_typed.png,723184,98a9753035de9c9c532e1d02af07f686f04a8eb8f1348dae1c3d5b9e9bcb1673,Procedural · assets-raw/graphics/generate_ui.py
 src/assets/ui/sorting_pigeonholes.jpg,223477,4e3a6a1400b79f8039d86d371a12e930b8c9dd22322eb8c66a0029022a705a83,CHECK · earlier graphic or photo
-src/assets/ui/stamp_duverne.png,61071,6298c4159d987226ab04cc6acafc89da21d843a99cf328cd76bbc79f829d496f,CHECK · earlier graphic or photo
-src/assets/ui/stamp_nove.png,23689,937b3593ec54594991ac2c01b6041c0edf3a2ca9ed8addb29cfe317cdb76c7e9,CHECK · earlier graphic or photo
-src/assets/ui/stamp_podezrely.png,54071,156e1f400be9d430dd96564a346e0da9b727f6af349fd1f6a7028c0d9c553335,CHECK · earlier graphic or photo
-src/assets/ui/stamp_uzavreno.png,55466,1bf646105da472cc1a33f75bdb0ea109a5936fb71cfae333b2e7e673e9d239fa,CHECK · earlier graphic or photo
-src/assets/ui/stamp_vyloucen.png,64344,4cb9414cf2bad427457263ee5dcbb823488ea17c514d1a0770e0d571099323eb,CHECK · earlier graphic or photo
-src/assets/ui/tape.png,7842,5561d59c20c89645ac21f5cb76d6762c8440e28efe910e20683b1dbeeb20cd5a,CHECK · earlier graphic or photo
+src/assets/ui/stamp_duverne.png,61071,6298c4159d987226ab04cc6acafc89da21d843a99cf328cd76bbc79f829d496f,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/stamp_nove.png,23689,937b3593ec54594991ac2c01b6041c0edf3a2ca9ed8addb29cfe317cdb76c7e9,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/stamp_podezrely.png,54071,156e1f400be9d430dd96564a346e0da9b727f6af349fd1f6a7028c0d9c553335,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/stamp_uzavreno.png,55466,1bf646105da472cc1a33f75bdb0ea109a5936fb71cfae333b2e7e673e9d239fa,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/stamp_vyloucen.png,64344,4cb9414cf2bad427457263ee5dcbb823488ea17c514d1a0770e0d571099323eb,Procedural · assets-raw/graphics/generate_ui.py
+src/assets/ui/tape.png,7842,5561d59c20c89645ac21f5cb76d6762c8440e28efe910e20683b1dbeeb20cd5a,Procedural · assets-raw/graphics/generate_ui.py
 src/assets/ui/vystava_1.png,53026,2918474bd8535d1c14cf53d2a4df76ea492b246aa5115a270fdb6bc2d2b94879,Project · generate_landmarks.py
 src/assets/ui/vystava_2.png,53078,24aee479b0eed6f2da6c26d789b01d17eee0df0d6f9a47a3bfa37342ca142fe7,Project · generate_landmarks.py
 src/assets/ui/vystava_3.png,52403,9206b633be3150a4c2538e6218ccf876c1d1808670554df05dbb3277006433da,Project · generate_landmarks.py

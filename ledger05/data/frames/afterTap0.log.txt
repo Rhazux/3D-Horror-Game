@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+DISPLAY (1920, 1080) large false
+RESP Field tools -> Laboratory press_ms 8.45 release_ms 8.268
+RESP Laboratory -> SAMPLES press_ms 15.956 release_ms 15.682
+RESP 02   -> Fingerprint press_ms 16.558 release_ms 16.397
+RESP Compare -> No match press_ms 17.002 release_ms 16.8
+RESP Review -> Alice Carter press_ms 15.435 release_ms 15.235
+RESP Cite pair -> Cited press_ms 13.955 release_ms 13.846
+RESP Open Both Records -> Evidence press_ms 25.239 release_ms 25.097
+RESP Field tools -> Laboratory press_ms 6.793 release_ms 6.63
+RESP Laboratory -> SAMPLES press_ms 14.402 release_ms 14.248
+RESP Final Report -> Answers press_ms 10.894 release_ms 10.757
+RESP 02    Evidence -> CHOOSE A CLAIM press_ms 16.182 release_ms 16.056
+CLICK PASS (1920, 1080) records 3

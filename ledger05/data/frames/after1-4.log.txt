@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+READY 4920
+BEGIN_UNIX 1797283103.065
+END_UNIX 1797283115.067
+BENCH office 3620 (1920.0, 1080.0)

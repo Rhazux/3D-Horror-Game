@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 428" width="1200" height="428" role="img" aria-labelledby="tit desc">
+<title id="tit">Od chodby A k sesterně</title><desc id="desc">Medián nejdelšího snímku podle kroku trasy, vždy tři průchody. Nižší hodnota je lepší.</desc>
+<rect width="1200" height="428" rx="8" fill="#101e20"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#f3e8d2">
+<text x="35" y="37" font-size="21" font-weight="600">Čas nejdelšího snímku v úseku 0,1 s</text>
+<text x="35" y="65" font-size="16" fill="#acbfbb">Medián tří průchodů  ·  méně je lépe</text>
+<path d="M804 35h42" stroke="#e9b46b" stroke-width="2.6" stroke-dasharray="6 4"/>
+<text x="856" y="41" font-size="17">Ledger 04</text><path d="M986 35h42" stroke="#75e8cc" stroke-width="3"/>
+<text x="1039" y="41" font-size="17">Ledger 05</text>
+<rect x="76.0" y="91" width="592.0" height="237" fill="#172829"/><text x="86.0" y="112" font-size="14" letter-spacing="2">CHODBA A</text>
+<rect x="668.0" y="91" width="470.0" height="237" fill="#203033"/><text x="678.0" y="112" font-size="14" letter-spacing="2">SESTERNA</text>
+<path d="M76 328.00H1138" stroke="#587272" stroke-dasharray="5 6" opacity=".75"/><text x="65" y="333.00" text-anchor="end" font-size="15" fill="#c6d6d3">6</text>
+<path d="M76 273.25H1138" stroke="#f7ecd5" stroke-dasharray="5 6" opacity=".75"/><text x="65" y="278.25" text-anchor="end" font-size="15" fill="#c6d6d3">8,33</text>
+<path d="M76 234.00H1138" stroke="#587272" stroke-dasharray="5 6" opacity=".75"/><text x="65" y="239.00" text-anchor="end" font-size="15" fill="#c6d6d3">10</text>
+<path d="M76 187.00H1138" stroke="#587272" stroke-dasharray="5 6" opacity=".75"/><text x="65" y="192.00" text-anchor="end" font-size="15" fill="#c6d6d3">12</text>
+<path d="M76 140.00H1138" stroke="#587272" stroke-dasharray="5 6" opacity=".75"/><text x="65" y="145.00" text-anchor="end" font-size="15" fill="#c6d6d3">14</text>
+<text x="64" y="113" font-size="15" fill="#c6d6d3" text-anchor="end">ms</text>
+<text x="76.0" y="355" text-anchor="middle" font-size="15" fill="#c6d6d3">2407</text>
+<text x="200.9" y="355" text-anchor="middle" font-size="15" fill="#c6d6d3">2491</text>
+<text x="363.1" y="355" text-anchor="middle" font-size="15" fill="#c6d6d3">2600</text>
+<text x="504.4" y="355" text-anchor="middle" font-size="15" fill="#c6d6d3">2695</text>
+<text x="668.0" y="355" text-anchor="middle" font-size="15" fill="#c6d6d3">2805</text>
+<text x="827.1" y="355" text-anchor="middle" font-size="15" fill="#c6d6d3">2912</text>
+<text x="958.0" y="355" text-anchor="middle" font-size="15" fill="#c6d6d3">3000</text>
+<text x="1114.2" y="355" text-anchor="middle" font-size="15" fill="#c6d6d3">3105</text>
+<polyline points="80.5,209.6 89.4,254.3 98.3,259.2 107.2,256.1 116.2,225.7 125.1,223.8 134.0,224.3 142.9,202.7 151.9,218.1 160.8,244.4 169.7,256.7 178.6,252.3 187.6,249.7 196.5,215.6 205.4,214.5 214.3,217.9 223.3,220.5 232.2,176.2 241.1,223.0 250.0,183.7 258.9,211.3 267.9,209.5 276.8,247.6 285.7,215.4 294.6,243.6 303.6,237.7 312.5,245.4 321.4,192.4 330.3,230.8 339.3,195.4 348.2,234.4 357.1,231.7 366.0,172.9 375.0,206.6 383.9,255.7 392.8,223.6 401.7,255.4 410.7,255.8 419.6,252.0 428.5,253.5 437.4,246.4 446.4,249.7 455.3,254.7 464.2,248.4 473.1,253.8 482.1,246.3 491.0,252.0 499.9,249.7 508.8,249.1 517.8,249.5 526.7,253.3 535.6,251.3 544.5,248.3 553.5,249.9 562.4,212.6 571.3,211.4 580.2,210.8 589.2,188.6 598.1,235.3 607.0,198.2 615.9,235.0 624.8,236.6 633.8,240.4 642.7,212.4 651.6,233.7 660.5,230.1 669.5,231.0 678.4,239.1 687.3,240.3 696.2,242.6 705.2,245.2 714.1,195.9 723.0,220.2 731.9,245.5 740.9,246.4 749.8,244.7 758.7,221.4 767.6,242.6 776.6,244.2 785.5,252.0 794.4,255.4 803.3,251.2 812.3,254.5 821.2,256.0 830.1,198.3 839.0,204.8 848.0,246.9 856.9,203.9 865.8,207.2 874.7,246.3 883.7,253.8 892.6,249.2 901.5,243.7 910.4,249.8 919.4,245.3 928.3,249.1 937.2,256.4 946.1,260.1 955.1,197.4 964.0,258.5 972.9,257.7 981.8,256.1 990.7,256.2 999.7,259.5 1008.6,260.2 1017.5,170.1 1026.4,162.3 1035.4,241.5 1044.3,242.8 1053.2,244.3 1062.1,244.7 1071.1,270.9 1080.0,272.1 1088.9,271.3 1097.8,271.1 1106.8,270.1 1115.7,113.7 1124.6,257.1 1133.5,261.0" stroke-linejoin="round" fill="none" stroke="#e9b46b" stroke-width="2.6" stroke-dasharray="6 4"/>
+<polyline points="80.5,225.1 89.4,254.3 98.3,253.3 107.2,253.3 116.2,221.1 125.1,223.2 134.0,224.9 142.9,205.1 151.9,214.5 160.8,242.9 169.7,254.4 178.6,252.6 187.6,252.4 196.5,213.5 205.4,214.0 214.3,217.8 223.3,220.7 232.2,184.0 241.1,223.2 250.0,189.0 258.9,223.5 267.9,202.5 276.8,245.0 285.7,245.8 294.6,244.5 303.6,243.6 312.5,252.1 321.4,193.1 330.3,231.7 339.3,194.1 348.2,236.5 357.1,228.3 366.0,169.6 375.0,201.5 383.9,252.7 392.8,234.4 401.7,249.2 410.7,249.1 419.6,251.6 428.5,221.2 437.4,241.5 446.4,253.3 455.3,251.9 464.2,252.0 473.1,252.8 482.1,249.9 491.0,252.5 499.9,248.9 508.8,250.2 517.8,251.5 526.7,251.5 535.6,250.5 544.5,251.2 553.5,251.6 562.4,215.6 571.3,219.4 580.2,219.4 589.2,177.9 598.1,242.0 607.0,223.0 615.9,237.9 624.8,238.6 633.8,240.0 642.7,195.7 651.6,232.0 660.5,231.9 669.5,231.3 678.4,238.8 687.3,243.7 696.2,244.4 705.2,247.1 714.1,203.0 723.0,226.9 731.9,240.4 740.9,248.3 749.8,245.6 758.7,241.7 767.6,217.6 776.6,247.4 785.5,251.4 794.4,254.6 803.3,252.4 812.3,252.9 821.2,254.5 830.1,203.7 839.0,220.7 848.0,248.1 856.9,223.9 865.8,209.0 874.7,242.1 883.7,259.9 892.6,251.9 901.5,252.3 910.4,250.9 919.4,247.1 928.3,254.1 937.2,256.2 946.1,264.3 955.1,209.2 964.0,262.4 972.9,260.5 981.8,263.8 990.7,262.1 999.7,260.1 1008.6,261.8 1017.5,186.0 1026.4,247.3 1035.4,250.3 1044.3,246.6 1053.2,250.6 1062.1,255.4 1071.1,275.7 1080.0,277.5 1088.9,276.7 1097.8,275.6 1106.8,275.6 1115.7,206.3 1124.6,260.5 1133.5,262.3" stroke-linejoin="round" fill="none" stroke="#75e8cc" stroke-width="3"/>
+<rect x="76.0" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2407–2412  ·  11,04 → 10,38 ms</title></rect>
+<rect x="84.9" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2413–2418  ·  9,14 → 9,14 ms</title></rect>
+<rect x="93.8" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2419–2424  ·  8,93 → 9,18 ms</title></rect>
+<rect x="102.8" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2425–2430  ·  9,06 → 9,18 ms</title></rect>
+<rect x="111.7" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2431–2436  ·  10,36 → 10,55 ms</title></rect>
+<rect x="120.6" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2437–2442  ·  10,43 → 10,46 ms</title></rect>
+<rect x="129.5" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2443–2448  ·  10,41 → 10,39 ms</title></rect>
+<rect x="138.5" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2449–2454  ·  11,33 → 11,23 ms</title></rect>
+<rect x="147.4" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2455–2460  ·  10,68 → 10,83 ms</title></rect>
+<rect x="156.3" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2461–2466  ·  9,56 → 9,62 ms</title></rect>
+<rect x="165.2" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2467–2472  ·  9,03 → 9,13 ms</title></rect>
+<rect x="174.2" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2473–2478  ·  9,22 → 9,21 ms</title></rect>
+<rect x="183.1" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2479–2484  ·  9,33 → 9,22 ms</title></rect>
+<rect x="192.0" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2485–2490  ·  10,78 → 10,87 ms</title></rect>
+<rect x="200.9" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2491–2496  ·  10,83 → 10,85 ms</title></rect>
+<rect x="209.9" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2497–2502  ·  10,69 → 10,69 ms</title></rect>
+<rect x="218.8" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2503–2508  ·  10,57 → 10,56 ms</title></rect>
+<rect x="227.7" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2509–2514  ·  12,46 → 12,13 ms</title></rect>
+<rect x="236.6" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2515–2520  ·  10,47 → 10,46 ms</title></rect>
+<rect x="245.6" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2521–2526  ·  12,14 → 11,91 ms</title></rect>
+<rect x="254.5" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2527–2532  ·  10,96 → 10,45 ms</title></rect>
+<rect x="263.4" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2533–2538  ·  11,04 → 11,34 ms</title></rect>
+<rect x="272.3" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2539–2544  ·  9,42 → 9,53 ms</title></rect>
+<rect x="281.3" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2545–2550  ·  10,79 → 9,50 ms</title></rect>
+<rect x="290.2" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2551–2556  ·  9,59 → 9,55 ms</title></rect>
+<rect x="299.1" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2557–2562  ·  9,84 → 9,59 ms</title></rect>
+<rect x="308.0" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2563–2568  ·  9,51 → 9,23 ms</title></rect>
+<rect x="317.0" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2569–2574  ·  11,77 → 11,74 ms</title></rect>
+<rect x="325.9" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2575–2580  ·  10,14 → 10,10 ms</title></rect>
+<rect x="334.8" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2581–2586  ·  11,64 → 11,70 ms</title></rect>
+<rect x="343.7" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2587–2592  ·  9,98 → 9,89 ms</title></rect>
+<rect x="352.7" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2593–2598  ·  10,10 → 10,24 ms</title></rect>
+<rect x="361.6" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2599–2604  ·  12,60 → 12,74 ms</title></rect>
+<rect x="370.5" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2605–2610  ·  11,17 → 11,38 ms</title></rect>
+<rect x="379.4" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2611–2616  ·  9,08 → 9,20 ms</title></rect>
+<rect x="388.4" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2617–2622  ·  10,44 → 9,98 ms</title></rect>
+<rect x="397.3" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2623–2628  ·  9,09 → 9,36 ms</title></rect>
+<rect x="406.2" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2629–2634  ·  9,07 → 9,36 ms</title></rect>
+<rect x="415.1" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2635–2640  ·  9,23 → 9,25 ms</title></rect>
+<rect x="424.1" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2641–2646  ·  9,17 → 10,54 ms</title></rect>
+<rect x="433.0" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2647–2652  ·  9,47 → 9,68 ms</title></rect>
+<rect x="441.9" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2653–2658  ·  9,33 → 9,18 ms</title></rect>
+<rect x="450.8" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2659–2664  ·  9,12 → 9,24 ms</title></rect>
+<rect x="459.7" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2665–2670  ·  9,39 → 9,23 ms</title></rect>
+<rect x="468.7" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2671–2676  ·  9,16 → 9,20 ms</title></rect>
+<rect x="477.6" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2677–2682  ·  9,48 → 9,32 ms</title></rect>
+<rect x="486.5" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2683–2688  ·  9,23 → 9,21 ms</title></rect>
+<rect x="495.4" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2689–2694  ·  9,33 → 9,37 ms</title></rect>
+<rect x="504.4" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2695–2700  ·  9,36 → 9,31 ms</title></rect>
+<rect x="513.3" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2701–2706  ·  9,34 → 9,26 ms</title></rect>
+<rect x="522.2" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2707–2712  ·  9,18 → 9,26 ms</title></rect>
+<rect x="531.1" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2713–2718  ·  9,26 → 9,30 ms</title></rect>
+<rect x="540.1" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2719–2724  ·  9,39 → 9,27 ms</title></rect>
+<rect x="549.0" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2725–2730  ·  9,32 → 9,25 ms</title></rect>
+<rect x="557.9" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2731–2736  ·  10,91 → 10,78 ms</title></rect>
+<rect x="566.8" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2737–2742  ·  10,96 → 10,62 ms</title></rect>
+<rect x="575.8" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2743–2748  ·  10,99 → 10,62 ms</title></rect>
+<rect x="584.7" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2749–2754  ·  11,93 → 12,39 ms</title></rect>
+<rect x="593.6" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2755–2760  ·  9,94 → 9,66 ms</title></rect>
+<rect x="602.5" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2761–2766  ·  11,52 → 10,47 ms</title></rect>
+<rect x="611.5" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2767–2772  ·  9,96 → 9,83 ms</title></rect>
+<rect x="620.4" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2773–2778  ·  9,89 → 9,80 ms</title></rect>
+<rect x="629.3" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2779–2784  ·  9,73 → 9,74 ms</title></rect>
+<rect x="638.2" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2785–2790  ·  10,92 → 11,63 ms</title></rect>
+<rect x="647.2" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2791–2796  ·  10,01 → 10,09 ms</title></rect>
+<rect x="656.1" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2797–2802  ·  10,17 → 10,09 ms</title></rect>
+<rect x="665.0" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2803–2808  ·  10,13 → 10,11 ms</title></rect>
+<rect x="673.9" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2809–2814  ·  9,78 → 9,80 ms</title></rect>
+<rect x="682.9" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2815–2820  ·  9,73 → 9,59 ms</title></rect>
+<rect x="691.8" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2821–2826  ·  9,63 → 9,56 ms</title></rect>
+<rect x="700.7" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2827–2832  ·  9,52 → 9,44 ms</title></rect>
+<rect x="709.6" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2833–2838  ·  11,62 → 11,32 ms</title></rect>
+<rect x="718.6" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2839–2844  ·  10,59 → 10,30 ms</title></rect>
+<rect x="727.5" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2845–2850  ·  9,51 → 9,73 ms</title></rect>
+<rect x="736.4" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2851–2856  ·  9,47 → 9,39 ms</title></rect>
+<rect x="745.3" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2857–2862  ·  9,54 → 9,51 ms</title></rect>
+<rect x="754.3" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2863–2868  ·  10,54 → 9,67 ms</title></rect>
+<rect x="763.2" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2869–2874  ·  9,63 → 10,70 ms</title></rect>
+<rect x="772.1" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2875–2880  ·  9,57 → 9,43 ms</title></rect>
+<rect x="781.0" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2881–2886  ·  9,23 → 9,26 ms</title></rect>
+<rect x="789.9" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2887–2892  ·  9,09 → 9,12 ms</title></rect>
+<rect x="798.9" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2893–2898  ·  9,27 → 9,22 ms</title></rect>
+<rect x="807.8" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2899–2904  ·  9,13 → 9,20 ms</title></rect>
+<rect x="816.7" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2905–2910  ·  9,06 → 9,13 ms</title></rect>
+<rect x="825.6" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2911–2916  ·  11,52 → 11,29 ms</title></rect>
+<rect x="834.6" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2917–2922  ·  11,24 → 10,56 ms</title></rect>
+<rect x="843.5" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2923–2928  ·  9,45 → 9,40 ms</title></rect>
+<rect x="852.4" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2929–2934  ·  11,28 → 10,43 ms</title></rect>
+<rect x="861.3" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2935–2940  ·  11,14 → 11,06 ms</title></rect>
+<rect x="870.3" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2941–2946  ·  9,48 → 9,66 ms</title></rect>
+<rect x="879.2" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2947–2952  ·  9,16 → 8,90 ms</title></rect>
+<rect x="888.1" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2953–2958  ·  9,35 → 9,24 ms</title></rect>
+<rect x="897.0" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2959–2964  ·  9,59 → 9,22 ms</title></rect>
+<rect x="906.0" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2965–2970  ·  9,33 → 9,28 ms</title></rect>
+<rect x="914.9" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2971–2976  ·  9,52 → 9,44 ms</title></rect>
+<rect x="923.8" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2977–2982  ·  9,36 → 9,14 ms</title></rect>
+<rect x="932.7" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2983–2988  ·  9,05 → 9,05 ms</title></rect>
+<rect x="941.7" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2989–2994  ·  8,89 → 8,71 ms</title></rect>
+<rect x="950.6" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 2995–3000  ·  11,56 → 11,06 ms</title></rect>
+<rect x="959.5" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3001–3006  ·  8,96 → 8,79 ms</title></rect>
+<rect x="968.4" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3007–3012  ·  8,99 → 8,87 ms</title></rect>
+<rect x="977.4" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3013–3018  ·  9,06 → 8,73 ms</title></rect>
+<rect x="986.3" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3019–3024  ·  9,05 → 8,80 ms</title></rect>
+<rect x="995.2" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3025–3030  ·  8,92 → 8,89 ms</title></rect>
+<rect x="1004.1" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3031–3036  ·  8,88 → 8,82 ms</title></rect>
+<rect x="1013.1" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3037–3042  ·  12,72 → 12,04 ms</title></rect>
+<rect x="1022.0" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3043–3048  ·  13,05 → 9,43 ms</title></rect>
+<rect x="1030.9" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3049–3054  ·  9,68 → 9,31 ms</title></rect>
+<rect x="1039.8" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3055–3060  ·  9,62 → 9,46 ms</title></rect>
+<rect x="1048.8" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3061–3066  ·  9,56 → 9,29 ms</title></rect>
+<rect x="1057.7" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3067–3072  ·  9,55 → 9,09 ms</title></rect>
+<rect x="1066.6" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3073–3078  ·  8,43 → 8,23 ms</title></rect>
+<rect x="1075.5" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3079–3084  ·  8,38 → 8,15 ms</title></rect>
+<rect x="1084.5" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3085–3090  ·  8,41 → 8,18 ms</title></rect>
+<rect x="1093.4" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3091–3096  ·  8,42 → 8,23 ms</title></rect>
+<rect x="1102.3" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3097–3102  ·  8,46 → 8,23 ms</title></rect>
+<rect x="1111.2" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3103–3108  ·  15,12 → 11,18 ms</title></rect>
+<rect x="1120.2" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3109–3114  ·  9,02 → 8,87 ms</title></rect>
+<rect x="1129.1" y="91" width="8.92" height="237" fill="transparent"><title>Kroky 3115–3120  ·  8,85 → 8,80 ms</title></rect>
+<text x="76" y="403" font-size="16" fill="#b9cfca">Krok trasy při 60 Hz</text><text x="604" y="403" text-anchor="middle" font-size="16">120 FPS odpovídá 8,33 ms</text><text x="1138" y="403" text-anchor="end" font-size="16" fill="#b9cfca">Poslední dvě špičky u nahrávky</text></g></svg>

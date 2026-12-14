@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+PHOTO PENDING close=false leave=true
+PHOTO VALIDATE async=true same_frame_jpeg=true stored=1
+PHOTO PASS (1920, 1080) stored once
+CHECK exactly one JPEG and one case reference

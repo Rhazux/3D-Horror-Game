@@ -1,0 +1,32 @@
+{
+  "build": "0.18-dev Ledger 03",
+  "url": "https://codeload.github.com/Rhazux/3D-Horror-Game/zip/b7a91628398254610994dc1660e19c5baab4ca50",
+  "rev": "b7a91628398254610994dc1660e19c5baab4ca50",
+  "sha256": "138101def3f4de28c064a049f3d8b75bdc32e8e6fd6721f64c02e109fc4d965f",
+  "size": 111908231,
+  "files": {
+    "Licence/Anton-OFL.txt": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4",
+    "Licence/CrimsonText-OFL.txt": "3431590a5cab4ff02bdcc7f73d76f389f6433d4ebc209c40bbfb1e5b89adce6a",
+    "Licence/Godot-components.txt": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d",
+    "Licence/Godot-COPYRIGHT.txt": "7ae231c4b877ac30c39c2a95d0f3ad7548dfaa917c79ad8e4f43c151ebe2312a",
+    "Licence/Godot-MIT.txt": "0cc27400b8da8c06bb35350422c14715647cd2632c138921fd49caa6610a1ef6",
+    "Licence/Godot-runtime.txt": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80",
+    "Licence/GPL-2.0.txt": "c61d71705fb0603807a75a9f0f0558d4f7f6dde1e778983b03073ca2d8643d81",
+    "Licence/Liberation-1-LICENSE.txt": "eacdc0da8bcae8c12eb48adb5107f5ce2140bb571783bbff66eae79d0f7b8208",
+    "Licence/Liberation-2-OFL.txt": "1cfc9eab5a504c8d3496a2dd8f3efc7c5367e0910a038d9e678659473953c76a",
+    "Licence/reflection-atlas.patch": "60a2794576a0c70ff0f2de0c107daf2dd4858213198e55b8262ca9d2980eb5f6",
+    "Licence/TeXGyreCursor-GUST.txt": "8f74cd02b30bfbe11953b5b4f48f1b90d54aceef5b93abc3898b82652e5858e1",
+    "Licence/zero-contribution-local-lights.patch": "d8c12a4c632a535c93eb04da5bdb97217c1d9c76e2c6453ff835bce84bfc8a09",
+    "LICENSE.txt": "1020cd8c706eeb3d332517efa8a25c0f698e51f0d6f7d8adcb47b4e71fc036d5",
+    "Odlozene-spisy.exe": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+    "Odlozene-spisy.pck": "f2efbbe625ce1b3c220caf2d58a7c1d1c2620a6a6c1bc59f8192f2dc0a6fd061",
+    "START_HERE.txt": "7c7528e9a3b6bbbed8ce496cea682390941179d37eb2b6f06260272e140028de",
+    "THIRD_PARTY.txt": "18f562c58eb1df83963bad83b4fc33345aaf03bea407c9e799fd13a9f446d5b3"
+  },
+  "source": "41385b0a19f3d6efe0246f049b7d3d6114fb7094",
+  "source_tree": "d09fac317f8ab65f9cc97e15f0e8669e3f13e78c",
+  "editor": "4.7.2.stable.official.ed1daf0bf",
+  "template": "9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53",
+  "date": "2026-12-14",
+  "renderer": "Vulkan Forward+"
+}

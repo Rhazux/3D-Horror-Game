@@ -1255,11 +1255,16 @@ static func _slot(path:String) -> Dictionary:
 	return d
 
 func save() -> bool:
-	var path:=ProjectSettings.globalize_path(save_path())
+	return write_snapshot(ProjectSettings.globalize_path(save_path()), to_dict())
+
+
+# Shared by synchronous checkpoints and the field writer. No scene nodes,
+# autoloads or references to a live case are accessed from the worker.
+static func write_snapshot(path: String, snapshot: Dictionary) -> bool:
 	var tmp:=path+".tmp"
 	var stream:=FileAccess.open(tmp,FileAccess.WRITE)
 	if not stream:return false
-	var payload:=JSON.stringify(to_dict())
+	var payload:=JSON.stringify(snapshot)
 	stream.store_string(payload)
 	stream.flush()
 	var ok:=stream.get_error()==OK and stream.get_position()==payload.to_utf8_buffer().size()
@@ -1267,7 +1272,7 @@ func save() -> bool:
 	if not ok:return false
 	var previous:=_slot(path)
 	if not previous.is_empty():
-		var same:bool=previous.case.code==c.code and str(previous.get("run_id",""))==run_id
+		var same:bool=previous.case.code==snapshot.case.code and str(previous.get("run_id",""))==snapshot.run_id
 		if same:
 			if DirAccess.copy_absolute(path,path+".prev.tmp")!=OK:return false
 			if DirAccess.rename_absolute(path+".prev.tmp",path+".prev")!=OK:return false

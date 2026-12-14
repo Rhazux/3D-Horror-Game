@@ -9,6 +9,7 @@ var is_open := false
 ## V samostatném případu: místo restartu „Uložit a odložit spis“, před odchodem uložit.
 var case_mode := false
 var before_leave: Callable
+var _leaving := false
 var _error_label: Label
 var _side_box: PanelContainer
 
@@ -53,11 +54,7 @@ func _ready() -> void:
 		# Save & Return to Office: saves the case without grading it. Leaving only if the save succeeded.
 		_main.add_child(UITheme.button("Save & Return to Office", _leave.bind("res://scenes/records_office.tscn")))
 	_main.add_child(UITheme.button(tr("menu.credits"), func() -> void: _side(CreditsPanel.new())))
-	_main.add_child(UITheme.button("Quit to Desktop", func() -> void:
-		if before_leave.is_valid() and before_leave.call() == false:
-			_error()
-			return
-		GameState.quit_game()))
+	_main.add_child(UITheme.button("Quit to Desktop", _leave.bind("")))
 	_error_label = UITheme.label("", 18)
 	_error_label.theme_type_variation = "ErrorLabel"
 	_error_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -104,10 +101,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _leave(scene: String) -> void:
-	if before_leave.is_valid() and before_leave.call() == false:
+	if _leaving:
+		return
+	_leaving = true
+	if before_leave.is_valid() and (await before_leave.call()) == false:
+		_leaving = false
 		_error()
 		return
-	GameState.change_scene(scene)
+	if scene.is_empty():
+		GameState.quit_game()
+	else:
+		GameState.change_scene(scene)
 
 
 func open() -> void:

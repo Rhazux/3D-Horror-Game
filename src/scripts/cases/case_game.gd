@@ -175,7 +175,7 @@ func _ready() -> void:
 	hud.case_total = 0
 	pause = PauseMenu.new()
 	pause.case_mode = true
-	pause.before_leave = _autosave
+	pause.before_leave = _save_before_leave
 	add_child(pause)
 	_canvas = CanvasLayer.new()
 	_canvas.layer = 28
@@ -629,25 +629,25 @@ func _on_used(id: String) -> void:
 			if file.collect(id, e["room"], GameState.play_time):
 				node.collected = true
 				GameState.show_message(tr("trace.lifted").format({"code": e.get("code", "O"), "object": e.title, "place": e.get("spot_label", Brief.Terms.room(file.c, e.room))}), 7.0)
-				_autosave()
+				_save_in_background()
 			_open("journal", id)
 		"trait":
 			if file.collect(id, e["room"], GameState.play_time):
 				node.collected = true
 				GameState.show_message("Evidence added — press %s to review" % Brief.key_name("journal"), 5.0)
-				_autosave()
+				_save_in_background()
 			_open("journal", id)
 		"sample":
 			if file.is_new() and file.collect(id, e["room"], GameState.play_time):
 				node.collected = true
 				GameState.show_message(tr("trace.taken").format({"code": e.get("code", "K"), "place": e.get("spot_label", Brief.Terms.room(file.c, e.room))}), 7.0)
-				_autosave()
+				_save_in_background()
 			elif file.is_new():
 				GameState.show_message(tr("trace.already"), 3.0)
 			elif file.collect(id, e["room"], GameState.play_time):
 				node.collected = true
 				GameState.show_message(tr("sample.sealed").format({"code": e.get("code", "A"), "room": Brief.Terms.room(file.c, e.room)}), 6.0)
-				_autosave()
+				_save_in_background()
 			else:
 				GameState.show_message(tr("sample.already"), 3.5)
 			if file.is_new(): _open("journal", id)
@@ -657,7 +657,7 @@ func _on_used(id: String) -> void:
 			if e.has("recording"):
 				GameState.play_3d("tape_start", node.global_position, -6.0)
 				if first:
-					_autosave()
+					_save_in_background()
 				open_player(id)
 				return
 			if e["kind"] == "tape":
@@ -667,7 +667,7 @@ func _on_used(id: String) -> void:
 			else:
 				GameState.play_2d("paper", -10.0)
 			if first:
-				_autosave()
+				_save_in_background()
 			_open("journal", id)
 
 
@@ -676,7 +676,7 @@ func _open(mode: String, focus := "") -> void:
 	# from the archive recorder. They must not re-enter the field transition.
 	var recorder := mode=="recording"
 	if (mode=="journal" or recorder) and DisplayServer.get_name()!="headless" and not get_tree().paused:
-		# Acquisition is committed synchronously before this point. Lock input
+		# Acquisition is already in the case and its save snapshot. Lock input
 		# immediately and distribute scene suspension, cursor capture, layout
 		# and showing the completed surface over successive idle frames.
 		item_transition=true
@@ -739,7 +739,7 @@ func _resume() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	player.set_controls(true)
-	_autosave()
+	_save_in_background()
 	if _pending_scare != "":
 		var s := _pending_scare
 		_pending_scare = ""
@@ -781,49 +781,193 @@ func capture_field(subject:String) -> void:
 		if is_instance_valid(layer):layer.show()
 	await store_photo(subject)
 
-# The worker owns a detached image only. Keep the scene, save and feedback
-# on the main thread. Finishing a shot must precede saving or leaving a case.
-var _photo_thread:Thread
-var _pending_photo:Dictionary={}
+# The renderer owns the readback. Nothing here dereferences the player or
+# viewport from the rendering thread, including during scene teardown.
+class Exposure extends RefCounted:
+	# Freeze every row at exposure time, but retire only one strip per frame.
+	# This bounds the CPU staging copy without resampling the photograph.
+	const STRIPS := 6
+	var received := false
+	var asynchronous := false
+	var fallback: Image
+	var size: Vector2i
+	var parts: Array[PackedByteArray] = []
+	var delivered := 0
+	# Render thread only. There is one temporary texture, never a second viewport.
+	var _array := RID()
+	var _next := 0
 
-func store_photo(subject:String) -> void:
-	var folder:=DataDir.p("field_photos")
-	var err:=DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
-	if err==OK and _photo_thread==null:
-		var photo:=get_viewport().get_texture().get_image()
-		if photo!=null and not photo.is_empty():
-			var filename := "%s-%d-%d.jpg"%[file.c.code,int(Time.get_unix_time_from_system()),Time.get_ticks_msec()]
-			var path:=ProjectSettings.globalize_path(folder.path_join(filename))
-			_pending_photo={"file":filename,"id":subject,"room":level.room_name_at(player.global_position)}
-			var worker:=Thread.new()
-			if worker.start(photo.save_jpg.bind(path,.94))==OK:
-				_photo_thread=worker
-				while worker.is_alive():
-					await get_tree().process_frame
-				if not is_inside_tree() or worker!=_photo_thread:return
-				_finish_photo()
-			else:
-				_record_photo(photo.save_jpg(path,.94)==OK)
+	func enqueue(view: RID) -> void:
+		var rd := RenderingServer.get_rendering_device()
+		if rd:
+			var texture := RenderingServer.texture_get_rd_texture(view)
+			if texture.is_valid() and rd.texture_is_valid(texture):
+				var fmt := rd.texture_get_format(texture)
+				if fmt and fmt.format in [RenderingDevice.DATA_FORMAT_R8G8B8A8_UNORM, RenderingDevice.DATA_FORMAT_R8G8B8A8_SRGB] \
+						and fmt.usage_bits & RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT \
+						and fmt.mipmaps == 1 and fmt.array_layers == 1 and fmt.height >= STRIPS * STRIPS:
+					if _freeze(rd, texture, fmt):
+						advance()
+						return
+		# Compatibility path always reads the original shutter frame.
+		_fallback.call_deferred(RenderingServer.texture_2d_get(view))
+
+	func _freeze(rd: RenderingDevice, source: RID, fmt: RDTextureFormat) -> bool:
+		var desc := RDTextureFormat.new()
+		desc.texture_type = RenderingDevice.TEXTURE_TYPE_2D_ARRAY
+		desc.array_layers = STRIPS
+		desc.format = fmt.format
+		desc.width = fmt.width
+		desc.height = ceili(float(fmt.height) / STRIPS)
+		desc.usage_bits = RenderingDevice.TEXTURE_USAGE_CAN_COPY_TO_BIT | RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT | RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT
+		_array = rd.texture_create(desc, RDTextureView.new())
+		if not _array.is_valid():
+			return false
+		size = Vector2i(fmt.width, fmt.height)
+		for index in STRIPS:
+			var y := index * desc.height
+			var rows := mini(desc.height, size.y - y)
+			if rd.texture_copy(source, _array, Vector3(0, y, 0), Vector3.ZERO, Vector3(size.x, rows, 1), 0, 0, 0, index) != OK:
+				release()
+				return false
+		return true
+
+	func advance() -> void:
+		if not _array.is_valid() or _next >= STRIPS:
 			return
-	GameState.show_message(tr("Unable to save photograph"),2.)
-	if subject.is_empty():item_transition=false
+		var rd := RenderingServer.get_rendering_device()
+		if rd.texture_get_data_async(_array, _next, _receive.bind(_next)) != OK:
+			release()
+			_fallback.call_deferred(null)
+			return
+		_next += 1
+
+	func release() -> void:
+		if _array.is_valid():
+			RenderingServer.get_rendering_device().free_rid(_array)
+			_array = RID()
+
+	func _receive(bytes: PackedByteArray, index: int) -> void:
+		_deliver.call_deferred(bytes, index)
+
+	func _deliver(bytes: PackedByteArray, index: int) -> void:
+		if received:
+			return
+		if parts.is_empty():
+			parts.resize(STRIPS)
+		parts[index] = bytes
+		delivered += 1
+		if delivered == STRIPS:
+			asynchronous = true
+			received = true
+
+	func _fallback(image: Image) -> void:
+		fallback = image
+		received = true
+
+	func save(path: String) -> Error:
+		var photo := fallback
+		if asynchronous:
+			var pixels := PackedByteArray()
+			var stride := size.x * 4 * ceili(float(size.y) / STRIPS)
+			for strip in parts:
+				if strip.size() != stride:
+					return ERR_INVALID_DATA
+				pixels.append_array(strip)
+			# The final array layer may have unused rows at non-divisible heights.
+			pixels.resize(size.x * size.y * 4)
+			photo = Image.create_from_data(size.x, size.y, false, Image.FORMAT_RGBA8, pixels)
+		if photo == null or photo.is_empty():
+			return ERR_INVALID_DATA
+		return photo.save_jpg(path, .94)
+
+
+var _photo_thread: Thread
+var _pending_photo: Dictionary = {}
+var _readback: Exposure
+var _quit_after_photo := false
+var _restore_auto_quit := false
+var _last_photo_async := false
+
+func store_photo(subject: String) -> void:
+	var folder := DataDir.p("field_photos")
+	if not _pending_photo.is_empty():
+		return
+	if DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder)) != OK:
+		GameState.show_message(tr("Unable to save photograph"), 2.)
+		if subject.is_empty():
+			item_transition = false
+		return
+	var filename := "%s-%d-%d.jpg" % [file.c.code, int(Time.get_unix_time_from_system()), Time.get_ticks_msec()]
+	var path := ProjectSettings.globalize_path(folder.path_join(filename))
+	_pending_photo = {"file": filename, "id": subject, "room": level.room_name_at(player.global_position)}
+	var shot := Exposure.new()
+	_readback = shot
+	_restore_auto_quit = get_tree().auto_accept_quit
+	get_tree().auto_accept_quit = false
+	RenderingServer.call_on_render_thread(shot.enqueue.bind(get_viewport().get_texture().get_rid()))
+	# A driver which never delivers a frame (e.g. a lost device) must not
+	# trap the player. A late callback only owns its private Exposure.
+	var deadline := Time.get_ticks_msec() + 3000
+	var queued := 1
+	while not shot.received and Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
+		if not is_inside_tree() or _readback != shot:
+			return
+		if queued < Exposure.STRIPS and not shot.received:
+			RenderingServer.call_on_render_thread(shot.advance)
+			queued += 1
+	RenderingServer.call_on_render_thread(shot.release)
+	_readback = null
+	_last_photo_async = shot.asynchronous
+	var worker := Thread.new()
+	if not shot.received:
+		await _record_photo(false)
+	elif worker.start(shot.save.bind(path)) == OK:
+		_photo_thread = worker
+		while worker.is_alive():
+			await get_tree().process_frame
+			if not is_inside_tree() or worker != _photo_thread:
+				return
+		await _finish_photo()
+	else:
+		await _record_photo(shot.save(path) == OK)
+
+
+func _save_before_leave() -> bool:
+	while not _pending_photo.is_empty():
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return false
+	return _autosave()
+
 
 func _finish_photo() -> void:
 	if _photo_thread==null:return
 	var success:bool=_photo_thread.wait_to_finish()==OK
 	_photo_thread=null
-	_record_photo(success)
+	await _record_photo(success)
 
 func _record_photo(success:bool)->void:
 	var manual:bool=str(_pending_photo["id"]).is_empty()
 	if success:
 		file.field_photos.append(_pending_photo)
-		_autosave()
+		await _save_in_background()
+		if not is_inside_tree():return
 	_pending_photo={}
+	get_tree().auto_accept_quit = _restore_auto_quit
+	if _quit_after_photo:
+		GameState.quit_game()
 	GameState.show_message(tr("Field photograph saved") if success else tr("Unable to save photograph"),2.)
 	if manual:item_transition=false
 
 func _exit_tree() -> void:
+	_join_save()
+	if not _pending_photo.is_empty():
+		get_tree().auto_accept_quit = _restore_auto_quit
+	if _readback:
+		RenderingServer.call_on_render_thread(_readback.release)
+		_readback = null
 	# A forced scene change can outlive the camera or the UI. Never touch
 	# freed nodes, and never leave the JPEG encoder running after shutdown.
 	if _photo_thread!=null:
@@ -1012,7 +1156,9 @@ func _stand_up() -> void:
 func _notification(what: int) -> void:
 	# Closing the window (title bar X, Alt+F4) keeps the case: save before the engine quits.
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and _ready_done and file != null and file.intro_seen:
-		_finish_photo()
+		if not _pending_photo.is_empty():
+			_quit_after_photo = _restore_auto_quit
+			return
 		_autosave()
 
 
@@ -1023,7 +1169,7 @@ func _process(delta: float) -> void:
 	_save_t += delta
 	if _save_t > 20.0 and _can_act():
 		_save_t = 0.0
-		_autosave()
+		_save_in_background()
 	if _caption_t > 0.0:
 		_caption_t -= delta
 		if _caption_t <= 0.0:
@@ -1081,10 +1227,47 @@ func _caption_show(source: String, text: String) -> void:
 	_caption_t = 2.8 if source == tr("Sound") else 6.0
 
 
-func _autosave() -> bool:
+# One writer per open case. Scene changes, submission, normal quit and all
+# explicit checkpoints drain it before writing or deleting either generation.
+var _save_writer: Thread
+
+
+func _join_save() -> void:
+	if not _save_writer:
+		return
+	var saved: bool = _save_writer.wait_to_finish()
+	_save_writer = null
+	if not saved and is_inside_tree() and not GameState._quitting:
+		GameState.show_message("Case save failed. Check free disk space before leaving.", 4.0)
+
+
+func _save_in_background() -> void:
+	if DisplayServer.get_name() == "headless":
+		_autosave()
+		return
+	_join_save()
+	if not _prepare_save():
+		return
+	var snapshot: Dictionary = file.to_dict().duplicate(true)
+	var path := ProjectSettings.globalize_path(CaseFileScript.save_path())
+	var writer := Thread.new()
+	if writer.start(CaseFileScript.write_snapshot.bind(path, snapshot)) != OK:
+		_autosave()
+		return
+	_save_writer = writer
+	_save_t = 0.0
+	while writer == _save_writer and writer.is_alive():
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	if writer == _save_writer:
+		_join_save()
+
+
+func _prepare_save() -> bool:
 	if not terminal_save.is_stopped(): terminal_save.stop()
 	if file == null or player == null or not file.result.is_empty():
-		return true   # odevzdaný spis se už neukládá (pozice se po zápisu do archivu maže)
+		return false   # odevzdaný spis se už neukládá (pozice se po zápisu do archivu maže)
 	if desk and desk.visible: desk.remember()
 	file.map_revision = "hospital-original" if level is OriginalHospital else "pavilion"
 	file.player_pos = player.global_position
@@ -1094,6 +1277,13 @@ func _autosave() -> bool:
 	for dn: String in level.doors:
 		if level.doors[dn].is_open:
 			file.door_open[dn] = level.doors[dn].swing
+	return true
+
+
+func _autosave() -> bool:
+	_join_save()
+	if not _prepare_save():
+		return true
 	var saved: bool = file.save()
 	if saved: _save_t = 0.0
 	return saved

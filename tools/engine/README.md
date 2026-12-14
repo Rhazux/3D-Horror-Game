@@ -21,3 +21,23 @@ Apply zero-contribution-local-lights.patch after the reflection-atlas patch and 
 This change applies to the custom Windows release template. An unmodified official Godot editor uses its own renderer when pressing F6 or F5.
 
 Template SHA-256 `9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53`. Ship the source patch alongside the Godot notices. [Measurements and matched captures](../../docs/atlas-0.14.4.8/README.md)
+
+## Windows 0.18-dev Ledger 05
+
+The project uses the official 4.7.2 editor for the PCK. The Windows executable uses the same Godot source and build options documented above. With a clean checkout at `ed1daf0bf001b61586d9930840f2f1394092c079`, apply the following patches in order. Set `$patch` to this directory before entering the engine checkout. The VS discovery workaround is specific to the local build host.
+
+```powershell
+git apply "$patch/reflection-atlas-4.7.2.patch"
+git apply "$patch/zero-contribution-local-lights.patch"
+git apply "$patch/shadow-atlas-version.patch"
+git apply "$patch/sdfgi-shared-grid.patch"
+git apply "$patch/pause-subtree.patch"
+scons platform=windows target=template_release arch=x86_64 optimize=speed use_mingw=no d3d12=no msvc_version=14.5 accesskit=no -j10
+```
+
+* Record the redraw version for a light that stays in its original atlas slot when the requested size class is full. A change to a caster or light still invalidates it.
+* Stage one RGBA8UI word per voxel in the jump flood tile. Load the complete halo, keep every sample and select the nearest candidate using the squared distance followed by its original tie index. At a fixed grid resolution all distances squared have fractional part 0 or all have fractional part .75. The early return for untouched probe regions is uniform across a workgroup.
+* Within one pause traversal, avoid another recursive interpolation reset for descendants already visited by a pausing ancestor. All pause notifications, explicit resets and unpause notifications still run. This patch is scoped to this game. Review any future pause handler that moves descendants during the notification.
+* The game uses a six-layer temporary snapshot of the active Vulkan target. Each frame transfers one strip. The main thread does not encode the JPEG or write the live case for ordinary field pickups. Explicit saves, submission and exit wait for the pending writer.
+
+Template SHA-256 `05a4bae8b5aeeaff018c7f256390c81b9e550b0c772d57b0dc986b3a1262aa9e`. No GPU tracing or alternate shadow kernels in the distributed binary. F5 runs the editor's renderer and the project's GDScript. Use the Windows executable for the measured renderer.

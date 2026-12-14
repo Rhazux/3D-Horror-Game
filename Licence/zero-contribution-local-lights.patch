@@ -1,0 +1,43 @@
+--- a/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl
++++ b/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl
+@@ -463,6 +463,10 @@
+ 	return half(nd * pow(max(distance, 0.0001), -decay));
+ }
+ 
++#if !defined(LIGHT_CODE_USED) && !defined(LIGHT_BACKLIGHT_USED) && !defined(LIGHT_RIM_USED) && !defined(LIGHT_TRANSMITTANCE_USED) && !defined(LIGHT_CLEARCOAT_USED) && !defined(DIFFUSE_LAMBERT_WRAP) && !defined(DIFFUSE_TOON) && !defined(SPECULAR_TOON) && !defined(USE_SHADOW_TO_OPACITY)
++#define SF_LOCAL_LIGHT_ZERO_TEST
++#endif
++
+ void light_process_omni(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3 vertex_ddx, vec3 vertex_ddy, hvec3 f0, half roughness, half metallic, float taa_frame_count, hvec3 albedo, inout half alpha, vec2 screen_uv, hvec3 energy_compensation,
+ #ifdef LIGHT_BACKLIGHT_USED
+ 		hvec3 backlight,
+@@ -495,6 +499,14 @@
+ 		size = half(1.0) / sqrt(half(1.0) + t * t);
+ 		size = max(half(1.0) - size, half(0.0));
+ 	}
++
++#ifdef SF_LOCAL_LIGHT_ZERO_TEST
++	// Standard diffuse and GGX both multiply by max(size + dot(N,L), 0).
++	// Keep the full path for every model which can shade back-facing fragments.
++	if (size + dot(normal, hvec3(light_rel_vec / light_length)) <= half(0.0)) {
++		return;
++	}
++#endif
+ 
+ 	half shadow = half(1.0);
+ #ifndef SHADOWS_DISABLED
+@@ -805,6 +817,14 @@
+ 		size = half(1.0) / sqrt(half(1.0) + t * t);
+ 		size = max(half(1.0) - size, half(0.0));
+ 	}
++
++#ifdef SF_LOCAL_LIGHT_ZERO_TEST
++	// Standard diffuse and GGX both multiply by max(size + dot(N,L), 0).
++	// Keep the full path for every model which can shade back-facing fragments.
++	if (size + dot(normal, light_rel_vec_norm) <= half(0.0)) {
++		return;
++	}
++#endif
+ 
+ 	half shadow = half(1.0);
+ #ifndef SHADOWS_DISABLED

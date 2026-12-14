@@ -205,7 +205,7 @@ func plan(mark:Node3D)->bool:
 	interrupted=false
 	returning=false
 	point_owner=mark
-	duration=.19+travel.length()*(.40 if GameState.calm_motion else .28)
+	duration=.24+travel.length()*(.44 if GameState.calm_motion else .36)
 	return true
 
 func begin_stroke()->void:
@@ -230,10 +230,13 @@ func update_stance(delta:float)->void:
 	if not returning and (not actor.controls_enabled or not is_instance_valid(point_owner) or actor.global_position.distance_to(stance)>.14 or gaze.dot(-camera.global_basis.z)<.975 or facing.dot(-actor.global_basis.z)<.94 or not is_instance_valid(target) or tool!=rig.kind and switch_time==0.):
 		interrupted=true
 	var back:=returning or interrupted
+	# On assisted pickup finish lowering the old tool before starting the
+	# reach. Otherwise the new tool inherits a partially extended wrist.
+	if not back and switch_time>0.:return
 	if not back and not clearance(actor.head.global_position,offset):
 		interrupted=true
 		back=true
-	progress=move_toward(progress,0. if back else 1.,delta/(duration*(.73 if back else 1.)))
+	progress=move_toward(progress,0. if back else 1.,delta/(duration*(.92 if back else 1.)))
 	var t:=smoothstep(0.,1.,progress)
 	actor.field_offset=offset*t
 	if not GameState.calm_motion:
@@ -251,11 +254,16 @@ func _seat_after_tween()->void:
 	if not is_instance_valid(target) or target.is_queued_for_deletion():
 		RenderingServer.frame_pre_draw.disconnect(_seat_after_tween)
 		return
-	if reach<.999 or switch_time>0. or not art.visible or not is_instance_valid(camera):return
+	if reach<1. or switch_time>0. or not art.visible or not is_instance_valid(camera):return
 	var point:=camera.to_local(target.global_position)
 	if point.z>=-.18:return
-	rig.hand.position=point-rig.hand.basis*rig.tip
-	rig.solve_arm(1.,true)
+	# SceneTree tweens advance after _process. Seat this frame's working end
+	# without re-solving an already constrained wrist a second time.
+	var shift:Vector3=point-(rig.hand.transform*rig.tip)
+	rig.hand.position+=shift
+	rig.wrist+=shift
+	rig.elbow+=shift
+	rig.shoulder+=shift
 	last_contact=camera.unproject_position(target.global_position)
 	contact_depth=-point.z
 
@@ -352,10 +360,10 @@ func _process(delta:float)->void:
 			reach_axis=(toward*.78-normal*.22).normalized()
 			last_contact=last_contact.move_toward(tip,delta*h*2.5)
 	if moving:
-		reach=smoothstep(.22,.96,progress) if tracking else move_toward(reach,0.,delta*5.)
+		reach=smoothstep(.12,1.,progress) if tracking else move_toward(reach,0.,delta*4.)
 	else:
 		reach=move_toward(reach,1. if tracking else 0.,delta*(6. if tracking else 5.))
-	var blend:=smoothstep(0.,1.,reach)
+	var blend:=reach if moving else smoothstep(0.,1.,reach)
 	rig.incidence=rig.incidence.slerp(reach_axis,1.-exp(-delta*21.))
 	var draw_time:=.19+.078*mass
 	var lift:=1.-smoothstep(0.,draw_time,elapsed)
@@ -370,11 +378,14 @@ func _process(delta:float)->void:
 	clock+=delta
 	var closed:=smoothstep(.015,.315,elapsed)
 	if switch_time>0.:closed=smoothstep(0.,.135,switch_time)
-	if not is_instance_valid(target) or target.is_queued_for_deletion():
+	if returning or not is_instance_valid(target) or target.is_queued_for_deletion():
 		rig.jaw_pressure=move_toward(rig.jaw_pressure,0.,delta*6.)
 	shutter=move_toward(shutter,0.,delta*2.35)
 	var press:=smoothstep(.0,.45,shutter)*(1.-smoothstep(.45,1.,shutter))
 	rig.action_age=elapsed
+	if tracking and moving and rig.kind=="print":
+		# Steer from the trace, independently of the clock at pickup.
+		rig.sweep=clampf(target.position.x/.04,-1.,1.)
 	switch_pulse=move_toward(switch_pulse,0.,delta*5.5)
 	rig.thumb_switch=sin(PI*switch_pulse)
 	var show_torch:bool=rig.kind=="torch"
@@ -433,9 +444,12 @@ func _process(delta:float)->void:
 				if tracking:contact_depth=clampf(-camera.to_local(goal).z,.18,.945) if unlocking else -camera.to_local(goal).z
 				var work_depth:=contact_depth
 				var contact:=camera.to_local(camera.project_position(last_contact,work_depth))
-				contact.y+=sin(PI*blend)*.032
-				contact.x+=sin(PI*blend)*.051
-				if moving:contact.z=lerpf(-.45,contact.z,blend*blend)
+				if moving and tracking:
+					# Plan in the seated eye frame. Otherwise the rising camera
+					# first drives the wrist deeper into the trace on withdrawal.
+					contact=camera.to_local(goal)+camera.global_basis.inverse()*(actor.field_offset-offset)
+				contact.y+=sin(PI*blend)*.023
+				contact.x+=sin(PI*blend)*.032
 				var tip_here:Vector3=rig.hand.transform*rig.tip
 				rig.hand.position+=(contact-tip_here)*blend
 	else:

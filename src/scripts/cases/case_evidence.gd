@@ -281,7 +281,7 @@ func interact(_player: Node) -> void:
 				tip.queue_free()
 				_busy=false
 				return
-			var motion := create_tween()
+			var motion := create_tween().set_ease(Tween.EASE_IN_OUT)
 			motion.tween_property(tip,"position",contact,.27).set_trans(Tween.TRANS_SINE)
 			if fibres:
 				motion.tween_interval(.12)
@@ -350,18 +350,18 @@ func interact(_player: Node) -> void:
 		if arm and not arm.plan(self):return
 		_busy = true
 		GameState.play_3d("paper", global_position, -10.0, 1.4)
-		var brush := _place_tool(Vector3(-.034,.105,.029))
+		var brush := _place_tool(Vector3(-.034,.069,.014))
 		if arm:await arm.begin_stroke()
 		if arm and arm.interrupted:
 			await arm.finish_stroke()
 			brush.queue_free()
 			_busy=false
 			return
-		var mo := create_tween().set_trans(Tween.TRANS_SINE)
-		mo.tween_property(brush,"position",Vector3(-.034,.031,0),.19)
-		for k in 3:
-			mo.tween_property(brush, "position:x", 0.04, 0.135)
-			mo.tween_property(brush, "position:x", -0.04, 0.135)
+		var mo := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		mo.tween_property(brush,"position",Vector3(-.034,.031,0),.18)
+		# A continuous sweep reverses smoothly, keeping the bristles on the trace.
+		mo.tween_method(_brush_stroke.bind(brush),0.,1.,.88).set_trans(Tween.TRANS_LINEAR)
+		mo.tween_property(brush,"position",Vector3(-.023,.069,.017),.12)
 		await mo.finished
 		if arm and not await arm.finish_stroke():
 			brush.queue_free()
@@ -373,17 +373,17 @@ func interact(_player: Node) -> void:
 		if arm and not arm.plan(self):return
 		_busy = true
 		GameState.play_3d("sample_seal", global_position, -6.0)
-		var swab := _place_tool(Vector3(.08,.12,.08))
+		var swab := _place_tool(Vector3(.039,.062,.032))
 		if arm:await arm.begin_stroke()
 		if arm and arm.interrupted:
 			await arm.finish_stroke()
 			swab.queue_free()
 			_busy=false
 			return
-		var motion := create_tween().set_trans(Tween.TRANS_SINE)
-		motion.tween_property(swab, "position", Vector3(0.02, 0.006, 0.0), 0.28)
-		motion.tween_property(swab, "position:x", -0.05, 0.24)
-		motion.tween_property(swab, "position:x", 0.05, 0.24)
+		var motion := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		motion.tween_property(swab,"position",Vector3(.031,.006,0),.20)
+		motion.tween_method(_swab_stroke.bind(swab),0.,1.,.54).set_trans(Tween.TRANS_LINEAR)
+		motion.tween_property(swab,"position",Vector3(.036,.054,.024),.16)
 		await motion.finished
 		if arm and not await arm.finish_stroke():
 			swab.queue_free()
@@ -395,6 +395,14 @@ func interact(_player: Node) -> void:
 		var scene:=get_tree().current_scene
 		if scene and scene.has_method("_equip") and (scene.file.held_tool!=kind or not scene._can_act()):return
 	used.emit(evidence_id)
+
+func _brush_stroke(t:float,brush:Node3D)->void:
+	brush.position=Vector3(-.034*cos(TAU*3.*t),.031,.009*sin(PI*t)**2)
+
+func _swab_stroke(t:float,swab:Node3D)->void:
+	# Two connected passes with a small transverse offset and stationary ends.
+	var u:=TAU*t
+	swab.position=Vector3(.031*cos(u),.006,.010*sin(u)*sin(PI*t))
 
 func _contact_anchor(id:String,held:Node3D)->Node3D:
 	if not is_instance_valid(held):

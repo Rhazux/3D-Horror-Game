@@ -275,9 +275,9 @@ func _carry(closed:float,use:float,clock:float,sway:Vector2,light:float)->void:
 			yaw=.14-.18*listen
 			pitch=-.10+.20*listen
 		"print":
-			bank=1.00+use*.14*sin(clock*19.)
-			yaw=-1.60+use*.10*cos(clock*19.)
-			pitch=-.55+use*.09*sin(clock*19.+.5)
+			bank=1.00+use*.065*sweep
+			yaw=-1.60+use*.032*sweep
+			pitch=-.55+use*.018*sweep*sweep
 		"sample":
 			bank=.96-use*.17
 			pitch=-.49
@@ -313,7 +313,7 @@ func _carry(closed:float,use:float,clock:float,sway:Vector2,light:float)->void:
 		# Approach from the right shoulder, keeping the bristles visible across the surface.
 		var approach:=(incidence+Vector3(-.72,.19,0)).normalized()
 		if kind=="key":approach=incidence
-		if kind=="print":approach=(approach+Vector3(.14*sin(clock*19.),.06*cos(clock*19.),0)).normalized()
+		if kind=="print":approach=(approach+Vector3(.074*sweep,.014*sweep*sweep,0)).normalized()
 		var arc:=Quaternion(aim.y,approach)
 		aim=Basis(Quaternion.IDENTITY.slerp(arc,use*minf(1.,1.84/maxf(.01,arc.get_angle()))))*aim
 	hand.transform=Transform3D(aim,origin)*seat
@@ -334,6 +334,7 @@ var shoulder:=Vector3.ZERO
 var elbow:=Vector3.ZERO
 var wrist:=Vector3.ZERO
 var reach_error:=0.
+var sweep:=0.
 var field_chain:=false
 var coat:ShaderMaterial
 var flexion:=0.
@@ -359,10 +360,23 @@ func solve_arm(work:float,hold_tip:bool=false)->void:
 	if kind=="terminal":aim=Vector3(.14,-.65,.78).normalized()
 	var max_arc:=deg_to_rad(11.6)
 	var gap:=neutral.angle_to(aim)
-	var anchor:Vector3=tip if hold_tip else PIVOT
-	if gap>max_arc and kind!="torch" and kind!="terminal":
+	# Transfer the constraint to the working end without a one-frame
+	# pivot change on the first or last fraction of the reach.
+	var pin:=smoothstep(.0,.56,work) if hold_tip else 0.
+	var anchor:Vector3=PIVOT.lerp(tip,pin)
+	if gap>max_arc-.045 and kind!="torch" and kind!="terminal":
 		var old:=hand.transform*anchor
-		var correction:=Basis(Quaternion.IDENTITY.slerp(Quaternion(neutral,aim),minf(gap-max_arc,.47)/gap))
+		var relief:=gap-max_arc
+		if field_chain and kind in ["sample","print","lift_tape","tweezers"]:
+			# Round both corners of the correction curve. A hard clamp on
+			# pronation changes velocity mid-stroke even when the tip is smooth.
+			if relief<.045:
+				relief=.09*pow((relief+.045)/.09,2.)*.5
+			elif relief>.30:
+				relief=.47-.17*pow(1.-clampf((relief-.30)/.34,0.,1.),2.)
+		else:
+			relief=clampf(relief,0.,.47)
+		var correction:=Basis(Quaternion.IDENTITY.slerp(Quaternion(neutral,aim),relief/gap))
 		hand.basis=correction*hand.basis
 		hand.position=old-hand.basis*anchor
 		neutral=correction*neutral
@@ -375,8 +389,8 @@ func solve_arm(work:float,hold_tip:bool=false)->void:
 	reach_error=maxf(0.,slide.length()-.128)
 	# If the hand is being stowed it can pass below the view. Limit the
 	# shoulder excursion there as well, without scaling either bone.
-	if reach_error>0. and not hold_tip and kind!="terminal":
-		var adjust:Vector3=slide.normalized()*reach_error
+	if reach_error>0. and pin<1. and kind!="terminal":
+		var adjust:Vector3=slide.normalized()*reach_error*(1.-pin)
 		hub-=adjust
 		hand.position-=adjust
 		candidate-=adjust

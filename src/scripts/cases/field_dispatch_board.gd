@@ -26,24 +26,13 @@ var detail_text: Label
 var detail_rows: Array[Label] = []
 var depart_line: Label
 var toggles: Array[Button] = []
-var summary_line: Label
 signal relayout_requested
 var card_labels := []   # [title, count, line, state] per difficulty
 const ROWS := ["People involved", "Time of attack", "Scene of attack", "Investigation", "Guidance", "Equipment"]
 ## Public rules of the version 3 generator (nc_gen_v3.gd DIFFS). No case is read here.
-const DIFF_TEXT := [
-	{"line": "Time and place on record.", "para": "The time and place of the attack are established. Follow clear leads and make straightforward comparisons.",
-		"rows": ["6 of the 20 profiles", "On record", "Where the body was found", "Check the dates on clues and compare simple alibis", "First lead in the file, hints, Field Guide", "The issued field kit"],
-		"note": "The other 14 profiles signed out before the building closed. In People they stay greyed out as Not involved."},
-	{"line": "Time on record; more sources.", "para": "The time and place are established. Connect records, objects and independent sources to reconstruct who did what.",
-		"rows": ["8 of the 20 profiles", "On record", "Where the body was found", "More alibis to cross-check; some files compare an original with a copy", "First lead in the file, hints, Field Guide", "The issued field kit"],
-		"note": "The other 12 profiles were not inside. In People they stay greyed out as Not involved."},
-	{"line": "Work out when and where.", "para": "Only the discovery is on record. Establish when the attack happened and whether it happened where the body was found.",
-		"rows": ["12 of the 20 profiles", "Reconstruct it; only the discovery is on record", "May differ from where the body was found", "Order events from timed records, then match the characteristics", "First lead in the file, hints, Field Guide", "The issued field kit"],
-		"note": "The other 8 profiles were not inside. In People they stay greyed out as Not involved."},
-	{"line": "All twenty in scope.", "para": "Check all twenty names on the register. Reconcile records and alibis, sometimes for whole groups at once, and support each conclusion with the records that prove it.",
-		"rows": ["All 20 profiles", "Reconstruct it; only the discovery is on record", "May differ from where the body was found", "Groups may share one alibi; reconcile every record", "First lead in the file, hints, Field Guide", "The issued field kit"],
-		"note": "Check timed records for every profile, including anyone on outside duty."},
+const DUTIES := [
+	"Time and place on record.", "Time on record, more sources.",
+	"Work out when and where.", "All twenty in scope."
 ]
 
 func rect(parent:Control, at:Rect2, color:Color) -> ColorRect:
@@ -91,29 +80,182 @@ func button(parent:Control, value:String, at:Rect2, side:int, callback:Callable,
 	b.pressed.connect(callback)
 	return b
 
-func paper(parent:Control, at:Rect2, angle:float, color:Color) -> Control:
-	var sheet := Control.new()
-	sheet.position = at.position
-	sheet.size = at.size
-	sheet.pivot_offset = at.size * .5
-	sheet.rotation_degrees = angle
-	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+const PRINTS := [
+	preload("res://assets/ui/dispatch/ward.jpg"),
+	preload("res://assets/ui/dispatch/cinema.jpg"),
+	preload("res://assets/ui/dispatch/post.jpg"),
+	preload("res://assets/ui/dispatch/chapel.jpg")
+]
+const NARROW := preload("res://assets/fonts/LiberationSansNarrow-Bold.ttf")
+const MUSLIN := preload("res://assets/ui/page_plain.png")
+const GUM := preload("res://assets/ui/tape.png")
+const CLOTH := preload("res://assets/ui/leather.png")
+const EVERGREEN := Color("#16302f")
+const GOLD := Color("#dcb97b")
+const CARD := Color("#f0e2bd")
+const PEN := Color("#202823")
+const OXBLOOD := Color("#852f21")
+const INKS := [Color("#345639"),Color("#234863"),Color("#835014"),Color("#832820")]
+var mounts:Array[Panel]=[]
+var selection_note:Label
+
+func _print(parent:Control,tex:Texture2D,area:Rect2,tint:Color) -> TextureRect:
+	var img:=TextureRect.new()
+	img.texture=tex
+	img.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode=TextureRect.STRETCH_SCALE
+	img.position=area.position
+	img.size=area.size
+	img.modulate=tint
+	img.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	parent.add_child(img)
+	return img
+
+func _wash(parent:Control,area:Rect2,fill:Color,edge:Color,wide:int,blur:=0) -> Panel:
+	var panel:=Panel.new()
+	var box:=StyleBoxFlat.new()
+	box.bg_color=fill
+	box.border_color=edge
+	box.set_border_width_all(wide)
+	box.set_corner_radius_all(2)
+	box.shadow_size=blur
+	box.shadow_color=Color(0.048,0.023,0.006,.64)
+	box.shadow_offset=Vector2(3,blur*.46)
+	panel.add_theme_stylebox_override("panel",box)
+	panel.position=area.position
+	panel.size=area.size
+	panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	parent.add_child(panel)
+	return panel
+
+func _type(parent:Control,value:String,area:Rect2,points:int,font:Font,color:Color,align:=HORIZONTAL_ALIGNMENT_LEFT)->Label:
+	var t:=ink(parent,value,area,points,font,color)
+	t.horizontal_alignment=align
+	t.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	return t
+
+func _slip(parent:Control,area:Rect2,tint:Color,angle:float) -> Control:
+	var sheet:=Control.new()
+	sheet.position=area.position
+	sheet.size=area.size
+	sheet.pivot_offset=area.size*.5
+	sheet.rotation_degrees=angle
+	sheet.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	parent.add_child(sheet)
-	rect(sheet, Rect2(Vector2(5,9),at.size+Vector2(3,2)),Color(0.10,0.06,0.03,.60))
-	rect(sheet,Rect2(Vector2.ZERO,at.size),color)
+	var local:=Rect2(Vector2.ZERO,area.size)
+	_wash(sheet,local,tint,Color("#f5eace"),2,14)
+	_print(sheet,MUSLIN,local,Color(1.,.96,.89,.54))
 	return sheet
 
-func tack(parent:Control, x:float, y:float) -> void:
-	for detail in [[3,5,20,Color("#624532")],[0,0,20,Color("#572c22")],[1,-3,17,Color("#9a5142")],[4,-2,7,Color("#d08d76")]]:
-		var cap := Panel.new()
-		var style := StyleBoxFlat.new()
-		style.bg_color = detail[3]
-		style.set_corner_radius_all(10)
-		cap.add_theme_stylebox_override("panel",style)
-		cap.position = Vector2(x+detail[0],y+detail[1])
-		cap.size = Vector2.ONE*int(detail[2])
-		cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		parent.add_child(cap)
+func _head(side:int,section:String,number:String) -> void:
+	var x:=side*WIDTH+42
+	_wash(self,Rect2(x,20,1516,74),EVERGREEN,Color("#956a3d"),4,10)
+	_wash(self,Rect2(x+9,29,1498,56),Color.TRANSPARENT,Color("#a68859"),1)
+	_type(self,number,Rect2(x+26,24,76,62),36,TYPEWRITER,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
+	rect(self,Rect2(x+112,37,2,40),GOLD)
+	_type(self,section,Rect2(x+143,24,912,62),38,FACE,STOCK)
+	_type(self,"COLD CASE UNIT     /     FIELD SERVICES",Rect2(x+802,23,664,64),24,TYPEWRITER,GOLD,HORIZONTAL_ALIGNMENT_RIGHT)
+
+func _key(b:Button,fill:Color,fg:Color,pt:int,font:Font) -> void:
+	b.add_theme_font_override("font",font)
+	b.add_theme_font_size_override("font_size",pt+(2 if GameState.text_large else 0))
+	for state in ["normal","hover","pressed","focus","disabled"]:
+		var st:=StyleBoxFlat.new()
+		st.bg_color=fill.lightened(.09) if state=="hover" else (fill.darkened(.13) if state=="pressed" else fill)
+		st.border_color=Color("#997749") if fg!=PEN else Color("#867457")
+		st.set_border_width_all(2)
+		st.border_width_bottom=5
+		st.set_corner_radius_all(3)
+		st.shadow_color=Color(0,0,0,.32)
+		st.shadow_size=4
+		st.shadow_offset=Vector2(1,3)
+		if state=="focus":
+			st.draw_center=false
+			st.border_color=Color("#dda94d")
+			st.set_border_width_all(4)
+			for s in [SIDE_BOTTOM,SIDE_LEFT,SIDE_RIGHT,SIDE_TOP]:st.set_expand_margin(s,3)
+			st.shadow_size=0
+		b.add_theme_stylebox_override(state,st)
+	for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_disabled_color"]:
+		b.add_theme_color_override(state,fg)
+
+func _addresses() -> void:
+	_head(0,"Field addresses","01")
+	map_buttons.resize(4)
+	stamps.resize(4)
+	mounts.resize(4)
+	for slot in 4:
+		var idx:int=slot
+		var at:=Vector2(84+740*(slot%2),118+330*floori(slot/2.0))
+		var card:=_slip(self,Rect2(at,Vector2(692,302)),Color("#fff6e2"),[-.65,.85,.58,-.8][slot])
+		var photo:=_print(card,PRINTS[idx],Rect2(14,14,664,214),Color("#fff6e8"))
+		photo.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		_wash(card,Rect2(14,14,664,214),Color.TRANSPARENT,Color("#382a1e"),3)
+		var title_text:=Terms.pavilion(ND.MAPS[idx].id)
+		_wash(card,Rect2(25,240,64,48),EVERGREEN,GOLD,2)
+		_type(card,"%02d"%(idx+1),Rect2(25,238,64,50),29,TYPEWRITER,STOCK,HORIZONTAL_ALIGNMENT_CENTER)
+		_type(card,title_text,Rect2(109,230,556,63),42,BODY,PEN)
+		for edge in [-1,1]:
+			var corner:=_print(card,GUM,Rect2(346+edge*314-44,10,88,23),Color(.97,.87,.71,.79))
+			corner.pivot_offset=Vector2(44,11)
+			corner.rotation_degrees=34.*edge
+		var seal:=_wash(card,Rect2(467,157,200,58),OXBLOOD,Color("#efc68b"),3,5)
+		seal.rotation_degrees=-2.
+		var stamp:=_type(seal,"SELECTED",Rect2(1,1,198,54),31,TYPEWRITER,Color("#fff8dc"),HORIZONTAL_ALIGNMENT_CENTER)
+		mounts[idx]=seal
+		stamps[idx]=stamp
+		var b:=button(card,title_text,Rect2(Vector2.ZERO,card.size),0,pick_map.bind(idx))
+		for state in ["normal","pressed","hover","focus"]:
+			var outline:=StyleBoxFlat.new()
+			outline.draw_center=false
+			outline.border_color=Color("#e9ad5b")
+			outline.set_border_width_all(5 if state in ["hover","focus"] else 0)
+			b.add_theme_stylebox_override(state,outline)
+		for state in ["font_color","font_hover_color","font_focus_color","font_pressed_color"]:
+			b.add_theme_color_override(state,Color.TRANSPARENT)
+		map_buttons[idx]=b
+	resume=button(self,"Continue Case",Rect2(82,782,744,89),0,func()->void:continue_requested.emit(),true)
+	_key(resume,EVERGREEN,STOCK,31,NARROW)
+	selection_note=_type(self,"",Rect2(98,792,764,66),34,BODY,STOCK)
+	var prepare:=button(self,"Prepare departure  →",Rect2(899,782,619,89),0,face_requested.emit.bind(1),true)
+	_key(prepare,OXBLOOD,Color("#fff3d4"),38,FACE)
+
+func _order() -> void:
+	_head(1,"Dispatch order","02")
+	var x:=WIDTH
+	_wash(self,Rect2(x+49,119,1502,743),Color("#8c6843"),Color("#c79d62"),5,14)
+	var left:=_slip(self,Rect2(x+68,132,665,711),Color("#eadabd"),-.34)
+	var right:=_slip(self,Rect2(x+755,128,775,720),Color("#f7edd1"),.32)
+	rect(left,Rect2(27,29,8,90),OXBLOOD)
+	summary=_type(left,"",Rect2(56,24,593,66),44,FACE,PEN)
+	mode_note=_type(left,"Choose a difficulty",Rect2(56,84,572,45),29,BODY,Color("#514432"))
+	for i in ND.DIFFS.size():
+		var b:=_difficulty_card(left,i)
+		b.position=Vector2(30,151+133*i)
+		b.size=Vector2(605,118)
+		diff_buttons.append(b)
+	rect(right,Rect2(36,105,703,3),Color("#855e3f"))
+	detail_title=_type(right,"",Rect2(36,24,696,73),50,FACE,PEN)
+	detail_text=_type(right,"",Rect2(36,112,702,89),26,BODY,TYPE)
+	detail_text.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	for r in ROWS.size():
+		var top:int=211+r*42
+		rect(right,Rect2(36,top,699,1),Color("#998665"))
+		_type(right,ROWS[r],Rect2(37,top,214,41),24,NARROW,Color("#574a34"))
+		detail_rows.append(_type(right,"",Rect2(255,top,485,41),24,NARROW,PEN))
+	depart_line=_type(right,"",Rect2(36,468,706,40),22,BODY,PEN)
+	for i in 2:
+		var c:=button(right,"",Rect2(36+350*i,516,337,58),1,_toggle.bind(["subtitles","text_large"][i]))
+		_key(c,Color("#e2d5b6"),PEN,25,NARROW)
+		c.set_meta("label",["Subtitles","Large text"][i])
+		c.set_meta("key",["subtitles","text_large"][i])
+		toggles.append(c)
+	tool_note=_type(right,"",Rect2(36,579,707,46),21,NARROW,SEAL)
+	tool_note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	var back:=button(right,"←  Addresses",Rect2(36,630,278,67),1,face_requested.emit.bind(0))
+	_key(back,EVERGREEN,STOCK,26,TYPEWRITER)
+	depart=button(right,"Depart",Rect2(334,630,397,67),1,_depart,true)
+	_key(depart,OXBLOOD,Color("#fff3d4"),38,FACE)
 
 func _ready() -> void:
 	# CaseMenu owns the shared file-generation logic, but this surface uses no book layout.
@@ -132,170 +274,28 @@ func _ready() -> void:
 		board.size = Vector2(WIDTH,900)
 		board.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(board)
-	var title := paper(self,Rect2(86,18,815,76),-.7,Color("#423b30"))
-	ink(title,"COLD CASE UNIT   /   FIELD ADDRESSES",Rect2(22,4,782,65),45,FACE,STOCK)
-	for slot in 4:
-		var idx: int = [0,3,2,1][slot]
-		var at := Vector2(108+slot%2*765,111+floori(slot/2.0)*347)
-		var card := paper(self,Rect2(at,Vector2(610,318)),[-1.8,1.3,1.1,-1.2][slot],Color("#f4efdf"))
-		var photo := TextureRect.new()
-		photo.position = Vector2(14,13)
-		photo.size = Vector2(582,236)
-		photo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		photo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		card.add_child(photo)
-		var key := "pavilon_%s.jpg" % ND.MAPS[idx].id
-		if _tex.has(key): photo.texture = _tex[key]
-		else:
-			_photo_slots[key] = photo
-			set_process(true)
-		var title_text := Terms.pavilion(ND.MAPS[idx].id)
-		ink(card,title_text,Rect2(23,251,565,59),42,BODY)
-		var label:String=["01  /  Admission ward","02  /  Projection room","03  /  Parcel depot","04  /  Parish records"][idx]
-		rect(card,Rect2(14,13,388,46),Color("#181611cd"))
-		ink(card,label,Rect2(25,11,380,47),26,TYPEWRITER,STOCK)
-		var stamp := ink(card,"SELECTED",Rect2(391,194,190,49),31,TYPEWRITER,Color.WHITE)
-		stamp.add_theme_color_override("font_outline_color",SEAL)
-		stamp.add_theme_constant_override("outline_size",10)
-		tack(card,291,-4)
-		var b := button(card,title_text,Rect2(Vector2.ZERO,card.size),0,pick_map.bind(idx))
-		for state in ["normal","pressed","hover","focus"]:
-			var outline := StyleBoxFlat.new()
-			outline.draw_center = false
-			outline.border_color = Color("#835239")
-			outline.set_border_width_all(6 if state in ["hover","focus"] else 0)
-			b.add_theme_stylebox_override(state,outline)
-		for state in ["font_color","font_hover_color","font_focus_color","font_pressed_color"]:
-			b.add_theme_color_override(state,Color.TRANSPARENT)
-		map_buttons.resize(4)
-		stamps.resize(4)
-		map_buttons[idx] = b
-		stamps[idx] = stamp
-	resume = button(self,"Continue Case",Rect2(108,806,600,70),0,func() -> void: continue_requested.emit(),true)
-	resume.add_theme_font_size_override("font_size",28 + (3 if GameState.text_large else 0))
-	button(self,"Prepare departure  →",Rect2(884,806,570,70),0,face_requested.emit.bind(1),true)
-	# Dispatch order: an ochre folder with two sheets, like the earlier selection screen.
-	var folder := paper(self,Rect2(WIDTH+46,22,1508,858),0,Color("#a98a4f"))
-	var tab := paper(folder,Rect2(40,-14,360,40),0,Color("#c2a466"))
-	ink(tab,"COLD CASE UNIT",Rect2(16,2,330,36),24,FACE,Color("#4a3a22"))
-	var left := paper(folder,Rect2(22,34,654,800),-.35,Color("#e6dcc4"))
-	var right := paper(folder,Rect2(692,26,794,812),.3,Color("#f1ebdc"))
-	tack(right,390,-6)
-	var lcol := VBoxContainer.new()
-	lcol.position = Vector2(44,30)
-	lcol.size = Vector2(574,750)
-	lcol.add_theme_constant_override("separation",8)
-	lcol.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	left.add_child(lcol)
-	_row_label(lcol,"Dispatch Order",56,FACE,TYPE)
-	var rule := ColorRect.new()
-	rule.color = Color("#a3241c")
-	rule.custom_minimum_size = Vector2(180,4)
-	rule.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	lcol.add_child(rule)
-	summary = _row_label(lcol,"",30,FACE,Color("#4a4238"))
-	mode_note = _row_label(lcol,"Every address is dark, old and half-powered. Your torch and the field computer (J) are always with you.",21,BODY,Color("#2f2a23"))
-	mode_note.custom_minimum_size = Vector2(574,0)
-	var gap := Control.new()
-	gap.custom_minimum_size.y = 6
-	lcol.add_child(gap)
-	for i in ND.DIFFS.size():
-		diff_buttons.append(_difficulty_card(lcol,i))
-	# right sheet: detail of the chosen difficulty, read from the same state as the cards
-	var rcol := VBoxContainer.new()
-	rcol.position = Vector2(40,24)
-	rcol.size = Vector2(714,770)
-	rcol.add_theme_constant_override("separation",6)
-	rcol.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	right.add_child(rcol)
-	detail_title = _row_label(rcol,"",58,FACE,TYPE)
-	detail_text = _row_label(rcol,"",23,BODY,TYPE)
-	detail_text.custom_minimum_size = Vector2(714,0)
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation",18)
-	grid.add_theme_constant_override("v_separation",2)
-	rcol.add_child(grid)
-	for r in ROWS.size():
-		var k := _row_label(grid,ROWS[r],20,BODY,Color("#4a4238"))
-		k.custom_minimum_size = Vector2(152,0)
-		var v := _row_label(grid,"",20,BODY,TYPE)
-		v.custom_minimum_size = Vector2(544,0)
-		detail_rows.append(v)
-	depart_line = _row_label(rcol,"",20,BODY,Color("#2f2a23"))   # not-involved note
-	depart_line.custom_minimum_size = Vector2(714,0)
-	var access := HBoxContainer.new()
-	access.add_theme_constant_override("separation",12)
-	rcol.add_child(access)
-	for t in [["Subtitles","subtitles"],["Large text","text_large"]]:
-		var c := button(access,"",Rect2(),1,_toggle.bind(t[1]))
-		c.custom_minimum_size = Vector2(250,48)
-		c.add_theme_font_override("font",BODY)
-		c.add_theme_font_size_override("font_size",23 + (3 if GameState.text_large else 0))
-		c.set_meta("label",t[0])
-		c.set_meta("key",t[1])
-		toggles.append(c)
-	tool_note = _row_label(rcol,"",19,BODY,SEAL)
-	tool_note.custom_minimum_size = Vector2(714,0)
-	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rcol.add_child(spacer)
-	summary_line = _row_label(rcol,"",24,FACE,TYPE)
-	summary_line.custom_minimum_size = Vector2(714,0)
-	var bottom := HBoxContainer.new()
-	bottom.add_theme_constant_override("separation",16)
-	bottom.alignment = BoxContainer.ALIGNMENT_END
-	rcol.add_child(bottom)
-	var back := button(bottom,"←  Addresses",Rect2(),1,face_requested.emit.bind(0))
-	back.custom_minimum_size = Vector2(240,72)
-	back.add_theme_font_size_override("font_size",24 + (3 if GameState.text_large else 0))
-	depart = button(bottom,"Depart",Rect2(),1,_depart,true)
-	depart.custom_minimum_size = Vector2(400,80)
-	depart.add_theme_font_override("font",FACE)
-	depart.add_theme_font_size_override("font_size",48 + (3 if GameState.text_large else 0))
-	for state in ["normal","hover","pressed","disabled"]:
-		var red := StyleBoxFlat.new()
-		red.bg_color = {"normal":Color("#a3362c"),"hover":Color("#b8443a"),"pressed":Color("#7f2820"),"disabled":Color("#8a776c")}[state]
-		red.border_color = Color("#5e1a14")
-		red.border_width_bottom = 4
-		red.shadow_color = Color(0,0,0,.35)
-		red.shadow_size = 4
-		red.shadow_offset = Vector2(2,3)
-		depart.add_theme_stylebox_override(state,red)
-	for state in ["font_color","font_hover_color","font_focus_color","font_pressed_color","font_disabled_color"]:
-		depart.add_theme_color_override(state,Color("#fbf3e4"))
+		board.modulate=Color("#b29880") if side==0 else Color("#9b8166")
+		_print(self,CLOTH,Rect2(WIDTH*side,0,WIDTH,900),Color(1.,.96,.79,.18 if side==0 else .44))
+	_addresses()
+	_order()
 	_wire_focus()
 	show_maps()
-
-## A label in a container: wraps, never takes the mouse.
-func _row_label(parent:Control, value:String, points:int, font:Font, color:Color) -> Label:
-	var l := Label.new()
-	l.text = value
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_font_override("font",font)
-	l.add_theme_font_size_override("font_size",points + (3 if GameState.text_large else 0))
-	l.add_theme_color_override("font_color",color)
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(l)
-	return l
 
 ## One large card per difficulty: the whole card is the button.
 func _difficulty_card(parent:Control, i:int) -> Button:
 	var b := Button.new()
 	b.text = ""
-	b.custom_minimum_size = Vector2(574,100 + (12 if GameState.text_large else 0))
+	b.custom_minimum_size = Vector2(605,118)
 	b.focus_mode = Control.FOCUS_ALL
 	parent.add_child(b)
 	controls[1].append(b)
 	b.pressed.connect(pick_diff.bind(i))
 	b.mouse_entered.connect(func() -> void:
 		if i != sel_diff: GameState.play_2d("paper", -32.0, 1.35))
-	var t := ink(b, Terms.difficulty(i).to_upper(), Rect2(30,4,380,56), 38, FACE)
-	var n := ink(b, "%d involved / 20 profiles  ·  %s" % [ND.DIFFS[i].people, DIFF_TEXT[i].line], Rect2(30,58,536,44), 20, BODY, Color("#2f2a23"))
+	var t := ink(b, Terms.difficulty(i).to_upper(), Rect2(30,8,355,56), 36, FACE)
+	var n := ink(b, "%d people  /  %s" % [ND.DIFFS[i].people, DUTIES[i]], Rect2(30,62,561,44), 25, NARROW, Color("#2f2a23"))
 	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var st := ink(b, "", Rect2(340,12,214,36), 20, TYPEWRITER, Color(LEVEL_COLORS[i]).darkened(.3))
+	var st := ink(b, "", Rect2(376,17,206,36), 24, TYPEWRITER, Color(LEVEL_COLORS[i]).darkened(.3))
 	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var edge := _card_edge(i)
 	edge.size.y = b.custom_minimum_size.y
@@ -304,15 +304,15 @@ func _difficulty_card(parent:Control, i:int) -> Button:
 	return b
 
 func _card_style(i:int, selected:bool, state:String) -> StyleBoxFlat:
-	var c: Color = LEVEL_COLORS[i]
+	var c: Color = INKS[i]
 	var st := StyleBoxFlat.new()
 	if state == "focus":
 		# Keyboard focus is a thin cool-grey ring outside the card with a gap, never a
-		# coloured border: the colour, tint and "✓ SELECTED" belong to the chosen level.
+		# coloured border: the colour, tint and "SELECTED" belong to the chosen level.
 		st.draw_center = false
 		st.border_color = Color("#5f6b74")
-		st.set_border_width_all(2)
-		for side in [SIDE_LEFT,SIDE_RIGHT,SIDE_TOP,SIDE_BOTTOM]: st.set_expand_margin(side,8)
+		st.set_border_width_all(3)
+		for side in [SIDE_LEFT,SIDE_RIGHT,SIDE_TOP,SIDE_BOTTOM]: st.set_expand_margin(side,4)
 		st.set_corner_radius_all(4)
 		return st
 	st.bg_color = Color("#f4eddb").lerp(c, .17) if selected else Color("#efe6cf")
@@ -379,31 +379,39 @@ func pick_diff(i:int) -> void:
 
 func show_maps() -> void:
 	if not is_instance_valid(summary): return
-	for i in stamps.size(): stamps[i].visible = i == sel_map
+	for i in stamps.size():
+		stamps[i].visible = i == sel_map
+		mounts[i].visible = i == sel_map
 	for i in diff_buttons.size():
 		var sel := i == sel_diff
 		for state in ["normal","hover","pressed","focus"]:
 			diff_buttons[i].add_theme_stylebox_override(state, _card_style(i, sel, state))
-		card_labels[i][0].add_theme_color_override("font_color", LEVEL_COLORS[i] if sel else TYPE)
-		card_labels[i][3].text = "✓ SELECTED" if sel else ""
+		card_labels[i][0].add_theme_color_override("font_color", INKS[i] if sel else TYPE)
+		card_labels[i][3].text = "SELECTED" if sel else ""
 		card_labels[i][2].visible = not sel
-	var d: Dictionary = DIFF_TEXT[sel_diff]
 	detail_title.text = Terms.difficulty(sel_diff).to_upper()
-	detail_title.add_theme_color_override("font_color", LEVEL_COLORS[sel_diff])
-	detail_text.text = d.para
-	for r in detail_rows.size(): detail_rows[r].text = d.rows[r]
-	summary.text = "%s  ·  Difficulty" % Terms.pavilion(ND.MAPS[sel_map].id)
-	depart_line.text = d.note
-	summary_line.text = "%s · %s · %d involved" % [Terms.pavilion(ND.MAPS[sel_map].id), Terms.difficulty(sel_diff), ND.DIFFS[sel_diff].people]
+	detail_title.add_theme_color_override("font_color", INKS[sel_diff])
+	detail_text.text = [
+		"Time and place are known. Compare the dates on records and test each alibi.",
+		"Reconstruct who did what. Look for discrepancies between a record and its copy.",
+		"Establish the time and place of the attack. The body may have been moved.",
+		"Test all twenty accounts. A single record can confirm or contradict a whole group."
+	][sel_diff]
+	var details:Array=["All 20 profiles" if sel_diff==3 else "%d of the 20 profiles"%ND.DIFFS[sel_diff].people,"On record" if sel_diff<2 else "Reconstruct from the records","Discovery site" if sel_diff<2 else "May differ from discovery site",["Dates and individual alibis","Cross-check independent sources","Sequence of events and comparisons","Reconcile individual and group alibis"][sel_diff],"First lead, hints and field guide",""]
+	for r in detail_rows.size():detail_rows[r].text=details[r]
+	summary.text=Terms.pavilion(ND.MAPS[sel_map].id)
+	depart_line.text="Grey names in People are outside this inquiry." if sel_diff<3 else "Include staff on outside duty in your checks."
 	for t: Button in toggles:
 		t.text = "%s: %s" % [String(t.get_meta("label")), "On" if bool(GameState.get(String(t.get_meta("key")))) else "Off"]
 	var kit_key:=preload("res://scripts/cases/case_brief.gd").key_name("field_kit")
 	detail_rows[5].text = tr("Six tools (%s) · %s") % [kit_key, tr("dual-deck recorder") if upgraded else tr("single-deck recorder")]
 	var save := CaseFileScript.load_save() if CaseFileScript.has_save() else {}
 	resume.visible = not save.is_empty()
+	selection_note.visible=save.is_empty()
+	selection_note.text="Selected    /    "+summary.text
 	var saved_case: Dictionary = save.get("case", {})
 	resume.text = "Continue Case  ·  %s" % str(saved_case.get("code", "")) if not save.is_empty() else ""
-	tool_note.text = ("Case %s is in progress. Departing shelves it in the Archive; you can reopen it there." % str(saved_case.get("code", ""))) if not save.is_empty() else ""
+	tool_note.text = ("Case %s will move to the archive. You can reopen it there." % str(saved_case.get("code", ""))) if not save.is_empty() else ""
 	if depart and not _busy:
 		depart.text = "Depart"
 		depart.disabled = false

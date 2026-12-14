@@ -246,7 +246,7 @@ func planning_wall() -> void:
 		var frame := Geo.node(self,BOARD_CENTER if side == 0 else ORDER_CENTER)
 		frame.rotation_degrees.y = 11.0 if side == 0 else 0.0
 		board_frames.append(frame)
-		var trim := Mats.dark_metal() if side == 0 else Mats.wood()
+		var trim := Mats.wood()
 		Geo.box(frame,Vector3(BOARD_SIZE.x+.10,BOARD_SIZE.y+.10,.095),Vector3(0,0,-.055),Mats.wood())
 		for x in [-1,1]:
 			var edge: float = x*(BOARD_SIZE.x*.5+.024)
@@ -255,6 +255,26 @@ func planning_wall() -> void:
 				Geo.cyl(frame,.009,.006,Vector3(edge,y*(BOARD_SIZE.y*.5-.026),.053),Mats.chrome(),Vector3(90,0,0),12)
 		for y in [-1,1]:
 			Geo.box(frame,Vector3(BOARD_SIZE.x,.048,.097),Vector3(0,y*(BOARD_SIZE.y*.5+.024),0),trim)
+		var detail:=Geo.node(frame,Vector3.ZERO)
+		_joinery(detail,BOARD_SIZE,.046)
+		var clip:=Mats.solid(Color("#987343"),.43,.67)
+		for edge in [-1,1]:
+			for y in [-1,1]:
+				for offset in [.056,.122]:
+					var anchor:=Vector3(edge*(BOARD_SIZE.x*.5-offset),y*(BOARD_SIZE.y*.5+.016),.081)
+					Geo.cyl(detail,.0085,.007,anchor,clip,Vector3(90,0,0),16)
+		# Rounded enamel pins aligned with the printed photograph margins.
+		if side==0:
+			for slot in 4:
+				var pos:=Vector3(((430.+740.*(slot%2))/1600.-.5)*BOARD_SIZE.x,(.5-(126.+330.*floori(slot/2.))/900.)*BOARD_SIZE.y,.016)
+				Geo.cyl(detail,.012,.026,pos,clip,Vector3(90,0,0),16)
+				Geo.cyl(detail,.019,.012,pos+Vector3.BACK*.015,Mats.solid(Color("#892f20"),.32),Vector3(90,0,0),24)
+				Geo.cyl(detail,.006,.003,pos+Vector3.BACK*.022,clip,Vector3(90,0,0),16)
+		else:
+			for x in [-.71,.66]:
+				Geo.box(detail,Vector3(.195,.033,.014),Vector3(x,.556,.021),clip)
+				Geo.cyl(detail,.009,.181,Vector3(x,.57,.033),Mats.chrome(),Vector3(0,0,90),20)
+		StaticBatcher.merge(detail,func(_p:Vector3)->String:return "joinery")
 		var front := MeshInstance3D.new()
 		var quad := QuadMesh.new()
 		quad.size = BOARD_SIZE
@@ -271,6 +291,9 @@ func planning_wall() -> void:
 				Geo.box(frame,Vector3(.09,.042,.49),Vector3(x,-1.98,-.055),trim)
 			Geo.collider(frame,Vector3(BOARD_SIZE.x+.1,BOARD_SIZE.y+.1,.105),Vector3(0,0,-.054))
 		else:
+			for s in [-1,1]:
+				for y in [-.59,.59]:
+					Geo.box(frame,Vector3(.095,.12,.112),Vector3(1.19*s,y,-.15),Mats.dark_metal())
 			Geo.box(frame,Vector3(BOARD_SIZE.x,.043,.15),Vector3(0,-BOARD_SIZE.y*.5-.061,.02),trim)
 	lamp(Vector3(1.33,3.39,-3.56),true,4.7)
 	work_light(Vector3(.34,3.37,-2.66),Vector3(.05,1.9,-4.0),Color("#ffddae"),1.76,64)
@@ -285,8 +308,8 @@ func set_board_texture(texture:Texture2D) -> void:
 		material.metallic_specular = .06
 		material.emission_enabled = true
 		material.emission_texture = texture
-		material.emission_energy_multiplier = .28 if side==1 else .23
-		if side==1: material.albedo_color=Color("#d3cfc9")
+		material.emission_energy_multiplier = .27 if side==1 else .33
+		material.albedo_color=Color("#a3a09c") if side==1 else Color("#c1bfba")
 		board_meshes[side].material_override = material
 
 func work_light(at: Vector3, aim: Vector3, col: Color, energy: float, cone: float) -> void:
@@ -369,19 +392,12 @@ func issue_counter() -> void:
 		Geo.box(kit,Vector3(.065,.059,.02),Vector3(side*.31,0,.257),Mats.chrome())
 	for x in [-.414,-.18,.06,.29,.414]:
 		Geo.box(kit,Vector3(.027,.041,.44),Vector3(x,.073,0),Mats.rubber())
-	var torch:=Geo.node(kit,Vector3(-.30,.105,0))
-	Geo.cyl(torch,.032,.22,Vector3.ZERO,Mats.dark_metal(),Vector3(90,0,0))
-	Geo.cyl(torch,.054,.064,Vector3(0,0,-.113),Mats.dark_metal(),Vector3(90,0,0))
-	Geo.cyl(torch,.045,.009,Vector3(0,0,-.15),Mats.glass(),Vector3(90,0,0))
-	Geo.box(torch,Vector3(.021,.012,.029),Vector3(0,.035,.033),Mats.rubber())
-	# Anodised body, reflector, dust seals, grip rings and a recessed switch.
-	for i in 8:
-		Geo.cyl(torch,.033,.003,Vector3(0,0,.024+i*.010),Mats.rubber(),Vector3(90,0,0),32)
-	for z in [-.143,-.133,-.083,.107]:
-		Geo.cyl(torch,.055 if z<0 else .034,.004,Vector3(0,0,z),Mats.dark_metal(),Vector3(90,0,0),40)
-	Geo.torus(torch,.039,.047,Vector3(0,0,-.154),Mats.chrome(),Vector3(90,0,0))
-	Geo.cyl(torch,.010,.005,Vector3(0,.043,.033),Mats.metal_green(),Vector3.ZERO,20)
-	Geo.box(kit,Vector3(.066,.018,.15),Vector3(-.30,.068,.033),Mats.rubber())
+	var holder:=Geo.node(kit,Vector3(-.30,.084,0))
+	holder.rotation_degrees.x=-90
+	_display_body(holder,"torch")
+	Geo.box(kit,Vector3(.059,.004,.161),Vector3(-.30,.059,0),Mats.rubber())
+	Geo.box(kit,Vector3(.1,.001,.022),Vector3(-.30,.060,.159),Mats.sheet())
+	Geo.label(kit,"LIGHT",Vector3(-.30,.0613,.159),Vector3(-90,0,0),24,.00048,Color("#29322e"))
 	for id in ["print","sample","lift_tape","tweezers"]:
 		var x:float={"print":-.102,"sample":.124,"lift_tape":.35,"tweezers":.225}[id]
 		var y:float={"print":.080,"sample":.069,"lift_tape":.064,"tweezers":.067}[id]
@@ -400,26 +416,7 @@ func issue_counter() -> void:
 	kit_player=prop("case_recorder",at+Vector3(.76,.899,.02),-14,.85)
 	for i in 3:
 		prop("tin_box",at+Vector3(-.87,.90+i*.055,-.03),i*3,.37)
-	var rack:=Vector3(3.765,1.91,-3.99)
-	Geo.box(self,Vector3(1.698,1.28,.074),rack,Mats.wood())
-	for i in 4:
-		var x:float= rack.x-.594+i*.396
-		Geo.box(self,Vector3(.029,.78,.045),Vector3(x,1.95,rack.z+.08),Mats.dark_metal())
-		for y in [1.73,2.12]:
-			Geo.box(self,Vector3(.12,.026,.13),Vector3(x,y,rack.z+.12),Mats.chrome())
-	for j in 4:
-		var device:Node3D=load("res://assets/models/field_equipment/"+["torch","camera","ap2","ls3"][j]+".glb").instantiate()
-		add_child(device)
-		var bounds:=AABB()
-		for mesh:MeshInstance3D in device.find_children("*","MeshInstance3D",true,false):
-			var part:AABB=(device.global_transform.affine_inverse()*mesh.global_transform)*mesh.get_aabb()
-			bounds=part if not bounds.has_volume() else bounds.merge(part)
-		var factor:=minf(.352/maxf(.001,bounds.size.x),.366/maxf(.001,bounds.size.y))
-		factor=minf(factor,.198/maxf(.001,bounds.size.z))
-		device.scale*=factor
-		device.position=Vector3(rack.x-.594+j*.396,1.745+bounds.size.y*factor*.5,rack.z+.113+bounds.size.z*factor*.5)-bounds.get_center()*factor
-		Geo.sign_plate(self,["LIGHT","CAMERA","AUDIO","FIELD PC"][j],Vector3(rack.x-.594+j*.396,1.573,rack.z+.06),0,.36,.076)
-	Geo.sign_plate(self,"FIELD EQUIPMENT",rack+Vector3(0,.49,.055),0,1.24,.15)
+	_equipment_wall()
 	prop("field_case",Vector3(3.36,.02,-3.64),-5,.84)
 	Unit.prop(self,"stacks1",Vector3(5.197,0,-3.647),-.015)
 	target("kit","Equipment counter",at+Vector3(0,1.04,0),Vector3(2.2,.72,.76),0)
@@ -464,3 +461,137 @@ func display_loadout(tool: String, upgraded: bool) -> void:
 	for id: String in case_tools:
 		case_tools[id].position.y=case_tools[id].get_meta("rest")+(.008 if tool==id else 0.)
 	kit_player.scale=Vector3.ONE*(.93 if upgraded else .85)
+
+const Tray = preload("res://scripts/cases/field_kit.gd")
+const Instruments = preload("res://scripts/cases/pavilion_fittings.gd")
+const Equipment = preload("res://scripts/cases/field_hand_rig.gd")
+const INDEX_FACE := "res://assets/fonts/LiberationSansNarrow-Bold.ttf"
+const STATION_FACE := "res://assets/fonts/Anton-Regular.ttf"
+
+# Recessed rail, inner bead and slotted screws. Local front is +Z.
+func _joinery(parent:Node3D, size:Vector2, depth:float) -> void:
+	var brass:=Mats.solid(Color("#987445"),.4,.62)
+	var shadow:=Mats.solid(Color("#241914"),.58)
+	var rim:=Mats.solid(Color("#603a25"),.55)
+	for s in [-1,1]:
+		for detail:Array in [[.046,0.,.019,shadow],[.038,.014,.017,rim],[.006,.026,.004,brass],[.006,.018,.019,shadow]]:
+			var w:float=detail[0]
+			var edge:float=.038 if detail[3]==shadow and w<.01 else .017
+			var z:float=depth+detail[1]
+			Geo.box(parent,Vector3(w,size.y+edge*2+w,detail[2]),Vector3((size.x*.5+edge)*s,0,z),detail[3])
+			Geo.box(parent,Vector3(size.x+edge*2-w,w,detail[2]),Vector3(0,(size.y*.5+edge)*s,z),detail[3])
+		for y in [-1,1]:
+			var p:=Vector3(s*(size.x*.5+.016),y*(size.y*.5+.016),depth+.033)
+			Geo.cyl(parent,.013,.008,p,brass,Vector3(90,0,0),16)
+			Geo.box(parent,Vector3(.016,.002,.001),p+Vector3.BACK*.0041,shadow,Vector3(0,0,y*31+s*16))
+
+func _display_body(parent:Node3D, kind:String) -> Node3D:
+	var root:=Geo.node(parent,Vector3.ZERO)
+	root.name="Model_"+kind
+	if Equipment.SOLIDS.has(kind):
+		var tool:=Equipment.SOLIDS[kind].instantiate() as Node3D
+		root.add_child(tool)
+		# The shelf faces the visitor. The view rig normally sees the back.
+		if kind=="camera":tool.rotation_degrees.y=163
+	else:
+		Instruments.tool_body(root,kind)
+	var box:=AABB()
+	var first:=true
+	for mesh:MeshInstance3D in root.find_children("*","MeshInstance3D",true,false):
+		var part:AABB=(parent.global_transform.affine_inverse()*mesh.global_transform)*mesh.get_aabb()
+		box=part if first else box.merge(part)
+		first=false
+	root.position=-box.get_center()
+	root.set_meta("bounds",box.size)
+	return root
+
+func _equipment_wall() -> void:
+	var cabinet:=Geo.node(self,Vector3(3.765,1.93,-3.99))
+	cabinet.name="EquipmentCabinet"
+	var fittings:=Geo.node(cabinet,Vector3.ZERO)
+	var brass:=Mats.solid(Color("#b18a52"),.48,.61)
+	var iron:=Mats.dark_metal()
+	var ink:=Color("#1a2521")
+	var bone:=Color("#f4e3b9")
+	var felt:=Mats.leather(Color("#26423f")).duplicate() as StandardMaterial3D
+	felt.roughness=.97
+	felt.metallic_specular=.14
+	var enamel:=Mats.solid(Color("#153132"),.4,.12)
+	var cotton:=Mats.solid(Color("#d4bd92"),1.)
+	cotton.metallic_specular=.04
+	var edges:=Mats.solid(Color("#573821"),.83)
+	var rubber:=Mats.rubber()
+	# Cabinet depth and book-matched support stiles. Attach below the sill.
+	Geo.box(fittings,Vector3(1.68,1.033,.067),Vector3.ZERO,Mats.wood())
+	Geo.box(fittings,Vector3(1.666,1.00,.119),Vector3(0,0,-.085),edges)
+	for s in [-1,1]:
+		var post:=Vector3(.754*s,-1.182,-.132)
+		Geo.box(fittings,Vector3(.075,1.48,.126),post,Mats.wood())
+		Geo.box(fittings,Vector3(.092,.042,.183),Vector3(post.x,-1.901,post.z),iron)
+		for y in [-.69,-1.54]:
+			Geo.box(fittings,Vector3(.067,.041,.19),Vector3(post.x,y,-.235),iron)
+			Geo.cyl(fittings,.011,.008,Vector3(post.x,y,-.066),brass,Vector3(90,0,0),18)
+	Geo.box(fittings,Vector3(1.46,.06,.062),Vector3(0,-.575,-.123),edges)
+	Geo.box(fittings,Vector3(1.596,.963,.014),Vector3(0,0,.038),felt)
+	_joinery(fittings,Vector2(1.594,.958),.05)
+	for s in [-1,1]:
+		Geo.box(fittings,Vector3(1.676,.039,.127),Vector3(0,s*.508,.087),Mats.wood())
+		Geo.box(fittings,Vector3(1.67,.005,.009),Vector3(0,s*.508,.151),brass)
+		Geo.box(fittings,Vector3(.03,1.,.112),Vector3(s*.82,0,.091),edges)
+	Geo.box(fittings,Vector3(1.554,.144,.012),Vector3(0,.381,.057),brass)
+	Geo.box(fittings,Vector3(1.538,.129,.006),Vector3(0,.381,.065),enamel)
+	Geo.label(cabinet,"FIELD  EQUIPMENT",Vector3(0,.385,.070),Vector3.ZERO,92,.00073,bone,STATION_FACE)
+	for s in [-1,1]:
+		Geo.label(cabinet,"COLD CASE UNIT" if s<0 else "ISSUE     /     06",Vector3(.534*s,.381,.070),Vector3.ZERO,56,.00055,bone,INDEX_FACE)
+		for y in [.34,.421]:Geo.cyl(fittings,.006,.003,Vector3(.748*s,y,.069),brass,Vector3(90,0,0),16)
+	var slots:=Geo.node(cabinet,Vector3.ZERO)
+	slots.name="FieldKit"
+	for i in Tray.IDS.size():
+		var id:String=Tray.IDS[i]
+		var x:float=(float(i)-2.5)*.255
+		var cell:=Geo.node(slots,Vector3(x,.097,.06))
+		cell.name="Slot%d"%(i+1)
+		cell.set_meta("tool",id)
+		cell.set_meta("caption",Tray.NAMES[i])
+		var tool:=_display_body(cell,id)
+		var bounds:Vector3=tool.get_meta("bounds")
+		# Real metre units. The holder meets the underside, leaving the face free.
+		var gap:=bounds.z*.5+.013
+		tool.position.z+=gap
+		var y:float=cell.position.y-bounds.y*.5
+		var w:=maxf(.049,bounds.x+.027)
+		var depth:=bounds.z+.025
+		Geo.box(fittings,Vector3(w,.009,depth),Vector3(x,y-.006,.06+depth*.5),iron)
+		Geo.box(fittings,Vector3(w-.006,.002,depth-.003),Vector3(x,y-.001,.06+depth*.5),rubber)
+		Geo.box(fittings,Vector3(w,.006,.006),Vector3(x,y-.004,.061+depth),brass)
+		for side in [-1,1]:
+			var yy:float=.097+bounds.y*.28*side
+			var span:=maxf(bounds.x,.018)
+			Geo.box(fittings,Vector3(span+.028,.011,.021),Vector3(x,yy,.053),iron)
+			for s in [-1,1]:
+				var px:float=x+s*(span*.5+.004)
+				Geo.box(fittings,Vector3(.006,.013,gap+.004),Vector3(px,yy,.06+gap*.5),brass)
+				Geo.cyl(fittings,.0047,.015,Vector3(px,yy,.065+gap),rubber,Vector3.ZERO,12)
+		if i<5:
+			Geo.box(fittings,Vector3(.008,.53,.013),Vector3(x+.1275,.035,.053),iron)
+			Geo.box(fittings,Vector3(.002,.527,.003),Vector3(x+.1275,.035,.061),brass)
+		Geo.box(fittings,Vector3(.237,.09,.014),Vector3(x,-.143,.055),brass)
+		Geo.box(fittings,Vector3(.224,.077,.003),Vector3(x,-.143,.064),cotton)
+		var text:String=Tray.NAMES[i].to_upper().replace("FINGERPRINT BRUSH","PRINT BRUSH")
+		var pixel:=minf(.00055,.206/preload("res://assets/fonts/LiberationSansNarrow-Bold.ttf").get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,64).x)
+		Geo.label(cabinet,text,Vector3(x,-.143,.067),Vector3.ZERO,64,pixel,ink,INDEX_FACE)
+		Geo.cyl(fittings,.029,.006,Vector3(x,.257,.052),brass,Vector3(90,0,0),28)
+		Geo.cyl(fittings,.025,.004,Vector3(x,.257,.057),enamel,Vector3(90,0,0),28)
+		Geo.label(cabinet,str(i+1),Vector3(x,.257,.061),Vector3.ZERO,56,.00068,bone,INDEX_FACE)
+	Geo.box(fittings,Vector3(1.60,.028,.14),Vector3(0,-.224,.102),Mats.wood())
+	for i in 3:
+		var x:float=(i-1)*.517
+		Geo.box(fittings,Vector3(.504,.198,.063),Vector3(x,-.355,.079),Mats.wood())
+		Geo.box(fittings,Vector3(.462,.16,.014),Vector3(x,-.355,.117),edges)
+		Geo.box(fittings,Vector3(.227,.061,.008),Vector3(x,-.327,.13),brass)
+		Geo.box(fittings,Vector3(.212,.046,.006),Vector3(x,-.327,.137),cotton)
+		Geo.label(cabinet,["SEALED SWABS","FILM STOCK","EVIDENCE BAGS"][i],Vector3(x,-.327,.142),Vector3.ZERO,48,.00051,ink,INDEX_FACE)
+		for s in [-1,1]:Geo.cyl(fittings,.009,.038,Vector3(x+s*.067,-.395,.14),brass,Vector3(90,0,0),16)
+		Geo.cyl(fittings,.009,.15,Vector3(x,-.395,.16),brass,Vector3(0,0,90),20)
+	StaticBatcher.merge(fittings,func(_p:Vector3)->String:return "cabinet")
+	StaticBatcher.merge(slots,func(_p:Vector3)->String:return "tools")

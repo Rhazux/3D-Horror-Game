@@ -113,15 +113,15 @@ static func material_for(mname: String) -> Material:
 		"plastic_black": return Mats.plastic(Color(0.05, 0.05, 0.05))
 		"leather_teal": return Mats.leather(Color(0.35, 0.6, 0.6))
 		"leather_black": return Mats.leather(Color(0.15, 0.15, 0.15))
-		"ceramic": return Mats.solid(Color(0.82, 0.82, 0.79), 0.22)
+		"ceramic": return Mats.solid(Color(0.816, 0.811, 0.775), 0.26)
 		"mirror": return Mats.solid(Color(0.25, 0.27, 0.27), 0.05, 1.0)
 		"glass": return Mats.glass()
-		"paper": return Mats.solid(Color(0.8, 0.78, 0.7), 0.9)
-		"cardboard": return Mats.solid(Color(0.42, 0.3, 0.18), 0.92)
+		"paper": return Mats.solid(Color(0.766, 0.731, 0.647), 0.94)
+		"cardboard": return Mats.solid(Color(0.477, 0.356, 0.228), 0.97)
 		"terracotta": return Mats.solid(Color(0.42, 0.2, 0.12), 0.85)
 		"soil": return Mats.solid(Color(0.08, 0.06, 0.04), 1.0)
 		"dead_plant": return Mats.solid(Color(0.22, 0.16, 0.08), 0.9)
-		"brass": return Mats.solid(Color(0.78, 0.62, 0.3), 0.3, 1.0)
+		"brass": return Mats.solid(Color(0.755, 0.574, 0.328), 0.4, 0.88)
 		"red_plastic": return Mats.plastic(Color(0.5, 0.05, 0.04))
 		"yellow_plastic": return Mats.plastic(Color(0.75, 0.58, 0.06))
 		"screen": return Mats.solid(Color(0.02, 0.03, 0.03), 0.12, 0.3)
@@ -209,6 +209,8 @@ static func remap_materials(n: Node, overrides: Dictionary = {}) -> void:
 				if repl == null:
 					repl = material_for(mname)
 				if repl != null:
+					if m is ArrayMesh and (m.surface_get_format(i)&Mesh.ARRAY_FORMAT_COLOR)!=0 and not overrides.has(mname):
+						repl=Mats.with_contacts(repl)
 					mi.set_surface_override_material(i, repl)
 	for c in n.get_children():
 		remap_materials(c, overrides)

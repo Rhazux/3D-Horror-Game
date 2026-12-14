@@ -38,7 +38,13 @@ func indexed_surface(source: Mesh, surface: int, index: int) -> ArrayMesh:
 	var arrays := source.surface_get_arrays(surface)
 	var uv := PackedVector2Array()
 	uv.resize(arrays[Mesh.ARRAY_VERTEX].size())
-	uv.fill(Vector2(index, 0))
+	# Keep contact shading in a spare coordinate. SurfaceTool may combine
+	# plain meshes (no colours) and imported coloured surfaces in one batch.
+	var colors_in: Variant=arrays[Mesh.ARRAY_COLOR]
+	if colors_in is PackedColorArray and colors_in.size()==uv.size() and source is ArrayMesh:
+		for n in uv.size():uv[n]=Vector2(index,clampf(1.0-colors_in[n].r,0.0,.32))
+		arrays[Mesh.ARRAY_COLOR]=null
+	else:uv.fill(Vector2(index, 0))
 	arrays[Mesh.ARRAY_TEX_UV] = uv
 	var result := ArrayMesh.new()
 	result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)

@@ -113,7 +113,7 @@ func setup(case_file) -> void:
 	var view: Dictionary = f.terminal_view
 	_turned = view.get("turned",{}).duplicate()
 	_faces=view.get("comparison_faces",{}).duplicate()
-	_reading_size=clampi(int(view.get("magnify",26)),24,42)
+	_reading_size=clampi(int(view.get("magnify",GameState.reading_points(26,30,34))),24,42)
 	_query=view.get("query","")
 	_category=view.get("category","All types")
 	_filter=view.get("room_filter","")

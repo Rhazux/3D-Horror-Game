@@ -117,6 +117,52 @@ func _reverb_bus() -> void:
 	rv.dry = 0.85
 	rv.predelay_msec = 35.0 + 50.0 * float(p[0])
 	bus = name
+	_room_effect=rv
+	_base_room=Vector3(p[0],p[1],p[2])
+	_target_room=_base_room
+	_current_room=_base_room
+
+# The player crosses a real threshold. Blend decay and HF absorption on
+# the *existing* world effects bus. Never change the player's saved levels,
+# captions, music, terminal or recorded speech.
+var _room_effect:AudioEffectReverb
+var _base_room:=Vector3.ZERO
+var _current_room:=Vector3.ZERO
+var _target_room:=Vector3.ZERO
+var _acoustic_key:=""
+var _acoustic_age:=0.
+var _acoustic_step:=0.
+const ROOM_MIX := {
+	"prijem": {"R":Vector3(.716,.42,.246), "X":Vector3(.46,.621,.179),
+		"O":Vector3(.515,.485,.218), "A":Vector3(.39,.714,.15),"L":Vector3(.61,.44,.236)},
+	"provoz": {"X":Vector3(.728,.832,.171), "S":Vector3(.36,.536,.139),
+		"O":Vector3(.39,.7,.151), "R":Vector3(.415,.62,.153),"L":Vector3(.448,.485,.173)},
+	"zasobovani": {"O":Vector3(.792,.378,.285),"X":Vector3(.635,.442,.222),
+		"A":Vector3(.475,.72,.161),"T":Vector3(.395,.567,.161),"S":Vector3(.465,.657,.167)},
+	"hudba": {"X":Vector3(.918,.33,.346), "O":Vector3(.757,.44,.271),
+		"A":Vector3(.523,.686,.181), "S":Vector3(.645,.55,.215),"T":Vector3(.812,.463,.281),
+		"R":Vector3(.576,.52,.217),"L":Vector3(.532,.493,.224)}
+}
+func _acoustics(delta:float)->void:
+	if not is_instance_valid(_room_effect) or not is_instance_valid(player):return
+	_acoustic_age+=delta
+	_acoustic_step+=delta
+	if _acoustic_age>=.116:
+		_acoustic_age=0.
+		var at:=room_key(player.global_position)
+		if _acoustic_key!=at:
+			_acoustic_key=at
+			var zones:Dictionary=ROOM_MIX.get(case_data.get("pavilion","prijem"),{})
+			_target_room=zones.get(at,_base_room)
+	if _acoustic_step<.048:return
+	var dt:=minf(_acoustic_step,.095)
+	_acoustic_step=0.
+	if _target_room==_current_room:return
+	_current_room=_current_room.lerp(_target_room,1.-exp(-dt*3.4))
+	if _target_room.distance_squared_to(_current_room)<.000003:_current_room=_target_room
+	_room_effect.room_size=_current_room.x
+	_room_effect.damping=_current_room.y
+	_room_effect.wet=_current_room.z
 
 
 # ------------------------------------------------------------------ light
@@ -604,6 +650,7 @@ func _enter_phase(p: String) -> void:
 
 
 func _process(delta: float) -> void:
+	_acoustics(delta)
 	_flicker(delta)
 	if not _quiet_play():
 		return

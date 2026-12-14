@@ -210,8 +210,8 @@ func _ready() -> void:
 	_caption = Label.new()
 	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_caption.add_theme_font_size_override("font_size", 26 if GameState.text_large else 21)
-	_caption.add_theme_color_override("font_color", Color(0.95, 0.93, 0.86))
+	_caption.add_theme_font_size_override("font_size", GameState.reading_points(23,27,31))
+	_caption.add_theme_color_override("font_color", Color("#fff9e6"))
 	_caption.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	_caption.add_theme_constant_override("outline_size", 6)
 	var cl := CanvasLayer.new()

@@ -7,6 +7,21 @@ extends RefCounted
 const TEX := "res://assets/textures/"
 static var _cache := {}
 static var _plain_solids := {}
+static var _contact_variants: Dictionary = {}
+
+## Contact values are linear vertex data on imported props. Keep authored
+## overrides and procedural geometry outside this material cache.
+static func with_contacts(base: Material) -> Material:
+	if not base is StandardMaterial3D or base.vertex_color_use_as_albedo:
+		return base
+	if not _contact_variants.has(base):
+		var finish:=base.duplicate() as StandardMaterial3D
+		finish.vertex_color_use_as_albedo=true
+		finish.vertex_color_is_srgb=false
+		finish.resource_name=base.resource_name+" / contact"
+		_contact_variants[base]=finish
+		if _plain_solids.has(base):_plain_solids[finish]=true
+	return _contact_variants[base]
 
 
 static func is_plain_solid(material: Material) -> bool:
@@ -197,19 +212,19 @@ static func concrete() -> StandardMaterial3D:
 
 
 static func chrome() -> StandardMaterial3D:
-	return solid(Color(0.62, 0.62, 0.6), 0.35, 0.85)
+	return solid(Color(0.665, 0.671, 0.672), 0.294, 0.94)
 
 
 static func dark_metal() -> StandardMaterial3D:
-	return solid(Color(0.13, 0.13, 0.13), 0.55, 0.6)
+	return solid(Color(0.153, 0.149, 0.142), 0.486, 0.72)
 
 
 static func rubber() -> StandardMaterial3D:
-	return solid(Color(0.05, 0.05, 0.05), 0.9)
+	return solid(Color(0.081, 0.077, 0.075), 0.825)
 
 
 static func plastic(c: Color) -> StandardMaterial3D:
-	return solid(c, 0.55)
+	return solid(c, 0.49 if c.g > .1 else 0.365)
 
 
 static func skirting() -> StandardMaterial3D:

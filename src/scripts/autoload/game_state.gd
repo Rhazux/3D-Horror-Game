@@ -60,7 +60,23 @@ var brightness := 1.0
 var invert_y := false
 var calibrated := false
 # --- přístupnost (samostatně od obtížnosti)
-var text_large := false       # větší písmo v zápisníku a titulcích
+# Keep the original boolean for older settings and both boards.
+var close_reading := false
+var text_large := false:
+	set(value):
+		text_large = value
+		if not value: close_reading = false
+
+func reading_level() -> int:
+	return 2 if close_reading and text_large else int(text_large)
+
+func set_reading_level(level: int) -> void:
+	text_large = level > 0
+	close_reading = level >= 2
+
+func reading_points(regular:int,large:int,close:int) -> int:
+	if not text_large:return regular
+	return close if close_reading else large
 var subtitles := true         # titulky zvuků a hlasů se zdrojem
 var horror := 1               # intenzita hororu: 0 klidný, 1 běžný, 2 silný
 var calm_motion := false      # omezit blikání a pohyb kamery
@@ -297,6 +313,7 @@ func load_settings() -> void:
 	brightness = cfg.get_value("video", "brightness", brightness)
 	invert_y = cfg.get_value("input", "invert_y", invert_y)
 	text_large = cfg.get_value("access", "text_large", text_large)
+	close_reading = text_large and bool(cfg.get_value("access","close_reading",false))
 	subtitles = cfg.get_value("access", "subtitles", subtitles)
 	horror = cfg.get_value("access", "horror", horror)
 	calm_motion = cfg.get_value("access", "calm_motion", calm_motion)
@@ -332,6 +349,7 @@ func save_settings() -> void:
 	cfg.set_value("video", "brightness", brightness)
 	cfg.set_value("input", "invert_y", invert_y)
 	cfg.set_value("access", "text_large", text_large)
+	cfg.set_value("access", "close_reading", reading_level()==2)
 	cfg.set_value("access", "subtitles", subtitles)
 	cfg.set_value("access", "horror", horror)
 	cfg.set_value("access", "calm_motion", calm_motion)

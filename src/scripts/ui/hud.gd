@@ -47,7 +47,8 @@ func _ready() -> void:
 	_prompt.offset_top = 26
 	_prompt.offset_bottom = 60
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_prompt.add_theme_font_size_override("font_size", 28 if GameState.text_large else 25)
+	_prompt.visible=false
+	_prompt.add_theme_font_size_override("font_size", GameState.reading_points(25,28,31))
 	_prompt.add_theme_font_override("font", preload("res://assets/fonts/LiberationSans-Bold.ttf"))
 	_prompt.add_theme_color_override("font_color", Color("#fff9e8"))
 	_prompt.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
@@ -55,6 +56,11 @@ func _ready() -> void:
 	_prompt.add_theme_constant_override("shadow_offset_y", 2)
 	_prompt.add_theme_color_override("font_outline_color", Color(0.035,0.025,0.018,0.92))
 	_prompt.add_theme_constant_override("outline_size", 6)
+	_backing(_prompt)
+	_prompt.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	_prompt.offset_top=23
+	_prompt.offset_bottom=33
+	_prompt.grow_horizontal=Control.GROW_DIRECTION_BOTH
 	root.add_child(_prompt)
 
 	_obj_box = VBoxContainer.new()
@@ -64,7 +70,7 @@ func _ready() -> void:
 	var head := UITheme.label(tr("hud.current_objective").to_upper(), 21, Color("#ffcf83"))
 	head.add_theme_font_override("font", load("res://assets/fonts/Anton-Regular.ttf"))
 	_obj_box.add_child(head)
-	_obj_label = UITheme.label("", 26 if GameState.text_large else 23, Color("#fff9e8"))
+	_obj_label = UITheme.label("", GameState.reading_points(23,26,29), Color("#fff9e8"))
 	_obj_label.add_theme_font_override("font", preload("res://assets/fonts/LiberationSans-Bold.ttf"))
 	_obj_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_obj_label.custom_minimum_size.x = 564
@@ -94,7 +100,7 @@ func _ready() -> void:
 	_msg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_msg.vertical_alignment=VERTICAL_ALIGNMENT_BOTTOM
 	_msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_msg.add_theme_font_size_override("font_size", 30 if GameState.text_large else 27)
+	_msg.add_theme_font_size_override("font_size", GameState.reading_points(27,30,33))
 	_msg.add_theme_font_override("font", load("res://assets/fonts/CrimsonText-SemiBold.ttf"))
 	_msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_msg.add_theme_color_override("font_color", Color("#fff9e8"))
@@ -104,12 +110,13 @@ func _ready() -> void:
 	_msg.modulate.a = 0.0
 	_msg.add_theme_color_override("font_outline_color", Color(0,0,0,.94))
 	_msg.add_theme_constant_override("outline_size", 4)
+	_backing(_msg)
 	_notices.add_child(_msg)
 	_msg.hide()
 	_notices.resized.connect(_fit_prompt)
 	_obj_box.item_rect_changed.connect(_fit_prompt)
 
-	_case_status = UITheme.label("", 21 if GameState.text_large else 18, Color("#fff5db"))
+	_case_status = UITheme.label("", GameState.reading_points(18,21,24), Color("#fff5db"))
 	_case_status.add_theme_font_override("font",preload("res://assets/fonts/LiberationSans-Bold.ttf"))
 	_case_status.add_theme_color_override("font_outline_color", Color("#071517e8"))
 	_case_status.add_theme_constant_override("outline_size",5)
@@ -207,7 +214,18 @@ func _layout_case_status() -> void:
 	_notices.offset_bottom = safe_edge
 	_fit_prompt()
 
+func _backing(label:Label) -> void:
+	var paper:=StyleBoxFlat.new()
+	paper.bg_color=Color("#081312d9")
+	paper.set_corner_radius_all(6)
+	paper.content_margin_top=4
+	paper.content_margin_bottom=5
+	paper.content_margin_left=12
+	paper.content_margin_right=12
+	label.add_theme_stylebox_override("normal",paper)
+
 func attach_caption(label: Label) -> void:
+	_backing(label)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.hide()
 	_notices.add_child(label)
@@ -216,7 +234,7 @@ func _fit_prompt() -> void:
 	# Interaction hints are redundant when the open tray covers the reticle.
 	if not is_instance_valid(_field_kit): return
 	var ceiling := _notices.get_global_rect().position.y - 12.0
-	_prompt.visible = _notices.visible and _prompt.get_global_rect().end.y < ceiling
+	_prompt.visible = not _prompt.text.is_empty() and _notices.visible and _prompt.get_global_rect().end.y < ceiling
 	# On a tall open tray, the short-lived notice takes priority. The current
 	# objective returns with the same tween and text as soon as space allows.
 	_obj_box.visible = _notices.visible and _obj_box.get_global_rect().end.y < ceiling
@@ -238,6 +256,13 @@ func _on_focus(prompt: String) -> void:
 	_focused = prompt != "" and prompt != "Move closer"
 	_prompt.self_modulate = Color.WHITE if _focused else Color("#ffdda1")
 	_prompt.text = preload("res://scripts/cases/case_brief.gd").key_name("interact") + " — " + prompt.trim_prefix("[E] ") if _focused else prompt
+	if not prompt.is_empty():
+		var length:=_prompt.get_theme_font("font").get_string_size(_prompt.text,HORIZONTAL_ALIGNMENT_LEFT,-1,_prompt.get_theme_font_size("font_size")).x
+		var span:=minf(605.,maxf(92.,length*.5+22.))
+		_prompt.offset_left=-span
+		_prompt.offset_right=span
+	_prompt.visible=not _prompt.text.is_empty()
+	_fit_prompt()
 	_dot.queue_redraw()
 
 

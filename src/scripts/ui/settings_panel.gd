@@ -50,7 +50,8 @@ func _ready() -> void:
 	_slider(audio, tr("settings.effects"), GameState.sfx_volume, 0.0, 1.0, 0.01, func(v: float) -> void: GameState.sfx_volume = v, "%d %%", 100.0)
 	_slider(audio, tr("settings.music"), GameState.music_volume, 0.0, 1.0, 0.01, func(v: float) -> void: GameState.music_volume = v, "%d %%", 100.0)
 	var acc := _page(tabs, tr("settings.access"))
-	_check(acc, tr("settings.font"), GameState.text_large, func(v: bool) -> void: GameState.text_large = v)
+	var print_mode:=_options(acc,"Text and field display",["Standard", "Large", "Close reading"],GameState.reading_level(), GameState.set_reading_level)
+	print_mode.tooltip_text="Close reading brings the display forward, including documents, maps and the report. It also enlarges field prompts and captions."
 	_check(acc, tr("settings.captions"), GameState.subtitles, func(v: bool) -> void: GameState.subtitles = v)
 	_check(acc, tr("settings.motion"), GameState.calm_motion, func(v: bool) -> void: GameState.calm_motion = v)
 	_slider(acc, tr("settings.horror"), float(GameState.horror), 0.0, 2.0, 1.0, func(v: float) -> void: GameState.horror = int(v), "%d")

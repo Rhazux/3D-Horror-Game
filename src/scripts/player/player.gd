@@ -497,7 +497,7 @@ func _near_record(direct: Node = null, cycle := false) -> Node:
 	if is_instance_valid(_picked_target) and (_picked_direction.dot(forward) < .991 or _picked_eye.distance_squared_to(eye) > .09):
 		_picked_target = null
 	for item in field_records:
-		if not is_instance_valid(item) or item.is_queued_for_deletion() or not item.is_visible_in_tree():continue
+		if not is_instance_valid(item):continue
 		var centre:Vector3 = item.global_position + Vector3.UP * .027
 		var offset := centre - eye
 		var along := offset.dot(forward)
@@ -507,6 +507,7 @@ func _near_record(direct: Node = null, cycle := false) -> Node:
 		var aimed := direct == item
 		var miss2 := maxf(0.0,distance2-along*along)
 		if not aimed and miss2 > .16:continue
+		if item.is_queued_for_deletion() or not item.is_visible_in_tree():continue
 		var radius := float(item.get_meta(&"focus_radius",.105))
 		var limit := minf(.38,radius + .128*along)
 		if not aimed and miss2 > limit*limit:continue

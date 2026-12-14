@@ -42,7 +42,10 @@ func _process(dt:float)->void:
 	if age>.39:set_process(false)
 
 func fit_to(vp:Vector2,content:Control,terminal:bool)->void:
-	var ratio:=minf(vp.x/FRAME.x,vp.y/FRAME.y)
+	# Change the physical framing and the interactive content together. Keep the
+	# complete glass, including its rounded border, inside the smaller axis.
+	var viewing_frame:=Vector2(1416,840) if GameState.reading_level()==2 else FRAME
+	var ratio:=minf(vp.x/viewing_frame.x,vp.y/viewing_frame.y)
 	size=FRAME*ratio
 	holder.scale=Vector2.ONE*ratio
 	position=(vp-size)*.5

@@ -1,0 +1,80 @@
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+D5 1120 _resume 734 _return_carrier 3
+D5 1120 _resume 736 ifis_instance_validheld_modelheld_ 14
+D5 1120 _resume 738 get_treepausedfalse 951
+D5 1120 _resume 739 Inputmouse_modeInputMOUSE_MODE_CAP 1091
+D5 1120 _save_in_background 1250 varsnapshotDictionaryfileto_dictdu 297
+D5 1120 _resume 741 _save_in_background 528
+SETTINGS native (1920.0, 1080.0) ratio 1.0 FOV 75.0 vsync false cap 0 MSAA 2 fog true SSR true SDFGI true
+ROOM 1 Reception
+ROOM 701
+ROOM 1174 Medical records
+D5 4574 _on_used 605 held_modelchange_toolcarrier 2
+D5 4683 _on_used 610 held_modelchange_toolrestore 3
+D5 4683 _on_used 654 varfirstboolfilecollectideroomGame 155
+D5 4683 _save_in_background 1250 varsnapshotDictionaryfileto_dictdu 285
+D5 4683 _on_used 669 _save_in_background 427
+D5 4683 _open 682 playerset_controlsfalse 18
+D5 4683 _on_used 670 _openjournalid 31
+D5 4684 _open 687 get_treepausedtrue 3892
+D5 4685 _open 691 ifis_instance_validheld_modelheld_ 10
+D5 4685 _open 692 GameStatefree_cursor 1379
+D5 4686 _open 697 deskprime_journalfocus 6865
+D5 4687 _open 707 deskopen_deskmodefocus 282
+D5 4878 _resume 734 _return_carrier 9
+D5 4878 _resume 736 ifis_instance_validheld_modelheld_ 6
+D5 4878 _resume 738 get_treepausedfalse 999
+D5 4878 _resume 739 Inputmouse_modeInputMOUSE_MODE_CAP 1069
+D5 4878 _save_in_background 1250 varsnapshotDictionaryfileto_dictdu 353
+D5 4878 _resume 741 _save_in_background 551
+D5 4891 _open 682 playerset_controlsfalse 19
+D5 4891 _open 687 get_treepausedtrue 3978
+D5 4891 _open 691 ifis_instance_validheld_modelheld_ 4
+D5 4891 _open 692 GameStatefree_cursor 1108
+D5 4892 _open 697 deskprime_journalfocus 11
+D5 4893 _open 707 deskopen_deskmodefocus 221
+D5 5219 _resume 734 _return_carrier 1
+D5 5219 _resume 736 ifis_instance_validheld_modelheld_ 6
+D5 5219 _resume 738 get_treepausedfalse 959
+D5 5219 _resume 739 Inputmouse_modeInputMOUSE_MODE_CAP 1018
+D5 5219 _save_in_background 1250 varsnapshotDictionaryfileto_dictdu 285
+D5 5219 _resume 741 _save_in_background 458
+D5 5259 _save_in_background 1250 varsnapshotDictionaryfileto_dictdu 294
+D5 5259 _on_used 637 _save_in_background 464
+D5 5259 _open 682 playerset_controlsfalse 15
+D5 5259 _on_used 638 _openjournalid 31
+D5 5259 _open 687 get_treepausedtrue 4567
+D5 5260 _open 691 ifis_instance_validheld_modelheld_ 8
+D5 5260 _open 692 GameStatefree_cursor 1142
+D5 5261 _open 697 deskprime_journalfocus 4241
+D5 5262 _open 707 deskopen_deskmodefocus 242
+D5 5571 _resume 734 _return_carrier 1
+D5 5571 _resume 736 ifis_instance_validheld_modelheld_ 6
+D5 5571 _resume 738 get_treepausedfalse 927
+D5 5571 _resume 739 Inputmouse_modeInputMOUSE_MODE_CAP 1090
+D5 5571 _save_in_background 1250 varsnapshotDictionaryfileto_dictdu 309
+D5 5571 _resume 741 _save_in_background 449
+ROOM 1917
+ROOM 2050 Reception
+ROOM 2407 Corridor A
+ROOM 2805 Nurses’ station
+D5 8444 _on_used 605 held_modelchange_toolcarrier 2
+D5 8444 _on_used 607 _player_uiprepare_liftid 11
+D5 8531 _on_used 610 held_modelchange_toolrestore 2
+D5 8531 _on_used 654 varfirstboolfilecollectideroomGame 161
+D5 8531 _on_used 657 GameStateplay_dtape_startnodegloba 74
+D5 8531 _save_in_background 1250 varsnapshotDictionaryfileto_dictdu 300
+D5 8531 _on_used 659 _save_in_background 422
+D5 8531 _open 682 playerset_controlsfalse 17
+D5 8531 _on_used 660 open_playerid 32
+D5 8532 _open 687 get_treepausedtrue 3409
+D5 8533 _open 691 ifis_instance_validheld_modelheld_ 8
+D5 8533 _open 692 GameStatefree_cursor 1128
+D5 8534 _open 705 _player_uiopen_playerfocus 239
+D5 8663 _resume 734 _return_carrier 14
+D5 8663 _resume 736 ifis_instance_validheld_modelheld_ 13
+D5 8663 _resume 738 get_treepausedfalse 1205
+D5 8663 _resume 739 Inputmouse_modeInputMOUSE_MODE_CAP 1236
+D5 8663 _save_in_background 1250 varsnapshotDictionaryfileto_dictdu 335
+D5 8663 _resume 741 _save_in_background 501
+END 3121 rendered_count 7421 m 65.9626165616501 events 16 collected 4

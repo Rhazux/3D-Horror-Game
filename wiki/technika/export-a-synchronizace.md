@@ -7,7 +7,15 @@ aliases: [Build, Export]
 
 # Export a synchronizace s PC
 
-## 0.18-dev Ledger 04 · 14. 12. 2026
+## 0.18-dev Ledger 05 · 14. 12. 2026
+
+[**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/b5d743d5d3a8625646e2a5ea2aca29e0121453d3) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/7db26d5d07879b176611135dcb36f7af72b08edf) · [Manifest](../../CURRENT.json) · [[../vyvoj/stav-0-18-5|Stav revize]]
+
+Zdroj sestavení je [`6e6fc47c6`](https://github.com/Rhazux/3D-Horror-Game/tree/6e6fc47c6c7bbe1ce2165d2b21e224f9658f796f). PCK exportuje oficiální editor Godot 4.7.2. Pro výkon použij [postup sestavení šablony](../../tools/engine/README.md) se všemi pěti opravami. V kořeni repozitáře ověř ZIP i rozbalenou složku příkazem `python tools/verify_distribution.py C:/cesta/hra.zip --self-test`. Profil a složky s uživatelskými daty do distribuce nepatří.
+
+<!-- history -->
+
+## Historie · Ledger 04 · 14. 12. 2026
 
 [Soubory pro Windows](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/880505adc43cc78646717b8316d7ee9658529d70) · [Manifest](../../CURRENT.json) · [Upravená šablona](../../tools/engine/README.md)
 
@@ -16,8 +24,6 @@ Godot 4.7.2 stable, Forward+ v editoru, verze exportních metadat 0.18.0.4. Hern
 Čistou kopii zdroje načti přes `godot --headless --path src --import`. Windows PCK exportuj přes `godot --headless --path src --export-pack "Windows Desktop" C:/nova-slozka/Odlozene-spisy.pck` do existující nové složky. Přidej ověřený EXE s SHA-256 `9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53`, licence, patche a pokyny podle manifestu. Vlastní renderer je pouze v hráčském EXE. Neměň `Odlozene-spisy` jako adresář uživatele. U nového exportu vytvoř nový identifikátor sestavení. Po odeslání stáhni ZIP z uvedeného odkazu a ověř všechny soubory, spuštění a pokračování mimo pracovní kopii.
 
 ### Starší záznamy
-
-<!-- history -->
 
 ## Export pro Windows
 

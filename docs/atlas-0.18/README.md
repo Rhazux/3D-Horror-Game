@@ -1,10 +1,14 @@
-# Odložené spisy · Shelved Files • 0.18-dev Ledger 04
+# Odložené spisy · Shelved Files • 0.18-dev Ledger 05
 
-[Výsledky posledního měření 04](vykon04.md) · [Odezva ovládání 04](odezva04.md) · [Opakování 55 spisů v 04](data/cases04.csv)
+[Nemocnice a výkon 05](ledger05/index.html) · [Výsledky a kontrola spouště](ledger05/README.md) · [Windows 05](data/windows.json) · [Kontrolní součty 04](data/windows04.json)
+
+V Ledger 05 přibylo 24 dvojic záběrů. Původní videa, záznamy průchodů a ukázky výbavy zachycují dřívější sestavení uvedená u materiálů.
+
+[Měření 04](vykon04.md) · [Odezva ovládání 04](odezva04.md) · [Opakování 55 spisů v 04](data/cases04.csv)
 
 Dlouhá relace, zkoušky všech místností, sazba LS-3 a vlastnosti generátoru jsou doložené na 02. Při čtení srovnávacího měření výkonu 02 používej starší manifest windows02.json. Poslední Windows export, výběr adres a výdejnu ověř podle prvních odkazů.
 
-[Stáhnout hru pro Windows x64](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/880505adc43cc78646717b8316d7ee9658529d70) · [Skutečný zdroj hry](https://github.com/Rhazux/3D-Horror-Game/tree/50f49733d9414fccfa9394ecde5492bdb4bf21ac) · [Archiv 0.17](https://github.com/Rhazux/3D-Horror-Game/tree/d846561b882dc8730a43c2b682e99f6ba5428741/docs/atlas-0.17)
+[Stáhnout hru pro Windows x64](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/b5d743d5d3a8625646e2a5ea2aca29e0121453d3) · [Skutečný zdroj hry](https://github.com/Rhazux/3D-Horror-Game/tree/6e6fc47c6c7bbe1ce2165d2b21e224f9658f796f) · [Archiv 0.17](https://github.com/Rhazux/3D-Horror-Game/tree/d846561b882dc8730a43c2b682e99f6ba5428741/docs/atlas-0.17)
 
 ## Co prošlo na 04
 

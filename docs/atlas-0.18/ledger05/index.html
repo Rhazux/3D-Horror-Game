@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nemocnice sv. Anny • Obraz a plynulost • Odložené spisy</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#0a1416;--ink:#f7ecd5;--quiet:#adc1bc;--line:#354849;--gold:#ffcd7b;--mint:#89e5cc;--paper:#132124}
+body{margin:0 auto;background:var(--base);color:var(--ink);font:16px/1.45 "Segoe UI",sans-serif;width:min(1440px,94%);padding:24px 0 52px}
+header,.flex,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:3px solid var(--gold);padding:14px 0 24px}
+.eyebrow,header,dt,.stamp,small{font:600 12px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.115em;color:var(--quiet)}
+.eyebrow{color:var(--gold)}
+h1,h2{font:400 clamp(36px,4vw,60px)/1.07 Georgia,serif;margin:8px 0 14px;letter-spacing:-.03em}
+h2{font-size:clamp(28px,3vw,40px);margin-top:22px}
+p{margin:6px 0 16px;max-width:79ch;color:var(--quiet)}
+a{color:var(--mint);text-underline-offset:4px}a:hover{color:white}
+main{border-block:1px solid var(--line);padding:20px 0;margin-top:8px;display:grid;grid-template-columns:minmax(0,3.8fr) minmax(246px,1fr);gap:24px}
+figure{margin:0;min-width:0}
+#frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#020608;--split:50%;isolation:isolate}
+#frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#rule{position:absolute;top:0;left:var(--split);background:var(--gold);width:2px;height:100%;transform:translateX(-1px);pointer-events:none}
+#rule:after{content:"↔";position:absolute;left:50%;top:50%;color:var(--base);background:var(--gold);border-radius:100%;font-size:20px;width:32px;text-align:center;line-height:32px;transform:translate(-50%,-50%)}
+#slider{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#frame:focus-within{outline:2px solid var(--mint);outline-offset:3px}
+#frame small{position:absolute;top:12px;background:#071313e8;color:var(--ink);padding:5px 10px;pointer-events:none}
+.left{left:10px}.right{right:10px}
+nav{margin:12px 0}
+button,select{background:var(--paper);border:1px solid #526565;border-radius:4px;font:inherit;color:var(--ink);padding:7px 12px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+#rail{display:flex;gap:6px;max-width:100%;padding:5px 2px 10px;overflow:auto;scrollbar-color:#728981 var(--base)}
+#rail button{flex:none;padding:2px;border-radius:1px;display:grid;position:relative}
+#rail img{height:63px;width:112px;object-fit:cover}
+#rail span{position:absolute;bottom:2px;right:2px;background:#091318e0;padding:2px 5px;font:12px Consolas,monospace}
+#rail [aria-current=true]{border:2px solid var(--gold);padding:1px}
+#rail [aria-current=true] span{background:var(--gold);color:var(--base)}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}
+dt{letter-spacing:.06em}dd{margin:4px 0 0;font:24px/1.1 Consolas,monospace;color:var(--mint)}
+aside{padding:10px 0}aside h2{margin:8px 0 13px}aside p,figcaption{font-size:15px}
+footer{margin-top:32px;border-top:1px solid var(--line);padding-top:18px}
+#perf{display:grid;grid-template-columns:1fr 1fr;gap:28px}.metric{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:11px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--quiet);font-weight:500;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left}
+td strong{color:var(--mint)}
+td small{font-weight:400;letter-spacing:0;font-size:13px;text-transform:none}
+.wrap{overflow:auto}
+details{border-block:1px solid var(--line);padding:14px 0;margin-top:20px}
+summary{cursor:pointer;color:var(--gold)}details p{margin:14px 0 0}
+@media(max-width:930px){main,#perf{grid-template-columns:minmax(0,1fr);gap:10px}dl{max-width:480px}aside{padding-top:6px}header{font-size:11px}body{width:94%}#frame small{font-size:10px;padding:4px 7px}nav{gap:7px}td{font-size:14px}th{font-size:12px}}
+</style></head>
+<body>
+<header><a href="../index.html">← Odložené spisy / Galerie</a><span>Oddělení starých případů &nbsp; • &nbsp; 0.18-dev &nbsp; 04–05</span></header>
+<div class="eyebrow">01 &nbsp; / &nbsp; Nemocnice sv. Anny</div>
+<h1>Od recepce k sesterně</h1>
+<p>Posuň dělicí čáru nebo použij šipky na klávesnici. Vlevo vidíš Ledger 04, vpravo Ledger 05. Oba snímky pořídila hra z téhož místa v rozlišení 1920 × 1080.</p>
+<main>
+<figure>
+<div id="frame">
+<img id="after" alt="Ledger 05">
+<img id="before" alt="Ledger 04">
+<small class="left">04 • před</small><small class="right">05 • po</small>
+<div id="rule"></div><input type="range" min="0" max="100" step="1" value="50" id="slider" aria-label="Podíl staršího snímku v procentech">
+</div>
+<nav aria-label="Procházení záběrů"><button id="prev">← Zpět</button><select id="where" aria-label="Záběr"></select><button id="next">Další →</button></nav>
+<div id="rail" aria-label="Náhledy"></div>
+</figure>
+<aside aria-live="polite">
+<span class="eyebrow" id="idx"></span><h2 id="loc"></h2>
+<p id="look"></p>
+<dl><div><dt>Krok trasy</dt><dd id="tick"></dd></div><div><dt>SSIM jasu</dt><dd id="sim"></dd></div><div><dt>Jas 04 / 255</dt><dd id="y1"></dd></div><div><dt>Jas 05 / 255</dt><dd id="y2"></dd></div></dl>
+<p>Shoda 1 znamená stejný jasový obraz. Rozdíly jsou patrné hlavně na osvětlené podlaze v chodbě. Srovnání vychází z PNG. V prohlížeči vidíš menší soubory JPEG.</p>
+<div class="flex"><a id="open04" target="_blank" rel="noopener">Celá 04 ↗</a><a id="open05" target="_blank" rel="noopener">Celá 05 ↗</a></div>
+</aside>
+</main>
+<section>
+<h2>Plynulost při chůzi a otáčení</h2>
+<p>Windows x64 &nbsp;·&nbsp; RTX 4060 Laptop &nbsp;·&nbsp; 1080p High &nbsp;·&nbsp; měřeno odděleně od fotografování trasy</p>
+<div id="perf"><div class="wrap"><table><thead><tr><th>Úsek</th><th>Ø FPS<br>04 → 05</th><th>1% low<br>04 → 05</th><th>≤ 8,33 ms<br>05</th></tr></thead><tbody><tr><td>Nemocnice</td><td><small>138,6 → </small><strong>137,5</strong></td><td><small>88,8 → </small><strong>90,9</strong></td><td>79,4 %</td></tr><tr><td>Kino</td><td><small>147,0 → </small><strong>147,9</strong></td><td><small>100,4 → </small><strong>102,4</strong></td><td>98,1 %</td></tr><tr><td>Třídírna</td><td><small>153,1 → </small><strong>153,2</strong></td><td><small>100,0 → </small><strong>102,7</strong></td><td>97,8 %</td></tr><tr><td>Kaple</td><td><small>139,0 → </small><strong>138,6</strong></td><td><small>94,4 → </small><strong>96,0</strong></td><td>93,5 %</td></tr><tr><td>Služebna</td><td><small>302,5 → </small><strong>302,5</strong></td><td><small>245,7 → </small><strong>242,8</strong></td><td>100,0 %</td></tr></tbody></table></div><div class="wrap"><table><thead><tr><th>Úsek</th><th>Ø FPS<br>04 → 05</th><th>1% low<br>04 → 05</th><th>≤ 8,33 ms<br>05</th></tr></thead><tbody><tr><td>Chodba A</td><td><small>109,9 → </small><strong>110,1</strong></td><td><small>83,7 → </small><strong>81,5</strong></td><td>21,8 %</td></tr><tr><td>Sesterna</td><td><small>115,8 → </small><strong>116,9</strong></td><td><small>79,3 → </small><strong>88,4</strong></td><td>38,4 %</td></tr></tbody></table></div></div>
+<p class="metric">Nejdelší snímek při focení klesl z 18,00 na 8,46 ms v mediánu tří pokusů. Při průchodu nemocnicí se do 8,33 ms vešlo 79,4 % snímků. Stabilních 120–144 FPS se v nemocnici dosáhnout nepodařilo.</p>
+<div style="overflow:auto"><img style="display:block;width:100%;min-width:740px" src="route.svg" alt="Medián nejdelších snímků na cestě od chodby A do sesterny po desetinách sekundy"></div>
+<p>V chodbě se nejpomalejší procento zhoršilo. V sesterně se zkrátily zejména špičky při otevírání a zavírání nahrávky. <a href="data/peaks.csv">Data grafu</a></p>
+<details><summary>Jak číst výsledky</summary>
+<p>Každý údaj je medián ze tří průchodů danou verzí. Průměrné FPS vychází z doby všech celých snímků. Pro 1% low bereme průměrnou dobu nejpomalejšího procenta a počítáme 1000 děleno tímto časem v ms. Čím je výsledek vyšší, tím lépe. Hranice pro 120 FPS je 8,33 ms na jeden snímek.</p>
+<p>Optická kontrola používá pevný krok 60 Hz. Měření výkonu používá volnou frekvenci, fyziku 60 Hz a měřítko 1,0. V obou verzích zůstávají aktivní prostorová mlha, odrazy SSR, nepřímé osvětlení SDFGI a MSAA 4×.</p>
+</details>
+</section>
+<footer><a href="README.md">Postup a omezení</a><a href="data/pairs.csv">Data všech 24 dvojic</a><a href="data/metrics.json">Naměřené hodnoty</a><a href="https://codeload.github.com/Rhazux/3D-Horror-Game/zip/b5d743d5d3a8625646e2a5ea2aca29e0121453d3">Stáhnout Windows ZIP ↓</a></footer>
+<script>
+const data=[{"tick": 128, "loc": "Recepce", "look": "Sleduj odraz na dlažbě, hrany nábytku a osvětlení při otočení.", "ssim": "0.9996154", "y1": "59.0889", "y2": "59.0228"}, {"tick": 684, "loc": "Recepce", "look": "Sleduj odraz na dlažbě, hrany nábytku a osvětlení při otočení.", "ssim": "0.9995624", "y1": "24.6382", "y2": "24.7078"}, {"tick": 1085, "loc": "Průchod", "look": "Porovnej světlo na stěnách a drobné detaily v pohybu.", "ssim": "0.9999625", "y1": "24.8772", "y2": "24.8793"}, {"tick": 2120, "loc": "Návrat k recepci", "look": "Sleduj přechod světla před vstupem do chodby A.", "ssim": "0.9924538", "y1": "24.7901", "y2": "25.3662"}, {"tick": 2388, "loc": "Návrat k recepci", "look": "Sleduj přechod světla před vstupem do chodby A.", "ssim": "0.9955876", "y1": "72.3672", "y2": "74.2358"}, {"tick": 2413, "loc": "Chodba A", "look": "Porovnej dlouhé stíny zářivek, dlažbu v prahu a odraz na linoleu.", "ssim": "0.9963599", "y1": "57.2072", "y2": "57.1435"}, {"tick": 2453, "loc": "Chodba A", "look": "Porovnej dlouhé stíny zářivek, dlažbu v prahu a odraz na linoleu.", "ssim": "0.9963506", "y1": "64.8295", "y2": "63.1088"}, {"tick": 2499, "loc": "Chodba A", "look": "Porovnej dlouhé stíny zářivek, dlažbu v prahu a odraz na linoleu.", "ssim": "0.9934878", "y1": "80.8731", "y2": "75.5787"}, {"tick": 2521, "loc": "Chodba A", "look": "Porovnej dlouhé stíny zářivek, dlažbu v prahu a odraz na linoleu.", "ssim": "0.9935567", "y1": "80.1027", "y2": "75.0908"}, {"tick": 2550, "loc": "Chodba A", "look": "Porovnej dlouhé stíny zářivek, dlažbu v prahu a odraz na linoleu.", "ssim": "0.9948770", "y1": "69.8295", "y2": "65.6743"}, {"tick": 2584, "loc": "Chodba A", "look": "Porovnej dlouhé stíny zářivek, dlažbu v prahu a odraz na linoleu.", "ssim": "0.9968623", "y1": "55.5137", "y2": "53.7154"}, {"tick": 2600, "loc": "Chodba A", "look": "Porovnej dlouhé stíny zářivek, dlažbu v prahu a odraz na linoleu.", "ssim": "0.9978857", "y1": "46.5682", "y2": "46.1919"}, {"tick": 2643, "loc": "Dveře sesterny", "look": "Sleduj hrany dveří, světlo na rámu a stín v průchodu.", "ssim": "0.9910058", "y1": "49.9493", "y2": "47.9805"}, {"tick": 2688, "loc": "Dveře sesterny", "look": "Sleduj hrany dveří, světlo na rámu a stín v průchodu.", "ssim": "0.9934348", "y1": "53.0026", "y2": "51.5483"}, {"tick": 2751, "loc": "Dveře sesterny", "look": "Sleduj hrany dveří, světlo na rámu a stín v průchodu.", "ssim": "0.9974369", "y1": "56.2527", "y2": "54.7310"}, {"tick": 2776, "loc": "Dveře sesterny", "look": "Sleduj hrany dveří, světlo na rámu a stín v průchodu.", "ssim": "0.9986850", "y1": "44.7232", "y2": "44.4867"}, {"tick": 2807, "loc": "Sesterna", "look": "Porovnej rozptyl světla v místnosti a jemné hrany vybavení při otočení.", "ssim": "0.9982415", "y1": "49.9603", "y2": "49.4753"}, {"tick": 2838, "loc": "Sesterna", "look": "Porovnej rozptyl světla v místnosti a jemné hrany vybavení při otočení.", "ssim": "0.9983132", "y1": "47.7364", "y2": "47.5505"}, {"tick": 2876, "loc": "Sesterna", "look": "Porovnej rozptyl světla v místnosti a jemné hrany vybavení při otočení.", "ssim": "0.9973581", "y1": "73.5126", "y2": "72.5235"}, {"tick": 2912, "loc": "Sesterna", "look": "Porovnej rozptyl světla v místnosti a jemné hrany vybavení při otočení.", "ssim": "0.9985294", "y1": "40.5936", "y2": "40.2193"}, {"tick": 2935, "loc": "Sesterna", "look": "Porovnej rozptyl světla v místnosti a jemné hrany vybavení při otočení.", "ssim": "0.9984095", "y1": "41.4641", "y2": "41.1427"}, {"tick": 2973, "loc": "Sesterna", "look": "Porovnej rozptyl světla v místnosti a jemné hrany vybavení při otočení.", "ssim": "0.9983724", "y1": "34.1115", "y2": "33.9393"}, {"tick": 3012, "loc": "Sesterna", "look": "Porovnej rozptyl světla v místnosti a jemné hrany vybavení při otočení.", "ssim": "0.9988053", "y1": "35.3811", "y2": "35.0260"}, {"tick": 3030, "loc": "Sesterna", "look": "Porovnej rozptyl světla v místnosti a jemné hrany vybavení při otočení.", "ssim": "0.9989224", "y1": "34.7114", "y2": "34.4150"}];
+const el=id=>document.getElementById(id);
+const fmt=(n,d=1)=>Number(n).toFixed(d).replace('.',',');
+let current=0;
+const file=(n,row)=>'images/'+n+'-'+row.tick+'.jpg';
+for(const [i,row] of data.entries()){
+  const label=String(i+1).padStart(2,'0')+' · '+row.loc;
+  el('where').add(new Option(label,String(i)));
+  const b=document.createElement('button'), photo=new Image(), tag=document.createElement('span');
+  b.setAttribute('aria-label',label);
+  photo.src=file('05',row); photo.alt=''; photo.loading='lazy'; tag.textContent=String(i+1).padStart(2,'0');
+  b.append(photo,tag); b.onclick=()=>show(i); el('rail').append(b);
+}
+function show(index){
+  current=(index+data.length)%data.length;
+  const row=data[current];
+  for (const [ver,id] of [['04','before'],['05','after']]){
+    el('open'+ver).href=el(id).src=file(ver,row);
+    el(id).alt=row.loc+', Ledger '+ver;
+  }
+  el('idx').textContent='Záběr '+String(current+1).padStart(2,'0')+' / '+data.length;
+  for(const id of ['loc','tick','look'])el(id).textContent=row[id];
+  el('sim').textContent=fmt(row.ssim,4);el('y1').textContent=fmt(row.y1);el('y2').textContent=fmt(row.y2);
+  el('where').value=String(current);
+  const rail=el('rail');
+  for(const [i,btn] of [...rail.children].entries())btn.setAttribute('aria-current',String(i===current));
+  const b=rail.children[current];
+  rail.scrollLeft=b.offsetLeft-rail.children[0].offsetLeft-rail.clientWidth/2+b.offsetWidth/2;
+}
+el('slider').oninput=e=>el('frame').style.setProperty('--split',e.target.value+'%');
+el('next').onclick=()=>show(current+1);el('prev').onclick=()=>show(current-1);
+el('where').onchange=e=>show(Number(e.target.value));
+show(data.findIndex(row=>row.tick===2499));
+</script></body></html>

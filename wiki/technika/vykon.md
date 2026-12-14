@@ -7,7 +7,30 @@ aliases: [Optimalizace, Performance, FPS]
 
 # Výkon a optimalizace
 
-## 0.18-dev Ledger 04 · 14. 12. 2026
+## 0.18-dev Ledger 05 · 14. 12. 2026
+
+[[../vyvoj/stav-0-18-5|Stav a revize]] · [Časy všech průchodů](../../docs/atlas-0.18/ledger05/README.md) · [Graf chodby a sesterny](../../docs/atlas-0.18/ledger05/route.svg)
+
+Vulkan Forward+, High, 1920 × 1080, RTX 4060 Laptop. Ve třech párech nemocnice dosáhl medián průměrných FPS 137,46, 1% low 90,94 a 0,1% low 79,40. Na 120 FPS se vešlo 79,36 % snímků, na 144 FPS 46,61 %. V chodbě je 1% low 81,54 oproti původním 83,67, v sesterně 88,39 oproti 79,30. Méně volání pro vykreslení nestačilo na pevné minimum při sprintu. Čísla vycházejí z opakovaných průchodů, nikoli z obrazové kontroly při pevném kroku.
+
+Při dalším profilování porovnej okolí kroků 2513, 2600 a 2751. V samostatné diagnostice bylo na GPU vidět přibližně 1,8 ms navíc při posunu SDFGI. Neměnit pokrytí, intenzitu či dosah zdrojů, počet vzorků stínů, rozlišení ani materiály. Zkontrolovat stejné pohledy po každé změně.
+
+### Dodatečná zkouška v chodbě A
+
+Po výběru sestavení proběhly dva další páry na trase `N113-AAA8T-A`. Zkouška měla zrychlit posun mřížky v prostoru bez překážek a paralelně vyhodnotit osm kandidátů při rekonstrukci vyššího rozlišení. Tato varianta není součástí Ledger 05. Všechny čtyři běhy měly stejný PCK. Tabulka uvádí teplotu a takt z úseku chodby A.
+
+| Pořadí | Šablona | MHz | GPU °C | Ø FPS v chodbě | 1% low v chodbě | 1% low celé trasy |
+|---|---|---:|---:|---:|---:|---:|
+| 1 | Pokus | 2430 | 84,1 | 118,18 | 85,21 | 89,59 |
+| 2 | Ledger 05 | 2333 | 86,5 | 115,15 | 86,34 | 93,96 |
+| 3 | Ledger 05 | 2268 | 86,5 | 111,23 | 86,30 | 92,33 |
+| 4 | Pokus | 2239 | 86,6 | 111,59 | 88,09 | 93,32 |
+
+Změna 1% low v chodbě byla −1,13 FPS v první dvojici a +1,79 FPS ve druhé. Takt se lišil, pořadí výsledku se obrátilo a zlepšení se nepotvrdilo. Tyto čtyři průchody nejsou zahrnuté do tabulky tří dvojic 04 a 05. Identifikátor SHA-256 zkušebního EXE je `38538075e1e414372f1bd0c4b17e9732c8b98076eff69bcde0b696e884809932`.
+
+<!-- history -->
+
+## Historie · Ledger 04 · 14. 12. 2026
 
 [Párová měření a čas jednotlivých snímků](../../docs/atlas-0.18/vykon04.md) · [Odezva ovládání](../../docs/atlas-0.18/odezva04.md) · [Sada pro jiný hardware](../../docs/atlas-0.18/hardware/README.md)
 
@@ -23,8 +46,6 @@ Nativní 1080p High, Windows, jedna RTX 4060 Laptop. Samostatnou řadu starší 
 
 
 ### Starší záznamy
-
-<!-- history -->
 
 ## 0.16.2-dev · Úseky nálezu a průchody
 

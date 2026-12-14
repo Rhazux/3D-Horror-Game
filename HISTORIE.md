@@ -2,6 +2,10 @@
 
 [Zpět na současnou verzi](README.md) · Původní odkazy na historické balíčky a protokoly.
 
+## 0.18-dev Ledger 04
+
+[Hra](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/880505adc43cc78646717b8316d7ee9658529d70) · [Galerie](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/4ecadf0530bb731fff60c17a4b8aeb262cc86621) · [Stav a výsledky](wiki/vyvoj/stav-0-18.md) · [Měření](docs/atlas-0.18/vykon04.md)
+
 # Odložené spisy
 
 **Shelved Files** je anglický název hry Odložené spisy. V téhle detektivce z pohledu první osoby se vracíš k neuzavřeným případům. Co svědek opravdu viděl, komu patří nalezený předmět a která část výpovědi se dá doložit? Závěry i důkazy do protokolu vybíráš sám.

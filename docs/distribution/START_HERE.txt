@@ -1,5 +1,5 @@
-Odložené spisy / Shelved Files     0.18-dev Ledger 04     Windows x64
-Game source 50f49733d9414fccfa9394ecde5492bdb4bf21ac
+Odložené spisy / Shelved Files     0.18-dev Ledger 05     Windows x64
+Game source 6e6fc47c6c7bbe1ce2165d2b21e224f9658f796f
 
 Extract the entire ZIP into one folder. Run Odlozene-spisy.exe.
 

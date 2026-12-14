@@ -7,7 +7,17 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
-## 0.18-dev Ledger 04 · 14. 12. 2026
+## 0.18-dev Ledger 05 · 14. 12. 2026
+
+[[stav-0-18-5|Stav, výsledky a limity]] · [Windows](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/b5d743d5d3a8625646e2a5ea2aca29e0121453d3) · [Galerie](../../docs/atlas-0.18/ledger05/README.md)
+
+Zdroj sestavení je [`6e6fc47c6`](https://github.com/Rhazux/3D-Horror-Game/tree/6e6fc47c6c7bbe1ce2165d2b21e224f9658f796f). U snímků se rozložil přenos z GPU a ukládání běží na pozadí. Při zavírání a odevzdání hra čeká na potřebné zápisy. Špička u spouště klesla v mediánu z 18,00 na 8,46 ms. Úpravy atlasu stínů, mřížky SDFGI a pauzy pomohly zejména sesterně. V chodbě A se nejpomalejší procento zhoršilo, stabilních 120 FPS není dosaženo.
+
+Tři páry měření ve čtyřech budovách a na služebně, 24 dvojic záběrů a čtyři automatická přehrání s archivem. Po souběžné údržbě Gitu jsme zopakovali celé první kolo obou verzí a druhou dvojici nemocnice. Původní běhy jsou dostupné odděleně.
+
+<!-- history -->
+
+## Historie · Ledger 04 · 14. 12. 2026
 
 [[stav-0-18|Předání, galerie a výsledky]] · [Přehled požadavků a kontrol](../../docs/atlas-0.18/prehled.md). Výchozí main zaostávala o 14 změn. Po kontrole historie jsme ji posunuli na d846561, který drží stejný strom src jako vydaná I. Při prvním samostatném pokusu v kině měl testovací agent správné dvě odpovědi, ale doložil jen jednu. Při hledání také zápolil se sousedními stopami.
 
@@ -20,8 +30,6 @@ Ledger 04 (50f4973) odstraňuje druhou korekci zápěstí při kontaktu. V [kont
 [Nezávislost pozorování](../../docs/atlas-0.18/playtest.md) · [Vývoj obrazu](../../docs/atlas-0.18/vytvarno.md) · [Meze ověření](../../docs/atlas-0.18/meze.md).
 
 ### Starší záznamy
-
-<!-- history -->
 
 ## 13.–14. 12. 2026 · Spisy V4 a první samostatná vyšetřování
 

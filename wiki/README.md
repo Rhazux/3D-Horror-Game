@@ -7,15 +7,23 @@ aliases: [Wiki, Rozcestník wiki]
 
 # Odložené spisy – wiki projektu
 
-## 0.18-dev Ledger 04 · 14. 12. 2026
+## 0.18-dev Ledger 05 · 14. 12. 2026
+
+[**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/b5d743d5d3a8625646e2a5ea2aca29e0121453d3) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/7db26d5d07879b176611135dcb36f7af72b08edf)
+
+[[vyvoj/stav-0-18-5|Co se změnilo ve verzi 05]] · [[hra/navod-pro-hrace|První výjezd]] · [[technika/vykon|Výkon]] · [[technika/testy|Kontroly]] · [[technika/graphify|Projektový graf]] · [[vyvoj/denik-vyvoje|Vývoj]]
+
+Obsah vaultu je v kořeni repozitáře. U fotoaparátu se zkrátila prodleva. V sesterně vzrostlo 1% low, v chodbě A dál zůstává pod cílem. [Měření a fotografie](../docs/atlas-0.18/ledger05/README.md)
+
+<!-- history -->
+
+## Historie · Ledger 04 · 14. 12. 2026
 
 [**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/880505adc43cc78646717b8316d7ee9658529d70) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/4ecadf0530bb731fff60c17a4b8aeb262cc86621) · [Čtyři adresy za 48 sekund](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/4ecadf0530bb731fff60c17a4b8aeb262cc86621/adresy04.mp4)
 
 [[vyvoj/stav-0-18|Aktuální stav a hranice ověření]] · [[hra/navod-pro-hrace|První výjezd]] · [[technika/testy|Kontroly]] · [[technika/graphify|Projektový graf]] · [[vyvoj/denik-vyvoje|Vývoj]]
 
 Kořen repozitáře je vault. Starší rozcestník a poznámky zůstávají níže.
-
-<!-- history -->
 
 [[vyvoj/stav-0-17|0.17-dev · Noční služba, spisy V4, galerie a měření]] · [[hra/navod-pro-hrace|Začínám hrát]]
 

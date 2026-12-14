@@ -1,4 +1,18 @@
-# Odložené spisy · předání 0.18-dev Ledger 04
+# Odložené spisy · předání 0.18-dev Ledger 05
+
+[**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/b5d743d5d3a8625646e2a5ea2aca29e0121453d3) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/7db26d5d07879b176611135dcb36f7af72b08edf)
+
+[Stav](wiki/vyvoj/stav-0-18-5.md) · [Výsledky](docs/atlas-0.18/ledger05/README.md) · [Manifest](CURRENT.json) · [Graphify](wiki/technika/graphify.md)
+
+Zdroj sestavení je [`6e6fc47c6`](https://github.com/Rhazux/3D-Horror-Game/tree/6e6fc47c6c7bbe1ce2165d2b21e224f9658f796f). Pokračuj z aktuální historie větve main. Distribuční větve obsahují hotové balíčky. Použij `git status`, `git ls-remote --symref origin HEAD` a projektový graf.
+
+Odložené spisy a Shelved Files jsou jedna hra. F5 nad `src/project.godot` otevře služebnu. První mapou zůstává původní nemocnice sv. Anny s kostkovanou recepcí. Výkon porovnávej na Windows EXE, protože běžný editor nemá úpravy renderování z `tools/engine`. Vývojové testy pouštěj pouze v dočasných profilech.
+
+Nejdřív zopakuj trasu `N113-AAA8T-A` v okolí kroků 2513, 2600 a 2751. Sleduj čas neprůhledných povrchů a přesunu SDFGI. Udrž rozlišení, všechny vzorky, stíny a detaily. 1% low v chodbě A zaostává a stabilních 120–144 FPS není potvrzeno. Při dalších zásazích ověř spoušť při pohybu i těsně před ukončením hry.
+
+<!-- history -->
+
+## Starší předání 0.18-dev Ledger 04
 
 [**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/880505adc43cc78646717b8316d7ee9658529d70) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/4ecadf0530bb731fff60c17a4b8aeb262cc86621) · [Čtyři adresy za 48 sekund](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/4ecadf0530bb731fff60c17a4b8aeb262cc86621/adresy04.mp4)
 
@@ -8,7 +22,7 @@ Vycházej z poslední ověřené hlavní větve navazující na zdroj exportu `5
 
 První úkol pro pokračování je ověřit čitelnost na fyzickém malém displeji a první samostatné použití příloh. U výkonu zopakuj otočky a přechody v nemocnici se stopou GPU, bez snížení kvality. Dosavadní limity jsou v [přehledu](docs/atlas-0.18/meze.md).
 
-<!-- history -->
+
 
 ## Archiv předávacích poznámek
 

@@ -7,15 +7,21 @@ aliases: [QA]
 
 # Testy a kontroly
 
-## 0.18-dev Ledger 04 · 14. 12. 2026
+## 0.18-dev Ledger 05 · 14. 12. 2026
+
+[[../vyvoj/stav-0-18-5|Přehled revize]] · [Kontroly fotoaparátu a ukládání](../../docs/atlas-0.18/ledger05/data/checks/) · [Protokoly s řešením](../../docs/atlas-0.18/ledger05/data/cases/)
+
+Na staženém EXE a PCK proběhlo po jednom automatickém výjezdu pro každou mapu přes `tools/latency/field_018/matrix.gd`. Znovu se ověřila shoda fotografie, 12 po sobě jdoucích uložení s obnovou a zavření okna při rozpracované fotce. Ovladač `tools/latency/field_01805/shutter.gd` se pouští v dočasné kopii s odděleným profilem. Původních 55 spisů a uživatelské testy se do těchto čtyř průchodů nezapočítávají.
+
+<!-- history -->
+
+## Historie · Ledger 04 · 14. 12. 2026
 
 [Výsledky, vstupy a meze](../../docs/atlas-0.18/README.md) · [Stabilita](../../docs/atlas-0.18/stabilita.md) · [[../vyvoj/stav-0-18|Revize]]
 
 Testy mají vlastní profil. Ovladače jsou v tools/latency/field_018 mimo export. Pro ověření staženého balíčku v kořeni spusť `python tools/verify_distribution.py C:/cesta/hra.zip --self-test`. Záporné kontroly mění kopii dat v paměti. Dřívější chybu inference v testu prop_test.gd řeší explicitní typ PhysicsDirectSpaceState3D. Před uvolněním testovací mapy se zastaví přehrávače a po doběhu mixéru se volá GameState.quit_game().
 
 ### Starší záznamy
-
-<!-- history -->
 
 Testy jsou v `src/tests/` a běží bez okna (`godot --headless`). Snímkové testy běží přes `xvfb-run` se softwarovým Vulkanem (lavapipe).
 

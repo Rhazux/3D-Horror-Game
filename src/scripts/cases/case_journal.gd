@@ -112,6 +112,16 @@ func setup(case_file) -> void:
 	f = case_file
 	var view: Dictionary = f.terminal_view
 	_turned = view.get("turned",{}).duplicate()
+	_faces=view.get("comparison_faces",{}).duplicate()
+	_reading_size=clampi(int(view.get("magnify",26)),24,42)
+	_query=view.get("query","")
+	_category=view.get("category","All types")
+	_filter=view.get("room_filter","")
+	_state=view.get("state_filter","All states")
+	_escroll=int(view.get("grid",0))
+	_link_a=view.get("link_a","")
+	_link_b=view.get("link_b","")
+	_return_record=view.get("return_record",{}).duplicate()
 	_tab = view.get("tab","spis")
 	_book_tab = view.get("book_tab", _tab)
 	if _book_tab not in BOOK_PAGES: _book_tab = "spis"
@@ -134,7 +144,7 @@ func _t(name: String) -> Texture2D:
 
 
 func _sz(n: int) -> int:
-	return maxi(21, n + (2 if n < 28 else 0)) + (4 if GameState.text_large else 0)
+	return maxi(23, n + (3 if n < 28 else 0)) + (5 if GameState.text_large else 0)
 
 
 func _ready() -> void:
@@ -339,9 +349,17 @@ func _page_key() -> Array:
 
 
 func remember() -> void:
+	f.terminal_view.merge({"comparison_faces":_faces.duplicate(),"magnify":_reading_size,
+		"query":_query,"category":_category,"room_filter":_filter,"state_filter":_state,
+		"grid":_escroll,"link_a":_link_a,"link_b":_link_b,"return_record":_return_record.duplicate()},true)
 	f.terminal_view.merge({"book_tab":_book_tab if mode == "terminal" else _tab,"turned":_turned.duplicate(),"tab":_tab,"selected":_sel,"opened":_opened,"reverse":_flip,"trace":_trace,"person":_person},true)
 
 func close_desk() -> void:
+	if _map_tab!="":
+		if _tab=="help":
+			mode=_map_mode
+			_tab=_map_tab
+		_map_tab=""
 	if _map_origin!="":
 		if _tab=="help":
 			_tab=_map_origin
@@ -371,8 +389,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		var current := get_viewport().gui_get_focus_owner()
 		if current is LineEdit or current is TextEdit:return
 		get_viewport().set_input_as_handled()
-		if _tab=="help":stow()
-		elif mode=="journal":_navigate("help")
+		if _tab=="help":
+			if _map_tab!="":
+				mode=_map_mode
+				_tab=_map_tab
+				_map_tab=""
+				_redraw()
+				remember()
+			else:stow()
+		else:
+			_map_tab=_tab
+			_map_mode=mode
+			_navigate("help")
 		return
 	if visible and mode == "terminal" and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_BACKSPACE:
 		var owner := get_viewport().gui_get_focus_owner()
@@ -923,19 +951,143 @@ func _field_hint(stage: int) -> String:
 	if stage == 2: return guidance + " Open a dated source in Timeline. Compare the interval it covers with the witness statement."
 	return guidance + " In Evidence, turn a record over. Use the Field Guide comparison for a characteristic, then test that filter in People. In Final Report, attach the original records that let you reject other explanations."
 
+const CLAIMS := {"who":"Accused","item":"Object","place":"Location","window":"Time","dispute":"Dispute","sync":"Clocks"}
+var _query := ""
+var _reading_size := 26
+var _faces := {}
+var _return_record := {}
+var _map_mode := ""
+var _map_tab := ""
+
+func _searchable(e: Dictionary) -> String:
+	# Never search annotations, concealed sides or analysis fields by accident.
+	var parts := PackedStringArray([str(e.title),_where(e),str(e.get("code","")),str(f.notes.get(e.id,""))])
+	if e.id not in f.unread:
+		parts.append(str(e.get("front","")))
+		parts.append(str(f.display_origin(e)))
+		if _turned.has(e.id):parts.append(str(e.get("back","")))
+	return " ".join(parts).to_lower()
+
+func _search_box() -> void:
+	var row:=HBoxContainer.new()
+	var input:=LineEdit.new()
+	input.text=_query
+	input.placeholder_text="Search records"
+	input.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	input.add_theme_font_size_override("font_size",_sz(24))
+	input.clear_button_enabled=true
+	var submit:=func():
+		_query=input.text.strip_edges().to_lower()
+		_escroll=0
+		_redraw()
+		remember()
+	input.text_submitted.connect(func(_value):submit.call())
+	row.add_child(input)
+	var find:=_ink_button("Find",22)
+	find.size_flags_horizontal=Control.SIZE_SHRINK_END
+	find.pressed.connect(submit)
+	row.add_child(find)
+	if not _query.is_empty():
+		var clear:=_ink_button("Clear",22)
+		clear.pressed.connect(func():_query="";_redraw())
+		row.add_child(clear)
+	_left.add_child(row)
+
+func _claim_picker(box:Control, ids:Array) -> void:
+	var row:=HFlowContainer.new()
+	row.add_theme_constant_override("h_separation",6)
+	box.add_child(_hand("Cite for an answer",23,INK_BLUE))
+	box.add_child(row)
+	for k:String in f.dims():
+		var all_in:=ids.all(func(id):return id in f.cited_for(k))
+		var b:=_ink_button(("✓  " if all_in else "+  ")+str(CLAIMS.get(k,k)),21)
+		b.tooltip_text=("Remove from " if all_in else "Attach to ")+str(CLAIMS.get(k,k))
+		b.pressed.connect(func():
+			for id:String in ids:f.cite(k,id,not all_in)
+			edited.emit()
+			_redraw())
+		row.add_child(b)
+
+func _read_actions(box:Control,id:String,paired:bool) -> void:
+	var row:=HFlowContainer.new()
+	row.add_theme_constant_override("h_separation",8)
+	if paired:
+		var flip:=_ink_button("Show front" if _faces.get(id,false) else "Turn over",23)
+		flip.pressed.connect(func():
+			_faces[id]=not _faces.get(id,false)
+			if _faces[id]:_turned[id]=true
+			remember()
+			edited.emit()
+			_redraw())
+		row.add_child(flip)
+	for size_step in [-1,1]:
+		var zoom:=_ink_button("A−" if size_step<0 else "A+",23)
+		zoom.disabled=(_reading_size<=24 if size_step<0 else _reading_size>=42)
+		zoom.pressed.connect(func():
+			_reading_size=clampi(_reading_size+size_step*4,24,42)
+			remember()
+			_redraw())
+		row.add_child(zoom)
+	if paired:
+		var original:=_ink_button("Open original",22)
+		original.pressed.connect(_read_source.bind(id))
+		row.add_child(original)
+	box.add_child(row)
+
+func _compare_side(box:Control,id:String) -> void:
+	if not f.has(id):return
+	var entry:Dictionary=f.display_ev(id)
+	f.mark_read(id)
+	var back:bool=_faces.get(id,false)
+	box.add_child(_heading(str(entry.title),30))
+	box.add_child(_para(_where(entry)+"    ·    "+f.display_origin(entry),21,INK_BLUE))
+	_read_actions(box,id,true)
+	box.add_child(_sheet(str(entry.back if back else entry.front),back,_reading_size))
+	var memo:String=f.notes.get(id,"")
+	if not memo.is_empty():box.add_child(_hand(memo,24,INK_BLUE))
+
+func _save_record_view() -> void:
+	_return_record={"from":_tab,"mode":mode,"record":_sel,"open":_opened,"flip":_flip,
+		"room":_filter,"category":_category,"state":_state,"query":_query,"grid":_escroll,
+		"left":_left.get_parent().scroll_vertical,"right":_right.get_parent().scroll_vertical,
+		"person":_back_person}
+
+func _go_back() -> void:
+	var old:=_return_record
+	if old.is_empty():return
+	_return_record={}
+	_tab=old.from
+	mode=old.mode
+	_sel=old.record
+	_opened=old.open
+	_flip=old.flip
+	_filter=old.room
+	_category=old.category
+	_state=old.state
+	_query=old.query
+	_escroll=int(old.grid)
+	_back_person=old.person
+	_redraw()
+	_left.get_parent().set_deferred("scroll_vertical",int(old.left))
+	_right.get_parent().set_deferred("scroll_vertical",int(old.right))
+	remember()
+
 func _reset_filters() -> void:
+	_query=""
 	_category = "All types"
 	_state = "All states"
 	_filter = ""
 	_escroll = 0
 
 func _read_source(id: String) -> void:
+	if not f.has(id):return
+	_save_record_view()
 	_reset_filters()
 	mode="journal"
 	_tab="spis" if id=="uvod" else "dukazy"
 	_sel=id
 	_opened=true
-	_flip=false
+	_flip=_faces.get(id,false)
 	_back_person=""
 	_redraw()
 
@@ -947,11 +1099,8 @@ func _type_of(e: Dictionary) -> String:
 	return "Documents"
 
 func _cards_left(trace: String) -> int:
-	var untested:Dictionary=f.references(f.trace_kind(trace))
-	for row:Dictionary in f.lab_results:
-		if row.trace==trace and row.result!="nedostatek":
-			untested.erase(row.pid)
-	return untested.size()
+	var refs:Dictionary=f.references(f.trace_kind(trace))
+	return refs.size()-f.comparison_rows(trace,refs).size()
 
 func _evidence_state(e: Dictionary) -> String:
 	if f.unread.has(e.id): return "Unread"
@@ -1059,10 +1208,12 @@ func _page_evidence() -> void:
 		if _evidence_state(e) not in states: states.append(_evidence_state(e))
 	if _state not in states: _state="All states"
 	if _filter not in rooms: _filter=""
+	_search_box()
 	_set_filters(categories,states,rooms)
 	var n_new := 0
 	var filtered := []
 	for record:Dictionary in list:
+		if not _query.is_empty() and not _searchable(record).contains(_query):continue
 		if _filter!="" and _where(record)!=_filter:continue
 		if _category!="All types" and _type_of(record)!=_category:continue
 		if _state=="Cited" and record.id not in f.draft.support:continue
@@ -1118,6 +1269,10 @@ func _page_evidence() -> void:
 		return
 	# pravá stránka – list dokumentu (otevřený hráčem → přečteno)
 	var e: Dictionary = f.display_ev(_sel)
+	if not _return_record.is_empty():
+		var back:=_ink_button("‹  Return to report" if _return_record.mode=="terminal" else "‹  Return to previous view",23)
+		back.pressed.connect(_go_back)
+		_right.add_child(back)
 	var head := HBoxContainer.new()
 	var ic := TextureRect.new()
 	ic.texture = _t("icon_%s.png" % _icon_kind(e["kind"]))
@@ -1126,13 +1281,16 @@ func _page_evidence() -> void:
 	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	head.add_child(ic)
 	var hc := VBoxContainer.new()
+	hc.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	hc.add_child(_heading(String(e["title"]).to_upper(), 30))
-	hc.add_child(_lbl(tr("journal.origin").format({"room": _where(e), "source": f.display_origin(e)}), 18, INK_SOFT, _f_italic))
+	hc.add_child(_para(tr("journal.origin").format({"room": _where(e), "source": f.display_origin(e)}), 23, INK_BLUE))
 	head.add_child(hc)
 	_right.add_child(head)
 	var bar := HFlowContainer.new()
-	var cite := _ink_button(tr("Remove from report") if e.id in f.draft.support else tr("Use in report"),17)
-	cite.pressed.connect(func(): f.toggle_support(e.id); edited.emit(); _redraw())
+	var cite := _ink_button("Sources by answer" if e.id in f.draft.support else tr("Use in report"),20)
+	cite.pressed.connect(func():
+		f.terminal_view.claim_for="" if f.terminal_view.get("claim_for","")==e.id else e.id
+		_redraw())
 	bar.add_child(cite)
 	var timeline := _ink_button("Note on Timeline",17)
 	timeline.pressed.connect(func(): _timeline_source=e.id; _tab="osa"; _redraw())
@@ -1140,12 +1298,16 @@ func _page_evidence() -> void:
 	if f.display_evidence().size() > 1:
 		var connect_record := _ink_button(tr("Compare records"), 17)
 		connect_record.pressed.connect(func():
+			_save_record_view()
 			_link_a = e.id
+			_faces[e.id]=_flip
 			if _link_b == e.id: _link_b = ""
 			_navigate("souvislosti"))
 		bar.add_child(connect_record)
 	_right.add_child(bar)
-	_right.add_child(_sheet(e["back"] if _flip else e["front"], _flip))
+	if f.terminal_view.get("claim_for","")==e.id:_claim_picker(_right,[e.id])
+	_read_actions(_right,e.id,false)
+	_right.add_child(_sheet(e["back"] if _flip else e["front"], _flip,_reading_size))
 	if e.get("source_edition",0)==2 and e.kind in ["print","sample"]:
 		var needed: String=e.facts[0].ref
 		var prompt: String="Find "+("the attendance list" if needed=="soupis" else "the examiner’s report")+" to unlock reference cards."
@@ -1169,6 +1331,9 @@ func _page_evidence() -> void:
 	flip.pressed.connect(func() -> void:
 		_flip = not _flip
 		if _flip: _turned[_sel] = true
+		_faces[_sel]=_flip
+		remember()
+		edited.emit()
 		GameState.play_2d("paper", -10.0)
 		_redraw())
 	hb.add_child(flip)
@@ -1187,8 +1352,9 @@ func _page_evidence() -> void:
 	note.placeholder_text = tr("journal.note_hint")
 	note.add_theme_font_override("font", _f_italic)
 	note.add_theme_font_size_override("font_size", _sz(24))
+	var note_id:=_sel
 	note.text_changed.connect(func(t: String) -> void:
-		f.notes[_sel] = t
+		f.notes[note_id] = t
 		edited.emit())
 	_right.add_child(note)
 
@@ -1318,14 +1484,19 @@ func _page_links() -> void:
 			_redraw())
 		_left.add_child(records)
 		return
+	if not _return_record.is_empty():
+		var back:=_ink_button("‹  Back to original",22)
+		back.pressed.connect(_go_back)
+		_left.add_child(back)
 	_left.add_child(_picker(list, _link_a, func(id: String) -> void: _link_a = id))
 	if _link_a != "":
-		_left.add_child(_sheet(f.display_ev(_link_a)["front"], false, 15))
+		_compare_side(_left,_link_a)
 	_right.add_child(_heading(" ", 52))
 	_right.add_child(_picker(list, _link_b, func(id: String) -> void: _link_b = id))
 	if _link_b != "":
-		_right.add_child(_sheet(f.display_ev(_link_b)["front"], false, 15))
+		_compare_side(_right,_link_b)
 	if _link_a != "" and _link_b != "" and _link_a != _link_b:
+		_claim_picker(_right,[_link_a,_link_b])
 		var vb := HBoxContainer.new()
 		vb.add_theme_constant_override("separation", 10)
 		for v: String in ["podporuje", "odporuje", "zatím nejasné"]:
@@ -1348,6 +1519,8 @@ func _page_links() -> void:
 
 func _picker(list: Array, current: String, on_pick: Callable) -> OptionButton:
 	var ob := OptionButton.new()
+	ob.fit_to_longest_item=false
+	ob.clip_text=true
 	ob.add_item(tr("s.ui.select"))
 	ob.set_item_metadata(0, "")
 	var i := 1
@@ -1359,6 +1532,8 @@ func _picker(list: Array, current: String, on_pick: Callable) -> OptionButton:
 		i += 1
 	ob.item_selected.connect(func(idx: int) -> void:
 		on_pick.call(String(ob.get_item_metadata(idx)))
+		remember()
+		edited.emit()
 		_redraw())
 	return ob
 
@@ -1535,7 +1710,10 @@ func _crt_verdict() -> void:
 	report.build(f,_report_step,_report_question,opts,labels,order,_report_focus,_report_offsets)
 	_report_question = report.question
 	_report_focus = ""
-	report.inspect.connect(_read_source)
+	report.inspect.connect(func(id:String):
+		_report_offsets=Vector2i(report.scrolls[0].scroll_vertical,report.scrolls[1].scroll_vertical)
+		_report_focus="read/"+id if _report_step==1 else ""
+		_read_source(id))
 	report.navigate.connect(_report_navigate.bind(report))
 
 func _report_navigate(step: int, question: String, target: String, report: Control) -> void:
@@ -1971,12 +2149,8 @@ func _crt_lab_new() -> void:
 	var marks:Array=e.get("marks",[])
 	var prepared:bool=f.processed.has(_trace)
 	var refs:Dictionary=f.references(kind)
-	var done:Dictionary={}
-	var latest:Dictionary={}
-	for result:Dictionary in f.lab_results:
-		if result.trace==_trace and refs.has(result.pid):
-			done[result.pid]=result
-			latest=result
+	var done:Dictionary=f.comparison_rows(_trace,refs)
+	var latest:Dictionary={} if done.is_empty() else done.values().back()
 	if done.has(_review_pid):latest=done[_review_pid]
 	var selected:String=latest.get("pid","")
 	var body:=Glass.line(_crt_body,16)
@@ -2033,10 +2207,25 @@ func _crt_lab_new() -> void:
 			for k in 3:
 				flags.append("%d %s"%[k+1,"?" if k>=marks.size() or k>=other.size() else ("Match" if marks[k]==other[k] else "Differs")])
 			Glass.note(banner,"    ".join(flags),20,Glass.SEA if same else Glass.CORAL,Glass.BOLD)
-			Glass.note(side,"Contact only. Check later returns and handovers before you infer who had it." if is_print and same else ("A profile can match more than one person. Check times and alibis." if same else "This comparison concerns the sample only. Check the other records."),22)
+			var compatible:=PackedStringArray()
+			for pid:String in done:
+				if done[pid].result=="shoda":
+					compatible.append(f.c.victim.name if pid=="victim" else str(f.person(pid).get("name",pid)))
+			var caution:="One difference excludes this card as the source, not the person from the case."
+			if same:
+				caution="This print shows contact. It cannot date it." if is_print else "A compatible blood profile alone cannot identify the offender."
+				if selected=="victim":caution="The victim’s profile fits. This alone cannot identify the offender."
+			Glass.note(side,caution,23,Glass.WHITE,Glass.BOLD)
+			if not compatible.is_empty():
+				var heading:="Compatible so far"
+				if refs.size()==done.size():heading="Only compatible card on file" if compatible.size()==1 else "Compatible cards on file"
+				Glass.note(side,heading+"  ·  "+", ".join(compatible),22,Glass.SEA)
 			var actions:=Glass.line(side,6)
 			var ob:=_crt_button(tr("journal.both"))
 			var source:=_ref_doc(selected,kind)
+			if source=="" and is_print and f.has("soupis") and _trace=="unit16_print":source="soupis"
+			if source!="":Glass.note(side,"Source   /   "+str(f.display_ev(source).title),21,Glass.GOLD)
+			ob.disabled=source.is_empty()
 			ob.add_theme_font_size_override("font_size",_sz(20))
 			ob.pressed.connect(func():
 				mode="journal"
@@ -2045,16 +2234,19 @@ func _crt_lab_new() -> void:
 				_sel=_trace
 				_opened=true
 				_pair=[_trace,source] if source!="" else []
+				_link_a=_trace
+				_link_b=source
+				_tab="souvislosti"
 				_redraw())
 			actions.add_child(ob)
 			var cite:=_crt_button("Cite pair")
 			cite.add_theme_font_size_override("font_size",_sz(20))
-			cite.disabled=source.is_empty() or (_trace in f.draft.support and source in f.draft.support)
+			cite.disabled=source.is_empty() or (_trace in f.cited_for("who") and source in f.cited_for("who"))
 			if not source.is_empty() and cite.disabled:cite.text="Cited"
-			cite.tooltip_text="Attach the sample and original reference card to your report."
+			cite.tooltip_text="Attach both records to Accused. You can also cite them for another answer in Final Report."
 			cite.pressed.connect(func():
 				for evidence_id:String in [_trace,source]:
-					if f.has(evidence_id) and evidence_id not in f.draft.support:f.toggle_support(evidence_id)
+					if f.has(evidence_id):f.cite("who",evidence_id)
 				edited.emit()
 				_redraw())
 			actions.add_child(cite)

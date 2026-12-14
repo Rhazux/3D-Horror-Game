@@ -63,7 +63,7 @@ var field_photos: Array = []
 var _records_by_id := {}
 var _persons_by_id := {}
 
-func _init(case_data: Dictionary = {},edition:=2) -> void:
+func _init(case_data: Dictionary = {},edition:=3) -> void:
 	c = case_data
 	survey = Survey.build(c,edition)
 	for id: String in survey.get("extra",{}):
@@ -179,7 +179,7 @@ func known_for_solver() -> Array:
 				continue
 			if e["kind"] in ["sample", "print", "trait"] and not processed.has(id):
 				continue   # znaky se čtou až v laboratoři / po porovnání s příručkou
-			if c.get("gen_version")==4 and id=="krev_utocnika" and not lab_results.any(func(row):return row.trace==id):
+			if c.get("gen_version") in [4,5] and id=="krev_utocnika" and not lab_results.any(func(row):return row.trace==id):
 				continue
 			if not e.get("supplement",false): out.append(e)
 		return out
@@ -312,7 +312,7 @@ func lab_compare_ref(trace_id: String, who: String) -> Dictionary:
 	var label: String = c["victim"]["name"] if who == "victim" else person(who).get("name", who)
 	var res := "nedostatek"
 	var txt := ""
-	if not refs.has(who):
+	if not refs.has(who) or marks.is_empty() or refs[who].size()<marks.size():
 		txt = "%s × %s: nedostatek údajů – referenční kartu této osoby zatím nemáš." % [e.get("code", ""), label]
 	else:
 		var ref: Array = refs[who]
@@ -325,7 +325,14 @@ func lab_compare_ref(trace_id: String, who: String) -> Dictionary:
 			txt = "%s × %s: znaky se neshodují (stopa %s, karta %s)." % [e.get("code", ""), label, " · ".join(marks), " · ".join(ref)]
 	if marks.size() < 3 and res == "shoda":
 		txt += " Čitelné jsou jen %d ze 3 znaků – stejně může odpovídat i někdo další." % marks.size()
-	lab_results.append({"trace": trace_id, "pid": who, "result": res, "text": txt})
+	var row := {"trace":trace_id, "pid":who, "result":res, "text":txt,
+		"marks":marks.duplicate(), "card":refs.get(who,[]).duplicate()}
+	for index in range(lab_results.size()-1,-1,-1):
+		var prior:Dictionary=lab_results[index]
+		if prior.get("trace")==trace_id and prior.get("pid")==who:
+			if prior==row:return {"ok":res=="shoda","result":res,"text":txt}
+			lab_results.remove_at(index)
+	lab_results.append(row)
 	lab_log.append(txt)
 	changed.emit()
 	return {"ok": res == "shoda", "result": res, "text": txt}
@@ -456,7 +463,9 @@ func _next_need_new() -> Dictionary:
 			if references(trace_kind(e.id)).is_empty():
 				return {"q":"Find the examiner’s report for the victim’s reference, or the attendance list for staff cards. Then return to Laboratory.","portable":true}
 			return {"q": "In Laboratory, select a prepared trace and a reference card you have collected.", "portable": true}
-	if c.get("gen_version")==4:
+	if c.get("gen_version") in [4,5]:
+		if has("predmet") and c.has("property_prompt"):
+			return {"q":c.property_prompt,"portable":true}
 		if has("predmet") and c.trail in ["receipt","relay"] and not has("returns"):
 			return {"q":"The recovery ticket has a reference number. Look for its duplicate at %s." % c.room_names.A,"portable":true}
 		if has("returns") and not has("predmet"):
@@ -519,13 +528,55 @@ func set_draft(k: String, v: Variant) -> void:
 	changed.emit()
 
 
-func toggle_support(id: String) -> void:
-	var sup: Array = draft["support"]
-	if id in sup:
-		sup.erase(id)
+## A past draft has a single attachment list. Keep that contract until its
+## first explicit assignment. Historical results are never re-graded on load.
+func cited_for(key: String) -> Array:
+	var by_answer: Dictionary = draft.get("sources", {})
+	return by_answer.get(key, []) if not by_answer.is_empty() else draft.support
+
+func cite(key: String, id: String, include := true) -> void:
+	if not has(id) or key not in dims() or not result.is_empty(): return
+	if draft.get("sources", {}).is_empty():
+		draft.sources = {}
+		for k:String in dims(): draft.sources[k] = draft.support.duplicate()
+	var values:Array = draft.sources.get_or_add(key, [])
+	if include:
+		if id not in values: values.append(id)
+		if id not in draft.support: draft.support.append(id)
 	else:
-		sup.append(id)
+		values.erase(id)
+		if not draft.sources.values().any(func(row):return id in row):
+			draft.support.erase(id)
 	changed.emit()
+
+func toggle_support(id: String) -> void:
+	if not draft.get("sources", {}).is_empty():
+		var include:bool = id not in draft.support
+		for k:String in dims(): cite(k,id,include)
+		return
+	if id in draft.support: draft.support.erase(id)
+	elif has(id): draft.support.append(id)
+	changed.emit()
+
+func comparison_rows(trace: String, refs: Dictionary) -> Dictionary:
+	var done:={}
+	for row:Dictionary in lab_results:
+		if row.trace!=trace or not refs.has(row.pid): continue
+		if row.has("card") and row.card != refs[row.pid]:continue
+		if row.has("marks") and row.marks != ev(trace).get("marks",[]):continue
+		if row.has("card") or row.result!="nedostatek":done[row.pid]=row
+	return done
+
+func undifferentiated() -> bool:
+	# A complete filing cabinet is not a separate argument for each answer.
+	# Old saves keep their joint list unchanged until the first manual edit.
+	if draft.get("sources",{}).is_empty() or dims().size()<2:return false
+	var records:=display_evidence()
+	if records.size()<4:return false
+	for k:String in dims():
+		var group:=cited_for(k)
+		if records.any(func(record):return record.id not in group):return false
+	return true
 
 
 func draft_filled() -> int:
@@ -655,7 +706,7 @@ func _without_traits(e: Dictionary) -> Dictionary:
 # ------------------------------------------------------------ v3: stálé charakteristiky
 func is_v3() -> bool:
 	# Historical S cases also used local generation number 3.
-	return is_new() and int(c.get("gen_version", 0)) in [3,4]
+	return is_new() and int(c.get("gen_version", 0)) in [3,4,5]
 
 ## Characteristic code of a found trace ("" for other records).
 func trait_code(id: String) -> String:
@@ -952,7 +1003,7 @@ func _grade_sync(ans: String, sup: Array) -> Dictionary:
 	var dec := []
 	for id: String in need:
 		var e := ev(id)
-		dec.append({"id": id, "title": e["title"], "room": room_name(e["room"]), "where": e.get("spot_label", ""), "excerpt": _excerpt(e), "status": _clue_status(id)})
+		dec.append({"id": id, "title": e["title"], "room": room_name(e["room"]), "where": e.get("spot_label", ""), "excerpt": _excerpt(e), "status": ("cited" if id in sup else ("found" if has(id) else "missed"))})
 	var common := "Společná událost – dvojí zabzučení ústředny s cvaknutím relé – je na kameře v %s a na recepci v %s, takže kamera jde o %s %s." % [si.get("cam_common", "?"), si.get("rec_common", "?"), d_off, ahead]
 	if ans == "":
 		return {"state": ST_EMPTY, "why": "Otázka zůstala bez odpovědi. " + common, "decisive": dec}
@@ -980,23 +1031,25 @@ func _grade_sync(ans: String, sup: Array) -> Dictionary:
 func grade() -> Dictionary:
 	var GN = gen()
 	var truth: Array = GN.truth_tuple(c)
-	var sup: Array = (draft["support"] as Array).filter(func(id: String) -> bool: return has(id))
-	var attached := known_for_solver().filter(func(e: Dictionary) -> bool: return e["id"] in sup or e["kind"] == "intro")
-	var sols: Array = GN.solve(c, attached)
-	var all_facts := _facts(_all_clues())
-	var person_origins := {}
-	var sample_only := false
-	for e: Dictionary in attached:
-		for fa: Dictionary in e["facts"]:
-			if fa["t"] in GN.PERSON_FACTS:
-				person_origins[e["origin"]] = true
-	for id: String in sup:
-		var se := ev(id)
-		if se["kind"] == "sample" and se.get("sample_of", "victim") == draft["who"]:
-			sample_only = person_origins.is_empty()
+	var known:=known_for_solver()
+	var all_facts:=_facts(_all_clues())
+	var blanket:=undifferentiated()
 	var dims_out := []
 	var ok_n := 0
 	for k: String in dims():
+		var sup: Array = cited_for(k).filter(func(id: String) -> bool: return has(id))
+		var attached := known.filter(func(e: Dictionary) -> bool: return e["id"] in sup or e["kind"] == "intro")
+		var sols: Array = GN.solve(c, attached)
+		var person_origins := {}
+		var sample_only := false
+		for e: Dictionary in attached:
+			for fa: Dictionary in e["facts"]:
+				if fa["t"] in GN.PERSON_FACTS:
+					person_origins[e["origin"]] = true
+		for id: String in sup:
+			var se := ev(id)
+			if se["kind"] == "sample" and se.get("sample_of", "victim") == draft["who"]:
+				sample_only = person_origins.is_empty()
 		var i := _tix(k)
 		var ans := String(draft.get(k, ""))
 		if k == "sync":
@@ -1004,7 +1057,7 @@ func grade() -> Dictionary:
 			if gs["state"] == ST_OK:
 				ok_n += 1
 			dims_out.append({"key": k, "name": dim_name(k), "answer": ans, "answer_text": answer_text(k, ans), "truth_text": answer_text(k, "spravne"),
-				"state": gs["state"], "why": gs["why"], "decisive": gs["decisive"]})
+				"source_ids":sup.duplicate(),"state": gs["state"], "why": gs["why"], "decisive": gs["decisive"]})
 			continue
 		var dec := []
 		var exhibits:Array=sufficient_exhibits(attached,i,ans) if ans==truth[i] and _unique_dim(sols,i,ans) else sufficient_exhibits(_all_clues(),i,truth[i])
@@ -1013,7 +1066,7 @@ func grade() -> Dictionary:
 			if e["kind"] == "intro":
 				continue   # úvodní spis je přiložený vždy
 			dec.append({"id": id, "title": e["title"], "room": room_name(e["room"]), "where": e.get("spot_label", room_name(e["room"])),
-				"excerpt": _excerpt(e), "status": _clue_status(id)})
+				"excerpt": _excerpt(e), "status": ("cited" if id in sup else ("found" if has(id) else "missed"))})
 		var st := ""
 		var why := ""
 		var counter_record := ""
@@ -1073,8 +1126,15 @@ func grade() -> Dictionary:
 		for sl: Array in sols:
 			left[sl[i]] = true
 		dims_out.append({"key": k, "name": dim_name(k), "answer": ans, "answer_text": answer_text(k, ans), "truth_text": answer_text(k, truth[i]),
-			"state": st, "why": why, "decisive": dec,
+			"source_ids":sup.duplicate(),"state": st, "why": why, "decisive": dec,
 			"possible_ids": left.keys(), "counter_record": counter_record, "counter_t": counter_t, "proves": _proves_text(k, sols, left)})
+	if blanket:
+		for row:Dictionary in dims_out:
+			if row.state == ST_OK:
+				row.state=ST_WEAK
+				row.blanket=true
+				row.why="The same complete file was cited for every answer. Identify which records support each conclusion."
+				ok_n-=1
 	var sup_list := []
 	for id: String in draft["support"]:
 		sup_list.append(ev(id).get("title", id))
@@ -1092,6 +1152,7 @@ func grade() -> Dictionary:
 
 ## Odevzdání: vyhodnotí protokol a uzavře spis (výsledek se uloží do archivu).
 func submit() -> Dictionary:
+	if not result.is_empty():return result
 	result = grade()
 	solved = result["solved"]
 	attempts.append({"who": draft["who"], "text": "%d ze %d odpovědí doloženo" % [int(result["ok"]), dims().size()]})
@@ -1154,6 +1215,14 @@ static func from_dict(d: Dictionary):
 	for k: String in f.draft:
 		if dr.has(k):
 			f.draft[k] = dr[k]
+	if dr.get("sources",{}) is Dictionary and not dr.get("sources",{}).is_empty():
+		f.draft.sources={}
+		for key:String in f.dims():
+			var ids:Array=[]
+			for id in dr.sources.get(key,[]):
+				if id is String and id in f.draft.support and f.has(id) and id not in ids:ids.append(id)
+			f.draft.sources[key]=ids
+	if dr.has("sync"):f.draft.sync=dr.sync
 	f.result = d.get("result", {})
 	f.run_id = String(d.get("run_id", ""))
 	f.field_photos = d.get("field_photos",[])
@@ -1171,39 +1240,53 @@ static func save_path() -> String:
 	return save_path_override if save_path_override != "" else DataDir.p("case_save.json")
 
 
-## Atomic save. Returns false when the file could not be written; the previous
-## save stays untouched in that case.
-func save() -> bool:
-	var path := ProjectSettings.globalize_path(save_path())
-	var tmp := path + ".tmp"
-	var fa := FileAccess.open(tmp, FileAccess.WRITE)
-	if not fa:
-		push_error("Cannot open case save for writing")
-		return false
-	fa.store_string(JSON.stringify(to_dict()))
-	fa.flush()
-	var error := fa.get_error()
-	fa.close()
-	if error != OK or DirAccess.rename_absolute(tmp,path) != OK:
-		push_error("Cannot commit case save")
-		return false
-	return true
-
-
-static func has_save() -> bool:
-	return FileAccess.file_exists(save_path())
-
-
-static func load_save() -> Dictionary:
-	if not FileAccess.file_exists(save_path()):
-		return {}
-	var fa := FileAccess.open(save_path(), FileAccess.READ)
-	var d: Variant = JSON.parse_string(fa.get_as_text())
-	if not d is Dictionary or int(d.get("schema", 0)) != SCHEMA:
-		return {}
+## Keep the last complete generation beside the live case. No partially
+## written file is ever a candidate. The backup belongs to this run only.
+static func _slot(path:String) -> Dictionary:
+	if not FileAccess.file_exists(path):return {}
+	var stream:=FileAccess.open(path,FileAccess.READ)
+	if not stream:return {}
+	var parser:=JSON.new()
+	if parser.parse(stream.get_as_text())!=OK:return {}
+	var d:Variant=parser.data
+	if not d is Dictionary or int(d.get("schema",0))!=SCHEMA:return {}
+	if not d.get("case") is Dictionary or not d.get("found") is Array:return {}
+	if not d.case.get("evidence") is Array or str(d.case.get("code","")).is_empty():return {}
 	return d
 
+func save() -> bool:
+	var path:=ProjectSettings.globalize_path(save_path())
+	var tmp:=path+".tmp"
+	var stream:=FileAccess.open(tmp,FileAccess.WRITE)
+	if not stream:return false
+	var payload:=JSON.stringify(to_dict())
+	stream.store_string(payload)
+	stream.flush()
+	var ok:=stream.get_error()==OK and stream.get_position()==payload.to_utf8_buffer().size()
+	stream.close()
+	if not ok:return false
+	var previous:=_slot(path)
+	if not previous.is_empty():
+		var same:bool=previous.case.code==c.code and str(previous.get("run_id",""))==run_id
+		if same:
+			if DirAccess.copy_absolute(path,path+".prev.tmp")!=OK:return false
+			if DirAccess.rename_absolute(path+".prev.tmp",path+".prev")!=OK:return false
+		elif FileAccess.file_exists(path+".prev"):
+			if DirAccess.remove_absolute(path+".prev")!=OK:return false
+	elif FileAccess.file_exists(path) and _slot(path+".prev").is_empty():
+		# Preserve a damaged single-generation legacy slot for manual repair.
+		return false
+	return DirAccess.rename_absolute(tmp,path)==OK
+
+static func has_save() -> bool:
+	return FileAccess.file_exists(save_path()) or FileAccess.file_exists(save_path()+".prev")
+
+static func load_save() -> Dictionary:
+	var live:=_slot(save_path())
+	if not live.is_empty():return live
+	return _slot(save_path()+".prev")
 
 static func clear_save() -> void:
-	if FileAccess.file_exists(save_path()):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path()))
+	for suffix in [".prev",".tmp",".prev.tmp",""]:
+		var path:String=save_path()+suffix
+		if FileAccess.file_exists(path):DirAccess.remove_absolute(ProjectSettings.globalize_path(path))

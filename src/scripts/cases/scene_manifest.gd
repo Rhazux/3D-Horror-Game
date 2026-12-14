@@ -10,8 +10,8 @@ const TOPICS = [
 static func sequence(c: Dictionary, channel: String) -> int:
 	return (str(c.get("code","legacy")) + "/field-16/" + channel).sha256_text().left(7).hex_to_int()
 
-static func build(c: Dictionary,edition:=2) -> Dictionary:
-	if c.get("type") != "nove" or int(c.get("gen_version",0)) not in [3,4] or not c.has("find_place"):
+static func build(c: Dictionary,edition:=3) -> Dictionary:
+	if c.get("type") != "nove" or int(c.get("gen_version",0)) not in [3,4,5] or not c.has("find_place"):
 		return {}
 	var place: String = c.find_place
 	var at: Array[String] = []

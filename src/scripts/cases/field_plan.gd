@@ -31,7 +31,7 @@ func add_area(title: String, area: Rect2) -> void:
 
 var recovery:=""
 func survey(site, actor: Node3D) -> void:
-	if site.case_data.get("gen_version") in [3,4] and int(site.case_data.level)==1:
+	if site.case_data.get("gen_version") in [3,4,5] and int(site.case_data.level)==1:
 		recovery=Terms.room(site.case_data,site.case_data.find_place)
 	custom_minimum_size = Vector2(590,398)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE

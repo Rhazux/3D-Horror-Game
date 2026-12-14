@@ -50,11 +50,31 @@ static func vacant(level,role:String,at:Vector3,half:float,avoid:Array,strict:=t
 		if rect.intersects(old):return false
 	return true
 
-static func nearest(level,role:String,base:Vector3,avoid:Array,half:float,offset:float) -> Vector3:
+# A free point is insufficient: for a new floor sample reserve sight and
+# elbow clearance from two distinct approaches. Old layouts use their own rule.
+static func reachable(level,role:String,spot:Vector3) -> bool:
+	var start:=Vector2(spot.x,spot.z)
+	var inside:Rect2=level.room_rects[role].grow(-.36)
+	var first:=-1
+	for i in 12:
+		var step:=Vector2.RIGHT.rotated(PI*i/6.)
+		var target:=start+.79*step
+		if not inside.has_point(target):continue
+		var ok:=true
+		for box:Rect2 in level._blocked[role]:
+			if box.grow(.36).has_point(target) or box.grow(.16).has_point(start+step*.24) or box.grow(.21).has_point(start+step*.49):
+				ok=false
+				break
+		if ok:
+			if first<0:first=i
+			elif i-first>=2 and i-first<=10:return true
+	return false
+
+static func nearest(level,role:String,base:Vector3,avoid:Array,half:float,offset:float,check_stance:=false) -> Vector3:
 	for ring in 17:
 		for j in 20:
 			var spot:=base+Vector3.RIGHT.rotated(Vector3.UP,offset+j*PI*.1)*(.28+ring*.13)
-			if vacant(level,role,spot,half,avoid,ring<9):return spot
+			if vacant(level,role,spot,half,avoid,ring<9) and (not check_stance or reachable(level,role,spot)):return spot
 	return Vector3.INF
 
 static func install(level,file) -> void:
@@ -135,8 +155,12 @@ static func install(level,file) -> void:
 			on_floor=false
 		if on_floor:
 			var start:Vector3=zone if sample else (anchors[rng.randi_range(0,anchors.size()-1)] if anchors.size() else zone)
-			base=nearest(level,role,start,avoid,half,axis)
-			if base==Vector3.INF:base=nearest(level,role,mid,avoid,half,axis+.9)
+			var reserve:bool=survey.edition>=3
+			base=nearest(level,role,start,avoid,half,axis,reserve)
+			if base==Vector3.INF:base=nearest(level,role,mid,avoid,half,axis+.9,reserve)
+			if reserve and base==Vector3.INF:
+				base=nearest(level,role,start,avoid,half,axis)
+				if base==Vector3.INF:base=nearest(level,role,mid,avoid,half,axis+.9)
 			if base==Vector3.INF:
 				root.set_meta("unplaced_"+id,true)
 				continue

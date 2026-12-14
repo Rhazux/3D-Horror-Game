@@ -88,7 +88,9 @@ func _assemble() -> void:
 		label.text="AP-2    ARCHIVE RECORDER" if recorder else "COUNTY RECORDS    /    FIELD WORKSTATION LS-3"
 		label.font=preload("res://assets/fonts/LiberationSans-Bold.ttf")
 		label.font_size=42
-		label.pixel_size=.000094
+		label.pixel_size=.000106
+		label.outline_size=0
+		label.shaded=false
 		label.modulate=Color(.13,.14,.12)
 		label.position=Vector3(-.059,.094,.01955) if recorder else Vector3(-.055,-.095,.0195)
 		mount.add_child(label)

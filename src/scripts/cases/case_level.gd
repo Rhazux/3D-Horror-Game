@@ -1508,6 +1508,8 @@ func _case_evidence() -> void:
 		var s := take_surface(role)
 		var pk := Pickup.new()
 		pk.item_id = it
+		pk.add_to_group("field_records")
+		pk.set_meta(&"focus_radius",.085)
 		pk.model = "key"
 		pk.tag_color = Color(0.2, 0.45, 0.8) if it == "karta" else Color(0.85, 0.7, 0.2)
 		pk.position = s["pos"]

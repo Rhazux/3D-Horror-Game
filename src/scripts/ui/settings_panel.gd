@@ -64,7 +64,7 @@ func _ready() -> void:
 	_check(acc,"Dim the field kit while exploring",GameState.dim_field_kit,func(v:bool):GameState.dim_field_kit=v)
 	_check(acc,"Prepare the right tool on Beginner",GameState.assist_tools,func(v:bool):GameState.assist_tools=v)
 	_check(acc,"Show Beginner field tips",GameState.field_hints,func(v:bool):GameState.field_hints=v)
-	var names:=["Forward","Back","Left","Right","Sprint","Interact","Switch flashlight","Field computer","Dispatch board","Flashlight","Blood swab","Fingerprint brush","Field camera","Tweezers","Fibre lift tape","Show field kit","Map & field guide"]
+	var names:=["Forward","Back","Left","Right","Sprint","Interact","Switch flashlight","Field computer","Dispatch board","Flashlight","Blood swab","Fingerprint brush","Field camera","Tweezers","Fibre lift tape","Show field kit","Map & field guide","Next nearby item"]
 	for i in GameState.FIELD_ACTIONS.size():
 		var action:String=GameState.FIELD_ACTIONS[i]
 		var bind:=Button.new()

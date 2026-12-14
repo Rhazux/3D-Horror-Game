@@ -25,7 +25,7 @@ static func answer(c: Dictionary, key: String, id: String) -> String:
 
 ## Only project the original result. Found/cited flags always come from the historical attempt.
 static func view(result: Dictionary, c: Dictionary) -> Dictionary:
-	if c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2, 3, 4] or not c.has("truth"):
+	if c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2, 3, 4, 5] or not c.has("truth"):
 		return result
 	var out := result.duplicate(true)
 	# Old N attempts counted the automatically filed brief. Do not rewrite the archive.
@@ -44,11 +44,17 @@ static func view(result: Dictionary, c: Dictionary) -> Dictionary:
 	out.support = support
 	for d: Dictionary in out.dims:
 		var k: String = d.key
+		if d.has("source_ids"):
+			d.sources=[]
+			for id:String in d.source_ids:
+				if evidence.has(id): d.sources.append(evidence[id].title)
 		d.name = Brief.message("report." + k)
 		d.answer_text = answer(c, k, d.answer)
 		d.truth_text = answer(c, k, c.truth.get("person" if k == "who" else k, ""))
 		d.why = Brief.message("result.explain." + String(STATES[d.state]))
-		if k=="item" and evidence.has("returns") and evidence.has("predmet"):
+		if d.get("blanket",false):d.why="You attached the entire file to every answer. Select the records that support each conclusion."
+		if k=="item" and c.has("property_result"):d.why+=" "+c.property_result
+		elif k=="item" and evidence.has("returns") and evidence.has("predmet"):
 			for fact: Dictionary in evidence.predmet.get("facts",[]):
 				if fact.get("t")=="recovered_tag":
 					d.why += " The property slip preserves %s. In %s, that number is listed against %s. The slip alone cannot identify the object."%[fact.tag,evidence.returns.title,d.truth_text]

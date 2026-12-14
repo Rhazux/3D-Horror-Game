@@ -8,7 +8,10 @@ static var finish:StandardMaterial3D
 static func material() -> StandardMaterial3D:
 	if not finish:
 		finish=StandardMaterial3D.new()
-		finish.resource_name="County Workshop"
+		finish.resource_name="County Workshop · finish 18"
+		finish.normal_enabled=true
+		finish.normal_texture=preload("res://assets/unit16/fittings_relief.jpg")
+		finish.normal_scale=.82
 		finish.albedo_texture=preload("res://assets/unit16/fittings.png")
 		finish.roughness_texture=preload("res://assets/unit16/fittings_orm.jpg")
 		finish.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_GREEN
@@ -25,7 +28,10 @@ static func attach(parent:Node3D,key:String,at:=Vector3.ZERO,yaw:=0.) -> Node3D:
 	item.position=at
 	item.rotation.y=yaw
 	for mesh:MeshInstance3D in item.find_children("*","MeshInstance3D",true,false):
-		mesh.set_surface_override_material(0,material())
+		for index in mesh.mesh.get_surface_count():
+			var base:=mesh.mesh.surface_get_material(index)
+			if base and base.resource_name.begins_with("County Workshop"):
+				mesh.set_surface_override_material(index,material())
 	parent.add_child(item)
 	return item
 

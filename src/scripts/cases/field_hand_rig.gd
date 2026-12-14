@@ -85,6 +85,8 @@ func build(lighting:=true)->void:
 	skin_mat=ShaderMaterial.new()
 	skin_mat.shader=preload("res://assets/shaders/field_skin.gdshader")
 	for prop in ["diffuse","NRM","SPEC"]:skin_mat.set_shader_parameter("map_"+prop,MESH.get_meta(prop))
+	var active:=get_tree().current_scene
+	skin_mat.set_shader_parameter("gloved",active!=null and active.get("file")!=null)
 	mesh.material_override=skin_mat
 	_sleeve()
 	hand.add_child(handle)
@@ -214,6 +216,7 @@ func _seat(id:String)->void:
 
 func _close(curl:float,use:float)->void:
 	# Approach the seat in sequence. Never let a held instrument drift off its pads.
+	skin_mat.set_shader_parameter("grasp",clampf(.55*curl+.45*maxf(use,jaw_pressure),0.,1.))
 	for i in 15:
 		var finger:=int(i/3)
 		var segment:=i%3
@@ -229,7 +232,11 @@ func _close(curl:float,use:float)->void:
 		elif kind=="print" and finger<3:
 			flex+=use*.009
 		elif kind=="sample" and finger==2:
-			flex+=use*.045
+			flex+=use*.041
+		elif kind=="lift_tape" and finger<2:
+			flex+=use*(.026 if segment==1 else .014)
+		elif finger>=2:
+			flex+=use*.006*float(finger-1)
 		var delta:=q*Quaternion(Vector3.RIGHT,flex)
 		skeleton.set_bone_pose_rotation(i+1,delta)
 		current_angles[i+1]=delta.get_angle()

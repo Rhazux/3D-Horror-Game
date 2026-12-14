@@ -1073,6 +1073,9 @@ static func derive(facts: Array, have: Dictionary) -> Dictionary:
 					links[t] = f["_src"]
 			"registry":
 				reg = f["map"]
+	if facts.any(func(record):return record.t=="file_anchor"):
+		var matched:=preload("res://scripts/cases/property_argument.gd").resolve(facts)
+		if not matched.is_empty():out.checked_item=matched
 	if facts.any(func(record):return record.t=="recovered_tag"):
 		var index := {}
 		var token := ""

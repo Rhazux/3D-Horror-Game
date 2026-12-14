@@ -29,6 +29,7 @@ var opts: Dictionary
 var prompts: Dictionary
 var order: Array
 var selected: Array
+var linked: Array
 var focus_target: Button
 var want: String
 var plus: int
@@ -93,6 +94,7 @@ func build(file, page: int, q: String, options: Dictionary, labels: Dictionary, 
 			if String(f.draft.get(k,"")).is_empty():
 				question = k
 				break
+	linked=f.cited_for(question)
 	custom_minimum_size.y = 682
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_theme_constant_override("separation", 14)
@@ -122,7 +124,7 @@ func build(file, page: int, q: String, options: Dictionary, labels: Dictionary, 
 	var note := line(foot, ["Choose answers, attach records, then submit at the exit.", "Attach records that support your answers or rule others out.", "Only submitting at the exit closes the case."][step], 21, MUTED)
 	note.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var next := (step + 1) % 3
-	var forward := action(foot,"next",["Next   /   Attach evidence", "Next   /   Review report", "Edit answers"][step],go.bind(next,question,"page/"+str(next)),false)
+	var forward := action(foot,"next",["Next   /   Attach evidence", "Next   /   Review report", "Edit answers"][step],go.bind(next,order[0] if next==1 else question,"page/"+str(next)),false)
 	forward.size_flags_horizontal = Control.SIZE_SHRINK_END
 	forward.custom_minimum_size.x = 355
 	forward.alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -183,42 +185,52 @@ func choose(id: String) -> void:
 	go(0,question,"answer/"+id if id != "" else "question/"+question)
 
 func exhibits(left: VBoxContainer, right: VBoxContainer) -> void:
-	line(left,"YOUR ANSWERS",19,MINT,Mono)
+	line(left,"CHOOSE A CLAIM",21,MINT,Bold)
 	for k: String in order:
-		action(left,"question/"+k,TITLES[k]+"   /   "+value_for(k),go.bind(0,k,"question/"+k),false,21)
-	line(left, "Cite the original records. A relevant clue may narrow the field without ruling out the last alternative.",22,MUTED)
+		var count:int=f.cited_for(k).size()
+		var tag:="1 source" if count==1 else "%d sources"%count
+		action(left,"question/"+k,TITLES[k]+"   /   "+value_for(k)+"\n"+tag,go.bind(1,k,"question/"+k),k==question,22)
+	line(left,"Select an answer here, then cite its records on the right. You can use one source for several answers.",22,WHITE)
+	if selected.size() and f.draft.get("sources",{}).is_empty():
+		line(left,"Earlier draft · shared attachments. Review each answer separately.",21,GOLD)
+	if f.undifferentiated():line(left,"Every answer cites the entire file. Narrow each claim to its supporting records.",22,GOLD,Bold)
 	if "sync" in order:
 		line(left,"Clocks   /   Cite both recordings and an independent record that shows the shared event happened only once. Tape starts are unrelated.",20,GOLD)
 	line(left,"Traces   /   Cite the sample and the matching type of reference card. A match alone cannot date contact.",20,MUTED)
 	var pins: Array = f.pins.get(str(f.draft.get("who","")),[]) if f.is_new() else []
 	if not pins.is_empty(): action(left,"pins",tr("report.pins"),attach_pins.bind(pins))
-	line(right, tr("Which records support your account?"),28,WHITE,Bold)
+	line(right,TITLES[question]+"    /    "+value_for(question),28,WHITE,Bold)
+	line(right,"Which records support this answer?",22,MINT,Bold)
 	var records: Array = f.display_evidence()
 	# Put the records cited while reading first. Within each set keep discovery order.
-	var cited := records.filter(func(record: Dictionary) -> bool: return record.id in selected)
-	var available := records.filter(func(record: Dictionary) -> bool: return record.id not in selected)
+	var cited := records.filter(func(record: Dictionary) -> bool: return record.id in linked)
+	var available := records.filter(func(record: Dictionary) -> bool: return record.id not in linked)
 	records = cited + available
 	if records.is_empty(): line(right, "Collect evidence in the building first. Your records will appear here.",23,GOLD)
 	for e: Dictionary in records:
-		if not cited.is_empty() and e == cited[0]: line(right, tr("Attached to your draft"), 19, GOLD, Bold)
+		if not cited.is_empty() and e == cited[0]: line(right, tr("Cited for this answer"), 19, GOLD, Bold)
 		if not available.is_empty() and e == available[0]: line(right, tr("Other collected records"), 19, GOLD, Bold)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation",8)
 		right.add_child(row)
-		var included: bool = e.id in selected
-		var button := action(row, "attach/"+e.id, ("Attached   /   " if included else "+   Attach   /   ")+str(e.title),toggle.bind(e.id),included,21)
+		var included: bool = e.id in linked
+		var shared:=PackedStringArray()
+		for k:String in order:
+			if question!=k and e.id in f.cited_for(k):shared.append(TITLES[k])
+		var annotation:="" if shared.is_empty() else "\nAlso cited for  ·  "+", ".join(shared)
+		var button := action(row, "attach/"+e.id, ("−   Remove   /   " if included else "+   Attach   /   ")+str(e.title)+annotation,toggle.bind(e.id),included,21)
 		button.set_meta("exhibit",e.id)
 		var read_button := action(row,"read/"+e.id,"Read",func() -> void: inspect.emit(e.id),false,20)
 		read_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 		read_button.custom_minimum_size.x = 95
 
 func toggle(id: String) -> void:
-	f.toggle_support(id)
+	f.cite(question,id,id not in linked)
 	go(1,question,"attach/"+id)
 
 func attach_pins(pins: Array) -> void:
 	for pin in pins:
-		if pin.ev not in selected and f.has(pin.ev): f.toggle_support(pin.ev)
+		if pin.ev not in linked and f.has(pin.ev): f.cite(question,pin.ev)
 	go(1,question,"pins")
 
 func review(left: VBoxContainer, right: VBoxContainer) -> void:
@@ -243,51 +255,38 @@ func review(left: VBoxContainer, right: VBoxContainer) -> void:
 		else:
 			line(left, "%s   /   %s" % [record.title,"Prepared, no comparison yet." if f.processed.has(id) else "Unprepared. Open Laboratory to examine it."],20,GOLD)
 	if not f.unread.is_empty():
-		line(left,"%d collected records still unopened." % f.unread.size(),21,GOLD)
+		line(left,("1 collected record still unopened." if f.unread.size()==1 else "%d collected records still unopened." % f.unread.size()),21,GOLD)
 	line(right,tr("Press %s to close. Walk to the street exit and choose Submit Report.") % Result.Brief.key_name("journal"),23,GOLD,Bold)
 	line(left,"Field Guide shows the exit. You can read the result again in the office archive.",21,MUTED)
 	line(right,"Your statement",30,WHITE,Bold)
-	var sources:=_review_sources()
+	if f.undifferentiated():line(left,"The whole file is attached to every answer. Separate your arguments before submitting.",22,GOLD,Bold)
 	for k: String in order:
 		action(right,"question/"+k,TITLES[k]+"   /   "+value_for(k),go.bind(0,k,"question/"+k))
-		if k=="who" and f.is_v3():
-			_review_characteristics(right)
-		var titles:Array=sources.get(k,[])
-		if not titles.is_empty():
-			line(right,"Cited records to check: "+", ".join(titles),19,MUTED)
-		elif k!="who" or not f.is_v3():
-			line(right,"Check which attachment establishes this answer.",19,GOLD)
-	line(right,"ATTACHED RECORDS   /   "+str(selected.size()),19,MINT,Mono)
-	for e: Dictionary in f.display_evidence():
-		if e.id in selected: line(right,"•   "+str(e.title),22,WHITE)
+		var ids:Array=f.cited_for(k)
+		action(right,"citations/"+k,"Edit sources    /    "+str(ids.size()),go.bind(1,k,"question/"+k),false,21)
+		if ids.is_empty():
+			line(right,"No source for this answer yet.",21,GOLD,Bold)
+		for id:String in ids:
+			if not f.has(id):continue
+			var record:Dictionary=f.display_ev(id)
+			var hint:="Unopened" if id in f.unread else ("Check reverse" if not str(record.get("back","")).strip_edges().is_empty() and not f.terminal_view.get("turned",{}).has(id) else "")
+			var caption:="Read   /   "+str(record.title)
+			if not hint.is_empty():caption+="    ·    "+hint
+			action(right,"read/"+k+"/"+id,caption,inspect.emit.bind(id),false,21)
+		for pair:Dictionary in f.links:
+			if (pair.a in ids)!=(pair.b in ids):
+				line(right,"Only one record in your comparison is cited here.",21,GOLD)
+				break
+		if k=="who" and f.is_v3():_review_characteristics(right,ids)
 	action(right,"edit","Edit evidence",go.bind(1,question,"page/1"))
 
-# These headings describe the subjects of records the player has actually
-# opened and cited. No claim is graded and no undiscovered record is named.
-func _review_sources() -> Dictionary:
-	var groups:={
-		"who":["alibi","group_alibi","absent","key_hold","key_return","sig_link","attacker_bled"],
-		"item":["item","item_no","issues"], "window":["window","cam","clock_ref"],
-		"place":["place","needs_key"], "sync":["cam","sync","clock_ref","flicker_unique"],
-		"dispute":["key_hold","key_return","issues","item_no"]}
-	var sources:={}
-	for id:String in selected:
-		if not f.has(id) or id in f.unread:continue
-		var record:Dictionary=f.display_ev(id)
-		for fact:Dictionary in record.get("facts",[]):
-			for k:String in order:
-				if fact.get("t","") in groups.get(k,[]):
-					if not sources.has(k):sources[k]=[]
-					if record.title not in sources[k]:sources[k].append(record.title)
-	return sources
-
-func _review_characteristics(parent:Control) -> void:
+func _review_characteristics(parent:Control, ids:Array) -> void:
 	var codes:Array[String]=[]
-	for id:String in selected:
+	for id:String in ids:
 		if not f.recognised(id):continue
 		var code:String=f.trait_code(id)
 		if code not in codes:codes.append(code)
-		var links:Array=f.trait_links(id).filter(func(link):return link in selected and link not in f.unread)
+		var links:Array=f.trait_links(id).filter(func(link):return link in ids and link not in f.unread)
 		var title:String=f.display_ev(id).title
 		if links.is_empty():
 			line(parent,title+" · Compared. No cited record dates this mark to the incident.",18,GOLD)
@@ -295,7 +294,7 @@ func _review_characteristics(parent:Control) -> void:
 			var titles:=PackedStringArray()
 			for link:String in links:titles.append(f.display_ev(link).title)
 			line(parent,title+" · Incident record: "+", ".join(titles),18,MUTED)
-	if "vydejka_klic" in selected and "vydejka_klic" not in f.unread and "vraceni" not in selected:
+	if "vydejka_klic" in ids and "vydejka_klic" not in f.unread and "vraceni" not in ids:
 		line(parent,"A blank return column leaves a gap. Check for separate returns and later handovers before relying on the signature.",19,GOLD)
 	if codes.is_empty():
 		line(parent,"No Field Guide traits attached. Lab comparisons are separate. Check who was present at the time.",19,MUTED)

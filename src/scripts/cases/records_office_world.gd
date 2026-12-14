@@ -114,12 +114,22 @@ func environment() -> void:
 	var particles:=ParticleProcessMaterial.new()
 	particles.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX
 	particles.emission_box_extents=Vector3(3.2,1.3,3.2)
-	particles.gravity=Vector3(.007,-.009,.002)
+	particles.gravity=Vector3(.001,-.004,.001)
+	particles.initial_velocity_min=.004
+	particles.initial_velocity_max=.029
+	particles.spread=180.
+	particles.turbulence_enabled=true
+	particles.turbulence_noise_strength=.31
+	particles.turbulence_influence_min=.012
+	particles.turbulence_influence_max=.037
 	particles.scale_min=.45;particles.scale_max=1.0
 	density.process_material=particles
 	var fleck:=QuadMesh.new();fleck.size=Vector2(.004,.004)
 	var dust:=StandardMaterial3D.new();dust.billboard_mode=BaseMaterial3D.BILLBOARD_ENABLED
 	dust.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;dust.albedo_color=Color(.75,.72,.63,.36)
+	dust.albedo_texture=Player.soft_fleck()
+	dust.roughness=1.
+	density.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	fleck.material=dust;density.draw_pass_1=fleck;density.position=Vector3(0,1.7,-1)
 	density.emitting=GameState.dust;add_child(density)
 

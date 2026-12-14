@@ -97,7 +97,7 @@ static func archive_put(save: Dictionary, status: String, result: Dictionary = {
 static func shelve_current() -> bool:
 	var s := CaseFileScript.load_save()
 	if s.is_empty():
-		return true
+		return not CaseFileScript.has_save()
 	if not archive_put(s, "uzavřený" if s.get("solved", false) else "rozpracovaný"):
 		return false
 	CaseFileScript.clear_save()

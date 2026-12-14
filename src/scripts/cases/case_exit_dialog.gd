@@ -96,11 +96,21 @@ func _fill_buttons() -> void:
 		first.pressed.connect(func() -> void: _set_confirm(false))
 		_buttons.add_child(first)
 		var yes := P.button(tr("exit.yes"), 24, true)
+		# The release from a double click must not confirm an irreversible submission.
+		yes.disabled=true
+		var timer:=get_tree().create_timer(.45,true)
+		timer.timeout.connect(func():
+			if is_instance_valid(yes) and _confirm and not _locked:yes.disabled=false)
 		yes.pressed.connect(func() -> void: _choose("submit"))
 		_buttons.add_child(yes)
 	else:
 		for a: Array in [["stay", tr("exit.stay")], ["edit", tr("exit.edit")], ["shelve", tr("exit.shelve")], ["ask", tr("exit.ask")]]:
-			var b := P.button(a[1], 24, a[0] == "ask")
+			var caption:String=a[1]
+			if TranslationServer.get_locale().begins_with("en"):
+				if a[0]=="shelve":caption="Save & return to office"
+				if a[0]=="ask":caption="Submit final report…"
+			var b := P.button(caption, 24, a[0] == "ask")
+			b.set_meta("exit_action",a[0])
 			var act: String = a[0]
 			b.pressed.connect(func() -> void:
 				if act == "ask":

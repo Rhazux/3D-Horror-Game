@@ -964,7 +964,7 @@ func _curtain(a: Vector3, b: Vector3, seed_v: float) -> void:
 	var length := a.distance_to(b)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var segs := int(length * 14.0)
+	var segs := int(length * 25.0)
 	var top := 2.85
 	var bottom := 0.35
 	for i in segs:
@@ -985,7 +985,21 @@ func _curtain(a: Vector3, b: Vector3, seed_v: float) -> void:
 	n.position = a
 	var d := b - a
 	n.rotation.y = atan2(-d.z, d.x)
-	Geo.mesh(n, st.commit(), Mats.fabric_double(Color(0.62, 0.8, 0.78)), Vector3.ZERO)
+	var shades:=[Color("#92b6af"),Color("#acc5ba"),Color("#8faca6"),Color("#b5c3c4")]
+	Geo.mesh(n, st.commit(), Mats.fabric_double(shades[int(seed_v)%4]), Vector3.ZERO)
+	# Track runners suspend the gathered header. Preserve collision width.
+	var count:=ceili(length/.185)
+	for j in count:
+		var x:float=(float(j)+.5)*length/count
+		var depth:=sin(x*9.+seed_v)*.05+sin(x*3.1)*.03
+		var joint:=Vector3(x,top-.009,depth)
+		var pin:=Vector3(x,H-.10,0)
+		var hook:=Geo.cyl(n,.0044,pin.distance_to(joint),pin.lerp(joint,.5),Mats.chrome(),Vector3.ZERO,8)
+		hook.basis=Basis(Quaternion(Vector3.UP,joint.direction_to(pin)))
+		Geo.box(n,Vector3(.028,.019,.028),pin,Mats.plastic(Color("#c5c4ad")))
+		Geo.cyl(n,.013,.008,joint,Mats.chrome(),Vector3(90,0,0),10)
+	for side in [0.,length]:
+		Geo.box(n,Vector3(.034,.083,.045),Vector3(side,H-.04,0),Mats.metal_white())
 	Geo.box(n, Vector3(length + 0.1, 0.03, 0.04), Vector3(length * 0.5, H - 0.08, 0), Mats.chrome())
 	Geo.collider(n, Vector3(length, 2.4, 0.08), Vector3(length * 0.5, 1.6, 0))
 
@@ -1037,6 +1051,14 @@ func _nurse_station() -> void:
 # ================================================================ vyšetřovna
 func _exam_room() -> void:
 	Props.spawn(self, "exam_table", Vector3(12.0, 0, -9.3), 0)
+	var pad:=Geo.node(self,Vector3(12,0,-9.3))
+	# Bearing plates and shaft connect the original paper roll to the raised head.
+	for side in [-1,1]:
+		var x:float=side*.338
+		Geo.box(pad,Vector3(.014,.24,.046),Vector3(x,.84,-.9),Mats.chrome(),Vector3.ZERO,false)
+		Geo.cyl(pad,.021,.029,Vector3(x,.95,-.9),Mats.metal_cream(),Vector3(0,0,90),14)
+		Geo.box(pad,Vector3(.056,.026,.29),Vector3(x*.947,.731,-.789),Mats.chrome(),Vector3.ZERO,false)
+	Geo.box(pad,Vector3(.51,.003,.151),Vector3(0,.879,-.786),Mats.solid(Color("#dbd3bc"),.95),Vector3(49,0,0),false)
 	Props.spawn(self, "exam_lamp", Vector3(13.1, 0, -10.9), -130)
 	Props.spawn(self, "folding_screen", Vector3(9.7, 0, -10.85), 15)
 	Props.spawn(self, "sideboard", Vector3(7.5 + WB + 0.26, 0, -8.0), 90)

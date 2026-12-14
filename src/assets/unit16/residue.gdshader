@@ -26,7 +26,8 @@ void fragment(){
 	float falloff=1.-smoothstep(.07,.53,length(d));
 	float drops=specks(skew,19.,.46)*.84+specks(skew,49.,.32)*.65;
 	float pool=1.-smoothstep(.04,.118,length(d)+.011*sin(p.x*117.+key)+.009*cos(p.y*165.));
-	float wear=hash2(floor(UV*440.)+key).x;
+	float near_surface=1.-smoothstep(.0012,.0042,length(fwidth(UV)));
+	float wear=mix(.5,hash2(floor(UV*440.)+key).x,near_surface);
 	// Distinct material transfer fields, baked patterns, satellite islands and
 	// separate dry edges in a single depth-tested pass. No second plane.
 	vec2 loc=hash2(vec2(key,2.4))-.5;
@@ -47,7 +48,10 @@ void fragment(){
 	if(coverage<.009)discard;
 	vec3 aged=mix(vec3(.092,.012,.008),vec3(.048,.014,.009),age);
 	ALBEDO=mix(aged,base.rgb,.29*base.a)*(.64+.4*wear);
-	ROUGHNESS=.57+.28*soak+.12*age;
-	SPECULAR=.13;
+	float rim=(1.-smoothstep(.04,.19,coverage))*smoothstep(.0,.067,coverage);
+	float dense=smoothstep(.46,.93,coverage)*(1.-soak);
+	ALBEDO*=1.-.24*rim;
+	ROUGHNESS=clamp(.565+.29*soak+.115*age+.07*rim-.11*dense,.4,.974);
+	SPECULAR=.126+.079*dense;
 	ALPHA=min(.91,coverage*(.96-.19*soak+wear*.13));
 }

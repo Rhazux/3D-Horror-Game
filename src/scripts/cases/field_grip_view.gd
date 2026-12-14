@@ -27,6 +27,7 @@ var actor:Player
 var phase:=0.
 var breath:=0.
 var stride_weight:=0.
+var trailing_step:=0.
 var lock_point:=Vector3.ZERO
 var reach_axis:=Vector3.FORWARD
 const MASS:={"torch":1.1,"camera":1.43,"handset":1.25,"key":.69,"photo":.81,"folio":1.16,"cassette":.97,"print":.88,"sample":.75,"tweezers":.90,"lift_tape":.79}
@@ -405,7 +406,12 @@ func _process(delta:float)->void:
 		art.scale=Vector2.ONE*h/850.
 		var stride := smoothstep(.0,1.5,stride_weight)
 		var bob:=Vector3(.0036*stride*sin(phase),.0011*sin(breath)+stride*(.0028*cos(phase*2.-.42)+.00085*sin(phase)),.0016*stride*sin(phase*2.)+.0006*cos(breath))
-		var carry_motion:=bob+Vector3(sway.x,-sway.y,0)*.13
+		# A separate, slower settling component acts on the wrist only.
+		trailing_step=lerpf(trailing_step,stride,1.-exp(-delta*5.7/mass))
+		var settle:=trailing_step-stride
+		bob+=Vector3(.0019*settle*sin(phase-.5),-.008*absf(settle),.006*settle)*mass
+		var carry_motion:=(bob+Vector3(sway.x,-sway.y,0)*.13)*(1.-blend)
+		if GameState.calm_motion:carry_motion*=.12
 		carry_motion+=Vector3(-.034*near_wall+.008*running+.046*lift,-.081*near_wall-.038*running-.44*lift,.029*near_wall+.024*lift)
 		rig.torch_origin=Vector3(.174,-.137,-.404)+carry_motion
 		var action:=blend

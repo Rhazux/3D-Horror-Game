@@ -205,7 +205,7 @@ func record_result(completed: bool) -> void:
 var dim_field_kit := true
 var assist_tools := true
 var field_hints := true
-const FIELD_ACTIONS := ["move_forward","move_back","move_left","move_right","sprint","interact","flashlight","journal","planning_board","tool_torch","tool_sample","tool_print","tool_camera","tool_tweezers","tool_lift_tape","field_kit","field_map"]
+const FIELD_ACTIONS := ["move_forward","move_back","move_left","move_right","sprint","interact","flashlight","journal","planning_board","tool_torch","tool_sample","tool_print","tool_camera","tool_tweezers","tool_lift_tape","field_kit","field_map","cycle_record"]
 var custom_keys := {}
 
 func bind_field_key(action: String, code: Key) -> bool:

@@ -7,7 +7,7 @@ const Terms := preload("res://scripts/cases/case_terms.gd")
 
 const G := preload("res://scripts/cases/case_generator.gd")
 const NG := preload("res://scripts/cases/nc_generator.gd")
-const V4 := preload("res://scripts/cases/nc_gen_v4.gd")
+const V5 := preload("res://scripts/cases/nc_gen_v5.gd")
 const V3 := preload("res://scripts/cases/nc_gen_v3.gd")
 const ND := preload("res://scripts/cases/nc_data.gd")
 const CaseFileScript := preload("res://scripts/cases/case_file.gd")
@@ -366,9 +366,9 @@ func _enter_new() -> void:
 	GameState.last_level = sel_diff
 	GameState.save_settings()
 	last_gen_log = []
-	var history := V4.load_history()
+	var history := V5.load_history()
 	var starter: bool = sel_diff == 0 and history.get("recent", []).is_empty() and CaseSession.archive().is_empty() and not preload("res://scripts/cases/case_file.gd").has_save()
-	var recipe := V4.generate_new.bind(sel_map,sel_diff,randi()%33554432,history,last_gen_log,starter)
+	var recipe := V5.generate_new.bind(sel_map,sel_diff,randi()%33554432,history,last_gen_log,starter)
 	_job = Thread.new()
 	var job:=_job
 	var c: Dictionary
@@ -589,7 +589,7 @@ func _enter(c: Dictionary, fresh := false) -> void:
 		_busy = false
 		_shelve_failed()
 		return
-	if fresh: V4.push_history(c)
+	if fresh: V5.push_history(c)
 	if String(c.get("type", "")) != "nove":
 		G.push_history(c)
 	CaseSession.pending_case = c
@@ -769,7 +769,10 @@ func show_archive() -> void:
 	_right.add_child(_heading(tr("Service record"), 36))
 	_right.add_child(_profile_card())
 	if closed > 0:
-		_right.add_child(_para(tr("%d closed investigations · %d distinct cases · %d fully supported reports") % [closed, unique_codes.size(), supported], 20, INK))
+		_right.add_child(_para(("   ·   ".join([
+			tr("1 closed investigation") if closed==1 else tr("%d closed investigations") % closed,
+			tr("1 distinct case") if unique_codes.size()==1 else tr("%d distinct cases") % unique_codes.size(),
+			tr("1 fully supported report") if supported==1 else tr("%d fully supported reports") % supported])), 20, INK))
 	var dispatch := _ink_button(tr("Choose next assignment"), 22)
 	dispatch.pressed.connect(func(): dispatch_requested.emit())
 	_right.add_child(dispatch)

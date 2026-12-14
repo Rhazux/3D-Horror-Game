@@ -331,7 +331,7 @@ func open_station(id: String) -> void:
 		column.add_child(CreditsPanel.new())
 
 	else:
-		var unit := UITheme.label("COLD CASE UNIT",17)
+		var unit := UITheme.label("COLD CASE UNIT     /     "+ProjectSettings.get_setting("application/config/version","")+"    ·    "+ProjectSettings.get_setting("application/config/build_id",""),19)
 		unit.theme_type_variation = "KeyLabel"
 		column.add_child(unit)
 		column.add_child(UITheme.title_label(tr("office.title"),48))

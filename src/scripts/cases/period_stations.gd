@@ -115,6 +115,9 @@ func can(n: Node3D, at: Vector3, r := .17) -> void:
 	Geo.cyl(n,r+.004,.018,at+Vector3.UP*.053,rail,Vector3.ZERO,28)
 	Geo.torus(n,r*.72,r*.75,at+Vector3.UP*.062,tin)
 	Geo.box(n,Vector3(.118,.031,.003),at+Vector3(0,.028,r),old_page)
+	var stock:=int(absf(at.y)*1000)%3
+	Geo.box(n,Vector3(.011,.026,.0009),at+Vector3(-.05,.028,r+.0019),[felt,ink,brass][stock])
+	Geo.box(n,Vector3(.066,.0025,.001),at+Vector3(.003,.033,r+.002),ink)
 
 func reel(n: Node3D, at: Vector3, radius: float, angle: float) -> void:
 	var hub := Geo.node(n,at)
@@ -202,6 +205,10 @@ func storage(n: Node3D, kind: String) -> void:
 						for k in 9:Geo.box(n,Vector3(.279,.259+.012*sin(k),.029),slot+Vector3(0,.151,pull-.16+k*.043),old_page if k%3 else canvas,Vector3(4,0,0))
 					else:Geo.box(n,Vector3(.326,.297,.462),slot+Vector3(0,.155,pull),enamel)
 					tag(n,slot+Vector3(0,.205,.234+pull),.157,black)
+					var band:=felt if row>2 else canvas
+					Geo.box(n,Vector3(.013,.041,.002),slot+Vector3(.115,.21,.233+pull),band)
+					for side in [-1.,1.]:
+						Geo.cyl(n,.008,.024,slot+Vector3(side*.059,.109,.239+pull),tin,Vector3(90,0,0),8)
 					pipe(n,slot+Vector3(-.06,.109,.248+pull),slot+Vector3(.06,.109,.248+pull),.011,tin)
 				else:
 					if rng.randf()>.17:
@@ -212,6 +219,9 @@ func storage(n: Node3D, kind: String) -> void:
 					tag(n,slot+Vector3(0,.267,-.229),.171,brass)
 					Geo.box(n,Vector3(.158,.039,.009),slot+Vector3(0,.004,.26),brass)
 					Geo.box(n,Vector3(.144,.031,.004),slot+Vector3(0,.004,.267),vellum)
+					# Pressed retaining corners protect the slotted route label.
+					for side in [-1.,1.]:
+						Geo.box(n,Vector3(.009,.037,.008),slot+Vector3(side*.073,.004,.267),brass)
 					var route: String=["QUAY","WHARF","PIER","DOCK"][j]
 					Geo.label(n,"%s %02d" % [route,row+1],slot+Vector3(0,.004,.270),Vector3.ZERO,20,.00069,ink.albedo_color)
 			else:
@@ -244,6 +254,12 @@ func conveyor(n: Node3D) -> void:
 		var x:=i*.092-.69
 		Geo.cyl(n,.042,.586,Vector3(x,.80,0),tin,Vector3(90,0,0),16)
 		Geo.cyl(n,.014,.666,Vector3(x,.80,0),black,Vector3(90,0,0),8)
+		for side in [-1.,1.]:
+			Geo.cyl(n,.021,.006,Vector3(x,.80,.328*side),brass,Vector3(90,0,0),10)
+	for x in [-.616,.616]:
+		pipe(n,Vector3(x,.18,-.291),Vector3(x,.18,.291),.018,tin)
+		for side in [-1.,1.]:
+			Geo.box(n,Vector3(.069,.07,.057),Vector3(x,.061,.307*side),black)
 	parcel(n,Vector3(-.31,.842,0),Vector3(.46,.245,.34),-3)
 	parcel(n,Vector3(.39,.842,.015),Vector3(.37,.19,.29),7)
 
@@ -319,6 +335,8 @@ func linen(n: Node3D) -> void:
 		for i in (3 if side==1 else 2):
 			var pile:=Geo.node(n,Vector3(side*.361,.964+i*.069,0),i*2*side)
 			rounded(pile,Vector3(.493,.069,.327),Vector3.UP*.0345,canvas if i==1 else felt)
+			var binding:=old_page if i==1 else canvas
+			Geo.box(pile,Vector3(.426,.004,.009),Vector3(.003,.027,.161),binding)
 			Geo.box(pile,Vector3(.024,.002,.32),Vector3(.158,.069,0),brass)
 
 func candles(n: Node3D) -> void:
@@ -330,6 +348,8 @@ func candles(n: Node3D) -> void:
 		Geo.cyl(n,.064,.022,p+Vector3.UP*.011,brass)
 		Geo.cyl(n,.032,height,p+Vector3.UP*(height*.5+.022),old_page)
 		Geo.cyl(n,.002,.019,p+Vector3.UP*(height+.028),ink)
+		Geo.torus(n,.020,.030,p+Vector3.UP*(height+.022),vellum)
+		Geo.cyl(n,.014,.004,p+Vector3(.024,.024,.021),old_page,Vector3.ZERO,10)
 		Geo.cyl(n,.005,height*.57,p+Vector3(.012,height*.71+.016,.03),old_page,Vector3.ZERO,8,.008)
 	book(n,Vector3(.35,.88,.211),-4,felt)
 
@@ -397,7 +417,9 @@ func trolley(n: Node3D) -> void:
 		Geo.cyl(n,.044,.142,Vector3(.154+i*.098,.994,0),ink)
 		Geo.cyl(n,.046,.072,Vector3(.154+i*.098,1.001,0),old_page)
 		Geo.cyl(n,.031,.035,Vector3(.154+i*.098,1.081,0),tin)
-	Geo.paper(n,Vector3(-.23,.925,0),-7)
+		Geo.cyl(n,.0465,.011,Vector3(.154+i*.098,1.022,0),felt if i%2 else canvas)
+	Geo.box(n,Vector3(.31,.006,.173),Vector3(-.23,.926,0),tin)
+	Geo.paper(n,Vector3(-.23,.930,0),-7)
 
 func service(level: Node3D) -> void:
 	var address:String = level.case_data.pavilion

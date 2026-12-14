@@ -155,6 +155,19 @@ var _dust: GPUParticles3D
 
 
 ## Prach poletující ve vzduchu kolem hráče – viditelný hlavně v kuželu baterky.
+static func soft_fleck() -> GradientTexture2D:
+	var spot:=GradientTexture2D.new()
+	spot.width=32
+	spot.height=32
+	spot.fill=GradientTexture2D.FILL_RADIAL
+	spot.fill_from=Vector2(.5,.5)
+	spot.fill_to=Vector2(1.,.5)
+	var g:=Gradient.new()
+	g.colors=PackedColorArray([Color.WHITE,Color(1.,1.,1.,0.)])
+	g.add_point(.47,Color(1.,1.,1.,.42))
+	spot.gradient=g
+	return spot
+
 func _make_dust() -> void:
 	_dust = GPUParticles3D.new()
 	_dust.amount = 420
@@ -193,7 +206,8 @@ func _make_dust() -> void:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	m.vertex_color_use_as_albedo = true
-	m.albedo_color = Color(0.95, 0.9, 0.82, 0.85)
+	m.albedo_texture = soft_fleck()
+	m.albedo_color = Color(0.95, 0.9, 0.82, 0.72)
 	m.roughness = 1.0
 	m.disable_receive_shadows = true
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
@@ -218,6 +232,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		head.rotation.x = clampf(head.rotation.x, deg_to_rad(-85), deg_to_rad(85))
 	elif event.is_action_pressed("flashlight"):
 		set_flashlight(not flashlight_on)
+	elif event.is_action_pressed("cycle_record") and not field_records.is_empty():
+		ray.force_raycast_update()
+		_update_focus(true)
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("interact"):
 		# Revalidate after mouse input in the same frame and after a moving door.
 		ray.force_raycast_update()
@@ -445,49 +463,93 @@ func flicker_flashlight(duration: float = 1.0) -> void:
 # A near miss on a table is common with paper-thin records. Test the line
 # to the small object itself, never an expanded collision through a partition.
 var field_records: Array[Node] = []
-func _near_record() -> Node:
+## Candidate order is fixed by placement, never by significance or discovery.
+## The direct ray still handles doors, phones and other ordinary interactions.
+var _nearby: Array[Node] = []
+var _picked_target: Node
+var _picked_direction := Vector3.ZERO
+var _picked_eye := Vector3.ZERO
+var _sight: PhysicsRayQueryParameters3D
+
+func _visible_record(item:Node3D, centre:Vector3, side:Vector3) -> bool:
+	if not _sight:
+		_sight = PhysicsRayQueryParameters3D.create(Vector3.ZERO,Vector3.ZERO,3,[get_rid()])
+	_sight.from = ray.global_position
+	var space := get_world_3d().direct_space_state
+	for offset:float in [0.0,-1.0,1.0]:
+		_sight.to = centre + side * offset
+		var hit := space.intersect_ray(_sight)
+		if _find_interactable(hit.get("collider")) == item:
+			return true
+		# Never look around a wall. Edge samples only disambiguate stacked items.
+		var obstruction := _find_interactable(hit.get("collider"))
+		if not obstruction or not obstruction.is_in_group("field_records"):
+			return false
+	return false
+
+func _near_record(direct: Node = null, cycle := false) -> Node:
 	var eye := ray.global_position
 	var forward := -ray.global_basis.z
 	var best := INF
 	var choice: Node
+	var distant_hint := false
+	_nearby.clear()
+	if is_instance_valid(_picked_target) and (_picked_direction.dot(forward) < .991 or _picked_eye.distance_squared_to(eye) > .09):
+		_picked_target = null
 	for item in field_records:
-		if not is_instance_valid(item) or not item.is_visible_in_tree(): continue
-		var centre: Vector3 = item.global_position + Vector3.UP * .027
-		var delta := centre - eye
-		var along := delta.dot(forward)
-		if along < .12 or along > NOTICE_RANGE or delta.length_squared() > NOTICE_RANGE * NOTICE_RANGE: continue
-		var distant := delta.length_squared() > REACH * REACH
-		var tolerance := .145 if distant else minf(.245, .075 + along*.094)
-		var miss := (delta - forward*along).length_squared()
-		if miss > tolerance*tolerance: continue
-		# Prefer a reachable target, then the smallest angle to the crosshair.
-		var score := miss / (along*along) + (1.0 if distant else 0.0)
-		if score >= best: continue
-		var query := PhysicsRayQueryParameters3D.create(eye,centre,3,[get_rid()])
-		var hit := get_world_3d().direct_space_state.intersect_ray(query)
-		if hit.get("collider") != item: continue
-		# The nearest off-axis exhibit may be beyond the physical tool's
-		# travel. Still allow a reachable neighbour to win the tie.
-		if not distant and item.has_method("in_tool_range") and not item.in_tool_range():
-			distant=true
-			score+=1.0
-			if score>=best:continue
-		best = score
-		out_of_reach = distant
-		choice = item
+		if not is_instance_valid(item) or item.is_queued_for_deletion() or not item.is_visible_in_tree():continue
+		var centre:Vector3 = item.global_position + Vector3.UP * .027
+		var offset := centre - eye
+		var along := offset.dot(forward)
+		if along < .08 or along > NOTICE_RANGE:continue
+		var distance2 := offset.length_squared()
+		if distance2 > NOTICE_RANGE * NOTICE_RANGE:continue
+		var aimed := direct == item
+		var miss2 := maxf(0.0,distance2-along*along)
+		if not aimed and miss2 > .16:continue
+		var radius := float(item.get_meta(&"focus_radius",.105))
+		var limit := minf(.38,radius + .128*along)
+		if not aimed and miss2 > limit*limit:continue
+		var distant := distance2 > REACH * REACH and not (aimed and eye.distance_squared_to(ray.get_collision_point()) <= REACH*REACH)
+		if distant and not aimed and miss2 > .023:continue
+		if not aimed and not _visible_record(item,centre,ray.global_basis.x*radius*.55):continue
+		if String(item.call("get_prompt")).is_empty():continue
+		if distant or (item.has_method("in_tool_range") and not item.in_tool_range()):
+			distant_hint = true
+			continue
+		var miss := sqrt(miss2)
+		# An item on the next desk cannot steal focus from a real direct hit.
+		var score := maxf(0.0,miss - radius*.55) / along + .008*along
+		if aimed:score -= .032
+		if item == _focus:score -= .018
+		if score < best:
+			best = score
+			choice = item
+		_nearby.append(item)
+	if cycle and _nearby.size()>1:
+		_picked_target = _nearby[(_nearby.find(_focus)+1)%_nearby.size()]
+		_picked_direction = forward
+		_picked_eye = eye
+	if is_instance_valid(_picked_target) and _picked_target in _nearby:
+		return _picked_target
+	_picked_target = null
+	out_of_reach = not choice and distant_hint
 	return choice
 
-
-func _update_focus() -> void:
+func _update_focus(cycle := false) -> void:
 	var found: Node = null
 	out_of_reach = false
 	if controls_enabled and ray.is_colliding():
 		found = _find_interactable(ray.get_collider())
 		if found != null:
 			out_of_reach = ray.global_position.distance_to(ray.get_collision_point()) > REACH or (found.has_method("in_tool_range") and not found.in_tool_range())
-	if controls_enabled and found == null and not field_records.is_empty():
-		found = _near_record()
+	var selects_record := controls_enabled and not field_records.is_empty() and (not found or found.is_in_group("field_records"))
 	var prompt := ""
+	if selects_record:
+		found = _near_record(found,cycle)
+		if out_of_reach:prompt = "Move closer"
+	elif controls_enabled:
+		_picked_target = null
 	if found != null:
 		prompt = String(found.call("get_prompt"))
 		if prompt.is_empty():
@@ -498,6 +560,8 @@ func _update_focus() -> void:
 			found = null
 		elif found.has_method("focus_label"):
 			prompt = found.focus_label(prompt)
+		if found and selects_record and _nearby.size()>1:
+			prompt += tr("    [%s] Next item  %d/%d") % [preload("res://scripts/cases/case_brief.gd").key_name("cycle_record"),_nearby.find(found)+1,_nearby.size()]
 	if found != _focus or prompt != _focus_prompt:
 		_focus = found
 		_focus_prompt = prompt

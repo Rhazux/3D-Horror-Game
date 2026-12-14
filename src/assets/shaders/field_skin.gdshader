@@ -4,6 +4,8 @@ uniform sampler2D map_diffuse:source_color,filter_linear_mipmap_anisotropic;
 uniform sampler2D map_NRM:hint_normal,filter_linear_mipmap_anisotropic;
 uniform sampler2D map_SPEC:filter_linear_mipmap;
 uniform bool on_terminal=false;
+uniform bool gloved=false;
+uniform float grasp=0.;
 varying vec3 local_space;
 uniform mat3 wrist_frame = mat3(1.);
 void vertex(){
@@ -64,5 +66,23 @@ void fragment(){
 	NORMAL_MAP_DEPTH=1.09;
 	ROUGHNESS=mix(.67-spec*.21+.048*crease,.44,nail_mask);
 	SPECULAR=mix(.215,.32,nail_mask);
-	BACKLIGHT=vec3(.075,.021,.009);
+	BACKLIGHT=vec3(.055,.016,.006);
+	if(gloved) {
+		// Thin slate nitrile follows the original skinned fingers. Texture
+		// follows the UV islands and compression increases during contact.
+		float seam=nail_mask*.34+cuticle*.22;
+		float grain_mm=(grain(floor(p*1.72))-.5)*fade;
+		float valleys=clamp(crease*1.54,0.,1.);
+		float phase=p.y*.91+.53*p.x+1.15*sin(p.x*.44+p.y*.23);
+		float pull=sin(phase)*valleys*fade*(.35+.65*grasp);
+		float cavity=clamp(dot(skin,vec3(.54,.36,.1))*2.4,.28,1.);
+		ALBEDO=mix(vec3(.016,.036,.041),vec3(.062,.127,.148),cavity)*
+			(1.+.085*grain_mm+.095*pull-.19*valleys+.043*seam);
+		vec2 rest=texture(map_NRM,UV).xy-.5;
+		NORMAL_MAP=vec3(.5+rest*.79+vec2(.014*pull,.025*pull)+grain_mm*.016,1.);
+		NORMAL_MAP_DEPTH=.91;
+		ROUGHNESS=.548+.073*valleys+.038*grain_mm-.037*seam;
+		SPECULAR=.265;
+		BACKLIGHT=vec3(.002,.006,.007);
+	}
 }

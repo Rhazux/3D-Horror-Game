@@ -61,7 +61,7 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 				if places.has(record.id):
 					for k in ["field_model","field_sector","field_location"]:
 						if places[record.id].has(k):record[k]=places[record.id][k]
-	if c.get("gen") == "N" and int(c.get("gen_version", 0)) in [1, 2, 3, 4]:
+	if c.get("gen") == "N" and int(c.get("gen_version", 0)) in [1, 2, 3, 4, 5]:
 		var brief := Text.Brief.view(c)
 		meta = meta.duplicate()
 		meta.title = brief.title
@@ -143,6 +143,9 @@ func _dim(d: Dictionary) -> void:
 	if st != "Správně doloženo" and st != "Správně, chybí opora":
 		ans += "   ·   " + tr("result.correct").format({"answer": d.truth_text})
 	v.add_child(P.lbl(ans, 24, P.INK, "semi", true))
+	if d.has("sources"):
+		var summary:String=", ".join(d.sources) if not d.sources.is_empty() else "None"
+		v.add_child(P.lbl("Your sources for this answer  ·  "+summary,22,P.INK,"semi",true))
 	if String(d.get("proves", "")) != "" and st != "Bez odpovědi":
 		v.add_child(P.lbl(String(d["proves"]), 22, P.INK_SOFT, "semi", true))
 	v.add_child(P.lbl(String(d["why"]), 22, P.INK_BLUE, "body", true))

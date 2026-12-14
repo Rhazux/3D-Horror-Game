@@ -1,0 +1,4454 @@
+{
+  "after0-0": {
+    "total": {
+      "n": 7210,
+      "median": 7.0215,
+      "p99": 10.314,
+      "worst": 16.539,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "rapid_turn": {
+        "tick": "291",
+        "first_tagged": 8.293,
+        "interval": {
+          "n": 69,
+          "median": 7.817,
+          "p99": 8.713,
+          "worst": 8.713,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "door": {
+        "tick": "850",
+        "first_tagged": 7.19,
+        "interval": {
+          "n": 324,
+          "median": 6.5945,
+          "p99": 7.371,
+          "worst": 9.633,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1122",
+        "first_tagged": 6.788,
+        "interval": {
+          "n": 552,
+          "median": 6.188,
+          "p99": 8.701,
+          "worst": 11.304,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "1329",
+        "first_tagged": 6.901,
+        "interval": {
+          "n": 260,
+          "median": 6.404999999999999,
+          "p99": 9.28,
+          "worst": 12.024,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1432",
+        "first_tagged": 5.96,
+        "interval": {
+          "n": 376,
+          "median": 6.348,
+          "p99": 7.685,
+          "worst": 11.242,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_ui_accept": {
+        "tick": "3104",
+        "first_tagged": 8.074,
+        "interval": {
+          "n": 35,
+          "median": 8.261,
+          "p99": 13.87,
+          "worst": 13.87,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 4015,
+        "median": 7.227,
+        "p99": 9.984,
+        "worst": 11.859,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 9.2335,
+        "p99": 10.062,
+        "worst": 10.062,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 11,
+        "median": 7.802,
+        "p99": 8.469,
+        "worst": 8.469,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "rapid_turn": {
+        "n": 69,
+        "median": 7.817,
+        "p99": 8.713,
+        "worst": 8.713,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 357,
+        "median": 6.792,
+        "p99": 9.831,
+        "worst": 10.956,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "post_storm": {
+        "n": 191,
+        "median": 7.056,
+        "p99": 8.982,
+        "worst": 9.843,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 6,
+        "median": 7.7635000000000005,
+        "p99": 9.985,
+        "worst": 9.985,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 916,
+        "median": 6.7364999999999995,
+        "p99": 9.186,
+        "worst": 10.932,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 1015,
+        "median": 7.012,
+        "p99": 11.117,
+        "worst": 12.439,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 736,
+        "median": 6.5920000000000005,
+        "p99": 9.697,
+        "worst": 16.539,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 6,
+        "median": 8.1995,
+        "p99": 10.902,
+        "worst": 10.902,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 424,
+        "median": 6.332,
+        "p99": 7.685,
+        "worst": 11.242,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_ui_accept": {
+        "n": 35,
+        "median": 8.261,
+        "p99": 13.87,
+        "worst": 13.87,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "after0-1": {
+    "total": {
+      "n": 3391,
+      "median": 6.741,
+      "p99": 9.173,
+      "worst": 13.827,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "door": {
+        "tick": "330",
+        "first_tagged": 7.831,
+        "interval": {
+          "n": 286,
+          "median": 7.446999999999999,
+          "p99": 8.364,
+          "worst": 9.896,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1002",
+        "first_tagged": 7.177,
+        "interval": {
+          "n": 302,
+          "median": 6.728,
+          "p99": 8.341,
+          "worst": 8.911,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "1124",
+        "first_tagged": 6.819,
+        "interval": {
+          "n": 266,
+          "median": 6.2515,
+          "p99": 8.802,
+          "worst": 13.827,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1227",
+        "first_tagged": 6.236,
+        "interval": {
+          "n": 387,
+          "median": 6.166,
+          "p99": 7.607,
+          "worst": 12.564,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 2131,
+        "median": 6.759,
+        "p99": 9.398,
+        "worst": 11.037,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 18,
+        "median": 6.656000000000001,
+        "p99": 8.281,
+        "worst": 8.281,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 8.029,
+        "p99": 10.504,
+        "worst": 10.504,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.731999999999999,
+        "p99": 7.874,
+        "worst": 7.874,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 286,
+        "median": 7.446999999999999,
+        "p99": 8.364,
+        "worst": 9.896,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 321,
+        "median": 6.734,
+        "p99": 8.341,
+        "worst": 8.911,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 196,
+        "median": 6.621,
+        "p99": 8.096,
+        "worst": 8.802,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 266,
+        "median": 6.2515,
+        "p99": 8.802,
+        "worst": 13.827,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 8.1455,
+        "p99": 9.713,
+        "worst": 9.713,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 387,
+        "median": 6.166,
+        "p99": 7.607,
+        "worst": 12.564,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "after0-2": {
+    "total": {
+      "n": 3509,
+      "median": 6.508,
+      "p99": 9.074,
+      "worst": 13.505,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "door": {
+        "tick": "91",
+        "first_tagged": 6.072,
+        "interval": {
+          "n": 341,
+          "median": 6.258,
+          "p99": 7.585,
+          "worst": 8.046,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "897",
+        "first_tagged": 6.692,
+        "interval": {
+          "n": 277,
+          "median": 5.994,
+          "p99": 7.129,
+          "worst": 13.505,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1000",
+        "first_tagged": 6.022,
+        "interval": {
+          "n": 402,
+          "median": 5.939,
+          "p99": 7.073,
+          "worst": 11.187,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1146",
+        "first_tagged": 6.482,
+        "interval": {
+          "n": 392,
+          "median": 6.7085,
+          "p99": 8.964,
+          "worst": 10.401,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 1911,
+        "median": 6.657,
+        "p99": 9.217,
+        "worst": 10.35,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 17,
+        "median": 6.448,
+        "p99": 7.263,
+        "worst": 7.263,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 7.5995,
+        "p99": 7.691,
+        "worst": 7.691,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 527,
+        "median": 6.32,
+        "p99": 8.205,
+        "worst": 10.738,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.511,
+        "p99": 7.798,
+        "worst": 7.798,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 277,
+        "median": 5.994,
+        "p99": 7.129,
+        "worst": 13.505,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 7.460999999999999,
+        "p99": 9.76,
+        "worst": 9.76,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 402,
+        "median": 5.939,
+        "p99": 7.073,
+        "worst": 11.187,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 392,
+        "median": 6.7085,
+        "p99": 8.964,
+        "worst": 10.401,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 174,
+        "median": 7.418,
+        "p99": 10.401,
+        "worst": 10.738,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "after0-3": {
+    "total": {
+      "n": 3157,
+      "median": 7.151,
+      "p99": 9.851,
+      "worst": 14.878,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "input_interact": {
+        "tick": "778",
+        "first_tagged": 7.226,
+        "interval": {
+          "n": 245,
+          "median": 6.745,
+          "p99": 8.114,
+          "worst": 14.878,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "881",
+        "first_tagged": 6.72,
+        "interval": {
+          "n": 350,
+          "median": 6.8235,
+          "p99": 8.123,
+          "worst": 14.023,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1027",
+        "first_tagged": 7.707,
+        "interval": {
+          "n": 653,
+          "median": 7.768,
+          "p99": 10.067,
+          "worst": 11.923,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "door": {
+        "tick": "1334",
+        "first_tagged": 8.648,
+        "interval": {
+          "n": 106,
+          "median": 7.351,
+          "p99": 8.721,
+          "worst": 10.195,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 1803,
+        "median": 7.106,
+        "p99": 9.77,
+        "worst": 12.049,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 18,
+        "median": 6.8335,
+        "p99": 9.063,
+        "worst": 9.063,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 8.26,
+        "p99": 8.496,
+        "worst": 8.496,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.6365,
+        "p99": 7.654,
+        "worst": 7.654,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 245,
+        "median": 6.745,
+        "p99": 8.114,
+        "worst": 14.878,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 8.5565,
+        "p99": 10.477,
+        "worst": 10.477,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 350,
+        "median": 6.8235,
+        "p99": 8.123,
+        "worst": 14.023,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 653,
+        "median": 7.768,
+        "p99": 10.067,
+        "worst": 11.923,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 152,
+        "median": 8.568999999999999,
+        "p99": 10.114,
+        "worst": 10.195,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 106,
+        "median": 7.351,
+        "p99": 8.721,
+        "worst": 10.195,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "after0-4": {
+    "total": {
+      "n": 3648,
+      "median": 3.33,
+      "p99": 4.103,
+      "worst": 4.654,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {},
+    "groups": {
+      "ordinary": {
+        "n": 3648,
+        "median": 3.33,
+        "p99": 4.103,
+        "worst": 4.654,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "after1-0": {
+    "total": {
+      "n": 7189,
+      "median": 7.054,
+      "p99": 10.324,
+      "worst": 15.048,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "rapid_turn": {
+        "tick": "291",
+        "first_tagged": 8.586,
+        "interval": {
+          "n": 69,
+          "median": 7.797,
+          "p99": 8.885,
+          "worst": 8.885,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "door": {
+        "tick": "850",
+        "first_tagged": 7.332,
+        "interval": {
+          "n": 319,
+          "median": 6.729,
+          "p99": 8.238,
+          "worst": 9.38,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1122",
+        "first_tagged": 6.883,
+        "interval": {
+          "n": 546,
+          "median": 6.2595,
+          "p99": 8.084,
+          "worst": 9.162,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "1329",
+        "first_tagged": 6.93,
+        "interval": {
+          "n": 258,
+          "median": 6.4405,
+          "p99": 9.129,
+          "worst": 12.551,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1432",
+        "first_tagged": 6.22,
+        "interval": {
+          "n": 383,
+          "median": 6.219,
+          "p99": 7.458,
+          "worst": 12.062,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_ui_accept": {
+        "tick": "3104",
+        "first_tagged": 8.041,
+        "interval": {
+          "n": 34,
+          "median": 7.9705,
+          "p99": 14.561,
+          "worst": 14.561,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 4008,
+        "median": 7.269,
+        "p99": 9.972,
+        "worst": 11.237,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 9.052,
+        "p99": 10.41,
+        "worst": 10.41,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 10,
+        "median": 7.8495,
+        "p99": 9.223,
+        "worst": 9.223,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "rapid_turn": {
+        "n": 69,
+        "median": 7.797,
+        "p99": 8.885,
+        "worst": 8.885,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 355,
+        "median": 6.886,
+        "p99": 9.454,
+        "worst": 10.525,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "post_storm": {
+        "n": 190,
+        "median": 7.067,
+        "p99": 9.166,
+        "worst": 9.415,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 6,
+        "median": 8.2665,
+        "p99": 10.048,
+        "worst": 10.048,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 901,
+        "median": 6.849,
+        "p99": 9.276,
+        "worst": 10.885,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 1008,
+        "median": 7.102,
+        "p99": 10.938,
+        "worst": 12.058,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 738,
+        "median": 6.616,
+        "p99": 9.66,
+        "worst": 15.048,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 6,
+        "median": 8.2825,
+        "p99": 11.668,
+        "worst": 11.668,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 431,
+        "median": 6.207,
+        "p99": 7.458,
+        "worst": 12.062,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_ui_accept": {
+        "n": 34,
+        "median": 7.9705,
+        "p99": 14.561,
+        "worst": 14.561,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "after1-1": {
+    "total": {
+      "n": 3443,
+      "median": 6.612,
+      "p99": 9.013,
+      "worst": 14.172,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "door": {
+        "tick": "330",
+        "first_tagged": 7.774,
+        "interval": {
+          "n": 292,
+          "median": 7.2635000000000005,
+          "p99": 8.163,
+          "worst": 9.695,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1002",
+        "first_tagged": 7.324,
+        "interval": {
+          "n": 304,
+          "median": 6.673,
+          "p99": 8.413,
+          "worst": 9.056,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "1124",
+        "first_tagged": 6.696,
+        "interval": {
+          "n": 266,
+          "median": 6.2205,
+          "p99": 9.035,
+          "worst": 13.475,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1227",
+        "first_tagged": 6.256,
+        "interval": {
+          "n": 389,
+          "median": 6.105,
+          "p99": 7.481,
+          "worst": 14.172,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 2172,
+        "median": 6.6185,
+        "p99": 9.174,
+        "worst": 11.15,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 18,
+        "median": 6.7925,
+        "p99": 8.836,
+        "worst": 8.836,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 8.1935,
+        "p99": 8.405,
+        "worst": 8.405,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.6129999999999995,
+        "p99": 7.791,
+        "worst": 7.791,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 292,
+        "median": 7.2635000000000005,
+        "p99": 8.163,
+        "worst": 9.695,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 324,
+        "median": 6.679,
+        "p99": 8.413,
+        "worst": 9.056,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 198,
+        "median": 6.5885,
+        "p99": 7.864,
+        "worst": 9.035,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 266,
+        "median": 6.2205,
+        "p99": 9.035,
+        "worst": 13.475,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 7.9765,
+        "p99": 9.951,
+        "worst": 9.951,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 389,
+        "median": 6.105,
+        "p99": 7.481,
+        "worst": 14.172,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "after1-2": {
+    "total": {
+      "n": 3547,
+      "median": 6.438,
+      "p99": 8.968,
+      "worst": 14.589,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "door": {
+        "tick": "91",
+        "first_tagged": 6.484,
+        "interval": {
+          "n": 348,
+          "median": 6.143,
+          "p99": 7.189,
+          "worst": 8.257,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "897",
+        "first_tagged": 6.672,
+        "interval": {
+          "n": 280,
+          "median": 5.9094999999999995,
+          "p99": 7.1,
+          "worst": 14.589,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1000",
+        "first_tagged": 5.905,
+        "interval": {
+          "n": 406,
+          "median": 5.861,
+          "p99": 7.058,
+          "worst": 11.852,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1146",
+        "first_tagged": 6.838,
+        "interval": {
+          "n": 392,
+          "median": 6.644,
+          "p99": 9.39,
+          "worst": 10.026,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 1934,
+        "median": 6.579000000000001,
+        "p99": 9.04,
+        "worst": 9.643,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 18,
+        "median": 6.3115000000000006,
+        "p99": 9.592,
+        "worst": 9.592,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 7.306,
+        "p99": 7.552,
+        "worst": 7.552,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 535,
+        "median": 6.233,
+        "p99": 8.089,
+        "worst": 9.814,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.4115,
+        "p99": 7.88,
+        "worst": 7.88,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 280,
+        "median": 5.9094999999999995,
+        "p99": 7.1,
+        "worst": 14.589,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 7.7945,
+        "p99": 9.714,
+        "worst": 9.714,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 406,
+        "median": 5.861,
+        "p99": 7.058,
+        "worst": 11.852,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 392,
+        "median": 6.644,
+        "p99": 9.39,
+        "worst": 10.026,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 175,
+        "median": 7.358,
+        "p99": 9.814,
+        "worst": 10.026,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "after1-3": {
+    "total": {
+      "n": 3224,
+      "median": 7.0105,
+      "p99": 9.474,
+      "worst": 15.981,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "input_interact": {
+        "tick": "778",
+        "first_tagged": 7.04,
+        "interval": {
+          "n": 246,
+          "median": 6.7195,
+          "p99": 8.028,
+          "worst": 15.981,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "881",
+        "first_tagged": 6.819,
+        "interval": {
+          "n": 356,
+          "median": 6.694,
+          "p99": 7.946,
+          "worst": 14.867,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1027",
+        "first_tagged": 7.476,
+        "interval": {
+          "n": 668,
+          "median": 7.6145,
+          "p99": 9.626,
+          "worst": 11.657,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "door": {
+        "tick": "1334",
+        "first_tagged": 8.83,
+        "interval": {
+          "n": 109,
+          "median": 7.187,
+          "p99": 8.83,
+          "worst": 9.457,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 1845,
+        "median": 6.944,
+        "p99": 9.488,
+        "worst": 11.55,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 18,
+        "median": 6.7785,
+        "p99": 9.084,
+        "worst": 9.084,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 8.0325,
+        "p99": 8.519,
+        "worst": 8.519,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.4415,
+        "p99": 7.492,
+        "worst": 7.492,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 246,
+        "median": 6.7195,
+        "p99": 8.028,
+        "worst": 15.981,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 7.878,
+        "p99": 9.616,
+        "worst": 9.616,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 356,
+        "median": 6.694,
+        "p99": 7.946,
+        "worst": 14.867,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 668,
+        "median": 7.6145,
+        "p99": 9.626,
+        "worst": 11.657,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 156,
+        "median": 8.289000000000001,
+        "p99": 10.071,
+        "worst": 10.096,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 109,
+        "median": 7.187,
+        "p99": 8.83,
+        "worst": 9.457,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "after1-4": {
+    "total": {
+      "n": 3723,
+      "median": 3.296,
+      "p99": 3.991,
+      "worst": 9.073,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {},
+    "groups": {
+      "ordinary": {
+        "n": 3723,
+        "median": 3.296,
+        "p99": 3.991,
+        "worst": 9.073,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "after2-0": {
+    "total": {
+      "n": 7234,
+      "median": 6.992,
+      "p99": 10.28,
+      "worst": 17.361,
+      "over16": 1,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "rapid_turn": {
+        "tick": "291",
+        "first_tagged": 8.135,
+        "interval": {
+          "n": 69,
+          "median": 7.603,
+          "p99": 8.452,
+          "worst": 8.452,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "door": {
+        "tick": "850",
+        "first_tagged": 7.393,
+        "interval": {
+          "n": 322,
+          "median": 6.598000000000001,
+          "p99": 7.566,
+          "worst": 9.736,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1122",
+        "first_tagged": 6.686,
+        "interval": {
+          "n": 556,
+          "median": 6.1545000000000005,
+          "p99": 8.233,
+          "worst": 10.104,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "1329",
+        "first_tagged": 7.021,
+        "interval": {
+          "n": 262,
+          "median": 6.3195,
+          "p99": 8.806,
+          "worst": 13.115,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1432",
+        "first_tagged": 6.335,
+        "interval": {
+          "n": 379,
+          "median": 6.269,
+          "p99": 7.664,
+          "worst": 12.092,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_ui_accept": {
+        "tick": "3104",
+        "first_tagged": 8.129,
+        "interval": {
+          "n": 35,
+          "median": 7.995,
+          "p99": 14.32,
+          "worst": 14.32,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 4043,
+        "median": 7.181,
+        "p99": 9.9,
+        "worst": 11.413,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 9.049,
+        "p99": 9.849,
+        "worst": 9.849,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 11,
+        "median": 7.722,
+        "p99": 8.836,
+        "worst": 8.836,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "rapid_turn": {
+        "n": 69,
+        "median": 7.603,
+        "p99": 8.452,
+        "worst": 8.452,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 367,
+        "median": 6.778,
+        "p99": 9.314,
+        "worst": 9.819,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "post_storm": {
+        "n": 192,
+        "median": 6.8725000000000005,
+        "p99": 9.169,
+        "worst": 9.21,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 6,
+        "median": 7.7545,
+        "p99": 9.266,
+        "worst": 9.266,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 904,
+        "median": 6.8134999999999994,
+        "p99": 9.645,
+        "worst": 11.181,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 1018,
+        "median": 6.9415,
+        "p99": 11.111,
+        "worst": 12.609,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 738,
+        "median": 6.525,
+        "p99": 9.638,
+        "worst": 17.361,
+        "over16": 1,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 6,
+        "median": 8.0955,
+        "p99": 10.018,
+        "worst": 10.018,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 427,
+        "median": 6.26,
+        "p99": 7.664,
+        "worst": 12.092,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_ui_accept": {
+        "n": 35,
+        "median": 7.995,
+        "p99": 14.32,
+        "worst": 14.32,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": [
+      {
+        "row": {
+          "draw_frame": "5126",
+          "wall_usec": "48992405",
+          "frame": "3899",
+          "tick": "1588",
+          "wall_ms": "17.361",
+          "root_gpu_ms": "5.821",
+          "root_render_cpu_ms": "1.311",
+          "physics_ms": "0.130",
+          "process_ms": "7.544",
+          "draws": "1081",
+          "triangles": "1492729",
+          "vram_bytes": "2295986832",
+          "static_bytes": "0",
+          "pipeline_total": "654",
+          "assets": "1106",
+          "journal": "0",
+          "tool": "",
+          "storm": "",
+          "action": "input_interact",
+          "metres": "29.67",
+          "hand_gpu_ms": "0.169",
+          "terminal_gpu_ms": "0.000",
+          "x": "14.57014",
+          "y": "0.00094",
+          "z": "5.22714",
+          "yaw": "0.05255",
+          "pitch": "-0.50098",
+          "room": "Medical records",
+          "objects": "1923",
+          "tex_bytes": "1885096448"
+        },
+        "previous": {
+          "draw_frame": "5125",
+          "wall_usec": "48975044",
+          "frame": "3898",
+          "tick": "1587",
+          "wall_ms": "5.911",
+          "root_gpu_ms": "5.769",
+          "root_render_cpu_ms": "1.410",
+          "physics_ms": "0.130",
+          "process_ms": "7.544",
+          "draws": "1081",
+          "triangles": "1498321",
+          "vram_bytes": "2295986832",
+          "static_bytes": "0",
+          "pipeline_total": "654",
+          "assets": "1106",
+          "journal": "0",
+          "tool": "",
+          "storm": "",
+          "action": "input_interact",
+          "metres": "29.67",
+          "hand_gpu_ms": "0.168",
+          "terminal_gpu_ms": "0.000",
+          "x": "14.57014",
+          "y": "0.00094",
+          "z": "5.22714",
+          "yaw": "0.05255",
+          "pitch": "-0.50098",
+          "room": "Medical records",
+          "objects": "1923",
+          "tex_bytes": "1885096448"
+        },
+        "next": {
+          "draw_frame": "5127",
+          "wall_usec": "48996483",
+          "frame": "3900",
+          "tick": "1588",
+          "wall_ms": "4.078",
+          "root_gpu_ms": "5.842",
+          "root_render_cpu_ms": "1.048",
+          "physics_ms": "0.130",
+          "process_ms": "7.544",
+          "draws": "1070",
+          "triangles": "1491889",
+          "vram_bytes": "2295995152",
+          "static_bytes": "0",
+          "pipeline_total": "654",
+          "assets": "1106",
+          "journal": "0",
+          "tool": "",
+          "storm": "",
+          "action": "input_interact",
+          "metres": "29.67",
+          "hand_gpu_ms": "0.000",
+          "terminal_gpu_ms": "0.000",
+          "x": "14.57014",
+          "y": "0.00094",
+          "z": "5.22714",
+          "yaw": "0.05255",
+          "pitch": "-0.50098",
+          "room": "Medical records",
+          "objects": "1688",
+          "tex_bytes": "1885096448"
+        }
+      }
+    ]
+  },
+  "after2-1": {
+    "total": {
+      "n": 3430,
+      "median": 6.621,
+      "p99": 9.08,
+      "worst": 14.859,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "door": {
+        "tick": "330",
+        "first_tagged": 7.817,
+        "interval": {
+          "n": 290,
+          "median": 7.284000000000001,
+          "p99": 8.237,
+          "worst": 9.68,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1002",
+        "first_tagged": 6.891,
+        "interval": {
+          "n": 304,
+          "median": 6.6135,
+          "p99": 8.329,
+          "worst": 8.952,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "1124",
+        "first_tagged": 7.061,
+        "interval": {
+          "n": 259,
+          "median": 6.282,
+          "p99": 9.748,
+          "worst": 14.859,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1227",
+        "first_tagged": 6.311,
+        "interval": {
+          "n": 383,
+          "median": 6.236,
+          "p99": 7.483,
+          "worst": 13.646,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 2175,
+        "median": 6.627,
+        "p99": 9.136,
+        "worst": 10.197,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 18,
+        "median": 6.474500000000001,
+        "p99": 7.622,
+        "worst": 7.622,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 7.922,
+        "p99": 10.197,
+        "worst": 10.197,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.6415,
+        "p99": 7.903,
+        "worst": 7.903,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 290,
+        "median": 7.284000000000001,
+        "p99": 8.237,
+        "worst": 9.68,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 323,
+        "median": 6.616,
+        "p99": 8.329,
+        "worst": 8.952,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 191,
+        "median": 6.603,
+        "p99": 9.744,
+        "worst": 9.748,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 259,
+        "median": 6.282,
+        "p99": 9.748,
+        "worst": 14.859,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 8.278,
+        "p99": 11.57,
+        "worst": 11.57,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 383,
+        "median": 6.236,
+        "p99": 7.483,
+        "worst": 13.646,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "after2-2": {
+    "total": {
+      "n": 3558,
+      "median": 6.408,
+      "p99": 8.788,
+      "worst": 13.653,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "door": {
+        "tick": "91",
+        "first_tagged": 6.581,
+        "interval": {
+          "n": 350,
+          "median": 6.08,
+          "p99": 7.62,
+          "worst": 10.521,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "897",
+        "first_tagged": 6.597,
+        "interval": {
+          "n": 280,
+          "median": 5.938000000000001,
+          "p99": 7.124,
+          "worst": 13.653,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1000",
+        "first_tagged": 5.914,
+        "interval": {
+          "n": 405,
+          "median": 5.853,
+          "p99": 7.212,
+          "worst": 11.885,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1146",
+        "first_tagged": 6.567,
+        "interval": {
+          "n": 394,
+          "median": 6.6845,
+          "p99": 9.019,
+          "worst": 10.342,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 1943,
+        "median": 6.558,
+        "p99": 8.976,
+        "worst": 9.716,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 17,
+        "median": 6.111,
+        "p99": 7.154,
+        "worst": 7.154,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 7.4285,
+        "p99": 7.703,
+        "worst": 7.703,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 536,
+        "median": 6.189500000000001,
+        "p99": 8.234,
+        "worst": 10.521,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.3805,
+        "p99": 7.668,
+        "worst": 7.668,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 280,
+        "median": 5.938000000000001,
+        "p99": 7.124,
+        "worst": 13.653,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 7.8469999999999995,
+        "p99": 10.323,
+        "worst": 10.323,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 405,
+        "median": 5.853,
+        "p99": 7.212,
+        "worst": 11.885,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 394,
+        "median": 6.6845,
+        "p99": 9.019,
+        "worst": 10.342,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 174,
+        "median": 7.349,
+        "p99": 10.342,
+        "worst": 10.384,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "after2-3": {
+    "total": {
+      "n": 3227,
+      "median": 7.002,
+      "p99": 9.46,
+      "worst": 14.506,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "input_interact": {
+        "tick": "778",
+        "first_tagged": 7.162,
+        "interval": {
+          "n": 247,
+          "median": 6.717,
+          "p99": 7.878,
+          "worst": 13.882,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "881",
+        "first_tagged": 6.73,
+        "interval": {
+          "n": 352,
+          "median": 6.6915,
+          "p99": 9.429,
+          "worst": 14.506,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1027",
+        "first_tagged": 7.267,
+        "interval": {
+          "n": 671,
+          "median": 7.571,
+          "p99": 9.574,
+          "worst": 10.747,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "door": {
+        "tick": "1334",
+        "first_tagged": 8.58,
+        "interval": {
+          "n": 109,
+          "median": 7.111,
+          "p99": 8.583,
+          "worst": 9.5,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 1848,
+        "median": 6.914,
+        "p99": 9.453,
+        "worst": 11.706,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 17,
+        "median": 6.663,
+        "p99": 8.521,
+        "worst": 8.521,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 8.015,
+        "p99": 8.24,
+        "worst": 8.24,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.601,
+        "p99": 7.657,
+        "worst": 7.657,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 247,
+        "median": 6.717,
+        "p99": 7.878,
+        "worst": 13.882,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 8.321,
+        "p99": 9.897,
+        "worst": 9.897,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 352,
+        "median": 6.6915,
+        "p99": 9.429,
+        "worst": 14.506,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 671,
+        "median": 7.571,
+        "p99": 9.574,
+        "worst": 10.747,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 156,
+        "median": 8.245999999999999,
+        "p99": 10.312,
+        "worst": 10.747,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 109,
+        "median": 7.111,
+        "p99": 8.583,
+        "worst": 9.5,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "after2-4": {
+    "total": {
+      "n": 3724,
+      "median": 3.235,
+      "p99": 4.041,
+      "worst": 4.652,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {},
+    "groups": {
+      "ordinary": {
+        "n": 3724,
+        "median": 3.235,
+        "p99": 4.041,
+        "worst": 4.652,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "before0-0": {
+    "total": {
+      "n": 7215,
+      "median": 6.99,
+      "p99": 10.373,
+      "worst": 13.382,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "rapid_turn": {
+        "tick": "291",
+        "first_tagged": 8.323,
+        "interval": {
+          "n": 68,
+          "median": 7.927,
+          "p99": 8.838,
+          "worst": 8.838,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "door": {
+        "tick": "850",
+        "first_tagged": 7.427,
+        "interval": {
+          "n": 324,
+          "median": 6.561,
+          "p99": 7.895,
+          "worst": 9.206,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1122",
+        "first_tagged": 6.816,
+        "interval": {
+          "n": 551,
+          "median": 6.203,
+          "p99": 8.188,
+          "worst": 9.677,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "1329",
+        "first_tagged": 6.84,
+        "interval": {
+          "n": 261,
+          "median": 6.377,
+          "p99": 9.241,
+          "worst": 11.249,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1432",
+        "first_tagged": 6.366,
+        "interval": {
+          "n": 379,
+          "median": 6.326,
+          "p99": 7.584,
+          "worst": 11.647,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_ui_accept": {
+        "tick": "3104",
+        "first_tagged": 7.825,
+        "interval": {
+          "n": 36,
+          "median": 7.911,
+          "p99": 11.84,
+          "worst": 11.84,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 4013,
+        "median": 7.215,
+        "p99": 10.098,
+        "worst": 13.382,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 10,
+        "median": 7.862,
+        "p99": 8.903,
+        "worst": 8.903,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 9.0645,
+        "p99": 10.084,
+        "worst": 10.084,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "rapid_turn": {
+        "n": 68,
+        "median": 7.927,
+        "p99": 8.838,
+        "worst": 8.838,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 357,
+        "median": 6.821,
+        "p99": 10.211,
+        "worst": 10.981,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "post_storm": {
+        "n": 190,
+        "median": 6.965,
+        "p99": 9.331,
+        "worst": 9.487,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 6,
+        "median": 7.6405,
+        "p99": 9.411,
+        "worst": 9.411,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 914,
+        "median": 6.7435,
+        "p99": 9.243,
+        "worst": 11.04,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 1012,
+        "median": 7.003,
+        "p99": 11.011,
+        "worst": 12.582,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 744,
+        "median": 6.616,
+        "p99": 9.374,
+        "worst": 12.715,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 6,
+        "median": 6.6575,
+        "p99": 7.398,
+        "worst": 7.398,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 428,
+        "median": 6.312,
+        "p99": 7.525,
+        "worst": 11.647,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_ui_accept": {
+        "n": 36,
+        "median": 7.911,
+        "p99": 11.84,
+        "worst": 11.84,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "before0-1": {
+    "total": {
+      "n": 3410,
+      "median": 6.6785,
+      "p99": 9.165,
+      "worst": 14.705,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "door": {
+        "tick": "330",
+        "first_tagged": 7.674,
+        "interval": {
+          "n": 282,
+          "median": 7.515499999999999,
+          "p99": 11.447,
+          "worst": 11.626,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1002",
+        "first_tagged": 7.119,
+        "interval": {
+          "n": 303,
+          "median": 6.638,
+          "p99": 8.288,
+          "worst": 9.259,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "1124",
+        "first_tagged": 6.901,
+        "interval": {
+          "n": 265,
+          "median": 6.262,
+          "p99": 9.056,
+          "worst": 13.135,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1227",
+        "first_tagged": 6.153,
+        "interval": {
+          "n": 387,
+          "median": 6.155,
+          "p99": 7.641,
+          "worst": 14.705,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 2154,
+        "median": 6.695,
+        "p99": 9.165,
+        "worst": 10.327,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 7.981999999999999,
+        "p99": 10.327,
+        "worst": 10.327,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 14,
+        "median": 6.9665,
+        "p99": 7.413,
+        "worst": 7.413,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.7735,
+        "p99": 7.881,
+        "worst": 7.881,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 282,
+        "median": 7.515499999999999,
+        "p99": 11.447,
+        "worst": 11.626,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 322,
+        "median": 6.645,
+        "p99": 8.288,
+        "worst": 9.259,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 196,
+        "median": 6.5705,
+        "p99": 7.966,
+        "worst": 9.056,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 265,
+        "median": 6.262,
+        "p99": 9.056,
+        "worst": 13.135,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 7.3885000000000005,
+        "p99": 8.074,
+        "worst": 8.074,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 387,
+        "median": 6.155,
+        "p99": 7.641,
+        "worst": 14.705,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "before0-2": {
+    "total": {
+      "n": 3519,
+      "median": 6.483,
+      "p99": 8.856,
+      "worst": 11.876,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "door": {
+        "tick": "91",
+        "first_tagged": 6.774,
+        "interval": {
+          "n": 341,
+          "median": 6.288,
+          "p99": 7.943,
+          "worst": 8.988,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "897",
+        "first_tagged": 6.618,
+        "interval": {
+          "n": 278,
+          "median": 6.0085,
+          "p99": 7.037,
+          "worst": 10.308,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1000",
+        "first_tagged": 6.029,
+        "interval": {
+          "n": 404,
+          "median": 5.923,
+          "p99": 7.067,
+          "worst": 11.876,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1146",
+        "first_tagged": 6.041,
+        "interval": {
+          "n": 392,
+          "median": 6.6645,
+          "p99": 8.915,
+          "worst": 10.324,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 1918,
+        "median": 6.65,
+        "p99": 8.973,
+        "worst": 10.309,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 16,
+        "median": 6.372,
+        "p99": 7.153,
+        "worst": 7.153,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 7.5655,
+        "p99": 7.989,
+        "worst": 7.989,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 527,
+        "median": 6.342,
+        "p99": 8.299,
+        "worst": 10.403,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.5,
+        "p99": 7.687,
+        "worst": 7.687,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 278,
+        "median": 6.0085,
+        "p99": 7.037,
+        "worst": 10.308,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 6.526,
+        "p99": 7.591,
+        "worst": 7.591,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 404,
+        "median": 5.923,
+        "p99": 7.067,
+        "worst": 11.876,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 392,
+        "median": 6.6645,
+        "p99": 8.915,
+        "worst": 10.324,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 175,
+        "median": 7.356,
+        "p99": 10.324,
+        "worst": 10.403,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "before0-3": {
+    "total": {
+      "n": 3186,
+      "median": 7.096,
+      "p99": 9.71,
+      "worst": 14.714,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "input_interact": {
+        "tick": "778",
+        "first_tagged": 7.275,
+        "interval": {
+          "n": 246,
+          "median": 6.791,
+          "p99": 8.279,
+          "worst": 14.714,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "881",
+        "first_tagged": 6.734,
+        "interval": {
+          "n": 356,
+          "median": 6.7265,
+          "p99": 8.067,
+          "worst": 14.153,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1027",
+        "first_tagged": 7.49,
+        "interval": {
+          "n": 662,
+          "median": 7.668,
+          "p99": 9.996,
+          "worst": 12.441,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "door": {
+        "tick": "1334",
+        "first_tagged": 8.8,
+        "interval": {
+          "n": 106,
+          "median": 7.258,
+          "p99": 8.938,
+          "worst": 9.88,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 1816,
+        "median": 7.0535,
+        "p99": 9.582,
+        "worst": 11.87,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 16,
+        "median": 6.7829999999999995,
+        "p99": 9.059,
+        "worst": 9.059,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 8.093,
+        "p99": 8.44,
+        "worst": 8.44,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.673,
+        "p99": 7.742,
+        "worst": 7.742,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 246,
+        "median": 6.791,
+        "p99": 8.279,
+        "worst": 14.714,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 6.744,
+        "p99": 7.624,
+        "worst": 7.624,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 356,
+        "median": 6.7265,
+        "p99": 8.067,
+        "worst": 14.153,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 662,
+        "median": 7.668,
+        "p99": 9.996,
+        "worst": 12.441,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 154,
+        "median": 8.3855,
+        "p99": 10.06,
+        "worst": 10.095,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 106,
+        "median": 7.258,
+        "p99": 8.938,
+        "worst": 9.88,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "before0-4": {
+    "total": {
+      "n": 3583,
+      "median": 3.322,
+      "p99": 4.279,
+      "worst": 5.292,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {},
+    "groups": {
+      "ordinary": {
+        "n": 3583,
+        "median": 3.322,
+        "p99": 4.279,
+        "worst": 5.292,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "before1-0": {
+    "total": {
+      "n": 7243,
+      "median": 6.938,
+      "p99": 10.326,
+      "worst": 14.504,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "rapid_turn": {
+        "tick": "291",
+        "first_tagged": 8.309,
+        "interval": {
+          "n": 70,
+          "median": 7.4415,
+          "p99": 8.577,
+          "worst": 8.577,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "door": {
+        "tick": "850",
+        "first_tagged": 7.122,
+        "interval": {
+          "n": 325,
+          "median": 6.553,
+          "p99": 7.346,
+          "worst": 9.092,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1122",
+        "first_tagged": 6.797,
+        "interval": {
+          "n": 555,
+          "median": 6.158,
+          "p99": 8.574,
+          "worst": 9.153,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "1329",
+        "first_tagged": 6.852,
+        "interval": {
+          "n": 262,
+          "median": 6.327,
+          "p99": 9.036,
+          "worst": 11.212,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1432",
+        "first_tagged": 6.367,
+        "interval": {
+          "n": 379,
+          "median": 6.285,
+          "p99": 7.463,
+          "worst": 12.106,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_ui_accept": {
+        "tick": "3104",
+        "first_tagged": 8.132,
+        "interval": {
+          "n": 35,
+          "median": 8.132,
+          "p99": 12.66,
+          "worst": 12.66,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 4047,
+        "median": 7.155,
+        "p99": 9.805,
+        "worst": 14.504,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 9.1875,
+        "p99": 9.663,
+        "worst": 9.663,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 9,
+        "median": 7.621,
+        "p99": 8.707,
+        "worst": 8.707,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "rapid_turn": {
+        "n": 70,
+        "median": 7.4415,
+        "p99": 8.577,
+        "worst": 8.577,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 364,
+        "median": 6.7755,
+        "p99": 9.623,
+        "worst": 10.583,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "post_storm": {
+        "n": 194,
+        "median": 6.8505,
+        "p99": 8.914,
+        "worst": 9.123,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 6,
+        "median": 7.661,
+        "p99": 9.428,
+        "worst": 9.428,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 911,
+        "median": 6.698,
+        "p99": 9.293,
+        "worst": 11.427,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 1015,
+        "median": 6.94,
+        "p99": 11.205,
+        "worst": 12.837,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 738,
+        "median": 6.5649999999999995,
+        "p99": 9.743,
+        "worst": 14.196,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 6,
+        "median": 6.718,
+        "p99": 8.188,
+        "worst": 8.188,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 427,
+        "median": 6.273,
+        "p99": 7.463,
+        "worst": 12.106,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_ui_accept": {
+        "n": 35,
+        "median": 8.132,
+        "p99": 12.66,
+        "worst": 12.66,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "before1-1": {
+    "total": {
+      "n": 3466,
+      "median": 6.5845,
+      "p99": 9.0,
+      "worst": 14.019,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "door": {
+        "tick": "330",
+        "first_tagged": 7.543,
+        "interval": {
+          "n": 294,
+          "median": 7.231,
+          "p99": 8.077,
+          "worst": 9.841,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1002",
+        "first_tagged": 6.836,
+        "interval": {
+          "n": 306,
+          "median": 6.641,
+          "p99": 8.216,
+          "worst": 8.904,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "1124",
+        "first_tagged": 6.81,
+        "interval": {
+          "n": 269,
+          "median": 6.127,
+          "p99": 8.84,
+          "worst": 14.019,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1227",
+        "first_tagged": 5.804,
+        "interval": {
+          "n": 390,
+          "median": 6.083,
+          "p99": 7.546,
+          "worst": 11.978,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 2187,
+        "median": 6.601,
+        "p99": 9.185,
+        "worst": 11.058,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 7.7735,
+        "p99": 8.798,
+        "worst": 8.798,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 14,
+        "median": 6.5525,
+        "p99": 7.175,
+        "worst": 7.175,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.596,
+        "p99": 7.811,
+        "worst": 7.811,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 294,
+        "median": 7.231,
+        "p99": 8.077,
+        "worst": 9.841,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 326,
+        "median": 6.6425,
+        "p99": 8.216,
+        "worst": 8.904,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 198,
+        "median": 6.5545,
+        "p99": 8.044,
+        "worst": 8.84,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 269,
+        "median": 6.127,
+        "p99": 8.84,
+        "worst": 14.019,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 6.4565,
+        "p99": 7.564,
+        "worst": 7.564,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 390,
+        "median": 6.083,
+        "p99": 7.546,
+        "worst": 11.978,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "before1-2": {
+    "total": {
+      "n": 3556,
+      "median": 6.416,
+      "p99": 8.957,
+      "worst": 13.343,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "door": {
+        "tick": "91",
+        "first_tagged": 6.464,
+        "interval": {
+          "n": 352,
+          "median": 6.071,
+          "p99": 7.385,
+          "worst": 7.871,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "897",
+        "first_tagged": 6.414,
+        "interval": {
+          "n": 280,
+          "median": 5.9399999999999995,
+          "p99": 7.146,
+          "worst": 11.865,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1000",
+        "first_tagged": 5.903,
+        "interval": {
+          "n": 406,
+          "median": 5.859500000000001,
+          "p99": 7.061,
+          "worst": 13.343,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1146",
+        "first_tagged": 6.521,
+        "interval": {
+          "n": 395,
+          "median": 6.644,
+          "p99": 9.018,
+          "worst": 10.045,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 1936,
+        "median": 6.573,
+        "p99": 9.155,
+        "worst": 10.001,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 15,
+        "median": 6.274,
+        "p99": 7.094,
+        "worst": 7.094,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 7.422499999999999,
+        "p99": 9.947,
+        "worst": 9.947,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 539,
+        "median": 6.158,
+        "p99": 8.024,
+        "worst": 10.421,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.313,
+        "p99": 7.64,
+        "worst": 7.64,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 280,
+        "median": 5.9399999999999995,
+        "p99": 7.146,
+        "worst": 11.865,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 6.519,
+        "p99": 7.696,
+        "worst": 7.696,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 406,
+        "median": 5.859500000000001,
+        "p99": 7.061,
+        "worst": 13.343,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 395,
+        "median": 6.644,
+        "p99": 9.018,
+        "worst": 10.045,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 177,
+        "median": 7.324,
+        "p99": 10.045,
+        "worst": 10.421,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "before1-3": {
+    "total": {
+      "n": 3247,
+      "median": 6.954,
+      "p99": 9.663,
+      "worst": 13.872,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "input_interact": {
+        "tick": "778",
+        "first_tagged": 6.983,
+        "interval": {
+          "n": 250,
+          "median": 6.646,
+          "p99": 7.779,
+          "worst": 11.154,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "881",
+        "first_tagged": 6.73,
+        "interval": {
+          "n": 361,
+          "median": 6.604,
+          "p99": 7.909,
+          "worst": 12.36,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1027",
+        "first_tagged": 7.403,
+        "interval": {
+          "n": 674,
+          "median": 7.5385,
+          "p99": 9.751,
+          "worst": 11.967,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "door": {
+        "tick": "1334",
+        "first_tagged": 8.629,
+        "interval": {
+          "n": 109,
+          "median": 7.152,
+          "p99": 8.733,
+          "worst": 9.368,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 1853,
+        "median": 6.917,
+        "p99": 9.752,
+        "worst": 13.872,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 16,
+        "median": 6.8855,
+        "p99": 7.999,
+        "worst": 7.999,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 7.994,
+        "p99": 8.263,
+        "worst": 8.263,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.404,
+        "p99": 7.43,
+        "worst": 7.43,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 250,
+        "median": 6.646,
+        "p99": 7.779,
+        "worst": 11.154,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 6.875500000000001,
+        "p99": 7.786,
+        "worst": 7.786,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 361,
+        "median": 6.604,
+        "p99": 7.909,
+        "worst": 12.36,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 674,
+        "median": 7.5385,
+        "p99": 9.751,
+        "worst": 11.967,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 157,
+        "median": 8.174,
+        "p99": 10.174,
+        "worst": 10.295,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 109,
+        "median": 7.152,
+        "p99": 8.733,
+        "worst": 9.368,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "before1-4": {
+    "total": {
+      "n": 3648,
+      "median": 3.285,
+      "p99": 4.117,
+      "worst": 4.43,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {},
+    "groups": {
+      "ordinary": {
+        "n": 3648,
+        "median": 3.285,
+        "p99": 4.117,
+        "worst": 4.43,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "before2-0": {
+    "total": {
+      "n": 7292,
+      "median": 6.86,
+      "p99": 10.243,
+      "worst": 20.486,
+      "over16": 1,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "rapid_turn": {
+        "tick": "291",
+        "first_tagged": 8.147,
+        "interval": {
+          "n": 71,
+          "median": 7.331,
+          "p99": 8.616,
+          "worst": 8.616,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "door": {
+        "tick": "850",
+        "first_tagged": 7.226,
+        "interval": {
+          "n": 334,
+          "median": 6.4239999999999995,
+          "p99": 7.37,
+          "worst": 9.403,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1122",
+        "first_tagged": 6.684,
+        "interval": {
+          "n": 568,
+          "median": 6.0085,
+          "p99": 7.954,
+          "worst": 8.609,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "1329",
+        "first_tagged": 6.756,
+        "interval": {
+          "n": 260,
+          "median": 6.308,
+          "p99": 10.343,
+          "worst": 11.144,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1432",
+        "first_tagged": 6.33,
+        "interval": {
+          "n": 379,
+          "median": 6.299,
+          "p99": 7.545,
+          "worst": 11.418,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_ui_accept": {
+        "tick": "3104",
+        "first_tagged": 8.173,
+        "interval": {
+          "n": 34,
+          "median": 8.112,
+          "p99": 12.13,
+          "worst": 12.13,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 4064,
+        "median": 7.0895,
+        "p99": 9.9,
+        "worst": 20.486,
+        "over16": 1,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 10,
+        "median": 7.673500000000001,
+        "p99": 8.86,
+        "worst": 8.86,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 9.097999999999999,
+        "p99": 9.508,
+        "worst": 9.508,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "rapid_turn": {
+        "n": 71,
+        "median": 7.331,
+        "p99": 8.616,
+        "worst": 8.616,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 372,
+        "median": 6.6705000000000005,
+        "p99": 9.899,
+        "worst": 10.419,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "post_storm": {
+        "n": 193,
+        "median": 6.809,
+        "p99": 8.869,
+        "worst": 9.099,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 6,
+        "median": 7.584,
+        "p99": 10.185,
+        "worst": 10.185,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 932,
+        "median": 6.5705,
+        "p99": 9.223,
+        "worst": 11.122,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 1028,
+        "median": 6.785,
+        "p99": 11.15,
+        "worst": 12.479,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 736,
+        "median": 6.4895,
+        "p99": 10.343,
+        "worst": 14.401,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 6,
+        "median": 6.673,
+        "p99": 7.542,
+        "worst": 7.542,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 427,
+        "median": 6.282,
+        "p99": 7.542,
+        "worst": 11.418,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_ui_accept": {
+        "n": 34,
+        "median": 8.112,
+        "p99": 12.13,
+        "worst": 12.13,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": [
+      {
+        "row": {
+          "draw_frame": "1387",
+          "wall_usec": "21066661",
+          "frame": "131",
+          "tick": "62",
+          "wall_ms": "20.486",
+          "root_gpu_ms": "7.154",
+          "root_render_cpu_ms": "2.381",
+          "physics_ms": "1.943",
+          "process_ms": "9.748",
+          "draws": "994",
+          "triangles": "1304849",
+          "vram_bytes": "2269835104",
+          "static_bytes": "0",
+          "pipeline_total": "518",
+          "assets": "1083",
+          "journal": "0",
+          "tool": "print",
+          "storm": "",
+          "action": "walk",
+          "metres": "1.64",
+          "hand_gpu_ms": "0.164",
+          "terminal_gpu_ms": "0.000",
+          "x": "6.60106",
+          "y": "0.00000",
+          "z": "11.40835",
+          "yaw": "0.00792",
+          "pitch": "-0.00000",
+          "room": "Reception",
+          "objects": "2315",
+          "tex_bytes": "1861164544"
+        },
+        "previous": {
+          "draw_frame": "1386",
+          "wall_usec": "21046175",
+          "frame": "130",
+          "tick": "60",
+          "wall_ms": "6.562",
+          "root_gpu_ms": "6.802",
+          "root_render_cpu_ms": "0.929",
+          "physics_ms": "1.943",
+          "process_ms": "9.748",
+          "draws": "993",
+          "triangles": "1298721",
+          "vram_bytes": "2269844368",
+          "static_bytes": "0",
+          "pipeline_total": "518",
+          "assets": "1083",
+          "journal": "0",
+          "tool": "print",
+          "storm": "",
+          "action": "walk",
+          "metres": "1.60",
+          "hand_gpu_ms": "0.162",
+          "terminal_gpu_ms": "0.000",
+          "x": "6.60188",
+          "y": "0.00000",
+          "z": "11.37896",
+          "yaw": "0.01899",
+          "pitch": "-0.00000",
+          "room": "Reception",
+          "objects": "2314",
+          "tex_bytes": "1861164544"
+        },
+        "next": {
+          "draw_frame": "1388",
+          "wall_usec": "21072752",
+          "frame": "132",
+          "tick": "62",
+          "wall_ms": "6.091",
+          "root_gpu_ms": "6.746",
+          "root_render_cpu_ms": "16.906",
+          "physics_ms": "1.943",
+          "process_ms": "9.748",
+          "draws": "1001",
+          "triangles": "1311931",
+          "vram_bytes": "2269835104",
+          "static_bytes": "0",
+          "pipeline_total": "518",
+          "assets": "1083",
+          "journal": "0",
+          "tool": "print",
+          "storm": "",
+          "action": "walk",
+          "metres": "1.64",
+          "hand_gpu_ms": "0.157",
+          "terminal_gpu_ms": "0.000",
+          "x": "6.60106",
+          "y": "0.00000",
+          "z": "11.40835",
+          "yaw": "0.00792",
+          "pitch": "-0.00000",
+          "room": "Reception",
+          "objects": "2321",
+          "tex_bytes": "1861164544"
+        }
+      }
+    ]
+  },
+  "before2-1": {
+    "total": {
+      "n": 3454,
+      "median": 6.580500000000001,
+      "p99": 9.085,
+      "worst": 14.093,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "door": {
+        "tick": "330",
+        "first_tagged": 7.507,
+        "interval": {
+          "n": 293,
+          "median": 7.253,
+          "p99": 8.174,
+          "worst": 9.805,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1002",
+        "first_tagged": 8.163,
+        "interval": {
+          "n": 300,
+          "median": 6.6535,
+          "p99": 9.762,
+          "worst": 10.186,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "1124",
+        "first_tagged": 6.875,
+        "interval": {
+          "n": 268,
+          "median": 6.1455,
+          "p99": 8.88,
+          "worst": 10.925,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1227",
+        "first_tagged": 6.103,
+        "interval": {
+          "n": 390,
+          "median": 6.1035,
+          "p99": 7.386,
+          "worst": 14.093,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 2183,
+        "median": 6.587,
+        "p99": 9.085,
+        "worst": 9.581,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 7.9965,
+        "p99": 8.368,
+        "worst": 8.368,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 14,
+        "median": 6.5535,
+        "p99": 7.203,
+        "worst": 7.203,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.593999999999999,
+        "p99": 7.903,
+        "worst": 7.903,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 293,
+        "median": 7.253,
+        "p99": 8.174,
+        "worst": 9.805,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 320,
+        "median": 6.6535,
+        "p99": 9.762,
+        "worst": 10.186,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 197,
+        "median": 6.571,
+        "p99": 7.957,
+        "worst": 8.88,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 268,
+        "median": 6.1455,
+        "p99": 8.88,
+        "worst": 10.925,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 6.693,
+        "p99": 7.735,
+        "worst": 7.735,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 390,
+        "median": 6.1035,
+        "p99": 7.386,
+        "worst": 14.093,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "before2-2": {
+    "total": {
+      "n": 3539,
+      "median": 6.446,
+      "p99": 8.936,
+      "worst": 12.958,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "door": {
+        "tick": "91",
+        "first_tagged": 6.686,
+        "interval": {
+          "n": 348,
+          "median": 6.145,
+          "p99": 7.418,
+          "worst": 8.389,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_interact": {
+        "tick": "897",
+        "first_tagged": 6.615,
+        "interval": {
+          "n": 279,
+          "median": 5.942,
+          "p99": 7.169,
+          "worst": 11.471,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "1000",
+        "first_tagged": 5.992,
+        "interval": {
+          "n": 404,
+          "median": 5.8945,
+          "p99": 7.07,
+          "worst": 12.958,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1146",
+        "first_tagged": 6.552,
+        "interval": {
+          "n": 392,
+          "median": 6.6685,
+          "p99": 9.545,
+          "worst": 9.948,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 1931,
+        "median": 6.606,
+        "p99": 9.139,
+        "worst": 11.052,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 15,
+        "median": 6.177,
+        "p99": 7.016,
+        "worst": 7.016,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 7.4205000000000005,
+        "p99": 11.052,
+        "worst": 11.052,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 533,
+        "median": 6.235,
+        "p99": 8.251,
+        "worst": 10.654,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.3335,
+        "p99": 7.438,
+        "worst": 7.438,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 279,
+        "median": 5.942,
+        "p99": 7.169,
+        "worst": 11.471,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 6.9675,
+        "p99": 8.5,
+        "worst": 8.5,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 404,
+        "median": 5.8945,
+        "p99": 7.07,
+        "worst": 12.958,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 392,
+        "median": 6.6685,
+        "p99": 9.545,
+        "worst": 9.948,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 173,
+        "median": 7.393,
+        "p99": 9.948,
+        "worst": 10.654,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "before2-3": {
+    "total": {
+      "n": 3229,
+      "median": 7.013,
+      "p99": 9.52,
+      "worst": 12.214,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {
+      "input_interact": {
+        "tick": "778",
+        "first_tagged": 7.004,
+        "interval": {
+          "n": 249,
+          "median": 6.721,
+          "p99": 7.811,
+          "worst": 11.779,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "input_journal": {
+        "tick": "881",
+        "first_tagged": 6.736,
+        "interval": {
+          "n": 356,
+          "median": 6.6965,
+          "p99": 7.914,
+          "worst": 12.214,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "sprint": {
+        "tick": "1027",
+        "first_tagged": 7.44,
+        "interval": {
+          "n": 666,
+          "median": 7.6655,
+          "p99": 9.684,
+          "worst": 11.793,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      },
+      "door": {
+        "tick": "1334",
+        "first_tagged": 8.808,
+        "interval": {
+          "n": 107,
+          "median": 7.262,
+          "p99": 8.808,
+          "worst": 10.026,
+          "over16": 0,
+          "over33": 0,
+          "over100": 0
+        }
+      }
+    },
+    "groups": {
+      "walk": {
+        "n": 1851,
+        "median": 6.936,
+        "p99": 9.597,
+        "worst": 11.202,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "pipeline_increment": {
+        "n": 16,
+        "median": 6.8065,
+        "p99": 9.262,
+        "worst": 9.262,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_tool": {
+        "n": 6,
+        "median": 8.1315,
+        "p99": 8.589,
+        "worst": 8.589,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_room": {
+        "n": 2,
+        "median": 7.5045,
+        "p99": 7.548,
+        "worst": 7.548,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_interact": {
+        "n": 249,
+        "median": 6.721,
+        "p99": 7.811,
+        "worst": 11.779,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "transition_journal": {
+        "n": 4,
+        "median": 7.1690000000000005,
+        "p99": 7.582,
+        "worst": 7.582,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "input_journal": {
+        "n": 356,
+        "median": 6.6965,
+        "p99": 7.914,
+        "worst": 12.214,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "sprint": {
+        "n": 666,
+        "median": 7.6655,
+        "p99": 9.684,
+        "worst": 11.793,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "storm": {
+        "n": 156,
+        "median": 8.2605,
+        "p99": 10.07,
+        "worst": 10.119,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      },
+      "door": {
+        "n": 107,
+        "median": 7.262,
+        "p99": 8.808,
+        "worst": 10.026,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  },
+  "before2-4": {
+    "total": {
+      "n": 3654,
+      "median": 3.221,
+      "p99": 4.122,
+      "worst": 4.397,
+      "over16": 0,
+      "over33": 0,
+      "over100": 0
+    },
+    "first": {},
+    "groups": {
+      "ordinary": {
+        "n": 3654,
+        "median": 3.221,
+        "p99": 4.122,
+        "worst": 4.397,
+        "over16": 0,
+        "over33": 0,
+        "over100": 0
+      }
+    },
+    "outliers": []
+  }
+}

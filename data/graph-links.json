@@ -1,0 +1,1802 @@
+[
+  [
+    "src/scripts/player/player.gd",
+    "src/scripts/cases/case_game.gd",
+    "L13",
+    "references_class",
+    "file:src/scripts/player/player.gd",
+    "var player: Player",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/player/player.gd",
+    "src/scripts/cases/field_grip_view.gd",
+    "L26",
+    "references_class",
+    "file:src/scripts/player/player.gd",
+    "var actor:Player",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/player/player.gd",
+    "src/scripts/cases/pointer_walk.gd",
+    "L4",
+    "references_class",
+    "file:src/scripts/player/player.gd",
+    "var actor: Player",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_result.gd",
+    "src/scripts/cases/case_result.gd",
+    "L8",
+    "references_resource",
+    "file:src/scripts/cases/case_paper_ui.gd",
+    "const P := preload(\"res://scripts/cases/case_paper_ui.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_result.gd",
+    "src/scripts/cases/case_result.gd",
+    "L9",
+    "references_resource",
+    "file:src/scripts/cases/result_text.gd",
+    "const Text := preload(\"res://scripts/cases/result_text.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/nc_gen_v3.gd",
+    "src/scripts/cases/nc_gen_v3.gd",
+    "L10",
+    "references_resource",
+    "file:src/scripts/cases/case_generator.gd",
+    "const G := preload(\"res://scripts/cases/case_generator.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/nc_gen_v3.gd",
+    "src/scripts/cases/nc_gen_v3.gd",
+    "L11",
+    "references_resource",
+    "file:src/scripts/cases/case_library.gd",
+    "const L := preload(\"res://scripts/cases/case_library.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/nc_gen_v3.gd",
+    "src/scripts/cases/nc_gen_v3.gd",
+    "L8",
+    "references_resource",
+    "file:src/scripts/cases/nc_data_v3.gd",
+    "const D := preload(\"res://scripts/cases/nc_data_v3.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/level/details.gd",
+    "src/scripts/level/details.gd",
+    "L11",
+    "references_class",
+    "file:src/scripts/level/hospital_level.gd",
+    "const H := HospitalLevel.H",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/career.gd",
+    "src/scripts/cases/career.gd",
+    "L13",
+    "references_class",
+    "file:src/scripts/autoload/data_dir.gd",
+    "static var path := DataDir.p(\"profile.json\")   # oddělený profil (--profil=, --data-dir=) nebo testy",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/legacy_text.gd",
+    "src/scripts/cases/case_terms.gd",
+    "L3",
+    "references_resource",
+    "file:src/scripts/cases/legacy_text.gd",
+    "const Legacy := preload(\"res://scripts/cases/legacy_text.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/legacy_text.gd",
+    "src/tests/legacy_outcomes.gd",
+    "L5",
+    "references_resource",
+    "file:src/scripts/cases/legacy_text.gd",
+    "const Legacy := preload(\"res://scripts/cases/legacy_text.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/hospital_batch_partition.gd",
+    "src/scripts/level/hospital_batch_partition.gd",
+    "L4",
+    "defines",
+    "gd:src/scripts/level/hospital_batch_partition.gd::partition",
+    "static func partition(parts: Array, budget: int, min_span: float) -> Array:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/case_brief.gd",
+    "src/scripts/cases/case_brief.gd",
+    "L3",
+    "references_resource",
+    "file:src/scripts/cases/case_terms.gd",
+    "const Terms := preload(\"res://scripts/cases/case_terms.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_brief.gd",
+    "src/scripts/cases/case_brief.gd",
+    "L4",
+    "references_resource",
+    "file:src/scripts/cases/nc_data.gd",
+    "const Data := preload(\"res://scripts/cases/nc_data.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_brief.gd",
+    "src/scripts/cases/case_brief.gd",
+    "L5",
+    "references_resource",
+    "file:src/scripts/cases/nc_generator.gd",
+    "const Generator := preload(\"res://scripts/cases/nc_generator.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/level/geo.gd",
+    "src/scripts/level/geo.gd",
+    "L5",
+    "references_resource",
+    "file:src/assets/fonts/LiberationSansNarrow-Bold.ttf",
+    "const SIGN_FONT := \"res://assets/fonts/LiberationSansNarrow-Bold.ttf\"",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_plan.gd",
+    "src/scripts/cases/field_plan.gd",
+    "L3",
+    "references_resource",
+    "file:src/scripts/cases/address_wing.gd",
+    "const Wing = preload(\"res://scripts/cases/address_wing.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_plan.gd",
+    "src/scripts/cases/field_plan.gd",
+    "L4",
+    "references_resource",
+    "file:src/scripts/cases/case_terms.gd",
+    "const Terms = preload(\"res://scripts/cases/case_terms.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/planar_batch.gd",
+    "src/scripts/level/planar_batch.gd",
+    "L4",
+    "defines",
+    "gd:src/scripts/level/planar_batch.gd::bake",
+    "static func bake(mesh: ArrayMesh, material: Material, variants: Dictionary) -> ArrayMesh:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/props.gd",
+    "src/scripts/level/props.gd",
+    "L156",
+    "defines",
+    "gd:src/scripts/level/props.gd::_model_library",
+    "static func _model_library(parent: Node) -> Dictionary:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/props.gd",
+    "src/scripts/level/props.gd",
+    "L218",
+    "defines",
+    "gd:src/scripts/level/props.gd::find_mesh",
+    "static func find_mesh(n: Node) -> MeshInstance3D:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/props.gd",
+    "src/scripts/level/props.gd",
+    "L149",
+    "defines",
+    "gd:src/scripts/level/props.gd::has_model",
+    "static func has_model(pname: String) -> bool:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_dispatch_board.gd",
+    "src/scripts/cases/field_dispatch_board.gd",
+    "L7",
+    "references_resource",
+    "file:src/assets/fonts/Anton-Regular.ttf",
+    "const FACE := preload(\"res://assets/fonts/Anton-Regular.ttf\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_dispatch_board.gd",
+    "src/scripts/cases/field_dispatch_board.gd",
+    "L9",
+    "references_resource",
+    "file:src/assets/fonts/CrimsonText-SemiBold.ttf",
+    "const BODY := preload(\"res://assets/fonts/CrimsonText-SemiBold.ttf\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_dispatch_board.gd",
+    "src/scripts/cases/field_dispatch_board.gd",
+    "L8",
+    "references_resource",
+    "file:src/assets/fonts/texgyrecursor-bold.otf",
+    "const TYPEWRITER := preload(\"res://assets/fonts/texgyrecursor-bold.otf\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/mats.gd",
+    "src/scripts/cases/period_stations.gd",
+    "L22",
+    "references_class",
+    "file:src/scripts/level/mats.gd",
+    "var brass := Mats.solid(Color(\"#a48750\"),.38,.62)",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/mats.gd",
+    "src/scripts/cases/premise_detail.gd",
+    "L9",
+    "references_class",
+    "file:src/scripts/level/mats.gd",
+    "var accent:=Mats.solid(Color(\"#bd985d\"),.44,.51)",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/nc_generator.gd",
+    "src/scripts/cases/nc_generator.gd",
+    "L9",
+    "references_resource",
+    "file:src/scripts/cases/case_generator.gd",
+    "const G := preload(\"res://scripts/cases/case_generator.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/nc_generator.gd",
+    "src/scripts/cases/nc_generator.gd",
+    "L10",
+    "references_resource",
+    "file:src/scripts/cases/case_library.gd",
+    "const L := preload(\"res://scripts/cases/case_library.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/nc_generator.gd",
+    "src/scripts/cases/nc_generator.gd",
+    "L7",
+    "references_resource",
+    "file:src/scripts/cases/nc_data.gd",
+    "const D := preload(\"res://scripts/cases/nc_data.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/field_contacts.gd",
+    "src/scripts/cases/field_hand_rig.gd",
+    "L199",
+    "references_resource",
+    "file:src/scripts/cases/field_contacts.gd",
+    "const CONTACTS=preload(\"res://scripts/cases/field_contacts.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_contacts.gd",
+    "wiki/vyvoj/stav-0-15-2.md",
+    "L16",
+    "documents",
+    "file:src/scripts/cases/field_contacts.gd",
+    "-",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/detail_cells.gd",
+    "src/scripts/cases/detail_cells.gd",
+    "L74",
+    "defines",
+    "gd:src/scripts/cases/detail_cells.gd::_build",
+    "func _build(key:Vector2i)->void:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/detail_cells.gd",
+    "src/scripts/cases/detail_cells.gd",
+    "L67",
+    "defines",
+    "gd:src/scripts/cases/detail_cells.gd::_enter",
+    "func _enter(key:Vector2i,trigger:VisibleOnScreenNotifier3D)->void:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/detail_cells.gd",
+    "src/scripts/cases/detail_cells.gd",
+    "L42",
+    "defines",
+    "gd:src/scripts/cases/detail_cells.gd::_process",
+    "func _process(dt:float)->void:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/records_office_world.gd",
+    "src/scripts/cases/records_office_world.gd",
+    "L2",
+    "references_resource",
+    "file:src/scripts/cases/recovery_scene.gd",
+    "const Unit = preload(\"res://scripts/cases/recovery_scene.gd\")",
+    "keep Space, station reach and career",
+    "dispatch + repeated loads"
+  ],
+  [
+    "src/scripts/cases/records_office_world.gd",
+    "src/scripts/cases/records_office_world.gd",
+    "L3",
+    "references_resource",
+    "file:src/scripts/cases/unit_wall.gd",
+    "var review:=preload(\"res://scripts/cases/unit_wall.gd\").new()",
+    "keep Space, station reach and career",
+    "dispatch + repeated loads"
+  ],
+  [
+    "src/scripts/level/surgical_lamp_fx.gd",
+    "src/scripts/level/surgical_lamp_fx.gd",
+    "L8",
+    "defines",
+    "gd:src/scripts/level/surgical_lamp_fx.gd::glass_mat",
+    "static func glass_mat() -> StandardMaterial3D:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/surgical_lamp_fx.gd",
+    "src/scripts/level/surgical_lamp_fx.gd",
+    "L14",
+    "defines",
+    "gd:src/scripts/level/surgical_lamp_fx.gd::set_energy",
+    "static func set_energy(e: float) -> void:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/terminal_palette.gd",
+    "src/scripts/cases/terminal_palette.gd",
+    "L5",
+    "references_resource",
+    "file:src/assets/fonts/Anton-Regular.ttf",
+    "const FACE := preload(\"res://assets/fonts/Anton-Regular.ttf\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/terminal_palette.gd",
+    "src/scripts/cases/terminal_palette.gd",
+    "L3",
+    "references_resource",
+    "file:src/assets/fonts/LiberationSans-Bold.ttf",
+    "const BOLD := preload(\"res://assets/fonts/LiberationSans-Bold.ttf\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/terminal_palette.gd",
+    "src/scripts/cases/terminal_palette.gd",
+    "L4",
+    "references_resource",
+    "file:src/assets/fonts/LiberationSans-Regular.ttf",
+    "const TEXT := preload(\"res://assets/fonts/LiberationSans-Regular.ttf\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/office_practice.gd",
+    "src/scripts/cases/office_practice.gd",
+    "L3",
+    "references_resource",
+    "file:src/scripts/cases/case_file.gd",
+    "const SampleFile = preload(\"res://scripts/cases/case_file.gd\")",
+    "keep Space, station reach and career",
+    "dispatch + repeated loads"
+  ],
+  [
+    "src/scripts/cases/office_practice.gd",
+    "src/scripts/cases/office_practice.gd",
+    "L1",
+    "references_resource",
+    "file:src/scripts/cases/case_journal.gd",
+    "extends \"res://scripts/cases/case_journal.gd\"",
+    "keep Space, station reach and career",
+    "dispatch + repeated loads"
+  ],
+  [
+    "src/scripts/cases/office_practice.gd",
+    "src/scripts/cases/office_practice.gd",
+    "L8",
+    "references_class",
+    "file:src/scripts/cases/case_player.gd",
+    "var training_deck: CasePlayer",
+    "keep Space, station reach and career",
+    "dispatch + repeated loads"
+  ],
+  [
+    "src/scripts/cases/case_exit_dialog.gd",
+    "src/scripts/cases/case_exit_dialog.gd",
+    "L8",
+    "references_resource",
+    "file:src/scripts/cases/case_brief.gd",
+    "const Brief := preload(\"res://scripts/cases/case_brief.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_exit_dialog.gd",
+    "src/scripts/cases/case_exit_dialog.gd",
+    "L9",
+    "references_resource",
+    "file:src/scripts/cases/case_paper_ui.gd",
+    "const P := preload(\"res://scripts/cases/case_paper_ui.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/nc_data_v1.gd",
+    "src/scripts/cases/nc_gen_v1.gd",
+    "L9",
+    "references_resource",
+    "file:src/scripts/cases/nc_data_v1.gd",
+    "const D := preload(\"res://scripts/cases/nc_data_v1.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_level.gd",
+    "src/scripts/cases/case_level.gd",
+    "L10",
+    "references_resource",
+    "file:src/scripts/cases/address_hall.gd",
+    "const AddressHall = preload(\"res://scripts/cases/address_hall.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_level.gd",
+    "src/scripts/cases/case_level.gd",
+    "L15",
+    "references_resource",
+    "file:src/scripts/cases/case_evidence.gd",
+    "const Evidence := preload(\"res://scripts/cases/case_evidence.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_level.gd",
+    "src/scripts/cases/case_level.gd",
+    "L8",
+    "references_resource",
+    "file:src/scripts/cases/case_library.gd",
+    "const Lib := preload(\"res://scripts/cases/case_library.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/unit_ink.gd",
+    "src/scripts/cases/unit_ink.gd",
+    "L5",
+    "references_resource",
+    "file:src/assets/fonts/CrimsonText-Italic.ttf",
+    "const FONT := preload(\"res://assets/fonts/CrimsonText-Italic.ttf\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/unit_ink.gd",
+    "src/scripts/cases/unit_ink.gd",
+    "L6",
+    "references_resource",
+    "file:src/assets/fonts/LiberationSans-Bold.ttf",
+    "const FACE := preload(\"res://assets/fonts/LiberationSans-Bold.ttf\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/nc_gen_v1.gd",
+    "src/scripts/cases/nc_gen_v1.gd",
+    "L10",
+    "references_resource",
+    "file:src/scripts/cases/case_generator.gd",
+    "const G := preload(\"res://scripts/cases/case_generator.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/nc_gen_v1.gd",
+    "src/scripts/cases/nc_gen_v1.gd",
+    "L11",
+    "references_resource",
+    "file:src/scripts/cases/case_library.gd",
+    "const L := preload(\"res://scripts/cases/case_library.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/nc_gen_v1.gd",
+    "src/scripts/cases/nc_gen_v1.gd",
+    "L9",
+    "references_resource",
+    "file:src/scripts/cases/nc_data_v1.gd",
+    "const D := preload(\"res://scripts/cases/nc_data_v1.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/original_case_hospital.gd",
+    "src/scripts/cases/original_case_hospital.gd",
+    "L1",
+    "references_class",
+    "file:src/scripts/cases/case_level.gd",
+    "extends CaseLevel",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_library.gd",
+    "src/scripts/cases/case_generator.gd",
+    "L11",
+    "references_resource",
+    "file:src/scripts/cases/case_library.gd",
+    "const L := preload(\"res://scripts/cases/case_library.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_library.gd",
+    "src/scripts/cases/case_level.gd",
+    "L8",
+    "references_resource",
+    "file:src/scripts/cases/case_library.gd",
+    "const Lib := preload(\"res://scripts/cases/case_library.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_library.gd",
+    "src/scripts/cases/case_menu.gd",
+    "L1011",
+    "references_class",
+    "file:src/scripts/cases/case_library.gd",
+    "var plan: Dictionary = CaseLibrary.plan(case_data[\"layout\"])",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/level/static_batcher.gd",
+    "tools/latency/trial_instances.gd",
+    "L1",
+    "references_resource",
+    "file:src/scripts/level/static_batcher.gd",
+    "extends \"res://scripts/level/static_batcher.gd\"",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/period_stations.gd",
+    "src/scripts/cases/period_stations.gd",
+    "L3",
+    "references_resource",
+    "file:src/scripts/cases/address_finishes.gd",
+    "const Finish = preload(\"res://scripts/cases/address_finishes.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/period_stations.gd",
+    "src/scripts/cases/period_stations.gd",
+    "L4",
+    "references_resource",
+    "file:src/scripts/cases/pavilion_fittings.gd",
+    "const Fit = preload(\"res://scripts/cases/pavilion_fittings.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/period_stations.gd",
+    "src/scripts/cases/period_stations.gd",
+    "L22",
+    "references_class",
+    "file:src/scripts/level/mats.gd",
+    "var brass := Mats.solid(Color(\"#a48750\"),.38,.62)",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/address_wing.gd",
+    "src/scripts/cases/address_wing.gd",
+    "L2",
+    "references_resource",
+    "file:src/scripts/cases/address_finishes.gd",
+    "const Finish = preload(\"res://scripts/cases/address_finishes.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/address_wing.gd",
+    "src/scripts/cases/address_wing.gd",
+    "L39",
+    "references_resource",
+    "file:src/scripts/cases/premise_detail.gd",
+    "var joinery=preload(\"res://scripts/cases/premise_detail.gd\").new()",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/address_wing.gd",
+    "src/scripts/cases/address_wing.gd",
+    "L23",
+    "references_class",
+    "file:src/scripts/interact/hinged_door.gd",
+    "var locker_leaf: HingedDoor",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/address_hall.gd",
+    "src/scripts/cases/address_hall.gd",
+    "L15",
+    "references_resource",
+    "file:src/assets/models/ramp_scale.glb",
+    "\"zasobovani\": preload(\"res://assets/models/ramp_scale.glb\"),",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/address_hall.gd",
+    "src/scripts/cases/address_hall.gd",
+    "L16",
+    "references_resource",
+    "file:src/assets/models/splicing_bench.glb",
+    "\"provoz\": preload(\"res://assets/models/splicing_bench.glb\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/address_hall.gd",
+    "src/scripts/cases/address_hall.gd",
+    "L14",
+    "references_resource",
+    "file:src/assets/models/vestry_press.glb",
+    "\"hudba\": preload(\"res://assets/models/vestry_press.glb\"),",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/case_terms.gd",
+    "src/scripts/cases/case_terms.gd",
+    "L3",
+    "references_resource",
+    "file:src/scripts/cases/legacy_text.gd",
+    "const Legacy := preload(\"res://scripts/cases/legacy_text.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_terms.gd",
+    "src/scripts/cases/case_terms.gd",
+    "L4",
+    "references_resource",
+    "file:src/scripts/cases/nc_data.gd",
+    "const Data := preload(\"res://scripts/cases/nc_data.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/office_interior.gd",
+    "src/scripts/cases/office_interior.gd",
+    "L3",
+    "references_resource",
+    "file:src/scripts/cases/address_finishes.gd",
+    "const Finishes=preload(\"res://scripts/cases/address_finishes.gd\")",
+    "keep Space, station reach and career",
+    "dispatch + repeated loads"
+  ],
+  [
+    "src/scripts/cases/office_interior.gd",
+    "src/scripts/cases/office_interior.gd",
+    "L2",
+    "references_resource",
+    "file:src/scripts/cases/recovery_scene.gd",
+    "const R=preload(\"res://scripts/cases/recovery_scene.gd\")",
+    "keep Space, station reach and career",
+    "dispatch + repeated loads"
+  ],
+  [
+    "src/scripts/level/hospital_roof_shadows.gd",
+    "src/scripts/level/hospital_roof_shadows.gd",
+    "L43",
+    "defines",
+    "gd:src/scripts/level/hospital_roof_shadows.gd::_append",
+    "static func _append(result: Array[Rect2], low: Vector2, high: Vector2) -> void:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/hospital_roof_shadows.gd",
+    "src/scripts/level/hospital_roof_shadows.gd",
+    "L10",
+    "defines",
+    "gd:src/scripts/level/hospital_roof_shadows.gd::_init",
+    "func _init(rooms: Dictionary, height: float, light: DirectionalLight3D) -> void:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/hospital_roof_shadows.gd",
+    "src/scripts/level/hospital_roof_shadows.gd",
+    "L16",
+    "defines",
+    "gd:src/scripts/level/hospital_roof_shadows.gd::covered",
+    "func covered(bounds: AABB) -> bool:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/result_text.gd",
+    "src/scripts/cases/result_text.gd",
+    "L3",
+    "references_resource",
+    "file:src/scripts/cases/evidence_text.gd",
+    "const Evidence := preload(\"res://scripts/cases/evidence_text.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/hospital_level.gd",
+    "src/scripts/level/hospital_level.gd",
+    "L102",
+    "references_class",
+    "file:src/scripts/interact/exit_door.gd",
+    "var exit_door: ExitDoor",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/hospital_level.gd",
+    "src/scripts/level/hospital_level.gd",
+    "L107",
+    "references_class",
+    "file:src/scripts/interact/fuse_box.gd",
+    "var fuse_box: FuseBox",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/hospital_level.gd",
+    "src/scripts/level/hospital_level.gd",
+    "L108",
+    "references_class",
+    "file:src/scripts/interact/generator.gd",
+    "var generator: GeneratorProp",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/autoload/perf_governor.gd",
+    "src/project.godot",
+    "L31",
+    "references_resource",
+    "file:src/scripts/autoload/perf_governor.gd",
+    "PerfGovernor=\"*res://scripts/autoload/perf_governor.gd\"",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/case_paper_ui.gd",
+    "src/scripts/cases/case_exit_dialog.gd",
+    "L9",
+    "references_resource",
+    "file:src/scripts/cases/case_paper_ui.gd",
+    "const P := preload(\"res://scripts/cases/case_paper_ui.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_paper_ui.gd",
+    "src/scripts/cases/case_intro.gd",
+    "L9",
+    "references_resource",
+    "file:src/scripts/cases/case_paper_ui.gd",
+    "const P := preload(\"res://scripts/cases/case_paper_ui.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_paper_ui.gd",
+    "src/scripts/cases/case_player.gd",
+    "L9",
+    "references_resource",
+    "file:src/scripts/cases/case_paper_ui.gd",
+    "const P := preload(\"res://scripts/cases/case_paper_ui.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_game.gd",
+    "src/scripts/cases/case_game.gd",
+    "L52",
+    "references_resource",
+    "file:src/scripts/cases/case_brief.gd",
+    "const Brief := preload(\"res://scripts/cases/case_brief.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_game.gd",
+    "src/scripts/cases/case_game.gd",
+    "L30",
+    "references_class",
+    "file:src/scripts/cases/case_exit_dialog.gd",
+    "var _exit_dialog: CaseExitDialog",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_game.gd",
+    "src/scripts/cases/case_game.gd",
+    "L7",
+    "references_resource",
+    "file:src/scripts/cases/case_file.gd",
+    "const CaseFileScript := preload(\"res://scripts/cases/case_file.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/field_grip_view.gd",
+    "src/scripts/cases/field_grip_view.gd",
+    "L3",
+    "references_resource",
+    "file:src/scripts/cases/field_hand_rig.gd",
+    "const HAND:=preload(\"res://scripts/cases/field_hand_rig.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_grip_view.gd",
+    "src/scripts/cases/field_grip_view.gd",
+    "L26",
+    "references_class",
+    "file:src/scripts/player/player.gd",
+    "var actor:Player",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/evidence_text.gd",
+    "src/scripts/cases/evidence_text.gd",
+    "L3",
+    "references_resource",
+    "file:src/scripts/cases/case_brief.gd",
+    "const Brief := preload(\"res://scripts/cases/case_brief.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_radiance.gd",
+    "src/scripts/cases/field_radiance.gd",
+    "L59",
+    "defines",
+    "gd:src/scripts/cases/field_radiance.gd::apply",
+    "func apply(rig: Node3D, camera: Camera3D, delta: float, bounce: float) -> float:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_radiance.gd",
+    "src/scripts/cases/field_radiance.gd",
+    "L12",
+    "defines",
+    "gd:src/scripts/cases/field_radiance.gd::bind",
+    "func bind(level: Node3D, actor: Player, storm: StormWindows) -> void:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_radiance.gd",
+    "src/scripts/cases/field_radiance.gd",
+    "L22",
+    "defines",
+    "gd:src/scripts/cases/field_radiance.gd::sample",
+    "func sample(camera: Camera3D, delta: float) -> void:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_terminal_shell.gd",
+    "src/scripts/cases/field_terminal_shell.gd",
+    "L9",
+    "references_resource",
+    "file:src/assets/models/field_equipment/ap2.glb",
+    "const AP2:=preload(\"res://assets/models/field_equipment/ap2.glb\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_terminal_shell.gd",
+    "src/scripts/cases/field_terminal_shell.gd",
+    "L8",
+    "references_resource",
+    "file:src/assets/models/field_equipment/ls3.glb",
+    "const LS3:=preload(\"res://assets/models/field_equipment/ls3.glb\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_terminal_shell.gd",
+    "src/scripts/cases/field_terminal_shell.gd",
+    "L7",
+    "references_resource",
+    "file:src/scripts/cases/field_hand_rig.gd",
+    "const RIG:=preload(\"res://scripts/cases/field_hand_rig.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/case_journal.gd",
+    "src/scripts/cases/case_journal.gd",
+    "L105",
+    "references_resource",
+    "file:src/scripts/cases/case_brief.gd",
+    "const Brief := preload(\"res://scripts/cases/case_brief.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_journal.gd",
+    "src/scripts/cases/case_journal.gd",
+    "L74",
+    "references_resource",
+    "file:src/scripts/cases/field_terminal_shell.gd",
+    "var shell := preload(\"res://scripts/cases/field_terminal_shell.gd\").new()",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_journal.gd",
+    "src/scripts/cases/case_journal.gd",
+    "L2564",
+    "references_resource",
+    "file:src/scripts/cases/nc_data_v3.gd",
+    "const V3D := preload(\"res://scripts/cases/nc_data_v3.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/pavilion_fittings.gd",
+    "src/scripts/cases/pavilion_fittings.gd",
+    "L205",
+    "references_resource",
+    "file:src/assets/models/grip_lift_tape.res",
+    "\"lift_tape\":preload(\"res://assets/models/grip_lift_tape.res\"),",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/pavilion_fittings.gd",
+    "src/scripts/cases/pavilion_fittings.gd",
+    "L203",
+    "references_resource",
+    "file:src/assets/models/grip_print.res",
+    "\"print\":preload(\"res://assets/models/grip_print.res\"),",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/pavilion_fittings.gd",
+    "src/scripts/cases/pavilion_fittings.gd",
+    "L204",
+    "references_resource",
+    "file:src/assets/models/grip_sample.res",
+    "\"sample\":preload(\"res://assets/models/grip_sample.res\"),",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/records_office.gd",
+    "src/scripts/cases/records_office.gd",
+    "L3",
+    "references_resource",
+    "file:src/scripts/cases/case_file.gd",
+    "const File = preload(\"res://scripts/cases/case_file.gd\")",
+    "keep Space, station reach and career",
+    "dispatch + repeated loads"
+  ],
+  [
+    "src/scripts/cases/records_office.gd",
+    "src/scripts/cases/records_office.gd",
+    "L11",
+    "references_class",
+    "file:src/scripts/cases/case_menu.gd",
+    "var board: CaseMenu",
+    "keep Space, station reach and career",
+    "dispatch + repeated loads"
+  ],
+  [
+    "src/scripts/cases/records_office.gd",
+    "src/scripts/cases/records_office.gd",
+    "L8",
+    "references_resource",
+    "file:src/scripts/cases/field_dispatch_board.gd",
+    "const DispatchBoard = preload(\"res://scripts/cases/field_dispatch_board.gd\")",
+    "keep Space, station reach and career",
+    "dispatch + repeated loads"
+  ],
+  [
+    "src/scripts/level/hospital_shadow_cells.gd",
+    "src/scripts/level/hospital_shadow_cells.gd",
+    "L8",
+    "defines",
+    "gd:src/scripts/level/hospital_shadow_cells.gd::_depth_surface",
+    "func _depth_surface(mesh: Mesh, surface: int) -> ArrayMesh:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/hospital_shadow_cells.gd",
+    "src/scripts/level/hospital_shadow_cells.gd",
+    "L28",
+    "defines",
+    "gd:src/scripts/level/hospital_shadow_cells.gd::add",
+    "func add(parts: Array, room: String, covered: bool, inverse: Transform3D) -> void:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/hospital_shadow_cells.gd",
+    "src/scripts/level/hospital_shadow_cells.gd",
+    "L37",
+    "defines",
+    "gd:src/scripts/level/hospital_shadow_cells.gd::finish",
+    "func finish(parent: Node3D) -> int:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/trait_badge.gd",
+    "src/scripts/cases/case_journal.gd",
+    "L27",
+    "references_resource",
+    "file:src/scripts/cases/trait_badge.gd",
+    "const TraitBadge := preload(\"res://scripts/cases/trait_badge.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/report_desk.gd",
+    "src/scripts/cases/report_desk.gd",
+    "L9",
+    "references_resource",
+    "file:src/assets/fonts/LiberationMono-Regular.ttf",
+    "const Mono := preload(\"res://assets/fonts/LiberationMono-Regular.ttf\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/report_desk.gd",
+    "src/scripts/cases/report_desk.gd",
+    "L7",
+    "references_resource",
+    "file:src/assets/fonts/LiberationSans-Bold.ttf",
+    "const Bold := preload(\"res://assets/fonts/LiberationSans-Bold.ttf\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/report_desk.gd",
+    "src/scripts/cases/report_desk.gd",
+    "L8",
+    "references_resource",
+    "file:src/assets/fonts/LiberationSans-Regular.ttf",
+    "const Sans := preload(\"res://assets/fonts/LiberationSans-Regular.ttf\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/nc_data_v3.gd",
+    "src/scripts/cases/case_journal.gd",
+    "L2564",
+    "references_resource",
+    "file:src/scripts/cases/nc_data_v3.gd",
+    "const V3D := preload(\"res://scripts/cases/nc_data_v3.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/nc_data_v3.gd",
+    "src/scripts/cases/nc_gen_v3.gd",
+    "L8",
+    "references_resource",
+    "file:src/scripts/cases/nc_data_v3.gd",
+    "const D := preload(\"res://scripts/cases/nc_data_v3.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/nc_data_v3.gd",
+    "src/scripts/cases/unit_wall.gd",
+    "L60",
+    "references_resource",
+    "file:src/scripts/cases/nc_data_v3.gd",
+    "const People=preload(\"res://scripts/cases/nc_data_v3.gd\").PEOPLE",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/level/ceiling_light.gd",
+    "src/scripts/level/ceiling_light.gd",
+    "L105",
+    "defines",
+    "gd:src/scripts/level/ceiling_light.gd::_halo_texture",
+    "static func _halo_texture() -> Texture2D:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/ceiling_light.gd",
+    "src/scripts/level/ceiling_light.gd",
+    "L78",
+    "defines",
+    "gd:src/scripts/level/ceiling_light.gd::_make_halo",
+    "func _make_halo() -> void:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/ceiling_light.gd",
+    "src/scripts/level/ceiling_light.gd",
+    "L123",
+    "defines",
+    "gd:src/scripts/level/ceiling_light.gd::_make_sparks",
+    "func _make_sparks() -> void:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/pointer_walk.gd",
+    "src/scripts/cases/pointer_walk.gd",
+    "L4",
+    "references_class",
+    "file:src/scripts/player/player.gd",
+    "var actor: Player",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/hospital_furniture_occlusion.gd",
+    "src/scripts/level/hospital_furniture_occlusion.gd",
+    "L7",
+    "defines",
+    "gd:src/scripts/level/hospital_furniture_occlusion.gd::build",
+    "static func build(root: Node3D, meshes: Array, inverse: Transform3D) -> int:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/case_generator.gd",
+    "src/scripts/cases/case_generator.gd",
+    "L11",
+    "references_resource",
+    "file:src/scripts/cases/case_library.gd",
+    "const L := preload(\"res://scripts/cases/case_library.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/field_hand_rig.gd",
+    "src/scripts/cases/field_hand_rig.gd",
+    "L6",
+    "references_resource",
+    "file:src/assets/models/field_equipment/camera.glb",
+    "const SOLIDS:={\"handset\":preload(\"res://assets/models/field_equipment/handset.glb\"),\"photo\":preload(\"res://assets/models/field_equipment/photo.glb\"),\"torch\":preload(\"res://assets/m",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_hand_rig.gd",
+    "src/scripts/cases/field_hand_rig.gd",
+    "L6",
+    "references_resource",
+    "file:src/assets/models/field_equipment/cassette.glb",
+    "const SOLIDS:={\"handset\":preload(\"res://assets/models/field_equipment/handset.glb\"),\"photo\":preload(\"res://assets/models/field_equipment/photo.glb\"),\"torch\":preload(\"res://assets/m",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_hand_rig.gd",
+    "src/scripts/cases/field_hand_rig.gd",
+    "L6",
+    "references_resource",
+    "file:src/assets/models/field_equipment/folio.glb",
+    "const SOLIDS:={\"handset\":preload(\"res://assets/models/field_equipment/handset.glb\"),\"photo\":preload(\"res://assets/models/field_equipment/photo.glb\"),\"torch\":preload(\"res://assets/m",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/workshop.gd",
+    "src/scripts/cases/workshop.gd",
+    "L21",
+    "defines",
+    "gd:src/scripts/cases/workshop.gd::attach",
+    "static func attach(parent:Node3D,key:String,at:=Vector3.ZERO,yaw:=0.) -> Node3D:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/workshop.gd",
+    "src/scripts/cases/workshop.gd",
+    "L8",
+    "defines",
+    "gd:src/scripts/cases/workshop.gd::material",
+    "static func material() -> StandardMaterial3D:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/workshop.gd",
+    "src/scripts/cases/workshop.gd",
+    "L32",
+    "defines",
+    "gd:src/scripts/cases/workshop.gd::route_cards",
+    "static func route_cards(n:Node3D)->void:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/recovery_scene.gd",
+    "src/scripts/cases/recovery_scene.gd",
+    "L7",
+    "references_resource",
+    "file:src/assets/unit16/scales.png",
+    "const Scale = preload(\"res://assets/unit16/scales.png\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/recovery_scene.gd",
+    "src/scripts/cases/recovery_scene.gd",
+    "L6",
+    "references_resource",
+    "file:src/assets/unit16/tent.glb",
+    "const Tent = preload(\"res://assets/unit16/tent.glb\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/recovery_scene.gd",
+    "src/scripts/cases/recovery_scene.gd",
+    "L4",
+    "references_resource",
+    "file:src/scripts/cases/case_evidence.gd",
+    "const Evidence = preload(\"res://scripts/cases/case_evidence.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/case_file.gd",
+    "src/scripts/cases/case_file.gd",
+    "L8",
+    "references_resource",
+    "file:src/scripts/cases/case_generator.gd",
+    "const G := preload(\"res://scripts/cases/case_generator.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_file.gd",
+    "src/scripts/cases/case_file.gd",
+    "L93",
+    "references_resource",
+    "file:src/scripts/cases/evidence_text.gd",
+    "const EvidenceText := preload(\"res://scripts/cases/evidence_text.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_file.gd",
+    "src/scripts/cases/case_file.gd",
+    "L9",
+    "references_resource",
+    "file:src/scripts/cases/nc_generator.gd",
+    "const NG := preload(\"res://scripts/cases/nc_generator.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_evidence.gd",
+    "src/scripts/cases/case_level.gd",
+    "L15",
+    "references_resource",
+    "file:src/scripts/cases/case_evidence.gd",
+    "const Evidence := preload(\"res://scripts/cases/case_evidence.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_evidence.gd",
+    "src/scripts/cases/recovery_scene.gd",
+    "L4",
+    "references_resource",
+    "file:src/scripts/cases/case_evidence.gd",
+    "const Evidence = preload(\"res://scripts/cases/case_evidence.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_evidence.gd",
+    "wiki/vyvoj/stav-0-15-3.md",
+    "L24",
+    "documents",
+    "file:src/scripts/cases/case_evidence.gd",
+    "-",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/address_finishes.gd",
+    "src/scripts/cases/address_hall.gd",
+    "L3",
+    "references_resource",
+    "file:src/scripts/cases/address_finishes.gd",
+    "const Finish = preload(\"res://scripts/cases/address_finishes.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/address_finishes.gd",
+    "src/scripts/cases/address_wing.gd",
+    "L2",
+    "references_resource",
+    "file:src/scripts/cases/address_finishes.gd",
+    "const Finish = preload(\"res://scripts/cases/address_finishes.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/address_finishes.gd",
+    "src/scripts/cases/office_interior.gd",
+    "L3",
+    "references_resource",
+    "file:src/scripts/cases/address_finishes.gd",
+    "const Finishes=preload(\"res://scripts/cases/address_finishes.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/stain_16.gd",
+    "src/scripts/cases/stain_16.gd",
+    "L2",
+    "references_resource",
+    "file:src/assets/unit16/residue.gdshader",
+    "const Film=preload(\"res://assets/unit16/residue.gdshader\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/case_intro.gd",
+    "src/scripts/cases/case_intro.gd",
+    "L8",
+    "references_resource",
+    "file:src/scripts/cases/case_brief.gd",
+    "const Brief := preload(\"res://scripts/cases/case_brief.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_intro.gd",
+    "src/scripts/cases/case_intro.gd",
+    "L9",
+    "references_resource",
+    "file:src/scripts/cases/case_paper_ui.gd",
+    "const P := preload(\"res://scripts/cases/case_paper_ui.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_intro.gd",
+    "src/scripts/cases/case_intro.gd",
+    "L10",
+    "references_resource",
+    "file:src/scripts/cases/nc_generator.gd",
+    "const NG := preload(\"res://scripts/cases/nc_generator.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_session.gd",
+    "src/scripts/cases/case_session.gd",
+    "L6",
+    "references_class",
+    "file:src/scripts/autoload/data_dir.gd",
+    "static var archive_path := DataDir.p(\"case_archive.json\")      # testy mohou přesměrovat (simulace chyby zápisu)",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_session.gd",
+    "src/scripts/cases/case_session.gd",
+    "L7",
+    "references_resource",
+    "file:src/scripts/cases/case_file.gd",
+    "const CaseFileScript := preload(\"res://scripts/cases/case_file.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/scene_manifest.gd",
+    "src/scripts/cases/case_file.gd",
+    "L60",
+    "references_resource",
+    "file:src/scripts/cases/scene_manifest.gd",
+    "const Survey = preload(\"res://scripts/cases/scene_manifest.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/scene_manifest.gd",
+    "src/scripts/cases/recovery_scene.gd",
+    "L5",
+    "references_resource",
+    "file:src/scripts/cases/scene_manifest.gd",
+    "const Sheet = preload(\"res://scripts/cases/scene_manifest.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/scene_manifest.gd",
+    "src/scripts/cases/unit_wall.gd",
+    "L3",
+    "references_resource",
+    "file:src/scripts/cases/scene_manifest.gd",
+    "const Sheet=preload(\"res://scripts/cases/scene_manifest.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/solid_batch_palette.gd",
+    "src/scripts/level/solid_batch_palette.gd",
+    "L4",
+    "references_resource",
+    "file:src/assets/shaders/flat_surface_palette.gdshader",
+    "const PALETTE_SHADER := preload(\"res://assets/shaders/flat_surface_palette.gdshader\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/nc_data.gd",
+    "src/scripts/cases/case_brief.gd",
+    "L4",
+    "references_resource",
+    "file:src/scripts/cases/nc_data.gd",
+    "const Data := preload(\"res://scripts/cases/nc_data.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/nc_data.gd",
+    "src/scripts/cases/case_menu.gd",
+    "L12",
+    "references_resource",
+    "file:src/scripts/cases/nc_data.gd",
+    "const ND := preload(\"res://scripts/cases/nc_data.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/nc_data.gd",
+    "src/scripts/cases/case_terms.gd",
+    "L4",
+    "references_resource",
+    "file:src/scripts/cases/nc_data.gd",
+    "const Data := preload(\"res://scripts/cases/nc_data.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/premise_detail.gd",
+    "src/scripts/cases/premise_detail.gd",
+    "L4",
+    "references_resource",
+    "file:src/scripts/cases/address_finishes.gd",
+    "const Finish=preload(\"res://scripts/cases/address_finishes.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/premise_detail.gd",
+    "src/scripts/cases/premise_detail.gd",
+    "L9",
+    "references_class",
+    "file:src/scripts/level/mats.gd",
+    "var accent:=Mats.solid(Color(\"#bd985d\"),.44,.51)",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/autoload/data_dir.gd",
+    "src/scripts/cases/career.gd",
+    "L13",
+    "references_class",
+    "file:src/scripts/autoload/data_dir.gd",
+    "static var path := DataDir.p(\"profile.json\")   # oddělený profil (--profil=, --data-dir=) nebo testy",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/autoload/data_dir.gd",
+    "src/scripts/cases/case_session.gd",
+    "L6",
+    "references_class",
+    "file:src/scripts/autoload/data_dir.gd",
+    "static var archive_path := DataDir.p(\"case_archive.json\")      # testy mohou přesměrovat (simulace chyby zápisu)",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/autoload/game_state.gd",
+    "src/scripts/autoload/game_state.gd",
+    "L596",
+    "references_resource",
+    "file:src/scenes/case_game.tscn",
+    "const CASE_SCENE:=\"res://scenes/case_game.tscn\"",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/autoload/game_state.gd",
+    "src/scripts/autoload/game_state.gd",
+    "L13",
+    "references_resource",
+    "file:src/scripts/events/occluded_audio.gd",
+    "const OCCLUDED_AUDIO := preload(\"res://scripts/events/occluded_audio.gd\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/room_shadow_batch.gd",
+    "src/scripts/level/room_shadow_batch.gd",
+    "L4",
+    "defines",
+    "gd:src/scripts/level/room_shadow_batch.gd::accepts",
+    "static func accepts(instance: MeshInstance3D, material: StandardMaterial3D) -> bool:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/room_shadow_batch.gd",
+    "src/scripts/level/room_shadow_batch.gd",
+    "L12",
+    "defines",
+    "gd:src/scripts/level/room_shadow_batch.gd::build",
+    "static func build(parent: Node3D, room: Array, layers: int) -> int:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/case_exit.gd",
+    "src/scripts/cases/case_exit.gd",
+    "L7",
+    "defines",
+    "gd:src/scripts/cases/case_exit.gd::get_prompt",
+    "func get_prompt() -> String:",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_exit.gd",
+    "src/scripts/cases/case_exit.gd",
+    "L11",
+    "defines",
+    "gd:src/scripts/cases/case_exit.gd::interact",
+    "func interact(_player: Node) -> void:",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/unit_wall.gd",
+    "src/scripts/cases/unit_wall.gd",
+    "L9",
+    "references_resource",
+    "file:src/assets/fonts/CrimsonText-Italic.ttf",
+    "const Note=preload(\"res://assets/fonts/CrimsonText-Italic.ttf\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/unit_wall.gd",
+    "src/scripts/cases/unit_wall.gd",
+    "L8",
+    "references_resource",
+    "file:src/assets/fonts/texgyrecursor-bold.otf",
+    "const Mono=preload(\"res://assets/fonts/texgyrecursor-bold.otf\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/unit_wall.gd",
+    "src/scripts/cases/unit_wall.gd",
+    "L59",
+    "references_resource",
+    "file:src/assets/unit16/directory.png",
+    "const Faces=preload(\"res://assets/unit16/directory.png\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/case_menu.gd",
+    "src/scripts/cases/case_menu.gd",
+    "L1019",
+    "references_resource",
+    "file:src/assets/fonts/CrimsonText-Italic.ttf",
+    "var font: Font = load(\"res://assets/fonts/CrimsonText-Italic.ttf\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_menu.gd",
+    "src/scripts/cases/case_menu.gd",
+    "L13",
+    "references_resource",
+    "file:src/scripts/cases/case_file.gd",
+    "const CaseFileScript := preload(\"res://scripts/cases/case_file.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_menu.gd",
+    "src/scripts/cases/case_menu.gd",
+    "L8",
+    "references_resource",
+    "file:src/scripts/cases/case_generator.gd",
+    "const G := preload(\"res://scripts/cases/case_generator.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/field_kit.gd",
+    "src/scripts/cases/field_kit.gd",
+    "L4",
+    "references_resource",
+    "file:src/assets/fonts/Anton-Regular.ttf",
+    "const FACE := preload(\"res://assets/fonts/Anton-Regular.ttf\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_kit.gd",
+    "src/scripts/cases/field_kit.gd",
+    "L5",
+    "references_resource",
+    "file:src/assets/fonts/LiberationMono-Regular.ttf",
+    "const MONO := preload(\"res://assets/fonts/LiberationMono-Regular.ttf\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/field_kit.gd",
+    "src/scripts/cases/field_kit.gd",
+    "L6",
+    "references_resource",
+    "file:src/assets/fonts/LiberationSans-Bold.ttf",
+    "const SANS := preload(\"res://assets/fonts/LiberationSans-Bold.ttf\")",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/nc_gen_v4.gd",
+    "src/scripts/cases/nc_gen_v4.gd",
+    "L4",
+    "references_resource",
+    "file:src/scripts/cases/nc_gen_v3.gd",
+    "const V3 := preload(\"res://scripts/cases/nc_gen_v3.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/nc_gen_v4.gd",
+    "src/scripts/cases/nc_gen_v4.gd",
+    "L5",
+    "references_resource",
+    "file:src/scripts/cases/nc_generator.gd",
+    "const NG := preload(\"res://scripts/cases/nc_generator.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/level/emergency_glow.gd",
+    "src/scripts/level/emergency_glow.gd",
+    "L46",
+    "defines",
+    "gd:src/scripts/level/emergency_glow.gd::_process",
+    "func _process(delta: float) -> void:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/emergency_glow.gd",
+    "src/scripts/level/emergency_glow.gd",
+    "L31",
+    "defines",
+    "gd:src/scripts/level/emergency_glow.gd::_ready",
+    "func _ready() -> void:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/level/emergency_glow.gd",
+    "src/scripts/level/emergency_glow.gd",
+    "L22",
+    "defines",
+    "gd:src/scripts/level/emergency_glow.gd::attach",
+    "static func attach(parent: Node3D, pos: Vector3, dying_: bool, lens: StandardMaterial3D) -> EmergencyGlow:",
+    "preserve prop / lighting / visibility and doorway",
+    "rooms, doors, route A/B, Blender"
+  ],
+  [
+    "src/scripts/cases/case_player.gd",
+    "src/scripts/cases/case_player.gd",
+    "L9",
+    "references_resource",
+    "file:src/scripts/cases/case_paper_ui.gd",
+    "const P := preload(\"res://scripts/cases/case_paper_ui.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ],
+  [
+    "src/scripts/cases/case_player.gd",
+    "src/scripts/cases/case_player.gd",
+    "L10",
+    "references_resource",
+    "file:src/scripts/cases/nc_generator.gd",
+    "const NG := preload(\"res://scripts/cases/nc_generator.gd\")",
+    "trace → journal / report, keep IDs and saves",
+    "regression matrix + blind field"
+  ]
+]

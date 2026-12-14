@@ -316,6 +316,22 @@ func run():
 		if a=="--night":mode="night"
 		if a.begins_with("--negative="):negative=a.trim_prefix("--negative=")
 	if not isolated or code=="":problem("profile or code");return
+	# Isolate concurrent mesh setup in the non-rendering backend. Opt-in only.
+	# Hold the same kit resources for this coroutine. Do not change the game cache.
+	var serial_kit:Array[Resource]=[]
+	if "--serial-kit" in OS.get_cmdline_user_args():
+		if DisplayServer.get_name()!="headless":
+			problem("Serial kit is for the dummy renderer only")
+			return
+		var workshop=load("res://scripts/cases/workshop.gd")
+		for item in ["ls3","ap2","torch","camera","folio","key","handset","cassette","photo"]:
+			serial_kit.append(load("res://assets/models/field_equipment/"+item+".glb"))
+		for item in workshop.FITTINGS:
+			serial_kit.append(load(workshop.DIRECTORY+str(item)+".glb"))
+		if serial_kit.has(null):
+			problem("Unresolved field resources")
+			return
+		print("SERIAL KIT ",serial_kit.size())
 	gs=get_tree().root.get_node("GameState")
 	resuming="--resume" in OS.get_cmdline_user_args()
 	var session=load("res://scripts/cases/case_session.gd")

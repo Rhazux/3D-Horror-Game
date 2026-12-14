@@ -1,5 +1,11 @@
 # Odložené spisy · Field recordings
 
+## 0.18-dev Ledger 04
+
+This build changes the spatial response of existing recordings. No additional sampled library was introduced for this mix. The source group is recorded in [the asset register](../docs/atlas-0.18/data/provenance.csv). [Room 104](../docs/atlas-0.18/room104.flac) is a rendered game capture for review, not a new source sample. The original source list follows.
+
+<!-- history -->
+
 The 46 object, movement and voice clips and ten weather and fixture recordings in this update use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) material. Each row links to the creator's page and the exact input, including HQ previews for Freesound. The SHA-256 is for that input. Keep the local filenames literally as written. The game has no dependency on the network.
 
 | Author and sound | Input | SHA-256 |

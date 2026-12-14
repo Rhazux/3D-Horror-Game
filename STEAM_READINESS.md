@@ -1,3 +1,15 @@
+# Odložené spisy · Shelved Files · 0.18-dev Ledger 04
+
+**Development build. Hold publication.** [Windows x64](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/880505adc43cc78646717b8316d7ee9658529d70) · [Current checks](docs/atlas-0.18/README.md) · [Rights inventory](docs/atlas-0.18/puvod.md) · [Machine trials](docs/atlas-0.18/hardware/README.md).
+
+- One tested Windows machine. No minimum hardware specification. Verify an older GPU, integrated graphics and a faster desktop, display changes, physical legibility, headphones and speakers.
+- All 13 historical CHECK rows retain provenance questions. Two old images are excluded by this preset. Source history alone does not grant redistribution rights. Review directory.png and all player-facing content produced using generative tools against the [Steamworks Content Survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey?l=english).
+- Independent first sessions, accessibility review and legal clearance remain outstanding. No submission to Steam.
+
+<!-- history -->
+
+## Previous review
+
 # Odložené spisy / Shelved Files · 0.17-dev
 
 ## Windows playtest · 0.17-dev I

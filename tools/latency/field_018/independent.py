@@ -1,5 +1,5 @@
 """Independent finite set solver. Input contains no answer, seed, order key or suspect roles."""
-import json, sys, collections
+import json, sys, collections, hashlib
 from pathlib import Path
 
 def when(t):
@@ -102,7 +102,12 @@ if __name__=="__main__":
                 row=next(expected)
                 assert (ans[0],ans[1],ans[3])==(row["who"],row["object"],row["actual_time"])
                 if not row['split']:assert ans[2]==row["room"].split("/")[-1]
-                if "crime_room" in row:assert ans[2]==row["crime_room"]
+                # Verify the moved scene too. The solution signature commits to
+                # crime room separately from find room. The solver never sees it.
+                fields = [row["premise"], ans[0], row["victim"], row["room"], ans[2],
+                          ans[1], row["proof"], row["time"], row["scene"]]
+                b = json.dumps(fields, ensure_ascii=False, separators=(",", ":")).encode()
+                assert hashlib.sha256(b).hexdigest()[:24] == row["key"]
             except Exception:
                 print("Failed at record",count)
                 raise

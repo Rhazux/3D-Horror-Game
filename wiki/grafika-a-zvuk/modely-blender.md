@@ -7,6 +7,16 @@ aliases: [hospital_props, Modely]
 
 # 3D modely z Blenderu
 
+## 0.18-dev Ledger 04 · 14. 12. 2026
+
+[Soupis 189 položek](../../docs/atlas-0.18/data/models.csv) · [Díly, materiály a skutečná pozorování](../../docs/atlas-0.18/data/models.json) · [Vizuální hodnocení](../../docs/atlas-0.18/vytvarno.md)
+
+V assets-raw/blender jsou zdroje pro lůžka, kufr a přístroje, v unit16 pracovní sada. Blender 5.3 počítá kontakt na síti. Při změně materiálu hlídej COLOR_0 před sloučením a přenos do UV na výsledné síti. Pro spojené prvky ověř znovu vzorkování v Godotu. Hromadný výpočet nemusí u každého objektu provést pozorovatelnou změnu.
+
+### Starší záznamy
+
+<!-- history -->
+
 ## 0.14.1-dev · doplnění vytvářené v Godotu
 
 Nové sestavy vznikají z [procedurálního zdroje](../../src/scripts/cases/period_stations.gd). Pro čtyři výchozí spisy je doloženo 87 umístění v 18 kategoriích. Opakované kusy stejného vybavení se v tomto počtu počítají zvlášť. Starší skripty v assets-raw/blender zůstaly zachované.

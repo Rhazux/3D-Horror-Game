@@ -7,6 +7,16 @@ aliases: [Audio]
 
 # Zvuky a hudba
 
+## 0.18-dev Ledger 04 · 14. 12. 2026
+
+[Skutečný průchod u pokoje 104](../../docs/atlas-0.18/room104.flac) · [Zvukové podklady](../../tools/SOUND-SOURCES.md) · [Záznam a poslech](../../docs/atlas-0.18/zvuk.md)
+
+DreadAtmosphere nyní přechází mezi nastaveními dozvuku podle prostoru. Kontroluj také vyprázdnění přehrávačů po přechodu na služebnu. Klidná mezera nebo titulky samy nedokládají slyšitelnost.
+
+### Starší záznamy
+
+<!-- history -->
+
 ## 0.14.3.2-dev · zvuky prostředí ve Windows
 
 [Před a po v prohlížeči](../../docs/atlas-0.14.3/zvuk/POSLECH.html) · [První pád v nemocnici](../../docs/atlas-0.14.3/zvuk/nemocnice-po.wav) · [Tabulka](../../docs/atlas-0.14.3/zvuk/mereni.csv) · [Licence a příprava](../../tools/SOUND-SOURCES.md)

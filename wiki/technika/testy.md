@@ -7,6 +7,16 @@ aliases: [QA]
 
 # Testy a kontroly
 
+## 0.18-dev Ledger 04 · 14. 12. 2026
+
+[Výsledky, vstupy a meze](../../docs/atlas-0.18/README.md) · [Stabilita](../../docs/atlas-0.18/stabilita.md) · [[../vyvoj/stav-0-18|Revize]]
+
+Testy mají vlastní profil. Ovladače jsou v tools/latency/field_018 mimo export. Pro ověření staženého balíčku v kořeni spusť `python tools/verify_distribution.py C:/cesta/hra.zip --self-test`. Záporné kontroly mění kopii dat v paměti. Dřívější chybu inference v testu prop_test.gd řeší explicitní typ PhysicsDirectSpaceState3D. Před uvolněním testovací mapy se zastaví přehrávače a po doběhu mixéru se volá GameState.quit_game().
+
+### Starší záznamy
+
+<!-- history -->
+
 Testy jsou v `src/tests/` a běží bez okna (`godot --headless`). Snímkové testy běží přes `xvfb-run` se softwarovým Vulkanem (lavapipe).
 
 | Test | Spuštění | Co ověřuje |

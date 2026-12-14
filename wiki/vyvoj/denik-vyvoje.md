@@ -7,6 +7,22 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 0.18-dev Ledger 04 · 14. 12. 2026
+
+[[stav-0-18|Předání, galerie a výsledky]] · [Přehled požadavků a kontrol](../../docs/atlas-0.18/prehled.md). Výchozí main zaostávala o 14 změn. Po kontrole historie jsme ji posunuli na d846561, který drží stejný strom src jako vydaná I. Při prvním samostatném pokusu v kině měl testovací agent správné dvě odpovědi, ale doložil jen jednu. Při hledání také zápolil se sousedními stopami.
+
+Ledger 01 (b7a0950) zavedl výběr Q a přílohy podle tvrzení, chráněný odchod a nový postup ukládání. Ledger 02 (537c249) přidal spisy V5, kontrolu dosažitelných stanovišť, tři režimy čtení, povrchy, zařízení a prostorový dozvuk. První kontrola ještě nechávala sedm vedlejších podkladů bez sebrání. V opakování opraveného umístění i ovladače byly k dosažení. V nové sadě se prošlo 55 spisů a 150 hodnocených odpovědí.
+
+Ledger 03 (41385b0) doplnil [tabule a skříňku](../../docs/atlas-0.18/sluzebna.md). Původní reprodukce na výjezdu nahradily snímky z aktuálních míst bez ruky a HUD. Zkušební případ N215 byl znovu natočen včetně zvuku a archivu. Bezobrazový ovladač umí pomocí --serial-kit oddělit test výběru a ukládání od souběžného načítání modelů. Tento přepínač se týká pouze testu resume.gd.
+
+Ledger 04 (50f4973) odstraňuje druhou korekci zápěstí při kontaktu. V [kontrole odběrů](../../docs/atlas-0.18/odbery.md) jsou průběhy souřadnic ze dvou verzí. Po úpravě se měřila také asistovaná výměna nástrojů a režim se sníženým pohybem.
+
+[Nezávislost pozorování](../../docs/atlas-0.18/playtest.md) · [Vývoj obrazu](../../docs/atlas-0.18/vytvarno.md) · [Meze ověření](../../docs/atlas-0.18/meze.md).
+
+### Starší záznamy
+
+<!-- history -->
+
 ## 13.–14. 12. 2026 · Spisy V4 a první samostatná vyšetřování
 
 [[stav-0-17|0.17-dev]] pokračuje z uložené 0.16.2. Po opravě polohy úvodních textů a kontrole barevných záložek jsem oddělil výběr nových spisů od přehrávání historických kódů. Kontrola 10 000 kombinací ukázala dva opakované podpisy, proto se při novém výjezdu zohledňuje i nedávná historie. Do Blenderu přibyla sada nábytku a pracovišť. Kontrola dveří v kroku 1° odhalila další kontakty u těsnění. Po úpravě pohybu čepu a výšky pásky prošla i rozšířená zkouška.

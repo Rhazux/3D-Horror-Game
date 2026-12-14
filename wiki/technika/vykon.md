@@ -7,6 +7,25 @@ aliases: [Optimalizace, Performance, FPS]
 
 # Výkon a optimalizace
 
+## 0.18-dev Ledger 04 · 14. 12. 2026
+
+[Párová měření a čas jednotlivých snímků](../../docs/atlas-0.18/vykon04.md) · [Odezva ovládání](../../docs/atlas-0.18/odezva04.md) · [Sada pro jiný hardware](../../docs/atlas-0.18/hardware/README.md)
+
+Nativní 1080p High, Windows, jedna RTX 4060 Laptop. Samostatnou řadu starší I porovnávej s exportem 04 v téže relaci. Rozlišení, zdroj, verzi a renderer ověřuj dřív než rozdíly FPS. Nejsou ověřeny jiné stroje.
+
+| Trasa | FPS | 1% low | P99 ms | ≤8,33 ms (%) | max ms |
+| --- | --- | --- | --- | --- | --- |
+| Nemocnice | 138.67 | 90.36 | 10.31 | 81.25 | 17.361 |
+| Kino | 149.2 | 101.69 | 9.08 | 98.05 | 14.859 |
+| Třídírna | 154.28 | 104.03 | 8.97 | 98.06 | 14.589 |
+| Kaple | 140.24 | 96.61 | 9.47 | 94.85 | 15.981 |
+| Služebna | 310.21 | 239.43 | 4.04 | 100.0 | 9.073 |
+
+
+### Starší záznamy
+
+<!-- history -->
+
 ## 0.16.2-dev · Úseky nálezu a průchody
 
 [Úplná tabulka](../../docs/atlas-0.16.2/vykon.md) · [Data](../../docs/atlas-0.16.2/data/metrics.json) · [[vyvoj/stav-0-16-2|Stav verze]]

@@ -7,6 +7,18 @@ aliases: [Build, Export]
 
 # Export a synchronizace s PC
 
+## 0.18-dev Ledger 04 · 14. 12. 2026
+
+[Soubory pro Windows](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/880505adc43cc78646717b8316d7ee9658529d70) · [Manifest](../../CURRENT.json) · [Upravená šablona](../../tools/engine/README.md)
+
+Godot 4.7.2 stable, Forward+ v editoru, verze exportních metadat 0.18.0.4. Herní zdroj `50f49733d9414fccfa9394ecde5492bdb4bf21ac`. Upravovaný projekt používá `src/project.godot`, F5 spouští `res://scenes/records_office.tscn`. Vývojový náhled na samostatném profilu lze spustit přímo pomocí `godot --path src res://tests/field_review_018.tscn -- --profil=review-018`. Běžnému F5 nepřidávej testovací parametry. Statický kořen v editoru je prázdný, prostředí vzniká při spuštění.
+
+Čistou kopii zdroje načti přes `godot --headless --path src --import`. Windows PCK exportuj přes `godot --headless --path src --export-pack "Windows Desktop" C:/nova-slozka/Odlozene-spisy.pck` do existující nové složky. Přidej ověřený EXE s SHA-256 `9eb2abc4d3be676eb30a11cb6a0bb0ecce1ca013fe3cc94a687f83f151243f53`, licence, patche a pokyny podle manifestu. Vlastní renderer je pouze v hráčském EXE. Neměň `Odlozene-spisy` jako adresář uživatele. U nového exportu vytvoř nový identifikátor sestavení. Po odeslání stáhni ZIP z uvedeného odkazu a ověř všechny soubory, spuštění a pokračování mimo pracovní kopii.
+
+### Starší záznamy
+
+<!-- history -->
+
 ## Export pro Windows
 
 ```

@@ -1,5 +1,15 @@
 # Projekt Odložené spisy v Graphify
 
+## 0.18-dev Ledger 04 · 14. 12. 2026
+
+Před úpravou vedla cesta grafem od `src/project.godot` přes `records_office.tscn` a `records_office.gd` k fyzické tabuli. V [kontrolních vazbách](../../docs/atlas-0.18/data/graph-links.json) jsou výchozí řádky, vztahy a navazující kontroly. Jde o výpis před změnou, čísla řádků se mohla posunout.
+
+Pro pokračování spusť v kořeni nejprve `graphify explain "src/scripts/cases/nc_gen_v5.gd" --graph graphify-out/graph.json` a `graphify path "src/project.godot" "src/scripts/cases/field_dispatch_board.gd" --graph graphify-out/graph.json`. Vlastníka uložených vazeb hledej v case_file.gd. Doplňující důkazy řeší property_argument.gd. Porovnej výsledek s aktuálními řádky a [regresní maticí](../../docs/atlas-0.18/data/cases04.csv). Po změně všech vstupů připrav konkrétní soubory v indexu, spusť `python tools/graphify/refresh.py` a přidej aktualizovaný JSON do stejného předání.
+
+### Starší záznamy
+
+<!-- history -->
+
 ## Kam se podívat pro 0.17
 
 Začni u [[../vyvoj/stav-0-17|spisů V4]]. V grafu vyhledej `nc_gen_v4.gd` pro losování a historii, `case_game.gd` pro průchod, `workshop.gd` pro vybavení a `docs/atlas-0.17/README.md` pro měření a vizuální kontrolu. Graf se obnovuje po přípravě souborů v indexu Git. Neobsahuje osobní hráčské profily.

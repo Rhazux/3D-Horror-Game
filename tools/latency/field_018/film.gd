@@ -144,6 +144,15 @@ func face(v:Vector3):
 	await linger(.33)
 
 
+func release_stick():
+	for action in ["move_left","move_right","move_forward","move_back"]:Input.action_release(action)
+
+func stick(v:Vector3):
+	var local=actor.global_basis.inverse()*v.normalized()
+	release_stick()
+	if absf(local.x)>.002:Input.action_press("move_right" if local.x>0 else "move_left",absf(local.x))
+	if absf(local.z)>.002:Input.action_press("move_back" if local.z>0 else "move_forward",absf(local.z))
+
 func walk_to(dest:Vector2i)->bool:
 	if game.desk.visible or game._player_ui.visible:
 		print("CLOSE PREVIOUS PANEL ",game.desk._tab)
@@ -185,21 +194,24 @@ func walk_to(dest:Vector2i)->bool:
 			print("ACTOR AT ",actor.global_position," room ",game.level.room_name_at(actor.global_position))
 		return false
 	var old:Vector3=actor.global_position
-	for c in path:
+	for position in path.size():
+		var c:=path[position]
 		var step:=point(c)
 		for tick in 32:
 			var diff:Vector3=step-actor.global_position
 			diff.y=0
-			if diff.length()<.080 or (c==start and diff.length()<.158):break
-			var dest_yaw:=atan2(-diff.x,-diff.z)
-			if absf(wrapf(actor.rotation.y-dest_yaw,-PI,PI))>1.17:
-				Input.action_release("move_forward")
-				await face(actor.head.global_position+diff)
-			turn(dest_yaw,-.08)
+			var last:=position==path.size()-1
+			if diff.length()<(.088 if last else .164):break
+			var gaze=point(path[mini(position+4,path.size()-1)])-actor.global_position
+			var heading:float=actor.rotation.y
+			if Vector2(gaze.x,gaze.z).length()>.35:
+				var yaw:float=atan2(-gaze.x,-gaze.z)
+				heading+=clampf(wrapf(yaw-heading,-PI,PI)*.084,-.033,.033)
+			turn(heading,lerpf(actor.head.rotation.x,-.094,.12))
 			var node=trace(actor.head.global_position,actor.head.global_position+diff.normalized()*.96)
 			while node and node!=game.level and not node.has_method("handle_pos"):node=node.get_parent()
 			if node and node.has_method("handle_pos") and not node.is_open:
-				Input.action_release("move_forward")
+				release_stick()
 				await face(node.handle_pos())
 				if actor._focus!=node:
 					last_reason="door focus "+str(node.name)+" saw "+str(actor._focus)
@@ -210,7 +222,7 @@ func walk_to(dest:Vector2i)->bool:
 				grid.set_point_solid(c,false)
 				build_grid()
 				return await walk_to(dest)
-			Input.action_press("move_forward")
+			stick(diff)
 			await get_tree().physics_frame
 			walked+=actor.global_position.distance_to(old)
 			old=actor.global_position
@@ -222,9 +234,9 @@ func walk_to(dest:Vector2i)->bool:
 					print("BLOCK ",last_reason)
 					used[str(c)]=true
 				if c!=cell(actor.position):grid.set_point_solid(c,true)
-				Input.action_release("move_forward")
+				release_stick()
 				return false
-	Input.action_release("move_forward")
+	release_stick()
 	await frames(4)
 	return true
 

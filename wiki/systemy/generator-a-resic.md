@@ -7,6 +7,16 @@ aliases: [Generátor, Řešič, case_generator]
 
 # Generátor a řešič případů
 
+## 0.18-dev Ledger 04 · 14. 12. 2026
+
+[[../vyvoj/stav-0-18|Předání Ledger 04]] · [Pravidla, důkazy a omezení](../../docs/atlas-0.18/generator.md)
+
+N??5 odděluje nový výjezd od reprodukce starších kódů. Čti nc_gen_v5.gd spolu s property_argument.gd. Historie penalizuje opakování jednotlivých vlastností. Kód už vybraného případu je nezávislý na dalším losování. Stav V4 slouží jako počáteční kopie, nové záznamy jsou v case_history_v5.json. Dvojice listin se stejnou informací mohou vycházet z jednoho společného zdroje.
+
+### Starší záznamy
+
+<!-- history -->
+
 ## 0.16-dev · Vrstva nálezů
 
 `scene_manifest.gd` vytváří pro spisy V3 rejstřík značek podle veřejného místa nálezu a ID původního záznamu. Kód souboru a samostatné pojmenované kanály SHA-256 určují vzhled pásky, úhel rozmístění a volbu syntetické stopy. Rejstřík vzniká znovu i při načtení. Původní výběr osob a výsledky starších verzí zůstávají v generátoru.

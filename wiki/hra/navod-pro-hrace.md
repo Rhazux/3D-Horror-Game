@@ -7,6 +7,21 @@ aliases: [Návod, Jak hrát]
 
 # První výjezd bez vyzrazení řešení
 
+## 0.18-dev Ledger 04 · 14. 12. 2026
+
+[Windows x64](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/880505adc43cc78646717b8316d7ee9658529d70) · [Krátké video bez řešení](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/4ecadf0530bb731fff60c17a4b8aeb262cc86621/adresy04.mp4) · [[../vyvoj/stav-0-18|Změny a ověření]]
+
+1. Ve služebně se podívej na dvě tabule pomocí **Space**. Vyber adresu, pro první hru **Beginner** a potvrď **Depart**. Pokud chceš nejdřív zkoušet nástroje, stiskni ve služebně **J**.
+2. V úvodním spisu si zapamatuj, kde se něco našlo a na co se tě spis ptá. **M** ukáže plán. Hledej i mimo pásku. Zaměř přímo předmět, počkej na popis akce a stiskni **E**. Výzva **Move closer** znamená, že je předmět mimo dosah. Když ukazatel zachytí dvě blízké věci, pomůže **Q**.
+3. **F** ovládá svítilnu, **Tab** zobrazí výbavu. **1** svítilna, **2** tampon, **3** štětec, **4** fotoaparát, **5** pinzeta, **6** páska na vlákna. Pro samotnou fotografii použij levé tlačítko. Přemapované ovládání zkontroluj v Settings.
+4. V terénu otevři **J → Evidence**. Přečti i rub. Zapiš si, co jeden pramen skutečně dokládá a co musíš zjistit jinde. Zkus dvě různá vysvětlení. Shoda otisku může dokládat dotyk, sama neurčuje dobu dotyku. **Laboratory** slouží vzorkům a otiskům, další porovnání hledej ve **Field Guide**. Pomocí **Backspace** se vrátíš k deníku. Přístroj schová **J**, přehrávač **X**.
+5. Ve **Final Report** vyber odpovědi a pak postupně vyber vždy jedno tvrzení a jeho podklady. Projdi kontrolu úplnosti. Vrať se k fyzickému východu. **Save & return to office** uloží spis na později. **Submit final report** vyžaduje potvrzení a uzavírá případ. V archivu znovu otevři výsledek a porovnej správnost i doložení.
+6. Nastavení čtení má tři velikosti. U menšího notebooku vyzkoušej **Close reading**, pro jednotlivý dokument také **A+**. Při potížích s obrazem spusť z rozbalené složky `.\Odlozene-spisy.exe -- --safe-video`.
+
+### Starší záznamy
+
+<!-- history -->
+
 ## Večer na služebně · 0.17-dev
 
 1. **Space** tě postaví před tabule. Na korku zvol adresu a vedle nastav obtížnost a výbavu. Pro první hru zvol **Beginner**. Po příjezdu převezmi spis pomocí **E**.

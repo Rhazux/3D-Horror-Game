@@ -14,7 +14,35 @@ var code := ""
 var mode := "standard"
 var negative := ""
 
+## Optional visibility probe for matrix.gd. Signatures do not prove that the
+## camera saw an unoccluded surface. Use the paired captures for pixel review.
+var known_assets := {}
+var tracked_assets := {}
+var seen_assets := {}
+func note_entry(on:Node):
+	if not on is Node3D:return
+	var p:String=on.scene_file_path
+	if on is MeshInstance3D and on.mesh and on.mesh.resource_path.begins_with("res://assets/models/grip_"):p=on.mesh.resource_path
+	if not (p.ends_with(".glb") or p.ends_with(".res")):return
+	if not known_assets.has(p):
+		known_assets[p]=true
+		print("ADDED_ASSET ",p)
+	if not seen_assets.has(p):tracked_assets[on.get_instance_id()]=p
+
+func poll_assets():
+	for k in tracked_assets.keys():
+		var p:String=tracked_assets[k]
+		if seen_assets.has(p) or not is_instance_id_valid(k):tracked_assets.erase(k);continue
+		var m:=instance_from_id(k) as Node3D
+		if m and m.is_inside_tree() and m.is_visible_in_tree():
+			seen_assets[p]=true
+			tracked_assets.erase(k)
+			print("VISIBLE_TREE ",p)
+
 func _ready():
+	if "--assets" in OS.get_cmdline_user_args():
+		get_tree().node_added.connect(note_entry)
+		get_tree().process_frame.connect(poll_assets)
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	run.call_deferred()
 
@@ -150,7 +178,8 @@ func walk_to(dest:Vector2i)->bool:
 	var old:Vector3=actor.global_position
 	for c in path:
 		var step:=point(c)
-		for tick in 32:
+		var step_budget:=ceili(Engine.physics_ticks_per_second*32.0/60.0)
+		for tick in step_budget:
 			var diff:Vector3=step-actor.global_position
 			diff.y=0
 			if diff.length()<.080 or (c==start and diff.length()<.158):break
@@ -174,7 +203,7 @@ func walk_to(dest:Vector2i)->bool:
 			await get_tree().physics_frame
 			walked+=actor.global_position.distance_to(old)
 			old=actor.global_position
-			if tick==31:
+			if tick+1==step_budget:
 				var hit=actor.get_last_slide_collision()
 				var item=hit.get_collider() if hit else null
 				last_reason="stuck at %s toward %s hit %s control %s desk %s pause %s get_tree().paused %s exit %s player_ui %s" % [actor.position,step,item.get_path() if item else "-",actor.controls_enabled,game.desk.visible,game.pause.is_open,game.get_tree().paused,game._exit_dialog.visible,game._player_ui.visible]
@@ -339,7 +368,7 @@ func run():
 		field.insert_text_at_caret(code)
 		if not await button(room.page,tr("archive.button")):problem("archive lookup");return
 		if not await button(room.page,tr("select.enter")):problem("dispatch");return
-		print("OFFICE DISPATCH ",code)
+		print("OFFICE DISPATCH ",code," physics ",Engine.physics_ticks_per_second)
 	for i in 2000:
 		await get_tree().process_frame
 		game=get_tree().current_scene

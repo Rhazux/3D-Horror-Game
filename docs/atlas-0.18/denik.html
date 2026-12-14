@@ -1,0 +1,848 @@
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odložené spisy • Kontrolní deník 0.18</title>
+<style>
+*{box-sizing:border-box}body{background:#101a1d;color:#e5e3d7;margin:0 auto;width:min(93vw,1370px);font:17px/1.6 "Segoe UI",sans-serif}header{border-bottom:1px solid #536565;padding:2rem 0 1rem;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+small,b{font:600 .85rem/1.6 Consolas,monospace;color:#7ad6c2;letter-spacing:1.6px}
+nav{display:flex;flex-wrap:wrap;gap:9px;padding:24px 0}
+a{color:#f3cd8c;text-underline-offset:4px}nav a{border:1px solid #556a69;border-radius:4px;text-decoration:none;padding:6px 12px}
+a:hover,a:focus-visible{color:white;background:#2c4b50}
+h1,h2,h3{font:normal clamp(27px,4vw,47px)/1.15 Georgia,serif;color:#faf3e0;margin:12px 0 24px}h2{font-size:29px}h3{font-size:23px}
+p,li{max-width:84ch;overflow-wrap:anywhere}code{color:#98dfcf;font:15px/1.55 Consolas,monospace;overflow-wrap:anywhere}
+section{padding:42px 0;border-top:1px solid #475654}section:target>small{color:#f6cb80}
+.table{max-width:100%;overflow:auto;max-height:76vh;margin:24px 0 30px}
+table{width:100%;font-size:15px;font-variant-numeric:tabular-nums;border-collapse:separate;border-spacing:0}
+th,td{text-align:left;padding:9px 13px;vertical-align:top;border-bottom:1px solid #354446;min-width:5rem}
+th{background:#284041;color:#f8eaca;position:sticky;top:0;white-space:nowrap}tr:nth-child(even){background:#152528}
+#prehled td{min-width:10rem}#prehled td:nth-child(5),#prehled td:nth-child(6){min-width:16rem}
+td:first-child{color:#97decf}td{overflow-wrap:anywhere}
+@media print{body,th,td,a,small,b,code,h1,h2,h3,td:first-child{color:#141414;background:white}.table{overflow:visible;max-height:none}td,#prehled td{font-size:10px;min-width:0}section{break-before:page}}
+</style>
+<header id="uvod"><b>ODLOŽENÉ SPISY &nbsp; / &nbsp; LEDGER 04</b><a href="index.html">Zpět do galerie →</a></header><nav><a href="#README">Začátek</a><a href="#odbery">Odběry</a><a href="#sluzebna">Služebna</a><a href="#prehled">Požadavky</a><a href="#vykon04">Výkon 04</a><a href="#odezva04">Odezva 04</a><a href="#mistnosti">Místnosti</a><a href="#vytvarno">Hodnocení</a><a href="#pismo">Čtení</a><a href="#generator">Spisy V5</a><a href="#vykon">Výkon 02</a><a href="#odezva">Odezva 02</a><a href="#stabilita">Stabilita</a><a href="#zvuk">Poslech</a><a href="#puvod">Původ</a><a href="#playtest">První pokus</a><a href="#meze">Meze</a></nav><section id="README"><small>01 &nbsp; / &nbsp; ZAČÁTEK</small><h1>Odložené spisy · Shelved Files • 0.18-dev Ledger 04</h1>
+<p><a href="#vykon04">Výsledky posledního měření 04</a> · <a href="#odezva04">Odezva ovládání 04</a> · <a href="data/cases04.csv">Opakování 55 spisů v 04</a></p>
+<p>Dlouhá relace, zkoušky všech místností, sazba LS-3 a vlastnosti generátoru jsou doložené na 02. Při čtení srovnávacího měření výkonu 02 používej starší manifest windows02.json. Poslední Windows export, výběr adres a výdejnu ověř podle prvních odkazů.</p>
+<p><a href="https://codeload.github.com/Rhazux/3D-Horror-Game/zip/880505adc43cc78646717b8316d7ee9658529d70">Stáhnout hru pro Windows x64</a> · <a href="https://github.com/Rhazux/3D-Horror-Game/tree/50f49733d9414fccfa9394ecde5492bdb4bf21ac">Skutečný zdroj hry</a> · <a href="https://github.com/Rhazux/3D-Horror-Game/tree/d846561b882dc8730a43c2b682e99f6ba5428741/docs/atlas-0.17">Archiv 0.17</a></p>
+<h2>Co prošlo na 04</h2>
+<p>Po opravě zápěstí proběhlo na Windows 55 úplných technických průchodů od výjezdu po archiv. Celkem 21 919,2 m, 1 329 nasbíraných položek a 150 podložených odpovědí ze 150. Sada obsahuje původních 39 spisů a 16 nových. Ovladač chodí po mapě se znalostí geometrie. Odpovědi vycházejí ze získaných podkladů. Čtyři samostatné obnovy rozehraného spisu z jiného procesu navíc potvrdily stejné identifikátory a přiřazení podkladů na všech mapách. Tyto obnovy do délky trasy ani do počtu případů nepočítám.</p>
+<ul>
+<li>Při prvním běhu N135-AHTSS-A se objevil problém s identifikátorem sítě v RendererDummy. Do tabulky šlo první čisté opakování. Další dvě i zkouška s Vulkanem skončily 3/3 bez stejné chyby. Původní příčina zůstává otevřená.</li>
+<li><a href="data/spoilers/final04/">Výsledky, včetně řešení</a> · <a href="data/spoilers/final04/resume/">Druhé spuštění</a> · <a href="data/spoilers/final04/vulkan04/N135-AHTSS-A.txt.gz">Vulkan na stejné trase</a></li>
+<li><a href="data/checks/cleanimport04.txt.gz">Čistý import</a> · <a href="data/checks/export-k18.txt.gz">Export</a> · <a href="data/checks/F5d-editor.txt.gz">Editor a F5</a> · <a href="data/checks/F5d-godot.txt.gz">F5 ve hře</a> · <a href="data/checks/startup04.txt.gz">Zástupce v testovacím profilu</a></li>
+<li>F5 v editoru Godot 4.7.2 otevřelo služebnu s výdejnou napravo. V nabídce pod Esc bylo vidět „0.18-dev · Ledger 04“. Po ukončení přes Quit to Desktop nezůstala chyba v logu. Editor při otevření sám přeřadil řádek verze a zapnul mipmapy jedné textury. Obojí je oddělené od čistého exportu.</li>
+<li>Windows export spustil služebnu třikrát v pořadí <a href="data/checks/direct04_0.txt.gz">běžný</a>, <a href="data/checks/direct04_1.txt.gz">bezpečný</a>, <a href="data/checks/direct04_2.txt.gz">běžný</a>. <a href="data/checks/checksHQ04.txt.gz">Opakování ovládání tabulí a výdejny ve Full HD</a>. Předchozí exporty mají samostatné identifikátory v tabulce.</li>
+</ul>
+<h2>Začni tady</h2>
+<p><strong>Odběry v 04.</strong> <a href="odbery.mp4">Čtyři pohyby před změnou a po ní</a> · <a href="#odbery">Dráha zápěstí a hrotu</a> · <a href="data/hands/">Naměřená data</a> · <a href="data/windows03.json">Porovnávací export 03</a> · <a href="data/cases03.csv">Výsledky 03</a></p>
+<p>Ukázka odběrů prozrazuje umístění předmětů. Pokud hru neznáš, podívej se nejdřív na <a href="adresy04.mp4">krátký sestřih bez řešení</a>.</p>
+<p><a href="#sluzebna">Nová služebna, výbava a výsledky 03</a> · <a href="data/windows02.json">Předchozí balíček pro kontrolu měření</a></p>
+<p>Po rozbalení otevři <strong><a href="index.html">index.html</a></strong>. Funguje z místního disku. U každé dvojice posuň předěl, šipkami přejdi na další detail a kliknutím zvětši obrázek. Před prvním hraním doporučuji <a href="adresy04.mp4">krátkou ukázku</a>. Základní výběr skrývá místa a rozhraní se stopami. Podrobné záznamy, důkazní strany, archiv a dlouhý film mohou prozradit děj.</p>
+<p>V první službě stiskni Space, vyber adresu, zkus Beginner a zkontroluj výjezdový rozkaz. V místě nálezu si nejdřív přečti pokyny. Na stole s více listinami použij Q. Když je písmo drobné, zapni v nastavení Close reading. V protokolu přiřaď podpůrné podklady zvlášť ke každému tvrzení. Potvrzením u východu se pokus uzavře.</p>
+<ul>
+<li><a href="#prehled">Přehled požadavků a kontrol</a> · <a href="#meze">Otevřené otázky</a> · <a href="#puvod">Původ grafiky a zvuku</a></li>
+<li><a href="#vytvarno">Hodnocení jednotlivých oblastí</a> · <a href="#mistnosti">Místnosti</a> · <a href="#pismo">Typografie</a> · <a href="#zvuk">Herní zvuk</a></li>
+<li><a href="#playtest">První samostatný pokus</a> · <a href="player.txt">Stručné zadání pro hráče</a> · <a href="pozorovatel.md">Prázdný list pozorovatele</a></li>
+<li><a href="#generator">Generátor</a> · <a href="data/cases.csv">Seznam 55 odevzdání</a> · <a href="#vykon">Výkon 02</a> · <a href="#odezva">První reakce 02</a> · <a href="#stabilita">Dlouhá relace</a> · <a href="hardware/README.md">Test na jiném zařízení</a></li>
+<li><a href="data/models.csv">Soupis modelů</a> · <a href="data/graph-links.json">Zdrojové vazby</a> · <a href="data/windows.json">Windows manifest</a> · <a href="data/checks/">Výstupy kontrol</a></li>
+</ul>
+<h2>Co bylo porovnáno</h2>
+<div class="table"><table><thead>
+<tr><th>Účel</th><th>Identita</th></tr>
+</thead><tbody>
+<tr><td>Původní stav main před opravou</td><td>54493ce31e91c59ab6c52ba968be20992354483e • 0.15.3-dev, starší předek</td></tr>
+<tr><td>Herní zdroj I</td><td>8a9e70a0e3dd10b7d7798b25c23e328740e38357</td></tr>
+<tr><td>Úplné předání I</td><td>d846561b882dc8730a43c2b682e99f6ba5428741 • stejný strom src jako sestavení I</td></tr>
+<tr><td>První posun main</td><td>Doložený předek, posun vpřed o 14 commitů na předání I. Původní lokální main byla ještě starší.</td></tr>
+<tr><td>Výchozí distribuce Windows I</td><td>a09ff830407ef81e1347dd9d3371b8e1bd7ebf44</td></tr>
+<tr><td>První vývojová meziverze</td><td>b7a09502b96eb0cbfa63d0946271124b84376f4e • Ledger 01, pouze data v data/preliminary a starší srovnávací protokoly se Z</td></tr>
+<tr><td><strong>Aktuální zdroj Ledger 04</strong></td><td>50f49733d9414fccfa9394ecde5492bdb4bf21ac</td></tr>
+<tr><td>Strom src při exportu 04</td><td>d4cf961716113e22665b8cf32c71f44cd944653c</td></tr>
+<tr><td>Windows ZIP Ledger 04</td><td>880505adc43cc78646717b8316d7ee9658529d70 • 111,909,233 bajtů</td></tr>
+<tr><td>SHA-256 ZIPu 04</td><td>be93b886713b7705d4f3da9501e7cd6319ff04234179a00ab7d3db03a02edb77</td></tr>
+<tr><td>SHA-256 PCK 04</td><td>f40442bce2af7bff39887c42eef7cdda1180fd5ebfdf19ecbbd8d217eacdfd1a</td></tr>
+<tr><td>Herní zdroj Ledger 03</td><td>41385b0a19f3d6efe0246f049b7d3d6114fb7094</td></tr>
+<tr><td>Strom src při exportu 03</td><td>d09fac317f8ab65f9cc97e15f0e8669e3f13e78c</td></tr>
+<tr><td>Windows ZIP Ledger 03</td><td>b7a91628398254610994dc1660e19c5baab4ca50 • 111,908,231 bajtů</td></tr>
+<tr><td>SHA-256 ZIPu 03</td><td>138101def3f4de28c064a049f3d8b75bdc32e8e6fd6721f64c02e109fc4d965f</td></tr>
+<tr><td>SHA-256 PCK 03</td><td>f2efbbe625ce1b3c220caf2d58a7c1d1c2620a6a6c1bc59f8192f2dc0a6fd061</td></tr>
+<tr><td>Herní zdroj Ledger 02</td><td>537c2498fb44b7e9b1498a151bc2ee3ab654deb3</td></tr>
+<tr><td>Strom src při exportu</td><td>321bc9743e1d72cbf6bfe6a02ecc594327272da2</td></tr>
+<tr><td>Windows ZIP Ledger 02</td><td>47adf6775a55b2dd028d95dc8f399491b3afb696 • 109,487,086 bajtů</td></tr>
+<tr><td>SHA-256 ZIPu 02 při ověření</td><td>d3facb30eac7ce34138c6d62118b3b5c8a5e0fda50a59160d2da4f33921bab94</td></tr>
+<tr><td>SHA-256 PCK 02</td><td>e356ec3036277d0bd2680df015680e5c55aa690edbdbb1c4e86fb110e73269ab</td></tr>
+</tbody></table></div>
+<p>V okamžiku výběru základu nebyl nalezen novější ověřený potomek I. Původní projekt a hlavní scéna zůstávají stejné. Nový zdroj se vyvíjel ve větvi development/astra-0.18. Windows ZIP byl ověřen po samostatném stažení a extrakci. Ověřená revize kódu je odlišná od revize galerie a závěrečné dokumentace. Vazby mezi neměnnými revizemi obsahuje <a href="https://github.com/Rhazux/3D-Horror-Game/blob/main/CURRENT.json">CURRENT.json ve zdrojovém repozitáři</a>. Vstup na výchozí větev ověř čerstvým dotazem na vzdálený HEAD. Odkaz na samotný atlas nelze uložit do jeho vlastního obsahu bez kruhové závislosti.</p>
+<h2>Jak číst podklady</h2>
+<p>První oddíl s cestou images/panels03 pochází z Ledger 03. U něj porovnáváme stejná místa s 02. Ostatní oddíly dokládají dřívější úpravy v Ledger 02. Část adresářů obrázků má pracovní příponu Z po ranější iteraci. Rozhoduje index a obsah souboru. Předchozí srovnávací snímky vycházejí z atlasu I a z nových záběrů stejných modelů ve starším exportu. Přípona Y u protokolů značí Ledger 02, Z původní mezikrok. Protokoly X odpovídají verzi 03, protokoly Y verzi 02. Veřejný test 03 používá stejnou dvojici EXE a PCK jako technické testy X. Ty spouštějí ovladače mimo běžnou složku pro hráče. Přednastavené polohy kamery u kontrolních fotografií se nezapočítávají jako vyřešené případy.</p>
+<p><a href="pripad04.mp4">Upozornění, obsahuje řešení • průchod kinem až do archivu</a>. Předem připravená posloupnost vstupů do hry, verze N215-AF7BQ-A. Kamera se pohybuje po trase a volba odpovědí je nacvičená. Ovladač zná postup. <a href="data/spoilers/">Podklady a úplné protokoly se spoilery</a> jsou určeny až po prvním pokusu.</p>
+<p>Skripty v tools/latency/field_018 ve zdrojovém projektu zahrnují oddělené režimy. matrix.gd je technická chůze a vyhledávání podle geometrie a získaných dat. resume.gd kontroluje opětovné načtení. film.gd a tour.gd posílají herní vstupy. rooms.gd a portfolio.gd slouží snímkování. soak.gd přímo otevírá vstupní body, přidává snímek a ukládá úmyslně nevyplněný protokol. Režimy mají samostatné cíle a jejich počty nelze sčítat jako lidská vítězství.</p><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="odbery"><small>02 &nbsp; / &nbsp; ODBĚRY</small><h1>Zápěstí při odběru • Ledger 04</h1>
+<p><a href="pohyby.html">Interaktivní graf pohybu ruky i hrotu</a> · <a href="odbery.mp4">Podívat se na pohyb vedle sebe</a> · <a href="#odezva04">Nová kontrola odezvy</a> · <a href="#vykon04">Výkon</a></p>
+<p>Vlevo je <a href="https://github.com/Rhazux/3D-Horror-Game/tree/41385b0a19f3d6efe0246f049b7d3d6114fb7094">03</a>, vpravo <a href="https://github.com/Rhazux/3D-Horror-Game/tree/50f49733d9414fccfa9394ecde5492bdb4bf21ac">04</a>. Ukázka odhaluje čtyři nálezy. Kamera i okamžik zahájení úkonu souhlasí. Ve 03 se například dřív otevře záznam v počítači, protože úkon rychleji skončil. Zachoval jsem rychlost každé strany. Střih spojuje čtyři samostatné ukázky z kopií stažených Windows balíčků. Záznam je bez zvuku, 1920 × 606, 60 snímků za sekundu, 11,73 s.</p>
+<h2>Proč ruka poskočila</h2>
+<p>Ve chvíli, kdy se hrot usadil na stopě, počítala funkce _seat_after_tween znovu polohu paže z již natočené ruky. Orientace se jedním krokem změnila, i když hrot zůstal u cíle. Při vstávání se navíc lišily pohyby ruky a kamery. V nové verzi se po přesunu kamery dorovná jen poloha. Paže má jediný výpočet natočení a plynulý přechod k limitu zápěstí. Začátek návratu vychází z dosažené polohy. Ruka už při prvním pohybu zpět nepřeskakuje na jiný bod otáčení.</p>
+<p>Tampon udělá dva krátké oblouky a zvedne se. Štětec při změně směru zpomalí. Pinzeta a páska mají vlastní přítlak a návrat. Doba pohybu závisí na vzdálenosti. Například celé gesto při odběru krve včetně okolních tří snímků na každé straně nyní v této zkoušce trvalo asi 2,17 s místo 1,68 s. Hráč si může nástroj připravit předem. Při automatické výměně hra počká na výměnu v ruce.</p>
+<h2>Měření na stejných čtyřech nálezech</h2>
+<p>Největší změny v milimetrech mezi sousedními kroky zahrnují natažení, dotyk i návrat. Druhý číselný sloupec měří skok ve vektoru posunu, tedy velikost rozdílu dvou po sobě jdoucích posunů zápěstí. Porovnávej vždy oba údaje v jedné buňce.</p>
+<div class="table"><table><thead>
+<tr><th>Předmět</th><th>Zápěstí při 120 Hz</th><th>Změna posunu při 120 Hz</th><th>Hrot při 120 Hz</th><th>Zápěstí při 60 Hz</th></tr>
+</thead><tbody>
+<tr><td>Tampon na krev</td><td>56,93 → 6,42</td><td>60,99 → 1,30</td><td>20,64 → 4,40</td><td>55,38 → 12,90</td></tr>
+<tr><td>Štětec na otisk</td><td>54,20 → 8,59</td><td>56,60 → 1,94</td><td>24,04 → 6,06</td><td>52,25 → 17,10</td></tr>
+<tr><td>Pinzeta</td><td>26,92 → 8,70</td><td>20,32 → 4,21</td><td>24,11 → 6,45</td><td>50,38 → 17,23</td></tr>
+<tr><td>Páska na vlákna</td><td>29,88 → 9,15</td><td>12,43 → 1,33</td><td>29,58 → 8,50</td><td>58,20 → 18,07</td></tr>
+</tbody></table></div>
+<p>U všech čtyř předsazených nástrojů v 04 byla v okamžiku plného dosahu odchylka výpočetního bodu hrotu od cíle 0,00 mm v přesnosti záznamu. Společný limit úhlu zápěstí byl 11,6°. Sleduji body v místním prostoru kamery po vykreslení. Nejde o měření kolize každého vrcholu prstů. Test proběhl ve spisu N114-AFUXB-A a připravil přesnou polohu hráče u jednotlivých předmětů. Do počtu dohraných případů se nezapočítává.</p>
+<p>Simulace má pevný krok kvůli porovnání drah. Skutečná frekvence vykreslení na notebooku a propady při použití předmětu se měří zvlášť. Automatická výměna i omezený pohyb prošly všemi čtyřmi úkony při kroku 1/60 s. U automatické výměny se při sklopení mimo záběr změní i model a místní počátek, proto pro měření dráhy používám vybavení zvolené předem. Rychlé střídání vstupů a jiné vzdálenosti může hráč vnímat odlišně.</p>
+<ul>
+<li><a href="data/hands/gBefore.csv.gz">120 Hz před</a> a <a href="data/hands/gFinal04.csv.gz">po</a></li>
+<li><a href="data/hands/side03.csv.gz">60 Hz před</a> a <a href="data/hands/side04.csv.gz">po</a></li>
+<li><a href="data/hands/gAssist04.csv.gz">Automatická výměna</a> a <a href="data/hands/gCalm04.csv.gz">omezený pohyb</a></li>
+<li><a href="data/windows03.json">Windows 03</a> a <a href="data/windows.json">Windows 04</a></li>
+</ul><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="sluzebna"><small>03 &nbsp; / &nbsp; SLUŽEBNA</small><h1>Služebna • Ledger 03</h1>
+<p>Herní zdroj <a href="https://github.com/Rhazux/3D-Horror-Game/tree/41385b0a19f3d6efe0246f049b7d3d6114fb7094">41385b0</a>, <a href="https://codeload.github.com/Rhazux/3D-Horror-Game/zip/b7a91628398254610994dc1660e19c5baab4ca50">Windows</a>, <a href="data/windows03.json">17 souborů</a>. Kontrola proběhla na zpětně stažené distribuci. Předchozí export má <a href="data/windows02.json">samostatný soupis</a>.</p>
+<h2>Co uvidíš od vstupu</h2>
+<p>Na první desce si vybereš fotografii. Razítko a název pod kartami ukážou potvrzenou adresu. Šipka vede na druhou desku. Na levém listu nastavíš obtížnost, na pravém zjistíš, co už je doloženo, kolik lidí přichází v úvahu a jaká výbava tě čeká. Samotné přesunutí klávesového fokusu potvrzenou obtížnost nemění. Zpět vede šipka Addresses nebo Esc. Ve služebně se do přípravy dostaneš i přes Space.</p>
+<p>Ve skříňce je šest modelů ze stejných zdrojů jako nástroje v terénu. Klíče a názvy dodává field_kit.gd, těla vycházejí ze zdrojů field_hand_rig a pavilion_fittings. Výdejna ukazuje výbavu. Pro výjezd je připravená automaticky. Žádné další odemykání ani povinné klikání.</p>
+<div class="table"><table><thead>
+<tr><th>Slot</th><th>Označení</th><th>Poznávací detail</th></tr>
+</thead><tbody>
+<tr><td>1</td><td>Flashlight</td><td>Žebrovaný tubus a samostatná objímka</td></tr>
+<tr><td>2</td><td>Blood swab</td><td>Tenký dřík s bílou hlavicí</td></tr>
+<tr><td>3</td><td>Fingerprint brush</td><td>Široké štětiny, kovová spojka a rukojeť</td></tr>
+<tr><td>4</td><td>Field camera</td><td>Objektiv otočený k hráči, vlastní police</td></tr>
+<tr><td>5</td><td>Tweezers</td><td>Dvě čelisti vedle sebe</td></tr>
+<tr><td>6</td><td>Fibre lift tape</td><td>Světlá ploška pro zachycení vlákna</td></tr>
+</tbody></table></div>
+<p>Původní držáky zakrývaly názvy. Nové jsou uvnitř tmavého pole a mají vlastní podpěry. Číslované štítky zůstávají mimo dráhu objímek. S lištami v pracovně se potkává tmavé dřevo, zelená výplň a mosazné linky. Vzadu jsou dvě stojiny a příčné podpěry, dole tři popsané zásuvky. Kovové spony patří na hranu listu. Na korku jsou nové záběry všech čtyř lokací bez modelu v ruce. Karta číslo 01 zůstává původní kostkovanou recepcí. Na stole před skříňkou je i otevřený kufr.</p>
+<h2>Stejná kamera v obou sestaveních</h2>
+<p>V <a href="index.html">galerii</a> jsou dvojice pod filtrem Služebna. Prvních osm dvojic srovnává 02 a 03 při 1920 × 1080. Další čtyři ukazují list na jednotlivých obtížnostech při 720p s velkým písmem. Ze šikmého pohledu jsou hroty pinzety a tampon pořád drobné. Na štítcích pod fotoaparátem je při pohledu zespodu vidět odlesk. Zkouška čitelnosti u fyzicky malého displeje zbývá.</p>
+<div class="table"><table><thead>
+<tr><th>Záběr</th><th>Před</th><th>Po</th></tr>
+</thead><tbody>
+<tr><td>Šest nástrojů v pořadí inventáře</td><td><a href="images/panels02/stock.jpg">02</a></td><td><a href="images/panels03/stock.jpg">03</a></td></tr>
+<tr><td>Výjezdové tabule</td><td><a href="images/panels02/panels.jpg">02</a></td><td><a href="images/panels03/panels.jpg">03</a></td></tr>
+<tr><td>Výběr adresy</td><td><a href="images/panels02/02-board.jpg">02</a></td><td><a href="images/panels03/02-board.jpg">03</a></td></tr>
+<tr><td>Příprava výjezdu</td><td><a href="images/panels02/02-order.jpg">02</a></td><td><a href="images/panels03/02-order.jpg">03</a></td></tr>
+<tr><td>Profil skříňky</td><td><a href="images/panels02/side.jpg">02</a></td><td><a href="images/panels03/side.jpg">03</a></td></tr>
+<tr><td>Pracovní stůl</td><td><a href="images/panels02/counter.jpg">02</a></td><td><a href="images/panels03/counter.jpg">03</a></td></tr>
+<tr><td>Po příchodu do služby</td><td><a href="images/panels02/01-spawn.jpg">02</a></td><td><a href="images/panels03/01-spawn.jpg">03</a></td></tr>
+<tr><td>Potvrzení adresy</td><td><a href="images/panels02/02-selection.jpg">02</a></td><td><a href="images/panels03/02-selection.jpg">03</a></td></tr>
+</tbody></table></div>
+<h2>Ovládání a sestavení</h2>
+<ul>
+<li>Ovladač panels.gd ověřil čísla všech šesti držáků, interní ID, názvy a přítomnost modelů. Na každé velikosti vybral dvanáctkrát adresu, přešel na přípravu, osmkrát změnil volbu obtížnosti a ověřil návrat fokusu. <a href="data/checks/sweepX0.txt.gz">1280 × 720</a> · <a href="data/checks/sweepX1.txt.gz">1920 × 1080</a> · <a href="data/checks/sweepX2.txt.gz">2560 × 1440</a>. Rozměry jsou velikosti renderu na jednom notebooku.</li>
+<li>První <a href="data/checks/panelFinal.txt.gz">klik bez předchozího pohybu</a> jednou nepotvrdil třídírnu. <a href="data/checks/hqX.txt.gz">Samostatná zkouška bez pohybu</a> prošla. Další ovladač nejprve posílá pohyb do středu příslušné karty a teprve poté stisk a uvolnění. Důvod prvního výpadku není prokázaný. První srovnávací běh omylem vyžadoval existenci nové skříňky ve staré verzi, kde tento uzel chybí. Test skončil chybou. Snímky 02 vznikly <a href="data/checks/beforeY.txt.gz">z dalšího úspěšného běhu</a>.</li>
+<li><a href="data/checks/cleanimport03.txt.gz">Čistý import</a>, <a href="data/checks/export-x18.txt.gz">export balíčku</a> a <a href="data/checks/F5c-godot.txt.gz">spuštění F5</a> s vlastním uživatelským adresářem. V okně byla vizuálně ověřena služebna a nabídka s textem 0.18-dev · Ledger 03. Interaktivní Godot přesunul identifikátor sestavení a znovu detekoval typ jedné sdílené textury. Před publikací jsme srovnali zdroje s čistým stromem. Hráčský export má vlastní vykreslovací šablonu.</li>
+<li><a href="data/checks/direct03-0.txt.gz">Klasické spuštění</a>, <a href="data/checks/direct03-1.txt.gz">bezpečný obraz</a> a <a href="data/checks/direct03-2.txt.gz">další start</a> přímo z rozbalené složky. Pro tyto krátké kontroly má každý běh vlastní profil a omezený počet snímků. Do doručeného adresáře se nic nevkládá.</li>
+</ul>
+<h2>Případy a starší testy</h2>
+<p><a href="data/cases03.csv">Kontrolní přehled 03</a> zahrnuje 55 technických průchodů, 150 doložených odpovědí a 1329 nalezených položek. Ovladač matrix.gd procházel skutečnou geometrii bez vykreslování, vybíral ze sebraných pramenů a kontroloval historii, uložení odměny a výsledek po odevzdání. Sestava je stejná jako v <a href="data/cases.csv">02</a>, takže nepřičítáme další unikátní spisy. Opakování kvůli diagnostickému hlášení v matici 03 bylo 0. <a href="data/spoilers/final/">Protokoly obsahují řešení</a>. Nezávislé lidské hraní zůstává otevřené.</p>
+<p>Herní změna od 537c249 zahrnuje oba skripty tabulí a služebny, čtyři fotografie, čtyři pravidla importu a dvě verze v konfiguraci projektu a exportu. Pravidla, pohyb v terénu, úložiště, rukavice a osvětlení čtyř map zůstávají shodné. Rozsáhlé zkoušky generátoru, archivních verzí, dveří, čitelnosti a <a href="#stabilita">dvouhodinové stability</a> patří k 02. <a href="#vykon04">Nové měření po změně skříňky</a> · <a href="#odezva04">Odezva ovládání</a>.</p>
+<h2>Diagnostika samostatných procesů</h2>
+<p>V prvním testu obnovení bez obrazu si RendererDummy na dvou různých adresách stěžoval na identifikátor DummyMesh. Obě obnovení došla k hodnocení, ale takové běhy nepovažujeme za čisté. Pro kontrolní skupinu lze volbou --serial-kit jen u resume.gd předem sériově načíst 21 prostředků, které se jinak připravují asynchronně. Všechny čtyři adresy pak prošly bez této diagnostiky. Jde o izolační pokus, příčina ani oprava uvnitř enginu tím prokázána není.</p>
+<p>Při souběhu několika grafických kontrol ukázal ovladač 234 MiB volné VRAM. Krátký zkušební start překročil 140 s a test třídírny hlásil chyby uniform_set. Tento test byl zastaven. Ve stejné době se při jednom odečtu v dlouhé relaci dočasně nehlásily aktivní zvukové přehrávače. Tyto běhy neposkytují údaje o FPS jedné hry. Čisté kontroly následují odděleně. <a href="data/spoilers/final/vulkanSoloX/">Záznamy opakovaných návratů s Vulkanem</a> obsahují řešení. Při obnově nemocnice i třídírny ve druhém procesu zůstaly stejné identifikátory, nálezy a přiřazení zdrojů. Obě odevzdání mají 2/2. Dopad přetížení více instancemi při vyčerpané paměti zůstává otevřený. Jednotlivé chyby jsou součástí <a href="#meze">diagnostických rizik</a>.</p><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="prehled"><small>04 &nbsp; / &nbsp; POŽADAVKY</small><h1>Přehled požadavků a kontrol · 0.18-dev Ledger 04</h1>
+<p>Základ je Windows I, s výjimkou výslovně uvedených mezikroků. Revize označuje herní obsah, pozdější testovací ovladače jsou v předávacím commitu. Pro všechny kusy a místnosti viz také <a href="data/models.json">modely</a>, <a href="#mistnosti">přehled 61 prostorů</a> a <a href="#meze">meze závěrů</a>. Odkazy u testů mohou prozradit obsah spisů.</p>
+<div class="table"><table><thead>
+<tr><th>Oblast</th><th>Cíl</th><th>Výchozí zkouška</th><th>Zdroj</th><th>Změna</th><th>Kontrola</th><th>Revize</th><th>Stav a důkaz</th></tr>
+</thead><tbody>
+<tr><td>Vstup do hry</td><td>Hlavní větev má veřejné stažení</td><td>Otevřít repozitář bez větve na 54493ce</td><td>README.md + CURRENT.json</td><td>Nejprve FF na d846561, teď manifest s odděleným zdrojem</td><td>Finální veřejný HEAD se kontroluje až po zveřejnění</td><td>50f49733d</td><td><a href="data/windows.json">implementováno, čeká na ověření</a></td></tr>
+<tr><td>Windows</td><td>Stejná hra po rozbalení ZIPu</td><td>Porovnat hráčský ZIP I s návodem v docs/distribution</td><td>project.godot + export_presets.cfg</td><td>Chráněný název dat, označení Ledger 04, sjednocený návod</td><td>Stažení a 17 součtů, obnovení všech map</td><td>50f49733d</td><td><a href="data/windows.json">hotovo a ověřeno</a></td></tr>
+<tr><td>Ochrana dat</td><td>Přežít přerušený zápis</td><td>Přerušit přípravu nového slotu v izolaci</td><td>case_file.gd + case_session.gd</td><td>Obnova předchozího validního běhu</td><td>Dvakrát načteno, poničená kopie a odmítnutí zápisu</td><td>537c2498f</td><td><a href="data/checks/reloadY.txt.gz">hotovo a ověřeno</a></td></tr>
+<tr><td>Editor</td><td>Otevřít aktuální služebnu přes F5</td><td>Prázdný statický kořen v editoru I</td><td>records_office.gd + tests/field_review_018.tscn</td><td>Verze v nabídce a samostatný vývojový náhled</td><td>F5, Esc a ukončení, pět cílů náhledu</td><td>50f49733d</td><td><a href="data/checks/F5d-godot.txt.gz">hotovo a ověřeno</a></td></tr>
+<tr><td>Výběr</td><td>Zacílit jednotlivou listinu v blízké skupině</td><td>V kině I zkusit střídavě průkaz a docházku</td><td>player.gd + case_level.gd</td><td>Přidána volba Q a kontrola dosahu při viditelnosti</td><td>Dosah, zavřené dveře, přemapování, otočení</td><td>537c2498f</td><td><a href="data/checks/targetY.txt.gz">hotovo a ověřeno</a></td></tr>
+<tr><td>Nález</td><td>Bezpečně zvládnout vedlejší doklady</td><td>V časné matrici C zkusit dosáhnout na druhý předmět</td><td>recovery_scene.gd + scene_manifest.gd</td><td>Místo pro dvě stanoviště v nové scéně, upravený ovladač</td><td>V konečné matici žádný REMAIN</td><td>537c2498f</td><td><a href="data/cases.csv">hotovo a ověřeno</a></td></tr>
+<tr><td>První výjezd</td><td>Hráč sám chápe cestu k závěru</td><td>Kino Beginner, první pokus 1 ze 2 podloženo</td><td>case_file.gd + report_desk.gd</td><td>Přidělení příloh otázkám a samostatná kontrola</td><td>Nová lidská série nemá účastníky</td><td>537c2498f</td><td><a href="#playtest">blokováno</a></td></tr>
+<tr><td>Spis</td><td>Držet dvě listiny a číst rub</td><td>V I najít dvě podobná čísla</td><td>case_journal.gd</td><td>Hledání v dostupných záznamech, přiblížení a porovnání</td><td>Zachycena navigace, chybí vyčerpávající zkouška zachování všech filtrů</td><td>537c2498f</td><td><a href="data/checks/uiY1080.txt.gz">implementováno, čeká na ověření</a></td></tr>
+<tr><td>Mapa</td><td>Vrátit se k původnímu pohledu</td><td>Otevřít M ze hry i v deníku I</td><td>case_journal.gd</td><td>Úprava navigace a vazby na zápisník</td><td>Průchod v kině, varianty návratu nezměřeny všechny</td><td>537c2498f</td><td><a href="adresy.mp4">implementováno, čeká na ověření</a></td></tr>
+<tr><td>Laboratoř</td><td>Správně přiřadit prameny porovnání</td><td>Porovnat dvě různé karty a vrátit se k první</td><td>case_file.gd + report_desk.gd</td><td>Uchování porovnání a konkrétních příloh</td><td>Zkouška kliknutí a zobrazení, význam neověřil nezávislý člověk</td><td>537c2498f</td><td><a href="data/checks/typeYClicks.txt.gz">implementováno, čeká na ověření</a></td></tr>
+<tr><td>Protokol</td><td>Nepovažovat celý spis za důkaz každé teze</td><td>Přiložit vše bez rozlišení v I</td><td>case_file.gd + report_desk.gd</td><td>Volba podkladů zvlášť, odmítnutí nerozlišeného souboru</td><td>Negativní a správná odevzdání</td><td>537c2498f</td><td><a href="data/cases.csv">hotovo a ověřeno</a></td></tr>
+<tr><td>Odchod</td><td>Rozlišit uložení a odevzdání</td><td>V I zkusit odejít s hotovou odpovědí</td><td>case_exit_dialog.gd</td><td>Oddělené volby a ochranný interval 450 ms</td><td>Uložit ve hře, ukončit, znovu otevřít a odevzdat ve čtyřech mapách</td><td>537c2498f</td><td><a href="#stabilita">hotovo a ověřeno</a></td></tr>
+<tr><td>Archiv</td><td>Znovu otevřít závěr včetně citací</td><td>Přečíst odpověď z prvního pokusu v I</td><td>case_result.gd + result_text.gd + case_menu.gd</td><td>Rekonstrukce příloh a anglické tvary počtů</td><td>Uložené klíče a jeden zápis XP v 55 profilech</td><td>537c2498f</td><td><a href="data/cases.csv">hotovo a ověřeno</a></td></tr>
+<tr><td>Čtení</td><td>Přizpůsobit rozměr skla i sazbu</td><td>Porovnat spis a zprávu v 720p I</td><td>field_terminal_shell.gd + settings_panel.gd</td><td>Tři předvolby, zvětšení pracovního displeje</td><td>Tři režimy, osm velikostí, samostatně archiv</td><td>537c2498f</td><td><a href="data/typography.csv">hotovo a ověřeno</a></td></tr>
+<tr><td>Kontrast</td><td>Číst pokyn přes scénu a inventář</td><td>Vstoupit se světlem do světlé místnosti</td><td>HUD + player.gd</td><td>Úprava podkladu a šířky hlášek</td><td>Všechny kombinace titulků, fontů a měřítek neprokázány</td><td>537c2498f</td><td><a href="#pismo">implementováno, čeká na ověření</a></td></tr>
+<tr><td>Vybavení</td><td>Zachovat šest samostatných nástrojů</td><td>Změnit všechny sloty v I u naleziště</td><td>field_grip_view.gd + field_skin.gdshader</td><td>Materiály a pohyb, těžiště a lokální tlak</td><td>Čtyři odběry a fotografie. Všechny rychlé změny při nízkém FPS neprošly individuální přejímkou</td><td>537c2498f</td><td><a href="data/checks/toolsY.txt.gz">implementováno, čeká na ověření</a></td></tr>
+<tr><td>Místnosti</td><td>Srovnatelné pohledy na 61 ID</td><td>Otevřít dva auditní záběry I</td><td>hospital_level.gd + period_stations.gd</td><td>Doplňky podle provozu, zachována původní nemocnice</td><td>Kontrola ID, dvojic a pozic kamer</td><td>537c2498f</td><td><a href="data/rooms.csv">hotovo a ověřeno</a></td></tr>
+<tr><td>Výtvarná přejímka</td><td>Zlepšit každý používaný objekt</td><td>Prohlédnout původní sítě v I i v interiéru</td><td>workshop.gd + contact18.py</td><td>Zpracování 40 kusů po rodinách a kontakty na dalších sítích</td><td>Vztah k běžné scéně u části registru chybí</td><td>537c2498f</td><td><a href="data/models.csv">implementováno, čeká na ověření</a></td></tr>
+<tr><td>Místo činu</td><td>Čitelný celek při pohledu od prahu</td><td>Porovnat se starší skladbou I</td><td>case_evidence.gd + recovery_scene.gd + residue.gdshader</td><td>Reakce materiálů a kontrola dostupnosti</td><td>48 vykreslených spisů a technická dosažitelnost. Zbývá posoudit opakování dekorací</td><td>537c2498f</td><td><a href="data/index.json">implementováno, čeká na ověření</a></td></tr>
+<tr><td>Okna a dveře</td><td>Průchozí stávající dveře v obou směrech</td><td>Zopakovat kontrolu u původních čtyř kódů</td><td>doors.gd + cross.gd</td><td>Regresní zkouška, zachované geometrické řešení</td><td>56 průchodů, 59 oken na referenci V4</td><td>537c2498f</td><td><a href="data/checks/door4Y.txt">hotovo a ověřeno</a></td></tr>
+<tr><td>Atmosféra</td><td>Rozlišit místnosti podle dozvuku</td><td>Poslech při otevření dveří v I</td><td>dread_atmosphere.gd</td><td>Plynulý přechod parametrů podle místnosti</td><td>Záznam ze hry, nezávislý poslech dosud chybí</td><td>537c2498f</td><td><a href="room104.flac">implementováno, čeká na ověření</a></td></tr>
+<tr><td>Viditelnost</td><td>Udržet zakrytí při otáčení</td><td>Kamera u zavřených a otevřených dveří I</td><td>occlusion.gd + solid_batch_palette</td><td>Přenos kontaktu při slučování a uchování ořezu</td><td>Čtyři kamery, otočení a návrat, počty objektů</td><td>537c2498f</td><td><a href="data/checks/occPlainY.txt.gz">hotovo a ověřeno</a></td></tr>
+<tr><td>V5</td><td>Tři další způsoby odvození předmětu</td><td>Ve V4 srovnat výdej, vratku a kopii</td><td>nc_gen_v5.gd + property_argument.gd</td><td>Pořadí, účinnost opravy a nezávislé prameny</td><td>625 na buňku plus historie, negativní mutace</td><td>537c2498f</td><td><a href="data/diversity.json">hotovo a ověřeno</a></td></tr>
+<tr><td>Staré spisy</td><td>Chránit význam kódů V1 až V4</td><td>Vygenerovat shodné vstupy v I</td><td>nc_generator.gd + legacy.gd</td><td>Oddělená větev pravidel V5</td><td>Porovnání podpisů a registrů</td><td>537c2498f</td><td><a href="data/legacy-signatures.txt">hotovo a ověřeno</a></td></tr>
+<tr><td>Výkon</td><td>1% low alespoň 120 na každé mapě</td><td>Zopakovat trasy I na High</td><td>routes_154.gd + tails.py</td><td>Sdílené povrchy, uchováno nativní osvětlení</td><td>Tři páry pro každou trasu. Cíl není doložen pro všechny</td><td>50f49733d</td><td><a href="data/final/metrics.json">problém přetrvává</a></td></tr>
+<tr><td>Interakce</td><td>První snímek i celá akce</td><td>J ve služebně a foto v terénu I</td><td>instrument.py</td><td>Nový záznam s časem snímků a pamětí</td><td>Nezávislé měření interakcí</td><td>537c2498f</td><td><a href="#odezva">hotovo a ověřeno</a></td></tr>
+<tr><td>Stabilita</td><td>Při návratu neztrácet snímky ani vrstvit scény</td><td>Opakovat návrat do I se záznamy v archivu</td><td>soak.gd + shutter_close.gd</td><td>Zátěžový režim s rostoucím archivem, J a fotografiemi</td><td>Časová řada a přehled počtů</td><td>537c2498f</td><td><a href="#stabilita">hotovo a ověřeno</a></td></tr>
+<tr><td>Obraz</td><td>Obnovit zobrazení po chybě</td><td>Spustit v okně a v režimu obnovy</td><td>settings_panel.gd + recovery.gd</td><td>Zachování volby při dalším startu</td><td>Skutečný druhý monitor a vyšší DPI nebyly k dispozici</td><td>537c2498f</td><td><a href="data/checks/screenPlainY.txt.gz">blokováno</a></td></tr>
+<tr><td>Další stroje</td><td>Změřit slabší a výkonnější GPU</td><td>Přenést srovnatelné trasy I</td><td>hardware/replay.py</td><td>Samostatná sada s prázdnými výsledky</td><td>Chybí uvedené fyzické sestavy</td><td>537c2498f</td><td><a href="hardware/README.md">blokováno</a></td></tr>
+<tr><td>Původ</td><td>Doložit práva k výchozím obrázkům</td><td>Znovu projít třináct řádků CHECK z I</td><td>export_presets.cfg + provenance.csv</td><td>Dva nepoužité soubory vyloučeny, rozlišení vazeb</td><td>Zůstávají nedoložené zdrojové licence</td><td>537c2498f</td><td><a href="#puvod">problém přetrvává</a></td></tr>
+<tr><td>Graf</td><td>Navázat verze na zdroje, obrázky a testy</td><td>Vyhledat vazbu z projektu do nástěnky v I</td><td>tools/graphify/refresh.py</td><td>Výpis vazeb s dopady, konečný graf až po přípravě Git indexu</td><td>Závěrečný dotaz ověřit na předávací revizi</td><td>537c2498f</td><td><a href="data/graph-links.json">implementováno, čeká na ověření</a></td></tr>
+<tr><td>Výdejna</td><td>Skutečné nástroje ve správných slotech</td><td>Dva shodné přístroje a držáky přes štítky</td><td>records_office_world.gd</td><td>Skříňka se šesti zdrojovými modely</td><td>Ve třech rozlišeních jsou všechna ID a těla shodná s inventářem</td><td>41385b0a1</td><td><a href="data/checks/sweepX1.txt.gz">hotovo a ověřeno</a></td></tr>
+<tr><td>Tabule 03</td><td>Vybrat adresu bez záměny</td><td>Původní tisky s rukou a malá sazba</td><td>field_dispatch_board.gd</td><td>Nové tisky, rám, formulář a obtížnosti</td><td>36 voleb adres, 24 obtížností na Windows</td><td>41385b0a1</td><td><a href="#sluzebna">hotovo a ověřeno</a></td></tr>
+<tr><td>Kontrolní sada</td><td>Opakovat matici po změně úchopu</td><td>55 spisů ve verzi 02</td><td>matrix.gd</td><td>Ověření od vstupu přes terén do archivu</td><td>Stejné vstupní kódy a výsledky</td><td>50f49733d</td><td><a href="data/cases04.csv">hotovo a ověřeno</a></td></tr>
+<tr><td>Odběr 04</td><td>Odstranit skok zápěstí při dotyku</td><td>Odběr krve a otisk v 03</td><td>field_grip_view.gd + field_hand_rig.gd + case_evidence.gd</td><td>Jediná korekce paže a souvislé tahy</td><td>Hrot, změna držení a čtyři skutečné odběry</td><td>50f49733d</td><td><a href="#odbery">hotovo a ověřeno</a></td></tr>
+<tr><td>Odezva 04</td><td>Měřit výbavu v posledním exportu</td><td>Výchozí měření I</td><td>instrument.py</td><td>Nové srovnání po výměně výdejny</td><td>Tři páry pro místnost a tři pro nástroje</td><td>50f49733d</td><td><a href="#odezva04">hotovo a ověřeno</a></td></tr>
+</tbody></table></div><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="vykon04"><small>05 &nbsp; / &nbsp; VÝKON 04</small><h1>Kolik snímků se vejde do rozpočtu</h1>
+<p>0.18-dev Ledger 04 • Windows x64 • 14. 12. 2026</p>
+<p>A = 0.17-dev I. B = 0.18-dev Ledger 04. Notebook v síti, Windows 11 Home 26300, Ryzen 9 7845HX, RAM 15,21 GiB dostupné systému, RTX 4060 Laptop 8 188 MiB, ovladač 621.47. Godot 4.7.2, vlastní Windows Forward+, Vulkan 1.4.357. High v nativních 1920 × 1080, poměr 1,00, vypnutá automatická regulace, VSync i limit snímků, FOV 75°, MSAA ×2, mlha, SSR a SDFGI. Přesná šablona i B v <a href="data/windows.json">manifestu</a>. PCK A má SHA-256 <code>3b02e5e61b2afdf3b856330f7efdecb7c79eb7592eb224130ed6174126a44525</code>.</p>
+<p>Trasy v pořadí tabulky jsou N113-AAA8T-A, N213-AD4CK-A, N313-AD885-A, N413-AED43-A a otočka služby. Po každé dvojici map následuje další trasa, po páté ještě samostatná dvojice měření vstupů. Každá dvojice AB, BA, AB s novým procesem a izolovaným profilem. První start procesu zachycuje READY, měřený pohyb začíná po přípravě. Operační systém i cache ovladače byly po předchozích jízdách teplé. Není to start po restartu Windows. Čas a teplotu lze dohledat v souborech nvidia.csv.gz. Skryté vykreslování běželo na GPU notebooku, běžné služby Windows běžely dál.</p>
+<h2>Tři páry pro každou trasu</h2>
+<p>Za každý běh počítám 1000 / průměr doby plných snímků v ms. U low počítám stejným způsobem nejpomalejší 1 % a 0,1 % po zaokrouhlení počtu snímků vzhůru. P95 a P99 jsou pořadové statistiky, první částečná delta je uložena zvlášť. Z běhů beru mediány, u Max nejpomalejší snímek ze všech tří a pro poslední tři sloupce součty počtů za všechny běhy. Časy jsou v ms. Podíly v procentech.</p>
+<div class="table"><table><thead>
+<tr><th>Trasa</th><th>Build</th><th>FPS</th><th>1% low</th><th>0,1% low</th><th>P95</th><th>P99</th><th>Max</th><th>≤8,33 %</th><th>≤6,94 %</th><th>&gt;16,67</th><th>&gt;33,33</th><th>&gt;100</th></tr>
+</thead><tbody>
+<tr><td>Nemocnice</td><td>I</td><td>139.31</td><td>90.86</td><td>75.83</td><td>9.26</td><td>10.33</td><td>20.486</td><td>81.8</td><td>50.12</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>Nemocnice</td><td>04</td><td>138.67</td><td>90.36</td><td>76.51</td><td>9.25</td><td>10.31</td><td>17.361</td><td>81.25</td><td>47.89</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>Kino</td><td>I</td><td>150.23</td><td>102.61</td><td>83.23</td><td>7.69</td><td>9.09</td><td>14.705</td><td>98.0</td><td>66.33</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Kino</td><td>04</td><td>149.2</td><td>101.69</td><td>80.14</td><td>7.76</td><td>9.08</td><td>14.859</td><td>98.05</td><td>64.08</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Třídírna</td><td>I</td><td>153.9</td><td>104.17</td><td>87.58</td><td>7.7</td><td>8.94</td><td>13.343</td><td>97.98</td><td>76.12</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Třídírna</td><td>04</td><td>154.28</td><td>104.03</td><td>86.03</td><td>7.68</td><td>8.97</td><td>14.589</td><td>98.06</td><td>76.54</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Kaple</td><td>I</td><td>140.45</td><td>95.05</td><td>79.91</td><td>8.37</td><td>9.66</td><td>14.714</td><td>94.77</td><td>46.86</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Kaple</td><td>04</td><td>140.24</td><td>96.61</td><td>73.9</td><td>8.36</td><td>9.47</td><td>15.981</td><td>94.85</td><td>47.18</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Služebna</td><td>I</td><td>304.03</td><td>238.79</td><td>228.28</td><td>4.02</td><td>4.12</td><td>5.292</td><td>100.0</td><td>100.0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Služebna</td><td>04</td><td>310.21</td><td>239.43</td><td>225.8</td><td>3.92</td><td>4.04</td><td>9.073</td><td>100.0</td><td>100.0</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<h2>Rozdíl B oproti A v procentech</h2>
+<div class="table"><table><thead>
+<tr><th>Trasa</th><th>FPS mediánů</th><th>1% mediánů</th><th>FPS párově</th><th>1% párově</th></tr>
+</thead><tbody>
+<tr><td>Nemocnice</td><td>-0.46</td><td>-0.55</td><td>-0.74</td><td>0.23</td></tr>
+<tr><td>Kino</td><td>-0.69</td><td>-0.9</td><td>-0.69</td><td>-0.9</td></tr>
+<tr><td>Třídírna</td><td>0.25</td><td>-0.13</td><td>-0.24</td><td>0.09</td></tr>
+<tr><td>Kaple</td><td>-0.15</td><td>1.64</td><td>-0.68</td><td>-0.09</td></tr>
+<tr><td>Služebna</td><td>2.03</td><td>0.27</td><td>1.93</td><td>1.42</td></tr>
+</tbody></table></div>
+<p>Párově je medián tří procentních změn B/A. Sloupce mediánů porovnávají samostatné mediány obou verzí.</p>
+<h2>Co je vidět při chůzi</h2>
+<p>V terénu na žádné trase nevyšlo současně P99 pod 8,33 ms a 1% low alespoň 120 FPS. Medián párové změny 1% low je u nemocnice +0,23 %, kina −0,90 %, třídírny +0,09 % a kaple −0,09 %. Ve služebně je to +1,42 %. Tři páry nezakládají jistotu, že jsou tak malé rozdíly trvalé. Na žádné trase neklesl párový medián FPS ani 1% low o více než 5 %.</p>
+<p>V nemocnici vycházelo po třech jízdách P99 v chodbě A na 11,10 až 11,18 ms, na sesterně 10,72 až 11,12 ms a v recepci 9,92 až 10,10 ms. V okně po blesku se pohybovalo od 8,98 do 9,17 ms. Nejhorší samostatný snímek (17,361 ms) připadl na vstup pro interakci v místnosti Medical records v třetí jízdě, tick 1588. U téže kategorie vstupu bylo v prvních dvou jízdách maximum 16,539 a 15,048 ms. Ve 04 nad 16,67 ms vystoupil jeden z 63 214 měřených snímků všech pěti tras. Číslo nezahrnuje samostatné <a href="#odezva04">měření fotografování a dalších úkonů</a>. Značka interakce sama o sobě neurčuje příčinu.</p>
+<p>U držení nástrojů je zásadní <a href="#odbery">jiné měření</a>. I při přesně stejném kroku v simulaci bylo v 03 možné pozorovat skok ruky. V 04 se největší posun při odběru krve v dané zkoušce zmenšil zhruba o 89 %. Získaná plynulost pohybu je změna animace.</p>
+<h2>Zdroje a vykreslování</h2>
+<p>Časy kořenového viewportu v ms, paměť v MiB, teplota ve °C. Render CPU je práce vykreslování, čas skriptů a fyziky má vlastní sloupce v datech. GPU měří viewport se zpožděním. Ready zachycuje měřicí bod ovladače, ne čas do prvního kliknutí.</p>
+<div class="table"><table><thead>
+<tr><th>Trasa</th><th>Build</th><th>CPU</th><th>GPU</th><th>Ruka</th><th>RAM</th><th>VRAM</th><th>Draw</th><th>Obj.</th><th>Troj.</th><th>T ↑</th><th>Ready</th><th>m</th></tr>
+</thead><tbody>
+<tr><td>Nemocnice</td><td>I</td><td>1.11</td><td>6.08</td><td>0.2</td><td>2623.0</td><td>2168.19</td><td>739.0</td><td>1378.0</td><td>983132.0</td><td>87.21</td><td>8980</td><td>65.96</td></tr>
+<tr><td>Nemocnice</td><td>04</td><td>1.09</td><td>6.15</td><td>0.2</td><td>2946.4</td><td>2194.14</td><td>725.0</td><td>1394.0</td><td>1011538.0</td><td>87.29</td><td>10660</td><td>65.96</td></tr>
+<tr><td>Kino</td><td>I</td><td>1.09</td><td>6.09</td><td>0.2</td><td>2492.9</td><td>1514.94</td><td>715.0</td><td>1353.0</td><td>1086971.0</td><td>87.32</td><td>11280</td><td>34.57</td></tr>
+<tr><td>Kino</td><td>04</td><td>1.13</td><td>6.1</td><td>0.2</td><td>2806.7</td><td>1550.14</td><td>779.0</td><td>1394.0</td><td>1507049.0</td><td>87.38</td><td>12625</td><td>34.57</td></tr>
+<tr><td>Třídírna</td><td>I</td><td>0.99</td><td>5.72</td><td>0.2</td><td>2550.4</td><td>1533.01</td><td>617.5</td><td>1296.0</td><td>766017.0</td><td>87.01</td><td>10432</td><td>35.68</td></tr>
+<tr><td>Třídírna</td><td>04</td><td>1.0</td><td>5.71</td><td>0.2</td><td>2903.9</td><td>1554.66</td><td>614.0</td><td>1278.0</td><td>784973.0</td><td>87.07</td><td>11840</td><td>35.68</td></tr>
+<tr><td>Kaple</td><td>I</td><td>1.07</td><td>6.5</td><td>0.2</td><td>2550.6</td><td>1481.61</td><td>738.0</td><td>1311.0</td><td>826989.0</td><td>87.18</td><td>11918</td><td>38.03</td></tr>
+<tr><td>Kaple</td><td>04</td><td>1.12</td><td>6.52</td><td>0.2</td><td>2835.3</td><td>1511.57</td><td>774.0</td><td>1339.0</td><td>920684.0</td><td>87.5</td><td>12988</td><td>38.03</td></tr>
+<tr><td>Služebna</td><td>I</td><td>0.72</td><td>3.0</td><td>0.0</td><td>1166.4</td><td>730.03</td><td>879.0</td><td>1319.0</td><td>368018.0</td><td>85.23</td><td>4352</td><td>0.0</td></tr>
+<tr><td>Služebna</td><td>04</td><td>0.45</td><td>2.96</td><td>0.0</td><td>1220.0</td><td>750.31</td><td>419.0</td><td>765.0</td><td>196710.0</td><td>85.57</td><td>4911</td><td>0.0</td></tr>
+</tbody></table></div>
+<h2>Snímky nad 33,33 ms</h2>
+<p>Žádný ve 30 jízdách.</p>
+<p>Ve zkušební sadě Ledger 01 v předchozí fázi padl jeden snímek na 460,206 ms u recepce při návratu od kartotéky, 38,29 m, tick 2005. Pipeline držela 515, GPU 5,516 ms, render CPU 1,008 ms. Samotná tato čísla nevysvětlují čekání. Historické špičky 126,91 ms a 111,56 ms rovněž zůstávají bez prokázané příčiny. Oddělené <a href="data/preliminary/metrics.json">předběžné měření</a> používá PCK Ledger 01, SHA-256 2c33fd6198c3eadb2a5775db8674229fcc0adbc380e9da4ebcd681f1356081f9.</p>
+<h2>Jednotlivé běhy</h2>
+<div class="table"><table><thead>
+<tr><th>Série</th><th>s</th><th>1%</th><th>FPS</th><th>P99</th><th>Max</th><th>°C max</th><th>Term. vzorky</th><th>RAM</th><th>VRAM</th></tr>
+</thead><tbody>
+<tr><td>before0-0</td><td>52.023</td><td>90.157</td><td>138.766</td><td>10.373</td><td>13.382</td><td>83.88</td><td>0.0</td><td>2621.8</td><td>2168.192</td></tr>
+<tr><td>before1-0</td><td>52.025</td><td>90.86</td><td>139.305</td><td>10.326</td><td>14.504</td><td>87.41</td><td>0.0</td><td>2623.0</td><td>2166.578</td></tr>
+<tr><td>before2-0</td><td>52.022</td><td>91.062</td><td>140.255</td><td>10.243</td><td>20.486</td><td>87.21</td><td>0.0</td><td>2639.3</td><td>2168.192</td></tr>
+<tr><td>after0-0</td><td>52.024</td><td>90.36</td><td>138.671</td><td>10.314</td><td>16.539</td><td>86.95</td><td>0.0</td><td>2946.4</td><td>2194.136</td></tr>
+<tr><td>after1-0</td><td>52.018</td><td>91.134</td><td>138.281</td><td>10.324</td><td>15.048</td><td>87.29</td><td>0.0</td><td>2958.2</td><td>2194.148</td></tr>
+<tr><td>after2-0</td><td>52.026</td><td>90.263</td><td>139.132</td><td>10.28</td><td>17.361</td><td>87.38</td><td>0.0</td><td>2943.5</td><td>2192.489</td></tr>
+<tr><td>before0-1</td><td>23.022</td><td>99.47</td><td>148.328</td><td>9.165</td><td>14.705</td><td>86.86</td><td>0.0</td><td>2492.9</td><td>1513.543</td></tr>
+<tr><td>before1-1</td><td>23.014</td><td>102.613</td><td>150.768</td><td>9.0</td><td>14.019</td><td>87.32</td><td>0.0</td><td>2492.3</td><td>1514.945</td></tr>
+<tr><td>before2-1</td><td>23.017</td><td>104.11</td><td>150.234</td><td>9.085</td><td>14.093</td><td>87.38</td><td>0.0</td><td>2519.4</td><td>1514.951</td></tr>
+<tr><td>after0-1</td><td>23.024</td><td>99.841</td><td>147.493</td><td>9.173</td><td>13.827</td><td>86.75</td><td>0.0</td><td>2808.5</td><td>1550.136</td></tr>
+<tr><td>after1-1</td><td>23.019</td><td>101.687</td><td>149.729</td><td>9.013</td><td>14.172</td><td>87.64</td><td>0.0</td><td>2791.4</td><td>1550.142</td></tr>
+<tr><td>after2-1</td><td>23.023</td><td>101.764</td><td>149.198</td><td>9.08</td><td>14.859</td><td>87.38</td><td>0.0</td><td>2806.7</td><td>1548.734</td></tr>
+<tr><td>before0-2</td><td>23.018</td><td>105.554</td><td>153.024</td><td>8.856</td><td>11.876</td><td>86.98</td><td>0.0</td><td>2566.6</td><td>1533.005</td></tr>
+<tr><td>before1-2</td><td>23.021</td><td>104.17</td><td>154.646</td><td>8.957</td><td>13.343</td><td>87.09</td><td>0.0</td><td>2544.2</td><td>1533.005</td></tr>
+<tr><td>before2-2</td><td>23.024</td><td>103.937</td><td>153.901</td><td>8.936</td><td>12.958</td><td>87.01</td><td>0.0</td><td>2550.4</td><td>1533.005</td></tr>
+<tr><td>after0-2</td><td>23.019</td><td>101.329</td><td>152.592</td><td>9.074</td><td>13.505</td><td>86.89</td><td>0.0</td><td>2883.8</td><td>1554.661</td></tr>
+<tr><td>after1-2</td><td>23.014</td><td>104.35</td><td>154.278</td><td>8.968</td><td>14.589</td><td>87.07</td><td>0.0</td><td>2904.6</td><td>1554.661</td></tr>
+<tr><td>after2-2</td><td>23.021</td><td>104.034</td><td>154.756</td><td>8.788</td><td>13.653</td><td>87.29</td><td>0.0</td><td>2903.9</td><td>1554.661</td></tr>
+<tr><td>before0-3</td><td>23.02</td><td>95.047</td><td>138.6</td><td>9.71</td><td>14.714</td><td>87.18</td><td>0.0</td><td>2566.0</td><td>1481.609</td></tr>
+<tr><td>before1-3</td><td>23.019</td><td>94.513</td><td>141.202</td><td>9.663</td><td>13.872</td><td>87.18</td><td>0.0</td><td>2550.6</td><td>1481.609</td></tr>
+<tr><td>before2-3</td><td>23.015</td><td>98.05</td><td>140.447</td><td>9.52</td><td>12.214</td><td>87.52</td><td>0.0</td><td>2550.3</td><td>1481.609</td></tr>
+<tr><td>after0-3</td><td>23.024</td><td>93.054</td><td>137.322</td><td>9.851</td><td>14.878</td><td>87.5</td><td>0.0</td><td>2872.5</td><td>1511.566</td></tr>
+<tr><td>after1-3</td><td>23.021</td><td>96.607</td><td>140.237</td><td>9.474</td><td>15.981</td><td>87.15</td><td>0.0</td><td>2835.3</td><td>1511.566</td></tr>
+<tr><td>after2-3</td><td>23.015</td><td>97.958</td><td>140.367</td><td>9.46</td><td>14.506</td><td>87.61</td><td>0.0</td><td>2814.9</td><td>1511.566</td></tr>
+<tr><td>before0-4</td><td>12.004</td><td>228.688</td><td>298.528</td><td>4.279</td><td>5.292</td><td>84.74</td><td>0.0</td><td>1177.8</td><td>730.028</td></tr>
+<tr><td>before1-4</td><td>12.001</td><td>238.879</td><td>304.028</td><td>4.117</td><td>4.43</td><td>85.23</td><td>0.0</td><td>1166.4</td><td>730.028</td></tr>
+<tr><td>before2-4</td><td>12.002</td><td>238.793</td><td>304.492</td><td>4.122</td><td>4.397</td><td>85.71</td><td>0.0</td><td>1163.3</td><td>730.028</td></tr>
+<tr><td>after0-4</td><td>12.002</td><td>239.428</td><td>303.995</td><td>4.103</td><td>4.654</td><td>84.54</td><td>0.0</td><td>1221.8</td><td>750.309</td></tr>
+<tr><td>after1-4</td><td>12.003</td><td>238.822</td><td>310.207</td><td>3.991</td><td>9.073</td><td>85.71</td><td>0.0</td><td>1220.0</td><td>750.309</td></tr>
+<tr><td>after2-4</td><td>12.001</td><td>242.192</td><td>310.364</td><td>4.041</td><td>4.652</td><td>85.57</td><td>0.0</td><td>1213.4</td><td>750.309</td></tr>
+</tbody></table></div>
+<h2>Jak zkontrolovat čísla</h2>
+<p><a href="data/final/metrics.json">Souhrn</a> obsahuje rozpad po místnostech, blesku, následném intervalu, akcích a odezvy kliknutí. <a href="data/final/tails.json">Události a sousední snímky</a> zachycují změnu vstupu, místnosti, terminálu, nástroje, přírůstek počítadla pipeline a jednotlivé snímky delší než 16,67 ms. První označený snímek nemusí být první rozsvícený pixel panelu. Interval akce končí změnou značky v ovladači. Z fyzického displeje ani z videa zde žádnou latenci neodvozuji.</p>
+<p>Každý běh má v data/final/frames tři tabulky GZip (samples, rss, nvidia). Časová razítka snímků jsou v µs, délky v ms. Použij Python 3.12 a spusť z kořene zdrojů <code>python tools/latency/field_018/tails.py docs/atlas-0.18/data/final</code> nad rozbalenou kopií. Původní výpočet v tools/latency/field_017/report.py potřebuje jednotlivé složky se soubory run.log a done. Rozhodná jsou plná data po odečtení jediné neúplné počáteční delty.</p>
+<h2>Viditelnost</h2>
+<p>Stejný výchozí pohled při zavřených dveřích bez ořezu a s ořezem ukazuje 734 → 106 objektů v nemocnici, 610 → 204 v kině, 555 → 155 v třídírně a 639 → 163 v kapli. Viz Ořez pro oba stavy, otočení a návrat. Jde o počty objektů. Při změně pohledu či stínového průchodu nelze výsledek mechanicky převést na procenta FPS. Zachován plný profil osvětlení, masky zakrytí, samostatné dveře a hledání stop. Vylepšené statické povrchy přenášejí kontakt jako atribut sloučené geometrie.</p><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="odezva04"><small>06 &nbsp; / &nbsp; ODEZVA 04</small><h1>Odezva během interakcí</h1>
+<p>Měřeno odděleně od hlavních tras na stejném notebooku, High 1920 × 1080. V každé sadě běží nový proces a izolovaný profil. A (before) je 0.17-dev I. B (after) je Ledger 04. Jde o tři páry pro služebnu a tři pro výbavu v N114-AFUXB-A. Ovladače vzniknou příkazem <code>python tools/latency/field_018/instrument.py VYSTUP</code> mimo src. Časy jsou intervaly mezi snímky při frame_post_draw v Godotu. První znamená první takto pozorovaný snímek po značce akce. Nejhorší znamená celé okno označené akce, nikoli délku animace. U prvních dvou časů je uveden medián tří běhů. Poslední sloupec bere maximum ze všech opakování. Paměť je celková alokace videa hlášená hrou v MiB.</p>
+<div class="table"><table><thead>
+<tr><th>Kde</th><th>Sestava</th><th>Úkon</th><th>První ms</th><th>Nejhorší ms</th><th>VRAM na začátku</th><th>VRAM vrchol</th><th>Max ms</th></tr>
+</thead><tbody>
+<tr><td>office</td><td>before</td><td>open_board</td><td>3.402</td><td>4.111</td><td>730.028</td><td>730.029</td><td>4.19</td></tr>
+<tr><td>office</td><td>before</td><td>map</td><td>3.049</td><td>3.338</td><td>730.029</td><td>730.033</td><td>3.352</td></tr>
+<tr><td>office</td><td>before</td><td>order</td><td>2.803</td><td>3.282</td><td>730.029</td><td>730.04</td><td>3.304</td></tr>
+<tr><td>office</td><td>before</td><td>difficulty</td><td>2.906</td><td>3.607</td><td>730.038</td><td>730.049</td><td>3.782</td></tr>
+<tr><td>office</td><td>before</td><td>close_board</td><td>2.934</td><td>3.527</td><td>730.038</td><td>730.038</td><td>3.737</td></tr>
+<tr><td>office</td><td>before</td><td>journal</td><td>13.308</td><td>13.308</td><td>730.038</td><td>731.17</td><td>13.649</td></tr>
+<tr><td>office</td><td>after</td><td>open_board</td><td>3.335</td><td>4.09</td><td>750.309</td><td>750.31</td><td>4.676</td></tr>
+<tr><td>office</td><td>after</td><td>map</td><td>2.81</td><td>3.717</td><td>750.31</td><td>750.332</td><td>4.143</td></tr>
+<tr><td>office</td><td>after</td><td>order</td><td>3.111</td><td>3.236</td><td>750.328</td><td>750.355</td><td>3.294</td></tr>
+<tr><td>office</td><td>after</td><td>difficulty</td><td>2.634</td><td>3.014</td><td>750.336</td><td>750.356</td><td>3.211</td></tr>
+<tr><td>office</td><td>after</td><td>close_board</td><td>2.674</td><td>3.596</td><td>750.336</td><td>750.336</td><td>3.665</td></tr>
+<tr><td>office</td><td>after</td><td>journal</td><td>11.932</td><td>11.932</td><td>750.336</td><td>751.844</td><td>12.389</td></tr>
+<tr><td>tools</td><td>before</td><td>light</td><td>6.947</td><td>11.2</td><td>2167.434</td><td>2167.597</td><td>11.573</td></tr>
+<tr><td>tools</td><td>before</td><td>select_camera</td><td>6.971</td><td>7.315</td><td>2167.434</td><td>2167.652</td><td>7.336</td></tr>
+<tr><td>tools</td><td>before</td><td>photograph</td><td>6.982</td><td>16.144</td><td>2167.434</td><td>2167.638</td><td>17.122</td></tr>
+<tr><td>tools</td><td>before</td><td>select_5</td><td>7.046</td><td>7.237</td><td>2167.434</td><td>2167.652</td><td>7.31</td></tr>
+<tr><td>tools</td><td>before</td><td>sample_5</td><td>6.955</td><td>10.822</td><td>2167.434</td><td>2167.605</td><td>11.048</td></tr>
+<tr><td>tools</td><td>before</td><td>journal</td><td>6.84</td><td>8.199</td><td>2167.545</td><td>2168.213</td><td>8.214</td></tr>
+<tr><td>tools</td><td>before</td><td>select_2</td><td>6.293</td><td>6.486</td><td>2167.552</td><td>2167.742</td><td>6.579</td></tr>
+<tr><td>tools</td><td>before</td><td>sample_2</td><td>6.263</td><td>8.4</td><td>2167.623</td><td>2167.903</td><td>9.215</td></tr>
+<tr><td>tools</td><td>before</td><td>select_3</td><td>7.768</td><td>7.943</td><td>2167.78</td><td>2167.971</td><td>8.198</td></tr>
+<tr><td>tools</td><td>before</td><td>sample_3</td><td>7.863</td><td>10.139</td><td>2167.78</td><td>2167.905</td><td>11.509</td></tr>
+<tr><td>tools</td><td>before</td><td>select_6</td><td>7.733</td><td>8.895</td><td>2168.03</td><td>2168.221</td><td>8.915</td></tr>
+<tr><td>tools</td><td>before</td><td>sample_6</td><td>8.633</td><td>11.156</td><td>2168.036</td><td>2168.071</td><td>11.242</td></tr>
+<tr><td>tools</td><td>after</td><td>light</td><td>7.008</td><td>10.991</td><td>2192.054</td><td>2192.217</td><td>12.611</td></tr>
+<tr><td>tools</td><td>after</td><td>select_camera</td><td>7.077</td><td>7.375</td><td>2192.054</td><td>2192.271</td><td>7.382</td></tr>
+<tr><td>tools</td><td>after</td><td>photograph</td><td>7.115</td><td>17.994</td><td>2192.054</td><td>2192.266</td><td>18.383</td></tr>
+<tr><td>tools</td><td>after</td><td>select_5</td><td>7.092</td><td>7.235</td><td>2192.054</td><td>2192.271</td><td>7.262</td></tr>
+<tr><td>tools</td><td>after</td><td>sample_5</td><td>7.027</td><td>11.323</td><td>2192.054</td><td>2192.514</td><td>12.219</td></tr>
+<tr><td>tools</td><td>after</td><td>journal</td><td>6.97</td><td>9.898</td><td>2192.461</td><td>2193.004</td><td>10.369</td></tr>
+<tr><td>tools</td><td>after</td><td>select_2</td><td>6.518</td><td>6.979</td><td>2192.463</td><td>2192.653</td><td>8.094</td></tr>
+<tr><td>tools</td><td>after</td><td>sample_2</td><td>6.58</td><td>8.677</td><td>2192.534</td><td>2192.87</td><td>9.636</td></tr>
+<tr><td>tools</td><td>after</td><td>select_3</td><td>7.792</td><td>8.174</td><td>2192.692</td><td>2192.882</td><td>10.925</td></tr>
+<tr><td>tools</td><td>after</td><td>sample_3</td><td>7.898</td><td>10.068</td><td>2192.692</td><td>2192.79</td><td>11.394</td></tr>
+<tr><td>tools</td><td>after</td><td>select_6</td><td>8.579</td><td>8.793</td><td>2192.821</td><td>2193.011</td><td>9.363</td></tr>
+<tr><td>tools</td><td>after</td><td>sample_6</td><td>7.918</td><td>10.112</td><td>2192.826</td><td>2192.886</td><td>10.856</td></tr>
+</tbody></table></div>
+<p><a href="data/final/events.json">Čísla jednotlivých pokusů</a> · <a href="data/final/events/">Snímky a záznamy</a>. V kanceláři se rám a držení LS-3 připraví před zobrazením příručky a skryjí se. Protokol OFFICE_MEM ověřuje existenci připravené instance a velikost celkové alokace. Rozdíl od prvního J měří dodatečnou paměť po přípravě. Samotnou cenu přípravy nelze z celého viewportu přesně odečíst.</p>
+<p>Ovladač vybere místo u stop pro srovnatelné podmínky, během měření výměny předmětu a odběru používá vstupní události. Zůstává oddělený od průchodů a záznamu celého případu. Vybavení v pořadí kláves je svítilna, tampon, štětec, fotoaparát, pinzeta a páska. Vyžádání obrázku z GPU je stále synchronní. Ukládání JPEG se dokončuje na pozadí s čekáním při zavírání. <a href="data/checks/shutterY.txt.gz">Kontrola zavření při fotografování</a>.</p>
+<h2>Čtyři odběry</h2>
+<p>Ve třech spuštěních při odběru krve byl medián nejdelšího snímku 8,677 ms, jednotlivé maximum 9,636 ms. U štětce bylo maximum 11,394 ms, u pinzety 12,219 ms a u pásky 10,856 ms. To neověřuje pohyb kloubů. Ten je vidět v <a href="#odbery">samostatném porovnání 03 a 04</a>.</p>
+<p>Při fotografování byl nejdelší interval 18,383 ms oproti 17,122 ms v I. Medián maxim narostl z 16,144 na 17,994 ms. Tato operace nadále přesahuje 16,67 ms a vyžaduje samostatné profilování práce při čtení snímku z grafické karty. U prvního otevření J ve služebně byl medián maxima 11,932 ms oproti 13,308 ms. V terénu stoupl z 8,199 na 9,898 ms.</p><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="mistnosti"><small>07 &nbsp; / &nbsp; MÍSTNOSTI</small><h1>Místnosti ve dvou pohledech</h1>
+<p>Každá dvojice ukazuje související polohu kamery ve verzi I a 02. Přetahování předělu nabízí offline galerie. <a href="data/poses.json">Polohy kamery 02</a> zahrnují směr, FOV a stav svítilny. V <a href="data/rooms.csv">tabulce</a> jsou i další detaily. Jde o shodu identity místnosti a odpovídajícího úhlu. Osvětlení a pohyblivé prvky nejsou zamčené na stejnou fázi. Jméno v seznamu zůstává dřívějším označením. Názvy v úvodu spisu se mohou lišit. Automatická kontrola souborů nehodnotí uměleckou kvalitu ani všechna místa překryvu. Na snímcích mohou být vidět nálezy.</p>
+<div class="table"><table><thead>
+<tr><th>Mapa</th><th>ID</th><th>Dřívější název</th><th>Pohled A</th><th>Pohled B</th><th>Detailů</th></tr>
+</thead><tbody>
+<tr><td>Nemocnice</td><td>corrA</td><td>Corridor A</td><td><a href="images/before-roomsZ/audit-0-corrA-a.jpg">I</a> → <a href="images/roomsZ/0-corrA-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-0-corrA-b.jpg">I</a> → <a href="images/roomsZ/0-corrA-b.jpg">02</a></td><td>1</td></tr>
+<tr><td>Nemocnice</td><td>corrB</td><td>Corridor B</td><td><a href="images/before-roomsZ/audit-0-corrB-a.jpg">I</a> → <a href="images/roomsZ/0-corrB-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-0-corrB-b.jpg">I</a> → <a href="images/roomsZ/0-corrB-b.jpg">02</a></td><td>1</td></tr>
+<tr><td>Nemocnice</td><td>exam</td><td>Examination room</td><td><a href="images/before-roomsZ/audit-0-exam-a.jpg">I</a> → <a href="images/roomsZ/0-exam-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-0-exam-b.jpg">I</a> → <a href="images/roomsZ/0-exam-b.jpg">02</a></td><td>1</td></tr>
+<tr><td>Nemocnice</td><td>janitor</td><td>Maintenance</td><td><a href="images/before-roomsZ/audit-0-janitor-a.jpg">I</a> → <a href="images/roomsZ/0-janitor-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-0-janitor-b.jpg">I</a> → <a href="images/roomsZ/0-janitor-b.jpg">02</a></td><td>1</td></tr>
+<tr><td>Nemocnice</td><td>lobby</td><td>Reception</td><td><a href="images/before-roomsZ/audit-0-lobby-a.jpg">I</a> → <a href="images/roomsZ/0-lobby-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-0-lobby-b.jpg">I</a> → <a href="images/roomsZ/0-lobby-b.jpg">02</a></td><td>2</td></tr>
+<tr><td>Nemocnice</td><td>morgue</td><td>Pathology</td><td><a href="images/before-roomsZ/audit-0-morgue-a.jpg">I</a> → <a href="images/roomsZ/0-morgue-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-0-morgue-b.jpg">I</a> → <a href="images/roomsZ/0-morgue-b.jpg">02</a></td><td>1</td></tr>
+<tr><td>Nemocnice</td><td>nurse</td><td>Nurses’ station</td><td><a href="images/before-roomsZ/audit-0-nurse-a.jpg">I</a> → <a href="images/roomsZ/0-nurse-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-0-nurse-b.jpg">I</a> → <a href="images/roomsZ/0-nurse-b.jpg">02</a></td><td>3</td></tr>
+<tr><td>Nemocnice</td><td>office</td><td>Consultant</td><td><a href="images/before-roomsZ/audit-0-office-a.jpg">I</a> → <a href="images/roomsZ/0-office-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-0-office-b.jpg">I</a> → <a href="images/roomsZ/0-office-b.jpg">02</a></td><td>1</td></tr>
+<tr><td>Nemocnice</td><td>or</td><td>Theatre annexe</td><td><a href="images/before-roomsZ/audit-0-or-a.jpg">I</a> → <a href="images/roomsZ/0-or-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-0-or-b.jpg">I</a> → <a href="images/roomsZ/0-or-b.jpg">02</a></td><td>2</td></tr>
+<tr><td>Nemocnice</td><td>r103</td><td>Room 103</td><td><a href="images/before-roomsZ/audit-0-r103-a.jpg">I</a> → <a href="images/roomsZ/0-r103-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-0-r103-b.jpg">I</a> → <a href="images/roomsZ/0-r103-b.jpg">02</a></td><td>2</td></tr>
+<tr><td>Nemocnice</td><td>r104</td><td>Room 104</td><td><a href="images/before-roomsZ/audit-0-r104-a.jpg">I</a> → <a href="images/roomsZ/0-r104-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-0-r104-b.jpg">I</a> → <a href="images/roomsZ/0-r104-b.jpg">02</a></td><td>3</td></tr>
+<tr><td>Nemocnice</td><td>records</td><td>Medical records</td><td><a href="images/before-roomsZ/audit-0-records-a.jpg">I</a> → <a href="images/roomsZ/0-records-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-0-records-b.jpg">I</a> → <a href="images/roomsZ/0-records-b.jpg">02</a></td><td>1</td></tr>
+<tr><td>Nemocnice</td><td>staff</td><td>Day room</td><td><a href="images/before-roomsZ/audit-0-staff-a.jpg">I</a> → <a href="images/roomsZ/0-staff-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-0-staff-b.jpg">I</a> → <a href="images/roomsZ/0-staff-b.jpg">02</a></td><td>1</td></tr>
+<tr><td>Nemocnice</td><td>storage</td><td>Linen store</td><td><a href="images/before-roomsZ/audit-0-storage-a.jpg">I</a> → <a href="images/roomsZ/0-storage-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-0-storage-b.jpg">I</a> → <a href="images/roomsZ/0-storage-b.jpg">02</a></td><td>3</td></tr>
+<tr><td>Nemocnice</td><td>tech</td><td>Plant room</td><td><a href="images/before-roomsZ/audit-0-tech-a.jpg">I</a> → <a href="images/roomsZ/0-tech-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-0-tech-b.jpg">I</a> → <a href="images/roomsZ/0-tech-b.jpg">02</a></td><td>1</td></tr>
+<tr><td>Kino</td><td>A</td><td>Film store</td><td><a href="images/before-roomsZ/audit-1-A-a.jpg">I</a> → <a href="images/roomsZ/1-A-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-A-b.jpg">I</a> → <a href="images/roomsZ/1-A-b.jpg">02</a></td><td>5</td></tr>
+<tr><td>Kino</td><td>cans</td><td>Public film library</td><td><a href="images/before-roomsZ/audit-1-cans-a.jpg">I</a> → <a href="images/roomsZ/1-cans-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-cans-b.jpg">I</a> → <a href="images/roomsZ/1-cans-b.jpg">02</a></td><td>2</td></tr>
+<tr><td>Kino</td><td>coat</td><td>Cloakroom</td><td><a href="images/before-roomsZ/audit-1-coat-a.jpg">I</a> → <a href="images/roomsZ/1-coat-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-coat-b.jpg">I</a> → <a href="images/roomsZ/1-coat-b.jpg">02</a></td><td>4</td></tr>
+<tr><td>Kino</td><td>foyer</td><td>Foyer</td><td><a href="images/before-roomsZ/audit-1-foyer-a.jpg">I</a> → <a href="images/roomsZ/1-foyer-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-foyer-b.jpg">I</a> → <a href="images/roomsZ/1-foyer-b.jpg">02</a></td><td>3</td></tr>
+<tr><td>Kino</td><td>hall</td><td>Public cinema</td><td><a href="images/before-roomsZ/audit-1-hall-a.jpg">I</a> → <a href="images/roomsZ/1-hall-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-hall-b.jpg">I</a> → <a href="images/roomsZ/1-hall-b.jpg">02</a></td><td>2</td></tr>
+<tr><td>Kino</td><td>L</td><td>Rewind room</td><td><a href="images/before-roomsZ/audit-1-L-a.jpg">I</a> → <a href="images/roomsZ/1-L-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-L-b.jpg">I</a> → <a href="images/roomsZ/1-L-b.jpg">02</a></td><td>5</td></tr>
+<tr><td>Kino</td><td>lounge</td><td>Interval lounge</td><td><a href="images/before-roomsZ/audit-1-lounge-a.jpg">I</a> → <a href="images/roomsZ/1-lounge-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-lounge-b.jpg">I</a> → <a href="images/roomsZ/1-lounge-b.jpg">02</a></td><td>3</td></tr>
+<tr><td>Kino</td><td>O</td><td>Manager’s office</td><td><a href="images/before-roomsZ/audit-1-O-a.jpg">I</a> → <a href="images/roomsZ/1-O-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-O-b.jpg">I</a> → <a href="images/roomsZ/1-O-b.jpg">02</a></td><td>3</td></tr>
+<tr><td>Kino</td><td>R</td><td>Box office</td><td><a href="images/before-roomsZ/audit-1-R-a.jpg">I</a> → <a href="images/roomsZ/1-R-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-R-b.jpg">I</a> → <a href="images/roomsZ/1-R-b.jpg">02</a></td><td>4</td></tr>
+<tr><td>Kino</td><td>rewind</td><td>Preview room</td><td><a href="images/before-roomsZ/audit-1-rewind-a.jpg">I</a> → <a href="images/roomsZ/1-rewind-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-rewind-b.jpg">I</a> → <a href="images/roomsZ/1-rewind-b.jpg">02</a></td><td>3</td></tr>
+<tr><td>Kino</td><td>S</td><td>Projection booth</td><td><a href="images/before-roomsZ/audit-1-S-a.jpg">I</a> → <a href="images/roomsZ/1-S-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-S-b.jpg">I</a> → <a href="images/roomsZ/1-S-b.jpg">02</a></td><td>7</td></tr>
+<tr><td>Kino</td><td>T</td><td>Plant room</td><td><a href="images/before-roomsZ/audit-1-T-a.jpg">I</a> → <a href="images/roomsZ/1-T-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-T-b.jpg">I</a> → <a href="images/roomsZ/1-T-b.jpg">02</a></td><td>9</td></tr>
+<tr><td>Kino</td><td>ticket</td><td>Ticket lobby</td><td><a href="images/before-roomsZ/audit-1-ticket-a.jpg">I</a> → <a href="images/roomsZ/1-ticket-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-ticket-b.jpg">I</a> → <a href="images/roomsZ/1-ticket-b.jpg">02</a></td><td>2</td></tr>
+<tr><td>Kino</td><td>ushers</td><td>Usher&#x27;s office</td><td><a href="images/before-roomsZ/audit-1-ushers-a.jpg">I</a> → <a href="images/roomsZ/1-ushers-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-ushers-b.jpg">I</a> → <a href="images/roomsZ/1-ushers-b.jpg">02</a></td><td>4</td></tr>
+<tr><td>Kino</td><td>V</td><td>Staff entrance</td><td><a href="images/before-roomsZ/audit-1-V-a.jpg">I</a> → <a href="images/roomsZ/1-V-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-V-b.jpg">I</a> → <a href="images/roomsZ/1-V-b.jpg">02</a></td><td>3</td></tr>
+<tr><td>Kino</td><td>X</td><td>Auditorium</td><td><a href="images/before-roomsZ/audit-1-X-a.jpg">I</a> → <a href="images/roomsZ/1-X-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-1-X-b.jpg">I</a> → <a href="images/roomsZ/1-X-b.jpg">02</a></td><td>3</td></tr>
+<tr><td>Třídírna</td><td>A</td><td>Delivery records</td><td><a href="images/before-roomsZ/audit-2-A-a.jpg">I</a> → <a href="images/roomsZ/2-A-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-2-A-b.jpg">I</a> → <a href="images/roomsZ/2-A-b.jpg">02</a></td><td>4</td></tr>
+<tr><td>Třídírna</td><td>cage</td><td>Secure store</td><td><a href="images/before-roomsZ/audit-2-cage-a.jpg">I</a> → <a href="images/roomsZ/2-cage-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-2-cage-b.jpg">I</a> → <a href="images/roomsZ/2-cage-b.jpg">02</a></td><td>2</td></tr>
+<tr><td>Třídírna</td><td>claims</td><td>Claims office</td><td><a href="images/before-roomsZ/audit-2-claims-a.jpg">I</a> → <a href="images/roomsZ/2-claims-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-2-claims-b.jpg">I</a> → <a href="images/roomsZ/2-claims-b.jpg">02</a></td><td>3</td></tr>
+<tr><td>Třídírna</td><td>counter</td><td>Parcel acceptance</td><td><a href="images/before-roomsZ/audit-2-counter-a.jpg">I</a> → <a href="images/roomsZ/2-counter-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-2-counter-b.jpg">I</a> → <a href="images/roomsZ/2-counter-b.jpg">02</a></td><td>3</td></tr>
+<tr><td>Třídírna</td><td>hall</td><td>Parcel concourse</td><td><a href="images/before-roomsZ/audit-2-hall-a.jpg">I</a> → <a href="images/roomsZ/2-hall-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-2-hall-b.jpg">I</a> → <a href="images/roomsZ/2-hall-b.jpg">02</a></td><td>2</td></tr>
+<tr><td>Třídírna</td><td>L</td><td>Registered-mail cage</td><td><a href="images/before-roomsZ/audit-2-L-a.jpg">I</a> → <a href="images/roomsZ/2-L-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-2-L-b.jpg">I</a> → <a href="images/roomsZ/2-L-b.jpg">02</a></td><td>5</td></tr>
+<tr><td>Třídírna</td><td>lockers</td><td>Street entrance</td><td><a href="images/before-roomsZ/audit-2-lockers-a.jpg">I</a> → <a href="images/roomsZ/2-lockers-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-2-lockers-b.jpg">I</a> → <a href="images/roomsZ/2-lockers-b.jpg">02</a></td><td>2</td></tr>
+<tr><td>Třídírna</td><td>O</td><td>Sorting hall</td><td><a href="images/before-roomsZ/audit-2-O-a.jpg">I</a> → <a href="images/roomsZ/2-O-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-2-O-b.jpg">I</a> → <a href="images/roomsZ/2-O-b.jpg">02</a></td><td>8</td></tr>
+<tr><td>Třídírna</td><td>pallet</td><td>Weighing bay</td><td><a href="images/before-roomsZ/audit-2-pallet-a.jpg">I</a> → <a href="images/roomsZ/2-pallet-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-2-pallet-b.jpg">I</a> → <a href="images/roomsZ/2-pallet-b.jpg">02</a></td><td>4</td></tr>
+<tr><td>Třídírna</td><td>pigeon</td><td>Lost mail</td><td><a href="images/before-roomsZ/audit-2-pigeon-a.jpg">I</a> → <a href="images/roomsZ/2-pigeon-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-2-pigeon-b.jpg">I</a> → <a href="images/roomsZ/2-pigeon-b.jpg">02</a></td><td>3</td></tr>
+<tr><td>Třídírna</td><td>R</td><td>Goods reception</td><td><a href="images/before-roomsZ/audit-2-R-a.jpg">I</a> → <a href="images/roomsZ/2-R-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-2-R-b.jpg">I</a> → <a href="images/roomsZ/2-R-b.jpg">02</a></td><td>3</td></tr>
+<tr><td>Třídírna</td><td>S</td><td>Supervisor’s office</td><td><a href="images/before-roomsZ/audit-2-S-a.jpg">I</a> → <a href="images/roomsZ/2-S-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-2-S-b.jpg">I</a> → <a href="images/roomsZ/2-S-b.jpg">02</a></td><td>6</td></tr>
+<tr><td>Třídírna</td><td>T</td><td>Tool store</td><td><a href="images/before-roomsZ/audit-2-T-a.jpg">I</a> → <a href="images/roomsZ/2-T-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-2-T-b.jpg">I</a> → <a href="images/roomsZ/2-T-b.jpg">02</a></td><td>6</td></tr>
+<tr><td>Třídírna</td><td>V</td><td>Staff entrance</td><td><a href="images/before-roomsZ/audit-2-V-a.jpg">I</a> → <a href="images/roomsZ/2-V-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-2-V-b.jpg">I</a> → <a href="images/roomsZ/2-V-b.jpg">02</a></td><td>4</td></tr>
+<tr><td>Třídírna</td><td>X</td><td>Loading bay</td><td><a href="images/before-roomsZ/audit-2-X-a.jpg">I</a> → <a href="images/roomsZ/2-X-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-2-X-b.jpg">I</a> → <a href="images/roomsZ/2-X-b.jpg">02</a></td><td>6</td></tr>
+<tr><td>Kaple</td><td>A</td><td>Parish archive</td><td><a href="images/before-roomsZ/audit-3-A-a.jpg">I</a> → <a href="images/roomsZ/3-A-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-3-A-b.jpg">I</a> → <a href="images/roomsZ/3-A-b.jpg">02</a></td><td>4</td></tr>
+<tr><td>Kaple</td><td>choir</td><td>Choir rehearsal room</td><td><a href="images/before-roomsZ/audit-3-choir-a.jpg">I</a> → <a href="images/roomsZ/3-choir-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-3-choir-b.jpg">I</a> → <a href="images/roomsZ/3-choir-b.jpg">02</a></td><td>4</td></tr>
+<tr><td>Kaple</td><td>entry</td><td>West porch</td><td><a href="images/before-roomsZ/audit-3-entry-a.jpg">I</a> → <a href="images/roomsZ/3-entry-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-3-entry-b.jpg">I</a> → <a href="images/roomsZ/3-entry-b.jpg">02</a></td><td>4</td></tr>
+<tr><td>Kaple</td><td>font</td><td>Baptistery</td><td><a href="images/before-roomsZ/audit-3-font-a.jpg">I</a> → <a href="images/roomsZ/3-font-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-3-font-b.jpg">I</a> → <a href="images/roomsZ/3-font-b.jpg">02</a></td><td>2</td></tr>
+<tr><td>Kaple</td><td>hall</td><td>Public sanctuary</td><td><a href="images/before-roomsZ/audit-3-hall-a.jpg">I</a> → <a href="images/roomsZ/3-hall-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-3-hall-b.jpg">I</a> → <a href="images/roomsZ/3-hall-b.jpg">02</a></td><td>2</td></tr>
+<tr><td>Kaple</td><td>L</td><td>Sacristy</td><td><a href="images/before-roomsZ/audit-3-L-a.jpg">I</a> → <a href="images/roomsZ/3-L-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-3-L-b.jpg">I</a> → <a href="images/roomsZ/3-L-b.jpg">02</a></td><td>8</td></tr>
+<tr><td>Kaple</td><td>O</td><td>Side chapel</td><td><a href="images/before-roomsZ/audit-3-O-a.jpg">I</a> → <a href="images/roomsZ/3-O-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-3-O-b.jpg">I</a> → <a href="images/roomsZ/3-O-b.jpg">02</a></td><td>4</td></tr>
+<tr><td>Kaple</td><td>porch</td><td>Narthex</td><td><a href="images/before-roomsZ/audit-3-porch-a.jpg">I</a> → <a href="images/roomsZ/3-porch-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-3-porch-b.jpg">I</a> → <a href="images/roomsZ/3-porch-b.jpg">02</a></td><td>3</td></tr>
+<tr><td>Kaple</td><td>R</td><td>Vestry</td><td><a href="images/before-roomsZ/audit-3-R-a.jpg">I</a> → <a href="images/roomsZ/3-R-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-3-R-b.jpg">I</a> → <a href="images/roomsZ/3-R-b.jpg">02</a></td><td>6</td></tr>
+<tr><td>Kaple</td><td>register</td><td>Parish registry</td><td><a href="images/before-roomsZ/audit-3-register-a.jpg">I</a> → <a href="images/roomsZ/3-register-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-3-register-b.jpg">I</a> → <a href="images/roomsZ/3-register-b.jpg">02</a></td><td>4</td></tr>
+<tr><td>Kaple</td><td>robes</td><td>Robing room</td><td><a href="images/before-roomsZ/audit-3-robes-a.jpg">I</a> → <a href="images/roomsZ/3-robes-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-3-robes-b.jpg">I</a> → <a href="images/roomsZ/3-robes-b.jpg">02</a></td><td>4</td></tr>
+<tr><td>Kaple</td><td>S</td><td>Choir room</td><td><a href="images/before-roomsZ/audit-3-S-a.jpg">I</a> → <a href="images/roomsZ/3-S-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-3-S-b.jpg">I</a> → <a href="images/roomsZ/3-S-b.jpg">02</a></td><td>8</td></tr>
+<tr><td>Kaple</td><td>T</td><td>Organ loft</td><td><a href="images/before-roomsZ/audit-3-T-a.jpg">I</a> → <a href="images/roomsZ/3-T-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-3-T-b.jpg">I</a> → <a href="images/roomsZ/3-T-b.jpg">02</a></td><td>5</td></tr>
+<tr><td>Kaple</td><td>V</td><td>Porch</td><td><a href="images/before-roomsZ/audit-3-V-a.jpg">I</a> → <a href="images/roomsZ/3-V-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-3-V-b.jpg">I</a> → <a href="images/roomsZ/3-V-b.jpg">02</a></td><td>4</td></tr>
+<tr><td>Kaple</td><td>X</td><td>Nave</td><td><a href="images/before-roomsZ/audit-3-X-a.jpg">I</a> → <a href="images/roomsZ/3-X-a.jpg">02</a></td><td><a href="images/before-roomsZ/audit-3-X-b.jpg">I</a> → <a href="images/roomsZ/3-X-b.jpg">02</a></td><td>4</td></tr>
+</tbody></table></div>
+<p>Další tři pohledy na kapli ukazují <a href="images/roomsZ/3-dark.jpg">tmu</a>, <a href="images/roomsZ/3-flash.jpg">blesk</a> a <a href="images/roomsZ/3-lancet.jpg">vysoké okno</a>. Nejsou započtené jako další místnosti.</p><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="vytvarno"><small>08 &nbsp; / &nbsp; HODNOCENÍ</small><h1>Jak hodnotit změny obrazu a hratelnosti</h1>
+<p><a href="#odbery">Pohyb rukou v 04</a> doplňuje samostatné měření odběru a návratu. <a href="#sluzebna">Dodatek pro výdejnu a obě tabule</a> dokládá přechod z 02 na 03. Zbytek této kapitoly srovnává I a 02.</p>
+<p>Toto je vlastní výtvarné hodnocení. Výsledek nezávislého testování zůstává otevřený. <a href="index.html">Galerie</a> po rozbalení začne ve služebně. Vyber kategorii, polohu a detail. V porovnání je I nalevo a Ledger 02 napravo. Místa činu, rozečtené stránky a výsledky mohou prozradit řešení. Při prvním hraní je nech skryté.</p>
+<h2>Modely a světlo</h2>
+<p><a href="data/models.csv">Registr jednotlivých položek</a> · <a href="data/models.json">Díly, materiály, původní a aktuální použití</a> · <a href="#mistnosti">61 místností podle ID</a></p>
+<p>Identita se řídí celou cestou. Dva modely se stejným názvem v jiné složce jsou samostatné položky. Počet zdrojů proti d846561 se nezměnil. Soupis obsahuje <strong>184 GLB + 5 RES</strong>. U každého jsou dva úhly v kontrolním světle exportu. V sestavě se služebnou a dvojicí případů pro každou mapu bylo při sestavování scény zachyceno 154 cest. Nezachycení ve vzorku nelze považovat za důkaz nepoužívání. Pro tyto případy jsou v atlasu i studiové pohledy a zvláštní vzorky. Pole usage, after a faces v tabulce rozlišují vazby při sestavení a po zpracování. Záběr v inspekčním osvětlení ani název na seznamu nedokládá automaticky expozici v rozehrané místnosti.</p>
+<div class="table"><table><thead>
+<tr><th>Zásah</th><th>Kusů</th><th>Jak výsledek kontrolovat</th></tr>
+</thead><tbody>
+<tr><td>Sada workshop</td><td>27</td><td>Stejné úhly modelů w17, hrany dřeva, kresba čalounění, švy, hlína a listy rostlin. Mapa fittings_relief nese lokální reliéf.</td></tr>
+<tr><td>Přístroje a přenosné věci</td><td>9</td><td>Pouzdro, spáry, rohy a ovládací prvky. Samostatně zkontrolovat ve velikosti v ruce.</td></tr>
+<tr><td>Nemocniční lůžka</td><td>3</td><td>Vrstvy textilu, obrys matrace, rám a kolečka. Porovnat také pokoj 104 z boku.</td></tr>
+<tr><td>Pracovní kufr</td><td>1</td><td>Vnitřní dělení, madlo, zámky a drobné lahvičky.</td></tr>
+<tr><td>Ostatní GLB s prokazatelnou změnou kontaktu</td><td>142</td><td>Stín v místech vzájemného zakrytí ze sítě, bez ručního přemodelování.</td></tr>
+<tr><td>Bez prokázaného přínosu</td><td>2</td><td>U crucifix.glb nepřinesl přepočet měřitelný lokální rozdíl. Starý ghost.glb zůstal bez zásahu.</td></tr>
+<tr><td>Ruka a úchopy</td><td>5</td><td>Stejná data sítě a kostry, změna na straně materiálu a řízení pohybu.</td></tr>
+</tbody></table></div>
+<p>Celkem se změnilo 183 GLB, u 182 lze ukázat konkrétní zásah nad rámec přebalení. Počet trojúhelníků se změnil u 21. Tato čísla nejsou počtem samostatně výtvarně schválených kusů. Zdrojová data obsahují vrstvy povrchu i geometrie. U vybavení se pracuje se směrem dřeva, maskou drsnosti v zelené a kovovosti v modré. Zapečené ztlumení styku povrchů používá dvacet směrů a COLOR_0. Sloučené plochy používají přenesený atribut v UV. Není to druhá sada globálního osvětlení. Hladké jednobarevné původní díly bez plného UV rozvinutí zůstávají limitem mikrodetailů.</p>
+<h3>Jak v galerii oddělit změnu od přínosu</h3>
+<p>U každého z 189 původních zdrojů lze v kategorii <strong>Modely</strong> otevřít dva statické páry a samostatnou otočku nové verze. Šipky posouvají záběry. Tlačítko <strong>Otočka 360°</strong> spustí záznam z Godotu ve smyčce. Úplná kontrola dekódování prošla pro 9 072 snímků, všech 48 poloh u každé jednotlivé otočky má různá obrazová data. Kamera obíhá kolem celého modelu ve dvou světlech, měřítko se vejde do rámu, výška kamery je větší nad plochými předměty. Otočky zachycují výchozí podoby sestav. Animace prstů a obrazovek jsou vidět až při používání. Záběry neukazují, jak rychle hra běží.</p>
+<p><a href="data/review.json">Registr snímků, variant a výsledků</a> spojuje ID modelu s použitím, pohledem v interiéru, variantou kamery, kontrolou a náhradou. Kódy a záběry v registru mohou obsahovat stopy. Při sestavení se objevilo 154 zdrojů. V dalších 42 opakováních z matice 55 případů se objevilo devět dalších cest s příznakem viditelnosti ve stromu. Patří sem čtyři přenášené věci, tři útržky, jedna varianta vybavení a také krátce přidané kleště, které původní nemocnice při převodu na vyšetřování ze scény odebírá. <strong>163 zachycených cest neznamená 163 objektů na obrazovce.</strong> Strom neregistruje překrytí, ořez kamery nebo finální sloučení. Zbývajících 26 cest zahrnuje dvanáct starých kusů nábytku přesměrovaných přes props.gd na vybavení Workshop, tři starší režimy, čtyři dřívější úchopy, sluchátko na vyžádání a šest zdrojů bez doložené vazby v tomto vzorku. Předběžné načtení scény nedokazuje její zobrazení.</p>
+<p>K původním snímkům místností přibylo <strong>282 pohledů podle souřadnic modelů</strong>, z toho 270 s protějškem I. Jsou k dispozici po povolení důkazů. Režim <strong>Na místě</strong> ukazuje záběr z exportu s běžnými světly, včetně tmy a přepalů svítilny. V režimech <strong>Kontrolní světlo</strong> a <strong>Další úhel</strong> používá jen externí zkušební kamera pomocný teplý reflektor, aby šlo číst i tmavé předměty. Reflektor ve Windows balíčku není. Vodítkem pro kameru byl společný obal sítě před sloučením. Záznam pak vznikl při běžném slučování. Tři paprsky byly pouze prvotní pomůcka k určení polohy, počet v datech se nevztahuje na ruční korekci pohledu. Vystředění neprokazuje, že každý díl vystoupil zpoza stěny, že lze ze stejného místa stát na zemi nebo že generátor postavil totožný předmět v každé verzi. Na boční záběry se proto vraťte zejména u výklopné skříně, zásuvky v márnici, ventilace, stolní lampy a pásky. Uvnitř uzavřené skříně přetrvává překrytí konstrukcí.</p>
+<p><a href="data/pair-gaps.csv">Číselný rozdíl pevných záběrů</a> je počet obrazových bodů ze 784 × 618, které se po dekódování JPG změnily alespoň v jednom kanálu RGB o jeden, osm nebo dvacet stupňů. Poslední sloupec je součet absolutních rozdílů všech kanálů. U 150 zdrojů se změnilo aspoň 1 000 pixelů při prahu osm v jednom z úhlů, u 22 ani sto. Devět párů modelů se v obou záběrech shoduje na pixel. Jde o pět RES a o fray, lining, tent a thread. Výsledek závisí i na přepisu materiálu, kompresi, světle a úhlu. Ani změněná data barev vrcholů nemusí znamenat změnu výsledného vzhledu.</p>
+<h3>Ruční porovnání 40 cílených zásahů</h3>
+<p>U <strong>26 ze 40</strong> cílených úprav je podle mého srovnání obou úhlů konkrétní zlepšení vidět už při prohlídce modelu. Počítám přínos v detailu, bez předpokladu, že jej hráč rozezná z dálky ve tmě. Zbylých 14 má nevýrazný nebo sporný výsledek. Zbývajících 149 zdrojů nezapočítávám mezi vizuálně schválené kusy. Změna počtu trojúhelníků je cena zdrojové sítě, nikoli doba GPU. Přílohy místností mohou obsahovat nálezy.</p>
+<div class="table"><table><thead>
+<tr><th>ID a model</th><th>Srovnání</th><th>Rozdíl trojúhelníků</th><th>Vlastní úsudek</th><th>Pozorování</th><th>Kontrolní záběry</th></tr>
+</thead><tbody>
+<tr><td>003 · bed</td><td><a href="images/before-modelsZ/003-0.jpg">I</a> · <a href="images/modelsZ/003-0.jpg">02</a> · <a href="turn/003.mp4">360°</a></td><td>+8344</td><td>přínos v detailu</td><td>Čitelnější konce rámu a kolečka. Při bočním pohledu lépe vystupuje šířka matrace. V ostrém světle stále splývá část bílého čalounění.</td><td><a href="images/scene/003.jpg">Na místě</a> · <a href="images/lit/003.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>004 · bed_bare</td><td><a href="images/before-modelsZ/004-0.jpg">I</a> · <a href="images/modelsZ/004-0.jpg">02</a> · <a href="turn/004.mp4">360°</a></td><td>+4060</td><td>přínos v detailu</td><td>Čitelnější konce rámu a kolečka. Při bočním pohledu lépe vystupuje šířka matrace. V ostrém světle stále splývá část bílého čalounění.</td><td><a href="images/scene/004.jpg">Na místě</a> · <a href="images/lit/004.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>005 · bed_lump</td><td><a href="images/before-modelsZ/005-0.jpg">I</a> · <a href="images/modelsZ/005-0.jpg">02</a> · <a href="turn/005.mp4">360°</a></td><td>+8344</td><td>přínos v detailu</td><td>Čitelnější konce rámu a kolečka. Při bočním pohledu lépe vystupuje šířka matrace. V ostrém světle stále splývá část bílého čalounění.</td><td><a href="images/scene/005.jpg">Na místě</a> · <a href="images/lit/005.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>037 · field_case</td><td><a href="images/before-modelsZ/037-0.jpg">I</a> · <a href="images/modelsZ/037-0.jpg">02</a> · <a href="turn/037.mp4">360°</a></td><td>+6600</td><td>přínos v detailu</td><td>Nové uzávěry, ucho kufříku a odkládací prostory pro lahvičky i průvodní list odlišují účel přihrádek.</td><td><a href="images/scene/037.jpg">Na místě</a></td></tr>
+<tr><td>038 · ap2</td><td><a href="images/before-modelsZ/038-0.jpg">I</a> · <a href="images/modelsZ/038-0.jpg">02</a> · <a href="turn/038.mp4">360°</a></td><td>-4464</td><td>bez jasného přínosu</td><td>Při přímém pohledu zařízení vyniká hlavně rám. Čelní sklo je v kontrolní scéně prázdné, funkční obsah ukazují až stránky J.</td><td><a href="images/scene/038.jpg">Na místě</a> · <a href="images/lit/038.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>039 · camera</td><td><a href="images/before-modelsZ/039-0.jpg">I</a> · <a href="images/modelsZ/039-0.jpg">02</a> · <a href="turn/039.mp4">360°</a></td><td>-2944</td><td>přínos v detailu</td><td>Vroubkovaný volič vystupuje nad horní hranu a lépe se čte proti tělu přístroje.</td><td><a href="images/scene/039.jpg">Na místě</a> · <a href="images/lit/039.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>040 · cassette</td><td><a href="images/before-modelsZ/040-0.jpg">I</a> · <a href="images/modelsZ/040-0.jpg">02</a> · <a href="turn/040.mp4">360°</a></td><td>-3276</td><td>přínos v detailu</td><td>Vedle kotoučků jsou vidět otvory a středová drážka. Čelní deska už končí čitelnou spodní hranou.</td><td>krátké použití nebo bez zásahu kamery</td></tr>
+<tr><td>041 · folio</td><td><a href="images/before-modelsZ/041-0.jpg">I</a> · <a href="images/modelsZ/041-0.jpg">02</a> · <a href="turn/041.mp4">360°</a></td><td>-2924</td><td>přínos v detailu</td><td>Spona má oddělené části, nahoře je vidět druhá vrstva papíru. Hrany zůstávají příliš rovné.</td><td>krátké použití nebo bez zásahu kamery</td></tr>
+<tr><td>042 · handset</td><td><a href="images/before-modelsZ/042-0.jpg">I</a> · <a href="images/modelsZ/042-0.jpg">02</a> · <a href="turn/042.mp4">360°</a></td><td>-2384</td><td>bez jasného přínosu</td><td>Při velikosti prohlídky je rozdíl sluchátka malý, chybí také pozorování za hovoru.</td><td>krátké použití nebo bez zásahu kamery</td></tr>
+<tr><td>043 · key</td><td><a href="images/before-modelsZ/043-0.jpg">I</a> · <a href="images/modelsZ/043-0.jpg">02</a> · <a href="turn/043.mp4">360°</a></td><td>-260</td><td>přínos v detailu</td><td>Objímka u kroužku opticky odděluje dřík a hlavu. Kov by snesl členitější povrch.</td><td>krátké použití nebo bez zásahu kamery</td></tr>
+<tr><td>044 · ls3</td><td><a href="images/before-modelsZ/044-0.jpg">I</a> · <a href="images/modelsZ/044-0.jpg">02</a> · <a href="turn/044.mp4">360°</a></td><td>-3824</td><td>bez jasného přínosu</td><td>Při přímém pohledu zařízení vyniká hlavně rám. Čelní sklo je v kontrolní scéně prázdné, funkční obsah ukazují až stránky J.</td><td><a href="images/scene/044.jpg">Na místě</a> · <a href="images/lit/044.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>045 · photo</td><td><a href="images/before-modelsZ/045-0.jpg">I</a> · <a href="images/modelsZ/045-0.jpg">02</a> · <a href="turn/045.mp4">360°</a></td><td>-244</td><td>bez jasného přínosu</td><td>Rozdíl v hraně snímku je v obou úhlech malý. O kvalitě fotografie rozhoduje také její skutečné použití.</td><td>krátké použití nebo bez zásahu kamery</td></tr>
+<tr><td>046 · torch</td><td><a href="images/before-modelsZ/046-0.jpg">I</a> · <a href="images/modelsZ/046-0.jpg">02</a> · <a href="turn/046.mp4">360°</a></td><td>-9432</td><td>přínos v detailu</td><td>Mezi válcem hlavy a úchopem je zřetelnější tenký kovový prstenec. Kontrast žeber byl zachován.</td><td><a href="images/scene/046.jpg">Na místě</a></td></tr>
+<tr><td>159 · w17_chair</td><td><a href="images/before-modelsZ/159-0.jpg">I</a> · <a href="images/modelsZ/159-0.jpg">02</a> · <a href="turn/159.mp4">360°</a></td><td>+416</td><td>přínos v detailu</td><td>V ploše opěradla je vidět jemnější zrno. Odlesk na hraně sedáku navazuje na tmavší lem.</td><td><a href="images/scene/159.jpg">Na místě</a> · <a href="images/lit/159.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>160 · w17_chair_row</td><td><a href="images/before-modelsZ/160-0.jpg">I</a> · <a href="images/modelsZ/160-0.jpg">02</a> · <a href="turn/160.mp4">360°</a></td><td>+1248</td><td>bez jasného přínosu</td><td>Na obrysu trojice sedáků je změna čalounění v odstupu málo patrná.</td><td><a href="images/scene/160.jpg">Na místě</a> · <a href="images/lit/160.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>161 · w17_desk</td><td><a href="images/before-modelsZ/161-0.jpg">I</a> · <a href="images/modelsZ/161-0.jpg">02</a> · <a href="turn/161.mp4">360°</a></td><td>+0</td><td>přínos v detailu</td><td>Průběh vláken po nohách a dvířkách je přesvědčivější. Dřívější vodorovné pruhy na svislých dílech poutaly nepřiměřenou pozornost.</td><td><a href="images/scene/161.jpg">Na místě</a> · <a href="images/lit/161.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>162 · w17_filing_cabinet</td><td><a href="images/before-modelsZ/162-0.jpg">I</a> · <a href="images/modelsZ/162-0.jpg">02</a> · <a href="turn/162.mp4">360°</a></td><td>+224</td><td>přínos v detailu</td><td>Bok plechového bloku méně připomíná skvrnitý kámen, rámečky a hrany dvířek jsou čitelnější.</td><td><a href="images/scene/162.jpg">Na místě</a> · <a href="images/lit/162.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>163 · w17_house</td><td><a href="images/before-modelsZ/163-0.jpg">I</a> · <a href="images/modelsZ/163-0.jpg">02</a> · <a href="turn/163.mp4">360°</a></td><td>+704</td><td>přínos v detailu</td><td>U bočního světla je vidět lem čalounění a jemnější spoj mezi sedákem a opěrkou.</td><td><a href="images/scene/163.jpg">Na místě</a> · <a href="images/lit/163.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>164 · w17_issue</td><td><a href="images/before-modelsZ/164-0.jpg">I</a> · <a href="images/modelsZ/164-0.jpg">02</a> · <a href="turn/164.mp4">360°</a></td><td>+336</td><td>přínos v detailu</td><td>Průběh vláken po nohách a dvířkách je přesvědčivější. Dřívější vodorovné pruhy na svislých dílech poutaly nepřiměřenou pozornost.</td><td><a href="images/scene/164.jpg">Na místě</a></td></tr>
+<tr><td>165 · w17_locker_bank</td><td><a href="images/before-modelsZ/165-0.jpg">I</a> · <a href="images/modelsZ/165-0.jpg">02</a> · <a href="turn/165.mp4">360°</a></td><td>+168</td><td>přínos v detailu</td><td>Bok plechového bloku méně připomíná skvrnitý kámen, rámečky a hrany dvířek jsou čitelnější.</td><td><a href="images/scene/165.jpg">Na místě</a> · <a href="images/lit/165.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>166 · w17_office_chair</td><td><a href="images/before-modelsZ/166-0.jpg">I</a> · <a href="images/modelsZ/166-0.jpg">02</a> · <a href="turn/166.mp4">360°</a></td><td>+416</td><td>přínos v detailu</td><td>V ploše opěradla je vidět jemnější zrno. Odlesk na hraně sedáku navazuje na tmavší lem.</td><td><a href="images/scene/166.jpg">Na místě</a></td></tr>
+<tr><td>167 · w17_pew</td><td><a href="images/before-modelsZ/167-0.jpg">I</a> · <a href="images/modelsZ/167-0.jpg">02</a> · <a href="turn/167.mp4">360°</a></td><td>+0</td><td>přínos v detailu</td><td>Pod sedákem lavice ubyla tvrdá kresba, kterou mělo původně i čelo. Bok lépe odděluje horní lištu.</td><td><a href="images/scene/167.jpg">Na místě</a> · <a href="images/lit/167.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>168 · w17_plant_dead</td><td><a href="images/before-modelsZ/168-0.jpg">I</a> · <a href="images/modelsZ/168-0.jpg">02</a> · <a href="turn/168.mp4">360°</a></td><td>+2464</td><td>přínos v detailu</td><td>Ubylo rovných hran listů a v květináči už není hladká jednolitá plocha. Pohled na hlínu je nejlépe čitelný shora.</td><td><a href="images/scene/168.jpg">Na místě</a> · <a href="images/lit/168.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>169 · w17_prop0</td><td><a href="images/before-modelsZ/169-0.jpg">I</a> · <a href="images/modelsZ/169-0.jpg">02</a> · <a href="turn/169.mp4">360°</a></td><td>+0</td><td>bez jasného přínosu</td><td>Změna povrchu je vidět. Větší pravidelnost skvrn a zřetelné opakování textury v detailu snižují její přínos.</td><td><a href="images/scene/169.jpg">Na místě</a> · <a href="images/lit/169.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>170 · w17_prop1</td><td><a href="images/before-modelsZ/170-0.jpg">I</a> · <a href="images/modelsZ/170-0.jpg">02</a> · <a href="turn/170.mp4">360°</a></td><td>+0</td><td>bez jasného přínosu</td><td>Změna povrchu je vidět. Větší pravidelnost skvrn a zřetelné opakování textury v detailu snižují její přínos.</td><td><a href="images/scene/170.jpg">Na místě</a> · <a href="images/lit/170.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>171 · w17_prop2</td><td><a href="images/before-modelsZ/171-0.jpg">I</a> · <a href="images/modelsZ/171-0.jpg">02</a> · <a href="turn/171.mp4">360°</a></td><td>+0</td><td>bez jasného přínosu</td><td>Změna povrchu je vidět. Větší pravidelnost skvrn a zřetelné opakování textury v detailu snižují její přínos.</td><td><a href="images/scene/171.jpg">Na místě</a> · <a href="images/lit/171.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>172 · w17_prop3</td><td><a href="images/before-modelsZ/172-0.jpg">I</a> · <a href="images/modelsZ/172-0.jpg">02</a> · <a href="turn/172.mp4">360°</a></td><td>+0</td><td>bez jasného přínosu</td><td>Změna povrchu je vidět. Větší pravidelnost skvrn a zřetelné opakování textury v detailu snižují její přínos.</td><td><a href="images/scene/172.jpg">Na místě</a> · <a href="images/lit/172.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>173 · w17_sideboard</td><td><a href="images/before-modelsZ/173-0.jpg">I</a> · <a href="images/modelsZ/173-0.jpg">02</a> · <a href="turn/173.mp4">360°</a></td><td>+0</td><td>přínos v detailu</td><td>Průběh vláken po nohách a dvířkách je přesvědčivější. Dřívější vodorovné pruhy na svislých dílech poutaly nepřiměřenou pozornost.</td><td><a href="images/scene/173.jpg">Na místě</a> · <a href="images/lit/173.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>174 · w17_slip0</td><td><a href="images/before-modelsZ/174-0.jpg">I</a> · <a href="images/modelsZ/174-0.jpg">02</a> · <a href="turn/174.mp4">360°</a></td><td>+0</td><td>bez jasného přínosu</td><td>Změna povrchu je vidět. Větší pravidelnost skvrn a zřetelné opakování textury v detailu snižují její přínos.</td><td><a href="images/closer/174.jpg">Další úhel</a></td></tr>
+<tr><td>175 · w17_slip1</td><td><a href="images/before-modelsZ/175-0.jpg">I</a> · <a href="images/modelsZ/175-0.jpg">02</a> · <a href="turn/175.mp4">360°</a></td><td>+0</td><td>bez jasného přínosu</td><td>Změna povrchu je vidět. Větší pravidelnost skvrn a zřetelné opakování textury v detailu snižují její přínos.</td><td><a href="images/closer/175.jpg">Další úhel</a></td></tr>
+<tr><td>176 · w17_slip2</td><td><a href="images/before-modelsZ/176-0.jpg">I</a> · <a href="images/modelsZ/176-0.jpg">02</a> · <a href="turn/176.mp4">360°</a></td><td>+0</td><td>bez jasného přínosu</td><td>Změna povrchu je vidět. Větší pravidelnost skvrn a zřetelné opakování textury v detailu snižují její přínos.</td><td><a href="images/scene/176.jpg">Na místě</a> · <a href="images/lit/176.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>177 · w17_slip3</td><td><a href="images/before-modelsZ/177-0.jpg">I</a> · <a href="images/modelsZ/177-0.jpg">02</a> · <a href="turn/177.mp4">360°</a></td><td>+0</td><td>bez jasného přínosu</td><td>Změna povrchu je vidět. Větší pravidelnost skvrn a zřetelné opakování textury v detailu snižují její přínos.</td><td><a href="images/scene/177.jpg">Na místě</a> · <a href="images/lit/177.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>178 · w17_sofa</td><td><a href="images/before-modelsZ/178-0.jpg">I</a> · <a href="images/modelsZ/178-0.jpg">02</a> · <a href="turn/178.mp4">360°</a></td><td>+0</td><td>bez jasného přínosu</td><td>Změnu potahu pohovky vnímám jen zblízka. Profil opěradel zůstává jednoduchý.</td><td><a href="images/scene/178.jpg">Na místě</a> · <a href="images/lit/178.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>179 · w17_station0</td><td><a href="images/before-modelsZ/179-0.jpg">I</a> · <a href="images/modelsZ/179-0.jpg">02</a> · <a href="turn/179.mp4">360°</a></td><td>+0</td><td>přínos v detailu</td><td>Tmavší dřevo a méně rušná kresba zpřehledňují předměty na pracovišti. Přihrádky a hřbety knih zůstávají hodně pravidelné.</td><td><a href="images/scene/179.jpg">Na místě</a> · <a href="images/lit/179.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>180 · w17_station1</td><td><a href="images/before-modelsZ/180-0.jpg">I</a> · <a href="images/modelsZ/180-0.jpg">02</a> · <a href="turn/180.mp4">360°</a></td><td>+0</td><td>přínos v detailu</td><td>Tmavší dřevo a méně rušná kresba zpřehledňují předměty na pracovišti. Přihrádky a hřbety knih zůstávají hodně pravidelné.</td><td><a href="images/scene/180.jpg">Na místě</a> · <a href="images/lit/180.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>181 · w17_station2</td><td><a href="images/before-modelsZ/181-0.jpg">I</a> · <a href="images/modelsZ/181-0.jpg">02</a> · <a href="turn/181.mp4">360°</a></td><td>+0</td><td>přínos v detailu</td><td>Tmavší dřevo a méně rušná kresba zpřehledňují předměty na pracovišti. Přihrádky a hřbety knih zůstávají hodně pravidelné.</td><td><a href="images/scene/181.jpg">Na místě</a> · <a href="images/lit/181.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>182 · w17_station3</td><td><a href="images/before-modelsZ/182-0.jpg">I</a> · <a href="images/modelsZ/182-0.jpg">02</a> · <a href="turn/182.mp4">360°</a></td><td>+0</td><td>přínos v detailu</td><td>Tmavší dřevo a méně rušná kresba zpřehledňují předměty na pracovišti. Přihrádky a hřbety knih zůstávají hodně pravidelné.</td><td><a href="images/scene/182.jpg">Na místě</a> · <a href="images/lit/182.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>183 · w17_table_dining</td><td><a href="images/before-modelsZ/183-0.jpg">I</a> · <a href="images/modelsZ/183-0.jpg">02</a> · <a href="turn/183.mp4">360°</a></td><td>+0</td><td>přínos v detailu</td><td>Průběh vláken po nohách a dvířkách je přesvědčivější. Dřívější vodorovné pruhy na svislých dílech poutaly nepřiměřenou pozornost.</td><td><a href="images/scene/183.jpg">Na místě</a> · <a href="images/lit/183.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>184 · w17_table_low</td><td><a href="images/before-modelsZ/184-0.jpg">I</a> · <a href="images/modelsZ/184-0.jpg">02</a> · <a href="turn/184.mp4">360°</a></td><td>+0</td><td>přínos v detailu</td><td>Průběh vláken po nohách a dvířkách je přesvědčivější. Dřívější vodorovné pruhy na svislých dílech poutaly nepřiměřenou pozornost.</td><td><a href="images/scene/184.jpg">Na místě</a> · <a href="images/lit/184.jpg">Kontrolní světlo</a></td></tr>
+<tr><td>185 · w17_workbench</td><td><a href="images/before-modelsZ/185-0.jpg">I</a> · <a href="images/modelsZ/185-0.jpg">02</a> · <a href="turn/185.mp4">360°</a></td><td>+0</td><td>přínos v detailu</td><td>Deska má klidnější kresbu a čitelnější hranu u kovového rámu. Spodní police stále působí čistě.</td><td><a href="images/scene/185.jpg">Na místě</a> · <a href="images/lit/185.jpg">Kontrolní světlo</a></td></tr>
+</tbody></table></div>
+<h3>Co hledat v obrazu</h3>
+<div class="table"><table><thead>
+<tr><th>Oblast</th><th>Změna nebo zachovaný důkaz</th><th>Co zůstává slabší či neznámé</th></tr>
+</thead><tbody>
+<tr><td>Výtvarný celek</td><td>Studené okno a teplejší stropní světlo ve služebně oddělují nástěnky od pozadí.</td><td>Na rovné stěně mohou zůstat velké klidné plochy.</td></tr>
+<tr><td>Textury a materiály</td><td>Dřevo, kování, potah a papír se liší odrazem. Porovnej Modely a Materiály.</td><td>Část starých ploch nese barvu a kontakt, nikoli novou samostatnou sadu textur.</td></tr>
+<tr><td>Původní modely</td><td>Kontakt zjemňuje přechody v koutech nábytku. Tři lůžka mají novou kresbu a rám.</td><td>U jednoduchých siluet nedokáže odstínění nahradit detailní síť.</td></tr>
+<tr><td>Modely dílny</td><td>Pohled B odhalí boční hrany u stolu, skříně, čalounění a hřbetů šanonů.</td><td>Při vyšším úhlu je vidět opakování některých sad.</td></tr>
+<tr><td>Drobnosti</td><td>Kování, listy a zemina, vosk u svíček a díly kufříku dávají měřítko.</td><td>Drobné části mizí v dálce a nejsou interaktivní.</td></tr>
+<tr><td>Nemocnice</td><td>Původní kostkovaná recepce a chodba A, lůžka, vedení závěsu a role u vyšetření.</td><td>Čistota některých hran je v ostrém kuželu nápadná.</td></tr>
+<tr><td>Kino</td><td>Stůl, materiál sedadel a práce s filmovými obaly.</td><td>Černé plochy v sále vyžadují svítilnu.</td></tr>
+<tr><td>Třídírna</td><td>Oddělené zásilky, spony a vybavení válečkové dráhy.</td><td>Velká čela řad si z dálky zůstávají podobná.</td></tr>
+<tr><td>Kaple</td><td>Lokální vrstvy vosku, textil, kování a rytmus lavic.</td><td>Ne všechny pohledy proti vysokým oknům jsou individuálně schválené.</td></tr>
+<tr><td>Služebna</td><td>Materiály židlí, úložných ploch, pracovního kufru a knihy v detailu.</td><td>Část předmětů je čistě dekorativní.</td></tr>
+<tr><td>Nástěnky</td><td>Skutečné kliknutí na mapu, přechod k rozkazu a návrat, přes Space.</td><td>Z druhého konce místnosti je nutné přiblížení.</td></tr>
+<tr><td>Atmosféra</td><td>Měkčí částice a proměnlivý prostorový dozvuk.</td><td>Vnímání opakovaných ruchů vyžaduje člověka.</td></tr>
+<tr><td>Světlo a stíny</td><td>Profil High zachovává volumetrii, stíny, SSR a SDFGI. Kontakt vybavení funguje i po dávkování.</td><td>Reflexe na okraji obrazu a dlouhé pohledy na mokrý kov potřebují ještě vizuální posouzení.</td></tr>
+<tr><td>Nálezy</td><td>Vzdálenost, výběr Q a odezva na zacílení omezují lovení jediného bodu na stole.</td><td>Extrémně šikmý úhel nebo zákryt zůstávají legitimní překážkou.</td></tr>
+<tr><td>Stopy</td><td>Místo činu má záběr u prahu a u drobností, souběžně se kontroluje skutečný odběr.</td><td>48 vykreslených spisů nepokrývá každou možnou variaci.</td></tr>
+<tr><td>Pásky</td><td>Prohlídka nadpraží a pohledu do místnosti, stejná trasa dveřmi.</td><td>Bez individuálního potvrzení potisku a obou úchytů při každém úhlu.</td></tr>
+<tr><td>Značky</td><td>Vnitřní porovnání se skrytými čísly a s vystavenými čísly, vazby na nálezy.</td><td>Pohled přes okraj stolu může část čísla zakrýt.</td></tr>
+<tr><td>Ruce a pohyb</td><td>Nitril v terénu, jiná odezva ve služebně, práce prstů a usazení po změně.</td><td>Žádná záruka bezprůnikové animace v každé fázi.</td></tr>
+<tr><td>Nástroje</td><td>Záběry šesti slotů, spuštění fotoaparátu a čtyři odběry.</td><td>Ne všechny úhly u zdi při různém FPS.</td></tr>
+<tr><td>Zvuk</td><td>Samostatná stopa u 104 a zvuk ve filmech.</td><td>Chybí lidský poslech na reproduktorech a na sluchátkách.</td></tr>
+<tr><td>Inventář</td><td>Svítilna zůstává na první pozici. Ovládání a názvy zůstávají v otevřené sadě ve stejném pořadí.</td><td>Současné dočasné pokyny a titulky nejsou vyzkoušeny ve všech kombinacích.</td></tr>
+<tr><td>LS-3</td><td>V režimu Close reading zabírá sklo větší část obrazu.</td><td>Podpůrné texty pod cílovou velikostí v základním 720p.</td></tr>
+<tr><td>Mapa</td><td>Prohlídka a návrat přes M, vyznačení místa hráče.</td><td>Přesnost návratu z každého vnořeného pohledu nebyla změřena.</td></tr>
+<tr><td>Laboratoř</td><td>Karta, nález a citace tvoří dohledatelný řetězec.</td><td>Pochopení rozdílu mezi shodou a důkazem času musí potvrdit hráč.</td></tr>
+<tr><td>Logika</td><td>Tři nové druhy odvození a kontrola toho, co hráč opravdu přiložil.</td><td>Formální jednoznačnost nezaručuje stejný výklad vět u lidí.</td></tr>
+<tr><td>Hloubka a orientace</td><td>Lze kontrolovat odpovědi a oporu každého tvrzení samostatně.</td><td>Osm nezávislých hráčů zatím neodehrálo první spis.</td></tr>
+<tr><td>Opakování</td><td>400 návazných výjezdů se čtyřmi historiemi, více typů dedukce.</td><td>Větší rozmanitost úloh nezajišťuje více unikátních kombinací dat.</td></tr>
+<tr><td>Výkon</td><td>Párová měření, zachované fyzické prvky a ořez zakrytých částí.</td><td>Slabá minima některých tras a neprokázaná příčina vzácných špiček.</td></tr>
+<tr><td>Slabší sestavy</td><td>Oddělená sada pro přenos výsledků.</td><td>Bez měření se výkon ani minimální konfigurace nehodnotí.</td></tr>
+</tbody></table></div><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="pismo"><small>09 &nbsp; / &nbsp; ČTENÍ</small><h1>Jak velké je písmo</h1>
+<p>Hodnoty v buňce znamenají nejmenší efektivní velikost písma / medián / nejmenší výšku rastru malého x v pixelech. Měření používá skutečný font prvku a svislou složku jeho transformace do obrazovky. Leží-li střed mimo výřez, prvek vynechávám. Započítávám i pomocné popisky. Výška znaku x je pomůcka pro porovnání různých řezů. Nevyjadřuje výšku celého řádku, kontrast ani nejtenčí tah. Záznam nevzorkuje znaky v textuře a nepokrývá každou vlastní kreslicí funkci.</p>
+<div class="table"><table><thead>
+<tr><th>Obrazovka</th><th>1080p Standard</th><th>720p Large</th><th>720p Close reading</th></tr>
+</thead><tbody>
+<tr><td>Spis</td><td>14.6 / 15.9 / 7.6</td><td>17.8 / 19.1 / 8.9</td><td>22.9 / 24.5 / 11.5</td></tr>
+<tr><td>Evidence</td><td>14.6 / 14.6 / 7.6</td><td>17.8 / 17.8 / 8.9</td><td>22.9 / 22.9 / 11.5</td></tr>
+<tr><td>Osoby</td><td>14.6 / 15.3 / 8.9</td><td>17.8 / 18.4 / 10.2</td><td>22.9 / 23.7 / 13.1</td></tr>
+<tr><td>Příručka</td><td>14.6 / 14.6 / 8.3</td><td>17.8 / 18.8 / 10.2</td><td>22.9 / 24.1 / 13.1</td></tr>
+<tr><td>Laboratoř</td><td>15.9 / 17.5 / 10.3</td><td>19.1 / 20.7 / 11.9</td><td>24.5 / 26.6 / 15.3</td></tr>
+<tr><td>Volby</td><td>15.9 / 19.9 / 10.3</td><td>19.1 / 22.6 / 11.9</td><td>24.5 / 29.1 / 15.3</td></tr>
+<tr><td>Prameny</td><td>15.9 / 19.1 / 10.3</td><td>19.1 / 21.5 / 11.9</td><td>24.5 / 27.6 / 15.3</td></tr>
+<tr><td>Kontrola</td><td>15.9 / 19.9 / 10.3</td><td>19.1 / 22.6 / 11.9</td><td>24.5 / 29.1 / 15.3</td></tr>
+<tr><td>Archiv</td><td>15.3 / 24 / 9</td><td>18 / 21.6 / 10.8</td><td>18 / 24 / 10</td></tr>
+<tr><td>Otevřený výsledek</td><td>15.3 / 24 / 9</td><td>18 / 25.2 / 10.8</td><td>18 / 25.2 / 10</td></tr>
+</tbody></table></div>
+<p><a href="data/typography.csv">Úplný přehled</a> · <a href="adresy.mp4">Video z terénu</a>. V galerii vyber Rozhraní nebo Čitelnost a v detailu otevři originální velikost. U části snímků je nutné nejprve potvrdit možnost prozrazení řešení.</p>
+<p>V LS-3 jsme změřili 8 088 výskytů při třech režimech a osmi velikostech okna. Průchod zahrnuje 1280 × 720, 1366 × 768, 1600 × 900, 1920 × 1080, 2560 × 1440, 3840 × 2160, 1920 × 1200 a 2560 × 1080. Samostatná zkouška archivu načetla uzavřený případ z testovacího filmu. Grafická karta vykreslila i větší okna než fyzický displej. Windows v testu hlásil 96 DPI. Na skutečném 4K monitoru nebo monitoru s vyšším DPI to ověřeno není.</p>
+<p>Na menším panelu pomůže Close reading. Záběr zmenší oblast kolem skla z 1920 × 1080 na 1416 × 840 a tím zvětší obsah. Zvětšení jde ještě upravit u dokumentu. Vybraný popisek či karta může být i pod cílovou hodnotou pro tělo textu. V matici 288 zobrazení LS-3 kontrola nezachytila hlášený horizontální přetok nebo přesah počtu řádků. To nevylučuje nepřesné zalomení, slabý kontrast titulků nebo kolizi s dynamickou hláškou při jiném poměru stran. Změnu velikosti okna nelze zaměnit za posudek čtenáře. Pro úplnou vizuální přejímku je třeba ověřit čtení v nativním rozlišení, se současnými titulky, proti světlu, při pohybu a po návratu z přepnuté aplikace.</p><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="generator"><small>10 &nbsp; / &nbsp; SPISY V5</small><h1>Dvě otázky nad jedním spisem</h1>
+<p>0.18-dev Ledger 02 • pravidla V5 • zdroj 537c2498fb44b7e9b1498a151bc2ee3ab654deb3.</p>
+<p>Pět postupů původního registru se dá kombinovat se samostatnou úvahou o předmětu. Nové větvení zasahuje pravidla N??5. Kódy N??4 ani jejich soubor historie se při vydání nepřepisují. Stejná čtveřice map funguje i pro starší spisy.</p>
+<h2>Co musí hráč rozlišit</h2>
+<div class="table"><table><thead>
+<tr><th>Rodina</th><th>Rozhodující krok</th><th>Co nestačí</th></tr>
+</thead><tbody>
+<tr><td>chain</td><td>Sledovat průkaz nebo položku přes evidenci vydání a držení v rozhodný interval. Zohlednit vrácení.</td><td>Jméno na jednom řádku bez konce platnosti.</td></tr>
+<tr><td>clock</td><td>Odvodit posun hodin ze společné události a teprve poté porovnat záznamy.</td><td>Odečíst čas z jediných hodin bez kontroly.</td></tr>
+<tr><td>copy</td><td>Rozlišit pozdější přepis, originál a navazující záznam.</td><td>Dvě kopie téhož tvrzení.</td></tr>
+<tr><td>witness</td><td>Porovnat tvrzení s tím, co mohlo být z místa svědka pozorovatelné a co dosvědčí další prameny.</td><td>Přijmout výpověď v plném rozsahu.</td></tr>
+<tr><td>blood</td><td>Odlišit místo události od pozdějšího nálezu, vztáhnout vzorek k referenci a dalším listinám.</td><td>Automaticky předpokládat shodu obou míst.</td></tr>
+<tr><td>order</td><td>Ze dvou mezí a souvislého sledu událostí odvodit jedinou položku mezi nimi.</td><td>Pouhá blízkost položek nebo tip přesného času.</td></tr>
+<tr><td>revision</td><td>Porovnat účinnost opravy podle příjmu s okamžikem uzavření.</td><td>Vybrat nejnověji sepsanou variantu.</td></tr>
+<tr><td>sources</td><td>Rozlišit převzatou zprávu od dvou nezávislých pozorování a najít průnik.</td><td>Sečíst počet kopií verze.</td></tr>
+</tbody></table></div>
+<p>Jde o osm typů úvah ve dvou vrstvách. Rozdíly v nezávislém herním chování lidí zatím neznáme. Případ s přepisem nedostává současně novou úlohu, pokud již obsahuje přímé určení předmětu. Provozní slovník se mění od směn v nemocnici přes výměny cívek v kině, výjezdy dodávek v třídírně až po farní události v kapli. Důkaz o kontaktu, o vlastnictví a o čase odpovídá na jiné otázky.</p>
+<h2>Co bylo skutečně losováno</h2>
+<p><a href="data/diversity.json">Zdrojová čísla</a> pokrývají 625 případů v každé ze 16 buněk mapy a obtížnosti. Rozložení doplňkových pramenů je revision 1348, relay 1492, dated 1570, unverified 1484, sources 1269, order 1327, receipt 1510. Z 10 000 výjezdů mělo 9992 odlišný významový podpis a 4185 kombinací v užší klasifikaci. To je méně jedinečných podpisů než 9 998 v doložené sadě I. Odmítnuto bylo 35 pokusů o umístění a výběr pokračoval jiným kandidátem. Medián generování byl 22.17 ms a maximum 156.14 ms v datové dávce. Čas sestavení scény a vlastní FPS jsou jiné metriky.</p>
+<p>Nové losování posuzuje nejvýše 24 pokusů. Posledních 16 spisů ovlivňuje váhu opakování. Přímá reprodukce kódu tuto historii nepoužívá. Pro každou mapu proběhlo dalších sto po sobě jdoucích výjezdů Specialist se stejnou historií. Při další zkoušce se po padesátém výběru proces ukončil a navazující proces načetl tentýž profil. Kódy i významové podpisy byly znovu porovnány s nepřerušeným během. Při uměle vyčerpaných možnostech se kontrolovala platnost opakované volby.</p>
+<h2>Ověření a hranice</h2>
+<ul>
+<li>Samostatný Pythonový řešitel dostal obráceně seřazené doklady s fakty, množiny možností a identifikátory. Nemá přístup ke klíči při hledání řešení. Po odvození kombinace kontroluje osobu, předmět a interval a zpětně počítá podpis včetně místa události. <a href="data/checks/verifyScenes.txt.gz">Výstup</a> pro 10 400 řádků. To nepředstavuje nezávislé čtení všech vět na líci a rubu člověkem ani všechny možné obměny jazyka.</li>
+<li>Pro tři nové rodiny <a href="data/checks/mutY.txt.gz">53 058 kontrol</a> zahrnuje odebrání, rozpory, záměny a kopie. Plnou matici mutací každé možné kombinace historických mechanismů tento počet nevyjadřuje.</li>
+<li><a href="data/cases.csv">55 odevzdání</a> kontroluje na fyzických trasách i úplné příklady všech tří nových postupů. Analytický test 10 400 řádků v paměti nenahrazuje návštěvu každého místa v 3D.</li>
+<li>U starých případů se porovnal <a href="data/legacy-signatures.txt">obsah a význam</a> ze dvou zdrojových stromů, včetně 10 100 V4 a 160 V2 i 160 V3. Doplňují je testy <a href="data/checks/v1Y.txt.gz">262 kódů V1</a> a <a href="data/checks/v3Y.txt.gz">registru V3</a>.</li>
+</ul>
+<h3>Reprodukce se spoilery</h3>
+<p>V samostatné kopii rozbal data/spoilers/handouts.jsonl.gz a rows.txt.gz. Z kořene repozitáře spusť <code>python tools/latency/field_018/independent.py C:/test/handouts.jsonl C:/test/rows.txt</code>. Nepoužívej přepínač -O, kontrolní podmínky Pythonu musí být aktivní. Kromě odpovědí jsou v této složce podrobné záznamy průchodů a záměrné negativní příklady. Před prvním samostatným pokusem ji neotvírej.</p><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="vykon"><small>11 &nbsp; / &nbsp; VÝKON 02</small><h1>Kolik snímků se vejde do rozpočtu</h1>
+<p>0.18-dev Ledger 02 • Windows x64 • 14. 12. 2026</p>
+<p>A = 0.17-dev I. B = 0.18-dev Ledger 02. Notebook v síti, Windows 11 Home 26300, Ryzen 9 7845HX, RAM 15,21 GiB dostupné systému, RTX 4060 Laptop 8 188 MiB, ovladač 621.47. Godot 4.7.2, vlastní Windows Forward+, Vulkan 1.4.357. High v nativních 1920 × 1080, poměr 1,00, vypnutá automatická regulace, VSync i limit snímků, FOV 75°, MSAA ×2, mlha, SSR a SDFGI. Přesná šablona i B v <a href="data/windows02.json">manifestu</a>. PCK A má SHA-256 <code>3b02e5e61b2afdf3b856330f7efdecb7c79eb7592eb224130ed6174126a44525</code>.</p>
+<p>Trasy v pořadí tabulky jsou N113-AAA8T-A, N213-AD4CK-A, N313-AD885-A, N413-AED43-A a otočka služby. Po každé dvojici map následuje další trasa, po páté ještě samostatná dvojice měření vstupů. Každá dvojice AB, BA, AB s novým procesem a izolovaným profilem. První start procesu zachycuje READY, měřený pohyb začíná po přípravě. Operační systém i cache ovladače byly po předchozích jízdách teplé. Není to start po restartu Windows. Čas a teplotu lze dohledat v souborech nvidia.csv.gz. Skryté vykreslování běželo na GPU notebooku, běžné služby Windows běžely dál.</p>
+<h2>Tři páry pro každou trasu</h2>
+<p>Za každý běh počítám 1000 / průměr doby plných snímků v ms. U low počítám stejným způsobem nejpomalejší 1 % a 0,1 % po zaokrouhlení počtu snímků vzhůru. P95 a P99 jsou pořadové statistiky, první částečná delta je uložena zvlášť. Z běhů beru mediány, u Max nejpomalejší snímek ze všech tří a pro poslední tři sloupce součty počtů za všechny běhy. Časy jsou v ms. Podíly v procentech.</p>
+<div class="table"><table><thead>
+<tr><th>Trasa</th><th>Build</th><th>FPS</th><th>1% low</th><th>0,1% low</th><th>P95</th><th>P99</th><th>Max</th><th>≤8,33 %</th><th>≤6,94 %</th><th>&gt;16,67</th><th>&gt;33,33</th><th>&gt;100</th></tr>
+</thead><tbody>
+<tr><td>Nemocnice</td><td>I</td><td>140.14</td><td>90.76</td><td>79.99</td><td>9.25</td><td>10.32</td><td>16.368</td><td>81.69</td><td>51.03</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Nemocnice</td><td>02</td><td>140.01</td><td>91.48</td><td>73.1</td><td>9.18</td><td>10.21</td><td>17.326</td><td>82.08</td><td>50.64</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>Kino</td><td>I</td><td>151.29</td><td>103.1</td><td>81.42</td><td>7.65</td><td>8.95</td><td>14.727</td><td>98.19</td><td>69.26</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Kino</td><td>02</td><td>149.76</td><td>100.44</td><td>76.53</td><td>7.72</td><td>9.02</td><td>16.601</td><td>97.94</td><td>65.12</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Třídírna</td><td>I</td><td>155.88</td><td>104.57</td><td>81.12</td><td>7.6</td><td>8.76</td><td>15.654</td><td>98.22</td><td>78.91</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Třídírna</td><td>02</td><td>155.15</td><td>101.1</td><td>84.47</td><td>7.66</td><td>9.04</td><td>13.938</td><td>98.18</td><td>78.25</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Kaple</td><td>I</td><td>142.47</td><td>96.42</td><td>76.1</td><td>8.3</td><td>9.49</td><td>16.724</td><td>95.06</td><td>51.16</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>Kaple</td><td>02</td><td>141.02</td><td>94.84</td><td>70.85</td><td>8.3</td><td>9.52</td><td>18.475</td><td>95.16</td><td>48.86</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>Služebna</td><td>I</td><td>296.44</td><td>223.51</td><td>169.59</td><td>4.06</td><td>4.22</td><td>10.023</td><td>100.0</td><td>99.97</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Služebna</td><td>02</td><td>304.81</td><td>239.17</td><td>220.03</td><td>3.96</td><td>4.09</td><td>5.306</td><td>100.0</td><td>100.0</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<h2>Rozdíl B oproti A v procentech</h2>
+<div class="table"><table><thead>
+<tr><th>Trasa</th><th>FPS mediánů</th><th>1% mediánů</th><th>FPS párově</th><th>1% párově</th></tr>
+</thead><tbody>
+<tr><td>Nemocnice</td><td>-0.09</td><td>0.79</td><td>-1.0</td><td>-1.88</td></tr>
+<tr><td>Kino</td><td>-1.01</td><td>-2.58</td><td>-1.17</td><td>-1.71</td></tr>
+<tr><td>Třídírna</td><td>-0.47</td><td>-3.32</td><td>-0.47</td><td>-2.06</td></tr>
+<tr><td>Kaple</td><td>-1.02</td><td>-1.64</td><td>-0.26</td><td>-2.46</td></tr>
+<tr><td>Služebna</td><td>2.82</td><td>7.01</td><td>2.81</td><td>10.07</td></tr>
+</tbody></table></div>
+<p>Párově je medián tří procentních změn B/A. Sloupce mediánů porovnávají samostatné mediány obou verzí.</p>
+<h2>Zdroje a vykreslování</h2>
+<p>Časy kořenového viewportu v ms, paměť v MiB, teplota ve °C. Render CPU je práce vykreslování, čas skriptů a fyziky má vlastní sloupce v datech. GPU měří viewport se zpožděním. Ready zachycuje měřicí bod ovladače, ne čas do prvního kliknutí.</p>
+<div class="table"><table><thead>
+<tr><th>Trasa</th><th>Build</th><th>CPU</th><th>GPU</th><th>Ruka</th><th>RAM</th><th>VRAM</th><th>Draw</th><th>Obj.</th><th>Troj.</th><th>T ↑</th><th>Ready</th><th>m</th></tr>
+</thead><tbody>
+<tr><td>Nemocnice</td><td>I</td><td>1.1</td><td>6.04</td><td>0.2</td><td>2620.1</td><td>2168.2</td><td>766.0</td><td>1383.0</td><td>983132.0</td><td>87.24</td><td>9178</td><td>65.96</td></tr>
+<tr><td>Nemocnice</td><td>02</td><td>1.15</td><td>6.04</td><td>0.2</td><td>2935.7</td><td>2177.88</td><td>744.0</td><td>1382.0</td><td>1011538.0</td><td>87.18</td><td>11130</td><td>65.96</td></tr>
+<tr><td>Kino</td><td>I</td><td>1.12</td><td>5.99</td><td>0.2</td><td>2538.6</td><td>1513.54</td><td>716.0</td><td>1323.0</td><td>1086971.0</td><td>87.07</td><td>11206</td><td>34.57</td></tr>
+<tr><td>Kino</td><td>02</td><td>1.15</td><td>6.08</td><td>0.2</td><td>2801.6</td><td>1531.64</td><td>779.0</td><td>1394.0</td><td>1508541.0</td><td>86.86</td><td>12685</td><td>34.57</td></tr>
+<tr><td>Třídírna</td><td>I</td><td>1.07</td><td>5.66</td><td>0.2</td><td>2550.8</td><td>1533.01</td><td>615.0</td><td>1296.0</td><td>765867.0</td><td>86.89</td><td>10464</td><td>35.68</td></tr>
+<tr><td>Třídírna</td><td>02</td><td>1.07</td><td>5.68</td><td>0.2</td><td>2908.2</td><td>1538.41</td><td>616.0</td><td>1279.0</td><td>785425.0</td><td>86.92</td><td>11969</td><td>35.68</td></tr>
+<tr><td>Kaple</td><td>I</td><td>1.19</td><td>6.37</td><td>0.2</td><td>2547.2</td><td>1481.61</td><td>737.0</td><td>1310.0</td><td>826802.0</td><td>86.86</td><td>12620</td><td>38.03</td></tr>
+<tr><td>Kaple</td><td>02</td><td>1.14</td><td>6.46</td><td>0.2</td><td>2853.9</td><td>1492.69</td><td>770.0</td><td>1340.0</td><td>920684.0</td><td>86.92</td><td>13333</td><td>38.03</td></tr>
+<tr><td>Služebna</td><td>I</td><td>0.72</td><td>3.01</td><td>0.0</td><td>1197.2</td><td>730.03</td><td>879.0</td><td>1319.0</td><td>368024.0</td><td>83.82</td><td>4427</td><td>0.0</td></tr>
+<tr><td>Služebna</td><td>02</td><td>0.43</td><td>2.93</td><td>0.0</td><td>1204.7</td><td>724.63</td><td>418.0</td><td>765.0</td><td>178668.0</td><td>84.31</td><td>4571</td><td>0.0</td></tr>
+</tbody></table></div>
+<h2>Snímky nad 33,33 ms</h2>
+<p>Žádný ve 30 jízdách.</p>
+<p>Ve zkušební sadě Ledger 01 v předchozí fázi padl jeden snímek na 460,206 ms u recepce při návratu od kartotéky, 38,29 m, tick 2005. Pipeline držela 515, GPU 5,516 ms, render CPU 1,008 ms. Samotná tato čísla nevysvětlují čekání. Historické špičky 126,91 ms a 111,56 ms rovněž zůstávají bez prokázané příčiny. Oddělené <a href="data/preliminary/metrics.json">předběžné měření</a> používá PCK Ledger 01, SHA-256 2c33fd6198c3eadb2a5775db8674229fcc0adbc380e9da4ebcd681f1356081f9.</p>
+<h2>Jednotlivé běhy</h2>
+<div class="table"><table><thead>
+<tr><th>Série</th><th>s</th><th>1%</th><th>FPS</th><th>P99</th><th>Max</th><th>°C max</th><th>Term. vzorky</th><th>RAM</th><th>VRAM</th></tr>
+</thead><tbody>
+<tr><td>before0-0</td><td>52.024</td><td>90.631</td><td>139.226</td><td>10.36</td><td>14.381</td><td>81.7</td><td>0.0</td><td>2609.9</td><td>2166.328</td></tr>
+<tr><td>before1-0</td><td>52.021</td><td>90.757</td><td>140.141</td><td>10.318</td><td>16.368</td><td>87.24</td><td>0.0</td><td>2626.3</td><td>2168.203</td></tr>
+<tr><td>before2-0</td><td>52.02</td><td>93.335</td><td>142.182</td><td>10.134</td><td>13.915</td><td>87.27</td><td>0.0</td><td>2620.1</td><td>2168.203</td></tr>
+<tr><td>after0-0</td><td>52.025</td><td>88.924</td><td>137.838</td><td>10.408</td><td>16.471</td><td>85.14</td><td>0.0</td><td>2935.7</td><td>2177.895</td></tr>
+<tr><td>after1-0</td><td>52.024</td><td>92.339</td><td>141.421</td><td>10.056</td><td>16.605</td><td>87.35</td><td>0.0</td><td>2937.0</td><td>2177.884</td></tr>
+<tr><td>after2-0</td><td>52.022</td><td>91.482</td><td>140.006</td><td>10.215</td><td>17.326</td><td>87.18</td><td>0.0</td><td>2927.5</td><td>2177.884</td></tr>
+<tr><td>before0-1</td><td>23.02</td><td>100.199</td><td>147.903</td><td>9.114</td><td>13.939</td><td>84.54</td><td>0.0</td><td>2545.0</td><td>1513.537</td></tr>
+<tr><td>before1-1</td><td>23.022</td><td>103.099</td><td>151.543</td><td>8.951</td><td>14.727</td><td>87.09</td><td>0.0</td><td>2538.6</td><td>1513.537</td></tr>
+<tr><td>before2-1</td><td>23.021</td><td>104.209</td><td>151.294</td><td>8.812</td><td>12.889</td><td>87.07</td><td>0.0</td><td>2494.2</td><td>1514.945</td></tr>
+<tr><td>after0-1</td><td>23.023</td><td>100.222</td><td>146.031</td><td>9.09</td><td>16.601</td><td>84.43</td><td>0.0</td><td>2802.8</td><td>1531.639</td></tr>
+<tr><td>after1-1</td><td>23.022</td><td>101.341</td><td>149.764</td><td>9.02</td><td>14.135</td><td>86.86</td><td>0.0</td><td>2801.6</td><td>1531.633</td></tr>
+<tr><td>after2-1</td><td>23.022</td><td>100.442</td><td>151.197</td><td>8.915</td><td>15.343</td><td>87.04</td><td>0.0</td><td>2795.4</td><td>1531.639</td></tr>
+<tr><td>before0-2</td><td>23.021</td><td>98.319</td><td>151.705</td><td>9.314</td><td>15.654</td><td>84.62</td><td>0.0</td><td>2562.1</td><td>1534.413</td></tr>
+<tr><td>before1-2</td><td>23.021</td><td>104.573</td><td>155.878</td><td>8.756</td><td>13.978</td><td>86.89</td><td>0.0</td><td>2534.6</td><td>1533.005</td></tr>
+<tr><td>before2-2</td><td>23.021</td><td>107.881</td><td>156.781</td><td>8.612</td><td>11.477</td><td>86.98</td><td>0.0</td><td>2550.8</td><td>1533.005</td></tr>
+<tr><td>after0-2</td><td>23.018</td><td>101.101</td><td>151.369</td><td>9.248</td><td>13.757</td><td>84.88</td><td>0.0</td><td>2908.2</td><td>1538.408</td></tr>
+<tr><td>after1-2</td><td>23.02</td><td>101.031</td><td>155.147</td><td>9.04</td><td>13.938</td><td>86.92</td><td>0.0</td><td>2900.9</td><td>1538.408</td></tr>
+<tr><td>after2-2</td><td>23.02</td><td>105.664</td><td>155.714</td><td>8.71</td><td>13.916</td><td>87.07</td><td>0.0</td><td>2911.1</td><td>1538.408</td></tr>
+<tr><td>before0-3</td><td>23.022</td><td>93.02</td><td>138.015</td><td>9.697</td><td>16.724</td><td>85.92</td><td>0.0</td><td>2546.2</td><td>1481.609</td></tr>
+<tr><td>before1-3</td><td>23.02</td><td>96.42</td><td>142.471</td><td>9.495</td><td>14.672</td><td>86.86</td><td>0.0</td><td>2566.2</td><td>1481.609</td></tr>
+<tr><td>before2-3</td><td>23.019</td><td>97.227</td><td>142.725</td><td>9.373</td><td>14.203</td><td>87.09</td><td>0.0</td><td>2547.2</td><td>1481.359</td></tr>
+<tr><td>after0-3</td><td>23.019</td><td>90.664</td><td>137.694</td><td>9.807</td><td>16.867</td><td>86.23</td><td>0.0</td><td>2859.8</td><td>1492.688</td></tr>
+<tr><td>after1-3</td><td>23.021</td><td>95.217</td><td>141.021</td><td>9.522</td><td>14.593</td><td>87.18</td><td>0.0</td><td>2851.3</td><td>1492.688</td></tr>
+<tr><td>after2-3</td><td>23.017</td><td>94.839</td><td>142.359</td><td>9.417</td><td>18.475</td><td>86.92</td><td>0.0</td><td>2853.9</td><td>1492.688</td></tr>
+<tr><td>before0-4</td><td>12.002</td><td>210.503</td><td>295.819</td><td>4.384</td><td>7.151</td><td>83.51</td><td>0.0</td><td>1197.2</td><td>730.028</td></tr>
+<tr><td>before1-4</td><td>12.003</td><td>223.506</td><td>302.13</td><td>4.219</td><td>10.023</td><td>83.82</td><td>0.0</td><td>1163.1</td><td>730.028</td></tr>
+<tr><td>before2-4</td><td>12.0</td><td>224.414</td><td>296.44</td><td>4.129</td><td>5.178</td><td>84.66</td><td>0.0</td><td>1199.5</td><td>730.028</td></tr>
+<tr><td>after0-4</td><td>12.002</td><td>231.696</td><td>304.808</td><td>4.217</td><td>4.855</td><td>83.28</td><td>0.0</td><td>1210.0</td><td>724.626</td></tr>
+<tr><td>after1-4</td><td>12.001</td><td>239.167</td><td>310.62</td><td>4.09</td><td>5.306</td><td>84.34</td><td>0.0</td><td>1198.7</td><td>724.626</td></tr>
+<tr><td>after2-4</td><td>12.002</td><td>247.513</td><td>304.406</td><td>3.979</td><td>4.421</td><td>84.31</td><td>0.0</td><td>1204.7</td><td>724.626</td></tr>
+</tbody></table></div>
+<h2>Jak zkontrolovat čísla</h2>
+<p><a href="data/metrics.json">Souhrn</a> obsahuje rozpad po místnostech, blesku, následném intervalu, akcích a odezvy kliknutí. <a href="data/tails.json">Události a sousední snímky</a> zachycují změnu vstupu, místnosti, terminálu, nástroje, přírůstek počítadla pipeline a jednotlivé snímky delší než 16,67 ms. První označený snímek nemusí být první rozsvícený pixel panelu. Interval akce končí změnou značky v ovladači. Z fyzického displeje ani z videa zde žádnou latenci neodvozuji.</p>
+<p>Každý běh má v data/frames tři tabulky GZip (samples, rss, nvidia). Časová razítka snímků jsou v µs, délky v ms. Použij Python 3.12 a spusť z kořene zdrojů <code>python tools/latency/field_018/tails.py docs/atlas-0.18/data</code> nad rozbalenou kopií. Původní výpočet v tools/latency/field_017/report.py potřebuje jednotlivé složky se soubory run.log a done. Rozhodná jsou plná data po odečtení jediné neúplné počáteční delty.</p>
+<h2>Viditelnost</h2>
+<p>Stejný výchozí pohled při zavřených dveřích bez ořezu a s ořezem ukazuje 734 → 106 objektů v nemocnici, 610 → 204 v kině, 555 → 155 v třídírně a 639 → 163 v kapli. Viz Ořez pro oba stavy, otočení a návrat. Jde o počty objektů. Při změně pohledu či stínového průchodu nelze výsledek mechanicky převést na procenta FPS. Zachován plný profil osvětlení, masky zakrytí, samostatné dveře a hledání stop. Vylepšené statické povrchy přenášejí kontakt jako atribut sloučené geometrie.</p>
+<h2>Kde se ztrácí čas</h2>
+<p>V poslední dvojici sérií má nemocnice medián časů GPU kořenového viewportu 6,04 ms v obou sestaveních. Samotné vykreslování na CPU se změnilo z 1,10 na 1,15 ms. V nové verzi má nejhorší opakované P99 chodba A (11,16 ms), následuje stanoviště sester (10,79), recepce (10,01) a kartotéka (8,10). V kapli vyšel veřejný prostor lodi na 9,63 ms, západní vstup 8,83 a předsíň 8,47. Jsou to mediány lokálních P99 ve třech jízdách na B. Nejhorší jednotlivá událost proto není totéž co nejnáročnější místnost.</p>
+<div class="table"><table><thead>
+<tr><th>Medián P99 v ms na B</th><th>Chůze</th><th>Interakce</th><th>Změna místnosti</th><th>Blesk</th><th>Dveře</th></tr>
+</thead><tbody>
+<tr><td>Nemocnice</td><td>9,86</td><td>9,72</td><td>9,75</td><td>10,03</td><td>9,06</td></tr>
+<tr><td>Kino</td><td>9,20</td><td>7,71</td><td>7,84</td><td>7,99</td><td>8,49</td></tr>
+<tr><td>Třídírna</td><td>9,26</td><td>7,12</td><td>7,58</td><td>9,85</td><td>8,27</td></tr>
+<tr><td>Kaple</td><td>9,52</td><td>7,79</td><td>7,52</td><td>9,92</td><td>8,96</td></tr>
+</tbody></table></div>
+<p>Prudké otočení v nemocnici má medián P99 8,50 ms, interval za bleskem 8,98 ms. Vzorky zahrnují krátké skupiny a mohou se překrývat. Nejbližší diagnostika je zachytit na chodbě a před prosklením samostatně stíny, odrazy a synchronizaci GPU. Vyšší počet detailů v kině zvedl medián odeslaných trojúhelníků z 1 086 971 na 1 508 541. Při další úpravě prověřit zejména plochy opakovaných sedadel při pohledu ze strany. Počty draw calls ve služebně se liší (879 a 418), ale úsporu nelze celou připsat materiálu. Viditelnost během otáčky se mění.</p>
+<p>Ve 63 422 plných snímcích B jsou tři pomalejší než 16,67 ms.</p>
+<ul>
+<li>Kaple, první série, předsíň, tick 144 při chůzi. Čas 16,867 ms se potkal se změnou počítadla pipeline ze 469 na 471. Korelace je jediná, příčinu nedokazuje.</li>
+<li>Nemocnice, třetí série, kartotéka, tick 1588 během interakce. Čas 17,326 ms, měření GPU 5,729 ms, render CPU 1,429 ms, stabilních 649 pipeline.</li>
+<li>Kaple, třetí série, loď, tick 820 při interakci. Čas 18,475 ms, GPU 6,060 ms, render CPU 1,079 ms, stabilních 485 pipeline.</li>
+</ul>
+<p>Žádná z těchto tří událostí nemá označení blesku. Ani jedna z 15 jízd B nezaznamenala aktivní HW thermal slowdown ve vzorku ovladače. Nejvyšší pozorovaná teplota B byla 87,35 °C. Zachycení přesného okamžiku čekání na disk či plánovač by vyžadovalo systémovou stopu. Žádný párový medián FPS ani 1% low neklesl o více než 5 %. Ve služebně se low zlepšilo. V budovách se cíl P99 do 8,33 ms a 1% low 120 nesplnil. Hlavní přínos této řady je v interakcích a viditelných detailech při podobném výkonu. Stabilních 120 FPS nelze slíbit.</p><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="odezva"><small>12 &nbsp; / &nbsp; ODEZVA 02</small><h1>Odezva během interakcí</h1>
+<p>Měřeno odděleně od hlavních tras na stejném notebooku, High 1920 × 1080. V každé sadě běží nový proces a izolovaný profil. A (before) je 0.17-dev I. B (after) je Ledger 02. Jde o tři páry pro služebnu a tři pro výbavu v N114-AFUXB-A. Ovladače vzniknou příkazem <code>python tools/latency/field_018/instrument.py VYSTUP</code> mimo src. Časy jsou intervaly mezi snímky při frame_post_draw v Godotu. První znamená první takto pozorovaný snímek po značce akce. Nejhorší znamená celé okno označené akce, nikoli délku animace. U prvních dvou časů je uveden medián tří běhů. Poslední sloupec bere maximum ze všech opakování. Paměť je celková alokace videa hlášená hrou v MiB.</p>
+<div class="table"><table><thead>
+<tr><th>Kde</th><th>Sestava</th><th>Úkon</th><th>První ms</th><th>Nejhorší ms</th><th>VRAM na začátku</th><th>VRAM vrchol</th><th>Max ms</th></tr>
+</thead><tbody>
+<tr><td>office</td><td>before</td><td>open_board</td><td>3.627</td><td>4.066</td><td>730.028</td><td>730.029</td><td>4.7</td></tr>
+<tr><td>office</td><td>before</td><td>map</td><td>2.926</td><td>3.196</td><td>730.029</td><td>730.033</td><td>3.3</td></tr>
+<tr><td>office</td><td>before</td><td>order</td><td>2.921</td><td>3.224</td><td>730.029</td><td>730.04</td><td>3.226</td></tr>
+<tr><td>office</td><td>before</td><td>difficulty</td><td>2.793</td><td>3.629</td><td>730.038</td><td>730.049</td><td>3.658</td></tr>
+<tr><td>office</td><td>before</td><td>close_board</td><td>2.797</td><td>3.587</td><td>730.038</td><td>730.038</td><td>3.604</td></tr>
+<tr><td>office</td><td>before</td><td>journal</td><td>11.842</td><td>11.842</td><td>730.038</td><td>731.17</td><td>13.023</td></tr>
+<tr><td>office</td><td>after</td><td>open_board</td><td>3.471</td><td>3.953</td><td>724.626</td><td>724.627</td><td>4.022</td></tr>
+<tr><td>office</td><td>after</td><td>map</td><td>2.858</td><td>3.211</td><td>724.627</td><td>724.631</td><td>3.448</td></tr>
+<tr><td>office</td><td>after</td><td>order</td><td>2.869</td><td>3.113</td><td>724.627</td><td>724.637</td><td>3.226</td></tr>
+<tr><td>office</td><td>after</td><td>difficulty</td><td>2.771</td><td>3.511</td><td>724.635</td><td>724.646</td><td>3.879</td></tr>
+<tr><td>office</td><td>after</td><td>close_board</td><td>2.769</td><td>3.568</td><td>724.635</td><td>724.635</td><td>3.576</td></tr>
+<tr><td>office</td><td>after</td><td>journal</td><td>12.15</td><td>12.15</td><td>724.635</td><td>725.768</td><td>13.001</td></tr>
+<tr><td>tools</td><td>before</td><td>light</td><td>6.851</td><td>11.363</td><td>2161.367</td><td>2161.53</td><td>12.0</td></tr>
+<tr><td>tools</td><td>before</td><td>select_camera</td><td>6.93</td><td>7.371</td><td>2161.367</td><td>2161.584</td><td>7.792</td></tr>
+<tr><td>tools</td><td>before</td><td>photograph</td><td>7.087</td><td>17.895</td><td>2161.367</td><td>2161.57</td><td>18.253</td></tr>
+<tr><td>tools</td><td>before</td><td>select_5</td><td>7.011</td><td>7.544</td><td>2161.367</td><td>2161.584</td><td>17.492</td></tr>
+<tr><td>tools</td><td>before</td><td>sample_5</td><td>7.01</td><td>10.373</td><td>2161.367</td><td>2161.538</td><td>11.749</td></tr>
+<tr><td>tools</td><td>before</td><td>journal</td><td>6.812</td><td>9.696</td><td>2161.478</td><td>2162.145</td><td>10.141</td></tr>
+<tr><td>tools</td><td>before</td><td>select_2</td><td>6.233</td><td>6.553</td><td>2161.484</td><td>2161.674</td><td>6.842</td></tr>
+<tr><td>tools</td><td>before</td><td>sample_2</td><td>6.282</td><td>8.416</td><td>2161.556</td><td>2161.836</td><td>8.619</td></tr>
+<tr><td>tools</td><td>before</td><td>select_3</td><td>7.616</td><td>8.554</td><td>2161.713</td><td>2161.903</td><td>10.93</td></tr>
+<tr><td>tools</td><td>before</td><td>sample_3</td><td>7.592</td><td>10.205</td><td>2161.713</td><td>2161.838</td><td>10.949</td></tr>
+<tr><td>tools</td><td>before</td><td>select_6</td><td>7.717</td><td>8.795</td><td>2161.963</td><td>2162.153</td><td>9.408</td></tr>
+<tr><td>tools</td><td>before</td><td>sample_6</td><td>8.51</td><td>10.999</td><td>2161.968</td><td>2162.004</td><td>11.214</td></tr>
+<tr><td>tools</td><td>after</td><td>light</td><td>6.945</td><td>11.354</td><td>2176.96</td><td>2177.123</td><td>11.616</td></tr>
+<tr><td>tools</td><td>after</td><td>select_camera</td><td>7.072</td><td>7.459</td><td>2176.96</td><td>2177.177</td><td>7.484</td></tr>
+<tr><td>tools</td><td>after</td><td>photograph</td><td>7.116</td><td>18.354</td><td>2176.96</td><td>2177.172</td><td>19.447</td></tr>
+<tr><td>tools</td><td>after</td><td>select_5</td><td>7.085</td><td>7.366</td><td>2176.96</td><td>2177.177</td><td>7.536</td></tr>
+<tr><td>tools</td><td>after</td><td>sample_5</td><td>7.21</td><td>11.669</td><td>2176.96</td><td>2177.42</td><td>11.873</td></tr>
+<tr><td>tools</td><td>after</td><td>journal</td><td>6.893</td><td>10.328</td><td>2177.367</td><td>2177.91</td><td>10.566</td></tr>
+<tr><td>tools</td><td>after</td><td>select_2</td><td>6.522</td><td>6.859</td><td>2177.369</td><td>2177.559</td><td>7.34</td></tr>
+<tr><td>tools</td><td>after</td><td>sample_2</td><td>6.47</td><td>9.06</td><td>2177.44</td><td>2177.776</td><td>9.948</td></tr>
+<tr><td>tools</td><td>after</td><td>select_3</td><td>7.66</td><td>8.123</td><td>2177.597</td><td>2177.788</td><td>13.939</td></tr>
+<tr><td>tools</td><td>after</td><td>sample_3</td><td>7.829</td><td>11.704</td><td>2177.595</td><td>2177.696</td><td>13.267</td></tr>
+<tr><td>tools</td><td>after</td><td>select_6</td><td>7.685</td><td>9.371</td><td>2177.727</td><td>2177.917</td><td>11.634</td></tr>
+<tr><td>tools</td><td>after</td><td>sample_6</td><td>8.642</td><td>11.05</td><td>2177.732</td><td>2177.792</td><td>11.335</td></tr>
+</tbody></table></div>
+<p><a href="data/events.json">Čísla jednotlivých pokusů</a> · <a href="data/events/">Snímky a záznamy</a>. V kanceláři se rám a držení LS-3 připraví před zobrazením příručky a skryjí se. Protokol OFFICE_MEM ověřuje existenci připravené instance a velikost celkové alokace. Rozdíl od prvního J měří dodatečnou paměť po přípravě. Samotnou cenu přípravy nelze z celého viewportu přesně odečíst.</p>
+<p>Ovladač vybere místo u stop pro srovnatelné podmínky, během měření výměny předmětu a odběru používá vstupní události. Zůstává oddělený od průchodů a záznamu celého případu. Vybavení v pořadí kláves je svítilna, tampon, štětec, fotoaparát, pinzeta a páska. Vyžádání obrázku z GPU je stále synchronní. Ukládání JPEG se dokončuje na pozadí s čekáním při zavírání. <a href="data/checks/shutterY.txt.gz">Kontrola zavření při fotografování</a>.</p><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="stabilita"><small>13 &nbsp; / &nbsp; STABILITA</small><h1>Návraty do služebny a obnova vyšetřování</h1>
+<p>Ve 122. z 127 návratů dlouhé série se při souběhu několika grafických kontrol nehlásil aktivní přehrávač. Od dalšího návratu jsou opět dva. Z této sondy nelze zjistit délku ani slyšitelnost případného výpadku. Počet uzlů a prostředků ve služebně zůstal od 32. návratu stabilní. U delšího běhu se alokace VRAM mírně zvýšila. Tento jednorázový nárůst sám o sobě nedokazuje trvalý únik ani jeho absenci.</p>
+<p>Windows x64, 0.18-dev Ledger 02, zdroj 537c249. Každá řada má vlastní adresář a jeden proces. Ovladač soak.gd střídá všech 16 variant V4. Po prohlídce tabulí a vložení spisu otevře jednotlivé stránky J, udělá fotografii, odevzdá rozpracovaný spis a vrátí se k dalšímu výjezdu. Počet uložených řádků archivu musí přesně odpovídat číslu návratu. Kroky zde obsluhuje skript. Nejde o nové vyřešené případy.</p>
+<p><strong>cyclesY</strong> · 32 návratů, 32 fotografií, čas 0 h 7 min 48.3 s, špička pracovní sady 3150.9 MiB. Od návratu č. 32 leží počet uzlů v rozmezí 1151 až 1151, zdroje 648 až 648, alokace VRAM 1648.82 až 1648.82 MiB. <a href="data/cyclesY.csv">Návraty</a> · <a href="data/checks/cyclesY.txt.gz">Výstup</a> · <a href="data/checks/cyclesY-rss.csv.gz">Pracovní sada</a> · <a href="data/checks/cyclesY-nvidia.csv.gz">GPU</a></p>
+<p><strong>soakY</strong> · 127 návratů, 127 fotografií, čas 2 h 1 min 9.9 s, špička pracovní sady 3146.5 MiB. Od návratu č. 32 leží počet uzlů v rozmezí 1151 až 1151, zdroje 648 až 648, alokace VRAM 1648.57 až 1665.23 MiB. <a href="data/soakY.csv">Návraty</a> · <a href="data/checks/soakY.txt.gz">Výstup</a> · <a href="data/checks/soakY-rss.csv.gz">Pracovní sada</a> · <a href="data/checks/soakY-nvidia.csv.gz">GPU</a></p>
+<div class="table"><table><thead>
+<tr><th>Běh</th><th>Archiv</th><th>Uplynulo ms</th><th>Zvuky</th><th>Uzly</th><th>Zdroje</th><th>Viewporty</th><th>VRAM MiB</th><th>Textury MiB</th><th>RSS MiB</th></tr>
+</thead><tbody>
+<tr><td>cyclesY</td><td>0</td><td>1150</td><td>2</td><td>1180</td><td>461</td><td>3</td><td>728.13</td><td>578.02</td><td>2519.0</td></tr>
+<tr><td>cyclesY</td><td>5</td><td>76647</td><td>2</td><td>1151</td><td>648</td><td>3</td><td>1648.41</td><td>1355.92</td><td>3053.8</td></tr>
+<tr><td>cyclesY</td><td>16</td><td>233785</td><td>2</td><td>1151</td><td>648</td><td>3</td><td>1648.73</td><td>1355.92</td><td>3104.2</td></tr>
+<tr><td>cyclesY</td><td>32</td><td>468276</td><td>2</td><td>1151</td><td>648</td><td>3</td><td>1648.82</td><td>1355.92</td><td>—</td></tr>
+<tr><td>soakY</td><td>0</td><td>1162</td><td>2</td><td>1180</td><td>461</td><td>3</td><td>728.13</td><td>578.02</td><td>2467.7</td></tr>
+<tr><td>soakY</td><td>5</td><td>77598</td><td>2</td><td>1151</td><td>647</td><td>3</td><td>1648.16</td><td>1355.92</td><td>3030.8</td></tr>
+<tr><td>soakY</td><td>16</td><td>237859</td><td>2</td><td>1151</td><td>647</td><td>3</td><td>1648.48</td><td>1355.92</td><td>3043.3</td></tr>
+<tr><td>soakY</td><td>32</td><td>469027</td><td>2</td><td>1151</td><td>648</td><td>3</td><td>1648.57</td><td>1355.92</td><td>2993.8</td></tr>
+<tr><td>soakY</td><td>48</td><td>1542692</td><td>2</td><td>1151</td><td>648</td><td>3</td><td>1648.66</td><td>1355.92</td><td>2569.8</td></tr>
+<tr><td>soakY</td><td>64</td><td>2716084</td><td>2</td><td>1151</td><td>648</td><td>3</td><td>1656.75</td><td>1355.92</td><td>1075.3</td></tr>
+<tr><td>soakY</td><td>80</td><td>3793235</td><td>2</td><td>1151</td><td>648</td><td>3</td><td>1656.84</td><td>1355.92</td><td>1124.6</td></tr>
+<tr><td>soakY</td><td>96</td><td>4916872</td><td>2</td><td>1151</td><td>648</td><td>3</td><td>1656.93</td><td>1355.92</td><td>1276.3</td></tr>
+<tr><td>soakY</td><td>112</td><td>6042368</td><td>2</td><td>1151</td><td>648</td><td>3</td><td>1657.02</td><td>1355.92</td><td>1051.9</td></tr>
+<tr><td>soakY</td><td>127</td><td>7269889</td><td>2</td><td>1151</td><td>648</td><td>3</td><td>1665.23</td><td>1355.92</td><td>976.8</td></tr>
+</tbody></table></div>
+<p>V dlouhém běhu se po 32 rychlých cyklech přidává odstup mezi výjezdy, zásadní je skutečný uplynulý čas. V obou bězích je limit 36 FPS. Jde o kontrolu životního cyklu na Vulkanu. Během části dlouhé relace běžely samostatné procesy pro galerii a doplňkovou diagnostiku. Nemají přístup k těmto uloženým datům. Udávaný počet zvuků je počet současně hrajících uzlů s přiřazeným zdrojem ve služebně. VRAM a velikost textur hlásí renderer hry. Údaj o paměti z nvidia-smi patří celému systému.</p>
+<p>Pracovní sada je medián půlsekundových odečtů Windows od příslušného návratu do dalšího, včetně načítání. Windows může část stránek odsunout z RAM. VRAM po prvním načtení dalších map a paměť pracovního adresáře mohou růst. Uvolnění části pracovní sady samo neprokazuje, že objekt zanikl. Počty při návratu odlišují jednorázové zahřátí od opakovaného přibývání položek ve stromu. Sledovaný interval nevylučuje únik v jiné trase nebo v nesledovaném fondu paměti.</p>
+<h2>Uložit, ukončit, znovu načíst a uzavřít</h2>
+<p>Čtyři samostatné profily ze stažené distribuce. V každém první proces uložil kompletní návrh u východu a vrátil se do služebny. Druhý proces převzal stejné ID běhu, nálezy a přiřazení podkladů, provedl konečné odevzdání a zobrazil výsledek v archivu. Ovladač resume.gd porovnal zobrazení výsledku i pole archivu. Záznamy obsahují řešení.</p>
+<ul>
+<li>N115-AF3FC-A · <a href="data/spoilers/N115-AF3FC-A-one.txt.gz">před ukončením</a> · <a href="data/spoilers/N115-AF3FC-A-two.txt.gz">po restartu</a></li>
+<li>N215-AF7BQ-A · <a href="data/spoilers/N215-AF7BQ-A-one.txt.gz">před ukončením</a> · <a href="data/spoilers/N215-AF7BQ-A-two.txt.gz">po restartu</a></li>
+<li>N315-AFZVL-A · <a href="data/spoilers/N315-AFZVL-A-one.txt.gz">před ukončením</a> · <a href="data/spoilers/N315-AFZVL-A-two.txt.gz">po restartu</a></li>
+<li>N415-AFUFG-A · <a href="data/spoilers/N415-AFUFG-A-one.txt.gz">před ukončením</a> · <a href="data/spoilers/N415-AFUFG-A-two.txt.gz">po restartu</a></li>
+</ul>
+<p>Samostatně proběhla <a href="data/checks/reloadY.txt.gz">obnova z předchozího zápisu</a>, uzavření při <a href="data/checks/shutterY.txt.gz">ukládání fotografie</a> a záměrně poškozený testovací vstup kariéry. Přetrvávající diagnostické výjimky jsou v <a href="#meze">mezích kontroly</a>. Ukládání se testovalo výhradně v oddělených datech.</p><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="zvuk"><small>14 &nbsp; / &nbsp; POSLECH</small><h1>Poslechová trasa a obrazové záznamy</h1>
+<h2>Aktuální záznamy • Ledger 04</h2>
+<p><a href="adresy04.mp4">Krátká ukázka bez řešení</a> · <a href="pripad04.mp4">Celý případ včetně řešení</a> · <a href="#odbery">Odběry vedle sebe</a></p>
+<p>Průchod v N215-AF7BQ-A začíná ve služebně. Přes mapu a nálezy přejde na začátku čtvrté minuty do deníku. V čase 3:11 jsou vidět zdroje pro první odpověď, v 3:15 pro druhou. Ve 3:58 se zobrazí výsledek, ve 4:04 archiv. Záznam je bez střihu. Ve zkušební kopii Windows exportu s vlastním datovým adresářem ovládá hru připravená posloupnost vstupů. Zpětné otevření ukázalo obě odpovědi jako podložené. V krátké ukázce jsou čtyři výjezdy sestříhány za sebou.</p>
+<div class="table"><table><thead>
+<tr><th>Video 04</th><th>Snímky</th><th>Délka</th><th>Průměr / špička</th></tr>
+</thead><tbody>
+<tr><td><a href="adresy04.mp4">Čtyři adresy</a></td><td>1428</td><td>47,60 s</td><td>-35,4 / -15,0 dBFS</td></tr>
+<tr><td><a href="pripad04.mp4">Případ v kině</a></td><td>7558</td><td>251,93 s</td><td>-33,3 / -8,0 dBFS</td></tr>
+</tbody></table></div>
+<p>Pevný záznam Godotu 30 FPS, H.264, 1280 × 720, zvuk hry v AAC stereo. Proběhlo dekódování celých souborů a kontrola vybraných záběrů. Ve zvukové ukázce průchodu mezi 38. a 42. sekundou jsou slyšet tlumené kroky nad tichým pozadím. Nezávislý poslech na reproduktorech a na sluchátkách chybí. Samostatný sestřih odběrů je němý a používá krok 60 FPS. Frekvence při hraní se vyhodnocuje zvlášť.</p>
+<p><a href="data/checks/shortK.txt.gz">Kontrola krátkého videa</a> · <a href="data/checks/filmK.txt.gz">Kontrola celého případu</a> · <a href="data/spoilers/final04/movieK.txt.gz">Přesné události a řešení</a></p>
+<h2>Dřívější záznamy • Ledger 03</h2>
+<p><a href="adresy03.mp4">Čtyři výjezdy bez řešení</a> · <a href="pripad03.mp4">Průchod obsahující řešení a archiv</a>. Verze pro Windows stažená z GitHubu, vlastní šablona Godotu. Jeden průchod kinem od vstupu do služby, bez střihu. Nacvičená trasa a připravené herní vstupy v oddělené kopii, včetně přiřazení pramenů ke dvěma odpovědím. Krátký střih zahrnuje úvod každého místa, pohyb rukou a spis pod J. První kroky v kině a na poště jsou hodně tmavé.</p>
+<div class="table"><table><thead>
+<tr><th>Video 03</th><th>Snímky</th><th>Délka</th><th>Průměr / špička</th></tr>
+</thead><tbody>
+<tr><td>Čtyři adresy</td><td>1 428</td><td>47,60 s</td><td>−35,6 / −16,5 dBFS</td></tr>
+<tr><td>Případ v kině</td><td>7 556</td><td>251,87 s</td><td>−33,0 / −9,9 dBFS</td></tr>
+</tbody></table></div>
+<p>U obou proběhlo dekódování obrazu a zvuku, výběrová kontrola obrazu a u průchodu také poslech úseku 38–42 s. Obě videa mají 1280 × 720, pevný krok 30 FPS a zvuk hry ve stereu. Nepoužívejte je jako test výkonu nebo lidský test poslechu.</p>
+<h2>Srovnávací záznamy • Ledger 02</h2>
+<p>Záznamy používají zpětně stažený obsah Windows 0.18-dev Ledger 02. Do hry vstupuje testovací ovladač jen v oddělené pracovní složce. V distribučním ZIPu není. Oba hlavní filmy jsou z interního záznamu Godotu s pevným krokem a zvukem hry. Jejich rychlost nevyjadřuje výkon počítače.</p>
+<div class="table"><table><thead>
+<tr><th>Záznam</th><th>Délka</th><th>Zvuk</th><th>Průměr / špička</th></tr>
+</thead><tbody>
+<tr><td><a href="adresy.mp4">Čtyři adresy</a></td><td>47,60 s</td><td>sestřih 4 × výjezd, 30 fps</td><td>−35,5 / −15,9 dBFS</td></tr>
+<tr><td><a href="pripad.mp4">Případ s řešením</a></td><td>251,93 s</td><td>jeden průchod, 7 558 snímků, 30 fps</td><td>−33,1 / −8,6 dBFS</td></tr>
+<tr><td><a href="room104.flac">Dveře 104</a></td><td>40,13 s</td><td>bezeztrátová stopa z 60fps záznamu</td><td>−30,2 / −9,7 dBFS</td></tr>
+</tbody></table></div>
+<p>Údaje z FFmpeg volumedetect platí pro digitální signál. Odstup od nuly není měřítkem srozumitelnosti. Vzorek u pokoje 104 jsem zkontroloval ve čtyřech návazných úsecích převedených na mono 16 kHz. Tato kontrola obsahu nezachovává směrovost. Ve filmu jsem posuzoval i úsek od 31. do 41. sekundy a závěrečných dvacet sekund.</p>
+<h2>Co hledat při přehrávání</h2>
+<ul>
+<li>00:00–00:12,7. Jemný podklad a ostré krátké cvaknutí, následované nízkým taženým zvukem a kroky. Všímejte si přechodu mezi ruchem a tichem.</li>
+<li>00:12,7–00:28,1. Hráč projde u pokoje 104 tam a zpátky. V tichém podkladu jsou zřetelné kroky, vyšší vrznutí a závěrečný tupý dopad. Druhé vrznutí kolem 26. sekundy vystupuje nad podklad. Na skutečných sluchátkách ověřit, zda není únavné.</li>
+<li>Od 00:28,1 proběhne výměna nástrojů. Okolo 00:34,7 je krátký zvuk závěrky. V 00:37,25 začíná úkon J, na konci je slyšitelná změna podkladu. Žádné zesílení podle normalizovaného videa nebylo převzato do hry.</li>
+<li>V delším filmu při odevzdání výrazně ustoupí ruch místnosti. Následuje znělka výsledku a po kliknutí nový ruch služebny. Přechod do ticha je podstatně výraznější než rozdíl mezi sousedními místnostmi.</li>
+</ul>
+<p>Dokončený mix interpoluje parametry dozvuku mezi místnostmi. Tato stopa ověřuje konkrétní situaci. Neověřuje automaticky každou náhodnou událost, bezchybnou smyčku každého podkladu nebo shodu všech titulků. Poslech člověkem na reproduktorech a na sluchátkách dosud neproběhl.</p>
+<h3>Protokol budoucího poslechu</h3>
+<div class="table"><table><thead>
+<tr><th>Zařízení</th><th>Soubor</th><th>Od min:s,ms</th><th>Do min:s,ms</th><th>Co bylo nejasné nebo přehlušené</th><th>Směr / vzdálenost</th></tr>
+</thead><tbody>
+</tbody></table></div><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="puvod"><small>15 &nbsp; / &nbsp; PŮVOD</small><h1>Co je ve vývojovém balíčku</h1>
+<p>Čtyři tisky v src/assets/ui/dispatch jsou z vlastní hry. Ovladač tools/latency/field_018/prints.gd snímá původní 3D prostory v Godotu bez rozhraní a modelu v ruce. Vybrány byly snímky 01, 10, 22 a 30. Osvětlení pro reprodukci na kartách je pomocné. Import má limit 960 px pro plochu 664 × 214. Jde o výtisky na tabuli, načítací obrazovky jsou samostatné. Změny skříně používají stávající vybavení a povrchy. Původ podkladů v zobrazených lokacích zůstává součástí níže uvedené kontroly.</p>
+<p><a href="data/provenance.csv">Evidence souborů</a> uvádí zdrojovou cestu, velikost, SHA-256, původní skupinu a výsledek revize. Zahrnuje i zdroje, které se neexportují. Samotné autorství ani oprávnění k šíření nelze vyvodit z hashe nebo přítomnosti v Gitu. Prototyp zatím nemá uzavřenou právní ani distribuční přejímku.</p>
+<h2>Třináct otevřených grafických zdrojů z I</h2>
+<p>Původní zavedení nebo poslední změna dokládá posloupnost souborů. U žádného z těchto obrázků se mi nepodařilo najít dostatečný původní licenční doklad. Zákaznické vizuální předlohy nezakládají oprávnění k dalšímu prodeji. Nepoužil jsem žádnou novou cizí předlohu jako texturu.</p>
+<div class="table"><table><thead>
+<tr><th>Soubor</th><th>Git</th><th>Stav v Ledger 02</th></tr>
+</thead><tbody>
+<tr><td>county_survey.svg</td><td>0aa21bf</td><td>Bez nalezené přímé vazby v aktivním GDScriptu. Export všech zdrojů může soubor zahrnout.</td></tr>
+<tr><td>field_grips.png</td><td>1fd7de0</td><td>Mimo export. V archivu zdrojů kvůli historii.</td></tr>
+<tr><td>camera.png</td><td>47e4931</td><td>Používá field_kit.gd.</td></tr>
+<tr><td>lift_tape.png</td><td>47e4931</td><td>Používá field_kit.gd.</td></tr>
+<tr><td>print.png</td><td>47e4931</td><td>Používá field_kit.gd.</td></tr>
+<tr><td>rail.png</td><td>47e4931</td><td>Bez nalezené přímé vazby v aktivním GDScriptu. Export všech zdrojů může soubor zahrnout.</td></tr>
+<tr><td>sample.png</td><td>47e4931</td><td>Používá field_kit.gd.</td></tr>
+<tr><td>torch.png</td><td>47e4931</td><td>Používá field_kit.gd.</td></tr>
+<tr><td>tray_stock.png</td><td>47e4931</td><td>Používá field_kit.gd.</td></tr>
+<tr><td>tweezers.png</td><td>47e4931</td><td>Používá field_kit.gd.</td></tr>
+<tr><td>office_cork.jpg</td><td>4ed54ca</td><td>Používá field_dispatch_board.gd a unit_wall.gd.</td></tr>
+<tr><td>sorting_pigeonholes.jpg</td><td>4ed54ca</td><td>Bez nalezené přímé vazby v aktivním GDScriptu. Export všech zdrojů může soubor zahrnout.</td></tr>
+<tr><td>workstation_ls3.png</td><td>033d927</td><td>Mimo export. V archivu zdrojů kvůli historii.</td></tr>
+</tbody></table></div>
+<h2>Další skupiny</h2>
+<ul>
+<li>Podklad ruky vychází z <a href="https://static.makehumancommunity.org/about/license.html">MakeHuman</a> a kůže <a href="https://static.makehumancommunity.org/assets/assetpacks/skins02.html">Aksel od Mindfront</a>. Oba zdroje uvádějí CC0. Kredity a použitý commit jsou v souboru THIRD_PARTY.txt v balíčku pro Windows. Pět zdrojů RES má zachovanou původní síť a vazbu kosti, materiál se mění ve hře.</li>
+<li>Skenované povrchy od <a href="https://polyhaven.com/license">Poly Haven</a> mají samostatný výčet v oznámení hry. Pravidla pro stažené materiály se nevztahují automaticky na jiné části webu. Nové vrstvy vybavení mají původ v projektových skriptech pod assets-raw/blender a v kontaktním výpočtu ze sítě.</li>
+<li>Zvukové podklady zahrnují foley a počasí v tools/SOUND-SOURCES.md, vlastní syntézu v assets-raw/sounds a stávající hudbu. Při distribuci ověřit původ jednotlivých stop i provedení, která mají pouze skupinový záznam. K novému prostorovému mixu nebyla stažena další knihovna.</li>
+<li>Godot, Anton, Crimson Text, Liberation a TeX Gyre Cursor doprovázejí licenční texty v Licence/. Liberation Sans Narrow má jinou licenci než aktuální příbuzné řezy. Při změně sady ponechat výjimku pro font.</li>
+<li>Grafika tiskovin a kreslených portrétů vzniká také v assets-raw/graphics. U adresáře fiktivních lidí unit16/directory.png označuje starší registr obrazový výstup OpenAI. Oddělit jej od procedurálně kreslených portrétů. Zahrnout také finální texty, ilustrace nebo jiný obsah vytvořený s pomocí generativních nástrojů do kontroly předem vytvořeného obsahu podle <a href="https://partner.steamgames.com/doc/gettingstarted/contentsurvey?l=english">Steamworks Content Survey</a>. Výběr případů z pravidel a seedu ve hře nevolá žádnou generativní službu. Před publikací znovu prověřit obsah dotazníku a práva. Žádné podání do obchodu neproběhlo.</li>
+</ul><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="playtest"><small>16 &nbsp; / &nbsp; PRVNÍ POKUS</small><h1>První pokus a technické kontroly</h1>
+<h2>Co vedlo k úpravě hry</h2>
+<p>Vstupní pozorování vzniklo nad veřejnou 0.17-dev I. Jeden agentní pokus v kině, Beginner, v čerstvém profilu před přečtením řešení. Vstupy přes události klávesnice a myši do skutečného Windows exportu. Časy zahrnují i přestávky na prohlížení obrazu. Nejde o rychlost čtení člověka. Pokus nelze zahrnout mezi testy nového sestavení.</p>
+<p>Od tabule k úvodnímu spisu uplynulo asi 81 sekund. Od spuštění k prvnímu čtení asi 187 sekund. Pomohl světlý doklad vlevo na pracovní ploše v přední části veřejného sálu. Zadní strana poskytla kontext, ale vztah k další listině zůstal nejasný. Průchod řadami sedadel se nepovedl. Středová ulička vedla dál. Následoval seznam docházky a zamčený prostor. Nápověda u dveří vedla zpět k pokladně, kde se klíč ztrácel mezi dekorativními papíry.</p>
+<p>U stopy číslo 05 bylo potřeba několikrát korigovat zamíření a rozlišit značku od stopy. Další vzorek vyžadoval změnit úhel. Šest srovnání otisků a jedno srovnání krevního vzorku nestačilo k časovému zařazení osoby. Vyzkoušeny dvě nápovědy. Při prvním odevzdání po přibližně 25 minutách bylo nalezeno 12 z 21 podkladů. Obě zvolené odpovědi odpovídaly výsledku, podložená byla jedna. Archiv ukázal 60 XP. Úplná úspěšnost této malé výchozí zkoušky je 0/1.</p>
+<p>Proto lze u blízkých překrývajících se věcí změnit zaměření přes Q a jednotlivé listiny se přikládají ke konkrétní odpovědi. Ověření kontaktu a opora pro dobu události zůstávají odlišné. Odchod rozlišuje odložení rozehrané práce a potvrzení konečného protokolu.</p>
+<h2>Nová nezávislá sada</h2>
+<p>Žádné platné nezávislé první odevzdání v Ledger 02. Jmenovatel je nula, úspěšnost nelze vypočítat. Předchozí znalost terénu, vzorů a řešitele diskvalifikuje interní technické přehrání. Pro nové účastníky rezervovat osm oddělených relací, nejprve kino, potom ostatní adresy. U každé dvě různé obtížnosti. Přiřazení provést předem v čistých profilech, nikdy po zhlédnutí výsledku. Pozorovatel předá jen <a href="player.txt">anglickou instrukci</a>, <a href="pozorovatel.md">český formulář</a> nechá u sebe. Cíl šesti podložených protokolů z osmi dosud nelze posoudit.</p><a href="#uvod">Zpět k obsahu ↑</a></section>
+<section id="meze"><small>17 &nbsp; / &nbsp; MEZE</small><h1>Otevřené body a způsob ověření</h1>
+<p>Na 04 se <a href="#odbery">odběry</a> ověřovaly na čtyřech nálezech v nemocnici, se zvoleným nástrojem, při jeho výměně i při omezení pohybu. Ze změny souřadnic zápěstí nelze odvodit plynulost na jiných počítačích. Při změně nástroje pod záběrem přechází měření na druhý model. Při rychlém přerušení nebo jiné výšce podkladu zůstává vhodná vizuální kontrola. <a href="data/cases04.csv">Nové průchody</a> · <a href="#vykon04">Měření 04</a> · <a href="#odezva04">Odezva 04</a></p>
+<p>U Ledger 03 viz také <a href="#sluzebna">ověření služebny</a>. Uvedená měření a opakování na Vulkanu níže patří k 02, pokud není v řádku jiné označení.</p>
+<h2>Devět skupin rizik</h2>
+<p>1. <strong>Plynulost High.</strong> V žádné ze čtyř budov nemá měřený notebook 1% low alespoň 120. <a href="#vykon">Kde se tráví čas</a>.</p>
+<p>2. <strong>Vzácné prodlevy.</strong> Při fotografování na 04 zůstává špička 18,383 ms. V chodbě A překročilo P99 v každém opakování 11 ms. Historická maxima 126,91 a 111,56 ms a jediná prodleva 460,206 ms v meziverzi nemají prokázanou příčinu. Ve třech párech na sestavení 02 se tak velká špička neopakovala.</p>
+<p>3. <strong>Výtvarná přejímka po kusech.</strong> U některých sítí zbývá potvrzení v běžném světle a ze všech stran. Přepočet crucifix.glb nepřinesl doložitelnou vizuální změnu. Starý ghost.glb nemá novou geometrii. Z 35 cest chybějících v původních devíti vzorcích se devět objevilo během dalších průchodů. Zůstává 26 cest, z toho 12 přesměrovaných a šest bez doložené vazby. <a href="#vytvarno">Rozsah kontroly</a>.</p>
+<p>4. <strong>Ruce, papír a páska.</strong> Záběry dokládají konkrétní situace. Kontaktní body všech kloubů, extrémní úhly u zdi a upevnění každé pásky ve všech stupních pohybu křídla nejsou individuálně schválené.</p>
+<p>5. <strong>Čtení a přístupnost.</strong> Zůstávají malé pomocné popisky při 720p. Test obrazových rozměrů nezastupuje kompletní jazykovou kontrolu všech dřívějších spisů, pohyb, současné titulky a uživatelské přemapování všech ovládacích prvků.</p>
+<p>6. <strong>Porozumění.</strong> Formální jedinečnost řešení a průchod se známou mapou neříkají, jak rychle nezávislý hráč pochopí citaci pramenů. Chybí také plná sada mutací pro každou kombinaci starších postupů a přepis každé věty podle skutečně zobrazených pixelů.</p>
+<p>7. <strong>Diagnostické režimy.</strong> V 04 zůstává otevřený první výskyt chyby RendererDummy u N135-AHTSS-A. Po třech čistých opakováních a průchodu na Vulkanu se nevrátila. <a href="data/spoilers/final04/first-N135-AHTSS-A.txt.gz">Původní log s řešením</a>. <a href="#sluzebna">Podrobnosti z verze 03</a> zahrnují selhání jednoho syntetického kliknutí, chybně zvolený test staré skříňky, dvě hlášení RendererDummy i vyčerpání prostředků při souběhu instancí. V bezobrazové zkoušce N343-AAG6X-A a při doplňkovém průchodu N424-AFUXQ-A s měřením přítomnosti modelů se objevil chybný RID. U obou prošla tři bezobrazová opakování. Obě trasy jsou dohrané i na Vulkanu, v kapli po opravě časování ovladače popsané níže. V režimu ladění hloubky byly při ukončení hlášeny zbytky RID. U vynuceného ukončení --quit-after v bezpečném režimu zůstaly zvukové zdroje, při řádném ukončení stejným režimem ne. Žádný z těchto výsledků nelze zobecnit na každou platformu. Chybný zápis byl simulován odmítnutím přístupu k dočasnému souboru, skutečný disk nebyl zaplněn.</p>
+<p>8. <strong>Import editoru.</strong> Interaktivní Godot dokáže při otevření modelů automaticky zapnout mipmapy a kompresi jedné sdílené textury. Podkladem Windows je čistý import zdroje 50f4973 pro 04, 41385b0 pro 03 a 537c249 pro 02. Běžící editor nemá vlastní úpravy Windows rendereru. Ověřit znovu po každém dalším importu a nemíchat změny importérů s hotovým balíčkem.</p>
+<p>9. <strong>Původ.</strong> Třináct položek z dřívějšího grafického seznamu stále nemá samostatně doložená práva. <a href="#puvod">Rozlišení položek</a>. Před komerčním vydáním je nutná kontrola práv a obsahu.</p>
+<h2>Chybějící nezávislé zkoušky</h2>
+<ul>
+<li>Osm prvních her ve vývojovém sestavení, po dvou různých obtížnostech na každé mapě. Skutečně odehráno lidmi 0.</li>
+<li>Dva způsoby poslechu člověkem, sluchátka a reproduktory.</li>
+<li>Samostatný uživatelský test přístupnosti a únavy očí při delší hře.</li>
+<li>Tři odlišné konfigurace výkonu. Výkonný desktop RTX 5070 Ti s Ryzenem 7 9800X3D v 1080p i 1440p, starší diskrétní GPU a integrovaná grafika.</li>
+<li>Dvě fyzické zkoušky zobrazení. Přechod mezi monitory a odpojení druhého displeje. Vyšší DPI než 96 při skutečném škálování Windows.</li>
+</ul>
+<p>Jde o skupiny různě velkých úkolů. Devět skupin neznamená devět prokázaných chyb hratelnosti. Zahrnují i chybějící důkazy. Žádná další konfigurace nebyla odvozena jen ze snížení rozlišení na tomto notebooku.</p>
+<h2>Grafické opakování průchodů</h2>
+<p>Windows 0.18-dev Ledger 02. Série na skutečném Vulkanu je podmnožinou hlavní matice, počty vyřešených případů se nesčítají. Vstupy řídí matrix.gd s přepínačem --assets. Fyzika se přizpůsobila 144Hz displeji. Simulace má pevný krok přes --fixed-fps 60. Počet kontrolních interakcí zahrnuje i předměty pro přístup do dalších místností. Jde o počet záznamů INSPECT. Úplné záznamy obsahují řešení.</p>
+<div class="table"><table><thead>
+<tr><th>Spis</th><th>Metry</th><th>Kontrolní interakce</th><th>Archiv</th><th>Záznam</th></tr>
+</thead><tbody>
+<tr><td>N115-AF3FC-A</td><td>457.25</td><td>24</td><td>2/2</td><td><a href="data/spoilers/N115-AF3FC-A-vulkan.txt.gz">Výstup</a></td></tr>
+<tr><td>N215-AF7BQ-A</td><td>380.97</td><td>26</td><td>2/2</td><td><a href="data/spoilers/N215-AF7BQ-A-vulkan.txt.gz">Výstup</a></td></tr>
+<tr><td>N315-AFZVL-A</td><td>330.83</td><td>25</td><td>2/2</td><td><a href="data/spoilers/N315-AFZVL-A-vulkan.txt.gz">Výstup</a></td></tr>
+<tr><td>N415-AFUFG-A</td><td>384.86</td><td>25</td><td>2/2</td><td><a href="data/spoilers/N415-AFUFG-A-vulkan.txt.gz">Výstup</a></td></tr>
+<tr><td>N424-AFUXQ-A</td><td>355.64</td><td>27</td><td>2/2</td><td><a href="data/spoilers/N424-AFUXQ-A-vulkan.txt.gz">Výstup</a></td></tr>
+</tbody></table></div>
+<p>Při sledování modelů v N424-AFUXQ-A zaznamenal <a href="data/spoilers/drive-N424-AFUXQ-A.txt.gz">první průchod</a> v RendererDummy nesprávnou inicializaci a únik RID. <a href="data/spoilers/drive-N424-AFUXQ-A-0.txt.gz">První</a>, <a href="data/spoilers/drive-N424-AFUXQ-A-1.txt.gz">druhé</a> a <a href="data/spoilers/drive-N424-AFUXQ-A-2.txt.gz">třetí</a> opakování v oddělených datech byla čistá. Jednorázovou diagnostiku nelze pokládat za vyřešenou příčinu.</p>
+<p>V <a href="data/spoilers/drive-N424-AFUXQ-A-vulkan.txt.gz">prvním průchodu na Vulkanu</a> řídicí skript nezískal všechny listiny a po 53,41 m zůstalo několik možností. <a href="data/spoilers/drive-widerGpu.txt.gz">Hustší síť cesty</a> nepomohla. Ovladač vyhradil pro dosažení každého průchozího bodu 32 tiků, tedy při 60 Hz 533 ms a při 144 Hz jen 222 ms. Označoval tak běžné kroky za zablokované a uzavíral volné části cesty. Vrátil jsem původní hustotu a rozpočet na krok přepočítal podle Engine.physics_ticks_per_second. <a href="data/spoilers/drive-ticksGpu.txt.gz">První opravený průchod</a> i opakování v tabulce skončily na 2/2 bez hlášení zablokovaného kroku. Geometrie, dosah, rychlost hráče i pravidla důkazů byly stejné v obou exportech 02. Úprava se týká výhradně testovacího ovladače mimo distribuované soubory.</p><a href="#uvod">Zpět k obsahu ↑</a></section></html>

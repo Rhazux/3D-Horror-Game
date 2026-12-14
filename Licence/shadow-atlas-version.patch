@@ -1,0 +1,15 @@
+--- a/servers/rendering/renderer_rd/storage_rd/light_storage.cpp
++++ b/servers/rendering/renderer_rd/storage_rd/light_storage.cpp
+@@ -2718,5 +2718,12 @@
+ 		return true;
+ 	}
+ 
++	// A full preferred quadrant can force a light to keep its existing slot.
++	// Record a redraw there just like the normal non-relocation path above.
++	// Subsequent caster or light changes still advance p_light_version.
++	if (should_redraw && old_shadow != SHADOW_INVALID) {
++		shadow_atlas->quadrants[old_quadrant].shadows.write[old_shadow].version = p_light_version;
++	}
++
+ 	return should_redraw;
+ }

@@ -1,8 +1,9 @@
-Odložené spisy / Shelved Files     0.18-dev Ledger 05     Windows x64 / High R2
-Renderer revision 1d48af31cbbdb30eeaec4ee09307cc940580f94d
+Odložené spisy / Shelved Files     0.18-dev Ledger 05     Windows x64 / High R2.1
+Renderer revision a062a5577148c0c5927e48ba894f9da1f918eea3
 Game pack 6e6fc47c6c7bbe1ce2165d2b21e224f9658f796f
-High R2 keeps the original game data and save format. This build changes
+High R2.1 keeps the original game data and save format. This build changes
 how the Windows renderer schedules indirect light and samples soft shadows.
+R2.1 lets Vulkan save its pipeline cache at exit for ordinary sessions.
 
 Extract the entire ZIP into one folder. Run Odlozene-spisy.exe.
 

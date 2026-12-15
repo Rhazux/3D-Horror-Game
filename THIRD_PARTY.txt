@@ -53,5 +53,6 @@ project's audio script. Original credits and renderer notices still apply.
 For 0.18-dev Ledger 05 the Windows template also includes the changes in
 Licence/shadow-atlas-version.patch, Licence/sdfgi-shared-grid.patch and
 Licence/pause-subtree.patch, under the Godot MIT licence in Licence/Godot-runtime.txt.
-High R2 also includes Licence/sdfgi-predict-strip.patch and
+High R2.1 also includes Licence/pipeline-threshold.patch,
+Licence/sdfgi-predict-strip.patch and
 Licence/soft-shadow-taps.patch under the same Godot MIT licence.

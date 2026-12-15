@@ -62,6 +62,8 @@ func _ready() -> void:
 	_prompt.offset_bottom=33
 	_prompt.grow_horizontal=Control.GROW_DIRECTION_BOTH
 	root.add_child(_prompt)
+	if DisplayServer.get_name() != "headless":
+		_prime_prompt.call_deferred()
 
 	_obj_box = VBoxContainer.new()
 	_obj_box.position = Vector2(48, 40)
@@ -238,6 +240,28 @@ func _fit_prompt() -> void:
 	# On a tall open tray, the short-lived notice takes priority. The current
 	# objective returns with the same tween and text as soon as space allows.
 	_obj_box.visible = _notices.visible and _obj_box.get_global_rect().end.y < ceiling
+
+
+# Prepare the interaction typeface while the case file is opening. The
+# label draws three independent glyph caches (fill, edge, drop shadow).
+# Use the actual theme metrics, including accessibility sizes. No UI input
+# or extra draw commands are attached to a viewport.
+func _prime_prompt() -> void:
+	var font := _prompt.get_theme_font("font")
+	var points := _prompt.get_theme_font_size("font_size")
+	var outlines := [0, _prompt.get_theme_constant("outline_size"), _prompt.get_theme_constant("shadow_outline_size")]
+	var server := TextServerManager.get_primary_interface()
+	for fid: RID in font.get_rids():
+		for outline: int in outlines:
+			var size := Vector2i(points, outline)
+			for first in range(32, 127, 24):
+				if not is_inside_tree() or _prompt.visible:
+					return
+				server.font_render_range(fid, size, first, mini(first + 23, 126))
+				await get_tree().process_frame
+			server.font_render_range(fid, size, 8211, 8212)
+			server.font_render_range(fid, size, 8217, 8217)
+			server.font_render_range(fid, size, 183, 183)
 
 
 func bind(p: Player) -> void:

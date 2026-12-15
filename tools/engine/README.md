@@ -73,3 +73,16 @@ Apply `sdfgi-frame-balance.patch` after the High R2.1 series, then build the sam
 * Each of the 16 spherical harmonic coefficients has its own dispatch layer during a scroll. History copies and parent interpolation have unique destinations. The read/write stages retain their original barrier.
 
 Validate the patch before changing the engine version or cascade dimensions. Compare the same 24 fixed steps and time the standard walk without phase logging. To trace a separate run, generate a test driver using `python tools/latency/field_01807/phases.py C:/QA/driver.gd` and use that driver instead of routes_154.gd in an isolated profile. Its two in-memory buffers are written after the route.
+
+## High R4 · Shadows behind walls
+
+Apply `wall-shadow-culling.patch` after the R3 patch and build the same release template. This is specific to the solid walls in this game. The two accepted winding patterns are emitted by HospitalLevel._wall_piece and AddressHall._opaque. They describe inset, opaque, double-sided wall rectangles with identity basis. Do not use this patch on a project with other occluders that have these windings or with movable or transparent walls.
+
+* The renderer projects both depth extremes of a caster onto a single inset wall from the actual light. It retains partial coverage, window openings, doorways, grazing angles, missing walls and near-plane cases. A moving mesh can leave a cached point-light shadow valid only when both positions and their enclosing box clear the light range with a margin or stay entirely behind one wall. Other causes of atlas invalidation still apply.
+* The standard directional shader skips zero diffuse and GGX terms with a guard for alternate material paths. The original shadow filter, tap counts, atlas resolution, camera and environment settings are retained.
+* For 128³ distance fields, the nearest-seed search shares the squared seed length within a workgroup. Omitting the same squared query length for every candidate preserves ordering, including ties. Moving geometry bypasses the speculative pass. Live updates still compare signatures and voxelize current surfaces.
+* The HUD prepares the current prompt font, outline and shadow glyphs in small batches while the opening file is on screen. No attached canvas or visible test text is required. This part also works in the standard editor.
+
+For a reproducible asset comparison use the original R3 PCK as the base, then export a fresh Windows pack with this source. Run `python tools/latency/field_01808/rebuild_hud.py R3.pck fresh.pck new.pck`. This checks the directory and all file digests, requires the same scripts except HUD and carries over exactly 1,361 entries. A new exporter can otherwise reserialize scenes and imported textures. Never use this narrow rebuild for a later version with other content changes.
+
+Run `python tools/latency/field_01808/grid_checks.py` for geometric and distance-ranking checks. Generate an optional layered diagnostics driver with `python tools/latency/field_01808/layers.py C:/QA/layers.gd`. Use the original timing driver for all reported FPS. The standard desktop editor does not include these rendering patches.

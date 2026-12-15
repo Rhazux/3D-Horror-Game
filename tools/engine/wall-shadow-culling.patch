@@ -1,0 +1,406 @@
+diff --git a/servers/rendering/renderer_rd/shaders/environment/sdfgi_preprocess.glsl b/servers/rendering/renderer_rd/shaders/environment/sdfgi_preprocess.glsl
+--- a/servers/rendering/renderer_rd/shaders/environment/sdfgi_preprocess.glsl
++++ b/servers/rendering/renderer_rd/shaders/environment/sdfgi_preprocess.glsl
+@@ -37,16 +37,11 @@
+ 
+ #ifdef MODE_JUMPFLOOD_OPTIMIZED
+ 
+-// The source is RGBA8UI. Keep one word (instead of four) in shared
+-// memory for every voxel in the 8^3 workgroup and its one-cell halo.
++// A seed q is shared by up to 27 queries. Store its squared norm once.
+ const uint tile_edge = GROUP_SIZE + 2;
+ const uint tile_plane = tile_edge * tile_edge;
+ const uint tile_count = tile_plane * tile_edge;
+-shared uint group_positions[tile_count];
+-
+-uvec4 unpack_point(uint p) {
+-	return (uvec4(p) >> uvec4(0, 8, 16, 24)) & uvec4(255u);
+-}
++shared vec4 group_seeds[tile_count];
+ 
+ #endif
+ 
+@@ -358,12 +353,15 @@
+ 	for (uint i = gl_LocalInvocationIndex; i < tile_count; i += GROUP_SIZE * GROUP_SIZE * GROUP_SIZE) {
+ 		ivec3 cell = ivec3(i % tile_edge, i / tile_edge % tile_edge, i / tile_plane);
+ 		ivec3 p = group_pos + (cell - 1) * params.step_size;
+-		uint value = 0u;
++		vec4 seed = vec4(0.0, 0.0, 0.0, 262144.0);
+ 		if (all(lessThan(uvec3(p), uvec3(params.grid_size)))) {
+ 			uvec4 q = imageLoad(src_positions, p);
+-			value = q.x | (q.y << 8) | (q.z << 16) | (q.w << 24);
+-		}
+-		group_positions[i] = value;
++			if (q.w != 0u) {
++				vec3 centre = vec3(q.xyz);
++				seed = vec4(centre, 65536.0 + dot(centre, centre));
++			}
++		}
++		group_seeds[i] = seed;
+ 	}
+ 	groupMemoryBarrier();
+ 	barrier();
+@@ -373,41 +371,25 @@
+ 		return;
+ 	}
+ 
+-	// All squared distances in a given pass have identical fractional
+-	// parts (zero, or .75 at half resolution). Coordinate differences
+-	// are integers or half integers. Preserve the original XYZ tie order.
+-	vec3 point = params.half_size ? vec3(pos) * 2.0 + 0.5 : vec3(pos);
++	// Rank by q.q - 2 p.q. The omitted p.p term is identical for
++	// all candidates. For the 128-cubed grid and integer or half-integer
++	// centres, all terms, even after appending the XYZ tie-breaker, are
++	// exactly representable in FP32. An invalid seed ranks after every hit.
++	vec4 query = vec4(params.half_size ? -4.0 * vec3(pos) - 1.0 : -2.0 * vec3(pos), 1.0);
+ 	uint base = gl_LocalInvocationID.z * tile_plane + gl_LocalInvocationID.y * tile_edge + gl_LocalInvocationID.x;
+-	uint best = 0xffffffffu;
+-	// Keep XYZ tie order. Fixed offsets avoid per-candidate index division.
+-	// Reduce three contiguous candidates before combining their ranks.
++	float best = 8388608.0;
+ 	for (uint i = 0u; i < 9u; ++i) {
+-		uint anchor = base + (i / 3u) * tile_edge + (i % 3u) * tile_plane;
+-		uint lane_best = 0xffffffffu;
+-		{
+-			uint packed_value = group_positions[anchor + 0u];
+-			vec3 delta = point - vec3(unpack_point(packed_value).xyz);
+-			uint ranked = (uint(dot(delta, delta)) << 5) | (i + 0u);
+-			lane_best = min(lane_best, (packed_value >> 24) != 0u ? ranked : 0xffffffffu);
+-		}
+-		{
+-			uint packed_value = group_positions[anchor + 1u];
+-			vec3 delta = point - vec3(unpack_point(packed_value).xyz);
+-			uint ranked = (uint(dot(delta, delta)) << 5) | (i + 9u);
+-			lane_best = min(lane_best, (packed_value >> 24) != 0u ? ranked : 0xffffffffu);
+-		}
+-		{
+-			uint packed_value = group_positions[anchor + 2u];
+-			vec3 delta = point - vec3(unpack_point(packed_value).xyz);
+-			uint ranked = (uint(dot(delta, delta)) << 5) | (i + 18u);
+-			lane_best = min(lane_best, (packed_value >> 24) != 0u ? ranked : 0xffffffffu);
+-		}
+-		best = min(best, lane_best);
+-	}
+-	uvec4 closest = uvec4(0);
+-	if (best != 0xffffffffu) {
+-		uint i = best & 31u;
+-		closest = unpack_point(group_positions[base + (i / 9u) + ((i / 3u) % 3u) * tile_edge + (i % 3u) * tile_plane]);
++		uint k = base + (i / 3u) * tile_edge + (i % 3u) * tile_plane;
++		float x0 = dot(query, group_seeds[k]) * 32.0 + float(i);
++		float x1 = dot(query, group_seeds[k + 1u]) * 32.0 + float(i + 9u);
++		float x2 = dot(query, group_seeds[k + 2u]) * 32.0 + float(i + 18u);
++		best = min(best, min(x0, min(x1, x2)));
++	}
++	uvec4 closest = uvec4(0u);
++	if (best < 8388608.0) {
++		uint i = uint(best) & 31u;
++		vec3 seed = group_seeds[base + (i / 9u) + ((i / 3u) % 3u) * tile_edge + (i % 3u) * tile_plane].xyz;
++		closest = uvec4(uvec3(seed), 255u);
+ 	}
+ 	imageStore(dst_positions, pos, closest);
+ #endif
+diff --git a/servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl b/servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl
+--- a/servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl
++++ b/servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl
+@@ -2339,6 +2339,14 @@
+ 					continue; // Statically baked light and object uses lightmap, skip
+ 				}
+ 
++#if defined(SF_LOCAL_LIGHT_ZERO_TEST) && !defined(USE_VERTEX_LIGHTING) && !defined(USE_LIGHTMAP) && !defined(DEBUG_DRAW_PSSM_SPLITS)
++				// Both GGX and standard diffuse clamp size + N.L to zero.
++				// No other consumer of these packed shadow bytes on this path.
++				half disk = sc_use_directional_soft_shadows() ? half(directional_lights.data[i].size) : half(0.0);
++				if (disk + dot(normal, hvec3(directional_lights.data[i].direction)) <= half(0.0)) {
++					continue;
++				}
++#endif
+ 				float shadow = 1.0;
+ 
+ 				if (directional_lights.data[i].shadow_opacity > 0.001) {
+@@ -2642,6 +2650,11 @@
+ 
+ 			shadow = mix(1.0, shadow, directional_lights.data[i].shadow_opacity);
+ #endif
++#if defined(SF_LOCAL_LIGHT_ZERO_TEST) && !defined(DEBUG_DRAW_PSSM_SPLITS)
++			if (shadow == 0.0) {
++				continue;
++			}
++#endif
+ 
+ 			blur_shadow(shadow);
+ 
+diff --git a/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp b/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp
+--- a/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp
++++ b/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp
+@@ -3132,6 +3132,13 @@
+ 			// A finished one-shot emitter has stopped simulating. Keep its
+ 			// full surface in the signature, including the simulation epoch.
+ 			uint32_t simulation_frame = 0;
++			// Speculation is optional. Do not spend a flood pass on a moving
++			// surface and then repeat it when the real slab is due. Commit
++			// still validates the full signature and voxelizes live geometry.
++			if (view_gi->preparing_slab && shape->transform != shape->prev_transform) {
++				view_gi->rigid_slab = false;
++				break;
++			}
+ 			bool stationary = false;
+ 			bool dormant_emitter = false;
+ 			if (shape->data) {
+@@ -3156,6 +3163,10 @@
+ 					reinterpret_cast<uintptr_t>(surf), shape->data->base,
+ 					reinterpret_cast<uintptr_t>(surf->shader), shape->instance_count, simulation_frame,
+ 					shape->transform, shape->transformed_aabb });
++		}
++		if (view_gi->preparing_slab && !view_gi->rigid_slab) {
++			RD::get_singleton()->draw_command_end_label();
++			return;
+ 		}
+ 		shapes.sort();
+ 	}
+diff --git a/servers/rendering/renderer_scene_cull.cpp b/servers/rendering/renderer_scene_cull.cpp
+--- a/servers/rendering/renderer_scene_cull.cpp
++++ b/servers/rendering/renderer_scene_cull.cpp
+@@ -159,6 +159,101 @@
+ 
+ /* OCCLUDER API */
+ 
++
++namespace {
++// Project-specific contract: the hospital shell and the public hall publish
++// double-sided, inset rectangles inside opaque, shadow-casting solid walls.
++// Never use the triangle soup for furniture or approximate occluder hulls.
++struct LedgerWall {
++	int axis, along;
++	real_t depth, left, right, bottom, top;
++};
++
++struct LedgerShadowWalls {
++	HashMap<RID, LocalVector<LedgerWall>> meshes;
++	HashSet<RID> instances;
++	LocalVector<LedgerWall> active;
++
++	void record(RID p_rid, const PackedVector3Array &p_v, const PackedInt32Array &p_i) {
++		meshes.erase(p_rid);
++		if (p_v.size() < 16 || p_v.size() % 4 || p_i.size() != 3 * p_v.size()) {
++			return;
++		}
++		static constexpr int shell[] = {0, 1, 2, 0, 2, 3, 2, 1, 0, 3, 2, 0};
++		static constexpr int hall[] = {0, 1, 2, 2, 3, 0, 2, 1, 0, 0, 3, 2};
++		const int *pattern = p_i[3] == 0 ? shell : hall;
++		LocalVector<LedgerWall> segments;
++		for (int b = 0; b < p_v.size(); b += 4) {
++			for (int j = 0; j < 12; ++j) {
++				if (p_i[3 * b + j] != b + pattern[j]) {
++					return;
++				}
++			}
++			const Vector3 a = p_v[b], c = p_v[b + 2];
++			const int axis = a.x == c.x ? 0 : 2;
++			const int u = 2 - axis;
++			if (a[axis] != c[axis] || p_v[b + 1] != Vector3(c.x, a.y, c.z) || p_v[b + 3] != Vector3(a.x, c.y, a.z)) {
++				return;
++			}
++			if (Math::abs(c[u] - a[u]) > 0.19f && c.y - a.y > 0.19f) {
++				segments.push_back({axis, u, a[axis], MIN(a[u], c[u]), MAX(a[u], c[u]), a.y, c.y});
++			}
++		}
++		meshes.insert(p_rid, segments);
++	}
++
++	void add(RID p_base, const Transform3D &p_xf) {
++		const LocalVector<LedgerWall> *walls = meshes.getptr(p_base);
++		if (!walls || p_xf.basis != Basis()) {
++			return;
++		}
++		for (LedgerWall w : *walls) {
++			w.depth += p_xf.origin[w.axis];
++			w.left += p_xf.origin[w.along];
++			w.right += p_xf.origin[w.along];
++			w.bottom += p_xf.origin.y;
++			w.top += p_xf.origin.y;
++			active.push_back(w);
++		}
++	}
++
++	// An AABB is rejected only if its entire projection is INSIDE a single
++	// solid rectangle. Both depth extrema are required. No aperture bridging.
++	template <bool Parallel>
++	bool blocked(const AABB &p_box, const Vector3 &p_light, const LocalVector<LedgerWall> &p_panels) const {
++		const Vector3 lo = p_box.position;
++		const Vector3 hi = lo + p_box.size;
++		constexpr real_t margin = Parallel ? 0.09f : 0.045f;
++		for (const LedgerWall &w : p_panels) {
++			const int a = w.axis, u = w.along;
++			const real_t side = Parallel ? p_light[a] : p_light[a] - w.depth;
++			if (Math::abs(side) < (Parallel ? 0.07f : 0.2f) || (side > 0 ? hi[a] > w.depth - 0.16f : lo[a] < w.depth + 0.16f)) {
++				continue;
++			}
++			if (Parallel) {
++				const real_t p = (w.depth - lo[a]) / side;
++				const real_t q = (w.depth - hi[a]) / side;
++				const real_t x = p_light[u], y = p_light.y;
++				if (lo[u] + MIN(x * p, x * q) > w.left + margin && hi[u] + MAX(x * p, x * q) < w.right - margin &&
++						lo.y + MIN(y * p, y * q) > w.bottom + margin && hi.y + MAX(y * p, y * q) < w.top - margin) {
++					return true;
++				}
++			} else {
++				const real_t p = side / (p_light[a] - lo[a]);
++				const real_t q = side / (p_light[a] - hi[a]);
++				const real_t x = p_light[u], y = p_light.y;
++				if (x + MIN((lo[u] - x) * p, (lo[u] - x) * q) > w.left + margin && x + MAX((hi[u] - x) * p, (hi[u] - x) * q) < w.right - margin &&
++						y + MIN((lo.y - y) * p, (lo.y - y) * q) > w.bottom + margin && y + MAX((hi.y - y) * p, (hi.y - y) * q) < w.top - margin) {
++					return true;
++				}
++			}
++		}
++		return false;
++	}
++};
++LedgerShadowWalls ledger_walls;
++} // namespace
++
+ RID RendererSceneCull::occluder_allocate() {
+ 	return RendererSceneOcclusionCull::get_singleton()->occluder_allocate();
+ }
+@@ -169,6 +264,7 @@
+ 
+ void RendererSceneCull::occluder_set_mesh(RID p_occluder, const PackedVector3Array &p_vertices, const PackedInt32Array &p_indices) {
+ 	RendererSceneOcclusionCull::get_singleton()->occluder_set_mesh(p_occluder, p_vertices, p_indices);
++	ledger_walls.record(p_occluder, p_vertices, p_indices);
+ }
+ 
+ /* SCENARIO API */
+@@ -673,6 +769,7 @@
+ 
+ 			} break;
+ 			case RSE::INSTANCE_OCCLUDER: {
++				ledger_walls.instances.erase(p_instance);
+ 				if (scenario && instance->visible) {
+ 					RendererSceneOcclusionCull::get_singleton()->scenario_remove_instance(instance->scenario->self, p_instance);
+ 				}
+@@ -809,6 +906,9 @@
+ 		}
+ 
+ 		instance->base = p_base;
++		if (instance->base_type == RSE::INSTANCE_OCCLUDER) {
++			ledger_walls.instances.insert(p_instance);
++		}
+ 
+ 		if (instance->base_type == RSE::INSTANCE_MESH) {
+ 			_instance_update_mesh_instance(instance);
+@@ -1702,6 +1802,7 @@
+ 
+ 	AABB new_aabb;
+ 	new_aabb = instance_xform->xform(p_instance->aabb);
++	const AABB prev_shadow_bounds = p_instance->transformed_aabb;
+ 	p_instance->transformed_aabb = new_aabb;
+ 
+ 	if ((1 << p_instance->base_type) & RSE::INSTANCE_GEOMETRY_MASK) {
+@@ -1711,6 +1812,32 @@
+ 		if (geom->can_cast_shadows) {
+ 			for (const Instance *E : geom->lights) {
+ 				InstanceLightData *light = static_cast<InstanceLightData *>(E->base_data);
++				// A falling prop can touch several *light bounds* through
++				// a wall. Keep the existing map only if this entire motion
++				// was outside the light or could not reach a single texel.
++				if (p_instance->indexer_id.is_valid() && p_instance->base_type == RSE::INSTANCE_MESH && prev_shadow_bounds != new_aabb &&
++						RSG::light_storage->light_get_type(E->base) == RSE::LIGHT_OMNI && (RSG::light_storage->light_get_shadow_caster_mask(E->base) & 1U)) {
++					const AABB swept = prev_shadow_bounds.merge(new_aabb);
++					const Vector3 origin = E->transform.origin;
++					const real_t limit = RSG::light_storage->light_get_param(E->base, RSE::LIGHT_PARAM_RANGE) + 0.6f;
++					bool hidden = origin.distance_squared_to(origin.clamp(swept.position, swept.get_end())) > limit * limit;
++					if (!hidden) {
++						for (RID id : ledger_walls.instances) {
++							const Instance *wall = instance_owner.get_or_null(id);
++							if (wall && wall->visible && wall->scenario == p_instance->scenario && wall->transform.basis == Basis()) {
++								const LocalVector<LedgerWall> *panels = ledger_walls.meshes.getptr(wall->base);
++								const Vector3 shift = wall->transform.origin;
++								if (panels && ledger_walls.blocked<false>(AABB(swept.position - shift, swept.size), origin - shift, *panels)) {
++									hidden = true;
++									break;
++								}
++							}
++						}
++					}
++					if (hidden) {
++						continue;
++					}
++				}
+ 				light->make_shadow_dirty();
+ 			}
+ 		}
+@@ -2370,6 +2497,8 @@
+ 	Transform3D light_transform = p_instance->transform;
+ 	light_transform.orthonormalize(); //scale does not count on lights
+ 
++
++	const bool use_walls = !ledger_walls.active.is_empty() && (p_visible_layers & RSG::light_storage->light_get_shadow_caster_mask(p_instance->base) & 1U);
+ 	bool animated_material_found = false;
+ 
+ 	switch (RSG::light_storage->light_get_type(p_instance->base)) {
+@@ -2436,6 +2565,9 @@
+ 							}
+ 						}
+ 
++						if (use_walls && ledger_walls.blocked<false>(instance->transformed_aabb, light_transform.origin, ledger_walls.active)) {
++							continue;
++						}
+ 						shadow_data.instances.push_back(static_cast<InstanceGeometryData *>(instance->base_data)->geometry_instance);
+ 					}
+ 
+@@ -2518,6 +2650,9 @@
+ 							}
+ 						}
+ 
++						if (use_walls && ledger_walls.blocked<false>(instance->transformed_aabb, light_transform.origin, ledger_walls.active)) {
++							continue;
++						}
+ 						shadow_data.instances.push_back(static_cast<InstanceGeometryData *>(instance->base_data)->geometry_instance);
+ 					}
+ 
+@@ -2585,6 +2720,9 @@
+ 					if (instance->mesh_instance.is_valid()) {
+ 						RSG::mesh_storage->mesh_instance_check_for_update(instance->mesh_instance);
+ 					}
++				}
++				if (use_walls && ledger_walls.blocked<false>(instance->transformed_aabb, light_transform.origin, ledger_walls.active)) {
++					continue;
+ 				}
+ 				shadow_data.instances.push_back(static_cast<InstanceGeometryData *>(instance->base_data)->geometry_instance);
+ 			}
+@@ -3246,6 +3384,9 @@
+ 						uint32_t base_type = idata.flags & InstanceData::FLAG_BASE_TYPE_MASK;
+ 
+ 						if (((1 << base_type) & RSE::INSTANCE_GEOMETRY_MASK) && idata.flags & InstanceData::FLAG_CAST_SHADOWS && (LAYER_CHECK & cull_data.cull->shadows[j].caster_mask)) {
++							if ((cull_data.cull->shadows[j].caster_mask & 1U) && ledger_walls.blocked<true>(idata.instance->transformed_aabb, cull_data.cull->shadows[j].cascades[k].transform.basis.get_column(2), ledger_walls.active)) {
++								continue;
++							}
+ 							cull_result.directional_shadows[j].cascade_geometry_instances[k].push_back(idata.instance_geometry);
+ 							mesh_visible = true;
+ 						}
+@@ -3410,6 +3551,17 @@
+ 			}
+ 
+ 			cull.sdfgi.region_count = pending_region_count;
++		}
++	}
++
++	// Build once on the render thread, then read only during parallel culling.
++	ledger_walls.active.clear();
++	if (p_using_shadows && (p_visible_layers & 1U)) {
++		for (RID id : ledger_walls.instances) {
++			const Instance *wall = instance_owner.get_or_null(id);
++			if (wall && wall->visible && wall->scenario == scenario) {
++				ledger_walls.add(wall->base, wall->transform);
++			}
+ 		}
+ 	}
+ 
+@@ -4407,6 +4559,7 @@
+ 		RendererSceneOcclusionCull::get_singleton()->remove_scenario(p_rid);
+ 
+ 	} else if (RendererSceneOcclusionCull::get_singleton() && RendererSceneOcclusionCull::get_singleton()->is_occluder(p_rid)) {
++		ledger_walls.meshes.erase(p_rid);
+ 		RendererSceneOcclusionCull::get_singleton()->free_occluder(p_rid);
+ 	} else if (instance_owner.owns(p_rid)) {
+ 		// delete the instance

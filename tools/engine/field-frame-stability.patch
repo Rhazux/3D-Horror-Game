@@ -1,0 +1,304 @@
+diff --git a/servers/rendering/renderer_rd/shaders/environment/sdfgi_preprocess.glsl b/servers/rendering/renderer_rd/shaders/environment/sdfgi_preprocess.glsl
+--- a/servers/rendering/renderer_rd/shaders/environment/sdfgi_preprocess.glsl
++++ b/servers/rendering/renderer_rd/shaders/environment/sdfgi_preprocess.glsl
+@@ -244,26 +244,25 @@
+ 
+ 	//since we store in half size, lets kind of randomize what we store, so
+ 	//the half size jump flood has a bit better chance to find something
+-	uvec4 closest[8];
+-	int closest_count = 0;
+-
+-	for (uint i = 0; i < 8; i++) {
+-		ivec3 src_pos = base_pos + ((ivec3(i) >> ivec3(0, 1, 2)) & ivec3(1, 1, 1));
+-		uint c = imageLoad(src_color, src_pos).r;
+-		if (bool(c & 1)) {
+-			uvec4 v = uvec4(uvec3(src_pos), 255);
+-			closest[closest_count] = v;
+-			closest_count++;
+-		}
+-	}
+-
+-	if (closest_count == 0) {
+-		imageStore(dst_positions, pos, uvec4(0));
+-	} else {
+-		ivec3 indexv = (pos & ivec3(1, 1, 1)) * ivec3(1, 2, 4);
+-		int index = (indexv.x | indexv.y | indexv.z) % closest_count;
+-		imageStore(dst_positions, pos, closest[index]);
+-	}
++	// Bit i is the i-th cell in the original enumeration. Selecting
++	// the n-th set bit avoids dynamically indexing eight vector registers.
++	uint occupancy = 0u;
++	for (uint i = 0; i < 8; ++i) {
++		ivec3 cell = base_pos + ((ivec3(i) >> ivec3(0, 1, 2)) & ivec3(1));
++		occupancy |= (imageLoad(src_color, cell).r & 1u) << i;
++	}
++	uvec4 winner = uvec4(0u);
++	if (occupancy != 0u) {
++		int parity = (pos.x & 1) | ((pos.y & 1) << 1) | ((pos.z & 1) << 2);
++		int rank = parity % bitCount(occupancy);
++		uint candidates = occupancy;
++		for (int i = 0; i < rank; ++i) {
++			candidates &= candidates - 1u;
++		}
++		ivec3 offset = (ivec3(findLSB(candidates)) >> ivec3(0, 1, 2)) & ivec3(1);
++		winner = uvec4(uvec3(base_pos + offset), occupancy);
++	}
++	imageStore(dst_positions, pos, winner);
+ 
+ #endif
+ 
+@@ -389,7 +388,14 @@
+ 	if (best < 8388608.0) {
+ 		uint i = uint(best) & 31u;
+ 		vec3 seed = group_seeds[base + (i / 9u) + ((i / 3u) % 3u) * tile_edge + (i % 3u) * tile_plane].xyz;
+-		closest = uvec4(uvec3(seed), 255u);
++		// The half-grid validity byte carries occupancy of the seed's
++		// original 2x2x2 block. Fetch only the winning lane's byte.
++		uint occupancy = 255u;
++		if (params.half_size) {
++			ivec3 offset = ivec3(int(i / 9u), int((i / 3u) % 3u), int(i % 3u)) - 1;
++			occupancy = imageLoad(src_positions, pos + offset * params.step_size).w;
++		}
++		closest = uvec4(uvec3(seed), occupancy);
+ 	}
+ 	imageStore(dst_positions, pos, closest);
+ #endif
+@@ -417,13 +423,13 @@
+ 		for (int i = 0; i < 8; ++i) {
+ 			ivec3 bits = (ivec3(i) >> ivec3(0, 1, 2)) & ivec3(1);
+ 			float d2 = origin_d2 + dot(vec3(bits), step_d2);
+-			if (d2 < best_d2 && (imageLoad(src_color, vbase + bits).r & 1u) != 0u) {
++			if (d2 < best_d2 && (v.w & (1u << uint(i))) != 0u) {
+ 				v.xyz = uvec3(vbase + bits);
+ 				best_d2 = d2;
+ 			}
+ 		}
+ 
+-		//could validate better position..
++		v.w = v.w != 0u ? 255u : 0u;
+ 	}
+ 
+ 	imageStore(dst_positions, pos, v);
+diff --git a/servers/rendering/renderer_rd/environment/gi.cpp b/servers/rendering/renderer_rd/environment/gi.cpp
+--- a/servers/rendering/renderer_rd/environment/gi.cpp
++++ b/servers/rendering/renderer_rd/environment/gi.cpp
+@@ -2132,10 +2132,14 @@
+ 	// One scratch set per view. Another real update invalidates it,
+ 	// including multi-axis scrolls, teleports and changes of instance set.
+ 	const bool preparing_occlusion = preparing_slab && prepared_stage == 1;
+-	const bool matching = !preparing_slab && cascade_prev != cascade && cascade_next != cascade &&
+-			cascade == prepared_cascade && prepared_stage > 0 &&
++	const bool same_strip = !preparing_slab && cascade_prev != cascade && cascade_next != cascade &&
++			cascade == prepared_cascade &&
+ 			cascades[cascade].dirty_regions == prepared_scroll &&
+ 			cascades[cascade].position == prepared_origin - prepared_scroll;
++	// A negative stage contains only old (packed, immutable) occlusion
++	// moved into scratch. It says nothing about current moving surfaces.
++	const bool shifted_only = same_strip && prepared_stage == -1;
++	const bool matching = same_strip && prepared_stage > 0;
+ 	collect_shapes = (preparing_slab && !preparing_occlusion) || matching;
+ 	rigid_slab = false;
+ 
+@@ -2155,13 +2159,8 @@
+ 
+ 	int reuse = 0;
+ 	collect_shapes = false;
+-	if (preparing_slab) {
+-		if (!preparing_occlusion && !rigid_slab) {
+-			// A moving surface was found. Do not retry on every lead frame.
+-			prepared_stage = -1;
+-			return;
+-		}
+-	} else {
++	const bool shift_only = preparing_slab && !preparing_occlusion && !rigid_slab;
++	if (!preparing_slab) {
+ 		if (matching && rigid_slab && prepared_shapes.size() == current_shapes.size()) {
+ 			reuse = prepared_stage;
+ 			for (uint32_t j = 0; j < current_shapes.size(); j++) {
+@@ -2210,20 +2209,22 @@
+ 		push_constant.cascade = cascade;
+ 
+ 		if (!preparing_occlusion && cascades[cascade].dirty_regions != SDFGI::Cascade::DIRTY_ALL) {
+-			RD::get_singleton()->buffer_copy(cascades[cascade].solid_cell_dispatch_buffer_storage, cascades[cascade].solid_cell_dispatch_buffer_call, 0, 0, sizeof(uint32_t) * 4);
++			if (!shift_only) {
++				RD::get_singleton()->buffer_copy(cascades[cascade].solid_cell_dispatch_buffer_storage, cascades[cascade].solid_cell_dispatch_buffer_call, 0, 0, sizeof(uint32_t) * 4);
++			}
+ 
+ 			RD::ComputeListID compute_list = RD::get_singleton()->compute_list_begin();
+ 
+-			//must pre scroll existing data because not all is dirty
+-			RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_SCROLL].get_rid());
+-			RD::get_singleton()->compute_list_bind_uniform_set(compute_list, cascades[cascade].scroll_uniform_set, 0);
+-
+-			RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
+-			RD::get_singleton()->compute_list_dispatch_indirect(compute_list, cascades[cascade].solid_cell_dispatch_buffer_call, 0);
++			if (!shift_only) {
++				RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_SCROLL].get_rid());
++				RD::get_singleton()->compute_list_bind_uniform_set(compute_list, cascades[cascade].scroll_uniform_set, 0);
++				RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
++				RD::get_singleton()->compute_list_dispatch_indirect(compute_list, cascades[cascade].solid_cell_dispatch_buffer_call, 0);
++			}
+ 			// no barrier do all together
+ 
+ 			Vector3i dirty = cascades[cascade].dirty_regions;
+-			if (reuse < 2) {
++			if (reuse < 2 && !shifted_only) {
+ 				RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_SCROLL_OCCLUSION].get_rid());
+ 				RD::get_singleton()->compute_list_bind_uniform_set(compute_list, cascades[cascade].scroll_occlusion_uniform_set, 0);
+ 
+@@ -2234,6 +2235,19 @@
+ 
+ 				RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
+ 				RD::get_singleton()->compute_list_dispatch_threads(compute_list, groups.x, groups.y, groups.z);
++			}
++
++			// Motion invalidates the jump flood, not the unchanged overlap
++			// of the previous occlusion field. Only this copy may run early.
++			// The actual update voxelizes, floods and computes the dirty
++			// occlusion tiles using the live scene. Any intervening update
++			// discards the scratch tag above, including a different cascade.
++			if (shift_only) {
++				RD::get_singleton()->compute_list_end();
++				prepared_stage = -1;
++				RENDER_TIMESTAMP("< SDFGI Update SDF");
++				RD::get_singleton()->draw_command_end_label();
++				return;
+ 			}
+ 
+ 			//no barrier, continue together
+diff --git a/servers/rendering/renderer_rd/shaders/environment/sdfgi_integrate.glsl b/servers/rendering/renderer_rd/shaders/environment/sdfgi_integrate.glsl
+--- a/servers/rendering/renderer_rd/shaders/environment/sdfgi_integrate.glsl
++++ b/servers/rendering/renderer_rd/shaders/environment/sdfgi_integrate.glsl
+@@ -143,18 +143,29 @@
+ 	return (uint(sRed) & 0x1FF) | ((uint(sGreen) & 0x1FF) << 9) | ((uint(sBlue) & 0x1FF) << 18) | ((uint(exps) & 0x1F) << 27);
+ }
+ 
+-struct SH {
+-#if (SH_SIZE == 16)
+-	float c[48];
+-#else
+-	float c[28];
+-#endif
+-};
+-
+-shared SH sh_accum[64]; //8x8
++#ifdef MODE_PROCESS
++// Consecutive lanes accumulate the same coefficient for separate probes.
++shared float sh_accum[SH_SIZE * 3][64];
++#endif
++
++#if defined(MODE_STORE) && OCT_SIZE == 6 && SH_SIZE == 16
++#define LEDGER_SH_TILE
++shared ivec4 stored_coefficients[64];
++#endif
+ 
+ void main() {
+ 	ivec2 pos = ivec2(gl_GlobalInvocationID.xy);
++#ifdef LEDGER_SH_TILE
++	// Each aligned 8x8 tile starts at 0, 2 or 4 within a 6x6 probe.
++	// Load 2x2 probes before any lanes drop out at the texture boundary.
++	ivec2 origin = (ivec2(gl_WorkGroupID.xy) * 8) / OCT_SIZE;
++	int lane = int(gl_LocalInvocationIndex);
++	ivec2 probe = origin + ivec2((lane >> 4) & 1, lane >> 5);
++	if (all(lessThan(probe, (params.image_size + OCT_SIZE - 1) / OCT_SIZE))) {
++		stored_coefficients[lane] = imageLoad(lightprobe_average_texture, ivec2(probe.x, probe.y * SH_SIZE + (lane & 15)));
++	}
++	barrier();
++#endif
+ 	if (any(greaterThanEqual(pos, params.image_size))) { //too large, do nothing
+ 		return;
+ 	}
+@@ -174,7 +185,7 @@
+ 	vec3 pos_to_uvw = 1.0 / params.grid_size;
+ 
+ 	for (uint i = 0; i < SH_SIZE * 3; i++) {
+-		sh_accum[probe_index].c[i] = 0.0;
++		sh_accum[i][probe_index] = 0.0;
+ 	}
+ 
+ 	// quickly ensure each probe has a different "offset" for the vogel function, based on integer world position
+@@ -295,9 +306,9 @@
+ #define SH_ACCUM(m_idx, m_value)                       \
+ 	{                                                  \
+ 		vec3 l = light.rgb * (m_value);                \
+-		sh_accum[probe_index].c[m_idx * 3 + 0] += l.r; \
+-		sh_accum[probe_index].c[m_idx * 3 + 1] += l.g; \
+-		sh_accum[probe_index].c[m_idx * 3 + 2] += l.b; \
++		sh_accum[m_idx * 3 + 0][probe_index] += l.r; \
++		sh_accum[m_idx * 3 + 1][probe_index] += l.g; \
++		sh_accum[m_idx * 3 + 2][probe_index] += l.b; \
+ 	}
+ 		SH_ACCUM(0, 0.282095); //l0
+ 		SH_ACCUM(1, 0.488603 * ray_dir.y); //l1n1
+@@ -325,7 +336,7 @@
+ 		ivec3 prev_pos = ivec3(pos.x, pos.y * SH_SIZE + i, int(params.history_index));
+ 		ivec2 average_pos = prev_pos.xy;
+ 
+-		vec4 value = vec4(sh_accum[probe_index].c[i * 3 + 0], sh_accum[probe_index].c[i * 3 + 1], sh_accum[probe_index].c[i * 3 + 2], 1.0) * 4.0 / float(params.ray_count);
++		vec4 value = vec4(sh_accum[i * 3 + 0][probe_index], sh_accum[i * 3 + 1][probe_index], sh_accum[i * 3 + 2][probe_index], 1.0) * 4.0 / float(params.ray_count);
+ 
+ 		ivec4 ivalue = clamp(ivec4(value * float(1 << HISTORY_BITS)), -32768, 32767); //clamp to 16 bits, so higher values don't break average
+ 
+@@ -414,8 +425,13 @@
+ 
+ 	for (uint i = 0; i < SH_SIZE; i++) {
+ 		// store in history texture
++		#ifdef LEDGER_SH_TILE
++		ivec2 quadrant = (pos / OCT_SIZE) - origin;
++		ivec4 average = stored_coefficients[(quadrant.x + quadrant.y * 2) * SH_SIZE + int(i)];
++#else
+ 		ivec2 average_pos = sh_pos + ivec2(0, i);
+ 		ivec4 average = imageLoad(lightprobe_average_texture, average_pos);
++#endif
+ 
+ 		vec4 sh = (vec4(average) / float(params.history_size)) / float(1 << HISTORY_BITS);
+ 
+diff --git a/scene/main/node.cpp b/scene/main/node.cpp
+--- a/scene/main/node.cpp
++++ b/scene/main/node.cpp
+@@ -731,19 +731,33 @@
+ 
+ void Node::_propagate_pause_notification(bool p_enable) {
+ 	Node *previous = sf_reset_subtree;
+-	bool covered = previous && previous == data.parent;
++	const bool was_active = _can_process(!p_enable);
++	const bool now_active = _can_process(p_enable);
++	const bool pausing = was_active && !now_active;
++	// Only the implicit pause reset is fused. Propagate it through ALWAYS
++	// children as well. This game has no parent scripts consuming child
++	// transforms in a pause notification. Explicit reset/suspend is unchanged.
++	const bool covered = (previous && previous == data.parent) ||
++			(pausing && is_physics_interpolated_and_enabled() && is_inside_tree());
+ 	sf_reset_subtree = covered ? this : nullptr;
+-	bool prev_can_process = _can_process(!p_enable);
+-	bool next_can_process = _can_process(p_enable);
+-
+-	if (prev_can_process && !next_can_process) {
+-		covered = covered || (is_physics_interpolated_and_enabled() && is_inside_tree());
+-		notification(NOTIFICATION_PAUSED);
+-	} else if (!prev_can_process && next_can_process) {
+-		notification(NOTIFICATION_UNPAUSED);
+-	}
+-
+-	sf_reset_subtree = covered ? this : nullptr;
++	if (covered) {
++		notification(NOTIFICATION_RESET_PHYSICS_INTERPOLATION);
++		if (is_physics_interpolated()) {
++			data.physics_interpolation_reset_requested = false;
++		}
++	}
++	if (was_active != now_active) {
++		// Exact native types only. Their sole pause action copies the
++		// transform just pumped by RESET. Keep teleport notifications.
++		const StringName &type = get_class_name();
++		const bool passive = !get_script_instance() &&
++				(type == SNAME("Node3D") || type == SNAME("MeshInstance3D") ||
++						type == SNAME("MultiMeshInstance3D") || type == SNAME("StaticBody3D") ||
++						type == SNAME("CollisionShape3D") || type == SNAME("Label3D"));
++		if (!passive) {
++			notification(pausing ? NOTIFICATION_PAUSED : NOTIFICATION_UNPAUSED);
++		}
++	}
+ 	data.blocked++;
+ 	for (KeyValue<StringName, Node *> &K : data.children) {
+ 		K.value->_propagate_pause_notification(p_enable);

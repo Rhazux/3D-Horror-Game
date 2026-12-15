@@ -189,14 +189,14 @@ func _ready() -> void:
 	terminal_save.wait_time = .34
 	terminal_save.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(terminal_save)
-	terminal_save.timeout.connect(_autosave)
+	terminal_save.timeout.connect(_save_in_background)
 	# Regular safety save while walking: a closed window or a crash loses at most a few seconds.
 	var safety := Timer.new()
 	safety.wait_time = 15.0
 	safety.autostart = true
 	add_child(safety)
 	safety.timeout.connect(func() -> void:
-		if _ready_done and file.intro_seen and file.result.is_empty(): _autosave())
+		if _ready_done and file.intro_seen and file.result.is_empty(): _save_in_background())
 	desk.edited.connect(terminal_save.start)
 	desk.closed.connect(_desk_closed)
 	desk.shelve_requested.connect(_shelve)
@@ -680,6 +680,8 @@ func _open(mode: String, focus := "") -> void:
 		# immediately and distribute scene suspension, cursor capture, layout
 		# and showing the completed surface over successive idle frames.
 		item_transition=true
+		var restore_pause := pause.is_processing_unhandled_input()
+		pause.set_process_unhandled_input(false)
 		player.set_controls(false)
 		if not focus.is_empty():
 			await get_tree().process_frame
@@ -695,9 +697,12 @@ func _open(mode: String, focus := "") -> void:
 		await get_tree().process_frame
 		if not is_inside_tree() or GameState._quitting:return
 		if not recorder:
-			desk.prime_journal(focus)
-			await get_tree().process_frame
+			var rebuilt: bool = await desk.prime_journal(focus)
 			if not is_inside_tree() or GameState._quitting:return
+			if rebuilt:
+				await get_tree().process_frame
+				if not is_inside_tree() or GameState._quitting:return
+		pause.set_process_unhandled_input(restore_pause)
 		item_transition=false
 	else:
 		_pause_for_ui()
@@ -1229,13 +1234,24 @@ func _caption_show(source: String, text: String) -> void:
 
 # One writer per open case. Scene changes, submission, normal quit and all
 # explicit checkpoints drain it before writing or deleting either generation.
-var _save_writer: Thread
+# Keep one durable write in flight. Pool threads outlive a snapshot, so a
+# short write never leaves the main thread waiting for Windows thread teardown.
+class CaseWrite extends RefCounted:
+	var job := -1
+	var saved := false
+
+	func run(path: String, snapshot: Dictionary) -> void:
+		saved = CaseFileScript.write_snapshot(path, snapshot)
+
+
+var _save_writer: CaseWrite
 
 
 func _join_save() -> void:
 	if not _save_writer:
 		return
-	var saved: bool = _save_writer.wait_to_finish()
+	var result := WorkerThreadPool.wait_for_task_completion(_save_writer.job)
+	var saved := result == OK and _save_writer.saved
 	_save_writer = null
 	if not saved and is_inside_tree() and not GameState._quitting:
 		GameState.show_message("Case save failed. Check free disk space before leaving.", 4.0)
@@ -1250,13 +1266,14 @@ func _save_in_background() -> void:
 		return
 	var snapshot: Dictionary = file.to_dict().duplicate(true)
 	var path := ProjectSettings.globalize_path(CaseFileScript.save_path())
-	var writer := Thread.new()
-	if writer.start(CaseFileScript.write_snapshot.bind(path, snapshot)) != OK:
+	var writer := CaseWrite.new()
+	writer.job = WorkerThreadPool.add_task(writer.run.bind(path, snapshot), false, "Case snapshot")
+	if writer.job < 0:
 		_autosave()
 		return
 	_save_writer = writer
 	_save_t = 0.0
-	while writer == _save_writer and writer.is_alive():
+	while writer == _save_writer and not WorkerThreadPool.is_task_completed(writer.job):
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return

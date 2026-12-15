@@ -290,11 +290,25 @@ func request_map() -> void:
 	_tab="help"
 	_status_text=""
 
-func prime_journal(focus:String) -> void:
-	if visible:return
+func prime_journal(focus:String) -> bool:
+	if visible:return false
 	_select_page("journal",focus)
 	_primed=true
-	if _tab=="help" or _dirty or _drawn_page!=_page_key():_redraw()
+	if _tab=="help" or _dirty or _drawn_page!=_page_key():
+		if _tab != "dukazy":
+			_redraw()
+			return true
+		# Hidden, with field input locked. Finish each panel before showing
+		# the desk. Visible edits and the headless path stay synchronous.
+		_prepare_page()
+		await get_tree().process_frame
+		if not is_inside_tree() or GameState._quitting:return false
+		if visible or _dirty or _drawn_page != _page_key():return false
+		if profile_redraw:_stamp_usec = Time.get_ticks_usec()
+		await _page_evidence(true)
+		_measure_phase("page_body")
+		return true
+	return false
 
 func _select_page(m:String,focus:String) -> void:
 	if motion: motion.kill()
@@ -442,7 +456,7 @@ func _clear(box: Container) -> void:
 		ch.queue_free()
 
 
-func _redraw() -> void:
+func _prepare_page() -> void:
 	_dirty = false
 	if profile_redraw:
 		redraw_times.clear()
@@ -469,6 +483,11 @@ func _redraw() -> void:
 	_clear(_left)
 	_clear(_right)
 	_measure_phase("remove_previous_page")
+
+
+func _redraw() -> void:
+	_prepare_page()
+	if mode == "terminal":return
 	match _tab:
 		"tools": _page_tools()
 		"help":
@@ -1180,7 +1199,7 @@ func _pending_checks(records: Array) -> Array:
 			pending.push_front(record)
 	return pending
 
-func _page_evidence() -> void:
+func _page_evidence(stagger := false) -> void:
 	var list: Array = f.display_evidence()
 	_left.add_child(_heading(tr("journal.tab.dukazy"), 52))
 	if f.field_photos.size():
@@ -1242,6 +1261,12 @@ func _page_evidence() -> void:
 	_left.add_child(gsc)
 	gsc.set_deferred("scroll_vertical", _escroll)
 	gsc.get_v_scroll_bar().value_changed.connect(func(v2: float) -> void: _escroll = int(v2))
+	if stagger:
+		_measure_phase("evidence_list")
+		await get_tree().process_frame
+		if profile_redraw:_stamp_usec = Time.get_ticks_usec()
+		if not is_inside_tree() or GameState._quitting:return
+		if visible or _dirty or _drawn_page != _page_key():return
 	if _back_person != "":
 		var bp := _ink_button(tr("journal.back_person") % f.person(_back_person).get("name", ""), 19)
 		bp.pressed.connect(func() -> void:

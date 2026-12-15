@@ -45,9 +45,23 @@ func recordings() -> Array:
 func warm_hardware() -> void:
 	if not is_instance_valid(_shell):
 		_mount_shell()
+		# Prime the actual deck controls, symbol fallback and clock glyphs
+		# under the loading cover. The inert panel never gets a case id.
+		var old_mouse := mouse_behavior_recursive
+		var old_focus := focus_behavior_recursive
+		mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+		focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
+		set_process_input(false)
+		_build()
+		var panel := _deck_ui(0, {"title":"AP-2", "rec":{"device":"AP-2","clock":"", "length":1.0}})
+		panel.clock.text = "0123456789:  ▶  ❚❚"
+		panel.state.text = "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz 0123456789"
 		show()
 		await get_tree().process_frame
 		hide()
+		set_process_input(true)
+		mouse_behavior_recursive = old_mouse
+		focus_behavior_recursive = old_focus
 
 
 func _mount_shell() -> void:

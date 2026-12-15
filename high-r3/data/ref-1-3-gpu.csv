@@ -1,0 +1,46 @@
+seconds,core_mhz,gpu_c,gpu_pct,watts,power_cap,thermal_slowdown
+0.148,2430.0,79.69,82.0,84.68,Not Active,Not Active
+0.657,2430.0,79.86,99.0,96.43,Not Active,Not Active
+1.171,2430.0,79.84,99.0,96.53,Not Active,Not Active
+1.687,2430.0,80.12,99.0,95.43,Not Active,Not Active
+2.197,2430.0,80.35,99.0,98.69,Not Active,Not Active
+2.709,2430.0,80.55,99.0,97.69,Not Active,Not Active
+3.22,2430.0,81.1,99.0,96.35,Not Active,Not Active
+3.73,2430.0,80.44,99.0,96.81,Not Active,Not Active
+4.242,2430.0,81.04,99.0,97.33,Not Active,Not Active
+4.754,2430.0,80.95,99.0,96.35,Not Active,Not Active
+5.267,2430.0,80.73,99.0,96.8,Not Active,Not Active
+5.775,2430.0,80.81,99.0,95.67,Not Active,Not Active
+6.287,2430.0,80.5,99.0,96.34,Not Active,Not Active
+6.796,2430.0,81.27,99.0,98.19,Not Active,Not Active
+7.307,2430.0,80.81,99.0,97.11,Not Active,Not Active
+7.817,2430.0,80.84,99.0,97.11,Not Active,Not Active
+8.326,2430.0,81.53,99.0,96.42,Not Active,Not Active
+8.838,2430.0,81.41,99.0,96.5,Not Active,Not Active
+9.35,2430.0,80.61,99.0,95.39,Not Active,Not Active
+9.864,2430.0,81.7,99.0,96.47,Not Active,Not Active
+10.377,2430.0,81.64,99.0,97.29,Not Active,Not Active
+10.886,2430.0,82.07,99.0,98.03,Not Active,Not Active
+11.402,2430.0,81.27,99.0,97.08,Not Active,Not Active
+11.914,2430.0,81.41,99.0,94.81,Not Active,Not Active
+12.425,2430.0,81.67,99.0,95.1,Not Active,Not Active
+12.936,2430.0,81.27,99.0,95.68,Not Active,Not Active
+13.45,2430.0,81.41,99.0,95.51,Not Active,Not Active
+13.965,2430.0,81.96,95.0,92.85,Not Active,Not Active
+14.474,2430.0,82.27,99.0,97.13,Not Active,Not Active
+14.984,2430.0,81.47,99.0,95.89,Not Active,Not Active
+15.496,2430.0,82.42,99.0,97.22,Not Active,Not Active
+16.007,2430.0,82.25,99.0,96.51,Not Active,Not Active
+16.522,2430.0,82.3,99.0,97.36,Not Active,Not Active
+17.035,2430.0,81.82,99.0,96.64,Not Active,Not Active
+17.546,2430.0,82.1,99.0,97.38,Not Active,Not Active
+18.054,2430.0,82.36,99.0,96.15,Not Active,Not Active
+18.569,2430.0,82.36,99.0,97.34,Not Active,Not Active
+19.083,2430.0,82.19,99.0,97.35,Not Active,Not Active
+19.597,2430.0,82.5,99.0,98.6,Not Active,Not Active
+20.108,2430.0,82.3,99.0,97.85,Not Active,Not Active
+20.617,2430.0,82.13,99.0,97.89,Not Active,Not Active
+21.131,2430.0,82.21,99.0,100.74,Not Active,Not Active
+21.644,2430.0,82.85,99.0,95.74,Active,Not Active
+22.157,2430.0,82.82,99.0,95.46,Not Active,Not Active
+22.659,2430.0,83.65,99.0,101.4,Active,Not Active

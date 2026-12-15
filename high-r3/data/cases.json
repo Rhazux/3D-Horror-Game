@@ -1,0 +1,54 @@
+[
+  {
+    "code": "N115-AF3FC-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 455.723365226178,
+    "mode": "standard",
+    "archive_keys": 40,
+    "exe": "f2d4068dc10f2d81c85814153584624c440fcff2f4e9e0ea84c0b8327ee2bc0d",
+    "driver": "6a1aa5b3b5eec410e532c92ea31ba9ccea7b662a88ac6a027e8543e14affc9a8",
+    "log_sha256": "acd9373ed5f9d07031dc9ab8975d00702c885ce63918b4cdf66404151cd9771b"
+  },
+  {
+    "code": "N215-AF7BQ-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 380.940193979703,
+    "mode": "standard",
+    "archive_keys": 41,
+    "exe": "f2d4068dc10f2d81c85814153584624c440fcff2f4e9e0ea84c0b8327ee2bc0d",
+    "driver": "6a1aa5b3b5eec410e532c92ea31ba9ccea7b662a88ac6a027e8543e14affc9a8",
+    "log_sha256": "cb38f3eebddafc44ab6c314265bbef52aa147a6d1f58968812da74a92a4dc7d9"
+  },
+  {
+    "code": "N315-AFZVL-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 331.345427356675,
+    "mode": "standard",
+    "archive_keys": 40,
+    "exe": "f2d4068dc10f2d81c85814153584624c440fcff2f4e9e0ea84c0b8327ee2bc0d",
+    "driver": "6a1aa5b3b5eec410e532c92ea31ba9ccea7b662a88ac6a027e8543e14affc9a8",
+    "log_sha256": "be412f7784f47890a8dc395161087a26440612df030f3a7fdb82b6b1369a978b"
+  },
+  {
+    "code": "N415-AFUFG-A",
+    "score": [
+      2,
+      2
+    ],
+    "metres": 385.893268728034,
+    "mode": "standard",
+    "archive_keys": 40,
+    "exe": "f2d4068dc10f2d81c85814153584624c440fcff2f4e9e0ea84c0b8327ee2bc0d",
+    "driver": "6a1aa5b3b5eec410e532c92ea31ba9ccea7b662a88ac6a027e8543e14affc9a8",
+    "log_sha256": "53589617c2d5ced8e210a5fcad4cc68f631a9e724b58a419b4522c19d1461f1e"
+  }
+]

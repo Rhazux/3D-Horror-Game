@@ -1,0 +1,230 @@
+[
+  {
+    "test": "stable-0-3",
+    "peak_tick": 760,
+    "peak_ms": 48.308,
+    "target_ms": 48.308,
+    "max_gpu_window": 7.524,
+    "pipelines": [
+      498,
+      499
+    ],
+    "resources": [
+      672
+    ],
+    "max_ms": 48.308
+  },
+  {
+    "test": "stable-1-3",
+    "peak_tick": 775,
+    "peak_ms": 10.499,
+    "target_ms": 6.654,
+    "max_gpu_window": 7.757,
+    "pipelines": [
+      498,
+      499
+    ],
+    "resources": [
+      672
+    ],
+    "max_ms": 13.378
+  },
+  {
+    "test": "stable-2-3",
+    "peak_tick": 775,
+    "peak_ms": 10.79,
+    "target_ms": 6.815,
+    "max_gpu_window": 7.731,
+    "pipelines": [
+      498,
+      499
+    ],
+    "resources": [
+      672
+    ],
+    "max_ms": 14.41
+  },
+  {
+    "test": "chap-qa-a",
+    "peak_tick": 775,
+    "peak_ms": 10.057,
+    "target_ms": 6.77,
+    "max_gpu_window": 7.758,
+    "pipelines": [
+      498,
+      499
+    ],
+    "resources": [
+      672
+    ],
+    "max_ms": 11.337
+  },
+  {
+    "test": "chap-qa-b",
+    "peak_tick": 775,
+    "peak_ms": 10.686,
+    "target_ms": 6.607,
+    "max_gpu_window": 7.759,
+    "pipelines": [
+      498,
+      499
+    ],
+    "resources": [
+      672
+    ],
+    "max_ms": 11.123
+  },
+  {
+    "test": "chap-phase-0",
+    "peak_tick": 775,
+    "peak_ms": 10.731,
+    "target_ms": 6.805,
+    "max_gpu_window": 7.797,
+    "pipelines": [
+      498,
+      499
+    ],
+    "resources": [
+      672
+    ],
+    "max_ms": 13.019,
+    "script_us": 407,
+    "render_us": 5988,
+    "activity": [
+      [
+        709,
+        "added",
+        "AudioStreamPlayer3D"
+      ],
+      [
+        709,
+        "dread",
+        "/true/true"
+      ],
+      [
+        726,
+        "removed",
+        "AudioStreamPlayer"
+      ],
+      [
+        744,
+        "added",
+        "AudioStreamPlayer"
+      ],
+      [
+        765,
+        "removed",
+        "AudioStreamPlayer"
+      ],
+      [
+        793,
+        "removed",
+        "AudioStreamPlayer3D"
+      ],
+      [
+        810,
+        "dread",
+        "pipes/false/false"
+      ]
+    ]
+  },
+  {
+    "test": "chap-phase-1",
+    "peak_tick": 775,
+    "peak_ms": 10.552,
+    "target_ms": 6.902,
+    "max_gpu_window": 7.727,
+    "pipelines": [
+      498,
+      499
+    ],
+    "resources": [
+      672
+    ],
+    "max_ms": 13.163,
+    "script_us": 406,
+    "render_us": 5839,
+    "activity": [
+      [
+        709,
+        "added",
+        "AudioStreamPlayer3D"
+      ],
+      [
+        710,
+        "dread",
+        "/true/true"
+      ],
+      [
+        724,
+        "removed",
+        "AudioStreamPlayer"
+      ],
+      [
+        744,
+        "added",
+        "AudioStreamPlayer"
+      ],
+      [
+        760,
+        "removed",
+        "AudioStreamPlayer3D"
+      ],
+      [
+        767,
+        "removed",
+        "AudioStreamPlayer"
+      ],
+      [
+        777,
+        "dread",
+        "pipes/false/false"
+      ]
+    ]
+  },
+  {
+    "test": "build-0-3",
+    "peak_tick": 775,
+    "peak_ms": 10.769,
+    "target_ms": 6.868,
+    "max_gpu_window": 7.766,
+    "pipelines": [
+      498,
+      499
+    ],
+    "resources": [
+      672
+    ],
+    "max_ms": 11.82
+  },
+  {
+    "test": "build-1-3",
+    "peak_tick": 775,
+    "peak_ms": 12.331,
+    "target_ms": 6.565,
+    "max_gpu_window": 7.742,
+    "pipelines": [
+      498,
+      499
+    ],
+    "resources": [
+      672
+    ],
+    "max_ms": 13.386
+  },
+  {
+    "test": "build-2-3",
+    "peak_tick": 775,
+    "peak_ms": 11.168,
+    "target_ms": 6.948,
+    "max_gpu_window": 7.729,
+    "pipelines": [
+      498,
+      499
+    ],
+    "resources": [
+      672
+    ],
+    "max_ms": 16.233
+  }
+]

@@ -61,3 +61,15 @@ The Windows executable has SHA-256 `530e18a29a423254fb75cc5b57eed967bf03a97d1287
 * These are **game-specific assumptions**. The project keeps static mesh vertices, MultiMesh instance buffers, visibility cutouts and opaque coverage fixed after assembly. A future feature editing those in place must invalidate the cache or opt those surfaces out. Keep the two-frame preparation independent of the live history and retest rapid turns, moving props and teleports.
 * Compare Windows routes with `tools/latency/frame_stability/routes_154.gd` and fixed-step views with `tools/latency/field_01805/matched_route.gd`. Reproduce the per-run statistics with `python tools/latency/field_01806/report.py docs/atlas-0.18/high-r2/data`.
 * In R2.1 the default Vulkan pipeline cache save interval is 64 MiB of new data. With the default of 3 MiB, a cold chapel run crossed another write threshold during the first interaction. A worker serializes the cache under the RenderingDevice lock. The 64 MiB threshold covers all four measured single-case routes. The engine saves outstanding pipeline data on normal exit. A long session can still reach the threshold. On an unexpected exit, unsaved pipeline cache entries may have to be compiled again. This setting does not affect case saves.
+
+## High R3 · Corridor A
+
+Apply `sdfgi-frame-balance.patch` after the High R2.1 series, then build the same Vulkan release template. This is a project-specific patch for the 128³ SDFGI grid with a probe spacing of eight cells. The Windows template has SHA-256 `f2d4068dc10f2d81c85814153584624c440fcff2f4e9e0ea84c0b8327ee2bc0d`. The game pack and the editor remain unchanged.
+
+* PCSS rotates both basis vectors once before sampling the same Vogel disk. Dual paraboloid projection divides XY by length plus absolute Z, retaining the normal bias. Standard spotlights can reject a zero cone multiplier.
+* The distance pass ranks neighbours in contiguous triplets with the original X/Y/Z tie order. The refinement compares exact squared distances within 2×2×2 blocks.
+* Workgroups pack facing values in consecutive lanes. Empty 16³ tiles propagate full visibility from the probe. For occupied tiles, the eight octants of each wavefront share all lanes, with a workgroup barrier between consecutive steps. A moving object still invalidates prediction at commit.
+* Probe interpolation uses two RGBA lookups when all four XY coordinates on each slice coincide after clamping. The individual channel weights, parity and per-corner fallback are preserved.
+* Each of the 16 spherical harmonic coefficients has its own dispatch layer during a scroll. History copies and parent interpolation have unique destinations. The read/write stages retain their original barrier.
+
+Validate the patch before changing the engine version or cascade dimensions. Compare the same 24 fixed steps and time the standard walk without phase logging. To trace a separate run, generate a test driver using `python tools/latency/field_01807/phases.py C:/QA/driver.gd` and use that driver instead of routes_154.gd in an isolated profile. Its two in-memory buffers are written after the route.

@@ -7,6 +7,14 @@ aliases: [Build, Export]
 
 # Export a synchronizace s PC
 
+## 0.18-dev Ledger 05 · High R3 · 15. 12. 2026
+
+Na zdroje šablony R2.1 aplikuj ještě `tools/engine/sdfgi-frame-balance.patch`. Sestav stejnou Windows šablonu Godotu 4.7.2 podle `tools/engine/README.md`. Revize [4b82943b9](https://github.com/Rhazux/3D-Horror-Game/tree/4b82943b9e4ed8ba8857588d565c3a79c29f3a1d/tools/engine). Obsah PCK je beze změny. Měřený renderer je v EXE s SHA-256 `f2d4068dc10f2d81c85814153584624c440fcff2f4e9e0ea84c0b8327ee2bc0d`.
+
+[Windows ZIP](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/f9572706c6575c6e147e06e259b5a7e055b47038) · [Galerie](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0dcfb4166f1e27c366c895f548b47b2393323467) · [Data a postup](../../docs/atlas-0.18/high-r3/README.md)
+
+[[vyvoj/stav-0-18-r3|High R3 · chodba A a kaple]]
+
 ## 0.18-dev Ledger 05 · High R2.1 · 15. 12. 2026
 
 [**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/660812740757d0ba120479968f05a60bb044cc22) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/9ef513f9099fa860cb7d4859deb59b831ebfb3c7)

@@ -7,13 +7,13 @@ aliases: [Wiki, Rozcestník wiki]
 
 # Odložené spisy – wiki projektu
 
-## 0.18-dev Ledger 05 · High R2.1 · 15. 12. 2026
+## 0.18-dev Ledger 05 · High R3 · 15. 12. 2026
 
-[**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/660812740757d0ba120479968f05a60bb044cc22) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/9ef513f9099fa860cb7d4859deb59b831ebfb3c7)
+[**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/f9572706c6575c6e147e06e259b5a7e055b47038) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0dcfb4166f1e27c366c895f548b47b2393323467)
 
-[[vyvoj/stav-0-18-r2|Výsledky R2.1]] · [[hra/navod-pro-hrace|První výjezd]] · [[technika/vykon|Výkon]] · [[technika/testy|Testy]] · [[technika/graphify|Graphify]] · [[vyvoj/denik-vyvoje|Vývoj]]
+[[vyvoj/stav-0-18-r3|Výsledky R3]] · [[hra/navod-pro-hrace|První výjezd]] · [[technika/vykon|Výkon]] · [[technika/testy|Testy]] · [[technika/graphify|Graphify]] · [[vyvoj/denik-vyvoje|Vývoj]]
 
-V chodbě A se průměr změnil z 113,8 na 130,3 FPS a 1% low z 88,7 na 95,3 FPS. Při otočce za běhu dosahuje 1% low 95,2 FPS. Stabilních 120–144 FPS se v nemocnici dosáhnout nepodařilo. [Chodba A a všechny mapy](../docs/atlas-0.18/high-r2/README.md)
+V chodbě A se 1% low změnilo z 96,7 na 99,3 FPS. Při otočce za běhu se průměr zvýšil z 121,2 na 125,0 FPS a 1% low z 93,1 na 98,0 FPS. Do 8,33 ms se při otočce vešlo 66,5 % snímků. Cíl stabilních 120–144 FPS zůstává otevřený. [Galerie a výsledky](../docs/atlas-0.18/high-r3/README.md)
 
 <!-- history -->
 

@@ -1,14 +1,14 @@
-# Odložené spisy · 0.18-dev Ledger 05 · High R2.1
+# Odložené spisy · 0.18-dev Ledger 05 · High R3
 
-[**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/660812740757d0ba120479968f05a60bb044cc22) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/9ef513f9099fa860cb7d4859deb59b831ebfb3c7)
+[**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/f9572706c6575c6e147e06e259b5a7e055b47038) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0dcfb4166f1e27c366c895f548b47b2393323467)
 
-[Stav](wiki/vyvoj/stav-0-18-r2.md) · [24 pohledů a graf propadů](docs/atlas-0.18/high-r2/index.html) · [Časy snímků na čtyřech mapách](docs/atlas-0.18/high-r2/README.md) · [Zdroje šablony](tools/engine/README.md)
+[Stav](wiki/vyvoj/stav-0-18-r3.md) · [24 pohledů a graf propadů](docs/atlas-0.18/high-r3/index.html) · [Časy snímků na čtyřech mapách](docs/atlas-0.18/high-r3/README.md) · [Zdroje šablony](tools/engine/README.md)
 
-Zdroj vykreslování je [`a062a5577`](https://github.com/Rhazux/3D-Horror-Game/tree/a062a5577148c0c5927e48ba894f9da1f918eea3). Ověř `CURRENT.json`, větev `development/astra-0.18` a projektový graf.
+Zdroj vykreslování je [`4b82943b9`](https://github.com/Rhazux/3D-Horror-Game/tree/4b82943b9e4ed8ba8857588d565c3a79c29f3a1d). Ověř `CURRENT.json`, větev `development/astra-0.18` a projektový graf.
 
-V Godotu otevři `src/project.godot`. F5 spustí služebnu s vykreslováním editoru. Pro měření použij Windows EXE z balíčku High R2.1. Odložené spisy a Shelved Files jsou jedna hra. První mapou zůstává původní nemocnice sv. Anny s kostkovanou recepcí.
+V Godotu otevři `src/project.godot`. F5 spustí služebnu s vykreslováním editoru. Pro měření použij Windows EXE z balíčku High R3. Odložené spisy a Shelved Files jsou jedna hra. První mapou zůstává původní nemocnice sv. Anny s kostkovanou recepcí.
 
-V chodbě A se průměr změnil z 113,8 na 130,3 FPS a 1% low z 88,7 na 95,3 FPS. Při otočce za běhu dosahuje 1% low 95,2 FPS. Stabilních 120–144 FPS se v nemocnici dosáhnout nepodařilo. Další měření začni v N113-AAA8T-A při otočce mezi kroky 2490 a 2601 a při přechodu k sesterně kolem kroku 2751. Sleduj současně čas GPU, délku celého snímku a pohyb rekvizity. Porovnej nejdřív původní High R2.1 s novou změnou. Používej oddělený profil.
+V chodbě A se 1% low změnilo z 96,7 na 99,3 FPS. Při otočce za běhu se průměr zvýšil z 121,2 na 125,0 FPS a 1% low z 93,1 na 98,0 FPS. Do 8,33 ms se při otočce vešlo 66,5 % snímků. Cíl stabilních 120–144 FPS zůstává otevřený. Sleduj úsek 2490 až 2601 v N113-AAA8T-A a pohyb rekvizity. Při dalším záseku v N413-AED43-A zachyť současně čas hlavní smyčky, fáze vykreslování a čekání vláken. Použij oddělený profil. Přesná příčina 48,308 ms ve starší sérii zůstává otevřená.
 
 <!-- history -->
 

@@ -7,6 +7,14 @@ aliases: [QA]
 
 # Testy a kontroly
 
+## 0.18-dev Ledger 05 · High R3 · 15. 12. 2026
+
+Na RTX 4060 Laptop proběhly tři nové jízdy R3 v každé mapě na 1920 × 1080 High. V nemocnici se mezi nimi vystřídaly i tři kontrolní jízdy R2.1. Ostatní srovnání vycházejí ze starších měření R2.1. Zvlášť jsme porovnali 24 stejných pohledů. Po stažení prošla kontrola 24 souborů, čtyři automatická vyšetřování s výsledkem 2/2 včetně archivu a tři kontroly focení a zápisu.
+
+Kontrolu výsledků provádí `tools/latency/field_01807/verify.py`. Výpočet sousedů, projekci a paritu kontroluje `grid_checks.py`. `phases.py` vytváří samostatný měřicí skript. Diagnostické běhy se do mediánů nezahrnují.
+
+[[vyvoj/stav-0-18-r3|High R3 · chodba A a kaple]]
+
 ## 0.18-dev Ledger 05 · High R2.1 · 15. 12. 2026
 
 [[../vyvoj/stav-0-18-r2|Stav High R2.1]] · [Měření a limity](../../docs/atlas-0.18/high-r2/README.md) · [Protokol případů](../../docs/atlas-0.18/high-r2/data/cases.json)

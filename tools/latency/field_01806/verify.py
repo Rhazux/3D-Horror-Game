@@ -95,7 +95,7 @@ def images():
 
 if __name__ == "__main__":
     before = read(ATLAS / "data/windows05.json")
-    after = read(ATLAS / "data/windows.json")
+    after = read(ATLAS / "data/windows-r2.json")
     check(before["files"]["Odlozene-spisy.pck"] == after["files"]["Odlozene-spisy.pck"],
           "game content changed")
     builds = {"05": before["template"], "R2": after["template"]}

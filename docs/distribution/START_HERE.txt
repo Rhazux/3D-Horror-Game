@@ -1,9 +1,10 @@
-Odložené spisy / Shelved Files     0.18-dev Ledger 05     Windows x64 / High R2.1
-Renderer revision a062a5577148c0c5927e48ba894f9da1f918eea3
+Odložené spisy / Shelved Files     0.18-dev Ledger 05     Windows x64 / High R3
+Renderer revision 4b82943b9e4ed8ba8857588d565c3a79c29f3a1d
 Game pack 6e6fc47c6c7bbe1ce2165d2b21e224f9658f796f
-High R2.1 keeps the original game data and save format. This build changes
-how the Windows renderer schedules indirect light and samples soft shadows.
-R2.1 lets Vulkan save its pipeline cache at exit for ordinary sessions.
+High R3 keeps the game content, profile and High settings from Ledger 05.
+The Windows renderer reuses matching light probe lookups and spreads the
+work of updating indirect lighting across more GPU threads. Soft shadows
+use the same number of samples. The frame rate depends on your hardware.
 
 Extract the entire ZIP into one folder. Run Odlozene-spisy.exe.
 

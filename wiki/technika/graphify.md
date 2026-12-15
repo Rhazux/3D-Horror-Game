@@ -1,5 +1,11 @@
 # Projekt Odložené spisy v Graphify
 
+## 0.18-dev Ledger 05 · High R3 · 15. 12. 2026
+
+V grafu začni u `wiki/vyvoj/stav-0-18-r3.md`. Výpočty v rendereru popisuje `tools/engine/sdfgi-frame-balance.patch`. V `tools/latency/field_01807` jsou výpočty FPS, kontrola mřížky i diagnostika fází.
+
+[[vyvoj/stav-0-18-r3|High R3 · chodba A a kaple]]
+
 ## 0.18-dev Ledger 05 · High R2.1 · 15. 12. 2026
 
 [[../vyvoj/stav-0-18-r2|Stav High R2.1]] · [Měření a limity](../../docs/atlas-0.18/high-r2/README.md) · [Sestavení rendereru](../../tools/engine/README.md)

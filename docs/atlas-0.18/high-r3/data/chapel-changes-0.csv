@@ -1,0 +1,10 @@
+draw,tick,event,kind
+3318,702,added,AudioStreamPlayer
+3337,709,added,AudioStreamPlayer3D
+3338,709,dread,/true/true
+3382,726,removed,AudioStreamPlayer
+3429,744,added,AudioStreamPlayer
+3487,765,removed,AudioStreamPlayer
+3562,793,removed,AudioStreamPlayer3D
+3610,810,dread,pipes/false/false
+3637,820,added,AudioStreamPlayer

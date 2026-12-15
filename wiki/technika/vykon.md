@@ -7,6 +7,27 @@ aliases: [Optimalizace, Performance, FPS]
 
 # Výkon a optimalizace
 
+## 0.18-dev Ledger 05 · High R3 · 15. 12. 2026
+
+V chodbě A se 1% low změnilo z 96,7 na 99,3 FPS. Při otočce za běhu se průměr zvýšil z 121,2 na 125,0 FPS a 1% low z 93,1 na 98,0 FPS. Do 8,33 ms se při otočce vešlo 66,5 % snímků. Cíl stabilních 120–144 FPS zůstává otevřený.
+
+| Místo | Ø FPS R2.1 → R3 | 1% low R2.1 → R3 | P99 R3 (ms) | Maximum R3 (ms) | Do 8,33 ms | Do 6,94 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nemocnice sv. Anny | 153,0 → 156,7 | 103,2 → 105,1 | 8,97 | 21,93 | 96,8 % | 75,3 % |
+| ↳ Chodba A | 126,1 → 131,1 | 96,7 → 99,3 | 9,59 | 10,99 | 81,8 % | 21,9 % |
+| ↳ Otočka za běhu | 121,2 → 125,0 | 93,1 → 98,0 | 10,08 | 10,99 | 66,5 % | 5,6 % |
+| ↳ Sesterna | 133,6 → 138,5 | 99,6 → 101,3 | 9,35 | 11,94 | 96,4 % | 39,6 % |
+| ↳ Dveře v chodbě | 132,2 → 139,2 | 108,7 → 111,8 | 8,64 | 9,84 | 98,3 % | 42,3 % |
+| Kaple | 157,3 → 158,4 | 106,0 → 105,7 | 8,73 | 16,23 | 98,3 % | 85,6 % |
+| Třídírna | 170,0 → 172,8 | 113,3 → 118,9 | 7,99 | 10,31 | 99,5 % | 96,3 % |
+| Kino | 162,4 → 164,8 | 111,1 → 115,7 | 8,05 | 15,65 | 99,3 % | 93,6 % |
+
+R2.1 / 1 — 2364 MHz, 86,3 °C · R3 / 1 — 2360 MHz, 86,4 °C · R2.1 / 2 — 2369 MHz, 86,3 °C · R3 / 2 — 2386 MHz, 85,9 °C · R2.1 / 3 — 2389 MHz, 85,8 °C · R3 / 3 — 2387 MHz, 86,0 °C
+
+Ve starším průchodu kaplí trval snímek 48,308 ms. Hra zrovna zpracovávala chůzi před první interakcí. Při třech nových průchodech trval nejdelší snímek v krocích 755–762 6,948 ms. Původní záznam nestačí k určení přesného místa čekání. [Grafy](../../docs/atlas-0.18/high-r3/index.html)
+
+[[vyvoj/stav-0-18-r3|High R3 · chodba A a kaple]]
+
 ## 0.18-dev Ledger 05 · High R2.1 · 15. 12. 2026
 
 [[../vyvoj/stav-0-18-r2|Stav High R2.1]] · [Měření a limity](../../docs/atlas-0.18/high-r2/README.md) · [Časy v chodbě](../../docs/atlas-0.18/high-r2/route.svg)

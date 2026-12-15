@@ -7,6 +7,18 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 0.18-dev Ledger 05 · High R3 · 15. 12. 2026
+
+Při otočce v chodbě A se pohybující rekvizita dvakrát dostala mimo polohu, pro kterou byla připravena část osvětlení. Kontrola polohy zůstala zachovaná. Zrychlil se skutečný přepočet, práce se stíny a přesun historie. Zdroj [4b82943b9](https://github.com/Rhazux/3D-Horror-Game/tree/4b82943b9e4ed8ba8857588d565c3a79c29f3a1d/tools/engine).
+
+V chodbě A se 1% low změnilo z 96,7 na 99,3 FPS. Při otočce za běhu se průměr zvýšil z 121,2 na 125,0 FPS a 1% low z 93,1 na 98,0 FPS. Do 8,33 ms se při otočce vešlo 66,5 % snímků. Cíl stabilních 120–144 FPS zůstává otevřený.
+
+Ve starším průchodu kaplí trval snímek 48,308 ms. Hra zrovna zpracovávala chůzi před první interakcí. Při třech nových průchodech trval nejdelší snímek v krocích 755–762 6,948 ms. Původní záznam nestačí k určení přesného místa čekání.
+
+[Windows ZIP](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/f9572706c6575c6e147e06e259b5a7e055b47038) · [Galerie](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0dcfb4166f1e27c366c895f548b47b2393323467) · [Data a postup](../../docs/atlas-0.18/high-r3/README.md)
+
+[[vyvoj/stav-0-18-r3|High R3 · chodba A a kaple]]
+
 ## 0.18-dev Ledger 05 · High R2.1 · 15. 12. 2026
 
 [[stav-0-18-r2|Stav a limity]] · [Windows](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/660812740757d0ba120479968f05a60bb044cc22) · [Měření a limity](../../docs/atlas-0.18/high-r2/README.md)

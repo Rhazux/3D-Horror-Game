@@ -1,0 +1,459 @@
+diff --git a/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl b/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl
+--- a/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl
++++ b/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl
+@@ -567,20 +567,26 @@
+ 			tangent *= omni_lights.data[idx].soft_shadow_size * omni_lights.data[idx].soft_shadow_scale;
+ 			bitangent *= omni_lights.data[idx].soft_shadow_size * omni_lights.data[idx].soft_shadow_scale;
+ 
++			// Rotate the basis once. The same 2-D rotation is linear and
++			// applies to every Vogel offset in both halves of the PCSS filter.
++			mat2x3 oriented = mat2x3(tangent, bitangent) * disk_rotation;
++			tangent = oriented[0];
++			bitangent = oriented[1];
++
+ 			SF_SHADOW_TAP_LOOP
+ 			for (uint i = 0; i < sc_penumbra_shadow_samples(); i++) {
+-				vec2 disk = disk_rotation * scene_data_block.data.penumbra_shadow_kernel[i].xy;
++				vec2 disk = scene_data_block.data.penumbra_shadow_kernel[i].xy;
+ 
+ 				vec3 pos = local_vert + tangent * disk.x + bitangent * disk.y;
+ 
+-				pos = normalize(pos);
+-
++				// Dual-paraboloid projection of a unit vector divided by
++				// (1 + |z|) is exactly xy / (length(p) + |p.z|).
++				float denominator = length(pos) + abs(pos.z);
+ 				vec4 uv_rect = base_uv_rect;
+ 
+ 				uv_rect.xy += pos.z >= 0.0 ? flip_offset : vec2(0.0);
+ 
+-				pos.z = 1.0 + abs(pos.z);
+-				pos.xy /= pos.z;
++				pos.xy /= denominator;
+ 
+ 				pos.xy = pos.xy * 0.5 + 0.5;
+ 				pos.xy = uv_rect.xy + pos.xy * uv_rect.zw;
+@@ -604,18 +610,17 @@
+ 
+ 				SF_SHADOW_TAP_LOOP
+ 				for (uint i = 0; i < sc_penumbra_shadow_samples(); i++) {
+-					vec2 disk = disk_rotation * scene_data_block.data.penumbra_shadow_kernel[i].xy;
++					vec2 disk = scene_data_block.data.penumbra_shadow_kernel[i].xy;
+ 					vec3 pos = local_vert + tangent * disk.x + bitangent * disk.y;
+ 
+-					pos = normalize(pos);
+-					pos = normalize(pos + normal_bias);
++					// Preserve the receiver bias in normalized coordinates.
++					pos = normalize(pos) + normal_bias;
+ 
+ 					vec4 uv_rect = base_uv_rect;
+ 
+ 					uv_rect.xy += pos.z >= 0.0 ? flip_offset : vec2(0.0);
+ 
+-					pos.z = 1.0 + abs(pos.z);
+-					pos.xy /= pos.z;
++					pos.xy /= length(pos) + abs(pos.z);
+ 
+ 					pos.xy = pos.xy * 0.5 + 0.5;
+ 					pos.xy = uv_rect.xy + pos.xy * uv_rect.zw;
+@@ -825,6 +830,12 @@
+ 	vec3 spot_dir = spot_lights.data[idx].direction;
+ 	float cone_angle = spot_lights.data[idx].cone_angle;
+ 	float scos = max(dot(-vec3(light_rel_vec_norm), spot_dir), cone_angle);
++#ifdef SF_LOCAL_LIGHT_ZERO_TEST
++	// Exactly outside the cone the multiplier below is 1 - pow(1, a).
++	if (scos == cone_angle && cone_angle < 1.0) {
++		return;
++	}
++#endif
+ 
+ 	// This conversion to a highp float is crucial to prevent light leaking due to precision errors.
+ 	float spot_rim = max(1e-4, (1.0 - scos) / (1.0 - cone_angle));
+diff --git a/servers/rendering/renderer_rd/shaders/environment/sdfgi_preprocess.glsl b/servers/rendering/renderer_rd/shaders/environment/sdfgi_preprocess.glsl
+--- a/servers/rendering/renderer_rd/shaders/environment/sdfgi_preprocess.glsl
++++ b/servers/rendering/renderer_rd/shaders/environment/sdfgi_preprocess.glsl
+@@ -69,6 +69,7 @@
+ 		459264, 393984, 328704, 263424, 198144, 132864, 459009, 393729, 328449, 263169, 197889, 132609, 67329, 458754, 393474, 328194, 262914, 197634, 132354, 67074, 1794, 393219, 327939, 262659, 197379, 132099, 66819, 1539, 327684, 262404, 197124, 131844, 66564, 1284, 262149, 196869, 131589, 66309, 1029, 196614, 131334, 66054, 774, 131079, 65799, 519,
+ 		459520, 394240, 328960, 263680, 198400, 459265, 393985, 328705, 263425, 198145, 132865, 459010, 393730, 328450, 263170, 197890, 132610, 67330, 458755, 393475, 328195, 262915, 197635, 132355, 67075, 1795, 393220, 327940, 262660, 197380, 132100, 66820, 1540, 327685, 262405, 197125, 131845, 66565, 1285, 262150, 196870, 131590, 66310, 1030, 196615, 131335, 66055, 775);
+ 
++shared uint sf_solid;
+ shared uint occlusion_facing[((OCCLUSION_SIZE * 2) * (OCCLUSION_SIZE * 2) * (OCCLUSION_SIZE * 2)) / 4];
+ 
+ uint get_facing(ivec3 p_pos) {
+@@ -378,12 +379,30 @@
+ 	vec3 point = params.half_size ? vec3(pos) * 2.0 + 0.5 : vec3(pos);
+ 	uint base = gl_LocalInvocationID.z * tile_plane + gl_LocalInvocationID.y * tile_edge + gl_LocalInvocationID.x;
+ 	uint best = 0xffffffffu;
+-	for (uint i = 0u; i < 27u; i++) {
+-		uint key = base + (i / 9u) + ((i / 3u) % 3u) * tile_edge + (i % 3u) * tile_plane;
+-		uint packed_value = group_positions[key];
+-		vec3 delta = point - vec3(unpack_point(packed_value).xyz);
+-		uint ranked = (uint(dot(delta, delta)) << 5) | i;
+-		best = min(best, (packed_value >> 24) != 0u ? ranked : 0xffffffffu);
++	// Keep XYZ tie order. Fixed offsets avoid per-candidate index division.
++	// Reduce three contiguous candidates before combining their ranks.
++	for (uint i = 0u; i < 9u; ++i) {
++		uint anchor = base + (i / 3u) * tile_edge + (i % 3u) * tile_plane;
++		uint lane_best = 0xffffffffu;
++		{
++			uint packed_value = group_positions[anchor + 0u];
++			vec3 delta = point - vec3(unpack_point(packed_value).xyz);
++			uint ranked = (uint(dot(delta, delta)) << 5) | (i + 0u);
++			lane_best = min(lane_best, (packed_value >> 24) != 0u ? ranked : 0xffffffffu);
++		}
++		{
++			uint packed_value = group_positions[anchor + 1u];
++			vec3 delta = point - vec3(unpack_point(packed_value).xyz);
++			uint ranked = (uint(dot(delta, delta)) << 5) | (i + 9u);
++			lane_best = min(lane_best, (packed_value >> 24) != 0u ? ranked : 0xffffffffu);
++		}
++		{
++			uint packed_value = group_positions[anchor + 2u];
++			vec3 delta = point - vec3(unpack_point(packed_value).xyz);
++			uint ranked = (uint(dot(delta, delta)) << 5) | (i + 18u);
++			lane_best = min(lane_best, (packed_value >> 24) != 0u ? ranked : 0xffffffffu);
++		}
++		best = min(best, lane_best);
+ 	}
+ 	uvec4 closest = uvec4(0);
+ 	if (best != 0xffffffffu) {
+@@ -405,22 +424,20 @@
+ 		v.w = 255; //not zero means used
+ 	} else {
+ 		v = imageLoad(src_positions_half, pos >> 1);
+-		float d = length(vec3(ivec3(v.xyz) - pos));
+-
+-		ivec3 vbase = ivec3(v.xyz - (v.xyz & uvec3(1)));
+-
+-		//search around if there is a better candidate from the same block
+-		for (int i = 0; i < 8; i++) {
+-			ivec3 bits = ((ivec3(i) >> ivec3(0, 1, 2)) & ivec3(1, 1, 1));
+-			ivec3 p = vbase + bits;
+-
+-			float d2 = length(vec3(p - pos));
+-			if (d2 < d) { //check valid distance before test so we avoid a read
+-				uint c2 = imageLoad(src_color, p).r;
+-				if (bool(c2 & 1)) {
+-					v.xyz = uvec3(p);
+-					d = d2;
+-				}
++		// Coordinates are integers in [0,127]. Distances squared
++		// fit in exact float integers. A tie keeps the earlier seed.
++		vec3 diff = vec3(ivec3(v.xyz) - pos);
++		float best_d2 = dot(diff, diff);
++		ivec3 vbase = ivec3(v.xyz & uvec3(~1u));
++		vec3 delta = vec3(vbase - pos);
++		float origin_d2 = dot(delta, delta);
++		vec3 step_d2 = 2.0 * delta + vec3(1.0);
++		for (int i = 0; i < 8; ++i) {
++			ivec3 bits = (ivec3(i) >> ivec3(0, 1, 2)) & ivec3(1);
++			float d2 = origin_d2 + dot(vec3(bits), step_d2);
++			if (d2 < best_d2 && (imageLoad(src_color, vbase + bits).r & 1u) != 0u) {
++				v.xyz = uvec3(vbase + bits);
++				best_d2 = d2;
+ 			}
+ 		}
+ 
+@@ -452,31 +469,39 @@
+ 		}
+ 	}
+ 
+-#define OCC_HALF_SIZE (OCCLUSION_SIZE / 2)
+-
+-	ivec3 local_ofs = ivec3(uvec3(invocation_idx % OCC_HALF_SIZE, (invocation_idx % (OCC_HALF_SIZE * OCC_HALF_SIZE)) / OCC_HALF_SIZE, invocation_idx / (OCC_HALF_SIZE * OCC_HALF_SIZE))) * 4;
+-
+-	{
+-		for (int i = 0; i < 16; i++) { //skip x, so it can be packed
+-
+-			ivec3 offset = local_ofs + ((ivec3(i * 4) >> ivec3(0, 2, 4)) & ivec3(3, 3, 3));
+-
+-			uint facing_pack = 0;
+-			for (int j = 0; j < 4; j++) {
+-				ivec3 foffset = region_offset + offset + ivec3(j, 0, 0);
+-				if (all(greaterThanEqual(foffset, ivec3(0))) && all(lessThan(foffset, ivec3(params.grid_size)))) {
+-					uint f = imageLoad(src_facing, foffset).r;
+-					facing_pack |= f << (j * 8);
+-				}
++	// One workgroup handles a 16^3 tile. Read four adjacent facing bytes
++	// per lane. Empty tiles have no blockers, so the recurrence propagates
++	// 1 from the probe to every in-bounds cell, including clipped tiles.
++	if (invocation_idx == 0u) {
++		sf_solid = 0u;
++	}
++	barrier();
++	uint any_solid = 0u;
++	for (uint i = invocation_idx; i < 1024u; i += 64u) {
++		ivec3 foffset = region_offset + ivec3((i & 3u) * 4u, (i >> 2u) & 15u, i >> 6u);
++		uint pack = 0u;
++		// Bounds and tile origins are multiples of 8.
++		if (all(lessThan(uvec3(foffset), uvec3(params.grid_size)))) {
++			for (int j = 0; j < 4; ++j) {
++				pack |= imageLoad(src_facing, foffset + ivec3(j, 0, 0)).r << (j * 8);
+ 			}
+-
+-			occlusion_facing[(offset.z * (OCCLUSION_SIZE * 2 * OCCLUSION_SIZE * 2) + offset.y * (OCCLUSION_SIZE * 2) + offset.x) / 4] = facing_pack;
+-		}
+-	}
+-
+-	//sync occlusion saved
+-	groupMemoryBarrier();
++		}
++		occlusion_facing[i] = pack;
++		any_solid |= pack;
++	}
++	if (any_solid != 0u) {
++		atomicOr(sf_solid, 1u);
++	}
+ 	barrier();
++	if (sf_solid == 0u) {
++		for (uint i = invocation_idx; i < 4096u; i += 64u) {
++			ivec3 dest = region_offset + ivec3(i & 15u, (i >> 4u) & 15u, i >> 8u);
++			if (all(lessThan(uvec3(dest), uvec3(params.grid_size)))) {
++				imageStore(dst_occlusion[params.occlusion_index], dest, vec4(1.0));
++			}
++		}
++		return;
++	}
+ 
+ 	//process occlusion
+ 
+@@ -488,15 +513,18 @@
+ 			bool shrink = step >= OCC_HALF_STEPS;
+ 			int occ_step = shrink ? OCC_HALF_STEPS - (step - OCC_HALF_STEPS) - 1 : step;
+ 
+-			if (invocation_idx < group_size_offset[occ_step].x) {
+-				uint pv = group_pos[group_size_offset[occ_step].y + invocation_idx];
++			// Distribute octants over all lanes. Only the previous wavefront
++			// supplies inputs, and the original per-step barrier remains.
++			for (uint job = invocation_idx; job < group_size_offset[occ_step].x * 8u; job += 64u) {
++				uint pv = group_pos[group_size_offset[occ_step].y + (job >> 3u)];
+ 				ivec3 proc_abs = (ivec3(int(pv)) >> ivec3(0, 8, 16)) & ivec3(0xFF);
+ 
+ 				if (shrink) {
+ 					proc_abs = ivec3(OCCLUSION_SIZE) - proc_abs - ivec3(1);
+ 				}
+ 
+-				for (int i = 0; i < 8; i++) {
++				{
++					int i = int(job & 7u);
+ 					ivec3 bits = ((ivec3(i) >> ivec3(0, 1, 2)) & ivec3(1, 1, 1));
+ 					ivec3 proc_sign = bits * 2 - 1;
+ 					ivec3 local_offset = ivec3(OCCLUSION_SIZE) + proc_abs * proc_sign - (ivec3(1) - bits);
+@@ -609,7 +637,7 @@
+ 
+ 	{
+ 		for (int i = 0; i < 64; i++) {
+-			ivec3 local_offset = local_ofs + ((ivec3(i) >> ivec3(0, 2, 4)) & ivec3(3, 3, 3));
++			ivec3 local_offset = ((ivec3(i * 64 + int(invocation_idx)) >> ivec3(0, 4, 8)) & ivec3(15));
+ 			ivec3 offset = region_offset + local_offset;
+ 
+ 			if (all(greaterThanEqual(offset, ivec3(0))) && all(lessThan(offset, ivec3(params.grid_size)))) {
+@@ -749,7 +777,7 @@
+ 	// There are no more barriers after this, so we can early return.
+ 
+ 	for (int i = 0; i < 64; i++) {
+-		ivec3 local_offset = local_ofs + ((ivec3(i) >> ivec3(0, 2, 4)) & ivec3(3, 3, 3));
++		ivec3 local_offset = ((ivec3(i * 64 + int(invocation_idx)) >> ivec3(0, 4, 8)) & ivec3(15));
+ 		ivec3 offset = region_offset + local_offset;
+ 
+ 		if (all(greaterThanEqual(offset, ivec3(0))) && all(lessThan(offset, ivec3(params.grid_size)))) {
+diff --git a/servers/rendering/renderer_rd/environment/gi.cpp b/servers/rendering/renderer_rd/environment/gi.cpp
+--- a/servers/rendering/renderer_rd/environment/gi.cpp
++++ b/servers/rendering/renderer_rd/environment/gi.cpp
+@@ -2276,7 +2276,7 @@
+ 				RD::get_singleton()->compute_list_bind_uniform_set(compute_list, cascades[cascade].integrate_uniform_set, 0);
+ 				RD::get_singleton()->compute_list_bind_uniform_set(compute_list, gi->sdfgi_shader.integrate_default_sky_uniform_set, 1);
+ 				RD::get_singleton()->compute_list_set_push_constant(compute_list, &ipush_constant, sizeof(SDFGIShader::IntegratePushConstant));
+-				RD::get_singleton()->compute_list_dispatch_threads(compute_list, probe_axis_count * probe_axis_count, probe_axis_count, 1);
++				RD::get_singleton()->compute_list_dispatch_threads(compute_list, probe_axis_count * probe_axis_count, probe_axis_count, SDFGI::SH_SIZE);
+ 
+ 				RD::get_singleton()->compute_list_add_barrier(compute_list);
+ 
+@@ -2284,7 +2284,7 @@
+ 				RD::get_singleton()->compute_list_bind_uniform_set(compute_list, cascades[cascade].integrate_uniform_set, 0);
+ 				RD::get_singleton()->compute_list_bind_uniform_set(compute_list, gi->sdfgi_shader.integrate_default_sky_uniform_set, 1);
+ 				RD::get_singleton()->compute_list_set_push_constant(compute_list, &ipush_constant, sizeof(SDFGIShader::IntegratePushConstant));
+-				RD::get_singleton()->compute_list_dispatch_threads(compute_list, probe_axis_count * probe_axis_count, probe_axis_count, 1);
++				RD::get_singleton()->compute_list_dispatch_threads(compute_list, probe_axis_count * probe_axis_count, probe_axis_count, SDFGI::SH_SIZE);
+ 
+ 				RD::get_singleton()->compute_list_add_barrier(compute_list);
+ 
+diff --git a/servers/rendering/renderer_rd/shaders/environment/gi.glsl b/servers/rendering/renderer_rd/shaders/environment/gi.glsl
+--- a/servers/rendering/renderer_rd/shaders/environment/gi.glsl
++++ b/servers/rendering/renderer_rd/shaders/environment/gi.glsl
+@@ -214,6 +214,25 @@
+ 	vec4 light_accum = vec4(0.0);
+ 	float weight_accum = 0.0;
+ 
++
++	// All eight corners still contribute with their own weights. For each
++	// z slice the four neighbours are packed into the channels of one texel.
++	// Inside the unclipped XY footprint their filtered coordinates coincide.
++	uvec3 parity = uvec3(sdfgi.cascades[cascade].probe_world_offset + probe_base_pos) & uvec3(1);
++	uint channel_xor = parity.x | (parity.y << 1u);
++	vec3 occ0 = clamp(cascade_pos, base_pos - sdfgi.occlusion_clamp, base_pos + sdfgi.occlusion_clamp) * sdfgi.probe_to_uvw;
++	vec3 occ1 = clamp(cascade_pos, (base_pos + 1.0) - sdfgi.occlusion_clamp, (base_pos + 1.0) + sdfgi.occlusion_clamp) * sdfgi.probe_to_uvw;
++	occ0.z += float(cascade);
++	occ1.z += float(cascade);
++	bool share_xy = all(equal(occ0.xy, occ1.xy));
++	vec4 packed0 = vec4(1.0), packed1 = vec4(1.0);
++	if (sdfgi.use_occlusion && share_xy) {
++		occ0.x += float(parity.z);
++		occ1.x += float(1u - parity.z);
++		packed0 = textureLod(sampler3D(occlusion_texture, linear_sampler), occ0 * sdfgi.occlusion_renormalize, 0.0);
++		packed1 = textureLod(sampler3D(occlusion_texture, linear_sampler), occ1 * sdfgi.occlusion_renormalize, 0.0);
++	}
++
+ 	for (uint j = 0; j < 8; j++) {
+ 		ivec3 offset = (ivec3(j) >> ivec3(0, 1, 2)) & ivec3(1, 1, 1);
+ 		ivec3 probe_posi = probe_base_pos;
+@@ -228,22 +247,16 @@
+ 		vec3 trilinear = vec3(1.0) - abs(probe_to_pos);
+ 		float weight = trilinear.x * trilinear.y * trilinear.z * max(0.005, dot(cam_normal, probe_dir));
+ 
+-		// Compute lightprobe occlusion
+-
++		// Near probe boundaries use the individually clamped lookup.
+ 		if (sdfgi.use_occlusion) {
+-			ivec3 occ_indexv = abs((sdfgi.cascades[cascade].probe_world_offset + probe_posi) & ivec3(1, 1, 1)) * ivec3(1, 2, 4);
+-			vec4 occ_mask = mix(vec4(0.0), vec4(1.0), equal(ivec4(occ_indexv.x | occ_indexv.y), ivec4(0, 1, 2, 3)));
+-
+-			vec3 occ_pos = clamp(cascade_pos, probe_pos - sdfgi.occlusion_clamp, probe_pos + sdfgi.occlusion_clamp) * sdfgi.probe_to_uvw;
+-			occ_pos.z += float(cascade);
+-			if (occ_indexv.z != 0) { //z bit is on, means index is >=4, so make it switch to the other half of textures
+-				occ_pos.x += 1.0;
+-			}
+-
+-			occ_pos *= sdfgi.occlusion_renormalize;
+-			float occlusion = dot(textureLod(sampler3D(occlusion_texture, linear_sampler), occ_pos, 0.0), occ_mask);
+-
+-			weight *= max(occlusion, 0.01);
++			uint channel = (j & 3u) ^ channel_xor;
++			vec4 packed_occ = j < 4u ? packed0 : packed1;
++			if (!share_xy) {
++				vec3 at = mix(occ0, occ1, bvec3(offset));
++				at.x += float(parity.z ^ uint(offset.z));
++				packed_occ = textureLod(sampler3D(occlusion_texture, linear_sampler), at * sdfgi.occlusion_renormalize, 0.0);
++			}
++			weight *= max(packed_occ[channel], 0.01);
+ 		}
+ 
+ 		// Compute lightprobe texture position
+diff --git a/servers/rendering/renderer_rd/shaders/environment/sdfgi_integrate.glsl b/servers/rendering/renderer_rd/shaders/environment/sdfgi_integrate.glsl
+--- a/servers/rendering/renderer_rd/shaders/environment/sdfgi_integrate.glsl
++++ b/servers/rendering/renderer_rd/shaders/environment/sdfgi_integrate.glsl
+@@ -472,6 +472,12 @@
+ 
+ #endif
+ 
++#if defined(MODE_SCROLL) || defined(MODE_SCROLL_STORE)
++	// Separate layers have disjoint destinations. Retain the temporal order
++	// and parent interpolation within a coefficient, parallelize across SH.
++	int coefficient = int(gl_GlobalInvocationID.z);
++#endif
++
+ #ifdef MODE_SCROLL
+ 
+ 	ivec3 probe_cell;
+@@ -489,7 +495,8 @@
+ 
+ 		//scroll
+ 		for (uint j = 0; j < params.history_size; j++) {
+-			for (int i = 0; i < SH_SIZE; i++) {
++			{
++				int i = coefficient;
+ 				// copy from history texture
+ 				ivec3 src_pos = ivec3(tex_pos.x, tex_pos.y * SH_SIZE + i, int(j));
+ 				ivec3 dst_pos = ivec3(pos.x, pos.y * SH_SIZE + i, int(j));
+@@ -498,7 +505,8 @@
+ 			}
+ 		}
+ 
+-		for (int i = 0; i < SH_SIZE; i++) {
++		{
++			int i = coefficient;
+ 			// copy from average texture
+ 			ivec2 src_pos = ivec2(tex_pos.x, tex_pos.y * SH_SIZE + i);
+ 			ivec2 dst_pos = ivec2(pos.x, pos.y * SH_SIZE + i);
+@@ -522,12 +530,7 @@
+ 		ivec3 probe_posi = ivec3(probe_pos);
+ 		//add up all light, no need to use occlusion here, since occlusion will do its work afterwards
+ 
+-		vec4 average_light[SH_SIZE] = vec4[](vec4(0), vec4(0), vec4(0), vec4(0), vec4(0), vec4(0), vec4(0), vec4(0), vec4(0)
+-#if (SH_SIZE == 16)
+-																															 ,
+-				vec4(0), vec4(0), vec4(0), vec4(0), vec4(0), vec4(0), vec4(0)
+-#endif
+-		);
++		vec4 average_light = vec4(0.0);
+ 		float total_weight = 0.0;
+ 
+ 		for (int i = 0; i < 8; i++) {
+@@ -540,12 +543,13 @@
+ 			tex_pos = offset.xy;
+ 			tex_pos.x += offset.z * int(params.probe_axis_size);
+ 
+-			for (int j = 0; j < SH_SIZE; j++) {
++			{
++				int j = coefficient;
+ 				// copy from history texture
+ 				ivec2 src_pos = ivec2(tex_pos.x, tex_pos.y * SH_SIZE + j);
+ 				ivec4 average = imageLoad(lightprobe_average_parent_texture, src_pos);
+ 				vec4 value = (vec4(average) / float(params.history_size)) / float(1 << HISTORY_BITS);
+-				average_light[j] += value * weight;
++				average_light += value * weight;
+ 			}
+ 
+ 			total_weight += weight;
+@@ -556,8 +560,9 @@
+ 		}
+ 		//store the averaged values everywhere
+ 
+-		for (int i = 0; i < SH_SIZE; i++) {
+-			ivec4 ivalue = clamp(ivec4(average_light[i] * total_weight * float(1 << HISTORY_BITS)), ivec4(-32768), ivec4(32767)); //clamp to 16 bits, so higher values don't break average
++		{
++			int i = coefficient;
++			ivec4 ivalue = clamp(ivec4(average_light * total_weight * float(1 << HISTORY_BITS)), ivec4(-32768), ivec4(32767)); //clamp to 16 bits, so higher values don't break average
+ 			// copy from history texture
+ 			ivec3 dst_pos = ivec3(pos.x, pos.y * SH_SIZE + i, 0);
+ 			for (uint j = 0; j < params.history_size; j++) {
+@@ -578,7 +583,8 @@
+ 			tex_pos = probe_cell.xy;
+ 			tex_pos.x += probe_cell.z * int(params.probe_axis_size);
+ 
+-			for (int i = 0; i < SH_SIZE; i++) {
++			{
++				int i = coefficient;
+ 				// copy from history texture
+ 				ivec3 src_pos = ivec3(tex_pos.x, tex_pos.y * SH_SIZE + i, int(j));
+ 				ivec3 dst_pos = ivec3(pos.x, pos.y * SH_SIZE + i, int(j));
+@@ -587,7 +593,8 @@
+ 			}
+ 		}
+ 
+-		for (int i = 0; i < SH_SIZE; i++) {
++		{
++			int i = coefficient;
+ 			// copy from average texture
+ 			ivec2 spos = ivec2(pos.x, pos.y * SH_SIZE + i);
+ 			ivec4 average = imageLoad(lightprobe_average_texture, spos);
+@@ -602,7 +609,8 @@
+ 	//do not update probe texture, as these will be updated later
+ 
+ 	for (uint j = 0; j < params.history_size; j++) {
+-		for (int i = 0; i < SH_SIZE; i++) {
++		{
++			int i = coefficient;
+ 			// copy from history texture
+ 			ivec3 spos = ivec3(pos.x, pos.y * SH_SIZE + i, int(j));
+ 			ivec4 value = imageLoad(lightprobe_history_scroll_texture, spos);
+@@ -610,7 +618,8 @@
+ 		}
+ 	}
+ 
+-	for (int i = 0; i < SH_SIZE; i++) {
++	{
++		int i = coefficient;
+ 		// copy from average texture
+ 		ivec2 spos = ivec2(pos.x, pos.y * SH_SIZE + i);
+ 		ivec4 average = imageLoad(lightprobe_average_scroll_texture, spos);

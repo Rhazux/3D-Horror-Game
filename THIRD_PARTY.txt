@@ -56,3 +56,5 @@ Licence/pause-subtree.patch, under the Godot MIT licence in Licence/Godot-runtim
 High R2.1 also includes Licence/pipeline-threshold.patch,
 Licence/sdfgi-predict-strip.patch and
 Licence/soft-shadow-taps.patch under the same Godot MIT licence.
+
+High R3 adds Licence/sdfgi-frame-balance.patch under the same Godot MIT licence.

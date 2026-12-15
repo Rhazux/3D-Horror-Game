@@ -7,6 +7,16 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 0.18-dev Ledger 05 · High R5 · 15. 12. 2026
+
+Při otevření terénního nálezu přebírá kopii spisu fond pracovních vláken. Deník se připraví po stranách. Přehrávač má připravené ovládací prvky už během načítání. Při otočkách v chodbě A se sdílí část výpočtů nepřímého osvětlení beze změny nastavení High.
+
+Při otočce za běhu v chodbě A vyšel průměr 126,7 → 127,0 FPS a 1% low 102,3 → 100,4 FPS. Do 8,33 ms se v R5 vešlo 72,6 % snímků otočky. Stabilních 120–144 FPS se zatím nepodařilo dosáhnout. Při otevření prvního dokumentu v nemocnici se nejdelší snímek změnil z 10,58 na 7,75 ms. V kapli vyšlo 10,22 → 7,72 ms a u přehrávače AP-2 na sesterně 11,34 → 9,45 ms. Jde o mediány tří jízd na každé verzi.
+
+[Windows ZIP](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) · [Galerie](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/94cdb59a607dda3029635ffa2030fbaade1a9274) · [Data a postup](../../docs/atlas-0.18/high-r5/README.md)
+
+[[vyvoj/stav-0-18-r5|High R5 · deník a otočka v chodbě]]
+
 ## 0.18-dev Ledger 05 · High R4 · 15. 12. 2026
 
 Při otočce v chodbě se změnilo rozhodování o stínech za zdí a o přípravě nepřímého osvětlení při pohybu. V kapli vyvolal skok počítadla hlavně nový směr stínů. Písmo výzvy se nyní připravuje už při čtení úvodního spisu. Zdroj [f042c900d](https://github.com/Rhazux/3D-Horror-Game/tree/f042c900d67e25da190cbaadc19aaccdca9c0c61/tools/engine).

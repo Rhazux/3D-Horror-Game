@@ -7,6 +7,14 @@ aliases: [Build, Export]
 
 # Export a synchronizace s PC
 
+## 0.18-dev Ledger 05 · High R5 · 15. 12. 2026
+
+Na zdroje šablony R4 aplikuj `tools/engine/field-frame-stability.patch`. Sestav stejnou Windows šablonu Godotu 4.7.2 podle `tools/engine/README.md`. Revize [45852b828](https://github.com/Rhazux/3D-Horror-Game/tree/45852b828069913ce1a1e20077b95aefb806b616/tools/engine). Pro vytvoření shodného balíčku použij `tools/latency/field_01809/rebuild_field.py`. Měřený renderer je v EXE s SHA-256 `e2c48fe71eea0350ce56ac6816978121aa4f06516c791a4b08dc11e32e348530`.
+
+[Windows ZIP](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) · [Galerie](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/94cdb59a607dda3029635ffa2030fbaade1a9274) · [Data a postup](../../docs/atlas-0.18/high-r5/README.md)
+
+[[vyvoj/stav-0-18-r5|High R5 · deník a otočka v chodbě]]
+
 ## 0.18-dev Ledger 05 · High R4 · 15. 12. 2026
 
 Na zdroje šablony R3 aplikuj `tools/engine/wall-shadow-culling.patch`. Sestav stejnou Windows šablonu Godotu 4.7.2 podle `tools/engine/README.md`. Revize [f042c900d](https://github.com/Rhazux/3D-Horror-Game/tree/f042c900d67e25da190cbaadc19aaccdca9c0c61/tools/engine). Při porovnání R3 s R4 měň v původním balíčku pouze skript nápovědy podle `tools/latency/field_01808/rebuild_hud.py`. Měřený renderer je v EXE s SHA-256 `c123cf0e18f66315c221b7ada018e57ec879be1ec562c5d1c3a46f19ac32e7a7`.

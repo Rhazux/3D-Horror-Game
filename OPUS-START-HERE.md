@@ -1,14 +1,14 @@
-# Odložené spisy · 0.18-dev Ledger 05 · High R4
+# Odložené spisy · 0.18-dev Ledger 05 · High R5
 
-[**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/86041bd23d22dbd7ae071bbee4b181adb9bca0dc) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/7b05fb30485dcff632dcf323c1effc381774a76b)
+[**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/94cdb59a607dda3029635ffa2030fbaade1a9274)
 
-[Stav](wiki/vyvoj/stav-0-18-r4.md) · [48 dvojic a rozbor propadů](docs/atlas-0.18/high-r4/index.html) · [Časy snímků na čtyřech mapách](docs/atlas-0.18/high-r4/README.md) · [Zdroje šablony](tools/engine/README.md)
+[Stav](wiki/vyvoj/stav-0-18-r5.md) · [48 dvojic a rozbor propadů](docs/atlas-0.18/high-r5/index.html) · [Časy snímků na čtyřech mapách](docs/atlas-0.18/high-r5/README.md) · [Zdroje šablony](tools/engine/README.md)
 
-Zdroj vykreslování je [`f042c900d`](https://github.com/Rhazux/3D-Horror-Game/tree/f042c900d67e25da190cbaadc19aaccdca9c0c61). Ověř `CURRENT.json`, větev `development/astra-0.18` a projektový graf.
+Zdroj vykreslování je [`45852b828`](https://github.com/Rhazux/3D-Horror-Game/tree/45852b828069913ce1a1e20077b95aefb806b616). Ověř `CURRENT.json`, větev `development/astra-0.18` a projektový graf.
 
-V Godotu otevři `src/project.godot`. F5 spustí služebnu s vykreslováním editoru. Pro měření použij Windows EXE z balíčku High R4. Odložené spisy a Shelved Files jsou jedna hra. První mapou zůstává původní nemocnice sv. Anny s kostkovanou recepcí.
+V Godotu otevři `src/project.godot`. F5 spustí služebnu s vykreslováním editoru. Pro měření použij Windows EXE z balíčku High R5. Odložené spisy a Shelved Files jsou jedna hra. První mapou zůstává původní nemocnice sv. Anny s kostkovanou recepcí.
 
-V chodbě A se 1% low změnilo z 100,4 na 104,2 FPS. Při otočce za běhu se průměr změnil z 123,4 na 127,5 FPS a 1% low z 99,9 na 102,2 FPS. Do 8,33 ms se při otočce vešlo 74,8 % snímků. Cíl stabilních 120–144 FPS zůstává otevřený. Sleduj úsek 2490 až 2601 v N113-AAA8T-A. V N413-AED43-A rozlišuj chůzi před stopou kolem kroku 760, otočku v kroku 775 a otevření dokumentu kolem 820. Při dalším záseku zachyť současně čas hlavní smyčky, fáze vykreslování a čekání vláken. Použij oddělený profil. Přesná příčina 48,308 ms ve starší sérii zůstává otevřená.
+Při otočce za běhu v chodbě A vyšel průměr 126,7 → 127,0 FPS a 1% low 102,3 → 100,4 FPS. Do 8,33 ms se v R5 vešlo 72,6 % snímků otočky. Stabilních 120–144 FPS se zatím nepodařilo dosáhnout. Při otevření prvního dokumentu v nemocnici se nejdelší snímek změnil z 10,58 na 7,75 ms. V kapli vyšlo 10,22 → 7,72 ms a u přehrávače AP-2 na sesterně 11,34 → 9,45 ms. Jde o mediány tří jízd na každé verzi. Sleduj úsek 2490 až 2601 v N113-AAA8T-A a nezaměňuj výpočet GPU s intervaly snímků. V nemocnici se otevírají nálezy kolem kroků 1371, 1588 a 3042. Diagnostiku vstupů a uložení spouštěj na odděleném profilu pomocí generátoru `tools/latency/field_01809/check_open.py`. Podrobná data jsou v galerii. Nespouštěj snímání při měření FPS.
 
 <!-- history -->
 

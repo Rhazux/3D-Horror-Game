@@ -7,6 +7,14 @@ aliases: [QA]
 
 # Testy a kontroly
 
+## 0.18-dev Ledger 05 · High R5 · 15. 12. 2026
+
+Na RTX 4060 Laptop proběhlo 24 měření v nativním 1920 × 1080 High. Každou mapu jsme projeli třikrát v R4 a třikrát v R5. Porovnali jsme 48 dvojic ze stejných kamer. Po stažení prošla kontrola 26 souborů, čtyři automatická vyšetřování s výsledkem 2/2 včetně archivu, tři kontroly focení a zápisu a tři otevření při současném pokusu vyvolat pauzu.
+
+Výsledky přepočítá `tools/latency/field_01809/verify.py`. Test `check_open.py` připraví samostatnou jízdu s pokusem o pauzu při každém otevření. Ověří vybraný záznam, obsah uloženého spisu a návrat do chůze. Při měření výkonu použij výhradně původní časovací skript.
+
+[[vyvoj/stav-0-18-r5|High R5 · deník a otočka v chodbě]]
+
 ## 0.18-dev Ledger 05 · High R4 · 15. 12. 2026
 
 Na RTX 4060 Laptop proběhlo 24 měření na 1920 × 1080 High. Každou ze čtyř map jsme projeli třikrát v R3 a třikrát v R4. Zvlášť jsme porovnali 48 pohledů ze stejných kamer. Po stažení prošla kontrola 25 souborů, čtyři automatická vyšetřování s výsledkem 2/2 včetně archivu a tři kontroly focení a zápisu.

@@ -1,9 +1,9 @@
-Odložené spisy / Shelved Files     0.18-dev Ledger 05     Windows x64 / High R4
-Renderer revision f042c900d67e25da190cbaadc19aaccdca9c0c61
-Game pack f042c900d67e25da190cbaadc19aaccdca9c0c61
-High R4 keeps your case files and High preset. The Windows renderer
-rejects shadow casters fully behind solid walls and avoids rebuilding
-unaffected lamp shadows. The interaction font warms during case opening.
+Odložené spisy / Shelved Files     0.18-dev Ledger 05     Windows x64 / High R5
+Renderer revision 45852b828069913ce1a1e20077b95aefb806b616
+Game pack 45852b828069913ce1a1e20077b95aefb806b616
+High R5 keeps the existing case files and High preset. Field documents
+open in stages. The AP-2 controls warm during loading. The Windows
+renderer shares lighting work while turning and walking.
 Frame times vary with the hardware and scene.
 
 Extract the entire ZIP into one folder. Run Odlozene-spisy.exe.

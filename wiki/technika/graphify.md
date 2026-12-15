@@ -1,5 +1,11 @@
 # Projekt Odložené spisy v Graphify
 
+## 0.18-dev Ledger 05 · High R5 · 15. 12. 2026
+
+V grafu začni u `wiki/vyvoj/stav-0-18-r5.md`. Změny rendereru obsahuje `tools/engine/field-frame-stability.patch`. V `tools/latency/field_01809` najdeš výpočty FPS, kontrolu okluze i jednotlivá otevření. Začni u `_open` a `_save_in_background` v `src/scripts/cases/case_game.gd` a u `prime_journal` v `case_journal.gd`.
+
+[[vyvoj/stav-0-18-r5|High R5 · deník a otočka v chodbě]]
+
 ## 0.18-dev Ledger 05 · High R4 · 15. 12. 2026
 
 V grafu začni u `wiki/vyvoj/stav-0-18-r4.md`. Změny rendereru obsahuje `tools/engine/wall-shadow-culling.patch`. V `tools/latency/field_01808` najdeš výpočty FPS, kontrolu okluze i diagnostiku stínů a rozhraní. Zobrazení nápovědy patří do `src/scripts/ui/hud.gd`.

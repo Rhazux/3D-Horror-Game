@@ -60,3 +60,5 @@ Licence/soft-shadow-taps.patch under the same Godot MIT licence.
 High R3 adds Licence/sdfgi-frame-balance.patch under the same Godot MIT licence.
 
 High R4 adds Licence/wall-shadow-culling.patch under the same Godot MIT licence.
+
+High R5 adds Licence/field-frame-stability.patch under the same Godot MIT licence.

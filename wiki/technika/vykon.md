@@ -7,6 +7,35 @@ aliases: [Optimalizace, Performance, FPS]
 
 # Výkon a optimalizace
 
+## 0.18-dev Ledger 05 · High R5 · 15. 12. 2026
+
+Při otočce za běhu v chodbě A vyšel průměr 126,7 → 127,0 FPS a 1% low 102,3 → 100,4 FPS. Do 8,33 ms se v R5 vešlo 72,6 % snímků otočky. Stabilních 120–144 FPS se zatím nepodařilo dosáhnout.
+
+| Trasa | Průměr FPS R4 → R5 | 1% low R4 → R5 | P99 R5 (ms) | Maximum R5 (ms) | Do 8,33 ms v R5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Nemocnice sv. Anny | 156,3 → 156,8 | 109,9 → 110,0 | 8,67 | 13,52 | 97,9 % |
+| Chodba A | 131,7 → 132,3 | 105,1 → 103,0 | 9,32 | 10,16 | 85,4 % |
+| Otočka za běhu | 126,7 → 127,0 | 102,3 → 100,4 | 9,82 | 10,16 | 72,6 % |
+| Sesterna | 136,9 → 136,9 | 105,5 → 108,8 | 8,77 | 10,15 | 97,4 % |
+| Kaple | 159,1 → 158,8 | 110,5 → 117,9 | 7,98 | 11,79 | 99,6 % |
+| Třídírna | 172,9 → 172,2 | 121,4 → 120,6 | 7,37 | 64,29 | 99,8 % |
+| Kino | 167,4 → 166,5 | 123,4 → 130,3 | 7,32 | 9,93 | 99,9 % |
+
+Průměrné takty GPU během tří průchodů nemocnicí byly v R4 2414 / 2317 / 2323 MHz a v R5 2372 / 2347 / 2321 MHz. Teploty ve stejném pořadí byly 84,1 / 86,5 / 86,4 °C a 86,2 / 86,4 / 86,5 °C. Malé rozdíly v FPS proto nelze připsat jen změně kódu.
+
+| Otevření | Krok | Špička R4 → R5 (ms) | Tři špičky R5 (ms) |
+| --- | ---: | ---: | ---: |
+| Nemocnice · dokument | 1371 | 10,58 → 7,75 | 7,18 / 7,80 / 7,75 |
+| Nemocnice · stopa | 1588 | 11,43 → 10,29 | 9,98 / 10,29 / 10,30 |
+| Sesterna · přehrávač AP-2 | 3042 | 11,34 → 9,45 | 9,70 / 9,45 / 8,77 |
+| Kaple · dokument | 820 | 10,22 → 7,72 | 7,72 / 9,07 / 7,57 |
+| Třídírna · dokument | 939 | 10,58 → 7,53 | 7,65 / 7,53 / 7,13 |
+| Kino · dokument | 1166 | 10,79 → 7,71 | 8,24 / 7,51 / 7,71 |
+
+Nejdelší snímek R4 zaznamenala trasa Třídírna · krok 666 · 106,50 ms. V R5 to byla trasa Třídírna · krok 98 · 64,29 ms. Všechna maxima zůstala v měření. Krátký čas GPU u dlouhého snímku sám o sobě neurčuje příčinu čekání.
+
+[[vyvoj/stav-0-18-r5|High R5 · deník a otočka v chodbě]]
+
 ## 0.18-dev Ledger 05 · High R4 · 15. 12. 2026
 
 V chodbě A se 1% low změnilo z 100,4 na 104,2 FPS. Při otočce za běhu se průměr změnil z 123,4 na 127,5 FPS a 1% low z 99,9 na 102,2 FPS. Do 8,33 ms se při otočce vešlo 74,8 % snímků. Cíl stabilních 120–144 FPS zůstává otevřený.

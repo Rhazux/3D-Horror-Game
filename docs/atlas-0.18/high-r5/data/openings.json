@@ -1,0 +1,396 @@
+{
+  "1371": {
+    "area": "hospital",
+    "tick": 1371,
+    "R4": [
+      {
+        "name": "ref-0-0",
+        "peak": 10.578,
+        "at": 1372,
+        "gpu": 5.114,
+        "over": 2,
+        "frames": 19,
+        "reveal_ms": 51.386
+      },
+      {
+        "name": "ref-1-0",
+        "peak": 10.53,
+        "at": 1372,
+        "gpu": 5.269,
+        "over": 2,
+        "frames": 18,
+        "reveal_ms": 47.962
+      },
+      {
+        "name": "ref-2-0",
+        "peak": 10.782,
+        "at": 1372,
+        "gpu": 5.304,
+        "over": 1,
+        "frames": 18,
+        "reveal_ms": 48.57
+      }
+    ],
+    "R5": [
+      {
+        "name": "build-0-0",
+        "peak": 7.179,
+        "at": 1371,
+        "gpu": 5.192,
+        "over": 0,
+        "frames": 19,
+        "reveal_ms": 52.962
+      },
+      {
+        "name": "build-1-0",
+        "peak": 7.805,
+        "at": 1371,
+        "gpu": 5.248,
+        "over": 0,
+        "frames": 20,
+        "reveal_ms": 59.582
+      },
+      {
+        "name": "build-2-0",
+        "peak": 7.747,
+        "at": 1371,
+        "gpu": 5.312,
+        "over": 0,
+        "frames": 19,
+        "reveal_ms": 54.374
+      }
+    ],
+    "R4_median": 10.578,
+    "R4_visible": 48.57,
+    "R5_median": 7.747,
+    "R5_visible": 54.374
+  },
+  "1588": {
+    "area": "hospital",
+    "tick": 1588,
+    "R4": [
+      {
+        "name": "ref-0-0",
+        "peak": 10.701,
+        "at": 1588,
+        "gpu": 5.07,
+        "over": 2,
+        "frames": 19,
+        "reveal_ms": 39.494
+      },
+      {
+        "name": "ref-1-0",
+        "peak": 11.425,
+        "at": 1588,
+        "gpu": 5.26,
+        "over": 2,
+        "frames": 18,
+        "reveal_ms": 42.664
+      },
+      {
+        "name": "ref-2-0",
+        "peak": 11.526,
+        "at": 1588,
+        "gpu": 5.415,
+        "over": 2,
+        "frames": 18,
+        "reveal_ms": 35.889
+      }
+    ],
+    "R5": [
+      {
+        "name": "build-0-0",
+        "peak": 9.982,
+        "at": 1588,
+        "gpu": 5.177,
+        "over": 1,
+        "frames": 19,
+        "reveal_ms": 48.267
+      },
+      {
+        "name": "build-1-0",
+        "peak": 10.295,
+        "at": 1588,
+        "gpu": 5.196,
+        "over": 1,
+        "frames": 19,
+        "reveal_ms": 49.962
+      },
+      {
+        "name": "build-2-0",
+        "peak": 10.296,
+        "at": 1588,
+        "gpu": 5.33,
+        "over": 1,
+        "frames": 19,
+        "reveal_ms": 50.136
+      }
+    ],
+    "R4_median": 11.425,
+    "R4_visible": 39.494,
+    "R5_median": 10.295,
+    "R5_visible": 49.962
+  },
+  "3042": {
+    "area": "hospital",
+    "tick": 3042,
+    "R4": [
+      {
+        "name": "ref-0-0",
+        "peak": 11.546,
+        "at": 3042,
+        "gpu": 6.193,
+        "over": 2,
+        "frames": 16,
+        "reveal_ms": null
+      },
+      {
+        "name": "ref-1-0",
+        "peak": 11.047,
+        "at": 3042,
+        "gpu": 6.448,
+        "over": 2,
+        "frames": 15,
+        "reveal_ms": null
+      },
+      {
+        "name": "ref-2-0",
+        "peak": 11.335,
+        "at": 3042,
+        "gpu": 6.405,
+        "over": 2,
+        "frames": 15,
+        "reveal_ms": null
+      }
+    ],
+    "R5": [
+      {
+        "name": "build-0-0",
+        "peak": 9.701,
+        "at": 3042,
+        "gpu": 6.562,
+        "over": 2,
+        "frames": 15,
+        "reveal_ms": null
+      },
+      {
+        "name": "build-1-0",
+        "peak": 9.446,
+        "at": 3042,
+        "gpu": 6.237,
+        "over": 1,
+        "frames": 15,
+        "reveal_ms": null
+      },
+      {
+        "name": "build-2-0",
+        "peak": 8.771,
+        "at": 3041,
+        "gpu": 6.544,
+        "over": 2,
+        "frames": 15,
+        "reveal_ms": null
+      }
+    ],
+    "R4_median": 11.335,
+    "R5_median": 9.446
+  },
+  "1166": {
+    "area": "cinema",
+    "tick": 1166,
+    "R4": [
+      {
+        "name": "ref-0-1",
+        "peak": 11.137,
+        "at": 1167,
+        "gpu": 4.935,
+        "over": 2,
+        "frames": 19,
+        "reveal_ms": 53.952
+      },
+      {
+        "name": "ref-1-1",
+        "peak": 10.755,
+        "at": 1167,
+        "gpu": 4.97,
+        "over": 2,
+        "frames": 18,
+        "reveal_ms": 47.761
+      },
+      {
+        "name": "ref-2-1",
+        "peak": 10.794,
+        "at": 1167,
+        "gpu": 5.139,
+        "over": 2,
+        "frames": 18,
+        "reveal_ms": 54.209
+      }
+    ],
+    "R5": [
+      {
+        "name": "build-0-1",
+        "peak": 8.241,
+        "at": 1166,
+        "gpu": 5.046,
+        "over": 0,
+        "frames": 19,
+        "reveal_ms": 57.857
+      },
+      {
+        "name": "build-1-1",
+        "peak": 7.515,
+        "at": 1166,
+        "gpu": 5.035,
+        "over": 0,
+        "frames": 20,
+        "reveal_ms": 51.9
+      },
+      {
+        "name": "build-2-1",
+        "peak": 7.713,
+        "at": 1166,
+        "gpu": 5.048,
+        "over": 0,
+        "frames": 20,
+        "reveal_ms": 52.52
+      }
+    ],
+    "R4_median": 10.794,
+    "R4_visible": 53.952,
+    "R5_median": 7.713,
+    "R5_visible": 52.52
+  },
+  "939": {
+    "area": "post",
+    "tick": 939,
+    "R4": [
+      {
+        "name": "ref-0-2",
+        "peak": 10.579,
+        "at": 940,
+        "gpu": 4.635,
+        "over": 2,
+        "frames": 19,
+        "reveal_ms": 52.101
+      },
+      {
+        "name": "ref-1-2",
+        "peak": 14.914,
+        "at": 939,
+        "gpu": 4.612,
+        "over": 2,
+        "frames": 19,
+        "reveal_ms": 55.075
+      },
+      {
+        "name": "ref-2-2",
+        "peak": 9.892,
+        "at": 939,
+        "gpu": 4.786,
+        "over": 2,
+        "frames": 19,
+        "reveal_ms": 53.472
+      }
+    ],
+    "R5": [
+      {
+        "name": "build-0-2",
+        "peak": 7.647,
+        "at": 939,
+        "gpu": 4.775,
+        "over": 0,
+        "frames": 21,
+        "reveal_ms": 55.785
+      },
+      {
+        "name": "build-1-2",
+        "peak": 7.532,
+        "at": 939,
+        "gpu": 4.804,
+        "over": 0,
+        "frames": 21,
+        "reveal_ms": 55.146
+      },
+      {
+        "name": "build-2-2",
+        "peak": 7.126,
+        "at": 939,
+        "gpu": 4.733,
+        "over": 0,
+        "frames": 21,
+        "reveal_ms": 54.455
+      }
+    ],
+    "R4_median": 10.579,
+    "R4_visible": 53.472,
+    "R5_median": 7.532,
+    "R5_visible": 55.146
+  },
+  "820": {
+    "area": "chapel",
+    "tick": 820,
+    "R4": [
+      {
+        "name": "ref-0-3",
+        "peak": 10.219,
+        "at": 821,
+        "gpu": 5.044,
+        "over": 2,
+        "frames": 18,
+        "reveal_ms": 48.134
+      },
+      {
+        "name": "ref-1-3",
+        "peak": 10.495,
+        "at": 821,
+        "gpu": 5.128,
+        "over": 2,
+        "frames": 18,
+        "reveal_ms": 48.726
+      },
+      {
+        "name": "ref-2-3",
+        "peak": 9.718,
+        "at": 820,
+        "gpu": 5.312,
+        "over": 2,
+        "frames": 18,
+        "reveal_ms": 50.101
+      }
+    ],
+    "R5": [
+      {
+        "name": "build-0-3",
+        "peak": 7.721,
+        "at": 820,
+        "gpu": 5.287,
+        "over": 0,
+        "frames": 19,
+        "reveal_ms": 54.996
+      },
+      {
+        "name": "build-1-3",
+        "peak": 9.074,
+        "at": 821,
+        "gpu": 5.448,
+        "over": 1,
+        "frames": 18,
+        "reveal_ms": 63.178
+      },
+      {
+        "name": "build-2-3",
+        "peak": 7.568,
+        "at": 820,
+        "gpu": 5.304,
+        "over": 0,
+        "frames": 19,
+        "reveal_ms": 55.563
+      }
+    ],
+    "R4_median": 10.219,
+    "R4_visible": 48.726,
+    "R5_median": 7.721,
+    "R5_visible": 55.563
+  }
+}

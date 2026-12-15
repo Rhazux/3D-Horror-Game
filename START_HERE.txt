@@ -1,10 +1,10 @@
-Odložené spisy / Shelved Files     0.18-dev Ledger 05     Windows x64 / High R3
-Renderer revision 4b82943b9e4ed8ba8857588d565c3a79c29f3a1d
-Game pack 6e6fc47c6c7bbe1ce2165d2b21e224f9658f796f
-High R3 keeps the game content, profile and High settings from Ledger 05.
-The Windows renderer reuses matching light probe lookups and spreads the
-work of updating indirect lighting across more GPU threads. Soft shadows
-use the same number of samples. The frame rate depends on your hardware.
+Odložené spisy / Shelved Files     0.18-dev Ledger 05     Windows x64 / High R4
+Renderer revision f042c900d67e25da190cbaadc19aaccdca9c0c61
+Game pack f042c900d67e25da190cbaadc19aaccdca9c0c61
+High R4 keeps your case files and High preset. The Windows renderer
+rejects shadow casters fully behind solid walls and avoids rebuilding
+unaffected lamp shadows. The interaction font warms during case opening.
+Frame times vary with the hardware and scene.
 
 Extract the entire ZIP into one folder. Run Odlozene-spisy.exe.
 

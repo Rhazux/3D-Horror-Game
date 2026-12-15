@@ -1,0 +1,31 @@
+section,run,version,wall_ms,gpu_ms,tick,room,action,journal,run_mhz,run_temp
+hospital,ref-0-0,R4,11.546,6.193,3042,Nurses’ station,input_interact,0,2413.53,84.13
+turn,ref-0-0,R4,10.115,7.361,2570,Corridor A,sprint,0,2413.53,84.13
+hospital,build-0-0,R5,13.520,5.310,634,Reception,walk,0,2372.35,86.16
+turn,build-0-0,R5,9.805,6.715,2568,Corridor A,sprint,0,2372.35,86.16
+cinema,ref-0-1,R4,11.137,4.935,1167,Public cinema,input_interact,0,2414.33,86.04
+cinema,build-0-1,R5,9.927,6.472,954,Public cinema,walk,0,2417.33,86.11
+post,ref-0-2,R4,106.502,5.442,666,Parcel concourse,walk,0,2406.67,85.95
+post,build-0-2,R5,21.596,5.741,94,Street entrance,door,0,2417.67,86.09
+chapel,ref-0-3,R4,12.395,6.675,581,Public sanctuary,walk,0,2409.0,86.06
+chapel,build-0-3,R5,11.788,6.607,582,Public sanctuary,walk,0,2404.0,86.21
+chapel,ref-1-3,R4,11.069,5.873,584,Public sanctuary,walk,0,2391.67,86.2
+chapel,build-1-3,R5,11.602,6.644,582,Public sanctuary,walk,0,2400.0,86.17
+hospital,ref-1-0,R4,11.425,5.260,1588,Medical records,input_interact,0,2317.35,86.46
+turn,ref-1-0,R4,10.156,7.024,2569,Corridor A,sprint,0,2317.35,86.46
+hospital,build-1-0,R5,10.295,5.196,1588,Medical records,input_interact,0,2347.21,86.38
+turn,build-1-0,R5,10.157,7.689,2570,Corridor A,sprint,0,2347.21,86.38
+post,ref-1-2,R4,14.914,4.612,939,Parcel concourse,input_interact,0,2374.67,86.39
+post,build-1-2,R5,64.292,5.611,98,Street entrance,door,0,2396.67,86.4
+cinema,ref-1-1,R4,10.755,4.970,1167,Public cinema,input_interact,0,2380.33,86.46
+cinema,build-1-1,R5,9.688,5.094,1246,Public cinema,input_journal,0,2414.67,86.18
+post,ref-2-2,R4,10.710,4.956,423,Parcel acceptance,walk,0,2392.33,86.32
+post,build-2-2,R5,19.831,5.060,93,Street entrance,door,0,2401.67,86.2
+cinema,ref-2-1,R4,11.109,5.109,1246,Public cinema,input_journal,0,2409.0,86.25
+cinema,build-2-1,R5,9.601,5.076,1246,Public cinema,input_journal,0,2410.0,86.33
+chapel,ref-2-3,R4,11.802,5.774,499,Public sanctuary,walk,0,2397.67,86.19
+chapel,build-2-3,R5,11.564,6.683,582,Public sanctuary,walk,0,2396.33,86.26
+hospital,ref-2-0,R4,11.526,5.415,1588,Medical records,input_interact,0,2323.09,86.38
+turn,ref-2-0,R4,9.986,6.813,2556,Corridor A,sprint,0,2323.09,86.38
+hospital,build-2-0,R5,10.296,5.330,1588,Medical records,input_interact,0,2321.18,86.53
+turn,build-2-0,R5,10.031,6.896,2554,Corridor A,sprint,0,2321.18,86.53

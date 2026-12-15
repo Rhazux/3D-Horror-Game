@@ -1,0 +1,99 @@
+{
+  "cases": [
+    {
+      "code": "N115-AF3FC-A",
+      "score": [
+        2,
+        2
+      ],
+      "metres": 455.723365226178,
+      "mode": "standard",
+      "archive_keys": 40,
+      "exe": "e2c48fe71eea0350ce56ac6816978121aa4f06516c791a4b08dc11e32e348530",
+      "driver": "6a1aa5b3b5eec410e532c92ea31ba9ccea7b662a88ac6a027e8543e14affc9a8",
+      "log_sha256": "cc1dfd261145f2ccdb6a5c42a1d323e3921bc3618974a66eecfa3cd4a4ae4774"
+    },
+    {
+      "code": "N215-AF7BQ-A",
+      "score": [
+        2,
+        2
+      ],
+      "metres": 380.940193979703,
+      "mode": "standard",
+      "archive_keys": 41,
+      "exe": "e2c48fe71eea0350ce56ac6816978121aa4f06516c791a4b08dc11e32e348530",
+      "driver": "6a1aa5b3b5eec410e532c92ea31ba9ccea7b662a88ac6a027e8543e14affc9a8",
+      "log_sha256": "f9b89a063140d9039834375e767c93ab03230eddb93875001ae1a5d018a8b6d4"
+    },
+    {
+      "code": "N315-AFZVL-A",
+      "score": [
+        2,
+        2
+      ],
+      "metres": 331.345427356675,
+      "mode": "standard",
+      "archive_keys": 40,
+      "exe": "e2c48fe71eea0350ce56ac6816978121aa4f06516c791a4b08dc11e32e348530",
+      "driver": "6a1aa5b3b5eec410e532c92ea31ba9ccea7b662a88ac6a027e8543e14affc9a8",
+      "log_sha256": "64a4501c656e298423af7b50cddd56c0eabcdeb3a58ad708b7941714f34a0052"
+    },
+    {
+      "code": "N415-AFUFG-A",
+      "score": [
+        2,
+        2
+      ],
+      "metres": 385.893268728034,
+      "mode": "standard",
+      "archive_keys": 40,
+      "exe": "e2c48fe71eea0350ce56ac6816978121aa4f06516c791a4b08dc11e32e348530",
+      "driver": "6a1aa5b3b5eec410e532c92ea31ba9ccea7b662a88ac6a027e8543e14affc9a8",
+      "log_sha256": "46305c7abc5eac4976c1e1f56b5534297d56a7a4f74846dab16be8b32de75aa5"
+    }
+  ],
+  "shutter": [
+    {
+      "exe": "e2c48fe71eea0350ce56ac6816978121aa4f06516c791a4b08dc11e32e348530",
+      "mode": "frame",
+      "log": "b4935cc15ab6a421aa428db583114a402eb8b18e3052261f0672eb68cefbdd88"
+    },
+    {
+      "exe": "e2c48fe71eea0350ce56ac6816978121aa4f06516c791a4b08dc11e32e348530",
+      "mode": "saves",
+      "log": "945b3766e624b37a148c5b8697b6d620c23683008d933a367a79421e2ebccf1d"
+    },
+    {
+      "exe": "e2c48fe71eea0350ce56ac6816978121aa4f06516c791a4b08dc11e32e348530",
+      "mode": "close",
+      "log": "a879818db4d8fbe1d8f3a58e1b4fb144bc4b52fcb90b852bdcde1b142932ea5f"
+    }
+  ],
+  "pictures": [
+    {
+      "exe": "e2c48fe71eea0350ce56ac6816978121aa4f06516c791a4b08dc11e32e348530",
+      "tick": 1371,
+      "image": "field-1371.png",
+      "sha256": "c86a08ee158b62568cae0a8ac9912ab415ae1a76dfa450c64970f85938ea1179",
+      "log": "b12ec93c27b33c1dd6e7f7a5c64a7c4322622c562ba39781818c891efebcac3e",
+      "pause_blocked": true
+    },
+    {
+      "exe": "e2c48fe71eea0350ce56ac6816978121aa4f06516c791a4b08dc11e32e348530",
+      "tick": 1588,
+      "image": "field-1588.png",
+      "sha256": "5d26d5a58325116d140e7bd798608fe1e332dfcb3d2c387cb2c6c6456a2198f6",
+      "log": "b12ec93c27b33c1dd6e7f7a5c64a7c4322622c562ba39781818c891efebcac3e",
+      "pause_blocked": true
+    },
+    {
+      "exe": "e2c48fe71eea0350ce56ac6816978121aa4f06516c791a4b08dc11e32e348530",
+      "tick": 3042,
+      "image": "field-3042.png",
+      "sha256": "ff23041510095c45422527f8efc9d1921f5883aac27b319bc5b6216e9d514fd1",
+      "log": "b12ec93c27b33c1dd6e7f7a5c64a7c4322622c562ba39781818c891efebcac3e",
+      "pause_blocked": true
+    }
+  ]
+}

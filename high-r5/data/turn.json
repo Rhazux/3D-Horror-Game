@@ -1,0 +1,302 @@
+[
+  {
+    "run": "ref-0-0",
+    "version": "R4",
+    "centre": 2522,
+    "clock": 2370.0,
+    "tick": 2522,
+    "peak": 8.859,
+    "gpu_max": 8.766,
+    "max_draws": 1181
+  },
+  {
+    "run": "ref-0-0",
+    "version": "R4",
+    "centre": 2543,
+    "clock": 2370.0,
+    "tick": 2543,
+    "peak": 9.28,
+    "gpu_max": 6.52,
+    "max_draws": 536
+  },
+  {
+    "run": "ref-0-0",
+    "version": "R4",
+    "centre": 2555,
+    "clock": 2370.0,
+    "tick": 2556,
+    "peak": 7.535,
+    "gpu_max": 6.493,
+    "max_draws": 529
+  },
+  {
+    "run": "ref-0-0",
+    "version": "R4",
+    "centre": 2569,
+    "clock": 2370.0,
+    "tick": 2570,
+    "peak": 10.115,
+    "gpu_max": 7.657,
+    "max_draws": 1062
+  },
+  {
+    "run": "ref-0-0",
+    "version": "R4",
+    "centre": 2600,
+    "clock": 2370.0,
+    "tick": 2600,
+    "peak": 9.318,
+    "gpu_max": 8.208,
+    "max_draws": 1160
+  },
+  {
+    "run": "build-0-0",
+    "version": "R5",
+    "centre": 2522,
+    "clock": 2280.0,
+    "tick": 2522,
+    "peak": 9.783,
+    "gpu_max": 8.929,
+    "max_draws": 1181
+  },
+  {
+    "run": "build-0-0",
+    "version": "R5",
+    "centre": 2543,
+    "clock": 2280.0,
+    "tick": 2542,
+    "peak": 7.956,
+    "gpu_max": 6.932,
+    "max_draws": 536
+  },
+  {
+    "run": "build-0-0",
+    "version": "R5",
+    "centre": 2555,
+    "clock": 2280.0,
+    "tick": 2554,
+    "peak": 9.666,
+    "gpu_max": 7.0,
+    "max_draws": 529
+  },
+  {
+    "run": "build-0-0",
+    "version": "R5",
+    "centre": 2569,
+    "clock": 2280.0,
+    "tick": 2568,
+    "peak": 9.805,
+    "gpu_max": 8.162,
+    "max_draws": 1062
+  },
+  {
+    "run": "build-0-0",
+    "version": "R5",
+    "centre": 2600,
+    "clock": 2280.0,
+    "tick": 2600,
+    "peak": 9.528,
+    "gpu_max": 8.493,
+    "max_draws": 1170
+  },
+  {
+    "run": "ref-1-0",
+    "version": "R4",
+    "centre": 2522,
+    "clock": 2223.8,
+    "tick": 2522,
+    "peak": 10.153,
+    "gpu_max": 9.194,
+    "max_draws": 1179
+  },
+  {
+    "run": "ref-1-0",
+    "version": "R4",
+    "centre": 2543,
+    "clock": 2223.8,
+    "tick": 2543,
+    "peak": 8.061,
+    "gpu_max": 7.012,
+    "max_draws": 536
+  },
+  {
+    "run": "ref-1-0",
+    "version": "R4",
+    "centre": 2555,
+    "clock": 2223.8,
+    "tick": 2556,
+    "peak": 9.75,
+    "gpu_max": 6.94,
+    "max_draws": 529
+  },
+  {
+    "run": "ref-1-0",
+    "version": "R4",
+    "centre": 2569,
+    "clock": 2223.8,
+    "tick": 2569,
+    "peak": 10.156,
+    "gpu_max": 8.054,
+    "max_draws": 1058
+  },
+  {
+    "run": "ref-1-0",
+    "version": "R4",
+    "centre": 2600,
+    "clock": 2223.8,
+    "tick": 2600,
+    "peak": 9.565,
+    "gpu_max": 8.607,
+    "max_draws": 1157
+  },
+  {
+    "run": "build-1-0",
+    "version": "R5",
+    "centre": 2522,
+    "clock": 2250.0,
+    "tick": 2522,
+    "peak": 9.963,
+    "gpu_max": 8.987,
+    "max_draws": 1181
+  },
+  {
+    "run": "build-1-0",
+    "version": "R5",
+    "centre": 2543,
+    "clock": 2250.0,
+    "tick": 2543,
+    "peak": 10.052,
+    "gpu_max": 7.088,
+    "max_draws": 536
+  },
+  {
+    "run": "build-1-0",
+    "version": "R5",
+    "centre": 2555,
+    "clock": 2250.0,
+    "tick": 2557,
+    "peak": 8.07,
+    "gpu_max": 7.066,
+    "max_draws": 529
+  },
+  {
+    "run": "build-1-0",
+    "version": "R5",
+    "centre": 2569,
+    "clock": 2250.0,
+    "tick": 2570,
+    "peak": 10.157,
+    "gpu_max": 8.125,
+    "max_draws": 1064
+  },
+  {
+    "run": "build-1-0",
+    "version": "R5",
+    "centre": 2600,
+    "clock": 2250.0,
+    "tick": 2600,
+    "peak": 9.675,
+    "gpu_max": 8.513,
+    "max_draws": 1171
+  },
+  {
+    "run": "ref-2-0",
+    "version": "R4",
+    "centre": 2522,
+    "clock": 2250.0,
+    "tick": 2522,
+    "peak": 9.414,
+    "gpu_max": 9.163,
+    "max_draws": 1182
+  },
+  {
+    "run": "ref-2-0",
+    "version": "R4",
+    "centre": 2543,
+    "clock": 2250.0,
+    "tick": 2543,
+    "peak": 8.132,
+    "gpu_max": 6.946,
+    "max_draws": 536
+  },
+  {
+    "run": "ref-2-0",
+    "version": "R4",
+    "centre": 2555,
+    "clock": 2250.0,
+    "tick": 2556,
+    "peak": 9.986,
+    "gpu_max": 6.914,
+    "max_draws": 529
+  },
+  {
+    "run": "ref-2-0",
+    "version": "R4",
+    "centre": 2569,
+    "clock": 2250.0,
+    "tick": 2569,
+    "peak": 9.558,
+    "gpu_max": 8.017,
+    "max_draws": 1067
+  },
+  {
+    "run": "ref-2-0",
+    "version": "R4",
+    "centre": 2600,
+    "clock": 2250.0,
+    "tick": 2600,
+    "peak": 9.732,
+    "gpu_max": 8.729,
+    "max_draws": 1163
+  },
+  {
+    "run": "build-2-0",
+    "version": "R5",
+    "centre": 2522,
+    "clock": 2245.0,
+    "tick": 2522,
+    "peak": 9.244,
+    "gpu_max": 9.264,
+    "max_draws": 1179
+  },
+  {
+    "run": "build-2-0",
+    "version": "R5",
+    "centre": 2543,
+    "clock": 2245.0,
+    "tick": 2545,
+    "peak": 8.22,
+    "gpu_max": 7.143,
+    "max_draws": 536
+  },
+  {
+    "run": "build-2-0",
+    "version": "R5",
+    "centre": 2555,
+    "clock": 2245.0,
+    "tick": 2554,
+    "peak": 10.031,
+    "gpu_max": 6.917,
+    "max_draws": 529
+  },
+  {
+    "run": "build-2-0",
+    "version": "R5",
+    "centre": 2569,
+    "clock": 2245.0,
+    "tick": 2568,
+    "peak": 10.018,
+    "gpu_max": 7.718,
+    "max_draws": 1059
+  },
+  {
+    "run": "build-2-0",
+    "version": "R5",
+    "centre": 2600,
+    "clock": 2245.0,
+    "tick": 2600,
+    "peak": 9.79,
+    "gpu_max": 8.861,
+    "max_draws": 1166
+  }
+]

@@ -1,0 +1,50 @@
+--- a/scene/main/node.cpp
++++ b/scene/main/node.cpp
+@@ -65,6 +65,11 @@
+ 
+ thread_local Node *Node::current_process_thread_group = nullptr;
+ 
++// This game never transforms a child from a PAUSED handler. An ancestor
++// already reset its entire subtree during this pause walk. Suppress just
++// the duplicate automatic reset, not the pause or any explicit reset.
++static thread_local Node *sf_reset_subtree = nullptr;
++
+ void Node::_notification(int p_notification) {
+ 	switch (p_notification) {
+ 		case NOTIFICATION_ACCESSIBILITY_INVALIDATE: {
+@@ -240,7 +245,7 @@
+ 
+ 		case NOTIFICATION_SUSPENDED:
+ 		case NOTIFICATION_PAUSED: {
+-			if (is_physics_interpolated_and_enabled() && is_inside_tree()) {
++			if (sf_reset_subtree != this && is_physics_interpolated_and_enabled() && is_inside_tree()) {
+ 				reset_physics_interpolation();
+ 			}
+ 		} break;
+@@ -725,20 +730,26 @@
+ }
+ 
+ void Node::_propagate_pause_notification(bool p_enable) {
++	Node *previous = sf_reset_subtree;
++	bool covered = previous && previous == data.parent;
++	sf_reset_subtree = covered ? this : nullptr;
+ 	bool prev_can_process = _can_process(!p_enable);
+ 	bool next_can_process = _can_process(p_enable);
+ 
+ 	if (prev_can_process && !next_can_process) {
++		covered = covered || (is_physics_interpolated_and_enabled() && is_inside_tree());
+ 		notification(NOTIFICATION_PAUSED);
+ 	} else if (!prev_can_process && next_can_process) {
+ 		notification(NOTIFICATION_UNPAUSED);
+ 	}
+ 
++	sf_reset_subtree = covered ? this : nullptr;
+ 	data.blocked++;
+ 	for (KeyValue<StringName, Node *> &K : data.children) {
+ 		K.value->_propagate_pause_notification(p_enable);
+ 	}
+ 	data.blocked--;
++	sf_reset_subtree = previous;
+ }
+ 
+ void Node::_propagate_suspend_notification(bool p_enable) {

@@ -1,0 +1,318 @@
+--- a/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl
++++ b/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl
+@@ -12,8 +12,15 @@
+ #define SPEC_CONSTANT_LOOP_ANNOTATION [[dont_unroll]]
+ #else
+ // Don't make an explicit hint on specialized shaders.
+ #define SPEC_CONSTANT_LOOP_ANNOTATION
++#endif
++
++// Only specialize fixed-length loops in compiled materials.
++#ifdef UBERSHADER
++#define SF_SHADOW_TAP_LOOP [[dont_unroll]]
++#else
++#define SF_SHADOW_TAP_LOOP [[unroll]]
+ #endif
+ 
+ half D_GGX(half NoH, half roughness, hvec3 n, hvec3 h) {
+ 	half a = NoH * roughness;
+@@ -314,9 +321,9 @@
+ 	float depth = coord.z;
+ 
+ 	//if only one sample is taken, take it from the center
+ 	if (sc_directional_soft_shadow_samples() == 0) {
+-		return half(textureProj(sampler2DShadow(shadow, shadow_sampler), vec4(pos, depth, 1.0)));
++		return half(textureLod(sampler2DShadow(shadow, shadow_sampler), vec3(pos, depth), 0.0));
+ 	}
+ 
+ 	mat2 disk_rotation;
+ 	{
+@@ -327,11 +334,11 @@
+ 	}
+ 
+ 	float avg = 0.0;
+ 
+-	SPEC_CONSTANT_LOOP_ANNOTATION
++	SF_SHADOW_TAP_LOOP
+ 	for (uint i = 0; i < sc_directional_soft_shadow_samples(); i++) {
+-		avg += textureProj(sampler2DShadow(shadow, shadow_sampler), vec4(pos + shadow_pixel_size * (disk_rotation * scene_data_block.data.directional_soft_shadow_kernel[i].xy), depth, 1.0));
++		avg += textureLod(sampler2DShadow(shadow, shadow_sampler), vec3(pos + shadow_pixel_size * (disk_rotation * scene_data_block.data.directional_soft_shadow_kernel[i].xy), depth), 0.0);
+ 	}
+ 
+ 	return half(avg * (1.0 / float(sc_directional_soft_shadow_samples())));
+ }
+@@ -341,9 +348,9 @@
+ 	float depth = coord.z;
+ 
+ 	//if only one sample is taken, take it from the center
+ 	if (sc_soft_shadow_samples() == 0) {
+-		return half(textureProj(sampler2DShadow(shadow, shadow_sampler), vec4(pos, depth, 1.0)));
++		return half(textureLod(sampler2DShadow(shadow, shadow_sampler), vec3(pos, depth), 0.0));
+ 	}
+ 
+ 	mat2 disk_rotation;
+ 	{
+@@ -354,11 +361,11 @@
+ 	}
+ 
+ 	float avg = 0.0;
+ 
+-	SPEC_CONSTANT_LOOP_ANNOTATION
++	SF_SHADOW_TAP_LOOP
+ 	for (uint i = 0; i < sc_soft_shadow_samples(); i++) {
+-		avg += textureProj(sampler2DShadow(shadow, shadow_sampler), vec4(pos + shadow_pixel_size * (disk_rotation * scene_data_block.data.soft_shadow_kernel[i].xy), depth, 1.0));
++		avg += textureLod(sampler2DShadow(shadow, shadow_sampler), vec3(pos + shadow_pixel_size * (disk_rotation * scene_data_block.data.soft_shadow_kernel[i].xy), depth), 0.0);
+ 	}
+ 
+ 	return half(avg * (1.0 / float(sc_soft_shadow_samples())));
+ }
+@@ -367,9 +374,9 @@
+ 	//if only one sample is taken, take it from the center
+ 	if (sc_soft_shadow_samples() == 0) {
+ 		vec2 pos = coord * 0.5 + 0.5;
+ 		pos = uv_rect.xy + pos * uv_rect.zw;
+-		return half(textureProj(sampler2DShadow(shadow, shadow_sampler), vec4(pos, depth, 1.0)));
++		return half(textureLod(sampler2DShadow(shadow, shadow_sampler), vec3(pos, depth), 0.0));
+ 	}
+ 
+ 	mat2 disk_rotation;
+ 	{
+@@ -381,9 +388,9 @@
+ 
+ 	float avg = 0.0;
+ 	vec2 offset_scale = blur_scale * 2.0 * scene_data_block.data.shadow_atlas_pixel_size / uv_rect.zw;
+ 
+-	SPEC_CONSTANT_LOOP_ANNOTATION
++	SF_SHADOW_TAP_LOOP
+ 	for (uint i = 0; i < sc_soft_shadow_samples(); i++) {
+ 		vec2 offset = offset_scale * (disk_rotation * scene_data_block.data.soft_shadow_kernel[i].xy);
+ 		vec2 sample_coord = coord + offset;
+ 
+@@ -400,9 +407,9 @@
+ 
+ 		if (do_flip) {
+ 			sample_coord += flip_offset;
+ 		}
+-		avg += textureProj(sampler2DShadow(shadow, shadow_sampler), vec4(sample_coord, depth, 1.0));
++		avg += textureLod(sampler2DShadow(shadow, shadow_sampler), vec3(sample_coord, depth), 0.0);
+ 	}
+ 
+ 	return half(avg * (1.0 / float(sc_soft_shadow_samples())));
+ }
+@@ -419,9 +426,9 @@
+ 		float cr = cos(r);
+ 		disk_rotation = mat2(vec2(cr, -sr), vec2(sr, cr));
+ 	}
+ 
+-	SPEC_CONSTANT_LOOP_ANNOTATION
++	SF_SHADOW_TAP_LOOP
+ 	for (uint i = 0; i < sc_directional_penumbra_shadow_samples(); i++) {
+ 		vec2 suv = pssm_coord.xy + (disk_rotation * scene_data_block.data.directional_penumbra_shadow_kernel[i].xy) * tex_scale;
+ 		float d = textureLod(sampler2D(shadow, SAMPLER_LINEAR_CLAMP), suv, 0.0).r;
+ 		if (d > pssm_coord.z) {
+@@ -437,12 +444,12 @@
+ 		tex_scale *= penumbra;
+ 
+ 		float s = 0.0;
+ 
+-		SPEC_CONSTANT_LOOP_ANNOTATION
++		SF_SHADOW_TAP_LOOP
+ 		for (uint i = 0; i < sc_directional_penumbra_shadow_samples(); i++) {
+ 			vec2 suv = pssm_coord.xy + (disk_rotation * scene_data_block.data.directional_penumbra_shadow_kernel[i].xy) * tex_scale;
+-			s += textureProj(sampler2DShadow(shadow, shadow_sampler), vec4(suv, pssm_coord.z, 1.0));
++			s += textureLod(sampler2DShadow(shadow, shadow_sampler), vec3(suv, pssm_coord.z), 0.0);
+ 		}
+ 
+ 		return half(s / float(sc_directional_penumbra_shadow_samples()));
+ 
+@@ -489,8 +496,14 @@
+ 
+ 	// Omni light attenuation.
+ 	vec3 light_rel_vec = omni_lights.data[idx].position - vertex;
+ 	float light_length = length(light_rel_vec);
++#ifdef SF_LOCAL_LIGHT_ZERO_TEST
++	// Same zero as get_omni_attenuation, before evaluating pow or the soft cone.
++	if (light_length * omni_lights.data[idx].inv_radius >= 1.0) {
++		return;
++	}
++#endif
+ 	half omni_attenuation = get_omni_attenuation(light_length, omni_lights.data[idx].inv_radius, omni_lights.data[idx].attenuation);
+ 
+ 	// Compute size.
+ 	half size = half(0.0);
+@@ -502,9 +515,9 @@
+ 
+ #ifdef SF_LOCAL_LIGHT_ZERO_TEST
+ 	// Standard diffuse and GGX both multiply by max(size + dot(N,L), 0).
+ 	// Keep the full path for every model which can shade back-facing fragments.
+-	if (size + dot(normal, hvec3(light_rel_vec / light_length)) <= half(0.0)) {
++	if (omni_attenuation <= HALF_FLT_MIN || size + dot(normal, hvec3(light_rel_vec / light_length)) <= half(0.0)) {
+ 		return;
+ 	}
+ #endif
+ 
+@@ -553,9 +566,9 @@
+ 
+ 			tangent *= omni_lights.data[idx].soft_shadow_size * omni_lights.data[idx].soft_shadow_scale;
+ 			bitangent *= omni_lights.data[idx].soft_shadow_size * omni_lights.data[idx].soft_shadow_scale;
+ 
+-			SPEC_CONSTANT_LOOP_ANNOTATION
++			SF_SHADOW_TAP_LOOP
+ 			for (uint i = 0; i < sc_penumbra_shadow_samples(); i++) {
+ 				vec2 disk = disk_rotation * scene_data_block.data.penumbra_shadow_kernel[i].xy;
+ 
+ 				vec3 pos = local_vert + tangent * disk.x + bitangent * disk.y;
+@@ -563,23 +576,20 @@
+ 				pos = normalize(pos);
+ 
+ 				vec4 uv_rect = base_uv_rect;
+ 
+-				if (pos.z >= 0.0) {
+-					uv_rect.xy += flip_offset;
+-				}
++				uv_rect.xy += pos.z >= 0.0 ? flip_offset : vec2(0.0);
+ 
+ 				pos.z = 1.0 + abs(pos.z);
+ 				pos.xy /= pos.z;
+ 
+ 				pos.xy = pos.xy * 0.5 + 0.5;
+ 				pos.xy = uv_rect.xy + pos.xy * uv_rect.zw;
+ 
+ 				float d = textureLod(sampler2D(shadow_atlas, SAMPLER_LINEAR_CLAMP), pos.xy, 0.0).r;
+-				if (d > z_norm) {
+-					blocker_average += d;
+-					blocker_count += 1.0;
+-				}
++				bool blocked = d > z_norm;
++				blocker_average += blocked ? d : 0.0;
++				blocker_count += float(blocked);
+ 			}
+ 
+ 			if (blocker_count > 0.0) {
+ 				//blockers found, do soft shadow
+@@ -591,9 +601,9 @@
+ 				z_norm += omni_lights.data[idx].inv_radius * omni_lights.data[idx].shadow_bias;
+ 
+ 				shadow = half(0.0);
+ 
+-				SPEC_CONSTANT_LOOP_ANNOTATION
++				SF_SHADOW_TAP_LOOP
+ 				for (uint i = 0; i < sc_penumbra_shadow_samples(); i++) {
+ 					vec2 disk = disk_rotation * scene_data_block.data.penumbra_shadow_kernel[i].xy;
+ 					vec3 pos = local_vert + tangent * disk.x + bitangent * disk.y;
+ 
+@@ -601,18 +611,16 @@
+ 					pos = normalize(pos + normal_bias);
+ 
+ 					vec4 uv_rect = base_uv_rect;
+ 
+-					if (pos.z >= 0.0) {
+-						uv_rect.xy += flip_offset;
+-					}
++					uv_rect.xy += pos.z >= 0.0 ? flip_offset : vec2(0.0);
+ 
+ 					pos.z = 1.0 + abs(pos.z);
+ 					pos.xy /= pos.z;
+ 
+ 					pos.xy = pos.xy * 0.5 + 0.5;
+ 					pos.xy = uv_rect.xy + pos.xy * uv_rect.zw;
+-					shadow += half(textureProj(sampler2DShadow(shadow_atlas, shadow_sampler), vec4(pos.xy, z_norm, 1.0)));
++					shadow += half(textureLod(sampler2DShadow(shadow_atlas, shadow_sampler), vec3(pos.xy, z_norm), 0.0));
+ 				}
+ 
+ 				shadow /= half(sc_penumbra_shadow_samples());
+ 				shadow = mix(half(1.0), shadow, half(omni_lights.data[idx].shadow_opacity));
+@@ -636,8 +644,14 @@
+ 			depth *= omni_lights.data[idx].inv_radius;
+ 			depth = 1.0 - depth;
+ 			shadow = mix(half(1.0), sample_omni_pcf_shadow(shadow_atlas, omni_lights.data[idx].soft_shadow_scale / shadow_sample.z, pos, uv_rect, flip_offset, depth, taa_frame_count), half(omni_lights.data[idx].shadow_opacity));
+ 		}
++	}
++#endif
++
++#ifdef SF_LOCAL_LIGHT_ZERO_TEST
++	if (omni_attenuation * shadow <= HALF_FLT_MIN) {
++		return;
+ 	}
+ #endif
+ 
+ 	vec3 color = omni_lights.data[idx].color;
+@@ -799,8 +813,14 @@
+ 
+ 	// Spot light attenuation.
+ 	vec3 light_rel_vec = spot_lights.data[idx].position - vertex;
+ 	float light_length = length(light_rel_vec);
++#ifdef SF_LOCAL_LIGHT_ZERO_TEST
++	// Same zero as get_omni_attenuation, before evaluating pow or the soft cone.
++	if (light_length * spot_lights.data[idx].inv_radius >= 1.0) {
++		return;
++	}
++#endif
+ 	hvec3 light_rel_vec_norm = hvec3(light_rel_vec / light_length);
+ 	half spot_attenuation = get_omni_attenuation(light_length, spot_lights.data[idx].inv_radius, spot_lights.data[idx].attenuation);
+ 	vec3 spot_dir = spot_lights.data[idx].direction;
+ 	float cone_angle = spot_lights.data[idx].cone_angle;
+@@ -820,9 +840,9 @@
+ 
+ #ifdef SF_LOCAL_LIGHT_ZERO_TEST
+ 	// Standard diffuse and GGX both multiply by max(size + dot(N,L), 0).
+ 	// Keep the full path for every model which can shade back-facing fragments.
+-	if (size + dot(normal, light_rel_vec_norm) <= half(0.0)) {
++	if (spot_attenuation <= HALF_FLT_MIN || size + dot(normal, light_rel_vec_norm) <= half(0.0)) {
+ 		return;
+ 	}
+ #endif
+ 
+@@ -860,17 +880,16 @@
+ 
+ 			float uv_size = spot_lights.data[idx].soft_shadow_size * z_norm * spot_lights.data[idx].soft_shadow_scale;
+ 			vec2 clamp_max = spot_lights.data[idx].atlas_rect.xy + spot_lights.data[idx].atlas_rect.zw;
+ 
+-			SPEC_CONSTANT_LOOP_ANNOTATION
++			SF_SHADOW_TAP_LOOP
+ 			for (uint i = 0; i < sc_penumbra_shadow_samples(); i++) {
+ 				vec2 suv = shadow_uv + (disk_rotation * scene_data_block.data.penumbra_shadow_kernel[i].xy) * uv_size;
+ 				suv = clamp(suv, spot_lights.data[idx].atlas_rect.xy, clamp_max);
+ 				float d = textureLod(sampler2D(shadow_atlas, SAMPLER_LINEAR_CLAMP), suv, 0.0).r;
+-				if (d > splane.z) {
+-					blocker_average += d;
+-					blocker_count += 1.0;
+-				}
++				bool blocked = d > splane.z;
++				blocker_average += blocked ? d : 0.0;
++				blocker_count += float(blocked);
+ 			}
+ 
+ 			if (blocker_count > 0.0) {
+ 				//blockers found, do soft shadow
+@@ -879,13 +898,13 @@
+ 				uv_size *= penumbra;
+ 
+ 				shadow = half(0.0);
+ 
+-				SPEC_CONSTANT_LOOP_ANNOTATION
++				SF_SHADOW_TAP_LOOP
+ 				for (uint i = 0; i < sc_penumbra_shadow_samples(); i++) {
+ 					vec2 suv = shadow_uv + (disk_rotation * scene_data_block.data.penumbra_shadow_kernel[i].xy) * uv_size;
+ 					suv = clamp(suv, spot_lights.data[idx].atlas_rect.xy, clamp_max);
+-					shadow += half(textureProj(sampler2DShadow(shadow_atlas, shadow_sampler), vec4(suv, splane.z, 1.0)));
++					shadow += half(textureLod(sampler2DShadow(shadow_atlas, shadow_sampler), vec3(suv, splane.z), 0.0));
+ 				}
+ 
+ 				shadow /= half(sc_penumbra_shadow_samples());
+ 				shadow = mix(half(1.0), shadow, half(spot_lights.data[idx].shadow_opacity));
+@@ -900,8 +919,14 @@
+ 			shadow = mix(half(1.0), sample_pcf_shadow(shadow_atlas, spot_lights.data[idx].soft_shadow_scale * scene_data_block.data.shadow_atlas_pixel_size, shadow_uv, taa_frame_count), half(spot_lights.data[idx].shadow_opacity));
+ 		}
+ 	}
+ #endif // SHADOWS_DISABLED
++
++#ifdef SF_LOCAL_LIGHT_ZERO_TEST
++	if (spot_attenuation * shadow <= HALF_FLT_MIN) {
++		return;
++	}
++#endif
+ 
+ 	vec3 color = spot_lights.data[idx].color;
+ 
+ #ifdef LIGHT_TRANSMITTANCE_USED

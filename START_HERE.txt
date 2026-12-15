@@ -1,0 +1,63 @@
+Odložené spisy / Shelved Files     0.18-dev Ledger 05     Windows x64 / High R2
+Renderer revision 1d48af31cbbdb30eeaec4ee09307cc940580f94d
+Game pack 6e6fc47c6c7bbe1ce2165d2b21e224f9658f796f
+High R2 keeps the original game data and save format. This build changes
+how the Windows renderer schedules indirect light and samples soft shadows.
+
+Extract the entire ZIP into one folder. Run Odlozene-spisy.exe.
+
+YOUR FIRST SHIFT
+In the records office, Space brings the boards into view. Choose an address,
+Beginner and Depart. J in the office offers an optional practice exercise.
+B opens the evidence wall and erasable whiteboard. Draw or type a note,
+then click on the board to place it. Notes are saved per case.
+Read the opening file. Look for yellow tape in the room named in the file.
+Numbers on yellow tents are exhibit numbers. Match them to Evidence. You can
+reopen the case on J. Start with one record. You can come back for the rest.
+
+Settings offers three text sizes. Close reading enlarges the display.
+
+FIELD CONTROLS
+WASD move   Shift sprint   Mouse look   E interact   Esc pause
+Wheel cycle tools   Tab field kit   F light on/off   J field computer
+1 flashlight    2 blood swab    3 fingerprint brush    4 camera (left click)
+5 tweezers (cord)    6 fibre lift tape
+M opens the map and field guide. Press M again to return to the scene.
+Existing custom controls take priority. Check your bindings in Settings.
+
+Look for a small paper tab. A gold ring and an action show what you can reach.
+If Move closer appears, step towards the object. When records overlap, use Q to change focus. Aim again after opening a
+door. Press E at the mark. On Beginner the right tool can be prepared
+automatically. If it is only ready, use E once more. A filed record can be
+opened again. Turn photographs over and check dates and clocks.
+
+FROM A FIND TO A CASE
+J > Evidence. Open a card or use To analyse and Next check. For blood or
+fingerprints, prepare the trace in Laboratory and compare a reference of the
+same type. Backspace returns to the journal. X closes the recorder.
+For a characteristic, compare it with the Field Guide reference. Select
+Test this trait in People. Add or remove filters to test an idea. A mismatch
+can disprove your theory. A dated record can establish an alibi. Check
+whether each characteristic was present when the incident happened.
+Field tools also contains the floor plan, Statements, Connections and Timeline.
+
+CLOSING A FILE
+Cite a record for the specific answer it supports. In Final Report answer the open
+questions and review each answer's sources. Include the records that connect
+traces to the incident and rule out alternatives. Submit at the exit and confirm. Save and return lets you continue later instead of submitting.
+Review the explanation and XP, return to the office and open the archive.
+Your next assignment starts at the boards. Keep the case code for a replay.
+
+FIELD NOTES
+If a door is locked, check the facilities register on the map. A key tag
+on a desk opens a passage, not a document. Inspect nearby papers separately.
+In J, Evidence > Next check revisits a trace when more reference cards
+arrive. A partial match is a lead. Check dates, compare both sides of
+receipts and rule out alternatives. The exit is marked red on the map.
+Backspace returns from the Laboratory or Final Report to the journal.
+
+PLAYTEST BUILD
+This is a development build. Keep the previous folder. Start in a separate
+Windows account to play without an earlier profile. For display recovery
+start Odlozene-spisy.exe -- --safe-video from this folder. Close the game
+and start normally to restore your saved settings. See THIRD_PARTY.txt.

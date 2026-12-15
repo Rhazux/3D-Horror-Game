@@ -1,0 +1,134 @@
+{
+  "hospital": {
+    "R3": [
+      {
+        "frame": 8177,
+        "tick": 2500,
+        "visible": 323,
+        "shadow": 1758,
+        "canvas": 607,
+        "vis_calls": 294,
+        "shadow_calls": 1599,
+        "canvas_calls": 62,
+        "vis_tris": 365566,
+        "sh_tris": 1943810,
+        "canvas_tris": 5963,
+        "wall_ms": 8.805,
+        "yaw": 0.02667,
+        "pitch": -0.0,
+        "objects": 2703,
+        "draws": 1970,
+        "triangles": 2456887,
+        "pipeline_total": 659
+      }
+    ],
+    "R4": [
+      {
+        "frame": 8294,
+        "tick": 2500,
+        "visible": 323,
+        "shadow": 901,
+        "canvas": 607,
+        "vis_calls": 294,
+        "shadow_calls": 783,
+        "canvas_calls": 62,
+        "vis_tris": 365566,
+        "sh_tris": 954766,
+        "canvas_tris": 5963,
+        "wall_ms": 8.632,
+        "yaw": 0.02667,
+        "pitch": -0.0,
+        "objects": 1846,
+        "draws": 1154,
+        "triangles": 1467843,
+        "pipeline_total": 658
+      }
+    ]
+  },
+  "chapel": {
+    "R3": [
+      {
+        "frame": 3588,
+        "tick": 775,
+        "visible": 107,
+        "shadow": 205,
+        "canvas": 583,
+        "vis_calls": 107,
+        "shadow_calls": 205,
+        "canvas_calls": 58,
+        "vis_tris": 119186,
+        "sh_tris": 263580,
+        "canvas_tris": 5915,
+        "wall_ms": 10.307,
+        "yaw": 0.29381,
+        "pitch": -0.3729,
+        "objects": 910,
+        "draws": 385,
+        "triangles": 530229,
+        "pipeline_total": 499
+      },
+      {
+        "frame": 3589,
+        "tick": 775,
+        "visible": 54,
+        "shadow": 1193,
+        "canvas": 762,
+        "vis_calls": 54,
+        "shadow_calls": 1091,
+        "canvas_calls": 69,
+        "vis_tris": 29124,
+        "sh_tris": 1275648,
+        "canvas_tris": 6641,
+        "wall_ms": 4.229,
+        "yaw": 0.29381,
+        "pitch": -0.3729,
+        "objects": 2024,
+        "draws": 1229,
+        "triangles": 1452961,
+        "pipeline_total": 499
+      }
+    ],
+    "R4": [
+      {
+        "frame": 3637,
+        "tick": 775,
+        "visible": 106,
+        "shadow": 176,
+        "canvas": 581,
+        "vis_calls": 106,
+        "shadow_calls": 176,
+        "canvas_calls": 58,
+        "vis_tris": 119102,
+        "sh_tris": 228822,
+        "canvas_tris": 5911,
+        "wall_ms": 7.226,
+        "yaw": 0.29381,
+        "pitch": -0.3729,
+        "objects": 878,
+        "draws": 355,
+        "triangles": 495383,
+        "pipeline_total": 498
+      },
+      {
+        "frame": 3638,
+        "tick": 775,
+        "visible": 54,
+        "shadow": 822,
+        "canvas": 760,
+        "vis_calls": 54,
+        "shadow_calls": 761,
+        "canvas_calls": 69,
+        "vis_tris": 29124,
+        "sh_tris": 961834,
+        "canvas_tris": 6637,
+        "wall_ms": 5.247,
+        "yaw": 0.29381,
+        "pitch": -0.3729,
+        "objects": 1651,
+        "draws": 899,
+        "triangles": 1139143,
+        "pipeline_total": 498
+      }
+    ]
+  }
+}

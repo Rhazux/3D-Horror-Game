@@ -1,0 +1,822 @@
+{
+  "hospital": [
+    {
+      "tick": 128,
+      "transform": "[X: (0.998012, 0.0, -0.063019), Y: (0.0, 1.0, 0.0), Z: (0.063019, 0.0, 0.998012), O: (7.688273, 1.639191, 9.871373)] Reception",
+      "room": "Reception",
+      "ssim": 0.999337,
+      "mae": 0.36022,
+      "R3": {
+        "luma": 59.1663,
+        "jpg": "48e66a4595b43ff41760ad7169ad470241c23d03fcfde89f03b64fad83be08cd",
+        "png": "542457b8a3ba03e21720d7f7405cfec57dc9d539d064cb3771c52c3d33d52ca1"
+      },
+      "R4": {
+        "luma": 58.8106,
+        "jpg": "a5605e9cea4e9d7bd1ad791bb9e21289d1ade2821dba642ebf9f8bd18d9e644f",
+        "png": "62dd2825a1d375a98e3c15a2d1ddc20dda39c9c17aeb7b1017d51a23c928e984"
+      }
+    },
+    {
+      "tick": 684,
+      "transform": "[X: (-0.000488, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.000488), O: (13.62426, 1.616823, 9.676115)] Reception",
+      "room": "Reception",
+      "ssim": 0.9958882,
+      "mae": 0.83,
+      "R3": {
+        "luma": 24.758,
+        "jpg": "6a3d21eff7be2afb57607519c02d8b8035e92bc286099474e184ba53140065c6",
+        "png": "f2ba3ea12f9b9595c5cf7b48ad1bbd8e9ea21ccfa3dd2b4cb7b9f72693ceb570"
+      },
+      "R4": {
+        "luma": 25.5618,
+        "jpg": "88a334b5ee5e7cf8b7619beafcfbe57514152ed02487243e98a680be74250d05",
+        "png": "5420f50bfbf354c61059968c287cdcbed88d2b1086fbc0630de03fe2757167f7"
+      }
+    },
+    {
+      "tick": 1085,
+      "transform": "[X: (0.452659, 0.0, 0.891684), Y: (0.535602, 0.799502, -0.271896), Z: (-0.712903, 0.600664, 0.361902), O: (16.57938, 1.620934, 8.843989)] ",
+      "room": "",
+      "ssim": 0.9980354,
+      "mae": 0.56957,
+      "R3": {
+        "luma": 24.8887,
+        "jpg": "ba69295eb7f5959661f7bebf0827f75d31408ad825b2f352123675178e728abf",
+        "png": "dec3118b2719986cc79fbff1a6097a268b8e125a8248cafceac9b1704c8ba8e7"
+      },
+      "R4": {
+        "luma": 24.2953,
+        "jpg": "8a32b477f59ac768e06060ff23e1c53934ccb77c6c2504fe33cef346104e3e47",
+        "png": "6c87bdae8ff3db5a0b2416e07e59b2562ea27aa5d6b9b2088651cbc4cb803fd4"
+      }
+    },
+    {
+      "tick": 2120,
+      "transform": "[X: (-0.000009, 0.0, -1.0), Y: (0.0, 1.0, 0.0), Z: (1.0, 0.0, -0.000009), O: (12.75885, 1.620562, 8.801996)] Reception",
+      "room": "Reception",
+      "ssim": 0.9989022,
+      "mae": 0.26879,
+      "R3": {
+        "luma": 25.5309,
+        "jpg": "b546322b5ce65bba0aec238900b64632aa0de44db268b78dea21bd303bcb337a",
+        "png": "e438d1fa0bc8bd8196467d3557b7e7d9a57c3f9a117dc25f8339a341e8ce9eee"
+      },
+      "R4": {
+        "luma": 25.5566,
+        "jpg": "05b5abab32a7a5eab63d41a740b1a1ac50e7e4426c4f5d09651c98ceea6ecc78",
+        "png": "b50443566bb2df01fb0d4a289d8ab80633176cd3a7d2b8c73f2db77c1e6cafdb"
+      }
+    },
+    {
+      "tick": 2388,
+      "transform": "[X: (0.70724, 0.0, -0.706973), Y: (0.0, 1.0, 0.0), Z: (0.706973, 0.0, 0.70724), O: (7.608997, 1.647765, 4.912823)] Reception",
+      "room": "Reception",
+      "ssim": 0.9991282,
+      "mae": 0.63029,
+      "R3": {
+        "luma": 74.0909,
+        "jpg": "ffd89199ca5fd7796a927f442cb4b3161f0fcb0464efaf3b1748e2fe9d9867b4",
+        "png": "3b3a7e1720c8872279629ed0a14e2f5525a58f412230ae07dc7082ec36e22974"
+      },
+      "R4": {
+        "luma": 73.8932,
+        "jpg": "96c4f1975214e965714f29dd0f5da6b280c29a3b9827041fad91d5acc977b933",
+        "png": "d88721fa17888bb8127abe4c449f1b0f30e4d19c3b9d352671547ad4cf33e5ac"
+      }
+    },
+    {
+      "tick": 2413,
+      "transform": "[X: (-0.698499, 0.0, 0.715611), Y: (0.0, 1.0, 0.0), Z: (-0.715611, 0.0, -0.698499), O: (6.633152, 1.625836, 3.759236)] Corridor A",
+      "room": "Corridor A",
+      "ssim": 0.9987135,
+      "mae": 0.88562,
+      "R3": {
+        "luma": 56.8364,
+        "jpg": "367f63a31f71374d91ad36f5fe93711786c580728af7c2b889a59a696607a3e6",
+        "png": "59918447db91e4133530caa04da01086624a6d9abd2a9c1793478357299cab91"
+      },
+      "R4": {
+        "luma": 56.1461,
+        "jpg": "be8b477bb568d77792b250d5d901de19309b9abca33bbf65360f0bc62d279693",
+        "png": "0e93059f5f6725b1039391bcbbbbbef501c05c77e0c7fad1a1be629a606e594c"
+      }
+    },
+    {
+      "tick": 2453,
+      "transform": "[X: (0.230011, 0.0, -0.973188), Y: (0.0, 1.0, 0.0), Z: (0.973188, 0.0, 0.230011), O: (6.76833, 1.619562, 3.315587)] Corridor A",
+      "room": "Corridor A",
+      "ssim": 0.9984776,
+      "mae": 1.12301,
+      "R3": {
+        "luma": 63.4436,
+        "jpg": "3ad99cc1232ba88762da2c254eb7bbcffdeda7ed007529a677dc7143fe7b5560",
+        "png": "4144cd5e454cc9a0916328fb1a7546314a587c97b447dddd118e49c3f5b4ad64"
+      },
+      "R4": {
+        "luma": 64.1635,
+        "jpg": "f762a7e0665dcabcd3cb77b1cce10bb4578acfca0445e2cba64cdf12f3036a80",
+        "png": "7b72e259c119b94885fc257467d34cb8c57b785dbf46e095e66cfaf7f566c55a"
+      }
+    },
+    {
+      "tick": 2499,
+      "transform": "[X: (0.999424, 0.0, -0.033949), Y: (0.0, 1.0, 0.0), Z: (0.033949, 0.0, 0.999424), O: (6.60724, 1.617723, 3.16445)] Corridor A",
+      "room": "Corridor A",
+      "ssim": 0.9971,
+      "mae": 2.83736,
+      "R3": {
+        "luma": 75.3432,
+        "jpg": "04daaaa45217cf90f20cd7bd1f1450383b74096e9f8fb0b14417118e749c820e",
+        "png": "a2b889df4cf66ea6837d48b06b4f258bc72b171570ecfe0b1de2067dcee19010"
+      },
+      "R4": {
+        "luma": 78.1315,
+        "jpg": "63fed871df1f1bb9d2a5371fbd4f060699f279c92d708f60fd9e31758a480ac0",
+        "png": "2a1414e3d31086f1afcb6a828797bd6f42c22504513262f4b8a4acd6cdfd75a4"
+      }
+    },
+    {
+      "tick": 2521,
+      "transform": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (6.579686, 1.593911, 2.409283)] Corridor A",
+      "room": "Corridor A",
+      "ssim": 0.9973305,
+      "mae": 2.62038,
+      "R3": {
+        "luma": 74.6806,
+        "jpg": "3004f0a5812d40e0375d8cedb989bd3a9be7b176007cdc3dd4074033f0a7dd29",
+        "png": "74c26cc3461465e2220abd6ee738b571cf26b84cb7d41c8ce7ff136ed2a88d03"
+      },
+      "R4": {
+        "luma": 77.2763,
+        "jpg": "0d1c2dfa49b15a00c1fa4fab65344704672a76e5fe45727f317c7c68096c314c",
+        "png": "015b07cea8bb11d48990896aaa32083c4642e278e0e4c4da686d95ee3c493a0d"
+      }
+    },
+    {
+      "tick": 2550,
+      "transform": "[X: (-0.999521, 0.0, -0.030948), Y: (0.0, 1.0, 0.0), Z: (0.030948, 0.0, -0.999521), O: (6.838078, 1.61583, 1.045313)] Corridor A",
+      "room": "Corridor A",
+      "ssim": 0.9971595,
+      "mae": 2.97599,
+      "R3": {
+        "luma": 64.7661,
+        "jpg": "851190939ea48782fb72377528d126d0b2c124201db5ef505a1a80c859029c90",
+        "png": "29ecbaeecc39cf838e8184c6563daccb756052f36af70512d1935bc5b2c463c1"
+      },
+      "R4": {
+        "luma": 67.7502,
+        "jpg": "736fdaaf58ff1138ff201c4df0719b0e6697eb22e9abb68ba83b3005378f067c",
+        "png": "424e27fd6b8c10536d74e717a7c501b890e2cbb442e9330e1e5924ee4b411737"
+      }
+    },
+    {
+      "tick": 2584,
+      "transform": "[X: (0.999976, 0.0, 0.006981), Y: (0.0, 1.0, 0.0), Z: (-0.006981, 0.0, 0.999976), O: (7.005867, 1.630744, 0.422288)] Corridor A",
+      "room": "Corridor A",
+      "ssim": 0.9984067,
+      "mae": 0.88404,
+      "R3": {
+        "luma": 52.9628,
+        "jpg": "526bf7c5c381c3cb54c65f745834286d9259f749a62baa9192b768a04d2e6c15",
+        "png": "798c0220fa6a2db60da73f74b3567192eeb9a8d7c953eec641af2d81ddfe8a80"
+      },
+      "R4": {
+        "luma": 53.5201,
+        "jpg": "837bc04e6c87a8f07cb24d731ec3db3de0cc33f5398173ca348837aa98e4c0af",
+        "png": "e4a50d01710d4aeb55d398c08d3cd6bffee8a8d608cb19dfc25e020f4ceeb20e"
+      }
+    },
+    {
+      "tick": 2600,
+      "transform": "[X: (1.0, 0.0, 0.000002), Y: (0.0, 1.0, 0.0), Z: (-0.000002, 0.0, 1.0), O: (7.062073, 1.592696, -0.672901)] Corridor A",
+      "room": "Corridor A",
+      "ssim": 0.9985379,
+      "mae": 0.6394,
+      "R3": {
+        "luma": 45.6213,
+        "jpg": "52e7800d7c4943ca0c295e06771181a69980e9ed5043fcc5b0e469c53b1286ca",
+        "png": "8e10d652007ccb290b1a1c2e231df56cc3c4b7dd36d110b7bf18bf532b4b94d0"
+      },
+      "R4": {
+        "luma": 45.9179,
+        "jpg": "4b22e29b8460187ac2e348f9de0bbd569240ae37dcd303b9135247297174e7f8",
+        "png": "551cb43a4e851bc4c853b3fc21790c85411185d804e526f9010b8f203101dc85"
+      }
+    },
+    {
+      "tick": 2643,
+      "transform": "[X: (-0.495292, 0.0, 0.868727), Y: (0.636854, 0.680132, 0.363093), Z: (-0.590849, 0.733089, -0.336864), O: (7.04, 1.62074, -1.801929)] Corridor A",
+      "room": "Corridor A",
+      "ssim": 0.9952298,
+      "mae": 1.24753,
+      "R3": {
+        "luma": 48.1262,
+        "jpg": "7d70d847bc218db7f0cdfc503ec8abf11b613869921e8f411abbdadd31119c1f",
+        "png": "62514dcd5d8ef80284048a2a40720b5ac544c67c366aa8a47d45662433349093"
+      },
+      "R4": {
+        "luma": 49.2963,
+        "jpg": "933b15a75ad3e499bbd7d9b22922257976bc2d0ce080045da17e271c6a0ac76d",
+        "png": "1ae009bde73de1cfa1dc6f50fe76597f63e30fc495ae311da25a3bbea2a916e7"
+      }
+    },
+    {
+      "tick": 2688,
+      "transform": "[X: (-0.495292, 0.0, 0.868727), Y: (0.636854, 0.680132, 0.363093), Z: (-0.590849, 0.733089, -0.336864), O: (7.04, 1.62074, -1.801929)] Corridor A",
+      "room": "Corridor A",
+      "ssim": 0.9965266,
+      "mae": 1.13984,
+      "R3": {
+        "luma": 51.2467,
+        "jpg": "88bf2741ac2c6b2c7308c40fd4877a171c3bdb78dd8fbfaf34542f73760a7b10",
+        "png": "3d7b039652350003dd7418ad71f83fb83d32703f9ca84b582ca912aed990e0bb"
+      },
+      "R4": {
+        "luma": 52.3059,
+        "jpg": "2344700383ab78512263cf17e196ba71a29aeddcea6803a4aa606df841b2bb03",
+        "png": "94ad6666a49d2df32204fe7f87d4afa372d89a57c11aa8e93da0cc9db84c03c8"
+      }
+    },
+    {
+      "tick": 2751,
+      "transform": "[X: (-0.780234, 0.0, 0.625487), Y: (0.0, 1.0, 0.0), Z: (-0.625487, 0.0, -0.780234), O: (7.032361, 1.595496, -1.36418)] Corridor A",
+      "room": "Corridor A",
+      "ssim": 0.9981498,
+      "mae": 1.15003,
+      "R3": {
+        "luma": 54.4454,
+        "jpg": "79e8b2a8cabae9eae6c63d0ed70cc3ef8704b7667be751c3bb3c756658339bd3",
+        "png": "de4a69bdb91562600603fb45fea63e89fc0845303cb9f827a750fab007b8d6f3"
+      },
+      "R4": {
+        "luma": 54.9374,
+        "jpg": "4a3f6f1f2ee7d78c4fe1b73de577b417f256b62fbcb5659b46f810174b2f8c18",
+        "png": "00ff47979b100638f0e5c9bceb02367bf478282e977a91703d5d93c2fe334f26"
+      }
+    },
+    {
+      "tick": 2776,
+      "transform": "[X: (0.998599, 0.0, -0.052922), Y: (0.0, 1.0, 0.0), Z: (0.052922, 0.0, 0.998599), O: (7.26894, 1.622488, -0.817451)] Corridor A",
+      "room": "Corridor A",
+      "ssim": 0.9985251,
+      "mae": 0.64793,
+      "R3": {
+        "luma": 43.8261,
+        "jpg": "4e5d4d4c3a8e39b4684b23bff61c4e68e753b13d5a842114cbf71b9ef79bb9ca",
+        "png": "11861eee357365d51aa0533f638ba95a55af7d5e0c9d8b0ab68b46db622ed555"
+      },
+      "R4": {
+        "luma": 44.3005,
+        "jpg": "bacd5600dccb1e3e1a4e88905ac162a0ff0929996f6ce3001fda324c23f39202",
+        "png": "d2250657f888cd5a4758d1912d321ab97576c50c2befa0ad7fef897d03e0a42c"
+      }
+    },
+    {
+      "tick": 2807,
+      "transform": "[X: (0.087882, 0.0, 0.996131), Y: (0.0, 1.0, 0.0), Z: (-0.996131, 0.0, 0.087882), O: (7.524486, 1.611556, -0.867343)] Nurses’ station",
+      "room": "Nurses’ station",
+      "ssim": 0.9987977,
+      "mae": 0.5782,
+      "R3": {
+        "luma": 49.4229,
+        "jpg": "f5034a0f018b06b889e95e9b79ee75efb42eb1cff0eab649d3ee7861d869c19d",
+        "png": "23633da0f4a7564198f89ab018aa24987bff80346302a52165fdfe4941dfc967"
+      },
+      "R4": {
+        "luma": 49.0725,
+        "jpg": "166d8e344cd026bf2565accbc8d2ba498acabbaa7fb96628338b6265c7ee054c",
+        "png": "00406393beb3564043e38e01c2256107227c52469f9d15af0af9cab0441060ee"
+      }
+    },
+    {
+      "tick": 2838,
+      "transform": "[X: (-0.990167, 0.0, 0.139894), Y: (0.0, 1.0, 0.0), Z: (-0.139894, 0.0, -0.990166), O: (8.304868, 1.610662, -0.485073)] Nurses’ station",
+      "room": "Nurses’ station",
+      "ssim": 0.9983883,
+      "mae": 0.68621,
+      "R3": {
+        "luma": 47.2894,
+        "jpg": "3be1ee7ffc3148e3b694d065beec2237db5497cdb5af55046b84384f010174e9",
+        "png": "1b87886b63305064278627a0531c3f6257c8ec422250ed094347bfeffedd2e3a"
+      },
+      "R4": {
+        "luma": 47.4368,
+        "jpg": "42f90a6f3988cd63541c7c144f954aeee6627af9be733677c7c1fb0b76fb3e12",
+        "png": "d5bf66982edbb15b353df999f488d2251e5a3286304a7113628343d826546f8f"
+      }
+    },
+    {
+      "tick": 2876,
+      "transform": "[X: (0.98706, 0.0, -0.160352), Y: (0.0, 1.0, 0.0), Z: (0.160352, 0.0, 0.98706), O: (8.822304, 1.6212, 0.413477)] Nurses’ station",
+      "room": "Nurses’ station",
+      "ssim": 0.998182,
+      "mae": 1.11209,
+      "R3": {
+        "luma": 72.1354,
+        "jpg": "7f01ac3b7cdf06e41b0ff80d74df8e7ae89ec9f2916aaced2779924a80a42132",
+        "png": "c3edf7b8152554caae9611ce53e764a2534df2f94a3fe0f722e7bf0e522477c0"
+      },
+      "R4": {
+        "luma": 72.0286,
+        "jpg": "b9f73ddc1e71387cadab704c3e73b6ba29f327b51bd7b3f0aa7e09853044f173",
+        "png": "9a87d979f9acf8b58b79ffd88dd77342f8939e1cc157a5f0667df1b67debe714"
+      }
+    },
+    {
+      "tick": 2912,
+      "transform": "[X: (-0.753515, 0.0, 0.65743), Y: (0.0, 1.0, 0.0), Z: (-0.65743, 0.0, -0.753515), O: (8.794322, 1.604218, 0.641271)] Nurses’ station",
+      "room": "Nurses’ station",
+      "ssim": 0.9931157,
+      "mae": 0.94824,
+      "R3": {
+        "luma": 40.1698,
+        "jpg": "8c886092b7b2c328e80a1b7acc364b3845f7f019a07c62a8d81f6744b624c3ed",
+        "png": "09b0a4fb8f877c78a00bc92ded7e834e2a0835d2fa79135d5960523fe6f995dc"
+      },
+      "R4": {
+        "luma": 39.2357,
+        "jpg": "c848ef0c51cd5bc85c6f8f33cdde216fe00ed59eaa5e29de00d1096c4905a5e9",
+        "png": "fde500d007c5d1dfc38aa953810ebbd53b3e3250a087297589eee496dae1e614"
+      }
+    },
+    {
+      "tick": 2935,
+      "transform": "[X: (-0.699965, 0.0, 0.714177), Y: (0.0, 1.0, 0.0), Z: (-0.714177, 0.0, -0.699965), O: (9.357736, 1.599314, 1.233442)] Nurses’ station",
+      "room": "Nurses’ station",
+      "ssim": 0.992025,
+      "mae": 0.67205,
+      "R3": {
+        "luma": 41.1598,
+        "jpg": "0a889da4862c3f132db41965505c4622cac07c3b5601866dacc7ef01978fc6ce",
+        "png": "77ef0ca67c51a9a83d43951842669a0660c689444cfcf3d74d721979497bc17c"
+      },
+      "R4": {
+        "luma": 40.5748,
+        "jpg": "c491afd852d48f6b5044afaae12b611301d9af8eec30643e2a4a64b90096efee",
+        "png": "e551b5698fdb000d81ab9f5970becef72eb262da9441f850ce9defbd67c2de19"
+      }
+    },
+    {
+      "tick": 2973,
+      "transform": "[X: (-0.827674, 0.0, 0.56121), Y: (0.0, 1.0, 0.0), Z: (-0.56121, 0.0, -0.827674), O: (9.532071, 1.625531, 1.519836)] Nurses’ station",
+      "room": "Nurses’ station",
+      "ssim": 0.988451,
+      "mae": 0.95035,
+      "R3": {
+        "luma": 33.9072,
+        "jpg": "83e49d4f103e46c468413f996c9f745399b425c797884032301b968520f92cb8",
+        "png": "4e3a22e5a9b71b2ad35dd64b4368762fb10a331c2dbd135f61202c9ae9ea41c9"
+      },
+      "R4": {
+        "luma": 33.193,
+        "jpg": "5a8e69b393ea6ae1ba6861528679ce0d13a79f3e1a3d223098fb50aa2047d187",
+        "png": "081c9ea4d41e8a5a6c7116a0cbea8a09abc04011fad7c338af07b1b62ab5ce47"
+      }
+    },
+    {
+      "tick": 3012,
+      "transform": "[X: (0.140591, 0.0, -0.990068), Y: (-0.435367, 0.898128, -0.061823), Z: (0.889207, 0.439735, 0.126269), O: (9.64535, 1.620923, 2.090839)] Nurses’ station",
+      "room": "Nurses’ station",
+      "ssim": 0.9983736,
+      "mae": 0.29586,
+      "R3": {
+        "luma": 34.9736,
+        "jpg": "6e0f04e55063282ce9849d8a870b0e5462fa02fabb7592228e66015fdd1d63b3",
+        "png": "1e6e0bd69a7e86e6cf1583b67e6aca2bb02a268de495a8acd4cb6736867e3248"
+      },
+      "R4": {
+        "luma": 34.8072,
+        "jpg": "1c596db68909d074f69b1a9d3d1a62adb6a0bbc0f3b263ec2df6a20b1959c588",
+        "png": "ab3517c7ff8b7db1ccd32ffab08051347b35f180dd50189436f23fe80583c157"
+      }
+    },
+    {
+      "tick": 3030,
+      "transform": "[X: (0.140591, 0.0, -0.990068), Y: (-0.435367, 0.898128, -0.061823), Z: (0.889207, 0.439735, 0.126269), O: (9.64535, 1.620923, 2.090839)] Nurses’ station",
+      "room": "Nurses’ station",
+      "ssim": 0.998405,
+      "mae": 0.23398,
+      "R3": {
+        "luma": 34.3938,
+        "jpg": "be42f2e1d9b55da56ce77a3bbc16345d0109aa084566f96f4792327ca730523d",
+        "png": "17f385941438752e354cdbbdeaec6a1e960b3852783159737db1850b63a3f8fc"
+      },
+      "R4": {
+        "luma": 34.2371,
+        "jpg": "c02b9cb5784ea899baffafc904ccfd5a8edcdfc47799660ac599b22fa9d9b67a",
+        "png": "d7c1bc65df8a91de083c07eefc5613c76b01dcda509804bd8008395de43b4e5e"
+      }
+    }
+  ],
+  "chapel": [
+    {
+      "tick": 172,
+      "transform": "[X: (0.356753, 0.0, -0.934199), Y: (0.0, 1.0, 0.0), Z: (0.934199, 0.0, 0.356753), O: (12.92832, 1.604221, 55.27598)] Narthex",
+      "room": "Narthex",
+      "ssim": 0.9999372,
+      "mae": 0.01423,
+      "R3": {
+        "luma": 29.7011,
+        "jpg": "81b251feaa690f12f029fcbfc2944b54ded34c12fd62d31fa5e9616bb3f594d2",
+        "png": "eeb84b18158f11ac5c9614184d962eebf58c21f818f1d79b2cb1b998a3392bbf"
+      },
+      "R4": {
+        "luma": 29.6998,
+        "jpg": "bf56927fc7b31656a1033af09db68b48ae0b121a9c463c1218315388824a8310",
+        "png": "b3e50b2c730b66150819668663fa9d0d279c80d728315b95e66c395c8f241c92"
+      }
+    },
+    {
+      "tick": 378,
+      "transform": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (12.56295, 1.622151, 48.52486)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9999419,
+      "mae": 0.01288,
+      "R3": {
+        "luma": 16.2699,
+        "jpg": "48ce446887b3bf8b8c5e6df15e965b82ed3eb47fa352828bb0f247c5d0880c67",
+        "png": "f20c27e72b31eaf706c1cbc5b5a721e3450740d4eaad23b85eda62fbcdc2778c"
+      },
+      "R4": {
+        "luma": 16.2744,
+        "jpg": "ed18c79d9921ec0d498edb42de51c87db271b58bbb075c424c9d87592531f96a",
+        "png": "199e1cb6353d86f706e157d4e848d238e10b82d89a16ec76f06f95645f11b6bc"
+      }
+    },
+    {
+      "tick": 506,
+      "transform": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (12.34425, 1.62904, 43.56027)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9995123,
+      "mae": 0.05597,
+      "R3": {
+        "luma": 18.536,
+        "jpg": "aab3461528a67ce4e1635ee03531512d4ca7431fe3e4686fc73dfa8f9a9052a7",
+        "png": "819a4cff4439401dc4175b1a293bd42433f1ffbd1d2db4b4ca73e5945d061262"
+      },
+      "R4": {
+        "luma": 18.4828,
+        "jpg": "3d73d53310363b9228bc8a64b99a9e1bc1e8a97d0b6a449a6e0f76a167d08ed1",
+        "png": "66fb0e2ed89b56aa5b0f33e7f7c7f719d51b3d3e0c6afcbb6dc429bac0658c28"
+      }
+    },
+    {
+      "tick": 600,
+      "transform": "[X: (0.999993, 0.0, 0.003818), Y: (0.0, 1.0, 0.0), Z: (-0.003818, 0.0, 0.999993), O: (11.85601, 1.623081, 40.03498)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9987664,
+      "mae": 0.12629,
+      "R3": {
+        "luma": 22.7972,
+        "jpg": "69a49caa1c4797c4e71fe6e449d92691cfb1c9c7eef9b6d02ebd520854a6a133",
+        "png": "df6124084c7dfd096cc58c3255bd4ffee984068948f6f8f66b6bd6a2b05850cc"
+      },
+      "R4": {
+        "luma": 22.707,
+        "jpg": "ffb9aeb3b3301e30c9d65d4244770e4c7f1653547d13a1d389e7c46aa8e59b57",
+        "png": "57c95dd022ad9d2c7fef48a975f3f4fb9b39f9ebbe2ee284bac0b5abbda9996f"
+      }
+    },
+    {
+      "tick": 659,
+      "transform": "[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (11.85799, 1.618666, 37.57666)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.998661,
+      "mae": 0.10509,
+      "R3": {
+        "luma": 26.0775,
+        "jpg": "dbb8edc3da7a9f75e2d69fba2f775a751aa4de7eb8a42ff64dd976b2e76622a8",
+        "png": "9d7de33d6b159ab09cb68853425fc0cd39b6821a87648388cfc386a8348c91de"
+      },
+      "R4": {
+        "luma": 25.9932,
+        "jpg": "dd334f14332919f7f0f6913c4f044184b82b6a906a94f41836265a7444f9c33b",
+        "png": "fd5f3184296e5fb7ab4c805265d9175e5b8fb945c0f7bba6dc68734b73ccc507"
+      }
+    },
+    {
+      "tick": 708,
+      "transform": "[X: (-0.134558, 0.0, -0.990906), Y: (0.0, 1.0, 0.0), Z: (0.990906, 0.0, -0.134558), O: (11.34933, 1.618387, 37.36263)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9997884,
+      "mae": 0.04134,
+      "R3": {
+        "luma": 25.0995,
+        "jpg": "c09698bf814fd61144abdc9d9ed9489e1b6279d564f215f7dd7ae6199f5c36de",
+        "png": "fa3def9cee61f2f8f191f1cc9ed5af4596ee2c1c3c44130c401a5b6343e3c0d2"
+      },
+      "R4": {
+        "luma": 25.1047,
+        "jpg": "0078cc983a171bc748bd590163e958cfff315a882b858ab2c7820da54fc5bd3a",
+        "png": "1866364fd31dad90060593e9a27349e120235f4965a66bc1b415998b83358ddb"
+      }
+    },
+    {
+      "tick": 739,
+      "transform": "[X: (-0.837679, 0.0, 0.546162), Y: (0.0, 1.0, 0.0), Z: (-0.546162, 0.0, -0.837679), O: (10.51409, 1.625503, 37.09554)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.999888,
+      "mae": 0.01942,
+      "R3": {
+        "luma": 11.7349,
+        "jpg": "d0800edd58594838f9f61f14f55af8b6fb5e91ec21d0feb66203396abe3fc775",
+        "png": "599451d700484ed846a232be675b652e82c10e3373cba203a80c0b92f3912bd3"
+      },
+      "R4": {
+        "luma": 11.7482,
+        "jpg": "d8c1e136d0ef49b7ebb082eb2d6e22c946808e1e8363af31e4d1a43fd4052de8",
+        "png": "9ede5d8172c7163d0d3879f8444c78ba062f774bc6d1bff232f8adadbf302580"
+      }
+    },
+    {
+      "tick": 759,
+      "transform": "[X: (0.657095, 0.0, -0.753808), Y: (0.0, 1.0, 0.0), Z: (0.753808, 0.0, 0.657095), O: (10.46547, 1.618353, 37.08766)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9998029,
+      "mae": 0.03858,
+      "R3": {
+        "luma": 24.206,
+        "jpg": "6fa34c4045a10fbcbbce0793bf7b33e175e27b3640a28bb7477ae9ae87ca443f",
+        "png": "755b6539058ccfe9893877c3fa8c73c1fdeba8f0e84425099201b5686e365d08"
+      },
+      "R4": {
+        "luma": 24.2051,
+        "jpg": "46523d89a1b79280de89f337af1de76827eff72cb498cf08e73061fc50d793de",
+        "png": "40e46581932c7d6802402fde3037753ec31bcf479656ba0a14fb7cfea2581598"
+      }
+    },
+    {
+      "tick": 768,
+      "transform": "[X: (-0.271008, 0.0, -0.962577), Y: (0.0, 1.0, 0.0), Z: (0.962577, 0.0, -0.271008), O: (10.25806, 1.600095, 36.92598)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9997703,
+      "mae": 0.04781,
+      "R3": {
+        "luma": 27.4342,
+        "jpg": "0ce8d166a8ef1c1f58f53bff5b8c83c95457d6f0a85e46805a3b4a6d70566c3c",
+        "png": "9c54befd74c88a85b1029e8e69c84653b3915f5cca8a2d715be0511e5be25878"
+      },
+      "R4": {
+        "luma": 27.4195,
+        "jpg": "ef977133d265ec75a145e7926d8f587dfd3e99b544b05993d75593992d75ad4f",
+        "png": "778b155a3be0b44e374db9cb735a5f32fe9b9a98971dc2a2db30a78ac792d3fc"
+      }
+    },
+    {
+      "tick": 771,
+      "transform": "[X: (-0.592411, 0.0, -0.805636), Y: (0.0, 1.0, 0.0), Z: (0.805636, 0.0, -0.592411), O: (10.14611, 1.600896, 36.91189)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9999053,
+      "mae": 0.02114,
+      "R3": {
+        "luma": 23.4764,
+        "jpg": "23142b44e6d39601ed7b190096666eb89588e3cb5e7a45e0d709c37b15132b1e",
+        "png": "2b0b26958fd8c213c43fc7e236bd2542d3cc7e3e20a671a4b1967046d70b9322"
+      },
+      "R4": {
+        "luma": 23.4785,
+        "jpg": "5ec0ef692792a00983cdf41d39d35fd96f2c9695c74aff99db6e4bc27dc5e9c6",
+        "png": "4e5c0ab0e0d4c44aec31aeae6604ebedd9dbbf748c857311bbb4694211005e6e"
+      }
+    },
+    {
+      "tick": 773,
+      "transform": "[X: (-0.592411, 0.0, -0.805636), Y: (0.0, 1.0, 0.0), Z: (0.805636, 0.0, -0.592411), O: (10.08107, 1.604291, 36.90983)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9998949,
+      "mae": 0.01992,
+      "R3": {
+        "luma": 21.8703,
+        "jpg": "0d0268e566d935c1a8024ae261fdc31b281004227bbc36b6e4da6a23a410a6b5",
+        "png": "47919396283c2b63f6efa6f9a35f4c1b6fe99919cbcdbf0ec9b163b959769ae4"
+      },
+      "R4": {
+        "luma": 21.8767,
+        "jpg": "9f3a8b6b85bfeeacb4521731a07bff454ffd74d19ff7db817688cc0d52cf15ad",
+        "png": "c40786977e5624f6bf87ea8154806e88e4b9b8f1e86dbb5e77eae37147774bfc"
+      }
+    },
+    {
+      "tick": 774,
+      "transform": "[X: (-0.592411, 0.0, -0.805636), Y: (0.0, 1.0, 0.0), Z: (0.805636, 0.0, -0.592411), O: (10.05327, 1.609138, 36.91011)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9998947,
+      "mae": 0.01979,
+      "R3": {
+        "luma": 21.8852,
+        "jpg": "6a50e5a567cd78879333ac0801b73b61b45d9c41735b534b55c1a559a31898ba",
+        "png": "60754a3d696a404ff80b20d08ca052afcef86904a7fe7f04f358b5fa3c41f0b5"
+      },
+      "R4": {
+        "luma": 21.8914,
+        "jpg": "bee4e47766e2b0fb1dd6f506801ba04b8aef9387f8781ac277575c67fa316760",
+        "png": "f3233d294c0bd944e975e5eadb3be5c274fc7d0765d3d9fab633df334aa25ff0"
+      }
+    },
+    {
+      "tick": 775,
+      "transform": "[X: (0.957146, 0.0, -0.289606), Y: (-0.105508, 0.931275, -0.348705), Z: (0.269702, 0.364317, 0.891366), O: (10.03506, 1.612015, 36.91751)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9995394,
+      "mae": 0.07898,
+      "R3": {
+        "luma": 22.0223,
+        "jpg": "147bcf7193fb573cc75c093d31923fee44e16f460b93c8534a3c9b9e960476e7",
+        "png": "7278cd99ae837e5af3177f91e6d4f9bfc1b35e2c498c0dd129488ae7d319cdca"
+      },
+      "R4": {
+        "luma": 21.981,
+        "jpg": "4457f68f2d6551e0645cc3354fee938ea49891deb186cff4801301f49b57c9af",
+        "png": "8df1a6cbe967893a5f2fc402eb9ac93afb732a294a89f779bda8f4cbe01a832e"
+      }
+    },
+    {
+      "tick": 776,
+      "transform": "[X: (0.957146, 0.0, -0.289606), Y: (-0.105508, 0.931275, -0.348705), Z: (0.269702, 0.364317, 0.891366), O: (10.02124, 1.613972, 36.92661)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.999548,
+      "mae": 0.07658,
+      "R3": {
+        "luma": 22.0231,
+        "jpg": "a32db2141ce5e680cd394b9655e4ddeb002b559fd47b88653afe841047722106",
+        "png": "b12b29bc2d0b1870255af0f258c69c0454ccd1194650fd5e284334ef9930079c"
+      },
+      "R4": {
+        "luma": 21.9754,
+        "jpg": "bbe1a9fe065190a6975c6bf3e7778731079710faee74bf5cd8340aba2030fd76",
+        "png": "82fcb55ac2ab0ea749f5b86e5f85f149f02c54679571aef66c7d414bb59f0714"
+      }
+    },
+    {
+      "tick": 777,
+      "transform": "[X: (0.957146, 0.0, -0.289606), Y: (-0.105508, 0.931275, -0.348705), Z: (0.269702, 0.364317, 0.891366), O: (10.00975, 1.615828, 36.93329)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9994764,
+      "mae": 0.07543,
+      "R3": {
+        "luma": 22.0419,
+        "jpg": "fd99166e2b35b3dc2deb7365e29598904c8d7cccf9a030a3a377b323a92d9466",
+        "png": "ff54324ee99f9b3d723b39c1daf50de8d5f7f623411874fe69bb17d24c939776"
+      },
+      "R4": {
+        "luma": 22.0158,
+        "jpg": "ad2fc89a50aefd23565119286cc44ce899ded9af56cb6383e2dc89cfb515663b",
+        "png": "66b43bdda91b52628d605eb20880f051ebe1cedcab235a40d64fe85063dea868"
+      }
+    },
+    {
+      "tick": 779,
+      "transform": "[X: (0.957146, 0.0, -0.289606), Y: (-0.105508, 0.931275, -0.348705), Z: (0.269702, 0.364317, 0.891366), O: (9.99419, 1.619381, 36.93944)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9994435,
+      "mae": 0.08201,
+      "R3": {
+        "luma": 21.9044,
+        "jpg": "73ea9e232c908fc48662e88063200af659fe202baf127df51805267665a89930",
+        "png": "76954fc7b11abae6cbaadb9f8e86c7aaec46cd7c42a6e2c80e15a9d2637aaf3e"
+      },
+      "R4": {
+        "luma": 21.8789,
+        "jpg": "4d39b29f449844176f298ddfef42368c0447473a93b5ea6d0c2e0021048584ee",
+        "png": "0159391b835f4169d7893bd9b7a8e5643d293472a333ab282acc5cb1fc3d4668"
+      }
+    },
+    {
+      "tick": 781,
+      "transform": "[X: (0.957146, 0.0, -0.289606), Y: (-0.105508, 0.931275, -0.348705), Z: (0.269702, 0.364317, 0.891366), O: (9.990725, 1.620937, 36.94087)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9994289,
+      "mae": 0.09051,
+      "R3": {
+        "luma": 19.9171,
+        "jpg": "43f97781591e31ac29ae6a2425e46abf2adde6409a14682caf785b7091b005be",
+        "png": "e11163cc0ec30a58cd5bc6a16d489fe5ac4389547c9d5f19de7ca3db23251a9c"
+      },
+      "R4": {
+        "luma": 19.8954,
+        "jpg": "c9ad156836970bca23ac0b59f921eca08ffb982378e622f98076f72713299504",
+        "png": "21f12b34c289a41383f6faab1ab776d8124779ad1cbea479cbd0a0004c94974f"
+      }
+    },
+    {
+      "tick": 783,
+      "transform": "[X: (0.957146, 0.0, -0.289606), Y: (-0.105508, 0.931275, -0.348705), Z: (0.269702, 0.364317, 0.891366), O: (9.990725, 1.620937, 36.94087)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9993739,
+      "mae": 0.09659,
+      "R3": {
+        "luma": 16.0057,
+        "jpg": "ff7253b70fd44ea288205636d506a1b7326372fbac68bb9beb3e783f93a74c24",
+        "png": "4c5311e8134c42577b2f2edb91f8a922d789b2cf91ed60b129ab0958fda0f08d"
+      },
+      "R4": {
+        "luma": 15.988,
+        "jpg": "673142eb1f09334079cd1b0f8426dee454b27e26a4a1e248b4efd0c3944b98d0",
+        "png": "680460c2616255ead71201e30eba3c0c548edb2391d91c975f0ab027028b72e4"
+      }
+    },
+    {
+      "tick": 790,
+      "transform": "[X: (0.957146, 0.0, -0.289606), Y: (-0.105508, 0.931275, -0.348705), Z: (0.269702, 0.364317, 0.891366), O: (9.990725, 1.620937, 36.94087)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9995877,
+      "mae": 0.0643,
+      "R3": {
+        "luma": 19.3638,
+        "jpg": "2f275bebd0d0fa64587f5ad63abbe0fa20dbbac1e30811f38e9d14a067546aca",
+        "png": "34ede305eb37ebf8810974d09117c127455379844323972a546e5da6ddfcc922"
+      },
+      "R4": {
+        "luma": 19.3753,
+        "jpg": "db71c627e526f7d2dd7ebf28448df087e696dc774103608db0174a7a284676c0",
+        "png": "5258b7d4da100320e642f5a2f7907186602aaea25ad3a93b5a9cd5a54525152c"
+      }
+    },
+    {
+      "tick": 800,
+      "transform": "[X: (0.957146, 0.0, -0.289606), Y: (-0.105508, 0.931275, -0.348705), Z: (0.269702, 0.364317, 0.891366), O: (9.990725, 1.620937, 36.94087)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9996977,
+      "mae": 0.04294,
+      "R3": {
+        "luma": 19.9302,
+        "jpg": "ad5354d0d03a5df97a355d079019c3d9a66e6dbcd7564ff6ef5eccdd952143a6",
+        "png": "2fb73e7a7897a52898cbce2d00ddd7fc8e74449bcb701589389d9eb48d56661c"
+      },
+      "R4": {
+        "luma": 19.9497,
+        "jpg": "34df4218b2204b42f7be90911bda7d7c8831b83459024b7c190777be7ebbbfb0",
+        "png": "2103620786c17fe9dacc2c7097037d92b5ed8480051a97f81ee8148ebb8b7e97"
+      }
+    },
+    {
+      "tick": 819,
+      "transform": "[X: (0.957146, 0.0, -0.289606), Y: (-0.105508, 0.931275, -0.348705), Z: (0.269702, 0.364317, 0.891366), O: (9.990725, 1.620937, 36.94087)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9998913,
+      "mae": 0.01456,
+      "R3": {
+        "luma": 20.0361,
+        "jpg": "317ee8590d4af7428278863070743de2baf4e5c4bdef6919c07ed46f1d28b870",
+        "png": "b0bb6dbaf2aacec7829dba0aeaae298dd28f893c06ecd748152c32fef9f513cf"
+      },
+      "R4": {
+        "luma": 20.0438,
+        "jpg": "a7cb29de63427ee2d5f2c2355611db970e2c934617b9fbe36e8ea338b2906719",
+        "png": "ac51b867b2b1535e8992fd015c01db786fad8fb99ef1475b30577c1451347fe7"
+      }
+    },
+    {
+      "tick": 863,
+      "transform": "[X: (0.957146, 0.0, -0.289606), Y: (-0.105508, 0.931275, -0.348705), Z: (0.269702, 0.364317, 0.891366), O: (9.990725, 1.620937, 36.94087)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.999999,
+      "mae": 0.00018,
+      "R3": {
+        "luma": 127.1329,
+        "jpg": "735230d5dce18194e1dcb9c49e0bcd2988e9610fa4af55142074176d207986ea",
+        "png": "1629fdc1fc81789257487de5c69bd632ee7768257df755087d171b0461e93411"
+      },
+      "R4": {
+        "luma": 127.1328,
+        "jpg": "1c9f774c0b35226257cb0a67b7e514a4e73028f12ca052704b7decb9139288b9",
+        "png": "287a4f526f5d49c2ffbe03bd5d57f44b89033a20b5f3373a5332aab1f008eae0"
+      }
+    },
+    {
+      "tick": 960,
+      "transform": "[X: (0.957146, 0.0, -0.289606), Y: (-0.105508, 0.931275, -0.348705), Z: (0.269702, 0.364317, 0.891366), O: (9.990725, 1.620937, 36.94087)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9999989,
+      "mae": 0.00019,
+      "R3": {
+        "luma": 127.1326,
+        "jpg": "4ecfff59e85ede65643ba37a37af60be73d7b7ddd7b86ad0146dc6e8c6f0ba6f",
+        "png": "7f76f8a35231b4d2a11195810837aac82821f3edb2a261866781e0bcb20f660c"
+      },
+      "R4": {
+        "luma": 127.1325,
+        "jpg": "b95812ce41ab059b3fc0b2af445167573f4540aafb69a0873a2137cbb7652126",
+        "png": "f0aa87a4633061be46409841894bfc771ea4614696e0c7a5b59b9972ff703b20"
+      }
+    },
+    {
+      "tick": 1260,
+      "transform": "[X: (-0.180197, 0.0, -0.98363), Y: (0.0, 1.0, 0.0), Z: (0.98363, 0.0, -0.180197), O: (14.6456, 1.625969, 34.46587)] Public sanctuary",
+      "room": "Public sanctuary",
+      "ssim": 0.9999138,
+      "mae": 0.01967,
+      "R3": {
+        "luma": 14.6096,
+        "jpg": "16a185744711cbe0408fd2d2ee2894b62714c44cb587be68f038a95665cebf50",
+        "png": "d3fc47e775d85083281ff1f99f1ea639bcb24ef630eb980a3c13594ca47f3edd"
+      },
+      "R4": {
+        "luma": 14.6173,
+        "jpg": "a91414178e6c95714f0e775d40b55cbbeaba41554f5de990f7d39620d43d1d70",
+        "png": "b697678e5db8725c107f63ebf45321436caffd04369f486e67d3219cd0bcd7c4"
+      }
+    }
+  ]
+}

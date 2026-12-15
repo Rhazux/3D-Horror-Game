@@ -42,16 +42,17 @@ scons platform=windows target=template_release arch=x86_64 optimize=speed use_mi
 
 Template SHA-256 `05a4bae8b5aeeaff018c7f256390c81b9e550b0c772d57b0dc986b3a1262aa9e`. No GPU tracing or alternate shadow kernels in the distributed binary. F5 runs the editor's renderer and the project's GDScript. Use the Windows executable for the measured renderer.
 
-## Ledger 05 · High R2
+## Ledger 05 · High R2.1
 
-Use the five Ledger 05 patches above on the same Godot 4.7.2 source. Add the following two patches before running the same SCons command.
+Use the five Ledger 05 patches above on the same Godot 4.7.2 source. Add the following three patches before running the same SCons command.
 
 ```powershell
 git apply "$patch/sdfgi-predict-strip.patch"
 git apply "$patch/soft-shadow-taps.patch"
+git apply "$patch/pipeline-threshold.patch"
 ```
 
-The Windows executable has SHA-256 `7536e65d78c387c91098f9d3c3b55a5ac525e5e1796d171431a6d53d9bbe73e0`. Reuse the **unchanged** Ledger 05 pack `feb95ff8462926a42b8b098ffe5752c2f177fae4e4e82425400c3029d969bb2e`. The official editor still renders with its own code.
+The Windows executable has SHA-256 `530e18a29a423254fb75cc5b57eed967bf03a97d1287487dfad64f112d24c97d`. Reuse the **unchanged** Ledger 05 pack `feb95ff8462926a42b8b098ffe5752c2f177fae4e4e82425400c3029d969bb2e`. The official editor still renders with its own code.
 
 * Forward+ evaluates the radial cutoff early on the guarded standard lighting path. The power and soft cone are unnecessary after the attenuation curve has reached zero. At the second gate the same attenuation threshold as light_compute applies. Custom lighting, rim, transmittance and the other exceptional material paths keep the full evaluation.
 * The PCF/PCSS loops request unrolling only in specialized shaders. They retain the same tap locations, sample count, rotated kernel, blur and depth comparisons. A shadow projection with w = 1 into the single-level depth atlas becomes a comparison sampler read at LOD 0. No shadow or reflection resolution changes.
@@ -59,3 +60,4 @@ The Windows executable has SHA-256 `7536e65d78c387c91098f9d3c3b55a5ac525e5e1796d
 * The real update checks cascade, origin, scroll vector, age, surface identity, mesh, shader, count, transform and bounds. An inactive one-shot emitter must also retain its simulation frame. Active emitters and unsupported vertex transforms fall back to the original path. Crossing two axes, crossing multiple cells, another real update or a mismatch invalidates the prediction.
 * These are **game-specific assumptions**. The project keeps static mesh vertices, MultiMesh instance buffers, visibility cutouts and opaque coverage fixed after assembly. A future feature editing those in place must invalidate the cache or opt those surfaces out. Keep the two-frame preparation independent of the live history and retest rapid turns, moving props and teleports.
 * Compare Windows routes with `tools/latency/frame_stability/routes_154.gd` and fixed-step views with `tools/latency/field_01805/matched_route.gd`. Reproduce the per-run statistics with `python tools/latency/field_01806/report.py docs/atlas-0.18/high-r2/data`.
+* In R2.1 the default Vulkan pipeline cache save interval is 64 MiB of new data. With the default of 3 MiB, a cold chapel run crossed another write threshold during the first interaction. A worker serializes the cache under the RenderingDevice lock. The 64 MiB threshold covers all four measured single-case routes. The engine saves outstanding pipeline data on normal exit. A long session can still reach the threshold. On an unexpected exit, unsaved pipeline cache entries may have to be compiled again. This setting does not affect case saves.

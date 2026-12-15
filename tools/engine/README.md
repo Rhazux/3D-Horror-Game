@@ -41,3 +41,21 @@ scons platform=windows target=template_release arch=x86_64 optimize=speed use_mi
 * The game uses a six-layer temporary snapshot of the active Vulkan target. Each frame transfers one strip. The main thread does not encode the JPEG or write the live case for ordinary field pickups. Explicit saves, submission and exit wait for the pending writer.
 
 Template SHA-256 `05a4bae8b5aeeaff018c7f256390c81b9e550b0c772d57b0dc986b3a1262aa9e`. No GPU tracing or alternate shadow kernels in the distributed binary. F5 runs the editor's renderer and the project's GDScript. Use the Windows executable for the measured renderer.
+
+## Ledger 05 · High R2
+
+Use the five Ledger 05 patches above on the same Godot 4.7.2 source. Add the following two patches before running the same SCons command.
+
+```powershell
+git apply "$patch/sdfgi-predict-strip.patch"
+git apply "$patch/soft-shadow-taps.patch"
+```
+
+The Windows executable has SHA-256 `7536e65d78c387c91098f9d3c3b55a5ac525e5e1796d171431a6d53d9bbe73e0`. Reuse the **unchanged** Ledger 05 pack `feb95ff8462926a42b8b098ffe5752c2f177fae4e4e82425400c3029d969bb2e`. The official editor still renders with its own code.
+
+* Forward+ evaluates the radial cutoff early on the guarded standard lighting path. The power and soft cone are unnecessary after the attenuation curve has reached zero. At the second gate the same attenuation threshold as light_compute applies. Custom lighting, rim, transmittance and the other exceptional material paths keep the full evaluation.
+* The PCF/PCSS loops request unrolling only in specialized shaders. They retain the same tap locations, sample count, rotated kernel, blur and depth comparisons. A shadow projection with w = 1 into the single-level depth atlas becomes a comparison sampler read at LOD 0. No shadow or reflection resolution changes.
+* SDFGI can use two otherwise idle frames before a single-axis grid shift. The first computes distances, the second computes occlusion. All scratch data belongs to that view. No probe, history, cascade position or live light texture moves until the real shift. The actual frame re-voxelizes the slab to capture current albedo, emission and exposure. A short lead can reuse just the distance field.
+* The real update checks cascade, origin, scroll vector, age, surface identity, mesh, shader, count, transform and bounds. An inactive one-shot emitter must also retain its simulation frame. Active emitters and unsupported vertex transforms fall back to the original path. Crossing two axes, crossing multiple cells, another real update or a mismatch invalidates the prediction.
+* These are **game-specific assumptions**. The project keeps static mesh vertices, MultiMesh instance buffers, visibility cutouts and opaque coverage fixed after assembly. A future feature editing those in place must invalidate the cache or opt those surfaces out. Keep the two-frame preparation independent of the live history and retest rapid turns, moving props and teleports.
+* Compare Windows routes with `tools/latency/frame_stability/routes_154.gd` and fixed-step views with `tools/latency/field_01805/matched_route.gd`. Reproduce the per-run statistics with `python tools/latency/field_01806/report.py docs/atlas-0.18/high-r2/data`.

@@ -1,0 +1,573 @@
+--- a/servers/rendering/renderer_rd/environment/gi.cpp
++++ b/servers/rendering/renderer_rd/environment/gi.cpp
+@@ -1244,6 +1244,64 @@
+ 			}
+ 		}
+ 	}
++	// Always compute actual coverage first. Only request a speculative
++	// strip if *all* cascades are idle. Never move a probe or any camera.
++	preparing_slab = false;
++	Vector3 camera = p_world_position;
++	camera.y *= y_mult;
++	const Vector3 motion = have_camera ? camera - last_camera : Vector3();
++	have_camera = true;
++	last_camera = camera;
++	if (++prepared_age > 12) {
++		prepared_cascade = -1;
++		prepared_stage = 0;
++		prepared_age = 0;
++	}
++	for (const Cascade &c : cascades) {
++		if (c.dirty_regions != Vector3i()) {
++			return; // render_region validates the prepared strip against the actual cull.
++		}
++	}
++	// A second quiet frame completes the occlusion portion. With just
++	// one frame of lead time we only reuse the jump flood.
++	if (prepared_stage == 1 && prepared_cascade >= 0) {
++		preparing_slab = true;
++		cascades[prepared_cascade].dirty_regions = prepared_scroll;
++		return;
++	}
++	if (motion.length_squared() < 0.000001f || motion.length_squared() > 0.09f) {
++		return;
++	}
++	for (int lead = 1; lead <= 3; lead++) {
++		for (uint32_t i = 0; i < cascades.size(); i++) {
++			Cascade &c = cascades[i];
++			const Vector3i future = Vector3i((camera + motion * float(lead)) / c.cell_size);
++			Vector3i shift;
++			for (int axis = 0; axis < 3; axis++) {
++				const int delta = future[axis] - c.position[axis];
++				if (Math::abs(delta) > drag_margin) {
++					shift[axis] = delta < 0 ? 2 * drag_margin : -2 * drag_margin;
++				}
++			}
++			if (shift == Vector3i()) {
++				continue;
++			}
++			if (shift.length_squared() != 4 * drag_margin * drag_margin) {
++				return; // Diagonals and discontinuities use the original path.
++			}
++			if (int(i) == prepared_cascade && shift == prepared_scroll && prepared_stage != 0 && c.position == prepared_origin) {
++				return;
++			}
++			prepared_age = 0;
++			prepared_cascade = int(i);
++			prepared_scroll = shift;
++			prepared_origin = c.position;
++			prepared_stage = 0;
++			preparing_slab = true;
++			c.dirty_regions = shift;
++			return;
++		}
++	}
+ }
+ 
+ void GI::SDFGI::update_light() {
+@@ -1497,7 +1555,8 @@
+ 						r_local_offset = from;
+ 						r_local_size = to - from;
+ 
+-						r_bounds.position = Vector3(from + Vector3i(1, 1, 1) * -int32_t(cascade_size >> 1) + c.position) * c.cell_size * Vector3(1, 1.0 / y_mult, 1);
++						const Vector3i origin = preparing_slab ? c.position - c.dirty_regions : c.position;
++						r_bounds.position = Vector3(from + Vector3i(1, 1, 1) * -int32_t(cascade_size >> 1) + origin) * c.cell_size * Vector3(1, 1.0 / y_mult, 1);
+ 						r_bounds.size = Vector3(r_local_size) * c.cell_size * Vector3(1, 1.0 / y_mult, 1);
+ 
+ 						return i;
+@@ -2070,7 +2129,17 @@
+ 	int cascade = get_pending_region_data(p_region, from, size, bounds);
+ 	ERR_FAIL_COND(cascade < 0);
+ 
+-	if (cascade_prev != cascade) {
++	// One scratch set per view. Another real update invalidates it,
++	// including multi-axis scrolls, teleports and changes of instance set.
++	const bool preparing_occlusion = preparing_slab && prepared_stage == 1;
++	const bool matching = !preparing_slab && cascade_prev != cascade && cascade_next != cascade &&
++			cascade == prepared_cascade && prepared_stage > 0 &&
++			cascades[cascade].dirty_regions == prepared_scroll &&
++			cascades[cascade].position == prepared_origin - prepared_scroll;
++	collect_shapes = (preparing_slab && !preparing_occlusion) || matching;
++	rigid_slab = false;
++
++	if (!preparing_occlusion && cascade_prev != cascade) {
+ 		//initialize render
+ 		RD::get_singleton()->texture_clear(render_albedo, Color(0, 0, 0, 0), 0, 1, 0, 1);
+ 		RD::get_singleton()->texture_clear(render_emission, Color(0, 0, 0, 0), 0, 1, 0, 1);
+@@ -2079,7 +2148,32 @@
+ 	}
+ 
+ 	//print_line("rendering cascade " + itos(p_region) + " objects: " + itos(p_cull_count) + " bounds: " + bounds + " from: " + from + " size: " + size + " cell size: " + rtos(cascades[cascade].cell_size));
+-	RendererSceneRenderRD::get_singleton()->_render_sdfgi(p_render_buffers, from, size, bounds, p_instances, render_albedo, render_emission, render_emission_aniso, render_geom_facing, p_exposure_normalization);
++	// Re-voxelize at commit for current emission, albedo and exposure.
++	if (!preparing_occlusion) {
++		RendererSceneRenderRD::get_singleton()->_render_sdfgi(p_render_buffers, from, size, bounds, p_instances, render_albedo, render_emission, render_emission_aniso, render_geom_facing, p_exposure_normalization);
++	}
++
++	int reuse = 0;
++	collect_shapes = false;
++	if (preparing_slab) {
++		if (!preparing_occlusion && !rigid_slab) {
++			// A moving surface was found. Do not retry on every lead frame.
++			prepared_stage = -1;
++			return;
++		}
++	} else {
++		if (matching && rigid_slab && prepared_shapes.size() == current_shapes.size()) {
++			reuse = prepared_stage;
++			for (uint32_t j = 0; j < current_shapes.size(); j++) {
++				if (!(current_shapes[j] == prepared_shapes[j])) {
++					reuse = 0;
++					break;
++				}
++			}
++		}
++		prepared_cascade = -1;
++		prepared_stage = 0;
++	}
+ 
+ 	if (cascade_next != cascade) {
+ 		RD::get_singleton()->draw_command_begin_label("SDFGI Pre-Process Cascade");
+@@ -2107,13 +2201,15 @@
+ 			push_constant.scroll[2] = 0;
+ 		}
+ 
+-		cascades[cascade].all_dynamic_lights_dirty = true;
+-		cascades[cascade].baked_exposure_normalization = p_exposure_normalization;
++		if (!preparing_slab) {
++			cascades[cascade].all_dynamic_lights_dirty = true;
++			cascades[cascade].baked_exposure_normalization = p_exposure_normalization;
++		}
+ 
+ 		push_constant.grid_size = cascade_size;
+ 		push_constant.cascade = cascade;
+ 
+-		if (cascades[cascade].dirty_regions != SDFGI::Cascade::DIRTY_ALL) {
++		if (!preparing_occlusion && cascades[cascade].dirty_regions != SDFGI::Cascade::DIRTY_ALL) {
+ 			RD::get_singleton()->buffer_copy(cascades[cascade].solid_cell_dispatch_buffer_storage, cascades[cascade].solid_cell_dispatch_buffer_call, 0, 0, sizeof(uint32_t) * 4);
+ 
+ 			RD::ComputeListID compute_list = RD::get_singleton()->compute_list_begin();
+@@ -2126,22 +2222,24 @@
+ 			RD::get_singleton()->compute_list_dispatch_indirect(compute_list, cascades[cascade].solid_cell_dispatch_buffer_call, 0);
+ 			// no barrier do all together
+ 
+-			RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_SCROLL_OCCLUSION].get_rid());
+-			RD::get_singleton()->compute_list_bind_uniform_set(compute_list, cascades[cascade].scroll_occlusion_uniform_set, 0);
+-
+ 			Vector3i dirty = cascades[cascade].dirty_regions;
+-			Vector3i groups;
+-			groups.x = cascade_size - Math::abs(dirty.x);
+-			groups.y = cascade_size - Math::abs(dirty.y);
+-			groups.z = cascade_size - Math::abs(dirty.z);
+-
+-			RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
+-			RD::get_singleton()->compute_list_dispatch_threads(compute_list, groups.x, groups.y, groups.z);
++			if (reuse < 2) {
++				RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_SCROLL_OCCLUSION].get_rid());
++				RD::get_singleton()->compute_list_bind_uniform_set(compute_list, cascades[cascade].scroll_occlusion_uniform_set, 0);
++
++				Vector3i groups;
++				groups.x = cascade_size - Math::abs(dirty.x);
++				groups.y = cascade_size - Math::abs(dirty.y);
++				groups.z = cascade_size - Math::abs(dirty.z);
++
++				RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
++				RD::get_singleton()->compute_list_dispatch_threads(compute_list, groups.x, groups.y, groups.z);
++			}
+ 
+ 			//no barrier, continue together
+ 
+-			{
+-				//scroll probes and their history also
++			// The live history is only changed by the real update.
++			if (!preparing_slab) {
+ 
+ 				SDFGIShader::IntegratePushConstant ipush_constant;
+ 				ipush_constant.grid_size[1] = cascade_size;
+@@ -2210,140 +2308,143 @@
+ 			RD::get_singleton()->compute_list_end();
+ 		}
+ 
+-		//clear dispatch indirect data
+-		uint32_t dispatch_indirect_data[4] = { 0, 0, 0, 0 };
+-		RD::get_singleton()->buffer_update(cascades[cascade].solid_cell_dispatch_buffer_storage, 0, sizeof(uint32_t) * 4, dispatch_indirect_data);
++		if (!preparing_slab) {
++			//clear dispatch indirect data
++			uint32_t dispatch_indirect_data[4] = { 0, 0, 0, 0 };
++			RD::get_singleton()->buffer_update(cascades[cascade].solid_cell_dispatch_buffer_storage, 0, sizeof(uint32_t) * 4, dispatch_indirect_data);
++		}
+ 
+ 		RD::ComputeListID compute_list = RD::get_singleton()->compute_list_begin();
+ 
+-		bool half_size = true; //much faster, very little difference
+-		static const int optimized_jf_group_size = 8;
+-
+-		if (half_size) {
+-			push_constant.grid_size >>= 1;
+-
+-			uint32_t cascade_half_size = cascade_size >> 1;
+-			RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_JUMP_FLOOD_INITIALIZE_HALF].get_rid());
+-			RD::get_singleton()->compute_list_bind_uniform_set(compute_list, sdf_initialize_half_uniform_set, 0);
+-			RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
+-			RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_half_size, cascade_half_size, cascade_half_size);
+-			RD::get_singleton()->compute_list_add_barrier(compute_list);
+-
+-			//must start with regular jumpflood
+-
+-			push_constant.half_size = true;
+-			{
+-				RENDER_TIMESTAMP("SDFGI Jump Flood (Half-Size)");
+-
+-				uint32_t s = cascade_half_size;
+-
+-				RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_JUMP_FLOOD].get_rid());
+-
+-				int jf_us = 0;
+-				//start with regular jump flood for very coarse reads, as this is impossible to optimize
+-				while (s > 1) {
+-					s /= 2;
+-					push_constant.step_size = s;
+-					RD::get_singleton()->compute_list_bind_uniform_set(compute_list, jump_flood_half_uniform_set[jf_us], 0);
+-					RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
+-					RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_half_size, cascade_half_size, cascade_half_size);
+-					RD::get_singleton()->compute_list_add_barrier(compute_list);
+-					jf_us = jf_us == 0 ? 1 : 0;
+-
+-					if (cascade_half_size / (s / 2) >= optimized_jf_group_size) {
+-						break;
++		if (!preparing_occlusion && reuse == 0) {
++			bool half_size = true; //much faster, very little difference
++			static const int optimized_jf_group_size = 8;
++
++			if (half_size) {
++				push_constant.grid_size >>= 1;
++
++				uint32_t cascade_half_size = cascade_size >> 1;
++				RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_JUMP_FLOOD_INITIALIZE_HALF].get_rid());
++				RD::get_singleton()->compute_list_bind_uniform_set(compute_list, sdf_initialize_half_uniform_set, 0);
++				RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
++				RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_half_size, cascade_half_size, cascade_half_size);
++				RD::get_singleton()->compute_list_add_barrier(compute_list);
++
++				//must start with regular jumpflood
++
++				push_constant.half_size = true;
++				{
++					RENDER_TIMESTAMP("SDFGI Jump Flood (Half-Size)");
++
++					uint32_t s = cascade_half_size;
++
++					RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_JUMP_FLOOD].get_rid());
++
++					int jf_us = 0;
++					//start with regular jump flood for very coarse reads, as this is impossible to optimize
++					while (s > 1) {
++						s /= 2;
++						push_constant.step_size = s;
++						RD::get_singleton()->compute_list_bind_uniform_set(compute_list, jump_flood_half_uniform_set[jf_us], 0);
++						RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
++						RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_half_size, cascade_half_size, cascade_half_size);
++						RD::get_singleton()->compute_list_add_barrier(compute_list);
++						jf_us = jf_us == 0 ? 1 : 0;
++
++						if (cascade_half_size / (s / 2) >= optimized_jf_group_size) {
++							break;
++						}
+ 					}
+-				}
+-
+-				RENDER_TIMESTAMP("SDFGI Jump Flood Optimized (Half-Size)");
+-
+-				//continue with optimized jump flood for smaller reads
++
++					RENDER_TIMESTAMP("SDFGI Jump Flood Optimized (Half-Size)");
++
++					//continue with optimized jump flood for smaller reads
++					RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_JUMP_FLOOD_OPTIMIZED].get_rid());
++					while (s > 1) {
++						s /= 2;
++						push_constant.step_size = s;
++						RD::get_singleton()->compute_list_bind_uniform_set(compute_list, jump_flood_half_uniform_set[jf_us], 0);
++						RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
++						RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_half_size, cascade_half_size, cascade_half_size);
++						RD::get_singleton()->compute_list_add_barrier(compute_list);
++						jf_us = jf_us == 0 ? 1 : 0;
++					}
++				}
++
++				// restore grid size for last passes
++				push_constant.grid_size = cascade_size;
++
++				RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_JUMP_FLOOD_UPSCALE].get_rid());
++				RD::get_singleton()->compute_list_bind_uniform_set(compute_list, sdf_upscale_uniform_set, 0);
++				RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
++				RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_size, cascade_size, cascade_size);
++				RD::get_singleton()->compute_list_add_barrier(compute_list);
++
++				//run one pass of fullsize jumpflood to fix up half size artifacts
++
++				push_constant.half_size = false;
++				push_constant.step_size = 1;
+ 				RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_JUMP_FLOOD_OPTIMIZED].get_rid());
+-				while (s > 1) {
+-					s /= 2;
+-					push_constant.step_size = s;
+-					RD::get_singleton()->compute_list_bind_uniform_set(compute_list, jump_flood_half_uniform_set[jf_us], 0);
+-					RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
+-					RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_half_size, cascade_half_size, cascade_half_size);
+-					RD::get_singleton()->compute_list_add_barrier(compute_list);
+-					jf_us = jf_us == 0 ? 1 : 0;
+-				}
+-			}
+-
+-			// restore grid size for last passes
+-			push_constant.grid_size = cascade_size;
+-
+-			RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_JUMP_FLOOD_UPSCALE].get_rid());
+-			RD::get_singleton()->compute_list_bind_uniform_set(compute_list, sdf_upscale_uniform_set, 0);
+-			RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
+-			RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_size, cascade_size, cascade_size);
+-			RD::get_singleton()->compute_list_add_barrier(compute_list);
+-
+-			//run one pass of fullsize jumpflood to fix up half size artifacts
+-
+-			push_constant.half_size = false;
+-			push_constant.step_size = 1;
+-			RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_JUMP_FLOOD_OPTIMIZED].get_rid());
+-			RD::get_singleton()->compute_list_bind_uniform_set(compute_list, jump_flood_uniform_set[upscale_jfa_uniform_set_index], 0);
+-			RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
+-			RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_size, cascade_size, cascade_size);
+-			RD::get_singleton()->compute_list_add_barrier(compute_list);
+-
+-		} else {
+-			//full size jumpflood
+-			RENDER_TIMESTAMP("SDFGI Jump Flood (Full-Size)");
+-
+-			RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_JUMP_FLOOD_INITIALIZE].get_rid());
+-			RD::get_singleton()->compute_list_bind_uniform_set(compute_list, sdf_initialize_uniform_set, 0);
+-			RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
+-			RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_size, cascade_size, cascade_size);
+-
+-			RD::get_singleton()->compute_list_add_barrier(compute_list);
+-
+-			push_constant.half_size = false;
+-			{
+-				uint32_t s = cascade_size;
+-
+-				RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_JUMP_FLOOD].get_rid());
+-
+-				int jf_us = 0;
+-				//start with regular jump flood for very coarse reads, as this is impossible to optimize
+-				while (s > 1) {
+-					s /= 2;
+-					push_constant.step_size = s;
+-					RD::get_singleton()->compute_list_bind_uniform_set(compute_list, jump_flood_uniform_set[jf_us], 0);
+-					RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
+-					RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_size, cascade_size, cascade_size);
+-					RD::get_singleton()->compute_list_add_barrier(compute_list);
+-					jf_us = jf_us == 0 ? 1 : 0;
+-
+-					if (cascade_size / (s / 2) >= optimized_jf_group_size) {
+-						break;
++				RD::get_singleton()->compute_list_bind_uniform_set(compute_list, jump_flood_uniform_set[upscale_jfa_uniform_set_index], 0);
++				RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
++				RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_size, cascade_size, cascade_size);
++				RD::get_singleton()->compute_list_add_barrier(compute_list);
++
++			} else {
++				//full size jumpflood
++				RENDER_TIMESTAMP("SDFGI Jump Flood (Full-Size)");
++
++				RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_JUMP_FLOOD_INITIALIZE].get_rid());
++				RD::get_singleton()->compute_list_bind_uniform_set(compute_list, sdf_initialize_uniform_set, 0);
++				RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
++				RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_size, cascade_size, cascade_size);
++
++				RD::get_singleton()->compute_list_add_barrier(compute_list);
++
++				push_constant.half_size = false;
++				{
++					uint32_t s = cascade_size;
++
++					RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_JUMP_FLOOD].get_rid());
++
++					int jf_us = 0;
++					//start with regular jump flood for very coarse reads, as this is impossible to optimize
++					while (s > 1) {
++						s /= 2;
++						push_constant.step_size = s;
++						RD::get_singleton()->compute_list_bind_uniform_set(compute_list, jump_flood_uniform_set[jf_us], 0);
++						RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
++						RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_size, cascade_size, cascade_size);
++						RD::get_singleton()->compute_list_add_barrier(compute_list);
++						jf_us = jf_us == 0 ? 1 : 0;
++
++						if (cascade_size / (s / 2) >= optimized_jf_group_size) {
++							break;
++						}
+ 					}
+-				}
+-
+-				RENDER_TIMESTAMP("SDFGI Jump Flood Optimized (Full-Size)");
+-
+-				//continue with optimized jump flood for smaller reads
+-				RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_JUMP_FLOOD_OPTIMIZED].get_rid());
+-				while (s > 1) {
+-					s /= 2;
+-					push_constant.step_size = s;
+-					RD::get_singleton()->compute_list_bind_uniform_set(compute_list, jump_flood_uniform_set[jf_us], 0);
+-					RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
+-					RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_size, cascade_size, cascade_size);
+-					RD::get_singleton()->compute_list_add_barrier(compute_list);
+-					jf_us = jf_us == 0 ? 1 : 0;
+-				}
+-			}
+-		}
+-
+-		RENDER_TIMESTAMP("SDFGI Occlusion");
+-
+-		// occlusion
+-		{
++
++					RENDER_TIMESTAMP("SDFGI Jump Flood Optimized (Full-Size)");
++
++					//continue with optimized jump flood for smaller reads
++					RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_JUMP_FLOOD_OPTIMIZED].get_rid());
++					while (s > 1) {
++						s /= 2;
++						push_constant.step_size = s;
++						RD::get_singleton()->compute_list_bind_uniform_set(compute_list, jump_flood_uniform_set[jf_us], 0);
++						RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SDFGIShader::PreprocessPushConstant));
++						RD::get_singleton()->compute_list_dispatch_threads(compute_list, cascade_size, cascade_size, cascade_size);
++						RD::get_singleton()->compute_list_add_barrier(compute_list);
++						jf_us = jf_us == 0 ? 1 : 0;
++					}
++				}
++			}
++		}
++
++		if (preparing_occlusion || (!preparing_slab && reuse < 2)) {
++			RENDER_TIMESTAMP("SDFGI Occlusion");
+ 			uint32_t probe_size = cascade_size / SDFGI::PROBE_DIVISOR;
+-			Vector3i probe_global_pos = cascades[cascade].position / probe_size;
++			const Vector3i origin = preparing_occlusion ? prepared_origin - prepared_scroll : cascades[cascade].position;
++			Vector3i probe_global_pos = origin / probe_size;
+ 
+ 			RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, gi->sdfgi_shader.preprocess_pipeline[SDFGIShader::PRE_PROCESS_OCCLUSION].get_rid());
+ 			RD::get_singleton()->compute_list_bind_uniform_set(compute_list, occlusion_uniform_set, 0);
+@@ -2370,6 +2471,14 @@
+ 				RD::get_singleton()->compute_list_dispatch(compute_list, groups.x, groups.y, groups.z);
+ 			}
+ 			RD::get_singleton()->compute_list_add_barrier(compute_list);
++		}
++
++		if (preparing_slab) {
++			RD::get_singleton()->compute_list_end();
++			prepared_stage = preparing_occlusion ? 2 : 1;
++			RENDER_TIMESTAMP("< SDFGI Update SDF");
++			RD::get_singleton()->draw_command_end_label();
++			return;
+ 		}
+ 
+ 		RENDER_TIMESTAMP("SDFGI Store");
+@@ -2420,6 +2529,9 @@
+ }
+ 
+ void GI::SDFGI::render_static_lights(RenderDataRD *p_render_data, Ref<RenderSceneBuffersRD> p_render_buffers, uint32_t p_cascade_count, const uint32_t *p_cascade_indices, const PagedArray<RID> *p_positional_light_cull_result) {
++	if (preparing_slab) {
++		return;
++	}
+ 	ERR_FAIL_COND(p_render_buffers.is_null()); // we wouldn't be here if this failed but...
+ 
+ 	RendererRD::LightStorage *light_storage = RendererRD::LightStorage::get_singleton();
+--- a/servers/rendering/renderer_rd/environment/gi.h
++++ b/servers/rendering/renderer_rd/environment/gi.h
+@@ -645,6 +645,37 @@
+ 
+ 		uint32_t cascade_size = 128;
+ 
++		// Prepared distances and occlusion live in the per-view scratch
++		// textures. Never publish them before the normal scroll boundary.
++		struct SlabShape {
++			uintptr_t key;
++			RID mesh;
++			uintptr_t shader;
++			uint32_t count;
++			uint32_t simulation_frame;
++			Transform3D transform;
++			AABB bounds;
++			bool operator<(const SlabShape &p_other) const {
++				return key < p_other.key;
++			}
++			bool operator==(const SlabShape &p_other) const {
++				return key == p_other.key && mesh == p_other.mesh && shader == p_other.shader && count == p_other.count && simulation_frame == p_other.simulation_frame &&
++						transform == p_other.transform && bounds == p_other.bounds;
++			}
++		};
++		LocalVector<SlabShape> prepared_shapes;
++		LocalVector<SlabShape> current_shapes;
++		Vector3 last_camera;
++		Vector3i prepared_scroll;
++		Vector3i prepared_origin;
++		int prepared_cascade = -1;
++		int prepared_age = 0;
++		int prepared_stage = 0;
++		bool have_camera = false;
++		bool preparing_slab = false;
++		bool collect_shapes = false;
++		bool rigid_slab = false;
++
+ 		LocalVector<Cascade> cascades;
+ 
+ 		RID lightprobe_texture;
+--- a/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp
++++ b/servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp
+@@ -3117,6 +3117,48 @@
+ 	PassMode pass_mode = PASS_MODE_SDF;
+ 	_fill_render_list(RENDER_LIST_SECONDARY, &render_data, pass_mode);
+ 	render_list[RENDER_LIST_SECONDARY].sort_by_key();
++	// Validate the surfaces submitted to the SDF pass. The broad phase
++	// also contains transparent particles and other non-voxelized objects.
++	Ref<RendererRD::GI::SDFGI> view_gi = p_render_buffers->get_custom_data(RB_SCOPE_SDFGI);
++	if (view_gi.is_valid() && view_gi->collect_shapes) {
++		auto &shapes = view_gi->preparing_slab ? view_gi->prepared_shapes : view_gi->current_shapes;
++		shapes.clear();
++		view_gi->rigid_slab = true;
++		for (auto *surf : render_list[RENDER_LIST_SECONDARY].elements) {
++			const auto *shape = surf->owner;
++			if (shape->instance_count == 0) {
++				continue;
++			}
++			// A finished one-shot emitter has stopped simulating. Keep its
++			// full surface in the signature, including the simulation epoch.
++			uint32_t simulation_frame = 0;
++			bool stationary = false;
++			bool dormant_emitter = false;
++			if (shape->data) {
++				if (shape->data->base_type == RSE::INSTANCE_PARTICLES) {
++					auto *storage = RendererRD::ParticlesStorage::get_singleton();
++					stationary = storage->particles_is_inactive(shape->data->base);
++					dormant_emitter = stationary;
++					simulation_frame = storage->particles_get_frame_counter(shape->data->base);
++				} else {
++					stationary = shape->data->base_type == RSE::INSTANCE_MESH || shape->data->base_type == RSE::INSTANCE_MULTIMESH;
++				}
++			}
++			if (!stationary || !surf->shader || shape->mesh_instance.is_valid() || shape->data->skeleton.is_valid() ||
++					surf->shader->uses_vertex_time || surf->shader->uses_position || (surf->shader->writes_modelview_or_projection && !dormant_emitter) ||
++					(surf->shader->uses_time && (surf->shader->uses_discard || surf->shader->uses_alpha_clip))) {
++				view_gi->rigid_slab = false;
++				break;
++			}
++			// Static mesh and MultiMesh surfaces in this project retain their
++			// vertices, cutout textures and per-instance data after assembly.
++			shapes.push_back(RendererRD::GI::SDFGI::SlabShape{
++					reinterpret_cast<uintptr_t>(surf), shape->data->base,
++					reinterpret_cast<uintptr_t>(surf->shader), shape->instance_count, simulation_frame,
++					shape->transform, shape->transformed_aabb });
++		}
++		shapes.sort();
++	}
+ 	_fill_instance_data(RENDER_LIST_SECONDARY);
+ 
+ 	Vector3 half_size = p_bounds.size * 0.5;

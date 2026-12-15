@@ -1,5 +1,11 @@
 # Projekt Odložené spisy v Graphify
 
+## 0.18-dev Ledger 05 · High R4 · 15. 12. 2026
+
+V grafu začni u `wiki/vyvoj/stav-0-18-r4.md`. Změny rendereru obsahuje `tools/engine/wall-shadow-culling.patch`. V `tools/latency/field_01808` najdeš výpočty FPS, kontrolu okluze i diagnostiku stínů a rozhraní. Zobrazení nápovědy patří do `src/scripts/ui/hud.gd`.
+
+[[vyvoj/stav-0-18-r4|High R4 · stíny a otočky]]
+
 ## 0.18-dev Ledger 05 · High R3 · 15. 12. 2026
 
 V grafu začni u `wiki/vyvoj/stav-0-18-r3.md`. Výpočty v rendereru popisuje `tools/engine/sdfgi-frame-balance.patch`. V `tools/latency/field_01807` jsou výpočty FPS, kontrola mřížky i diagnostika fází.

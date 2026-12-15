@@ -7,6 +7,18 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 0.18-dev Ledger 05 · High R4 · 15. 12. 2026
+
+Při otočce v chodbě se změnilo rozhodování o stínech za zdí a o přípravě nepřímého osvětlení při pohybu. V kapli vyvolal skok počítadla hlavně nový směr stínů. Písmo výzvy se nyní připravuje už při čtení úvodního spisu. Zdroj [f042c900d](https://github.com/Rhazux/3D-Horror-Game/tree/f042c900d67e25da190cbaadc19aaccdca9c0c61/tools/engine).
+
+V chodbě A se 1% low změnilo z 100,4 na 104,2 FPS. Při otočce za běhu se průměr změnil z 123,4 na 127,5 FPS a 1% low z 99,9 na 102,2 FPS. Do 8,33 ms se při otočce vešlo 74,8 % snímků. Cíl stabilních 120–144 FPS zůstává otevřený.
+
+V kroku 775 při prvním zaměření dokumentu klesl medián nejdelšího snímku z 10,86 na 7,45 ms. Ve zvlášť měřeném rozkladu se špička změnila z 2 024 na 1 651 položek. Část skoku zůstává, protože záběr potřebuje nové stíny a výzvu k interakci.
+
+[Windows ZIP](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/86041bd23d22dbd7ae071bbee4b181adb9bca0dc) · [Galerie](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/7b05fb30485dcff632dcf323c1effc381774a76b) · [Data a postup](../../docs/atlas-0.18/high-r4/README.md)
+
+[[vyvoj/stav-0-18-r4|High R4 · stíny a otočky]]
+
 ## 0.18-dev Ledger 05 · High R3 · 15. 12. 2026
 
 Při otočce v chodbě A se pohybující rekvizita dvakrát dostala mimo polohu, pro kterou byla připravena část osvětlení. Kontrola polohy zůstala zachovaná. Zrychlil se skutečný přepočet, práce se stíny a přesun historie. Zdroj [4b82943b9](https://github.com/Rhazux/3D-Horror-Game/tree/4b82943b9e4ed8ba8857588d565c3a79c29f3a1d/tools/engine).

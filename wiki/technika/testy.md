@@ -7,6 +7,14 @@ aliases: [QA]
 
 # Testy a kontroly
 
+## 0.18-dev Ledger 05 · High R4 · 15. 12. 2026
+
+Na RTX 4060 Laptop proběhlo 24 měření na 1920 × 1080 High. Každou ze čtyř map jsme projeli třikrát v R3 a třikrát v R4. Zvlášť jsme porovnali 48 pohledů ze stejných kamer. Po stažení prošla kontrola 25 souborů, čtyři automatická vyšetřování s výsledkem 2/2 včetně archivu a tři kontroly focení a zápisu.
+
+Kontrolu výsledků provádí `tools/latency/field_01808/verify.py`. Projekce a shody vzdáleností kontroluje `grid_checks.py`. Pro rozklad počítadla na stíny, rozhraní a hlavní obraz použij `layers.py`. Diagnostické běhy do mediánů nepatří.
+
+[[vyvoj/stav-0-18-r4|High R4 · stíny a otočky]]
+
 ## 0.18-dev Ledger 05 · High R3 · 15. 12. 2026
 
 Na RTX 4060 Laptop proběhly tři nové jízdy R3 v každé mapě na 1920 × 1080 High. V nemocnici se mezi nimi vystřídaly i tři kontrolní jízdy R2.1. Ostatní srovnání vycházejí ze starších měření R2.1. Zvlášť jsme porovnali 24 stejných pohledů. Po stažení prošla kontrola 24 souborů, čtyři automatická vyšetřování s výsledkem 2/2 včetně archivu a tři kontroly focení a zápisu.

@@ -1,4 +1,6 @@
-# Odložené spisy · Shelved Files • 0.18-dev Ledger 05 · High R3
+# Odložené spisy · Shelved Files • 0.18-dev Ledger 05 · High R4
+
+[**High R4 · stíny v chodbě a rozbor kaple**](high-r4/index.html) · [Výsledky R4](high-r4/README.md) · [48 dvojic](high-r4/index.html#views) · [Windows x64](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/86041bd23d22dbd7ae071bbee4b181adb9bca0dc) · [Soubory R4](data/windows-r4.json)
 
 [**High R3 · otočka v chodbě a kaple**](high-r3/index.html) · [Výsledky R3](high-r3/README.md) · [Průběh 48 ms](high-r3/index.html#chapel) · [Windows x64](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/f9572706c6575c6e147e06e259b5a7e055b47038)
 

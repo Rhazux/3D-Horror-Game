@@ -1,16 +1,16 @@
 {
   "windows": {
     "build": "0.18-dev Ledger 05",
-    "url": "https://codeload.github.com/Rhazux/3D-Horror-Game/zip/f9572706c6575c6e147e06e259b5a7e055b47038",
-    "rev": "f9572706c6575c6e147e06e259b5a7e055b47038",
-    "sha256": "7a536efd395412fd8bb1c2d71286ad060b76d0e10f8500dd6bb39171420184a9",
-    "size": 111942458,
+    "url": "https://codeload.github.com/Rhazux/3D-Horror-Game/zip/86041bd23d22dbd7ae071bbee4b181adb9bca0dc",
+    "rev": "86041bd23d22dbd7ae071bbee4b181adb9bca0dc",
+    "sha256": "41f2c871ad7d7c9a6129c93bcd6bf4a401ff75a1208ce49774f49a30ba68510a",
+    "size": 111950445,
     "files": {
       "LICENSE.txt": "1020cd8c706eeb3d332517efa8a25c0f698e51f0d6f7d8adcb47b4e71fc036d5",
-      "Odlozene-spisy.exe": "f2d4068dc10f2d81c85814153584624c440fcff2f4e9e0ea84c0b8327ee2bc0d",
-      "Odlozene-spisy.pck": "feb95ff8462926a42b8b098ffe5752c2f177fae4e4e82425400c3029d969bb2e",
-      "START_HERE.txt": "bafad18f2763c98a8222f0218611a2859237788f26e7bb9b9ea81eaf3e3929c1",
-      "THIRD_PARTY.txt": "13f1193d57e7907b19cdce848c35111d1daeefc852770a554b9eb2fe88ce7c7b",
+      "Odlozene-spisy.exe": "c123cf0e18f66315c221b7ada018e57ec879be1ec562c5d1c3a46f19ac32e7a7",
+      "Odlozene-spisy.pck": "56b5b9e1b6fcd1629335960e50d58fcedb926032c6696234382940a6d77288d5",
+      "START_HERE.txt": "0faf5b0c04435b6fa4847718f6cc36ce9461c90163fc3c1fea4be2f5f1b798db",
+      "THIRD_PARTY.txt": "d57dbd86970054708d95eb765845eeb3a995d43853a9859c514712e42f2fe289",
       "Licence/Anton-OFL.txt": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4",
       "Licence/CrimsonText-OFL.txt": "3431590a5cab4ff02bdcc7f73d76f389f6433d4ebc209c40bbfb1e5b89adce6a",
       "Licence/Godot-components.txt": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d",
@@ -29,21 +29,22 @@
       "Licence/shadow-atlas-version.patch": "501b14223c7872ceaf6a005ecc3800eb50b18df3366c657296bbab6baa4f1334",
       "Licence/soft-shadow-taps.patch": "de610ba976662b83b3cfebed9ceb5d32164d2c24b9a2e605705713f951176d9d",
       "Licence/TeXGyreCursor-GUST.txt": "8f74cd02b30bfbe11953b5b4f48f1b90d54aceef5b93abc3898b82652e5858e1",
+      "Licence/wall-shadow-culling.patch": "7f79e184d5ad427363541904314a530efe753db4bdb5242f5b290709535224c8",
       "Licence/zero-contribution-local-lights.patch": "d8c12a4c632a535c93eb04da5bdb97217c1d9c76e2c6453ff835bce84bfc8a09"
     },
-    "source": "4b82943b9e4ed8ba8857588d565c3a79c29f3a1d",
-    "source_tree": "c60fd95351a904807b20f03bc2471a47829a50e9",
+    "source": "f042c900d67e25da190cbaadc19aaccdca9c0c61",
+    "source_tree": "51ded37d4c2eb97510d00294a9cce06a52a2b2b2",
     "editor": "4.7.2.stable.official.ed1daf0bf",
-    "template": "f2d4068dc10f2d81c85814153584624c440fcff2f4e9e0ea84c0b8327ee2bc0d",
+    "template": "c123cf0e18f66315c221b7ada018e57ec879be1ec562c5d1c3a46f19ac32e7a7",
     "date": "2026-12-15",
     "renderer": "Vulkan Forward+",
-    "variant": "High R3",
-    "game_pack_source": "6e6fc47c6c7bbe1ce2165d2b21e224f9658f796f"
+    "variant": "High R4",
+    "game_pack_source": "f042c900d67e25da190cbaadc19aaccdca9c0c61"
   },
   "atlas": {
-    "rev": "0dcfb4166f1e27c366c895f548b47b2393323467",
-    "url": "https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0dcfb4166f1e27c366c895f548b47b2393323467",
-    "sha256": "78b23adeb6154bb211394167f7fd2b512fa2be9680267be8eed72cff5a5f31ea",
+    "rev": "7b05fb30485dcff632dcf323c1effc381774a76b",
+    "url": "https://codeload.github.com/Rhazux/3D-Horror-Game/zip/7b05fb30485dcff632dcf323c1effc381774a76b",
+    "sha256": "ded1fc7cd557c10b4a75fe47d8a947468c426249d089bd16c029cdd025e9ae52",
     "path": "docs/atlas-0.18"
   },
   "test_only": {}

@@ -1,0 +1,3576 @@
+{
+  "hospital": {
+    "R3": [
+      {
+        "run": "ref-0-0",
+        "worst": {
+          "tick": 2664,
+          "wall_ms": 15.891,
+          "objects": 1450,
+          "draws": 939,
+          "root_gpu_ms": 6.362,
+          "root_render_cpu_ms": 1.396
+        },
+        "turn": {
+          "tick": 2599,
+          "wall_ms": 10.546,
+          "objects": 2598,
+          "draws": 1945,
+          "root_gpu_ms": 9.348,
+          "root_render_cpu_ms": 2.25
+        },
+        "over_budget": [
+          {
+            "tick": 2490,
+            "wall_ms": 8.627,
+            "objects": 2697,
+            "draws": 1968,
+            "root_gpu_ms": 7.287,
+            "root_render_cpu_ms": 1.507
+          },
+          {
+            "tick": 2491,
+            "wall_ms": 8.549,
+            "objects": 2700,
+            "draws": 1970,
+            "root_gpu_ms": 7.51,
+            "root_render_cpu_ms": 1.689
+          },
+          {
+            "tick": 2492,
+            "wall_ms": 8.599,
+            "objects": 2704,
+            "draws": 1969,
+            "root_gpu_ms": 7.537,
+            "root_render_cpu_ms": 1.735
+          },
+          {
+            "tick": 2494,
+            "wall_ms": 8.713,
+            "objects": 2709,
+            "draws": 1975,
+            "root_gpu_ms": 7.597,
+            "root_render_cpu_ms": 1.841
+          },
+          {
+            "tick": 2495,
+            "wall_ms": 8.549,
+            "objects": 2704,
+            "draws": 1968,
+            "root_gpu_ms": 7.554,
+            "root_render_cpu_ms": 1.618
+          },
+          {
+            "tick": 2496,
+            "wall_ms": 8.573,
+            "objects": 2697,
+            "draws": 1965,
+            "root_gpu_ms": 7.518,
+            "root_render_cpu_ms": 2.001
+          },
+          {
+            "tick": 2497,
+            "wall_ms": 8.447,
+            "objects": 2689,
+            "draws": 1957,
+            "root_gpu_ms": 7.458,
+            "root_render_cpu_ms": 1.975
+          },
+          {
+            "tick": 2498,
+            "wall_ms": 8.538,
+            "objects": 2693,
+            "draws": 1958,
+            "root_gpu_ms": 7.4,
+            "root_render_cpu_ms": 1.598
+          },
+          {
+            "tick": 2499,
+            "wall_ms": 8.425,
+            "objects": 2694,
+            "draws": 1960,
+            "root_gpu_ms": 7.2,
+            "root_render_cpu_ms": 1.578
+          },
+          {
+            "tick": 2500,
+            "wall_ms": 8.519,
+            "objects": 2703,
+            "draws": 1971,
+            "root_gpu_ms": 7.361,
+            "root_render_cpu_ms": 1.856
+          },
+          {
+            "tick": 2501,
+            "wall_ms": 8.47,
+            "objects": 2702,
+            "draws": 1975,
+            "root_gpu_ms": 7.463,
+            "root_render_cpu_ms": 1.677
+          },
+          {
+            "tick": 2502,
+            "wall_ms": 8.588,
+            "objects": 2681,
+            "draws": 1959,
+            "root_gpu_ms": 7.52,
+            "root_render_cpu_ms": 1.65
+          },
+          {
+            "tick": 2503,
+            "wall_ms": 8.582,
+            "objects": 2691,
+            "draws": 1969,
+            "root_gpu_ms": 7.532,
+            "root_render_cpu_ms": 1.712
+          },
+          {
+            "tick": 2504,
+            "wall_ms": 8.469,
+            "objects": 2679,
+            "draws": 1960,
+            "root_gpu_ms": 7.539,
+            "root_render_cpu_ms": 1.941
+          },
+          {
+            "tick": 2505,
+            "wall_ms": 8.652,
+            "objects": 2678,
+            "draws": 1959,
+            "root_gpu_ms": 7.516,
+            "root_render_cpu_ms": 1.581
+          },
+          {
+            "tick": 2506,
+            "wall_ms": 8.478,
+            "objects": 2673,
+            "draws": 1961,
+            "root_gpu_ms": 7.452,
+            "root_render_cpu_ms": 1.7
+          },
+          {
+            "tick": 2507,
+            "wall_ms": 8.515,
+            "objects": 2675,
+            "draws": 1963,
+            "root_gpu_ms": 7.241,
+            "root_render_cpu_ms": 1.65
+          },
+          {
+            "tick": 2508,
+            "wall_ms": 8.609,
+            "objects": 2676,
+            "draws": 1964,
+            "root_gpu_ms": 7.5,
+            "root_render_cpu_ms": 1.707
+          },
+          {
+            "tick": 2509,
+            "wall_ms": 8.459,
+            "objects": 2676,
+            "draws": 1964,
+            "root_gpu_ms": 7.499,
+            "root_render_cpu_ms": 2.136
+          },
+          {
+            "tick": 2510,
+            "wall_ms": 8.502,
+            "objects": 2674,
+            "draws": 1963,
+            "root_gpu_ms": 7.456,
+            "root_render_cpu_ms": 1.796
+          },
+          {
+            "tick": 2511,
+            "wall_ms": 9.577,
+            "objects": 2666,
+            "draws": 1955,
+            "root_gpu_ms": 8.348,
+            "root_render_cpu_ms": 2.128
+          },
+          {
+            "tick": 2511,
+            "wall_ms": 8.577,
+            "objects": 2665,
+            "draws": 1953,
+            "root_gpu_ms": 7.647,
+            "root_render_cpu_ms": 1.755
+          },
+          {
+            "tick": 2512,
+            "wall_ms": 8.409,
+            "objects": 2665,
+            "draws": 1953,
+            "root_gpu_ms": 8.225,
+            "root_render_cpu_ms": 2.084
+          },
+          {
+            "tick": 2513,
+            "wall_ms": 8.791,
+            "objects": 2665,
+            "draws": 1953,
+            "root_gpu_ms": 7.418,
+            "root_render_cpu_ms": 4.377
+          },
+          {
+            "tick": 2514,
+            "wall_ms": 8.662,
+            "objects": 2656,
+            "draws": 1945,
+            "root_gpu_ms": 7.472,
+            "root_render_cpu_ms": 1.929
+          },
+          {
+            "tick": 2515,
+            "wall_ms": 8.44,
+            "objects": 2661,
+            "draws": 1948,
+            "root_gpu_ms": 7.418,
+            "root_render_cpu_ms": 1.861
+          },
+          {
+            "tick": 2516,
+            "wall_ms": 8.486,
+            "objects": 2673,
+            "draws": 1946,
+            "root_gpu_ms": 7.37,
+            "root_render_cpu_ms": 2.018
+          },
+          {
+            "tick": 2518,
+            "wall_ms": 8.461,
+            "objects": 2719,
+            "draws": 1982,
+            "root_gpu_ms": 7.437,
+            "root_render_cpu_ms": 2.035
+          },
+          {
+            "tick": 2519,
+            "wall_ms": 8.584,
+            "objects": 2721,
+            "draws": 1987,
+            "root_gpu_ms": 7.388,
+            "root_render_cpu_ms": 2.005
+          },
+          {
+            "tick": 2520,
+            "wall_ms": 8.495,
+            "objects": 2715,
+            "draws": 1984,
+            "root_gpu_ms": 7.43,
+            "root_render_cpu_ms": 1.848
+          },
+          {
+            "tick": 2521,
+            "wall_ms": 9.252,
+            "objects": 2719,
+            "draws": 1987,
+            "root_gpu_ms": 8.292,
+            "root_render_cpu_ms": 1.808
+          },
+          {
+            "tick": 2522,
+            "wall_ms": 8.498,
+            "objects": 2719,
+            "draws": 1981,
+            "root_gpu_ms": 7.379,
+            "root_render_cpu_ms": 1.526
+          },
+          {
+            "tick": 2522,
+            "wall_ms": 9.259,
+            "objects": 2725,
+            "draws": 1986,
+            "root_gpu_ms": 9.011,
+            "root_render_cpu_ms": 1.615
+          },
+          {
+            "tick": 2523,
+            "wall_ms": 8.547,
+            "objects": 2724,
+            "draws": 1978,
+            "root_gpu_ms": 7.413,
+            "root_render_cpu_ms": 1.792
+          },
+          {
+            "tick": 2524,
+            "wall_ms": 8.612,
+            "objects": 2731,
+            "draws": 1986,
+            "root_gpu_ms": 7.59,
+            "root_render_cpu_ms": 1.746
+          },
+          {
+            "tick": 2528,
+            "wall_ms": 8.833,
+            "objects": 2396,
+            "draws": 1737,
+            "root_gpu_ms": 7.772,
+            "root_render_cpu_ms": 1.634
+          },
+          {
+            "tick": 2529,
+            "wall_ms": 8.494,
+            "objects": 2190,
+            "draws": 1534,
+            "root_gpu_ms": 7.463,
+            "root_render_cpu_ms": 2.041
+          },
+          {
+            "tick": 2536,
+            "wall_ms": 9.033,
+            "objects": 1470,
+            "draws": 841,
+            "root_gpu_ms": 8.681,
+            "root_render_cpu_ms": 1.843
+          },
+          {
+            "tick": 2538,
+            "wall_ms": 9.194,
+            "objects": 1443,
+            "draws": 838,
+            "root_gpu_ms": 8.172,
+            "root_render_cpu_ms": 1.54
+          },
+          {
+            "tick": 2554,
+            "wall_ms": 9.234,
+            "objects": 1327,
+            "draws": 745,
+            "root_gpu_ms": 6.621,
+            "root_render_cpu_ms": 1.518
+          },
+          {
+            "tick": 2568,
+            "wall_ms": 9.824,
+            "objects": 2147,
+            "draws": 1523,
+            "root_gpu_ms": 6.761,
+            "root_render_cpu_ms": 1.616
+          },
+          {
+            "tick": 2570,
+            "wall_ms": 8.601,
+            "objects": 2167,
+            "draws": 1609,
+            "root_gpu_ms": 7.556,
+            "root_render_cpu_ms": 1.983
+          },
+          {
+            "tick": 2571,
+            "wall_ms": 8.971,
+            "objects": 2224,
+            "draws": 1658,
+            "root_gpu_ms": 7.925,
+            "root_render_cpu_ms": 1.98
+          },
+          {
+            "tick": 2575,
+            "wall_ms": 8.418,
+            "objects": 2566,
+            "draws": 1934,
+            "root_gpu_ms": 7.25,
+            "root_render_cpu_ms": 1.803
+          },
+          {
+            "tick": 2578,
+            "wall_ms": 8.415,
+            "objects": 2396,
+            "draws": 1742,
+            "root_gpu_ms": 7.273,
+            "root_render_cpu_ms": 1.85
+          },
+          {
+            "tick": 2582,
+            "wall_ms": 9.524,
+            "objects": 2580,
+            "draws": 1926,
+            "root_gpu_ms": 7.043,
+            "root_render_cpu_ms": 2.736
+          },
+          {
+            "tick": 2582,
+            "wall_ms": 8.663,
+            "objects": 2583,
+            "draws": 1932,
+            "root_gpu_ms": 7.898,
+            "root_render_cpu_ms": 2.013
+          },
+          {
+            "tick": 2583,
+            "wall_ms": 8.404,
+            "objects": 2582,
+            "draws": 1931,
+            "root_gpu_ms": 7.227,
+            "root_render_cpu_ms": 1.931
+          },
+          {
+            "tick": 2584,
+            "wall_ms": 8.9,
+            "objects": 2547,
+            "draws": 1908,
+            "root_gpu_ms": 7.84,
+            "root_render_cpu_ms": 2.016
+          },
+          {
+            "tick": 2599,
+            "wall_ms": 10.546,
+            "objects": 2598,
+            "draws": 1945,
+            "root_gpu_ms": 9.348,
+            "root_render_cpu_ms": 2.25
+          },
+          {
+            "tick": 2600,
+            "wall_ms": 9.589,
+            "objects": 2595,
+            "draws": 1946,
+            "root_gpu_ms": 8.639,
+            "root_render_cpu_ms": 1.811
+          },
+          {
+            "tick": 2601,
+            "wall_ms": 8.923,
+            "objects": 2591,
+            "draws": 1947,
+            "root_gpu_ms": 7.699,
+            "root_render_cpu_ms": 1.986
+          }
+        ],
+        "samples": 242
+      },
+      {
+        "run": "ref-1-0",
+        "worst": {
+          "tick": 1372,
+          "wall_ms": 12.371,
+          "objects": 913,
+          "draws": 773,
+          "root_gpu_ms": 5.756,
+          "root_render_cpu_ms": 1.478
+        },
+        "turn": {
+          "tick": 2556,
+          "wall_ms": 10.086,
+          "objects": 1326,
+          "draws": 744,
+          "root_gpu_ms": 7.094,
+          "root_render_cpu_ms": 1.187
+        },
+        "over_budget": [
+          {
+            "tick": 2490,
+            "wall_ms": 9.374,
+            "objects": 2693,
+            "draws": 1965,
+            "root_gpu_ms": 8.196,
+            "root_render_cpu_ms": 1.6
+          },
+          {
+            "tick": 2491,
+            "wall_ms": 9.397,
+            "objects": 2697,
+            "draws": 1968,
+            "root_gpu_ms": 8.304,
+            "root_render_cpu_ms": 1.589
+          },
+          {
+            "tick": 2491,
+            "wall_ms": 8.451,
+            "objects": 2704,
+            "draws": 1969,
+            "root_gpu_ms": 8.181,
+            "root_render_cpu_ms": 1.71
+          },
+          {
+            "tick": 2492,
+            "wall_ms": 9.388,
+            "objects": 2704,
+            "draws": 1969,
+            "root_gpu_ms": 8.222,
+            "root_render_cpu_ms": 1.644
+          },
+          {
+            "tick": 2492,
+            "wall_ms": 8.339,
+            "objects": 2721,
+            "draws": 1984,
+            "root_gpu_ms": 8.168,
+            "root_render_cpu_ms": 1.804
+          },
+          {
+            "tick": 2493,
+            "wall_ms": 9.446,
+            "objects": 2721,
+            "draws": 1984,
+            "root_gpu_ms": 8.433,
+            "root_render_cpu_ms": 1.861
+          },
+          {
+            "tick": 2493,
+            "wall_ms": 8.37,
+            "objects": 2714,
+            "draws": 1979,
+            "root_gpu_ms": 8.117,
+            "root_render_cpu_ms": 1.796
+          },
+          {
+            "tick": 2494,
+            "wall_ms": 9.132,
+            "objects": 2715,
+            "draws": 1980,
+            "root_gpu_ms": 7.932,
+            "root_render_cpu_ms": 2.052
+          },
+          {
+            "tick": 2495,
+            "wall_ms": 9.267,
+            "objects": 2705,
+            "draws": 1968,
+            "root_gpu_ms": 8.101,
+            "root_render_cpu_ms": 1.595
+          },
+          {
+            "tick": 2496,
+            "wall_ms": 9.02,
+            "objects": 2706,
+            "draws": 1970,
+            "root_gpu_ms": 8.061,
+            "root_render_cpu_ms": 2.043
+          },
+          {
+            "tick": 2497,
+            "wall_ms": 8.623,
+            "objects": 2691,
+            "draws": 1958,
+            "root_gpu_ms": 7.912,
+            "root_render_cpu_ms": 1.916
+          },
+          {
+            "tick": 2497,
+            "wall_ms": 8.431,
+            "objects": 2697,
+            "draws": 1963,
+            "root_gpu_ms": 8.054,
+            "root_render_cpu_ms": 1.662
+          },
+          {
+            "tick": 2498,
+            "wall_ms": 8.933,
+            "objects": 2696,
+            "draws": 1960,
+            "root_gpu_ms": 7.994,
+            "root_render_cpu_ms": 1.654
+          },
+          {
+            "tick": 2499,
+            "wall_ms": 9.078,
+            "objects": 2697,
+            "draws": 1962,
+            "root_gpu_ms": 7.918,
+            "root_render_cpu_ms": 1.999
+          },
+          {
+            "tick": 2500,
+            "wall_ms": 9.101,
+            "objects": 2697,
+            "draws": 1967,
+            "root_gpu_ms": 7.952,
+            "root_render_cpu_ms": 1.819
+          },
+          {
+            "tick": 2501,
+            "wall_ms": 8.99,
+            "objects": 2692,
+            "draws": 1969,
+            "root_gpu_ms": 7.948,
+            "root_render_cpu_ms": 1.776
+          },
+          {
+            "tick": 2502,
+            "wall_ms": 9.022,
+            "objects": 2671,
+            "draws": 1953,
+            "root_gpu_ms": 7.945,
+            "root_render_cpu_ms": 1.654
+          },
+          {
+            "tick": 2503,
+            "wall_ms": 9.206,
+            "objects": 2683,
+            "draws": 1964,
+            "root_gpu_ms": 8.158,
+            "root_render_cpu_ms": 1.904
+          },
+          {
+            "tick": 2504,
+            "wall_ms": 9.059,
+            "objects": 2681,
+            "draws": 1962,
+            "root_gpu_ms": 7.913,
+            "root_render_cpu_ms": 1.74
+          },
+          {
+            "tick": 2505,
+            "wall_ms": 9.001,
+            "objects": 2680,
+            "draws": 1961,
+            "root_gpu_ms": 7.902,
+            "root_render_cpu_ms": 1.786
+          },
+          {
+            "tick": 2506,
+            "wall_ms": 8.796,
+            "objects": 2675,
+            "draws": 1963,
+            "root_gpu_ms": 7.814,
+            "root_render_cpu_ms": 1.725
+          },
+          {
+            "tick": 2507,
+            "wall_ms": 9.007,
+            "objects": 2675,
+            "draws": 1963,
+            "root_gpu_ms": 7.916,
+            "root_render_cpu_ms": 2.021
+          },
+          {
+            "tick": 2508,
+            "wall_ms": 8.913,
+            "objects": 2674,
+            "draws": 1962,
+            "root_gpu_ms": 7.849,
+            "root_render_cpu_ms": 1.571
+          },
+          {
+            "tick": 2509,
+            "wall_ms": 9.054,
+            "objects": 2674,
+            "draws": 1962,
+            "root_gpu_ms": 7.866,
+            "root_render_cpu_ms": 1.537
+          },
+          {
+            "tick": 2510,
+            "wall_ms": 8.94,
+            "objects": 2674,
+            "draws": 1963,
+            "root_gpu_ms": 7.82,
+            "root_render_cpu_ms": 1.623
+          },
+          {
+            "tick": 2511,
+            "wall_ms": 9.786,
+            "objects": 2666,
+            "draws": 1955,
+            "root_gpu_ms": 8.776,
+            "root_render_cpu_ms": 1.697
+          },
+          {
+            "tick": 2512,
+            "wall_ms": 8.974,
+            "objects": 2665,
+            "draws": 1950,
+            "root_gpu_ms": 7.845,
+            "root_render_cpu_ms": 1.715
+          },
+          {
+            "tick": 2513,
+            "wall_ms": 9.317,
+            "objects": 2665,
+            "draws": 1953,
+            "root_gpu_ms": 8.591,
+            "root_render_cpu_ms": 2.101
+          },
+          {
+            "tick": 2514,
+            "wall_ms": 8.874,
+            "objects": 2667,
+            "draws": 1955,
+            "root_gpu_ms": 7.838,
+            "root_render_cpu_ms": 1.755
+          },
+          {
+            "tick": 2515,
+            "wall_ms": 8.947,
+            "objects": 2660,
+            "draws": 1947,
+            "root_gpu_ms": 7.866,
+            "root_render_cpu_ms": 1.68
+          },
+          {
+            "tick": 2516,
+            "wall_ms": 8.983,
+            "objects": 2673,
+            "draws": 1946,
+            "root_gpu_ms": 7.88,
+            "root_render_cpu_ms": 2.349
+          },
+          {
+            "tick": 2517,
+            "wall_ms": 8.729,
+            "objects": 2684,
+            "draws": 1951,
+            "root_gpu_ms": 7.774,
+            "root_render_cpu_ms": 1.672
+          },
+          {
+            "tick": 2518,
+            "wall_ms": 8.957,
+            "objects": 2719,
+            "draws": 1982,
+            "root_gpu_ms": 7.837,
+            "root_render_cpu_ms": 1.575
+          },
+          {
+            "tick": 2519,
+            "wall_ms": 8.822,
+            "objects": 2721,
+            "draws": 1987,
+            "root_gpu_ms": 7.802,
+            "root_render_cpu_ms": 1.685
+          },
+          {
+            "tick": 2520,
+            "wall_ms": 8.79,
+            "objects": 2715,
+            "draws": 1984,
+            "root_gpu_ms": 7.766,
+            "root_render_cpu_ms": 1.646
+          },
+          {
+            "tick": 2521,
+            "wall_ms": 9.756,
+            "objects": 2719,
+            "draws": 1987,
+            "root_gpu_ms": 8.682,
+            "root_render_cpu_ms": 1.814
+          },
+          {
+            "tick": 2522,
+            "wall_ms": 8.719,
+            "objects": 2719,
+            "draws": 1981,
+            "root_gpu_ms": 7.7,
+            "root_render_cpu_ms": 2.08
+          },
+          {
+            "tick": 2522,
+            "wall_ms": 9.623,
+            "objects": 2725,
+            "draws": 1986,
+            "root_gpu_ms": 9.41,
+            "root_render_cpu_ms": 2.052
+          },
+          {
+            "tick": 2523,
+            "wall_ms": 8.82,
+            "objects": 2724,
+            "draws": 1978,
+            "root_gpu_ms": 7.73,
+            "root_render_cpu_ms": 2.106
+          },
+          {
+            "tick": 2524,
+            "wall_ms": 8.805,
+            "objects": 2730,
+            "draws": 1985,
+            "root_gpu_ms": 7.768,
+            "root_render_cpu_ms": 1.851
+          },
+          {
+            "tick": 2525,
+            "wall_ms": 8.79,
+            "objects": 2737,
+            "draws": 1989,
+            "root_gpu_ms": 7.705,
+            "root_render_cpu_ms": 1.735
+          },
+          {
+            "tick": 2526,
+            "wall_ms": 8.549,
+            "objects": 2721,
+            "draws": 1972,
+            "root_gpu_ms": 7.599,
+            "root_render_cpu_ms": 1.686
+          },
+          {
+            "tick": 2527,
+            "wall_ms": 9.403,
+            "objects": 2722,
+            "draws": 1973,
+            "root_gpu_ms": 7.619,
+            "root_render_cpu_ms": 1.615
+          },
+          {
+            "tick": 2528,
+            "wall_ms": 8.739,
+            "objects": 2396,
+            "draws": 1737,
+            "root_gpu_ms": 7.422,
+            "root_render_cpu_ms": 1.865
+          },
+          {
+            "tick": 2529,
+            "wall_ms": 8.602,
+            "objects": 2190,
+            "draws": 1534,
+            "root_gpu_ms": 7.45,
+            "root_render_cpu_ms": 1.794
+          },
+          {
+            "tick": 2536,
+            "wall_ms": 8.561,
+            "objects": 1468,
+            "draws": 839,
+            "root_gpu_ms": 8.489,
+            "root_render_cpu_ms": 1.41
+          },
+          {
+            "tick": 2537,
+            "wall_ms": 8.543,
+            "objects": 1470,
+            "draws": 841,
+            "root_gpu_ms": 7.179,
+            "root_render_cpu_ms": 1.752
+          },
+          {
+            "tick": 2538,
+            "wall_ms": 9.632,
+            "objects": 1442,
+            "draws": 837,
+            "root_gpu_ms": 8.579,
+            "root_render_cpu_ms": 1.461
+          },
+          {
+            "tick": 2549,
+            "wall_ms": 8.459,
+            "objects": 1315,
+            "draws": 726,
+            "root_gpu_ms": 7.323,
+            "root_render_cpu_ms": 1.062
+          },
+          {
+            "tick": 2556,
+            "wall_ms": 10.086,
+            "objects": 1326,
+            "draws": 744,
+            "root_gpu_ms": 7.094,
+            "root_render_cpu_ms": 1.187
+          },
+          {
+            "tick": 2559,
+            "wall_ms": 8.336,
+            "objects": 1322,
+            "draws": 740,
+            "root_gpu_ms": 7.322,
+            "root_render_cpu_ms": 1.308
+          },
+          {
+            "tick": 2569,
+            "wall_ms": 10.032,
+            "objects": 2235,
+            "draws": 1597,
+            "root_gpu_ms": 7.496,
+            "root_render_cpu_ms": 1.814
+          },
+          {
+            "tick": 2570,
+            "wall_ms": 8.877,
+            "objects": 2167,
+            "draws": 1609,
+            "root_gpu_ms": 7.886,
+            "root_render_cpu_ms": 1.968
+          },
+          {
+            "tick": 2571,
+            "wall_ms": 9.302,
+            "objects": 2224,
+            "draws": 1658,
+            "root_gpu_ms": 8.179,
+            "root_render_cpu_ms": 1.699
+          },
+          {
+            "tick": 2572,
+            "wall_ms": 8.549,
+            "objects": 2452,
+            "draws": 1845,
+            "root_gpu_ms": 7.312,
+            "root_render_cpu_ms": 2.101
+          },
+          {
+            "tick": 2573,
+            "wall_ms": 8.522,
+            "objects": 2509,
+            "draws": 1883,
+            "root_gpu_ms": 7.351,
+            "root_render_cpu_ms": 2.155
+          },
+          {
+            "tick": 2574,
+            "wall_ms": 8.662,
+            "objects": 2563,
+            "draws": 1932,
+            "root_gpu_ms": 7.434,
+            "root_render_cpu_ms": 1.716
+          },
+          {
+            "tick": 2575,
+            "wall_ms": 8.733,
+            "objects": 2569,
+            "draws": 1934,
+            "root_gpu_ms": 7.57,
+            "root_render_cpu_ms": 1.844
+          },
+          {
+            "tick": 2576,
+            "wall_ms": 8.723,
+            "objects": 2553,
+            "draws": 1900,
+            "root_gpu_ms": 7.668,
+            "root_render_cpu_ms": 1.913
+          },
+          {
+            "tick": 2577,
+            "wall_ms": 8.838,
+            "objects": 2512,
+            "draws": 1860,
+            "root_gpu_ms": 7.641,
+            "root_render_cpu_ms": 1.69
+          },
+          {
+            "tick": 2578,
+            "wall_ms": 9.005,
+            "objects": 2399,
+            "draws": 1745,
+            "root_gpu_ms": 7.979,
+            "root_render_cpu_ms": 2.014
+          },
+          {
+            "tick": 2579,
+            "wall_ms": 8.798,
+            "objects": 2572,
+            "draws": 1919,
+            "root_gpu_ms": 7.732,
+            "root_render_cpu_ms": 1.718
+          },
+          {
+            "tick": 2580,
+            "wall_ms": 8.846,
+            "objects": 2577,
+            "draws": 1925,
+            "root_gpu_ms": 7.829,
+            "root_render_cpu_ms": 1.637
+          },
+          {
+            "tick": 2581,
+            "wall_ms": 8.807,
+            "objects": 2583,
+            "draws": 1931,
+            "root_gpu_ms": 7.755,
+            "root_render_cpu_ms": 1.637
+          },
+          {
+            "tick": 2582,
+            "wall_ms": 8.738,
+            "objects": 2580,
+            "draws": 1926,
+            "root_gpu_ms": 7.667,
+            "root_render_cpu_ms": 1.614
+          },
+          {
+            "tick": 2582,
+            "wall_ms": 8.736,
+            "objects": 2582,
+            "draws": 1932,
+            "root_gpu_ms": 8.59,
+            "root_render_cpu_ms": 2.043
+          },
+          {
+            "tick": 2583,
+            "wall_ms": 9.106,
+            "objects": 2583,
+            "draws": 1932,
+            "root_gpu_ms": 7.851,
+            "root_render_cpu_ms": 1.776
+          },
+          {
+            "tick": 2584,
+            "wall_ms": 9.479,
+            "objects": 2547,
+            "draws": 1908,
+            "root_gpu_ms": 8.417,
+            "root_render_cpu_ms": 1.997
+          },
+          {
+            "tick": 2585,
+            "wall_ms": 8.764,
+            "objects": 2537,
+            "draws": 1898,
+            "root_gpu_ms": 7.613,
+            "root_render_cpu_ms": 1.695
+          },
+          {
+            "tick": 2586,
+            "wall_ms": 8.771,
+            "objects": 2537,
+            "draws": 1899,
+            "root_gpu_ms": 7.575,
+            "root_render_cpu_ms": 1.783
+          },
+          {
+            "tick": 2587,
+            "wall_ms": 8.779,
+            "objects": 2544,
+            "draws": 1900,
+            "root_gpu_ms": 7.592,
+            "root_render_cpu_ms": 1.976
+          },
+          {
+            "tick": 2588,
+            "wall_ms": 8.794,
+            "objects": 2554,
+            "draws": 1912,
+            "root_gpu_ms": 7.585,
+            "root_render_cpu_ms": 1.796
+          },
+          {
+            "tick": 2589,
+            "wall_ms": 8.898,
+            "objects": 2574,
+            "draws": 1923,
+            "root_gpu_ms": 7.853,
+            "root_render_cpu_ms": 1.803
+          },
+          {
+            "tick": 2590,
+            "wall_ms": 8.527,
+            "objects": 2598,
+            "draws": 1947,
+            "root_gpu_ms": 7.531,
+            "root_render_cpu_ms": 1.637
+          },
+          {
+            "tick": 2591,
+            "wall_ms": 8.483,
+            "objects": 2602,
+            "draws": 1950,
+            "root_gpu_ms": 7.449,
+            "root_render_cpu_ms": 1.655
+          },
+          {
+            "tick": 2592,
+            "wall_ms": 8.43,
+            "objects": 2602,
+            "draws": 1947,
+            "root_gpu_ms": 7.347,
+            "root_render_cpu_ms": 1.648
+          },
+          {
+            "tick": 2593,
+            "wall_ms": 8.435,
+            "objects": 2597,
+            "draws": 1943,
+            "root_gpu_ms": 7.359,
+            "root_render_cpu_ms": 1.699
+          },
+          {
+            "tick": 2594,
+            "wall_ms": 8.437,
+            "objects": 2598,
+            "draws": 1942,
+            "root_gpu_ms": 7.402,
+            "root_render_cpu_ms": 2.116
+          },
+          {
+            "tick": 2595,
+            "wall_ms": 8.471,
+            "objects": 2603,
+            "draws": 1949,
+            "root_gpu_ms": 7.44,
+            "root_render_cpu_ms": 1.681
+          },
+          {
+            "tick": 2596,
+            "wall_ms": 8.562,
+            "objects": 2604,
+            "draws": 1954,
+            "root_gpu_ms": 7.4,
+            "root_render_cpu_ms": 1.65
+          },
+          {
+            "tick": 2597,
+            "wall_ms": 8.544,
+            "objects": 2602,
+            "draws": 1950,
+            "root_gpu_ms": 7.473,
+            "root_render_cpu_ms": 1.84
+          },
+          {
+            "tick": 2598,
+            "wall_ms": 9.0,
+            "objects": 2599,
+            "draws": 1946,
+            "root_gpu_ms": 7.721,
+            "root_render_cpu_ms": 2.027
+          },
+          {
+            "tick": 2598,
+            "wall_ms": 8.513,
+            "objects": 2598,
+            "draws": 1945,
+            "root_gpu_ms": 8.607,
+            "root_render_cpu_ms": 1.924
+          },
+          {
+            "tick": 2599,
+            "wall_ms": 9.077,
+            "objects": 2602,
+            "draws": 1949,
+            "root_gpu_ms": 7.924,
+            "root_render_cpu_ms": 1.668
+          },
+          {
+            "tick": 2600,
+            "wall_ms": 9.924,
+            "objects": 2595,
+            "draws": 1947,
+            "root_gpu_ms": 8.911,
+            "root_render_cpu_ms": 1.739
+          },
+          {
+            "tick": 2601,
+            "wall_ms": 9.254,
+            "objects": 2591,
+            "draws": 1947,
+            "root_gpu_ms": 8.177,
+            "root_render_cpu_ms": 1.617
+          }
+        ],
+        "samples": 229
+      },
+      {
+        "run": "ref-2-0",
+        "worst": {
+          "tick": 3042,
+          "wall_ms": 11.408,
+          "objects": 1251,
+          "draws": 657,
+          "root_gpu_ms": 6.48,
+          "root_render_cpu_ms": 1.376
+        },
+        "turn": {
+          "tick": 2522,
+          "wall_ms": 10.556,
+          "objects": 2719,
+          "draws": 1977,
+          "root_gpu_ms": 9.437,
+          "root_render_cpu_ms": 1.844
+        },
+        "over_budget": [
+          {
+            "tick": 2490,
+            "wall_ms": 9.045,
+            "objects": 2695,
+            "draws": 1963,
+            "root_gpu_ms": 8.041,
+            "root_render_cpu_ms": 1.634
+          },
+          {
+            "tick": 2490,
+            "wall_ms": 8.399,
+            "objects": 2698,
+            "draws": 1965,
+            "root_gpu_ms": 8.081,
+            "root_render_cpu_ms": 1.674
+          },
+          {
+            "tick": 2491,
+            "wall_ms": 9.126,
+            "objects": 2697,
+            "draws": 1964,
+            "root_gpu_ms": 8.058,
+            "root_render_cpu_ms": 1.687
+          },
+          {
+            "tick": 2492,
+            "wall_ms": 9.237,
+            "objects": 2705,
+            "draws": 1966,
+            "root_gpu_ms": 8.032,
+            "root_render_cpu_ms": 2.299
+          },
+          {
+            "tick": 2493,
+            "wall_ms": 8.533,
+            "objects": 2723,
+            "draws": 1982,
+            "root_gpu_ms": 8.064,
+            "root_render_cpu_ms": 2.055
+          },
+          {
+            "tick": 2493,
+            "wall_ms": 8.434,
+            "objects": 2714,
+            "draws": 1974,
+            "root_gpu_ms": 8.144,
+            "root_render_cpu_ms": 1.757
+          },
+          {
+            "tick": 2494,
+            "wall_ms": 9.232,
+            "objects": 2715,
+            "draws": 1977,
+            "root_gpu_ms": 8.124,
+            "root_render_cpu_ms": 1.628
+          },
+          {
+            "tick": 2494,
+            "wall_ms": 8.357,
+            "objects": 2708,
+            "draws": 1966,
+            "root_gpu_ms": 8.137,
+            "root_render_cpu_ms": 1.878
+          },
+          {
+            "tick": 2495,
+            "wall_ms": 9.244,
+            "objects": 2708,
+            "draws": 1966,
+            "root_gpu_ms": 8.104,
+            "root_render_cpu_ms": 1.594
+          },
+          {
+            "tick": 2496,
+            "wall_ms": 9.34,
+            "objects": 2706,
+            "draws": 1967,
+            "root_gpu_ms": 8.296,
+            "root_render_cpu_ms": 1.641
+          },
+          {
+            "tick": 2497,
+            "wall_ms": 8.993,
+            "objects": 2689,
+            "draws": 1953,
+            "root_gpu_ms": 7.947,
+            "root_render_cpu_ms": 1.683
+          },
+          {
+            "tick": 2498,
+            "wall_ms": 9.097,
+            "objects": 2699,
+            "draws": 1959,
+            "root_gpu_ms": 7.958,
+            "root_render_cpu_ms": 1.738
+          },
+          {
+            "tick": 2499,
+            "wall_ms": 9.009,
+            "objects": 2697,
+            "draws": 1958,
+            "root_gpu_ms": 7.998,
+            "root_render_cpu_ms": 1.709
+          },
+          {
+            "tick": 2500,
+            "wall_ms": 9.171,
+            "objects": 2697,
+            "draws": 1963,
+            "root_gpu_ms": 7.984,
+            "root_render_cpu_ms": 1.566
+          },
+          {
+            "tick": 2501,
+            "wall_ms": 8.868,
+            "objects": 2696,
+            "draws": 1968,
+            "root_gpu_ms": 7.894,
+            "root_render_cpu_ms": 1.597
+          },
+          {
+            "tick": 2502,
+            "wall_ms": 8.985,
+            "objects": 2672,
+            "draws": 1950,
+            "root_gpu_ms": 7.881,
+            "root_render_cpu_ms": 1.606
+          },
+          {
+            "tick": 2503,
+            "wall_ms": 8.741,
+            "objects": 2682,
+            "draws": 1959,
+            "root_gpu_ms": 7.862,
+            "root_render_cpu_ms": 2.114
+          },
+          {
+            "tick": 2504,
+            "wall_ms": 8.964,
+            "objects": 2680,
+            "draws": 1957,
+            "root_gpu_ms": 7.932,
+            "root_render_cpu_ms": 1.752
+          },
+          {
+            "tick": 2505,
+            "wall_ms": 8.92,
+            "objects": 2680,
+            "draws": 1957,
+            "root_gpu_ms": 7.812,
+            "root_render_cpu_ms": 1.767
+          },
+          {
+            "tick": 2506,
+            "wall_ms": 8.907,
+            "objects": 2681,
+            "draws": 1962,
+            "root_gpu_ms": 7.825,
+            "root_render_cpu_ms": 1.58
+          },
+          {
+            "tick": 2507,
+            "wall_ms": 8.917,
+            "objects": 2674,
+            "draws": 1957,
+            "root_gpu_ms": 7.919,
+            "root_render_cpu_ms": 1.847
+          },
+          {
+            "tick": 2508,
+            "wall_ms": 8.915,
+            "objects": 2674,
+            "draws": 1957,
+            "root_gpu_ms": 7.894,
+            "root_render_cpu_ms": 1.588
+          },
+          {
+            "tick": 2509,
+            "wall_ms": 8.744,
+            "objects": 2676,
+            "draws": 1958,
+            "root_gpu_ms": 7.804,
+            "root_render_cpu_ms": 1.565
+          },
+          {
+            "tick": 2510,
+            "wall_ms": 8.547,
+            "objects": 2674,
+            "draws": 1958,
+            "root_gpu_ms": 7.881,
+            "root_render_cpu_ms": 2.055
+          },
+          {
+            "tick": 2511,
+            "wall_ms": 8.944,
+            "objects": 2668,
+            "draws": 1951,
+            "root_gpu_ms": 7.719,
+            "root_render_cpu_ms": 1.666
+          },
+          {
+            "tick": 2511,
+            "wall_ms": 8.966,
+            "objects": 2668,
+            "draws": 1951,
+            "root_gpu_ms": 8.812,
+            "root_render_cpu_ms": 1.742
+          },
+          {
+            "tick": 2512,
+            "wall_ms": 9.359,
+            "objects": 2666,
+            "draws": 1946,
+            "root_gpu_ms": 7.997,
+            "root_render_cpu_ms": 2.392
+          },
+          {
+            "tick": 2513,
+            "wall_ms": 9.927,
+            "objects": 2665,
+            "draws": 1948,
+            "root_gpu_ms": 8.579,
+            "root_render_cpu_ms": 2.166
+          },
+          {
+            "tick": 2514,
+            "wall_ms": 8.984,
+            "objects": 2667,
+            "draws": 1950,
+            "root_gpu_ms": 7.808,
+            "root_render_cpu_ms": 1.894
+          },
+          {
+            "tick": 2515,
+            "wall_ms": 8.91,
+            "objects": 2658,
+            "draws": 1942,
+            "root_gpu_ms": 7.813,
+            "root_render_cpu_ms": 1.635
+          },
+          {
+            "tick": 2516,
+            "wall_ms": 8.833,
+            "objects": 2673,
+            "draws": 1942,
+            "root_gpu_ms": 7.756,
+            "root_render_cpu_ms": 1.558
+          },
+          {
+            "tick": 2517,
+            "wall_ms": 8.879,
+            "objects": 2688,
+            "draws": 1951,
+            "root_gpu_ms": 7.779,
+            "root_render_cpu_ms": 1.723
+          },
+          {
+            "tick": 2518,
+            "wall_ms": 8.923,
+            "objects": 2719,
+            "draws": 1978,
+            "root_gpu_ms": 7.803,
+            "root_render_cpu_ms": 1.744
+          },
+          {
+            "tick": 2519,
+            "wall_ms": 8.669,
+            "objects": 2721,
+            "draws": 1983,
+            "root_gpu_ms": 7.699,
+            "root_render_cpu_ms": 1.665
+          },
+          {
+            "tick": 2520,
+            "wall_ms": 8.765,
+            "objects": 2718,
+            "draws": 1984,
+            "root_gpu_ms": 7.644,
+            "root_render_cpu_ms": 1.739
+          },
+          {
+            "tick": 2520,
+            "wall_ms": 8.932,
+            "objects": 2722,
+            "draws": 1987,
+            "root_gpu_ms": 8.663,
+            "root_render_cpu_ms": 1.843
+          },
+          {
+            "tick": 2521,
+            "wall_ms": 9.195,
+            "objects": 2720,
+            "draws": 1984,
+            "root_gpu_ms": 7.998,
+            "root_render_cpu_ms": 1.599
+          },
+          {
+            "tick": 2522,
+            "wall_ms": 10.556,
+            "objects": 2719,
+            "draws": 1977,
+            "root_gpu_ms": 9.437,
+            "root_render_cpu_ms": 1.844
+          },
+          {
+            "tick": 2523,
+            "wall_ms": 8.595,
+            "objects": 2724,
+            "draws": 1974,
+            "root_gpu_ms": 7.651,
+            "root_render_cpu_ms": 1.704
+          },
+          {
+            "tick": 2524,
+            "wall_ms": 8.918,
+            "objects": 2727,
+            "draws": 1976,
+            "root_gpu_ms": 7.618,
+            "root_render_cpu_ms": 1.635
+          },
+          {
+            "tick": 2525,
+            "wall_ms": 8.637,
+            "objects": 2726,
+            "draws": 1974,
+            "root_gpu_ms": 7.68,
+            "root_render_cpu_ms": 1.578
+          },
+          {
+            "tick": 2526,
+            "wall_ms": 8.908,
+            "objects": 2720,
+            "draws": 1967,
+            "root_gpu_ms": 7.694,
+            "root_render_cpu_ms": 1.711
+          },
+          {
+            "tick": 2527,
+            "wall_ms": 8.609,
+            "objects": 2719,
+            "draws": 1966,
+            "root_gpu_ms": 7.59,
+            "root_render_cpu_ms": 2.012
+          },
+          {
+            "tick": 2528,
+            "wall_ms": 9.337,
+            "objects": 2397,
+            "draws": 1736,
+            "root_gpu_ms": 8.744,
+            "root_render_cpu_ms": 1.719
+          },
+          {
+            "tick": 2529,
+            "wall_ms": 8.782,
+            "objects": 2189,
+            "draws": 1533,
+            "root_gpu_ms": 7.693,
+            "root_render_cpu_ms": 1.899
+          },
+          {
+            "tick": 2536,
+            "wall_ms": 8.723,
+            "objects": 1469,
+            "draws": 840,
+            "root_gpu_ms": 8.512,
+            "root_render_cpu_ms": 1.446
+          },
+          {
+            "tick": 2537,
+            "wall_ms": 8.504,
+            "objects": 1473,
+            "draws": 844,
+            "root_gpu_ms": 7.2,
+            "root_render_cpu_ms": 1.364
+          },
+          {
+            "tick": 2538,
+            "wall_ms": 9.704,
+            "objects": 1443,
+            "draws": 838,
+            "root_gpu_ms": 8.553,
+            "root_render_cpu_ms": 1.435
+          },
+          {
+            "tick": 2540,
+            "wall_ms": 8.409,
+            "objects": 1389,
+            "draws": 794,
+            "root_gpu_ms": 7.331,
+            "root_render_cpu_ms": 1.421
+          },
+          {
+            "tick": 2552,
+            "wall_ms": 8.38,
+            "objects": 1323,
+            "draws": 738,
+            "root_gpu_ms": 7.059,
+            "root_render_cpu_ms": 1.201
+          },
+          {
+            "tick": 2555,
+            "wall_ms": 9.62,
+            "objects": 1325,
+            "draws": 743,
+            "root_gpu_ms": 7.048,
+            "root_render_cpu_ms": 1.132
+          },
+          {
+            "tick": 2569,
+            "wall_ms": 9.635,
+            "objects": 2143,
+            "draws": 1593,
+            "root_gpu_ms": 7.18,
+            "root_render_cpu_ms": 1.774
+          },
+          {
+            "tick": 2570,
+            "wall_ms": 8.873,
+            "objects": 2166,
+            "draws": 1608,
+            "root_gpu_ms": 7.8,
+            "root_render_cpu_ms": 1.792
+          },
+          {
+            "tick": 2571,
+            "wall_ms": 9.077,
+            "objects": 2225,
+            "draws": 1655,
+            "root_gpu_ms": 8.052,
+            "root_render_cpu_ms": 1.752
+          },
+          {
+            "tick": 2572,
+            "wall_ms": 8.486,
+            "objects": 2450,
+            "draws": 1839,
+            "root_gpu_ms": 7.369,
+            "root_render_cpu_ms": 2.051
+          },
+          {
+            "tick": 2574,
+            "wall_ms": 8.646,
+            "objects": 2560,
+            "draws": 1925,
+            "root_gpu_ms": 7.391,
+            "root_render_cpu_ms": 1.681
+          },
+          {
+            "tick": 2575,
+            "wall_ms": 8.385,
+            "objects": 2565,
+            "draws": 1926,
+            "root_gpu_ms": 7.479,
+            "root_render_cpu_ms": 1.893
+          },
+          {
+            "tick": 2576,
+            "wall_ms": 8.604,
+            "objects": 2550,
+            "draws": 1894,
+            "root_gpu_ms": 7.622,
+            "root_render_cpu_ms": 1.681
+          },
+          {
+            "tick": 2577,
+            "wall_ms": 8.745,
+            "objects": 2510,
+            "draws": 1854,
+            "root_gpu_ms": 7.684,
+            "root_render_cpu_ms": 1.72
+          },
+          {
+            "tick": 2578,
+            "wall_ms": 8.721,
+            "objects": 2400,
+            "draws": 1742,
+            "root_gpu_ms": 7.647,
+            "root_render_cpu_ms": 1.615
+          },
+          {
+            "tick": 2579,
+            "wall_ms": 8.566,
+            "objects": 2571,
+            "draws": 1915,
+            "root_gpu_ms": 7.548,
+            "root_render_cpu_ms": 1.607
+          },
+          {
+            "tick": 2580,
+            "wall_ms": 8.58,
+            "objects": 2570,
+            "draws": 1916,
+            "root_gpu_ms": 7.502,
+            "root_render_cpu_ms": 1.839
+          },
+          {
+            "tick": 2581,
+            "wall_ms": 8.438,
+            "objects": 2585,
+            "draws": 1929,
+            "root_gpu_ms": 7.427,
+            "root_render_cpu_ms": 1.636
+          },
+          {
+            "tick": 2582,
+            "wall_ms": 8.392,
+            "objects": 2582,
+            "draws": 1924,
+            "root_gpu_ms": 7.342,
+            "root_render_cpu_ms": 1.744
+          },
+          {
+            "tick": 2583,
+            "wall_ms": 9.214,
+            "objects": 2584,
+            "draws": 1929,
+            "root_gpu_ms": 8.337,
+            "root_render_cpu_ms": 1.702
+          },
+          {
+            "tick": 2584,
+            "wall_ms": 9.246,
+            "objects": 2545,
+            "draws": 1904,
+            "root_gpu_ms": 8.263,
+            "root_render_cpu_ms": 1.992
+          },
+          {
+            "tick": 2585,
+            "wall_ms": 8.36,
+            "objects": 2535,
+            "draws": 1900,
+            "root_gpu_ms": 7.373,
+            "root_render_cpu_ms": 1.749
+          },
+          {
+            "tick": 2587,
+            "wall_ms": 8.682,
+            "objects": 2548,
+            "draws": 1900,
+            "root_gpu_ms": 7.479,
+            "root_render_cpu_ms": 1.659
+          },
+          {
+            "tick": 2588,
+            "wall_ms": 8.567,
+            "objects": 2558,
+            "draws": 1908,
+            "root_gpu_ms": 7.367,
+            "root_render_cpu_ms": 1.71
+          },
+          {
+            "tick": 2589,
+            "wall_ms": 8.409,
+            "objects": 2575,
+            "draws": 1920,
+            "root_gpu_ms": 7.404,
+            "root_render_cpu_ms": 1.946
+          },
+          {
+            "tick": 2590,
+            "wall_ms": 8.447,
+            "objects": 2599,
+            "draws": 1946,
+            "root_gpu_ms": 7.351,
+            "root_render_cpu_ms": 1.567
+          },
+          {
+            "tick": 2591,
+            "wall_ms": 8.406,
+            "objects": 2601,
+            "draws": 1946,
+            "root_gpu_ms": 7.392,
+            "root_render_cpu_ms": 1.601
+          },
+          {
+            "tick": 2592,
+            "wall_ms": 8.576,
+            "objects": 2603,
+            "draws": 1944,
+            "root_gpu_ms": 7.372,
+            "root_render_cpu_ms": 2.306
+          },
+          {
+            "tick": 2593,
+            "wall_ms": 8.418,
+            "objects": 2604,
+            "draws": 1946,
+            "root_gpu_ms": 7.367,
+            "root_render_cpu_ms": 1.621
+          },
+          {
+            "tick": 2594,
+            "wall_ms": 8.442,
+            "objects": 2599,
+            "draws": 1939,
+            "root_gpu_ms": 7.378,
+            "root_render_cpu_ms": 1.625
+          },
+          {
+            "tick": 2595,
+            "wall_ms": 8.388,
+            "objects": 2607,
+            "draws": 1948,
+            "root_gpu_ms": 7.399,
+            "root_render_cpu_ms": 1.704
+          },
+          {
+            "tick": 2596,
+            "wall_ms": 8.472,
+            "objects": 2606,
+            "draws": 1951,
+            "root_gpu_ms": 7.374,
+            "root_render_cpu_ms": 1.629
+          },
+          {
+            "tick": 2597,
+            "wall_ms": 8.469,
+            "objects": 2605,
+            "draws": 1948,
+            "root_gpu_ms": 7.443,
+            "root_render_cpu_ms": 1.663
+          },
+          {
+            "tick": 2598,
+            "wall_ms": 8.605,
+            "objects": 2858,
+            "draws": 2194,
+            "root_gpu_ms": 7.545,
+            "root_render_cpu_ms": 1.927
+          },
+          {
+            "tick": 2599,
+            "wall_ms": 9.651,
+            "objects": 2599,
+            "draws": 1941,
+            "root_gpu_ms": 8.532,
+            "root_render_cpu_ms": 2.031
+          },
+          {
+            "tick": 2600,
+            "wall_ms": 10.242,
+            "objects": 2597,
+            "draws": 1942,
+            "root_gpu_ms": 9.095,
+            "root_render_cpu_ms": 1.885
+          },
+          {
+            "tick": 2601,
+            "wall_ms": 8.907,
+            "objects": 2597,
+            "draws": 1943,
+            "root_gpu_ms": 7.875,
+            "root_render_cpu_ms": 1.907
+          }
+        ],
+        "samples": 230
+      }
+    ],
+    "R4": [
+      {
+        "run": "build-0-0",
+        "worst": {
+          "tick": 1588,
+          "wall_ms": 13.251,
+          "objects": 1710,
+          "draws": 897,
+          "root_gpu_ms": 6.718,
+          "root_render_cpu_ms": 1.583
+        },
+        "turn": {
+          "tick": 2568,
+          "wall_ms": 10.347,
+          "objects": 1575,
+          "draws": 976,
+          "root_gpu_ms": 6.679,
+          "root_render_cpu_ms": 2.335
+        },
+        "over_budget": [
+          {
+            "tick": 2490,
+            "wall_ms": 8.654,
+            "objects": 1882,
+            "draws": 1189,
+            "root_gpu_ms": 7.62,
+            "root_render_cpu_ms": 1.257
+          },
+          {
+            "tick": 2491,
+            "wall_ms": 8.566,
+            "objects": 1884,
+            "draws": 1191,
+            "root_gpu_ms": 7.415,
+            "root_render_cpu_ms": 1.313
+          },
+          {
+            "tick": 2492,
+            "wall_ms": 8.662,
+            "objects": 1883,
+            "draws": 1188,
+            "root_gpu_ms": 7.653,
+            "root_render_cpu_ms": 1.444
+          },
+          {
+            "tick": 2493,
+            "wall_ms": 8.807,
+            "objects": 1880,
+            "draws": 1183,
+            "root_gpu_ms": 7.631,
+            "root_render_cpu_ms": 1.39
+          },
+          {
+            "tick": 2494,
+            "wall_ms": 8.902,
+            "objects": 1866,
+            "draws": 1172,
+            "root_gpu_ms": 7.734,
+            "root_render_cpu_ms": 1.51
+          },
+          {
+            "tick": 2495,
+            "wall_ms": 8.873,
+            "objects": 1861,
+            "draws": 1163,
+            "root_gpu_ms": 7.715,
+            "root_render_cpu_ms": 1.562
+          },
+          {
+            "tick": 2496,
+            "wall_ms": 8.814,
+            "objects": 1850,
+            "draws": 1155,
+            "root_gpu_ms": 7.691,
+            "root_render_cpu_ms": 1.628
+          },
+          {
+            "tick": 2497,
+            "wall_ms": 8.576,
+            "objects": 1837,
+            "draws": 1146,
+            "root_gpu_ms": 7.599,
+            "root_render_cpu_ms": 1.282
+          },
+          {
+            "tick": 2498,
+            "wall_ms": 8.589,
+            "objects": 1841,
+            "draws": 1147,
+            "root_gpu_ms": 7.543,
+            "root_render_cpu_ms": 1.58
+          },
+          {
+            "tick": 2499,
+            "wall_ms": 8.417,
+            "objects": 1838,
+            "draws": 1145,
+            "root_gpu_ms": 7.462,
+            "root_render_cpu_ms": 1.367
+          },
+          {
+            "tick": 2500,
+            "wall_ms": 8.657,
+            "objects": 1843,
+            "draws": 1152,
+            "root_gpu_ms": 7.582,
+            "root_render_cpu_ms": 1.332
+          },
+          {
+            "tick": 2501,
+            "wall_ms": 8.545,
+            "objects": 1843,
+            "draws": 1156,
+            "root_gpu_ms": 7.502,
+            "root_render_cpu_ms": 1.294
+          },
+          {
+            "tick": 2502,
+            "wall_ms": 8.559,
+            "objects": 1836,
+            "draws": 1154,
+            "root_gpu_ms": 7.564,
+            "root_render_cpu_ms": 1.345
+          },
+          {
+            "tick": 2503,
+            "wall_ms": 8.549,
+            "objects": 1846,
+            "draws": 1164,
+            "root_gpu_ms": 7.538,
+            "root_render_cpu_ms": 1.31
+          },
+          {
+            "tick": 2504,
+            "wall_ms": 8.537,
+            "objects": 1837,
+            "draws": 1157,
+            "root_gpu_ms": 7.534,
+            "root_render_cpu_ms": 1.39
+          },
+          {
+            "tick": 2505,
+            "wall_ms": 8.624,
+            "objects": 1836,
+            "draws": 1156,
+            "root_gpu_ms": 7.449,
+            "root_render_cpu_ms": 1.555
+          },
+          {
+            "tick": 2506,
+            "wall_ms": 8.563,
+            "objects": 1830,
+            "draws": 1154,
+            "root_gpu_ms": 7.542,
+            "root_render_cpu_ms": 1.33
+          },
+          {
+            "tick": 2507,
+            "wall_ms": 8.486,
+            "objects": 1830,
+            "draws": 1154,
+            "root_gpu_ms": 7.478,
+            "root_render_cpu_ms": 1.267
+          },
+          {
+            "tick": 2508,
+            "wall_ms": 8.501,
+            "objects": 1832,
+            "draws": 1156,
+            "root_gpu_ms": 7.439,
+            "root_render_cpu_ms": 1.395
+          },
+          {
+            "tick": 2509,
+            "wall_ms": 8.66,
+            "objects": 1834,
+            "draws": 1158,
+            "root_gpu_ms": 7.45,
+            "root_render_cpu_ms": 1.232
+          },
+          {
+            "tick": 2510,
+            "wall_ms": 8.487,
+            "objects": 1831,
+            "draws": 1157,
+            "root_gpu_ms": 7.407,
+            "root_render_cpu_ms": 1.227
+          },
+          {
+            "tick": 2511,
+            "wall_ms": 8.603,
+            "objects": 1826,
+            "draws": 1150,
+            "root_gpu_ms": 7.448,
+            "root_render_cpu_ms": 1.534
+          },
+          {
+            "tick": 2511,
+            "wall_ms": 8.478,
+            "objects": 1825,
+            "draws": 1149,
+            "root_gpu_ms": 8.313,
+            "root_render_cpu_ms": 1.541
+          },
+          {
+            "tick": 2512,
+            "wall_ms": 8.504,
+            "objects": 1825,
+            "draws": 1149,
+            "root_gpu_ms": 7.536,
+            "root_render_cpu_ms": 1.312
+          },
+          {
+            "tick": 2512,
+            "wall_ms": 8.403,
+            "objects": 1825,
+            "draws": 1152,
+            "root_gpu_ms": 8.148,
+            "root_render_cpu_ms": 1.472
+          },
+          {
+            "tick": 2513,
+            "wall_ms": 8.735,
+            "objects": 1825,
+            "draws": 1152,
+            "root_gpu_ms": 7.431,
+            "root_render_cpu_ms": 1.316
+          },
+          {
+            "tick": 2514,
+            "wall_ms": 8.367,
+            "objects": 1829,
+            "draws": 1155,
+            "root_gpu_ms": 7.371,
+            "root_render_cpu_ms": 1.352
+          },
+          {
+            "tick": 2515,
+            "wall_ms": 8.472,
+            "objects": 1821,
+            "draws": 1147,
+            "root_gpu_ms": 7.359,
+            "root_render_cpu_ms": 1.696
+          },
+          {
+            "tick": 2516,
+            "wall_ms": 8.424,
+            "objects": 1834,
+            "draws": 1146,
+            "root_gpu_ms": 7.308,
+            "root_render_cpu_ms": 1.352
+          },
+          {
+            "tick": 2517,
+            "wall_ms": 8.57,
+            "objects": 1846,
+            "draws": 1152,
+            "root_gpu_ms": 7.471,
+            "root_render_cpu_ms": 1.272
+          },
+          {
+            "tick": 2518,
+            "wall_ms": 8.456,
+            "objects": 1864,
+            "draws": 1166,
+            "root_gpu_ms": 7.515,
+            "root_render_cpu_ms": 1.269
+          },
+          {
+            "tick": 2519,
+            "wall_ms": 8.523,
+            "objects": 1864,
+            "draws": 1167,
+            "root_gpu_ms": 7.502,
+            "root_render_cpu_ms": 1.313
+          },
+          {
+            "tick": 2520,
+            "wall_ms": 8.461,
+            "objects": 1865,
+            "draws": 1171,
+            "root_gpu_ms": 7.477,
+            "root_render_cpu_ms": 1.339
+          },
+          {
+            "tick": 2521,
+            "wall_ms": 8.597,
+            "objects": 1868,
+            "draws": 1176,
+            "root_gpu_ms": 7.508,
+            "root_render_cpu_ms": 1.321
+          },
+          {
+            "tick": 2522,
+            "wall_ms": 8.493,
+            "objects": 1873,
+            "draws": 1176,
+            "root_gpu_ms": 7.533,
+            "root_render_cpu_ms": 1.396
+          },
+          {
+            "tick": 2522,
+            "wall_ms": 9.454,
+            "objects": 1879,
+            "draws": 1176,
+            "root_gpu_ms": 9.074,
+            "root_render_cpu_ms": 1.449
+          },
+          {
+            "tick": 2523,
+            "wall_ms": 8.53,
+            "objects": 1879,
+            "draws": 1169,
+            "root_gpu_ms": 7.457,
+            "root_render_cpu_ms": 1.316
+          },
+          {
+            "tick": 2524,
+            "wall_ms": 8.573,
+            "objects": 1886,
+            "draws": 1176,
+            "root_gpu_ms": 7.426,
+            "root_render_cpu_ms": 1.36
+          },
+          {
+            "tick": 2525,
+            "wall_ms": 8.529,
+            "objects": 1885,
+            "draws": 1172,
+            "root_gpu_ms": 7.365,
+            "root_render_cpu_ms": 1.249
+          },
+          {
+            "tick": 2526,
+            "wall_ms": 8.502,
+            "objects": 1878,
+            "draws": 1165,
+            "root_gpu_ms": 7.454,
+            "root_render_cpu_ms": 1.259
+          },
+          {
+            "tick": 2527,
+            "wall_ms": 8.447,
+            "objects": 1880,
+            "draws": 1165,
+            "root_gpu_ms": 7.431,
+            "root_render_cpu_ms": 1.273
+          },
+          {
+            "tick": 2527,
+            "wall_ms": 8.529,
+            "objects": 1653,
+            "draws": 1021,
+            "root_gpu_ms": 8.268,
+            "root_render_cpu_ms": 1.411
+          },
+          {
+            "tick": 2538,
+            "wall_ms": 9.247,
+            "objects": 1172,
+            "draws": 572,
+            "root_gpu_ms": 8.107,
+            "root_render_cpu_ms": 1.212
+          },
+          {
+            "tick": 2554,
+            "wall_ms": 10.119,
+            "objects": 1103,
+            "draws": 528,
+            "root_gpu_ms": 6.763,
+            "root_render_cpu_ms": 1.255
+          },
+          {
+            "tick": 2568,
+            "wall_ms": 10.347,
+            "objects": 1575,
+            "draws": 976,
+            "root_gpu_ms": 6.679,
+            "root_render_cpu_ms": 2.335
+          },
+          {
+            "tick": 2569,
+            "wall_ms": 8.52,
+            "objects": 1617,
+            "draws": 1002,
+            "root_gpu_ms": 7.654,
+            "root_render_cpu_ms": 2.563
+          },
+          {
+            "tick": 2570,
+            "wall_ms": 8.758,
+            "objects": 1537,
+            "draws": 999,
+            "root_gpu_ms": 7.521,
+            "root_render_cpu_ms": 2.006
+          },
+          {
+            "tick": 2571,
+            "wall_ms": 8.883,
+            "objects": 1566,
+            "draws": 1024,
+            "root_gpu_ms": 7.833,
+            "root_render_cpu_ms": 1.95
+          },
+          {
+            "tick": 2575,
+            "wall_ms": 9.48,
+            "objects": 1803,
+            "draws": 1200,
+            "root_gpu_ms": 7.488,
+            "root_render_cpu_ms": 1.576
+          },
+          {
+            "tick": 2576,
+            "wall_ms": 8.392,
+            "objects": 1814,
+            "draws": 1192,
+            "root_gpu_ms": 7.371,
+            "root_render_cpu_ms": 1.694
+          },
+          {
+            "tick": 2578,
+            "wall_ms": 8.469,
+            "objects": 1729,
+            "draws": 1105,
+            "root_gpu_ms": 7.343,
+            "root_render_cpu_ms": 1.446
+          },
+          {
+            "tick": 2579,
+            "wall_ms": 8.619,
+            "objects": 1779,
+            "draws": 1161,
+            "root_gpu_ms": 7.586,
+            "root_render_cpu_ms": 1.723
+          },
+          {
+            "tick": 2580,
+            "wall_ms": 8.53,
+            "objects": 1773,
+            "draws": 1161,
+            "root_gpu_ms": 7.262,
+            "root_render_cpu_ms": 1.416
+          },
+          {
+            "tick": 2582,
+            "wall_ms": 8.399,
+            "objects": 1770,
+            "draws": 1157,
+            "root_gpu_ms": 8.218,
+            "root_render_cpu_ms": 1.561
+          },
+          {
+            "tick": 2583,
+            "wall_ms": 8.335,
+            "objects": 1771,
+            "draws": 1158,
+            "root_gpu_ms": 7.268,
+            "root_render_cpu_ms": 2.196
+          },
+          {
+            "tick": 2584,
+            "wall_ms": 8.913,
+            "objects": 1733,
+            "draws": 1133,
+            "root_gpu_ms": 7.891,
+            "root_render_cpu_ms": 1.812
+          },
+          {
+            "tick": 2595,
+            "wall_ms": 8.583,
+            "objects": 1777,
+            "draws": 1158,
+            "root_gpu_ms": 7.372,
+            "root_render_cpu_ms": 1.31
+          },
+          {
+            "tick": 2596,
+            "wall_ms": 8.504,
+            "objects": 1779,
+            "draws": 1163,
+            "root_gpu_ms": 7.176,
+            "root_render_cpu_ms": 1.773
+          },
+          {
+            "tick": 2598,
+            "wall_ms": 8.41,
+            "objects": 1776,
+            "draws": 1159,
+            "root_gpu_ms": 7.321,
+            "root_render_cpu_ms": 1.765
+          },
+          {
+            "tick": 2599,
+            "wall_ms": 8.742,
+            "objects": 1776,
+            "draws": 1158,
+            "root_gpu_ms": 7.527,
+            "root_render_cpu_ms": 1.525
+          },
+          {
+            "tick": 2600,
+            "wall_ms": 9.451,
+            "objects": 1767,
+            "draws": 1154,
+            "root_gpu_ms": 8.457,
+            "root_render_cpu_ms": 1.551
+          },
+          {
+            "tick": 2601,
+            "wall_ms": 8.571,
+            "objects": 1773,
+            "draws": 1164,
+            "root_gpu_ms": 7.43,
+            "root_render_cpu_ms": 1.377
+          }
+        ],
+        "samples": 241
+      },
+      {
+        "run": "build-1-0",
+        "worst": {
+          "tick": 1372,
+          "wall_ms": 11.788,
+          "objects": 814,
+          "draws": 690,
+          "root_gpu_ms": 5.197,
+          "root_render_cpu_ms": 1.535
+        },
+        "turn": {
+          "tick": 2522,
+          "wall_ms": 10.011,
+          "objects": 1873,
+          "draws": 1176,
+          "root_gpu_ms": 8.915,
+          "root_render_cpu_ms": 1.447
+        },
+        "over_budget": [
+          {
+            "tick": 2490,
+            "wall_ms": 8.763,
+            "objects": 1885,
+            "draws": 1195,
+            "root_gpu_ms": 7.863,
+            "root_render_cpu_ms": 1.289
+          },
+          {
+            "tick": 2491,
+            "wall_ms": 8.919,
+            "objects": 1887,
+            "draws": 1197,
+            "root_gpu_ms": 7.873,
+            "root_render_cpu_ms": 1.289
+          },
+          {
+            "tick": 2492,
+            "wall_ms": 8.763,
+            "objects": 1886,
+            "draws": 1194,
+            "root_gpu_ms": 7.956,
+            "root_render_cpu_ms": 1.39
+          },
+          {
+            "tick": 2493,
+            "wall_ms": 8.903,
+            "objects": 1884,
+            "draws": 1190,
+            "root_gpu_ms": 7.723,
+            "root_render_cpu_ms": 1.398
+          },
+          {
+            "tick": 2494,
+            "wall_ms": 8.918,
+            "objects": 1870,
+            "draws": 1179,
+            "root_gpu_ms": 7.847,
+            "root_render_cpu_ms": 1.284
+          },
+          {
+            "tick": 2494,
+            "wall_ms": 8.385,
+            "objects": 1862,
+            "draws": 1167,
+            "root_gpu_ms": 8.12,
+            "root_render_cpu_ms": 1.331
+          },
+          {
+            "tick": 2495,
+            "wall_ms": 9.045,
+            "objects": 1864,
+            "draws": 1169,
+            "root_gpu_ms": 7.899,
+            "root_render_cpu_ms": 1.29
+          },
+          {
+            "tick": 2496,
+            "wall_ms": 9.049,
+            "objects": 1854,
+            "draws": 1160,
+            "root_gpu_ms": 7.91,
+            "root_render_cpu_ms": 1.335
+          },
+          {
+            "tick": 2497,
+            "wall_ms": 8.839,
+            "objects": 1835,
+            "draws": 1147,
+            "root_gpu_ms": 7.788,
+            "root_render_cpu_ms": 1.502
+          },
+          {
+            "tick": 2498,
+            "wall_ms": 8.861,
+            "objects": 1839,
+            "draws": 1148,
+            "root_gpu_ms": 7.715,
+            "root_render_cpu_ms": 1.348
+          },
+          {
+            "tick": 2499,
+            "wall_ms": 8.837,
+            "objects": 1839,
+            "draws": 1149,
+            "root_gpu_ms": 7.676,
+            "root_render_cpu_ms": 1.274
+          },
+          {
+            "tick": 2500,
+            "wall_ms": 8.627,
+            "objects": 1837,
+            "draws": 1152,
+            "root_gpu_ms": 7.718,
+            "root_render_cpu_ms": 1.322
+          },
+          {
+            "tick": 2501,
+            "wall_ms": 8.819,
+            "objects": 1835,
+            "draws": 1155,
+            "root_gpu_ms": 7.676,
+            "root_render_cpu_ms": 1.357
+          },
+          {
+            "tick": 2502,
+            "wall_ms": 8.81,
+            "objects": 1827,
+            "draws": 1152,
+            "root_gpu_ms": 7.641,
+            "root_render_cpu_ms": 1.407
+          },
+          {
+            "tick": 2503,
+            "wall_ms": 8.802,
+            "objects": 1840,
+            "draws": 1164,
+            "root_gpu_ms": 7.682,
+            "root_render_cpu_ms": 1.426
+          },
+          {
+            "tick": 2504,
+            "wall_ms": 8.71,
+            "objects": 1838,
+            "draws": 1162,
+            "root_gpu_ms": 7.639,
+            "root_render_cpu_ms": 1.224
+          },
+          {
+            "tick": 2505,
+            "wall_ms": 8.81,
+            "objects": 1837,
+            "draws": 1161,
+            "root_gpu_ms": 7.69,
+            "root_render_cpu_ms": 1.325
+          },
+          {
+            "tick": 2506,
+            "wall_ms": 8.689,
+            "objects": 1838,
+            "draws": 1163,
+            "root_gpu_ms": 7.651,
+            "root_render_cpu_ms": 1.25
+          },
+          {
+            "tick": 2507,
+            "wall_ms": 8.787,
+            "objects": 1831,
+            "draws": 1158,
+            "root_gpu_ms": 7.646,
+            "root_render_cpu_ms": 1.293
+          },
+          {
+            "tick": 2508,
+            "wall_ms": 8.654,
+            "objects": 1831,
+            "draws": 1158,
+            "root_gpu_ms": 7.652,
+            "root_render_cpu_ms": 1.491
+          },
+          {
+            "tick": 2509,
+            "wall_ms": 8.813,
+            "objects": 1834,
+            "draws": 1161,
+            "root_gpu_ms": 7.643,
+            "root_render_cpu_ms": 1.307
+          },
+          {
+            "tick": 2510,
+            "wall_ms": 8.864,
+            "objects": 1832,
+            "draws": 1161,
+            "root_gpu_ms": 7.651,
+            "root_render_cpu_ms": 1.294
+          },
+          {
+            "tick": 2511,
+            "wall_ms": 8.824,
+            "objects": 1826,
+            "draws": 1154,
+            "root_gpu_ms": 7.661,
+            "root_render_cpu_ms": 1.602
+          },
+          {
+            "tick": 2511,
+            "wall_ms": 8.698,
+            "objects": 1825,
+            "draws": 1153,
+            "root_gpu_ms": 8.541,
+            "root_render_cpu_ms": 1.936
+          },
+          {
+            "tick": 2512,
+            "wall_ms": 8.938,
+            "objects": 1825,
+            "draws": 1153,
+            "root_gpu_ms": 7.836,
+            "root_render_cpu_ms": 1.43
+          },
+          {
+            "tick": 2513,
+            "wall_ms": 9.661,
+            "objects": 1825,
+            "draws": 1156,
+            "root_gpu_ms": 8.411,
+            "root_render_cpu_ms": 1.439
+          },
+          {
+            "tick": 2514,
+            "wall_ms": 8.754,
+            "objects": 1831,
+            "draws": 1161,
+            "root_gpu_ms": 7.608,
+            "root_render_cpu_ms": 1.839
+          },
+          {
+            "tick": 2515,
+            "wall_ms": 8.786,
+            "objects": 1821,
+            "draws": 1151,
+            "root_gpu_ms": 7.614,
+            "root_render_cpu_ms": 1.296
+          },
+          {
+            "tick": 2516,
+            "wall_ms": 8.407,
+            "objects": 1835,
+            "draws": 1151,
+            "root_gpu_ms": 7.454,
+            "root_render_cpu_ms": 1.335
+          },
+          {
+            "tick": 2517,
+            "wall_ms": 8.473,
+            "objects": 1847,
+            "draws": 1157,
+            "root_gpu_ms": 7.419,
+            "root_render_cpu_ms": 1.443
+          },
+          {
+            "tick": 2518,
+            "wall_ms": 8.608,
+            "objects": 1865,
+            "draws": 1171,
+            "root_gpu_ms": 7.392,
+            "root_render_cpu_ms": 1.761
+          },
+          {
+            "tick": 2519,
+            "wall_ms": 8.615,
+            "objects": 1866,
+            "draws": 1173,
+            "root_gpu_ms": 7.396,
+            "root_render_cpu_ms": 1.308
+          },
+          {
+            "tick": 2522,
+            "wall_ms": 10.011,
+            "objects": 1873,
+            "draws": 1176,
+            "root_gpu_ms": 8.915,
+            "root_render_cpu_ms": 1.447
+          },
+          {
+            "tick": 2523,
+            "wall_ms": 8.412,
+            "objects": 1879,
+            "draws": 1173,
+            "root_gpu_ms": 7.321,
+            "root_render_cpu_ms": 1.447
+          },
+          {
+            "tick": 2524,
+            "wall_ms": 8.356,
+            "objects": 1886,
+            "draws": 1178,
+            "root_gpu_ms": 7.304,
+            "root_render_cpu_ms": 1.286
+          },
+          {
+            "tick": 2537,
+            "wall_ms": 8.501,
+            "objects": 1173,
+            "draws": 573,
+            "root_gpu_ms": 8.426,
+            "root_render_cpu_ms": 1.143
+          },
+          {
+            "tick": 2555,
+            "wall_ms": 9.649,
+            "objects": 1101,
+            "draws": 526,
+            "root_gpu_ms": 6.95,
+            "root_render_cpu_ms": 1.145
+          },
+          {
+            "tick": 2568,
+            "wall_ms": 9.347,
+            "objects": 1574,
+            "draws": 975,
+            "root_gpu_ms": 6.799,
+            "root_render_cpu_ms": 1.595
+          },
+          {
+            "tick": 2570,
+            "wall_ms": 8.757,
+            "objects": 1537,
+            "draws": 1005,
+            "root_gpu_ms": 7.624,
+            "root_render_cpu_ms": 1.379
+          },
+          {
+            "tick": 2571,
+            "wall_ms": 9.098,
+            "objects": 1565,
+            "draws": 1027,
+            "root_gpu_ms": 8.034,
+            "root_render_cpu_ms": 1.493
+          },
+          {
+            "tick": 2574,
+            "wall_ms": 8.586,
+            "objects": 1756,
+            "draws": 1163,
+            "root_gpu_ms": 7.274,
+            "root_render_cpu_ms": 1.456
+          },
+          {
+            "tick": 2575,
+            "wall_ms": 8.52,
+            "objects": 1804,
+            "draws": 1206,
+            "root_gpu_ms": 7.359,
+            "root_render_cpu_ms": 1.424
+          },
+          {
+            "tick": 2576,
+            "wall_ms": 8.459,
+            "objects": 1813,
+            "draws": 1195,
+            "root_gpu_ms": 7.469,
+            "root_render_cpu_ms": 1.294
+          },
+          {
+            "tick": 2577,
+            "wall_ms": 8.562,
+            "objects": 1787,
+            "draws": 1168,
+            "root_gpu_ms": 7.481,
+            "root_render_cpu_ms": 1.344
+          },
+          {
+            "tick": 2578,
+            "wall_ms": 8.527,
+            "objects": 1728,
+            "draws": 1107,
+            "root_gpu_ms": 7.443,
+            "root_render_cpu_ms": 1.311
+          },
+          {
+            "tick": 2579,
+            "wall_ms": 8.423,
+            "objects": 1778,
+            "draws": 1164,
+            "root_gpu_ms": 7.36,
+            "root_render_cpu_ms": 1.523
+          },
+          {
+            "tick": 2581,
+            "wall_ms": 8.36,
+            "objects": 1775,
+            "draws": 1165,
+            "root_gpu_ms": 7.265,
+            "root_render_cpu_ms": 1.254
+          },
+          {
+            "tick": 2582,
+            "wall_ms": 8.38,
+            "objects": 1772,
+            "draws": 1160,
+            "root_gpu_ms": 7.265,
+            "root_render_cpu_ms": 1.294
+          },
+          {
+            "tick": 2582,
+            "wall_ms": 8.524,
+            "objects": 1770,
+            "draws": 1162,
+            "root_gpu_ms": 8.161,
+            "root_render_cpu_ms": 1.545
+          },
+          {
+            "tick": 2583,
+            "wall_ms": 8.566,
+            "objects": 1772,
+            "draws": 1163,
+            "root_gpu_ms": 7.426,
+            "root_render_cpu_ms": 1.501
+          },
+          {
+            "tick": 2584,
+            "wall_ms": 9.226,
+            "objects": 1734,
+            "draws": 1138,
+            "root_gpu_ms": 8.039,
+            "root_render_cpu_ms": 1.855
+          },
+          {
+            "tick": 2587,
+            "wall_ms": 8.54,
+            "objects": 1741,
+            "draws": 1136,
+            "root_gpu_ms": 7.173,
+            "root_render_cpu_ms": 1.356
+          },
+          {
+            "tick": 2588,
+            "wall_ms": 8.546,
+            "objects": 1748,
+            "draws": 1145,
+            "root_gpu_ms": 7.172,
+            "root_render_cpu_ms": 1.623
+          },
+          {
+            "tick": 2598,
+            "wall_ms": 8.344,
+            "objects": 1778,
+            "draws": 1165,
+            "root_gpu_ms": 7.168,
+            "root_render_cpu_ms": 1.913
+          },
+          {
+            "tick": 2599,
+            "wall_ms": 8.647,
+            "objects": 1778,
+            "draws": 1165,
+            "root_gpu_ms": 7.586,
+            "root_render_cpu_ms": 1.288
+          },
+          {
+            "tick": 2600,
+            "wall_ms": 9.661,
+            "objects": 1767,
+            "draws": 1158,
+            "root_gpu_ms": 8.439,
+            "root_render_cpu_ms": 1.446
+          },
+          {
+            "tick": 2601,
+            "wall_ms": 8.728,
+            "objects": 1766,
+            "draws": 1159,
+            "root_gpu_ms": 7.507,
+            "root_render_cpu_ms": 1.357
+          }
+        ],
+        "samples": 237
+      },
+      {
+        "run": "build-2-0",
+        "worst": {
+          "tick": 1372,
+          "wall_ms": 11.662,
+          "objects": 814,
+          "draws": 690,
+          "root_gpu_ms": 5.101,
+          "root_render_cpu_ms": 1.583
+        },
+        "turn": {
+          "tick": 2555,
+          "wall_ms": 9.812,
+          "objects": 1101,
+          "draws": 526,
+          "root_gpu_ms": 6.878,
+          "root_render_cpu_ms": 0.923
+        },
+        "over_budget": [
+          {
+            "tick": 2490,
+            "wall_ms": 8.936,
+            "objects": 1883,
+            "draws": 1192,
+            "root_gpu_ms": 7.764,
+            "root_render_cpu_ms": 1.321
+          },
+          {
+            "tick": 2491,
+            "wall_ms": 8.936,
+            "objects": 1886,
+            "draws": 1195,
+            "root_gpu_ms": 7.894,
+            "root_render_cpu_ms": 1.252
+          },
+          {
+            "tick": 2492,
+            "wall_ms": 9.017,
+            "objects": 1885,
+            "draws": 1192,
+            "root_gpu_ms": 7.894,
+            "root_render_cpu_ms": 1.542
+          },
+          {
+            "tick": 2493,
+            "wall_ms": 8.943,
+            "objects": 1882,
+            "draws": 1187,
+            "root_gpu_ms": 7.857,
+            "root_render_cpu_ms": 1.458
+          },
+          {
+            "tick": 2494,
+            "wall_ms": 9.074,
+            "objects": 1868,
+            "draws": 1176,
+            "root_gpu_ms": 7.944,
+            "root_render_cpu_ms": 1.496
+          },
+          {
+            "tick": 2495,
+            "wall_ms": 9.094,
+            "objects": 1860,
+            "draws": 1164,
+            "root_gpu_ms": 7.923,
+            "root_render_cpu_ms": 1.259
+          },
+          {
+            "tick": 2496,
+            "wall_ms": 8.935,
+            "objects": 1846,
+            "draws": 1154,
+            "root_gpu_ms": 7.87,
+            "root_render_cpu_ms": 1.57
+          },
+          {
+            "tick": 2497,
+            "wall_ms": 8.781,
+            "objects": 1833,
+            "draws": 1145,
+            "root_gpu_ms": 7.77,
+            "root_render_cpu_ms": 1.46
+          },
+          {
+            "tick": 2498,
+            "wall_ms": 8.908,
+            "objects": 1836,
+            "draws": 1145,
+            "root_gpu_ms": 7.692,
+            "root_render_cpu_ms": 1.364
+          },
+          {
+            "tick": 2499,
+            "wall_ms": 8.872,
+            "objects": 1834,
+            "draws": 1144,
+            "root_gpu_ms": 7.704,
+            "root_render_cpu_ms": 1.458
+          },
+          {
+            "tick": 2500,
+            "wall_ms": 8.85,
+            "objects": 1835,
+            "draws": 1150,
+            "root_gpu_ms": 7.678,
+            "root_render_cpu_ms": 1.34
+          },
+          {
+            "tick": 2501,
+            "wall_ms": 8.941,
+            "objects": 1836,
+            "draws": 1155,
+            "root_gpu_ms": 7.853,
+            "root_render_cpu_ms": 1.342
+          },
+          {
+            "tick": 2502,
+            "wall_ms": 8.634,
+            "objects": 1828,
+            "draws": 1152,
+            "root_gpu_ms": 7.519,
+            "root_render_cpu_ms": 1.386
+          },
+          {
+            "tick": 2503,
+            "wall_ms": 8.509,
+            "objects": 1839,
+            "draws": 1162,
+            "root_gpu_ms": 7.511,
+            "root_render_cpu_ms": 1.441
+          },
+          {
+            "tick": 2504,
+            "wall_ms": 8.631,
+            "objects": 1836,
+            "draws": 1159,
+            "root_gpu_ms": 7.461,
+            "root_render_cpu_ms": 1.338
+          },
+          {
+            "tick": 2505,
+            "wall_ms": 8.638,
+            "objects": 1836,
+            "draws": 1159,
+            "root_gpu_ms": 7.533,
+            "root_render_cpu_ms": 1.275
+          },
+          {
+            "tick": 2506,
+            "wall_ms": 8.581,
+            "objects": 1830,
+            "draws": 1157,
+            "root_gpu_ms": 7.451,
+            "root_render_cpu_ms": 1.321
+          },
+          {
+            "tick": 2507,
+            "wall_ms": 8.557,
+            "objects": 1832,
+            "draws": 1159,
+            "root_gpu_ms": 7.478,
+            "root_render_cpu_ms": 1.287
+          },
+          {
+            "tick": 2508,
+            "wall_ms": 8.648,
+            "objects": 1834,
+            "draws": 1161,
+            "root_gpu_ms": 7.481,
+            "root_render_cpu_ms": 1.376
+          },
+          {
+            "tick": 2509,
+            "wall_ms": 8.669,
+            "objects": 1834,
+            "draws": 1161,
+            "root_gpu_ms": 7.492,
+            "root_render_cpu_ms": 1.409
+          },
+          {
+            "tick": 2510,
+            "wall_ms": 8.679,
+            "objects": 1831,
+            "draws": 1160,
+            "root_gpu_ms": 7.444,
+            "root_render_cpu_ms": 1.38
+          },
+          {
+            "tick": 2511,
+            "wall_ms": 9.776,
+            "objects": 1824,
+            "draws": 1153,
+            "root_gpu_ms": 8.773,
+            "root_render_cpu_ms": 1.354
+          },
+          {
+            "tick": 2512,
+            "wall_ms": 8.512,
+            "objects": 1824,
+            "draws": 1152,
+            "root_gpu_ms": 7.406,
+            "root_render_cpu_ms": 1.353
+          },
+          {
+            "tick": 2512,
+            "wall_ms": 8.489,
+            "objects": 1824,
+            "draws": 1155,
+            "root_gpu_ms": 8.195,
+            "root_render_cpu_ms": 1.376
+          },
+          {
+            "tick": 2513,
+            "wall_ms": 8.69,
+            "objects": 1824,
+            "draws": 1155,
+            "root_gpu_ms": 7.44,
+            "root_render_cpu_ms": 1.385
+          },
+          {
+            "tick": 2514,
+            "wall_ms": 8.576,
+            "objects": 1826,
+            "draws": 1157,
+            "root_gpu_ms": 7.403,
+            "root_render_cpu_ms": 1.646
+          },
+          {
+            "tick": 2515,
+            "wall_ms": 8.678,
+            "objects": 1822,
+            "draws": 1151,
+            "root_gpu_ms": 7.378,
+            "root_render_cpu_ms": 1.57
+          },
+          {
+            "tick": 2516,
+            "wall_ms": 8.632,
+            "objects": 1834,
+            "draws": 1149,
+            "root_gpu_ms": 7.379,
+            "root_render_cpu_ms": 1.301
+          },
+          {
+            "tick": 2517,
+            "wall_ms": 8.539,
+            "objects": 1846,
+            "draws": 1155,
+            "root_gpu_ms": 7.463,
+            "root_render_cpu_ms": 1.365
+          },
+          {
+            "tick": 2518,
+            "wall_ms": 8.584,
+            "objects": 1864,
+            "draws": 1169,
+            "root_gpu_ms": 7.376,
+            "root_render_cpu_ms": 1.361
+          },
+          {
+            "tick": 2519,
+            "wall_ms": 8.637,
+            "objects": 1865,
+            "draws": 1171,
+            "root_gpu_ms": 7.41,
+            "root_render_cpu_ms": 1.303
+          },
+          {
+            "tick": 2520,
+            "wall_ms": 8.517,
+            "objects": 1864,
+            "draws": 1175,
+            "root_gpu_ms": 7.389,
+            "root_render_cpu_ms": 1.449
+          },
+          {
+            "tick": 2521,
+            "wall_ms": 8.646,
+            "objects": 1871,
+            "draws": 1179,
+            "root_gpu_ms": 7.447,
+            "root_render_cpu_ms": 1.268
+          },
+          {
+            "tick": 2522,
+            "wall_ms": 8.528,
+            "objects": 1874,
+            "draws": 1176,
+            "root_gpu_ms": 7.327,
+            "root_render_cpu_ms": 1.302
+          },
+          {
+            "tick": 2522,
+            "wall_ms": 9.073,
+            "objects": 1880,
+            "draws": 1180,
+            "root_gpu_ms": 8.941,
+            "root_render_cpu_ms": 1.445
+          },
+          {
+            "tick": 2523,
+            "wall_ms": 8.468,
+            "objects": 1880,
+            "draws": 1173,
+            "root_gpu_ms": 7.33,
+            "root_render_cpu_ms": 1.34
+          },
+          {
+            "tick": 2524,
+            "wall_ms": 8.384,
+            "objects": 1887,
+            "draws": 1180,
+            "root_gpu_ms": 7.303,
+            "root_render_cpu_ms": 1.361
+          },
+          {
+            "tick": 2525,
+            "wall_ms": 8.472,
+            "objects": 1888,
+            "draws": 1178,
+            "root_gpu_ms": 7.565,
+            "root_render_cpu_ms": 1.387
+          },
+          {
+            "tick": 2528,
+            "wall_ms": 8.71,
+            "objects": 1653,
+            "draws": 1022,
+            "root_gpu_ms": 7.734,
+            "root_render_cpu_ms": 1.357
+          },
+          {
+            "tick": 2555,
+            "wall_ms": 9.812,
+            "objects": 1101,
+            "draws": 526,
+            "root_gpu_ms": 6.878,
+            "root_render_cpu_ms": 0.923
+          },
+          {
+            "tick": 2569,
+            "wall_ms": 9.77,
+            "objects": 1526,
+            "draws": 998,
+            "root_gpu_ms": 7.035,
+            "root_render_cpu_ms": 1.508
+          },
+          {
+            "tick": 2570,
+            "wall_ms": 8.771,
+            "objects": 1537,
+            "draws": 1004,
+            "root_gpu_ms": 7.651,
+            "root_render_cpu_ms": 1.546
+          },
+          {
+            "tick": 2571,
+            "wall_ms": 8.988,
+            "objects": 1565,
+            "draws": 1026,
+            "root_gpu_ms": 8.01,
+            "root_render_cpu_ms": 1.419
+          },
+          {
+            "tick": 2574,
+            "wall_ms": 8.556,
+            "objects": 1753,
+            "draws": 1159,
+            "root_gpu_ms": 7.286,
+            "root_render_cpu_ms": 1.411
+          },
+          {
+            "tick": 2575,
+            "wall_ms": 8.408,
+            "objects": 1800,
+            "draws": 1200,
+            "root_gpu_ms": 7.368,
+            "root_render_cpu_ms": 1.368
+          },
+          {
+            "tick": 2576,
+            "wall_ms": 8.447,
+            "objects": 1811,
+            "draws": 1192,
+            "root_gpu_ms": 7.424,
+            "root_render_cpu_ms": 1.527
+          },
+          {
+            "tick": 2577,
+            "wall_ms": 8.558,
+            "objects": 1786,
+            "draws": 1167,
+            "root_gpu_ms": 7.492,
+            "root_render_cpu_ms": 1.34
+          },
+          {
+            "tick": 2578,
+            "wall_ms": 8.739,
+            "objects": 1728,
+            "draws": 1107,
+            "root_gpu_ms": 7.47,
+            "root_render_cpu_ms": 1.269
+          },
+          {
+            "tick": 2580,
+            "wall_ms": 8.43,
+            "objects": 1773,
+            "draws": 1164,
+            "root_gpu_ms": 7.293,
+            "root_render_cpu_ms": 1.37
+          },
+          {
+            "tick": 2582,
+            "wall_ms": 8.634,
+            "objects": 1773,
+            "draws": 1160,
+            "root_gpu_ms": 7.32,
+            "root_render_cpu_ms": 1.449
+          },
+          {
+            "tick": 2583,
+            "wall_ms": 9.203,
+            "objects": 1771,
+            "draws": 1161,
+            "root_gpu_ms": 8.1,
+            "root_render_cpu_ms": 1.43
+          },
+          {
+            "tick": 2584,
+            "wall_ms": 9.231,
+            "objects": 1730,
+            "draws": 1135,
+            "root_gpu_ms": 8.14,
+            "root_render_cpu_ms": 1.532
+          },
+          {
+            "tick": 2586,
+            "wall_ms": 8.493,
+            "objects": 1731,
+            "draws": 1133,
+            "root_gpu_ms": 7.202,
+            "root_render_cpu_ms": 1.369
+          },
+          {
+            "tick": 2587,
+            "wall_ms": 8.37,
+            "objects": 1740,
+            "draws": 1135,
+            "root_gpu_ms": 7.122,
+            "root_render_cpu_ms": 1.244
+          },
+          {
+            "tick": 2594,
+            "wall_ms": 8.595,
+            "objects": 1778,
+            "draws": 1162,
+            "root_gpu_ms": 7.178,
+            "root_render_cpu_ms": 1.841
+          },
+          {
+            "tick": 2598,
+            "wall_ms": 8.679,
+            "objects": 1777,
+            "draws": 1163,
+            "root_gpu_ms": 7.436,
+            "root_render_cpu_ms": 1.524
+          },
+          {
+            "tick": 2598,
+            "wall_ms": 8.468,
+            "objects": 1777,
+            "draws": 1163,
+            "root_gpu_ms": 8.34,
+            "root_render_cpu_ms": 1.467
+          },
+          {
+            "tick": 2599,
+            "wall_ms": 8.711,
+            "objects": 1777,
+            "draws": 1163,
+            "root_gpu_ms": 7.695,
+            "root_render_cpu_ms": 1.534
+          },
+          {
+            "tick": 2600,
+            "wall_ms": 9.767,
+            "objects": 1768,
+            "draws": 1158,
+            "root_gpu_ms": 8.613,
+            "root_render_cpu_ms": 1.476
+          },
+          {
+            "tick": 2601,
+            "wall_ms": 8.652,
+            "objects": 1762,
+            "draws": 1158,
+            "root_gpu_ms": 7.619,
+            "root_render_cpu_ms": 1.374
+          }
+        ],
+        "samples": 238
+      }
+    ]
+  },
+  "chapel": {
+    "R3": [
+      {
+        "run": "ref-0-3",
+        "worst": {
+          "tick": 820,
+          "wall_ms": 12.308,
+          "objects": 1508,
+          "draws": 876,
+          "root_gpu_ms": 5.272,
+          "root_render_cpu_ms": 1.365
+        },
+        "target_ms": 6.599,
+        "prompt_ms": 10.824,
+        "prompt_rows": 3,
+        "prompt_objects": 2022,
+        "next_ms": 6.932,
+        "interact_ms": 12.308,
+        "interact": {
+          "tick": 820,
+          "wall_ms": 12.308,
+          "objects": 1508,
+          "draws": 876,
+          "root_gpu_ms": 5.272,
+          "root_render_cpu_ms": 1.365
+        },
+        "interact_pipelines": [
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499
+        ]
+      },
+      {
+        "run": "ref-1-3",
+        "worst": {
+          "tick": 820,
+          "wall_ms": 12.221,
+          "objects": 1514,
+          "draws": 879,
+          "root_gpu_ms": 5.283,
+          "root_render_cpu_ms": 1.3
+        },
+        "target_ms": 6.929,
+        "prompt_ms": 10.855,
+        "prompt_rows": 3,
+        "prompt_objects": 2026,
+        "next_ms": 7.844,
+        "interact_ms": 12.221,
+        "interact": {
+          "tick": 820,
+          "wall_ms": 12.221,
+          "objects": 1514,
+          "draws": 879,
+          "root_gpu_ms": 5.283,
+          "root_render_cpu_ms": 1.3
+        },
+        "interact_pipelines": [
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499
+        ]
+      },
+      {
+        "run": "ref-2-3",
+        "worst": {
+          "tick": 582,
+          "wall_ms": 11.692,
+          "objects": 1333,
+          "draws": 772,
+          "root_gpu_ms": 6.659,
+          "root_render_cpu_ms": 1.087
+        },
+        "target_ms": 6.6,
+        "prompt_ms": 11.157,
+        "prompt_rows": 2,
+        "prompt_objects": 2022,
+        "next_ms": 8.26,
+        "interact_ms": 9.92,
+        "interact": {
+          "tick": 821,
+          "wall_ms": 9.92,
+          "objects": 684,
+          "draws": 600,
+          "root_gpu_ms": 5.104,
+          "root_render_cpu_ms": 1.251
+        },
+        "interact_pipelines": [
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499,
+          499
+        ]
+      }
+    ],
+    "R4": [
+      {
+        "run": "build-0-3",
+        "worst": {
+          "tick": 820,
+          "wall_ms": 13.398,
+          "objects": 1225,
+          "draws": 641,
+          "root_gpu_ms": 5.25,
+          "root_render_cpu_ms": 1.114
+        },
+        "target_ms": 6.639,
+        "prompt_ms": 7.787,
+        "prompt_rows": 3,
+        "prompt_objects": 1651,
+        "next_ms": 6.549,
+        "interact_ms": 13.398,
+        "interact": {
+          "tick": 820,
+          "wall_ms": 13.398,
+          "objects": 1225,
+          "draws": 641,
+          "root_gpu_ms": 5.25,
+          "root_render_cpu_ms": 1.114
+        },
+        "interact_pipelines": [
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498
+        ]
+      },
+      {
+        "run": "build-1-3",
+        "worst": {
+          "tick": 820,
+          "wall_ms": 16.424,
+          "objects": 1241,
+          "draws": 641,
+          "root_gpu_ms": 5.237,
+          "root_render_cpu_ms": 1.035
+        },
+        "target_ms": 6.512,
+        "prompt_ms": 7.43,
+        "prompt_rows": 3,
+        "prompt_objects": 1667,
+        "next_ms": 7.405,
+        "interact_ms": 16.424,
+        "interact": {
+          "tick": 820,
+          "wall_ms": 16.424,
+          "objects": 1241,
+          "draws": 641,
+          "root_gpu_ms": 5.237,
+          "root_render_cpu_ms": 1.035
+        },
+        "interact_pipelines": [
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498
+        ]
+      },
+      {
+        "run": "build-2-3",
+        "worst": {
+          "tick": 144,
+          "wall_ms": 19.525,
+          "objects": 2180,
+          "draws": 867,
+          "root_gpu_ms": 5.415,
+          "root_render_cpu_ms": 1.224
+        },
+        "target_ms": 6.608,
+        "prompt_ms": 7.447,
+        "prompt_rows": 3,
+        "prompt_objects": 1657,
+        "next_ms": 6.604,
+        "interact_ms": 10.393,
+        "interact": {
+          "tick": 820,
+          "wall_ms": 10.393,
+          "objects": 1231,
+          "draws": 641,
+          "root_gpu_ms": 5.225,
+          "root_render_cpu_ms": 1.01
+        },
+        "interact_pipelines": [
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498,
+          498
+        ]
+      }
+    ]
+  }
+}

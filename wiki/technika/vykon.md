@@ -7,6 +7,40 @@ aliases: [Optimalizace, Performance, FPS]
 
 # Výkon a optimalizace
 
+## 0.18-dev Ledger 05 · High R4 · 15. 12. 2026
+
+V chodbě A se 1% low změnilo z 100,4 na 104,2 FPS. Při otočce za běhu se průměr změnil z 123,4 na 127,5 FPS a 1% low z 99,9 na 102,2 FPS. Do 8,33 ms se při otočce vešlo 74,8 % snímků. Cíl stabilních 120–144 FPS zůstává otevřený.
+
+| Místo | Ø FPS R3 → R4 | 1% low R3 → R4 | P99 R4 (ms) | Maximum R4 (ms) | Do 8,33 ms | Do 6,94 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nemocnice sv. Anny | 155,5 → 158,1 | 106,4 → 109,8 | 8,69 | 13,25 | 98,1 % | 76,8 % |
+| ↳ Chodba A | 128,8 → 133,3 | 100,4 → 104,2 | 9,21 | 10,35 | 86,8 % | 24,2 % |
+| ↳ Otočka za běhu | 123,4 → 127,5 | 99,9 → 102,2 | 9,66 | 10,35 | 74,8 % | 8,4 % |
+| ↳ Sesterna | 136,0 → 138,1 | 102,8 → 103,5 | 8,81 | 11,30 | 97,6 % | 37,9 % |
+| ↳ Dveře v chodbě | 135,6 → 140,5 | 111,0 → 112,7 | 8,37 | 9,60 | 98,7 % | 43,3 % |
+| Kaple | 158,5 → 160,4 | 107,7 → 107,8 | 8,01 | 19,53 | 99,3 % | 90,1 % |
+| Třídírna | 171,8 → 174,0 | 116,2 → 121,1 | 7,30 | 17,76 | 99,7 % | 97,4 % |
+| Kino | 164,1 → 167,8 | 115,1 → 126,4 | 7,36 | 13,38 | 99,9 % | 96,9 % |
+
+R3 / 1 — 2417 MHz, 84,0 °C · R4 / 1 — 2385 MHz, 86,1 °C · R3 / 2 — 2338 MHz, 86,4 °C · R4 / 2 — 2358 MHz, 86,3 °C · R3 / 3 — 2371 MHz, 86,1 °C · R4 / 3 — 2353 MHz, 86,5 °C
+
+V kroku 775 při prvním zaměření dokumentu klesl medián nejdelšího snímku z 10,86 na 7,45 ms. Ve zvlášť měřeném rozkladu se špička změnila z 2 024 na 1 651 položek. Část skoku zůstává, protože záběr potřebuje nové stíny a výzvu k interakci. Ve starším průchodu kaplí trval snímek 48,308 ms. Hra zrovna zpracovávala chůzi před první interakcí. Při třech nových průchodech trval nejdelší snímek v krocích 755–762 celkem 6,639 ms. Původní záznam nestačí k určení přesného místa čekání. [Porovnání a graf](../../docs/atlas-0.18/high-r4/index.html)
+
+### Čtyři opakovaná zpomalení v chodbě A
+
+Pro každé okno dvou kroků uvádíme nejpomalejší interval hry a čas hlavního pohledu na GPU ve stejném řádku, obojí v milisekundách. Hodnoty GPU mohou být posunuté vůči aktuálnímu snímku. Rozdíl mezi oběma sloupci nelze přímo vykládat jako čas CPU.
+
+| Kroky | Jízda 1 · hra / GPU | Jízda 2 · hra / GPU | Jízda 3 · hra / GPU |
+| --- | ---: | ---: | ---: |
+| 2521–2522 | 9,454 / 9,074 | 10,011 / 8,915 | 9,073 / 8,941 |
+| 2554–2555 | 10,119 / 6,763 | 9,649 / 6,950 | 9,812 / 6,878 |
+| 2568–2569 | 10,347 / 6,679 | 9,347 / 6,799 | 9,770 / 7,035 |
+| 2599–2600 | 9,451 / 8,457 | 9,661 / 8,439 | 9,767 / 8,613 |
+
+Na 2522 a 2600 čas samotného hlavního pohledu na GPU přesahoval 8,33 ms. V oknech 2554–2555 a 2568–2569 se čas hlavního pohledu pohyboval od 6,68 do 7,04 ms, interval hry byl delší. Pro další analýzu zachyť v jednom běhu také práci dalších pohledů, hlavní smyčku a čekání na prezentaci. V každé jízdě je v samotné otočce jen kolem 240 intervalů. Na výsledku 1% low se tak podílejí tři nejdelší snímky. [Podklady](../../docs/atlas-0.18/high-r4/data/focus.json)
+
+[[vyvoj/stav-0-18-r4|High R4 · stíny a otočky]]
+
 ## 0.18-dev Ledger 05 · High R3 · 15. 12. 2026
 
 V chodbě A se 1% low změnilo z 96,7 na 99,3 FPS. Při otočce za běhu se průměr zvýšil z 121,2 na 125,0 FPS a 1% low z 93,1 na 98,0 FPS. Do 8,33 ms se při otočce vešlo 66,5 % snímků. Cíl stabilních 120–144 FPS zůstává otevřený.

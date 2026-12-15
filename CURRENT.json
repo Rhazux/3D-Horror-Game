@@ -1,10 +1,10 @@
 {
   "windows": {
     "build": "0.18-dev Ledger 05",
-    "url": "https://codeload.github.com/Rhazux/3D-Horror-Game/zip/b5d743d5d3a8625646e2a5ea2aca29e0121453d3",
-    "rev": "b5d743d5d3a8625646e2a5ea2aca29e0121453d3",
-    "sha256": "dd842706eb5f6ac4823b25f444edd887a45d193a5a7289dd4d78ce40a3057977",
-    "size": 111920081,
+    "url": "https://codeload.github.com/Rhazux/3D-Horror-Game/zip/660812740757d0ba120479968f05a60bb044cc22",
+    "rev": "660812740757d0ba120479968f05a60bb044cc22",
+    "sha256": "1c2994d30d168382fe8633390dded55df44e10f706f68b6e5a4827b8c34f613c",
+    "size": 111935877,
     "files": {
       "Licence/Anton-OFL.txt": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4",
       "Licence/CrimsonText-OFL.txt": "3431590a5cab4ff02bdcc7f73d76f389f6433d4ebc209c40bbfb1e5b89adce6a",
@@ -16,28 +16,33 @@
       "Licence/Liberation-1-LICENSE.txt": "eacdc0da8bcae8c12eb48adb5107f5ce2140bb571783bbff66eae79d0f7b8208",
       "Licence/Liberation-2-OFL.txt": "1cfc9eab5a504c8d3496a2dd8f3efc7c5367e0910a038d9e678659473953c76a",
       "Licence/pause-subtree.patch": "6e66f5b52197dff8944f67dcd334e0c42c75baba2c0be1324bfd6957199a0845",
+      "Licence/pipeline-threshold.patch": "8c0ffa9deaf7658b273257eca3e26d85007ad133c605adc2590963d02ee94d4f",
       "Licence/reflection-atlas.patch": "60a2794576a0c70ff0f2de0c107daf2dd4858213198e55b8262ca9d2980eb5f6",
+      "Licence/sdfgi-predict-strip.patch": "d91daae46f99e8c13a1fa1bf6a71fed8c7d2c279c220620d892d677fc21e18d5",
       "Licence/sdfgi-shared-grid.patch": "33843223b65d1d2c3c353d19ea343070aedfb897b2b2b29d01a0619921031cb8",
       "Licence/shadow-atlas-version.patch": "501b14223c7872ceaf6a005ecc3800eb50b18df3366c657296bbab6baa4f1334",
+      "Licence/soft-shadow-taps.patch": "de610ba976662b83b3cfebed9ceb5d32164d2c24b9a2e605705713f951176d9d",
       "Licence/TeXGyreCursor-GUST.txt": "8f74cd02b30bfbe11953b5b4f48f1b90d54aceef5b93abc3898b82652e5858e1",
       "Licence/zero-contribution-local-lights.patch": "d8c12a4c632a535c93eb04da5bdb97217c1d9c76e2c6453ff835bce84bfc8a09",
       "LICENSE.txt": "1020cd8c706eeb3d332517efa8a25c0f698e51f0d6f7d8adcb47b4e71fc036d5",
-      "Odlozene-spisy.exe": "05a4bae8b5aeeaff018c7f256390c81b9e550b0c772d57b0dc986b3a1262aa9e",
+      "Odlozene-spisy.exe": "530e18a29a423254fb75cc5b57eed967bf03a97d1287487dfad64f112d24c97d",
       "Odlozene-spisy.pck": "feb95ff8462926a42b8b098ffe5752c2f177fae4e4e82425400c3029d969bb2e",
-      "START_HERE.txt": "8c831078dd0cb113c75914a4634c908b5f05bf362ce1add3a7a5996ad12b9eb3",
-      "THIRD_PARTY.txt": "60eb8f4d5d3b8349f96cc36eb594fe8ba23a48319d4f7b5bff74c1724ad93fff"
+      "START_HERE.txt": "6055a4c161a21e1a832d6ed01a0c48f5ec5cfab4c1378dcd2c9f29ef58295b4a",
+      "THIRD_PARTY.txt": "843aa2768c7621264579dd02e93c75180d687d4084f36eee9d29de26bec617e9"
     },
-    "source": "6e6fc47c6c7bbe1ce2165d2b21e224f9658f796f",
+    "source": "a062a5577148c0c5927e48ba894f9da1f918eea3",
     "source_tree": "c60fd95351a904807b20f03bc2471a47829a50e9",
     "editor": "4.7.2.stable.official.ed1daf0bf",
-    "template": "05a4bae8b5aeeaff018c7f256390c81b9e550b0c772d57b0dc986b3a1262aa9e",
-    "date": "2026-12-14",
-    "renderer": "Vulkan Forward+"
+    "template": "530e18a29a423254fb75cc5b57eed967bf03a97d1287487dfad64f112d24c97d",
+    "date": "2026-12-15",
+    "renderer": "Vulkan Forward+",
+    "variant": "High R2.1",
+    "game_pack_source": "6e6fc47c6c7bbe1ce2165d2b21e224f9658f796f"
   },
   "atlas": {
-    "rev": "7db26d5d07879b176611135dcb36f7af72b08edf",
-    "url": "https://codeload.github.com/Rhazux/3D-Horror-Game/zip/7db26d5d07879b176611135dcb36f7af72b08edf",
-    "sha256": "cce04c099a8660f333bebe0958640aac3904c0c54e3c3c5e9ce3d5aef7426ac6",
+    "rev": "9ef513f9099fa860cb7d4859deb59b831ebfb3c7",
+    "url": "https://codeload.github.com/Rhazux/3D-Horror-Game/zip/9ef513f9099fa860cb7d4859deb59b831ebfb3c7",
+    "sha256": "c1f65cb3afba379cebc824d73dd85e094d4c60fea07aca9f9876c362a00a5b62",
     "path": "docs/atlas-0.18"
   },
   "test_only": {}

@@ -2,6 +2,10 @@
 
 [Zpět na současnou verzi](README.md) · Původní odkazy na historické balíčky a protokoly.
 
+## 0.18-dev Ledger 05
+
+[Hra](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/b5d743d5d3a8625646e2a5ea2aca29e0121453d3) · [Galerie](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/7db26d5d07879b176611135dcb36f7af72b08edf) · [Původní měření](docs/atlas-0.18/ledger05/README.md)
+
 ## 0.18-dev Ledger 04
 
 [Hra](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/880505adc43cc78646717b8316d7ee9658529d70) · [Galerie](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/4ecadf0530bb731fff60c17a4b8aeb262cc86621) · [Stav a výsledky](wiki/vyvoj/stav-0-18.md) · [Měření](docs/atlas-0.18/vykon04.md)

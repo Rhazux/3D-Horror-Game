@@ -1,4 +1,18 @@
-# Odložené spisy · předání 0.18-dev Ledger 05
+# Odložené spisy · 0.18-dev Ledger 05 · High R2.1
+
+[**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/660812740757d0ba120479968f05a60bb044cc22) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/9ef513f9099fa860cb7d4859deb59b831ebfb3c7)
+
+[Stav](wiki/vyvoj/stav-0-18-r2.md) · [24 pohledů a graf propadů](docs/atlas-0.18/high-r2/index.html) · [Časy snímků na čtyřech mapách](docs/atlas-0.18/high-r2/README.md) · [Zdroje šablony](tools/engine/README.md)
+
+Zdroj vykreslování je [`a062a5577`](https://github.com/Rhazux/3D-Horror-Game/tree/a062a5577148c0c5927e48ba894f9da1f918eea3). Ověř `CURRENT.json`, větev `development/astra-0.18` a projektový graf.
+
+V Godotu otevři `src/project.godot`. F5 spustí služebnu s vykreslováním editoru. Pro měření použij Windows EXE z balíčku High R2.1. Odložené spisy a Shelved Files jsou jedna hra. První mapou zůstává původní nemocnice sv. Anny s kostkovanou recepcí.
+
+V chodbě A se průměr změnil z 113,8 na 130,3 FPS a 1% low z 88,7 na 95,3 FPS. Při otočce za běhu dosahuje 1% low 95,2 FPS. Stabilních 120–144 FPS se v nemocnici dosáhnout nepodařilo. Další měření začni v N113-AAA8T-A při otočce mezi kroky 2490 a 2601 a při přechodu k sesterně kolem kroku 2751. Sleduj současně čas GPU, délku celého snímku a pohyb rekvizity. Porovnej nejdřív původní High R2.1 s novou změnou. Používej oddělený profil.
+
+<!-- history -->
+
+## Odložené spisy · předání 0.18-dev Ledger 05
 
 [**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/b5d743d5d3a8625646e2a5ea2aca29e0121453d3) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/7db26d5d07879b176611135dcb36f7af72b08edf)
 
@@ -10,7 +24,7 @@ Odložené spisy a Shelved Files jsou jedna hra. F5 nad `src/project.godot` otev
 
 Nejdřív zopakuj trasu `N113-AAA8T-A` v okolí kroků 2513, 2600 a 2751. Sleduj čas neprůhledných povrchů a přesunu SDFGI. Udrž rozlišení, všechny vzorky, stíny a detaily. 1% low v chodbě A zaostává a stabilních 120–144 FPS není potvrzeno. Při dalších zásazích ověř spoušť při pohybu i těsně před ukončením hry.
 
-<!-- history -->
+
 
 ## Starší předání 0.18-dev Ledger 04
 

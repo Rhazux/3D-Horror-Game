@@ -1,0 +1,25 @@
+name,code,version,rep,tick,action,room,wall_ms,gpu_ms,render_cpu_ms,draws,pipelines
+ref-0-0,N113-AAA8T-A,05,1,630,walk,Reception,14.511,6.028,1.201,780,656
+final-0-0,N113-AAA8T-A,R2,1,1588,input_interact,Medical records,11.179,5.204,1.469,1082,664
+final-0-1,N213-AD4CK-A,R2,1,1086,sprint,Public cinema,13.827,5.334,0.956,355,493
+ref-0-1,N213-AD4CK-A,05,1,1246,input_journal,Public cinema,13.905,5.770,1.415,718,493
+ref-0-2,N313-AD885-A,05,1,940,input_interact,Parcel concourse,11.010,5.385,1.164,450,512
+final-0-2,N313-AD885-A,R2,1,520,walk,Parcel acceptance,10.357,9.115,1.317,385,512
+final-0-3,N413-AED43-A,R2,1,760,walk,Public sanctuary,48.308,5.479,1.296,708,499
+ref-0-3,N413-AED43-A,05,1,821,input_interact,Public sanctuary,12.450,6.216,1.232,601,499
+ref-1-3,N413-AED43-A,05,2,900,input_journal,Public sanctuary,12.375,6.304,1.268,908,499
+final-1-3,N413-AED43-A,R2,2,581,walk,Public sanctuary,13.378,8.008,1.149,797,497
+final-1-0,N113-AAA8T-A,R2,2,2112,walk,Reception,12.168,6.018,1.965,446,658
+ref-1-0,N113-AAA8T-A,05,2,3043,input_interact,Nurses’ station,13.184,7.522,1.413,656,657
+final-1-2,N313-AD885-A,R2,2,465,walk,Parcel acceptance,10.496,9.406,0.985,353,506
+ref-1-2,N313-AD885-A,05,2,940,input_interact,Parcel concourse,12.837,5.368,1.198,441,513
+ref-1-1,N213-AD4CK-A,05,2,1246,input_journal,Public cinema,11.784,5.480,1.162,733,493
+final-1-1,N213-AD4CK-A,R2,2,1167,input_interact,Public cinema,10.802,5.164,1.678,363,493
+ref-2-2,N313-AD885-A,05,3,940,input_interact,Parcel concourse,11.052,5.313,1.074,437,513
+final-2-2,N313-AD885-A,R2,3,8,walk,Street entrance,11.504,6.716,1.374,624,483
+final-2-1,N213-AD4CK-A,R2,3,1246,input_journal,Public cinema,11.439,5.203,1.198,735,494
+ref-2-1,N213-AD4CK-A,05,3,1246,input_journal,Public cinema,11.344,5.521,0.965,730,493
+final-2-3,N413-AED43-A,R2,3,820,input_interact,Public sanctuary,14.410,5.358,1.343,876,499
+ref-2-3,N413-AED43-A,05,3,581,walk,Public sanctuary,13.703,6.689,1.102,789,497
+ref-2-0,N113-AAA8T-A,05,3,3042,input_interact,Nurses’ station,12.321,7.371,1.260,658,657
+final-2-0,N113-AAA8T-A,R2,3,1372,input_interact,Medical records,11.852,5.251,1.460,772,659

@@ -1,5 +1,11 @@
 # Projekt Odložené spisy v Graphify
 
+## 0.18-dev Ledger 05 · High R2.1 · 15. 12. 2026
+
+[[../vyvoj/stav-0-18-r2|Stav High R2.1]] · [Měření a limity](../../docs/atlas-0.18/high-r2/README.md) · [Sestavení rendereru](../../tools/engine/README.md)
+
+V kořeni použij `graphify explain wiki/vyvoj/stav-0-18-r2.md --graph graphify-out/graph.json`. Poznámka vede ke třem úpravám vykreslování a k [přepočtu jízd](../../tools/latency/field_01806/report.py). Zdroj světel v mapě zůstává v [ceiling_light.gd](../../src/scripts/level/ceiling_light.gd). Při příští úpravě připrav změny do indexu a spusť `python tools/graphify/refresh.py`.
+
 ## 0.18-dev Ledger 05 · 14. 12. 2026
 
 [[../vyvoj/stav-0-18-5|Stav Ledger 05]] · [[testy|Kontroly]]

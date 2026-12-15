@@ -7,6 +7,16 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 0.18-dev Ledger 05 · High R2.1 · 15. 12. 2026
+
+[[stav-0-18-r2|Stav a limity]] · [Windows](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/660812740757d0ba120479968f05a60bb044cc22) · [Měření a limity](../../docs/atlas-0.18/high-r2/README.md)
+
+High R2.1 připravuje část nepřímého světla před posunem světelné mřížky. Při změně polohy předmětu se světlo přepočítá. Měkké stíny mají plný počet vzorků. Herní data jsou totožná s Ledger 05. V chodbě A se průměr změnil z 113,8 na 130,3 FPS a 1% low z 88,7 na 95,3 FPS. Při otočce za běhu dosahuje 1% low 95,2 FPS. Stabilních 120–144 FPS se v nemocnici dosáhnout nepodařilo.
+
+V šesti střídavých jízdách na zahřáté grafice bylo 1% low v chodbě A 86,7 → 93,4 FPS a při otočce 84,1 → 91,9 FPS. Tato měření jsou samostatná. Při průchodu se zapnutými stíny zůstal nejpomalejší úsek pod cílem.
+
+Obě verze prošly na RTX 4060 Laptop třikrát stejnou trasu na každé mapě při 1920 × 1080 High. V dalších třech dvojicích jízd jsme přímo vystřídali obě verze v nemocnici. Zvlášť proběhlo srovnání 24 dvojic záběrů. Po stažení prošla kontrola všech 23 souborů, čtyři automatická vyšetřování s výsledkem 2/2 a archivem, snímek za pohybu, ukládání a zavření při zápisu fotky. Zdroj vykreslování je [`a062a5577`](https://github.com/Rhazux/3D-Horror-Game/tree/a062a5577148c0c5927e48ba894f9da1f918eea3).
+
 ## 0.18-dev Ledger 05 · 14. 12. 2026
 
 [[stav-0-18-5|Stav, výsledky a limity]] · [Windows](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/b5d743d5d3a8625646e2a5ea2aca29e0121453d3) · [Galerie](../../docs/atlas-0.18/ledger05/README.md)

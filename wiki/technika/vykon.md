@@ -7,6 +7,25 @@ aliases: [Optimalizace, Performance, FPS]
 
 # Výkon a optimalizace
 
+## 0.18-dev Ledger 05 · High R2.1 · 15. 12. 2026
+
+[[../vyvoj/stav-0-18-r2|Stav High R2.1]] · [Měření a limity](../../docs/atlas-0.18/high-r2/README.md) · [Časy v chodbě](../../docs/atlas-0.18/high-r2/route.svg)
+
+V chodbě A se průměr změnil z 113,8 na 130,3 FPS a 1% low z 88,7 na 95,3 FPS. Při otočce za běhu dosahuje 1% low 95,2 FPS. Stabilních 120–144 FPS se v nemocnici dosáhnout nepodařilo.
+
+| Mapa nebo úsek | Průměr 05 → R2.1 | 1% low 05 → R2.1 | Podíl R2.1 do 8,33 ms |
+|---|---:|---:|---:|
+| Nemocnice | 142,4 → 155,2 | 93,4 → 103,8 | 96,7 % |
+| Kaple | 140,7 → 157,3 | 98,6 → 106,0 | 98,3 % |
+| Třídírna | 155,6 → 170,0 | 107,1 → 113,3 | 99,3 % |
+| Kino | 151,1 → 162,4 | 105,1 → 111,1 | 99,0 % |
+| Chodba A | 113,8 → 130,3 | 88,7 → 95,3 | 82,3 % |
+| Otočka při sprintu | 109,5 → 125,2 | 86,5 → 95,2 | 66,9 % |
+| Dveře v chodbě | 118,8 → 137,8 | 94,4 → 110,7 | 98,7 % |
+| Sesterna | 120,8 → 136,9 | 88,8 → 101,3 | 96,1 % |
+
+V kapli ve stejném úseku první interakce kleslo maximum ze tří jízd z 27,616 / 25,678 / 18,931 ms v meziverzi R2 na 8,368 / 6,611 / 6,740 ms v R2.1. V první jízdě R2.1 se jinde při chůzi objevil snímek 48,308 ms. Zůstal ve výsledcích.
+
 ## 0.18-dev Ledger 05 · 14. 12. 2026
 
 [[../vyvoj/stav-0-18-5|Stav a revize]] · [Časy všech průchodů](../../docs/atlas-0.18/ledger05/README.md) · [Graf chodby a sesterny](../../docs/atlas-0.18/ledger05/route.svg)

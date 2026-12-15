@@ -7,6 +7,14 @@ aliases: [Build, Export]
 
 # Export a synchronizace s PC
 
+## 0.18-dev Ledger 05 · High R2.1 · 15. 12. 2026
+
+[**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/660812740757d0ba120479968f05a60bb044cc22) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/9ef513f9099fa860cb7d4859deb59b831ebfb3c7)
+
+Zdroj vykreslování je [`a062a5577`](https://github.com/Rhazux/3D-Horror-Game/tree/a062a5577148c0c5927e48ba894f9da1f918eea3). Při sestavení navazují na pět původních patchů Ledger 05 tři další. Použij [Sestavení rendereru](../../tools/engine/README.md). PCK zůstal shodný s `6e6fc47c6c7bbe1ce2165d2b21e224f9658f796f`. V kořeni ověř `python tools/verify_distribution.py C:/cesta/hra.zip --self-test`. Běžný editor nemá vlastní úpravy Windows EXE.
+
+[[../vyvoj/stav-0-18-r2|Stav High R2.1]] · [Měření a limity](../../docs/atlas-0.18/high-r2/README.md)
+
 ## 0.18-dev Ledger 05 · 14. 12. 2026
 
 [**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/b5d743d5d3a8625646e2a5ea2aca29e0121453d3) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/7db26d5d07879b176611135dcb36f7af72b08edf) · [Manifest](../../CURRENT.json) · [[../vyvoj/stav-0-18-5|Stav revize]]

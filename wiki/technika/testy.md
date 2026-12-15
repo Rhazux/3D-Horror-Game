@@ -7,6 +7,12 @@ aliases: [QA]
 
 # Testy a kontroly
 
+## 0.18-dev Ledger 05 · High R2.1 · 15. 12. 2026
+
+[[../vyvoj/stav-0-18-r2|Stav High R2.1]] · [Měření a limity](../../docs/atlas-0.18/high-r2/README.md) · [Protokol případů](../../docs/atlas-0.18/high-r2/data/cases.json)
+
+Obě verze prošly na RTX 4060 Laptop třikrát stejnou trasu na každé mapě při 1920 × 1080 High. V dalších třech dvojicích jízd jsme přímo vystřídali obě verze v nemocnici. Zvlášť proběhlo srovnání 24 dvojic záběrů. Po stažení prošla kontrola všech 23 souborů, čtyři automatická vyšetřování s výsledkem 2/2 a archivem, snímek za pohybu, ukládání a zavření při zápisu fotky. V kapli ve stejném úseku první interakce kleslo maximum ze tří jízd z 27,616 / 25,678 / 18,931 ms v meziverzi R2 na 8,368 / 6,611 / 6,740 ms v R2.1. V první jízdě R2.1 se jinde při chůzi objevil snímek 48,308 ms. Zůstal ve výsledcích.
+
 ## 0.18-dev Ledger 05 · 14. 12. 2026
 
 [[../vyvoj/stav-0-18-5|Přehled revize]] · [Kontroly fotoaparátu a ukládání](../../docs/atlas-0.18/ledger05/data/checks/) · [Protokoly s řešením](../../docs/atlas-0.18/ledger05/data/cases/)

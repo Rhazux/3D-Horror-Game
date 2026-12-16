@@ -60,6 +60,11 @@ func key(action:String):
 func button(panel, label:String) -> bool:
 	for b in panel.find_children("*","Button",true,false):
 		if b.is_visible_in_tree() and b.text.trim_prefix("›  ")==label:
+			for delay in 320:
+				if not is_instance_valid(b) or not b.is_visible_in_tree():return false
+				if not b.disabled:break
+				await frames(1)
+			if b.disabled:return false
 			b.grab_focus()
 			await frames(2)
 			await key("ui_accept")
@@ -80,7 +85,27 @@ func button_prefix(panel, label:String) -> bool:
 func cell(v:Vector3)->Vector2i:return Vector2i(roundi(v.x/STEP),roundi(v.z/STEP))
 func point(c:Vector2i)->Vector3:return Vector3(c.x*STEP,0,c.y*STEP)
 
+var stopped:=false
+func abort_route(reason:String)->bool:
+	Input.action_release("move_forward")
+	if not stopped:
+		stopped=true
+		print("ROUTE CANCELLED ",code," ",reason)
+		get_tree().quit(7)
+	return false
+
+func active_scene()->bool:
+	if stopped:return false
+	if not is_instance_valid(game) or get_tree().current_scene!=game or not game.is_inside_tree() or game.is_queued_for_deletion():
+		return abort_route("scene replaced")
+	if not is_instance_valid(actor) or not actor.is_inside_tree() or actor!=game.player or not actor.get_rid().is_valid():
+		return abort_route("invalid actor")
+	if not is_instance_valid(game.level) or game.level.room_rects.is_empty() or not is_instance_valid(game.file):
+		return abort_route("empty floor or case")
+	return true
+
 func build_grid():
+	if not active_scene():return
 	var bounds:Rect2=game.level.room_rects.values()[0]
 	for r:Rect2 in game.level.room_rects.values():bounds=bounds.merge(r)
 	var hall=game.level.public_hall
@@ -95,8 +120,12 @@ func build_grid():
 	grid.cell_size=Vector2.ONE*STEP
 	grid.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	grid.update()
+	print("GRID ",grid.region," rooms ",game.level.room_rects.size()," actor ",actor.position)
 	var omit:Array[RID]=[actor.get_rid()]
 	for leaf in game.level.doors.values():
+		if not is_instance_valid(leaf) or not is_instance_valid(leaf._body) or not leaf._body.get_rid().is_valid():
+			abort_route("missing door body")
+			return
 		if not leaf.locked or (leaf.key_item!="" and gs.has_item(leaf.key_item)):
 			if not leaf.is_open:omit.append(leaf._body.get_rid())
 	var shape:=CapsuleShape3D.new()
@@ -136,9 +165,15 @@ func face(v:Vector3):
 	await frames(3)
 
 func walk_to(dest:Vector2i)->bool:
+	if not active_scene():return false
+	if not grid.is_in_boundsv(dest):return abort_route("target %s outside %s, point %s"%[dest,grid.region,point(dest)])
 	if game.desk.visible or game._player_ui.visible:
 		print("CLOSE PREVIOUS PANEL ",game.desk._tab)
 		await close_panels()
+	for settle in 280:
+		if not active_scene():return false
+		if actor.controls_enabled and not game.item_transition:break
+		await frames(1)
 	if not actor.controls_enabled:return false
 	var start:=cell(actor.global_position)
 	if not grid.is_in_boundsv(start):return false
@@ -153,6 +188,7 @@ func walk_to(dest:Vector2i)->bool:
 					nearest=dist
 					candidate=c
 		start=candidate
+	if not active_scene() or not grid.is_in_boundsv(dest):return abort_route("target changed before path")
 	var path:=grid.get_id_path(start,dest)
 	# Near a hinge the capsule can stand between grid cells. Try a short step
 	# onto the adjacent reachable floor; the player still walks it with collision.
@@ -162,6 +198,7 @@ func walk_to(dest:Vector2i)->bool:
 				var alt:=start+Vector2i(dx,dz)
 				if not grid.is_in_boundsv(alt) or grid.is_point_solid(alt):continue
 				if Vector2(point(alt).x-actor.position.x,point(alt).z-actor.position.z).length()>.47:continue
+				if not active_scene() or not grid.is_in_boundsv(dest):return abort_route("target changed before alternate path")
 				path=grid.get_id_path(alt,dest)
 				if not path.is_empty():break
 			if not path.is_empty():break
@@ -194,13 +231,20 @@ func walk_to(dest:Vector2i)->bool:
 					last_reason="door focus "+str(node.name)+" saw "+str(actor._focus)
 					return false
 				await key("interact")
-				await frames(124)
+				for idle in 480:
+					if not active_scene() or not is_instance_valid(node):return abort_route("door expired")
+					if node.is_open and (not node._tween or not node._tween.is_running()):break
+					await frames(1)
+				await get_tree().physics_frame
+				await get_tree().physics_frame
+				if not active_scene() or not is_instance_valid(node):return abort_route("door removed during opening")
 				if not node.is_open:return false
 				grid.set_point_solid(c,false)
 				build_grid()
 				return await walk_to(dest)
 			Input.action_press("move_forward")
 			await get_tree().physics_frame
+			if not active_scene():return false
 			walked+=actor.global_position.distance_to(old)
 			old=actor.global_position
 			if tick+1==step_budget:
@@ -244,7 +288,12 @@ func operate(n, aim:Vector3)->bool:
 		for w in 600:
 			if not is_instance_valid(n) or not n.get("_busy"):break
 			await frames(1)
-		await frames(150 if is_instance_valid(n) and n.get("evidence_id") in ["station_X","station_O"] else 95)
+		for settle in 480:
+			if not active_scene():return false
+			if game.desk.visible or game._player_ui.visible:break
+			if settle>12 and not game.item_transition and actor.controls_enabled:break
+			await frames(1)
+		await frames(15)
 		if physical and not game.file.has(n.evidence_id) and (game.desk.visible or game._player_ui.visible):
 			print("FOLLOW UP ",n.name," ",game.desk._tab)
 			await close_panels()
@@ -371,15 +420,15 @@ func checkpoint()->bool:
 		if f.inquiry.get("backs",{}).has(id):
 			selected=id
 			break
-	if selected=="":return false
+	if selected=="":print("CHECKPOINT step 404 failed");return false
 	await key("journal")
 	await frames(26)
-	if not d.visible or not await button_prefix(d._tabbar,tr("journal.tab.dukazy")):return false
-	if not await record_key("record_id",selected):return false
-	if not d._flip and not await record_key("flip_record",selected):return false
-	if not await button(d._tabbar,"Add note"):return false
+	if not d.visible or not await button_prefix(d._tabbar,tr("journal.tab.dukazy")):print("CHECKPOINT step 407 failed");return false
+	if not await record_key("record_id",selected):print("CHECKPOINT step 408 failed");return false
+	if not d._flip and not await record_key("flip_record",selected):print("CHECKPOINT step 409 failed");return false
+	if not await button(d._tabbar,"Add note"):print("CHECKPOINT step 410 failed");return false
 	var editor:=get_tree().root.gui_get_focus_owner() as TextEdit
-	if not editor or editor.name!="EvidenceNote" or not editor.text.is_empty():return false
+	if not editor or editor.name!="EvidenceNote" or not editor.text.is_empty():print("CHECKPOINT step 412 failed");return false
 	# Type real shortcut keys while the editor has focus. No direct file writes.
 	for character in FIXTURE_NOTE:
 		for down in [true,false]:
@@ -393,16 +442,16 @@ func checkpoint()->bool:
 	if d._tab!="notes" or not editor.has_focus() or editor.text!=FIXTURE_NOTE or f.notes.get(selected,"")!=FIXTURE_NOTE:
 		print("SHORTCUT INTERFERENCE ",d._tab," focus ",get_tree().root.gui_get_focus_owner())
 		return false
-	if not await button(d,"Pin"):return false
-	if not f.inquiry.journal_notes[selected].pinned:return false
+	if not await button(d,"Pin"):print("CHECKPOINT step 426 failed");return false
+	if not f.inquiry.journal_notes[selected].pinned:print("CHECKPOINT step 427 failed");return false
 	await key("field_map")
 	await frames(6)
-	if d._tab!="help":return false
+	if d._tab!="help":print("CHECKPOINT step 430 failed");return false
 	await key("field_map")
 	await frames(9)
-	if d._tab!="notes":return false
-	if not await button(d,"Open reverse") or d._sel!=selected or not d._flip:return false
-	if with_aid and not await paid_question():return false
+	if d._tab!="notes":print("CHECKPOINT step 433 failed");return false
+	if not await button(d,"Open reverse") or d._sel!=selected or not d._flip:print("CHECKPOINT step 434 failed");return false
+	if with_aid and not await paid_question():print("CHECKPOINT step 435 failed");return false
 	await close_panels()
 	print("NOTE CHECKPOINT ",code," ",selected," on reverse, pinned, ",f.found.size()," records")
 	return true
@@ -470,8 +519,15 @@ func search_floor():
 				await frames(32)
 				if not actor.flashlight_on and instrument=="torch":await key("flashlight")
 				print("FINAL ACTION ",instrument," held ",game.file.held_tool," camera ",game.field_camera)
+			if not active_scene():return
+			print("TARGET ",pair[2]," ",pair[1]," cell ",cell(pair[1]))
 			if not await operate(n,pair[1]):continue
+			if not active_scene():return
 			if pair[2] in ["entry","control","route_book","issue","transfer","index_card"]:
+				for wait_frame in 360:
+					if not active_scene():return
+					if game.desk.visible and game.desk.find_children("*","Button",true,false).any(func(x):return x.is_visible_in_tree() and x.get_meta("flip_record","")==pair[2]):break
+					await frames(1)
 				for b in game.desk.find_children("*","Button",true,false):
 					if b.is_visible_in_tree() and b.get_meta("flip_record","")==pair[2]:
 						b.grab_focus()
@@ -576,6 +632,7 @@ func run():
 	if game.desk.visible or not actor.controls_enabled:problem("map return");return
 	if resume_second and not await restart_check():problem("restored archive, note or service");return
 	await search_floor()
+	if not active_scene():return
 	await close_panels()
 	if not resume_second:
 		if not await checkpoint():problem("pinned record or consultation");return
@@ -677,6 +734,10 @@ func run():
 	if not await button(game._exit_dialog,"Submit final report…"):problem("submit confirmation");return
 	await frames(40)
 	if not await button(game._exit_dialog,tr("exit.yes")):problem("submission");return
+	for wait_frame in 420:
+		if not active_scene():return
+		if not game.report.get("submitted",{}).is_empty() and game._result.visible:break
+		await frames(1)
 	var result:Dictionary=game.report.get("submitted",{})
 	if result.is_empty():problem("missing result");return
 	if result.found!=f.display_evidence().size() or not visible_report(game._result,result):problem("English result or evidence count");return

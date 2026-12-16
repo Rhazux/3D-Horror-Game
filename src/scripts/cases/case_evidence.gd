@@ -32,6 +32,9 @@ func configure(e: Dictionary) -> void:
 
 
 func _ready() -> void:
+	if data.has("fit_test"):
+		_case_model()
+		return
 	match kind:
 		"terminal":
 			# Keep the layout reservation and evidence ID for deterministic older files.
@@ -489,7 +492,48 @@ func lift_guard(arm)->bool:
 		impression.hide()
 	return done
 
+func _case_model()->void:
+	var blue:=Mats.solid(Color("#203e63"),.63)
+	var rim:=Mats.solid(Color("#122438"),.53)
+	var steel:=Mats.solid(Color("#968971"),.34)
+	var bright:=Mats.solid(Color("#d0c4aa"),.32)
+	Geo.box(self,Vector3(.229,.056,.182),Vector3(0,.028,0),blue,Vector3.ZERO,false)
+	Geo.box(self,Vector3(.231,.006,.184),Vector3(0,.055,0),rim,Vector3.ZERO,false)
+	Geo.box(self,Vector3(.229,.018,.182),Vector3(0,.066,0),blue,Vector3.ZERO,false)
+	for side in [-1,1]:
+		Geo.box(self,Vector3(.006,.003,.16),Vector3(side*.1,.076,0),rim,Vector3.ZERO,false)
+		Geo.box(self,Vector3(.038,.013,.01),Vector3(side*.07,.056,-.091),steel,Vector3.ZERO,false)
+		Geo.box(self,Vector3(.018,.012,.018),Vector3(side*.104,.069,.081),steel,Vector3.ZERO,false)
+	Geo.box(self,Vector3(.086,.003,.038),Vector3(-.037,.076,0),steel,Vector3.ZERO,false)
+	var serial:=Geo.label(self,data.stamp,Vector3(-.037,.078,0),Vector3(-90,0,0),37,.00081,Color("#1a1918"))
+	serial.outline_size=0
+	serial.shaded=true
+	for i in (3 if data.stamp=="H7" else 2):
+		Geo.box(self,Vector3(.006,.004,.006),Vector3(.043+.016*i,.076,0),bright,Vector3.ZERO,false)
+	Geo.box(self,Vector3(.028,.004,.028),Vector3(0,.077,.068),steel,Vector3.ZERO,false)
+	Geo.box(self,Vector3(.003,.003,.042),Vector3(.012,.081,.072),Mats.solid(Color("#ab5527"),.5),Vector3.ZERO,false)
+	sleeve=Geo.node(self,Vector3(0,.081,.059))
+	Geo.box(sleeve,Vector3(.019,.006,.043),Vector3(0,.004,.021),bright,Vector3.ZERO,false)
+	Geo.box(sleeve,Vector3(.023,.011,.008),Vector3(0,.005,.041),steel,Vector3.ZERO,false)
+	sleeve.rotation.x=-1.24
+	_hit(Vector3(.24,.114,.21),Vector3(0,.057,0))
+	add_to_group("field_records")
+
+func _cycle_catch()->void:
+	var motion:=create_tween()
+	if int(data.fit_test)==2:
+		motion.tween_property(sleeve,"rotation:x",-.59,.33).set_trans(Tween.TRANS_SINE)
+		motion.tween_callback(GameState.play_3d.bind("flashlight_click",global_position,-6.,.84))
+		motion.tween_interval(.26)
+	motion.tween_property(sleeve,"rotation:x",0.,.36).set_trans(Tween.TRANS_SINE)
+	motion.tween_callback(GameState.play_3d.bind("flashlight_click",global_position,-6.,.97))
+	motion.tween_interval(.45)
+	await motion.finished
+
 func reveal_edge()->void:
+	if data.has("fit_test"):
+		await _cycle_catch()
+		return
 	if not is_instance_valid(sleeve):return
 	impression.show()
 	var animation:=create_tween()

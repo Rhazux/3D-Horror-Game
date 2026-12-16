@@ -61,13 +61,9 @@ const Faces=preload("res://assets/unit16/directory.png")
 const People=preload("res://scripts/cases/nc_data_v3.gd").PEOPLE
 
 func portrait(person:Dictionary)->Texture2D:
-	var i:=People.find_custom(func(card):return card.name==person.name)
-	if i<0:i=(10 if person.gender=="f" else 0)+absi(String(person.name).hash())%10
-	var tile:=AtlasTexture.new()
-	tile.atlas=Faces
-	var span:=Faces.get_size()/Vector2(5,4)
-	tile.region=Rect2(span*Vector2(i%5,i/5)+Vector2(7,5),span-Vector2(14,10))
-	return tile
+	var directory=preload("res://scripts/cases/archive_faces.gd")
+	return directory.portrait(directory.face_id(person.name))
+
 
 func image(n:Node3D,tex:Texture2D,span:Vector2,at:Vector3,matte:=false) -> void:
 	var q:=QuadMesh.new()

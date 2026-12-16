@@ -11,7 +11,7 @@ static func sequence(c: Dictionary, channel: String) -> int:
 	return (str(c.get("code","legacy")) + "/field-16/" + channel).sha256_text().left(7).hex_to_int()
 
 static func build(c: Dictionary,edition:=3) -> Dictionary:
-	if c.get("type") != "nove" or int(c.get("gen_version",0)) not in [3,4,5,6,7] or not c.has("find_place"):
+	if c.get("type") != "nove" or int(c.get("gen_version",0)) not in [3,4,5,6,7,8] or not c.has("find_place"):
 		return {}
 	var place: String = c.find_place
 	var at: Array[String] = []
@@ -87,7 +87,7 @@ static func build(c: Dictionary,edition:=3) -> Dictionary:
 	return {"edition":edition,"role":place,"marks":numbers,"extra":extra,"layout":sequence(c,"floor"),"web":sequence(c,"tape")%3}
 
 static func start(c: Dictionary) -> String:
-	if int(c.get("gen_version",0)) in [6,7]:return c.first_task
+	if int(c.get("gen_version",0)) in [6,7,8]:return c.first_task
 	var area:=String(c.room_names[c.find_place])
 	var approach:="" if c.pavilion=="prijem" or c.find_place=="V" else "Go beyond the public hall. "
 	return approach+"Look for yellow tape at %s. Read the examiner’s report, then the attendance list."%area

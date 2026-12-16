@@ -14,12 +14,13 @@ const MUTED := Glass.SOFT
 const GOLD := Glass.GOLD
 const LIGHT := Glass.SEA
 const BLACK := Glass.INK
-const TITLES := {"who":"Accused", "item":"Object", "place":"Location", "window":"Time", "dispute":"Dispute", "sync":"Camera clocks"}
+const TITLES := {"record":"Service tape","who":"Accused", "item":"Object", "place":"Location", "window":"Time", "dispute":"Dispute", "sync":"Camera clocks"}
 const TIPS := {
 	"who":"Check the timeline and compare accounts in People. Choose the person your evidence supports.",
 	"item":"Compare the descriptions in your records. Select the object you can account for.",
 	"place":"Compare the locations in your records with the floor plan.",
 	"window":"Use the times in your records to narrow the interval.",
+	"record":"Cite an excerpt in the player, then attach the independent originals and your inspection.",
 	"sync":"Find the same event on both tapes. Compare the room camera time with the desk clock.",
 	"dispute":"Compare the statements with the records of what changed hands."
 }

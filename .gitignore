@@ -29,3 +29,6 @@ assets-raw/sounds/wav/
 # Projektový graf je přenositelný, pracovní cache Graphify je místní.
 /graphify-out/*
 !/graphify-out/graph.json
+
+# Local AP-2 voice auditions and their Godot import descriptors.
+/src/assets/ap2/

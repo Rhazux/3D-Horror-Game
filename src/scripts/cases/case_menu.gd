@@ -370,7 +370,7 @@ func _enter_new() -> void:
 	last_gen_log = []
 	var history := V6.load_history()
 	var starter: bool = sel_diff == 0 and history.get("recent", []).is_empty() and CaseSession.archive().is_empty() and not preload("res://scripts/cases/case_file.gd").has_save()
-	var recipe := preload("res://scripts/cases/nc_gen_v7.gd").generate_new.bind(sel_map,sel_diff,randi()%33554432,history,last_gen_log,starter)
+	var recipe := preload("res://scripts/cases/nc_gen_v8.gd").generate_new.bind(sel_map,sel_diff,randi()%33554432,history,last_gen_log,starter)
 	_job = Thread.new()
 	var job:=_job
 	var c: Dictionary
@@ -526,7 +526,9 @@ func show_briefing(original: Dictionary) -> void:
 	_left.add_child(_heading(String(c["title"]).to_upper(), 60))
 	var vrow := HBoxContainer.new()
 	vrow.add_theme_constant_override("separation", 20)
-	vrow.add_child(_polaroid(_portrait_for(c["victim"]["name"], c["victim"]["gender"]), 170, -3.0))
+	var protected_card:Control=_polaroid(Faces.portrait("victim_redacted"), 170, -3.0)
+	vrow.add_child(protected_card)
+	Faces.stamp(protected_card,"victim_redacted")
 	var vc := VBoxContainer.new()
 	vc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vc.add_child(_lbl(tr("s.ui.victim"), 20, RED, _f_title))
@@ -587,13 +589,13 @@ func _play_report(c: Dictionary) -> void:
 
 
 func _enter(c: Dictionary, fresh := false) -> void:
-	if int(c.get("gen_version",0)) not in [6,7] and not CaseSession.shelve_current():
+	if int(c.get("gen_version",0)) not in [6,7,8] and not CaseSession.shelve_current():
 		_busy = false
 		_shelve_failed()
 		return
-	if fresh and int(c.get("gen_version",0)) in [6,7]:
+	if fresh and int(c.get("gen_version",0)) in [6,7,8]:
 		c["_new_dispatch"]=true
-	if int(c.get("gen_version",0)) in [6,7]:c["_service"]=selected_aid
+	if int(c.get("gen_version",0)) in [6,7,8]:c["_service"]=selected_aid
 	if String(c.get("type", "")) != "nove":
 		G.push_history(c)
 	CaseSession.pending_case = c
@@ -813,7 +815,7 @@ func _open_code(code: String) -> void:
 		_left.add_child(_heading(tr("archive.case").format({"code": nc.code}), 54))
 		_left.add_child(_typed(tr("archive.enter").format({"pavilion": Terms.pavilion(nc.pavilion), "difficulty": Terms.difficulty(nc.diff), "count": nc.persons.size()}), 22))
 		var go := _big_button(tr("select.enter"), RED)
-		if int(nc.get("gen_version",0)) in [6,7]:
+		if int(nc.get("gen_version",0)) in [6,7,8]:
 			selected_aid=""
 			var menu:=preload("res://scripts/cases/field_service.gd")
 			var p:=Career.load_profile()
@@ -918,8 +920,9 @@ func _stamp_img(file: String, w: float) -> TextureRect:
 	return t
 
 
-func _portrait_for(name: String, gender: String) -> Texture2D:
-	return _t("portraits/%s_%d.png" % ["f" if gender == "f" else "m", absi(name.hash()) % 8])
+const Faces:=preload("res://scripts/cases/archive_faces.gd")
+func _portrait_for(full_name:String,_gender:String)->Texture2D:
+	return Faces.portrait(Faces.face_id(full_name))
 
 
 func _polaroid(img: Texture2D, w: float, tilt: float, landscape:=false, photo_key := "") -> Control:

@@ -7,6 +7,9 @@ const STATES := {"Správně doloženo": "ok", "Správně, chybí opora": "weak",
 static func answer(c: Dictionary, key: String, id: String) -> String:
 	if id == "":
 		return "—"
+	if key=="record":
+		for opt in c.record_options:
+			if opt.id==id:return opt.text
 	match key:
 		"who":
 			if id == Brief.Generator.UNKNOWN:
@@ -25,7 +28,7 @@ static func answer(c: Dictionary, key: String, id: String) -> String:
 
 ## Only project the original result. Found/cited flags always come from the historical attempt.
 static func view(result: Dictionary, c: Dictionary) -> Dictionary:
-	if c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2, 3, 4, 5, 6, 7] or not c.has("truth"):
+	if c.get("gen") != "N" or int(c.get("gen_version", 0)) not in [1, 2, 3, 4, 5, 6, 7, 8] or not c.has("truth"):
 		return result
 	var out := result.duplicate(true)
 	# Old N attempts counted the automatically filed brief. Do not rewrite the archive.
@@ -48,6 +51,7 @@ static func view(result: Dictionary, c: Dictionary) -> Dictionary:
 			d.sources=[]
 			for id:String in d.source_ids:
 				if evidence.has(id): d.sources.append(evidence[id].title)
+		if k=="record":continue
 		d.name = Brief.message("report." + k)
 		d.answer_text = answer(c, k, d.answer)
 		d.truth_text = answer(c, k, c.truth.get("person" if k == "who" else k, ""))

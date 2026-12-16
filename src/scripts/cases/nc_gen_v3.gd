@@ -271,6 +271,15 @@ static func build_case(map: int, diff: int, seed_v: int, attempt: int, edition: 
 		# The registry stays fixed. Include the marker partner in small cohorts.
 		if mech=="krev" and not blood_partner(culprit) in ids:
 			ids[ids.find(ids.filter(func(id):return id!=culprit).back())] = blood_partner(culprit)
+	if revised and edition.has("participants"):
+		var keep:Array=edition.participants.duplicate()
+		keep.append(culprit)
+		if mech=="krev":keep.append(blood_partner(culprit))
+		for target in edition.participants:
+			if ids.has(target):continue
+			var slot:=ids.find_custom(func(id):return not keep.has(id))
+			if slot<0:return {}
+			ids[slot]=target
 	var persons := []
 	for pid: String in ids:
 		persons.append(_person_dict(pid, c, key))
@@ -306,6 +315,7 @@ static func build_case(map: int, diff: int, seed_v: int, attempt: int, edition: 
 	var starts := [1800 + r.randi_range(0, 4) * 60, 3600 + r.randi_range(0, 6) * 60, 5400 + r.randi_range(0, 6) * 60]
 	var windows := starts.map(func(s: int) -> Array: return [s, s + 600])
 	var W: Array = windows[r.randi() % 3]
+	if revised and edition.get("intercom",false):W=windows[2]
 	var attack: int = W[0] + r.randi_range(60, 540)
 	var found_t: int = W[1] + r.randi_range(5, 25) * 60
 	if revised: r = _rng(edition.key+["inventory"])
@@ -314,6 +324,7 @@ static func build_case(map: int, diff: int, seed_v: int, attempt: int, edition: 
 	if mech == "otisk" and item[0] == "case":
 		item = items[1]
 	var vic: Array = D.VICTIMS[_h(key.slice(0, 5) + ["victim"]) % D.VICTIMS.size()]
+	if revised and edition.get("intercom",false):vic=D.VICTIMS[4]
 	var staff: Array = _shuf(D.STAFF, key + ["staff"])
 	var date: String = D.DATES[_h(key.slice(0, 5) + ["date"]) % D.DATES.size()]
 	c.merge({

@@ -173,7 +173,7 @@ func save_finished(ok: bool) -> void:
 	_notebook.finish_write(ok)
 
 func _is_field_case() -> bool:
-	return int(f.c.get("gen_version",0)) in [6,7]
+	return int(f.c.get("gen_version",0)) in [6,7,8]
 
 
 func _ready() -> void:
@@ -812,7 +812,9 @@ func _page_spis() -> void:
 	var vrow := HBoxContainer.new()
 	vrow.add_theme_constant_override("separation", 18)
 	var v: Dictionary = c["victim"]
-	vrow.add_child(_polaroid(_portrait_for(v["name"], v["gender"]), "", 150, -3.0, false))
+	var protected_card:Control=_polaroid(Faces.portrait("victim_redacted"), "", 150, -3.0, false)
+	vrow.add_child(protected_card)
+	Faces.stamp(protected_card,"victim_redacted")
 	var vcol := VBoxContainer.new()
 	vcol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vcol.add_child(_lbl(tr("journal.victim"), 18, RED, _f_title))
@@ -822,7 +824,8 @@ func _page_spis() -> void:
 	_left.add_child(vrow)
 	_service_card()
 	if _is_field_case():
-		_left.add_child(_para("Follow the container seal. Read the %s on the edge, then check whether the inventory had already changed." % f.c.get("edge_label","marks"),24,INK_BLUE))
+		if f.c.has("record_scene"):_left.add_child(_para(f.field_lead(),22,INK_BLUE))
+		else:_left.add_child(_para("Follow the container seal. Read the %s on the edge, then check whether the inventory had already changed." % f.c.get("edge_label","marks"),24,INK_BLUE))
 		if not str(f.inquiry.get("aid","")).is_empty():
 			var service:=_ink_button("Field assistance",24)
 			service.pressed.connect(func(): preload("res://scripts/cases/field_service.gd").open(self,f))
@@ -1137,7 +1140,7 @@ func _field_hint(stage: int) -> String:
 	if stage == 2: return guidance + " Open a dated source in Timeline. Compare the interval it covers with the witness statement."
 	return guidance + " In Evidence, turn a record over. Use the Field Guide comparison for a characteristic, then test that filter in People. In Final Report, attach the original records that let you reject other explanations."
 
-const CLAIMS := {"who":"Accused","item":"Object","place":"Location","window":"Time","dispute":"Dispute","sync":"Clocks"}
+const CLAIMS := {"record":"Tape","who":"Accused","item":"Object","place":"Location","window":"Time","dispute":"Dispute","sync":"Clocks"}
 var _query := ""
 var _reading_size := 26
 var _faces := {}
@@ -1603,6 +1606,7 @@ func _page_evidence(stagger := false) -> void:
 		hb.add_child(play)
 	_read_actions(_right,e.id,false,hb)
 	_right.add_child(_sheet(e["back"] if _flip else e["front"], _flip,_reading_size))
+	_excerpt_list(_right,e)
 	var memo := str(f.notes.get(e.id,""))
 	if not memo.is_empty():_right.add_child(_hand("My hypothesis   /   "+memo,24,INK_BLUE))
 	if e.get("source_edition",0)==2 and e.kind in ["print","sample"]:
@@ -1784,6 +1788,20 @@ func _evidence_card(e: Dictionary) -> Control:
 
 
 # ------------------------------------------------------------ ČASOVÁ OSA
+func _excerpt_list(parent:Container,e:Dictionary)->void:
+	if e.get("recording",{}).get("kind","")=="dialogue":
+		var tape:=preload("res://scripts/cases/ap2_tape.gd")
+		var logbook:=tape.state(f,e.id)
+		for cue:Array in tape.quoted(f,e.id):
+			var excerpt:=_ink_button("▶  "+tape.timecode(cue[0])+"   "+tape.role_name(cue[2]),21)
+			excerpt.pressed.connect(func():
+				logbook.ms=cue[0]
+				logbook.selected=tape.master(e.recording.asset).cues.find(cue)
+				player_requested.emit(e.id))
+			parent.add_child(excerpt)
+			parent.add_child(_typed(cue[3],21))
+			if logbook.get("notes",{}).has(cue[5]):parent.add_child(_hand(logbook.notes[cue[5]],23,INK_BLUE))
+
 func _page_timeline() -> void:
 	if f.is_new():
 		_page_timeline_new()
@@ -1850,6 +1868,7 @@ func _page_links() -> void:
 	var list: Array = f.display_evidence()
 	_left.add_child(_heading(tr("s.ui.connections"), 52))
 	_left.add_child(_para(tr("s.ui.connect_help"), 19, INK_SOFT))
+	if f.has("service_audio"):_excerpt_list(_left,f.ev("service_audio"))
 	if list.size() < 2:
 		_left.add_child(_hand(tr("s.ui.two"),26,INK_BLUE))
 		_left.add_child(_para(tr("links.available").format({"count":list.size()}),20,INK))
@@ -2097,7 +2116,8 @@ func _crt_verdict() -> void:
 		"item": (f.c.get("items_list", []) as Array).map(func(d: Dictionary) -> Array: return [d.id, preload("res://scripts/cases/result_text.gd").answer(f.c,"item",d.id) if f.is_new() else d.text]),
 		"sync": (f.c.get("sync_options", []) as Array).map(func(d: Dictionary) -> Array: return [d["id"], f.EvidenceText.sync_option(f.c, d.id) if f.c.has("sync_info") else d.text]),
 	}
-	var labels := {"who": tr("report.perp"), "place": tr("report.place"), "window": tr("report.window"), "dispute": tr("report.dispute"), "item": tr("report.item"), "sync": tr("report.sync")}
+	opts["record"]=f.c.get("record_options",[]).map(func(a):return [a.id,a.text])
+	var labels := {"record":f.c.get("record_prompt",""),"who": tr("report.perp"), "place": tr("report.place"), "window": tr("report.window"), "dispute": tr("report.dispute"), "item": tr("report.item"), "sync": tr("report.sync")}
 	var order: Array = ["who", "place", "window", "dispute"]
 	if f.is_new():
 		labels["who"] = tr("report.who")
@@ -2744,6 +2764,7 @@ func _crt_lab_new() -> void:
 func _page_timeline_new() -> void:
 	_left.add_child(_heading(tr("journal.tab.osa"), 50))
 	_left.add_child(_para(tr("timeline.help"), 17, INK_SOFT))
+	if f.has("service_audio"):_excerpt_list(_left,f.ev("service_audio"))
 	# řádek: [čas události (sekundy od 21.00), text, zdroj, přesnost / hodiny, kdy nalezeno (s hry nebo -1), id podkladu, index hypotézy]
 	var rows := []
 	rows.append([int(f.c["found_time"]), tr("timeline.discovery"), tr("timeline.brief"), tr("timeline.official"), -1.0, "uvod", -1])
@@ -3031,20 +3052,11 @@ func _stamp_img(file: String, w: float) -> TextureRect:
 	return t
 
 
-func _portrait_for(name: String, gender: String) -> Texture2D:
-	var i:=preload("res://scripts/cases/nc_data_v3.gd").PEOPLE.find_custom(func(card):return card.name==name)
-	if i>=0:
-		var tile:=AtlasTexture.new()
-		tile.atlas=preload("res://assets/unit16/directory.png")
-		var span:=tile.atlas.get_size()/Vector2(5,4)
-		tile.region=Rect2(span*Vector2(i%5,i/5)+Vector2(7,5),span-Vector2(14,10))
-		tile.filter_clip=true
-		return tile
-	var h := absi(name.hash())
-	return _t("portraits/%s_%d.png" % ["f" if gender == "f" else "m", h % 8])
+const Faces:=preload("res://scripts/cases/archive_faces.gd")
+func _portrait_for(full_name:String,_gender:String)->Texture2D:
+	return Faces.portrait(Faces.face_id(full_name))
 
 
-## Polaroid s fotkou, popiskem psaným rukou, páskou a případným razítkem.
 func _polaroid(img: Texture2D, caption: String, w: float, tilt: float, clickable: bool, mark := "", selected := false) -> Control:
 	var holder := Control.new()
 	var h := w * 1.18 + ((132.0 if caption.contains("\n") else 82.0) if caption != "" else 10.0)

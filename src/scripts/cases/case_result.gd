@@ -13,6 +13,8 @@ const STATUS_TXT := {"cited": ["✔", "nalezeno a přiloženo"], "found": ["◐"
 var _scroll: ScrollContainer
 var _box: VBoxContainer
 var _first_btn: Button
+var _archive_case:Dictionary={}
+var _archive_view:=false
 
 
 func _ready() -> void:
@@ -61,7 +63,7 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 				if places.has(record.id):
 					for k in ["field_model","field_sector","field_location"]:
 						if places[record.id].has(k):record[k]=places[record.id][k]
-	if c.get("gen") == "N" and int(c.get("gen_version", 0)) in [1, 2, 3, 4, 5, 6, 7]:
+	if c.get("gen") == "N" and int(c.get("gen_version", 0)) in [1, 2, 3, 4, 5, 6, 7, 8]:
 		var brief := Text.Brief.view(c)
 		meta = meta.duplicate()
 		meta.title = brief.title
@@ -76,6 +78,8 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 		meta.title = Text.Brief.Terms.Legacy.text(meta.title)
 		meta.pav_name = Text.Brief.Terms.Legacy.text(meta.get("pav_name", ""))
 		r = Text.Brief.Terms.Legacy.result(r, c)
+	_archive_case=c
+	_archive_view=from_archive
 	_header(r, meta)
 	_summary(r)
 	_award(r, meta, from_archive)
@@ -110,6 +114,44 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 	_scroll.scroll_vertical = 0
 
 
+func _listen(case_data:Dictionary,report:Dictionary,at_ms:int,side_b:=false)->void:
+	var copy:Dictionary=case_data.duplicate(true)
+	var record:Dictionary={}
+	for e in copy.evidence:
+		if e.id=="service_audio":record=e
+	if record.is_empty():return
+	var tape:=preload("res://scripts/cases/ap2_tape.gd")
+	if side_b:
+		record.recording=tape.new_tape("reverse","Lost property   /   Side B",str(record.recording.origin_id)+"-B")
+	var replay=preload("res://scripts/cases/case_file.gd").new(copy)
+	replay.collect(record.id,record.room,0.)
+	var journal:=tape.state(replay,record.id)
+	if not side_b:journal.merge(report.get("tape_notes",{}).duplicate(true),true)
+	journal.ms=at_ms
+	journal.selected=-1
+	replay.result=report.duplicate()
+	var player=preload("res://scripts/cases/case_player.gd").new()
+	add_child(player)
+	player.setup(replay,false)
+	player.closed.connect(player.queue_free)
+	player.open_player(record.id)
+
+func _archive_audio(r:Dictionary,details:VBoxContainer)->void:
+	if not _archive_case.has("record_scene") or not r.has("tape_notes"):return
+	var tape:=preload("res://scripts/cases/ap2_tape.gd")
+	var marks:Dictionary=r.tape_notes
+	for line in tape.master(_archive_case.record_scene).cues:
+		if not marks.get("cites",{}).has(line[5]):continue
+		var b:=P.button("▶   "+tape.timecode(line[0])+"    "+tape.role_name(line[2]),21)
+		b.pressed.connect(_listen.bind(_archive_case,r,line[0]))
+		details.add_child(b)
+		details.add_child(P.lbl(line[3],22,P.INK,"body",true))
+		if marks.get("notes",{}).has(line[5]):details.add_child(P.lbl(marks.notes[line[5]],23,P.INK_BLUE,"italic",true))
+	if _archive_view and r.get("solved",false) and _archive_case.record_scene=="intercom":
+		var reverse:=P.button("Lost property   /   Glasses case   •   Play side B",22)
+		reverse.pressed.connect(_listen.bind(_archive_case,r,0,true))
+		details.add_child(reverse)
+
 func _summary(r:Dictionary)->void:
 	var used:=PackedStringArray()
 	var finding:=""
@@ -140,6 +182,7 @@ func _reveal(r:Dictionary,button:Button,details:VBoxContainer)->void:
 		if r.has("culprit"):_box.add_child(P.lbl(tr("result.culprit").format({"person":r.culprit}),28,P.INK,"semi"))
 		for dim:Dictionary in r.get("dims",[]):_dim(dim)
 		_reconstruction(r)
+		_archive_audio(r,details)
 		_box=parent
 	details.visible=not details.visible
 	button.text="Hide full reconstruction" if details.visible else "Show full reconstruction"
@@ -226,6 +269,19 @@ func _award(r: Dictionary, meta: Dictionary, from_archive: bool) -> void:
 		var posted: bool = p.claimed.has(rid) if from_archive else r.get("career",{}).get("saved",false)
 		if posted:
 			var credit: Dictionary = p.claimed.get(rid,rw)
+			if credit.has("xp_after"):
+				var badge:=preload("res://scripts/cases/service_badge.gd").new()
+				var view:={"xp":int(credit.xp_after),"coins":int(credit.coins_after)}
+				rows.add_child(badge)
+				badge.refresh(view,740,GameState.text_large)
+				if not from_archive and not rid.is_empty() and not get_tree().has_meta("receipt_"+rid):
+					get_tree().set_meta("receipt_"+rid,true)
+					if credit.level_after>credit.level_before:GameState.play_2d("latch_press",-12,.87)
+					if not GameState.calm_motion and credit.xp>0:
+						var transition:=badge.create_tween()
+						transition.tween_method(func(value:float):
+							view.xp=roundi(value)
+							badge.refresh(view,740,GameState.text_large),float(credit.xp_before),float(credit.xp_after),.85)
 			var line := "Filed award   +%d XP   ·   +%d Coins" % [int(credit.xp),int(credit.coins)]
 			if not rw.get("eligible",false):
 				line = "No award for this attempt"

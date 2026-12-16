@@ -411,7 +411,8 @@ func reference_desk() -> void:
 	Unit.prop(self,"pending",at+Vector3(.052,.794,-.603),1.48)
 	Unit.prop(self,"box",at+Vector3(-.01,0,-1.235),.16)
 	Geo.collider(self,Vector3(.54,.34,.43),at+Vector3(-.01,.17,-1.235))
-	target("practice","Investigation book",at+Vector3(.12,1.02,.08),Vector3(.82,.43,1.62),0)
+	target("service","Service record",at+Vector3(.02,.954,.08),Vector3(.64,.27,.39),0)
+	target("practice","Investigation book",at+Vector3(.04,.987,.58),Vector3(.66,.36,.53),0)
 
 func issue_counter() -> void:
 	var at:=Vector3(3.44,0,-1.45)
@@ -500,7 +501,9 @@ func issue_counter() -> void:
 	_equipment_wall()
 	prop("field_case",Vector3(3.36,.02,-3.64),-5,.84)
 	Unit.prop(self,"stacks1",Vector3(5.197,0,-3.647),-.015)
-	target("kit","Equipment counter",at+Vector3(0,1.04,0),Vector3(2.2,.72,.76),0)
+	Geo.box(self,Vector3(.42,.075,.009),at+Vector3(0,.614,.382),Mats.solid(Color("#bb9554"),.43,.57))
+	Geo.label(self,"K    EQUIPMENT",at+Vector3(0,.614,.388),Vector3.ZERO,52,.00071,Color("#1a2622"),STATION_FACE)
+	target("kit","K   Equipment",at+Vector3(0,1.04,0),Vector3(2.2,.72,.76),0)
 	lamp(Vector3(3.38,2.70,-1.93),true,3.6)
 	work_light(Vector3(3.40,2.59,-1.98),at+Vector3.UP*.96,Color("#ffdda1"),1.45,46)
 

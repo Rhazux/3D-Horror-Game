@@ -10,7 +10,7 @@ func _check(ok:bool,what:String)->void:
 	else:print("PASS ",what)
 
 func _ready()->void:
-	if DataDir.is_default() or not DataDir.root.contains("QA019-Field03"):
+	if DataDir.is_default() or not (DataDir.root.contains("QA019-Field03") or DataDir.root.contains("QA019-Field04")):
 		get_tree().quit(4)
 		return
 	await get_tree().process_frame
@@ -114,6 +114,7 @@ func _letters()->void:
 	sleeve.start(files,Callable(),"PROVOZ0")
 	sleeve.opened=true
 	sleeve.render()
+	for frame in 5:await get_tree().process_frame
 	await _capture("letter")
 	_check(sleeve.stack.size.x>700. and sleeve.stack.get_parent().size.y>400.,"visible letter")
 	for i in sleeve.cards.size():

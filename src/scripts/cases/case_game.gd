@@ -118,8 +118,8 @@ func _ready() -> void:
 	if file.run_id == "":
 		# nový pokus; starší uložená hra bez čísla pokusu navazuje na svůj archivní záznam
 		file.run_id = ("legacy-" + String(file.c.get("code", ""))) if not save.is_empty() else "%d-%d" % [int(Time.get_unix_time_from_system()), randi() % 100000]
-	var field_case:bool=int(file.c.get("gen_version",0)) in [6,7]
-	var errs: Array = FieldEdition.validate(file.c) if field_case else file.gen().validate(file.c)
+	var field_case:bool=int(file.c.get("gen_version",0)) in [6,7,8]
+	var errs: Array = preload("res://scripts/cases/nc_gen_v8.gd").validate(file.c) if file.c.get("gen_version")==8 else (FieldEdition.validate(file.c) if field_case else file.gen().validate(file.c))
 	if file.c.get("gen_version")==7:errs=preload("res://scripts/cases/nc_gen_v7.gd").validate(file.c)
 	if field_case and not errs.is_empty():
 		_cannot_start("Case validation failed. Your previous file was kept.")
@@ -543,6 +543,7 @@ func _exit_point() -> void:
 	_player_ui.setup(file, file.packed_deck)
 	cl.add_child(_player_ui)
 	_player_ui.closed.connect(func() -> void:
+		if file.c.has("record_scene") and file.result.is_empty():_save_in_background()
 		if _return_to_tape_card:
 			_return_to_tape_card = false
 			_open("journal")
@@ -682,7 +683,7 @@ func _on_used(id: String) -> void:
 	var e: Dictionary = file.display_ev(id)
 	var node = level.evidence_nodes[id]
 	if file.ev(id).get("seal",false) and not file.has(id):
-		if file.field_pending()!="":
+		if file.field_pending()!="" and not file.ev(id).has("fit_test"):
 			GameState.show_message("Detail sealed. "+file.field_lead(),5.)
 			return
 		var method:String=file.ev(id).get("apparatus","light")
@@ -1422,7 +1423,7 @@ func _entered(role: String) -> void:
 func _on_case_changed() -> void:
 	if not _ready_done:
 		return
-	if int(file.c.get("gen_version",0)) in [6,7]:
+	if int(file.c.get("gen_version",0)) in [6,7,8]:
 		GameState.set_objective(file.field_question())
 	if desk.visible: terminal_save.start()
 	hud.case_status(file.found_evidence().size(), file.solved)
@@ -1442,7 +1443,7 @@ func _queue_scare(id: String) -> void:
 
 
 func _scare(id: String) -> void:
-	if int(file.c.get("gen_version",0)) in [6,7]:
+	if int(file.c.get("gen_version",0)) in [6,7,8]:
 		dread.request_room_event()
 	elif is_instance_valid(_ambience):
 		_ambience.spatial_event(id=="navrat")
@@ -1513,7 +1514,7 @@ func _prepare_save() -> bool:
 		return false   # odevzdaný spis se už neukládá (pozice se po zápisu do archivu maže)
 	if desk and desk.visible: desk.remember()
 	if desk and desk.has_method("save_started"):desk.save_started()
-	if dread and int(file.c.get("gen_version",0)) in [6,7]:file.inquiry.atmosphere=dread.snapshot_clock()
+	if dread and int(file.c.get("gen_version",0)) in [6,7,8]:file.inquiry.atmosphere=dread.snapshot_clock()
 	file.map_revision = "hospital-original" if level is OriginalHospital else "pavilion"
 	file.player_pos = player.global_position
 	file.player_yaw = player.rotation.y

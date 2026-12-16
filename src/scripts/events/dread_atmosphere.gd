@@ -81,7 +81,7 @@ func setup(l: HospitalLevel, p: Node3D, c: Dictionary) -> void:
 	_darken()
 	_lights()
 	_place_props()
-	if int(c.get("gen_version",0)) in [6,7]:_rng.seed=int(c.atmosphere_seed)
+	if int(c.get("gen_version",0)) in [6,7,8]:_rng.seed=int(c.atmosphere_seed)
 	else:_rng.randomize()
 	if c.has("atmosphere_seed"):
 		var props:Array=AFTER_HOURS[int(c.map)][0]
@@ -91,7 +91,7 @@ func setup(l: HospitalLevel, p: Node3D, c: Dictionary) -> void:
 		_room_rest=12.+float(int(c.atmosphere_seed)%31)
 	storm = StormWindows.new()
 	add_child(storm)
-	storm.setup(level,int(c.atmosphere_seed) if int(c.get("gen_version",0)) in [6,7] else -1)
+	storm.setup(level,int(c.atmosphere_seed) if int(c.get("gen_version",0)) in [6,7,8] else -1)
 	_enter_phase("calm")
 	_next_event = _rng.randf_range(18.0, 40.0)
 	_whisper_rest = _rng.randf_range(90.0, 160.0)
@@ -690,7 +690,7 @@ func _process(delta: float) -> void:
 		gap *= 0.8
 	_next_event = gap if ok else 6.0
 	if ok and KINDS[kind].strong:
-		_silence = _rng.randf_range(60.0, 120.0) if int(case_data.get("gen_version",0)) in [6,7] else _rng.randf_range(28.0, 55.0)
+		_silence = _rng.randf_range(60.0, 120.0) if int(case_data.get("gen_version",0)) in [6,7,8] else _rng.randf_range(28.0, 55.0)
 	if ok and kind in ["door", "steps", "prop", "scare"]:
 		_near_rest = _rng.randf_range(70.0, 140.0)
 

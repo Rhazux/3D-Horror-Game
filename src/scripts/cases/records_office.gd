@@ -5,9 +5,12 @@ var world: Office
 var player: Player
 var hud: CanvasLayer
 var hint: Label
-var badge:=PanelContainer.new()
-var record:=Label.new()
-var advancement:=ProgressBar.new()
+const Badge:=preload("res://scripts/cases/service_badge.gd")
+var badge:=Badge.new()
+var badge_style:=0
+var shown_until:=0
+var badge_state:=""
+var hide_delay:=Timer.new()
 var quick_host:Control
 const Shop:=preload("res://scripts/cases/field_shop.gd")
 const Card:=preload("res://scripts/cases/terminal_palette.gd")
@@ -159,37 +162,33 @@ func continue_case() -> void:
 
 func _prepare_badge() -> void:
 	hud.add_child(badge)
-	badge.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	badge.position=Vector2(24,22)
-	badge.add_theme_stylebox_override("panel",Card.panel(Color("#0c1a1ee6"),Color("#746648")))
-	var inset:=MarginContainer.new()
-	badge.add_child(inset)
-	inset.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	for edge:String in ["top","bottom","left","right"]:
-		inset.add_theme_constant_override("margin_"+edge,10 if edge in ["top","bottom"] else 16)
-	var lines:=VBoxContainer.new()
-	inset.add_child(lines)
-	lines.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	lines.add_theme_constant_override("separation",7)
-	lines.add_child(record)
-	record.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	record.add_theme_font_override("font",preload("res://assets/fonts/LiberationSans-Bold.ttf"))
-	record.add_theme_color_override("font_color",Color("#ffefd1"))
-	record.add_theme_font_size_override("font_size",22 if GameState.text_large else 19)
-	record.add_theme_constant_override("line_spacing",3)
-	lines.add_child(advancement)
-	advancement.custom_minimum_size.y=5
-	advancement.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	advancement.add_theme_stylebox_override("background",Card.panel(Color("#405352"),Color("#455959")))
-	advancement.add_theme_stylebox_override("fill",Card.panel(Color("#e4af63"),Color("#f5cf95")))
-	advancement.show_percentage=false
-	hint.visibility_changed.connect(func():badge.visible=hint.visible)
+	badge.position=Vector2(24,24)
+	add_child(hide_delay)
+	hide_delay.one_shot=true
+	hide_delay.timeout.connect(_badge_visibility)
+	hint.visibility_changed.connect(_badge_visibility)
+	get_viewport().size_changed.connect(_badge_resize)
+	var config:=ConfigFile.new()
+	if config.load(DataDir.p("office.cfg"))==OK:
+		badge_style=clampi(int(config.get_value("display","badge",0)),0,2)
+
+func _badge_visibility()->void:
+	badge.visible=hint.visible and (badge_style==0 or (badge_style==1 and shown_until>Time.get_ticks_msec()))
+
+func _badge_resize()->void:
+	if is_node_ready() and is_instance_valid(hint):_refresh_badge(Career.load_profile())
+
+func _notification(what:int)->void:
+	if what==NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():_badge_resize()
 
 func _refresh_badge(profile:Dictionary) -> void:
-	var p:=Career.progress(profile)
-	record.text="Level %d    /    %s    ·    %d Coins\n%d / %d XP    ·    %d to go    ·    %d proved\n%d XP total    /    [K] Equipment skins"%[p.level,p.rank,Career.credits(profile),p.current,p.needed,p.remaining,profile.get("closures",{}).size(),p.xp]
-	advancement.value=100.*p.ratio
-	badge.reset_size()
+	var stamp:=str([Career.progress(profile),Career.credits(profile),profile.get("read_only",false),Career.path])
+	badge.refresh(profile,get_viewport().get_visible_rect().size.x-48,GameState.text_large)
+	if badge_state!=stamp:
+		badge_state=stamp
+		shown_until=Time.get_ticks_msec()+6000
+		hide_delay.start(6.05)
+	_badge_visibility()
 
 func update_equipment() -> void:
 	var profile := Career.load_profile()
@@ -312,7 +311,7 @@ func update_hint(label: String) -> void:
 		hint.text = key_for("interact") + "   " + label
 	else:
 		hint.text = tr("office.hint").format({"board":key_for("planning_board"),"book":key_for("journal")})
-		hint.text+="   ·   B   Evidence wall"
+		hint.text=key_for("planning_board")+"   Dispatch board     ·     K   Equipment     ·     Esc   Office menu"
 		if File.has_save():
 			hint.text += "   ·   " + tr("menu.continue")
 
@@ -365,6 +364,7 @@ func close_page() -> void:
 	player.cam.make_current()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	hint.show()
+	_badge_resize()
 	update_hint("")
 
 func open_station(id: String) -> void:
@@ -411,7 +411,9 @@ func open_station(id: String) -> void:
 	column.custom_minimum_size.x = 530
 	column.add_theme_constant_override("separation",8)
 	panel.add_child(column)
-	if id == "settings":
+	if id=="service":
+		preload("res://scripts/cases/service_record.gd").mount(column,self)
+	elif id == "settings":
 		column.add_child(SettingsPanel.new())
 	elif id == "credits":
 		column.add_child(CreditsPanel.new())
@@ -424,6 +426,9 @@ func open_station(id: String) -> void:
 		if File.has_save():
 			column.add_child(UITheme.button("Continue Case",continue_case))
 		column.add_child(UITheme.button("Dispatch board",switch_station.bind("board")))
+		column.add_child(UITheme.button("Service record",switch_station.bind("service")))
+		column.add_child(UITheme.button("K   Equipment",switch_station.bind("kit")))
+		column.add_child(UITheme.button("B   Evidence wall",switch_station.bind("wall")))
 		column.add_child(UITheme.button("Practice & field guide",switch_station.bind("practice")))
 		column.add_child(UITheme.button("Pointer walking   ·   "+("On" if Player.pointer_walk else "Off"),func():
 			Player.pointer_walk=not Player.pointer_walk

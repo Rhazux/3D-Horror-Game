@@ -31,7 +31,11 @@ func _ready() -> void:
 	var room:=Office.new()
 	add_child(room)
 	await save("career019")
-	if room.world.fitted_models.size()!=14 or "Level 4" not in room.record.text:
+	room.open_station("service")
+	await save("service")
+	if room.badge.visible:push_error("Overlay visible on book")
+	room.close_page()
+	if room.world.fitted_models.size()!=14 or room.badge.level_text!="4" or room.badge.rank_text!=Career.progress(Career.load_profile()).rank or room.badge.progress_text!="110 / 350 XP" or room.badge.amount!=str(Career.credits(Career.load_profile())) or not room.badge.is_visible_in_tree():
 		push_error("Missing kit or incorrect rank")
 		get_tree().quit(1)
 		return

@@ -79,6 +79,7 @@ static func sync_option(c: Dictionary, id: String) -> String:
 
 static func recording(c: Dictionary, e: Dictionary) -> Dictionary:
 	var rec: Dictionary = e.recording.duplicate(true)
+	if rec.get("kind","")=="dialogue":return rec
 	var location_camera: bool = e.id == "zaznam_mista"
 	rec.device = Brief.message("deck.room_camera", {"room": Terms.room(c, c.truth.place).to_lower()}) if location_camera else Brief.message("deck.rec_camera")
 	rec.clock = Brief.message("deck.camera_clock" if location_camera else "deck.rec_clock")

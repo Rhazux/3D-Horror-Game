@@ -343,7 +343,8 @@ func _redraw(refresh:=true) -> void:
 	_panel(Rect2(681,128,100,3),RED,RED)
 	var reserved:=int(wallet.get("coins",money))-money
 	_panel(Rect2(1002,48,236,77),Color("#14292c"),Color("#352a1e"))
-	_label(Rect2(1011,53,218,36),"%d Coins"%money,SANS,24,Color("#efcf89"),HORIZONTAL_ALIGNMENT_CENTER)
+	var purse:=_label(Rect2(1011,53,218,36),str(money)+" Coins" if not wallet.get("read_only",false) else "Unavailable",SANS,22,Color("#efcf89"),HORIZONTAL_ALIGNMENT_CENTER)
+	if purse.text.length()<13:purse.draw.connect(func():preload("res://scripts/cases/service_badge.gd").token(purse,Vector2(20,18)))
 	_label(Rect2(1007,87,226,30),("%d held of %d"%[reserved,money+reserved]) if reserved else "Available",PLAIN,20,IVORY,HORIZONTAL_ALIGNMENT_CENTER)
 	if not office:
 		_label(Rect2(717,137,231,31),"Finish",PEN,22,TEXT)

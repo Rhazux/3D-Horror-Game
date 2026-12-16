@@ -219,7 +219,8 @@ static func entry(c: Dictionary) -> Dictionary:
 		"premise":c.premise_id,"room":room,"object":c.truth.item,"method":c.structure,
 		"opening":c.opening,"site":str(c.map)+"/"+str(c.truth.place),"edge":c.edge_type,"proof":tactic,"time":window,"scene":int(c.get("composition",-1)),"code":c.code}
 
-	if c.get("gen_version")==7:
+	if c.has("record_scene"):result.record_scene=c.record_scene
+	if c.get("gen_version") in [7,8]:
 		result.apparatus=c.final_method
 		result.sequence=c.sequence
 	return result

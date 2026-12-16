@@ -19,6 +19,10 @@ var _decks_box: HBoxContainer
 var _show_sound := true
 var _shell
 var _layout:MarginContainer
+var conversation
+
+func voiced(id:String)->bool:
+	return not id.is_empty() and f.ev(id).get("recording",{}).get("kind","")=="dialogue"
 
 func _fit_shell()->void:
 	if is_instance_valid(_shell) and is_instance_valid(_layout):_shell.fit_to(size,_layout,true)
@@ -83,6 +87,7 @@ func cancel_prepare() -> void:
 # No inventory, read flags, clock, playback or save changes before collection.
 func prepare_lift(id: String) -> void:
 	cancel_prepare()
+	if voiced(id):return
 	var token := _preparing
 	await get_tree().process_frame
 	if token != _preparing or visible: return
@@ -95,6 +100,13 @@ func prepare_lift(id: String) -> void:
 
 
 func open_player(focus := "") -> void:
+	if focus=="" and not recordings().is_empty():focus=recordings()[0].id
+	if voiced(focus) and f.has(focus):
+		cancel_prepare()
+		f.mark_read(focus)
+		_build(focus)
+		show()
+		return
 	var use_ready: bool = focus != "" and _ready_id == focus and f.has(focus) and _show_sound == GameState.subtitles
 	cancel_prepare()
 	if use_ready:
@@ -113,6 +125,10 @@ func open_player(focus := "") -> void:
 
 
 func _build(incoming := "") -> void:
+	if is_instance_valid(conversation):conversation.shutdown()
+	conversation=null
+	for old in _decks:
+		if not old.is_empty():_cancel_cues(old)
 	for ch in get_children():
 		if ch==_shell:continue
 		remove_child(ch)
@@ -130,6 +146,14 @@ func _build(incoming := "") -> void:
 	for side: String in ["left", "right", "top", "bottom"]:
 		m.add_theme_constant_override("margin_" + side, 9)
 	add_child(m)
+	if voiced(incoming):
+		var face:=P.panel(Color("#1f2c27"),Color("#7f775b"),12)
+		m.add_child(face)
+		conversation=preload("res://scripts/cases/ap2_dialogue.gd").new()
+		face.add_child(conversation)
+		conversation.setup(f,incoming,self)
+		_fit_shell()
+		return
 	var pan := P.panel(Color("#2a2620"), Color("#5a5040"), 18)
 	m.add_child(pan)
 	var root := VBoxContainer.new()
@@ -227,6 +251,9 @@ func _next_change(d: Dictionary) -> void:
 	_refresh(d)
 
 func _load_deck(i: int, id: String, mark := true) -> void:
+	if voiced(id):
+		open_player(id)
+		return
 	if i == 1 and not upgraded:
 		return
 	while _decks.size() <= i:
@@ -505,6 +532,7 @@ func _process(delta: float) -> void:
 
 func close_player() -> void:
 	if not visible: return
+	if is_instance_valid(conversation):conversation.shutdown()
 	hide()
 	for d: Dictionary in _decks:
 		if not d.is_empty():
@@ -518,6 +546,11 @@ func _input(event: InputEvent) -> void:
 	# Consume pause before the field menu, including when a deck button has focus.
 	if event.is_action_pressed("ui_cancel", true) or event.is_action_pressed("pause", true):
 		get_viewport().set_input_as_handled()
+		return
+	if get_viewport().gui_get_focus_owner() is LineEdit:
+		if event.is_action_pressed("ui_accept"):
+			get_viewport().set_input_as_handled()
+			get_viewport().gui_release_focus()
 		return
 	if event is InputEventKey and event.pressed and (event.keycode == KEY_X or event.physical_keycode == KEY_X):
 		if event.ctrl_pressed or event.alt_pressed or event.meta_pressed: return

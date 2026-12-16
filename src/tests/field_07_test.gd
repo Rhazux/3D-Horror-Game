@@ -1,10 +1,37 @@
 extends Node
 const G:=preload("res://scripts/cases/nc_gen_v7.gd")
 const NG:=preload("res://scripts/cases/nc_generator.gd")
+func history_recovery()->bool:
+	var h=preload("res://scripts/cases/nc_gen_v6.gd")
+	var path:=DataDir.p(h.FILE)
+	if FileAccess.file_exists(path):return false
+	var a:=G.generate_new(0,0,811)
+	var b:=G.generate_new(0,0,812)
+	var c:=G.generate_new(0,0,813)
+	h.push_history(a)
+	var base:Dictionary=h.load_history()
+	if base.recent.size()!=1:return false
+	var pending:Dictionary=base.duplicate(true)
+	h.remember(pending,b)
+	pending=JSON.parse_string(JSON.stringify(pending))
+	if not h._stage_history(path+".new",pending) or h.load_history()!=pending:return false
+	h.push_history(c)
+	var final:Dictionary=h.load_history()
+	if final.recent.size()!=3 or final.recent[0].code!=c.code:return false
+	if not h._stage_history(path+".new",base) or h.load_history()!=final:return false
+	if not h._stage_history(path,{}) or h.load_history()!=pending:return false
+	h.push_history(c)
+	return h.load_history()==final
+
 func _ready()->void:
 	if DataDir.is_default():
 		get_tree().quit(4)
 		return
+	if not history_recovery():
+		print("FAIL dispatch history recovery")
+		get_tree().quit(5)
+		return
+	print("PASS dispatch history recovery")
 	var count:=48
 	var offset:=0
 	for arg in OS.get_cmdline_user_args():

@@ -239,14 +239,33 @@ static func cost(e: Dictionary, history: Dictionary) -> int:
 		if index>=MEMORY:break
 	return total
 
+static func _read_history(path:String)->Dictionary:
+	if not FileAccess.file_exists(path):return {}
+	var state:Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
+	if state is Dictionary and state.get("recent") is Array and state.get("seen") is Dictionary:
+		return state
+	return {}
+
+# A valid pending write may outlive a failed Windows rename. Accept just
+# one appended entry. A stray file from another history must never win.
+static func _extends_history(base:Dictionary, pending:Dictionary)->bool:
+	if pending.is_empty() or pending.recent.is_empty():return false
+	var item:Variant=pending.recent[0]
+	if not item is Dictionary or str(item.get("code","")).is_empty() or str(item.get("key","")).is_empty():return false
+	if not base.recent.is_empty() and base.recent[0] is Dictionary and base.recent[0].get("code","")==item.code:return false
+	var expected:=base.duplicate(true)
+	expected.recent.push_front(item)
+	if expected.recent.size()>MEMORY:expected.recent.resize(MEMORY)
+	expected.seen[item.key]=1.0 # JSON numbers have already been read back.
+	return expected==pending
+
 static func load_history() -> Dictionary:
 	var path := DataDir.p(FILE)
-	for p in [path,path+".old"]:
-		if not FileAccess.file_exists(p): continue
-		var state: Variant = JSON.parse_string(FileAccess.get_file_as_string(p))
-		if state is Dictionary and state.get("recent") is Array and state.get("seen") is Dictionary:
-			return state
-	return {"recent":[],"seen":{}}
+	var state:=_read_history(path)
+	if state.is_empty():state=_read_history(path+".old")
+	if state.is_empty():state={"recent":[],"seen":{}}
+	var pending:=_read_history(path+".new")
+	return pending if _extends_history(state,pending) else state
 
 static func remember(h: Dictionary,c: Dictionary) -> void:
 	var e := entry(c)
@@ -255,21 +274,40 @@ static func remember(h: Dictionary,c: Dictionary) -> void:
 	if h.recent.size()>MEMORY: h.recent.resize(MEMORY)
 	h.seen[e.key] = 1
 
+static func _replace_history(src:String,dst:String)->bool:
+	for delay in [0,2,8,24]:
+		if delay:OS.delay_msec(delay)
+		if DirAccess.rename_absolute(src,dst)==OK:return true
+	return false
+
+static func _stage_history(path:String,h:Dictionary)->bool:
+	var f:=FileAccess.open(path,FileAccess.WRITE)
+	if not f:return false
+	var payload:=JSON.stringify(h)
+	f.store_string(payload)
+	f.flush()
+	var ok:=f.get_error()==OK
+	f.close()
+	return ok and FileAccess.get_file_as_string(path)==payload
+
 static func push_history(c: Dictionary) -> void:
 	var h := load_history()
-	remember(h,c)
 	var path := DataDir.p(FILE)
-	var f := FileAccess.open(path+".new",FileAccess.WRITE)
-	if not f: return
-	f.store_string(JSON.stringify(h))
-	f.flush()
-	var ok := f.get_error()==OK
-	f.close()
-	if not ok: return
-	if FileAccess.file_exists(path):
-		if DirAccess.rename_absolute(path,path+".old")!=OK: return
-	if DirAccess.rename_absolute(path+".new",path)!=OK and FileAccess.file_exists(path+".old"):
-		DirAccess.rename_absolute(path+".old",path)
+	# Keep the last readable history in place until the backup is verified.
+	# In particular, never rotate a damaged main file over a valid backup.
+	if not h.recent.is_empty():
+		if not _stage_history(path+".old.tmp",h) or not _replace_history(path+".old.tmp",path+".old"):
+			push_warning("Could not protect the previous dispatch history.")
+			return
+		if _read_history(path)!=h and (not _stage_history(path+".repair",h) or not _replace_history(path+".repair",path)):
+			push_warning("Recovered dispatch history remains pending.")
+			return
+	remember(h,c)
+	if not _stage_history(path+".new",h):
+		push_warning("Could not verify the new dispatch history.")
+		return
+	if not _replace_history(path+".new",path):
+		push_warning("Dispatch history rename deferred. The next read will check the pending entry.")
 
 static func generate_new(map: int,diff: int,seed_v: int,history: Dictionary={},log: Array=[],starter: bool=false) -> Dictionary:
 	# Score inexpensive candidates first. Validate in score order, never return an invalid fallback.

@@ -1,6 +1,6 @@
 ---
 title: Deník vývoje
-date: 2026-12-16
+date: 2026-12-17
 tags: [vyvoj, changelog]
 aliases: [Changelog, Historie verzí]
 ---
@@ -8,6 +8,8 @@ aliases: [Changelog, Historie verzí]
 # Deník vývoje
 
 ## 16. 12. 2026 · 0.19-dev Field 04
+
+**17. 12. 2026 · Doplnění k 20c64cd8.** Na stejném balíčku vznikl záznam celého kina včetně výplaty a výsledku po návratu do archivu. Přímý zvuk určuje čas každého snímku. N218 i dvě dílčí kontroly N216 proběhly bez hlášení Vulkanu. Původní příčina zůstává otevřená. [Galerie výdejny](../../docs/atlas-0.19/field04/index.html#povrchy) ukazuje oba placené povrchy z aktuálního exportu po restartu. [[overeni-field04]]
 
 Po přerušení zůstaly stará data, ZIP a rozepsané podklady zachované. Revize 8bfe732d uzavírá předání Field 03. Nové zdroje 5a07a6da přidaly průkaz, záznamy AP-2, generaci N8 a technické zkoušky. Při prvním grafickém průchodu zařízením skončilo kino 3/3, ale pomlčka v identifikátoru běhu porušila pravidla metadat při zobrazení výplaty. Revize a6830498 používá pro značku přehrané animace otisk ID. Uložené ID, účet a dřívější spisy se nepřevádějí. Na opraveném exportu 04a bylo po návratu z archivu zaúčtováno právě 165 XP a 45 mincí.
 

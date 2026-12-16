@@ -108,6 +108,78 @@
         "PROBLEMS 0"
       ],
       "review_pairs": 4
+    },
+    "N218_recorded_04c": {
+      "video_size": [
+        1920,
+        1080
+      ],
+      "frames": 4100,
+      "rate": 44100,
+      "audio_seconds": 382.38621315192745,
+      "audio_samples_per_channel": 16863232,
+      "errors": 0,
+      "warnings": 0,
+      "found": 31.0,
+      "attached": 12,
+      "score": [
+        3,
+        3
+      ],
+      "xp": 165.0,
+      "coins": 45.0,
+      "walked_m": 568.506903166288,
+      "sha256": "1775ecc8dcd1ca514f1cd5d8c04bdeb47b7df1d79c8668aabcdabf431e9d1331",
+      "solver": true,
+      "independent_player": false,
+      "archive_keys": 57,
+      "public_video": false,
+      "capture": "variable frame intervals, Master mix sample counter, first frame held from start"
+    },
+    "N216_probe_04c": {
+      "code": "N216-AAAAA-A",
+      "partial": true,
+      "end_target": "alibi1",
+      "capture": [
+        false,
+        true
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "errors": [
+        0,
+        0
+      ],
+      "requested_window": [
+        1280,
+        720
+      ],
+      "record_window": [
+        1920,
+        1080
+      ],
+      "cause_confirmed": false
+    },
+    "N216_finishes_04c": {
+      "code": "N216-AAAAU-A",
+      "test_wallet": [
+        80,
+        55,
+        0
+      ],
+      "receipts": [
+        "Night Shift",
+        "County Rescue"
+      ],
+      "after_restart": [
+        "kit",
+        "cabinet",
+        "held torch",
+        "held camera"
+      ],
+      "completed_case": false
     }
   },
   "commercial_release": false,

@@ -215,9 +215,14 @@ static func entry(c: Dictionary) -> Dictionary:
 	var window := "corrected" if c.has("sync_info") else ("fixed" if c.known_facts.has("window") else "bounded")
 	var room := str(c.map)+"/"+str(c.find_place)
 	var key := [c.premise_id,c.truth.person,c.victim.name,room,c.truth.place,c.truth.item,tactic,window,c.get("composition",-1)]
-	return {"key":JSON.stringify(key).sha256_text().left(24),"who":c.truth.person,"victim":c.victim.name,
+	var result:={"key":JSON.stringify(key).sha256_text().left(24),"who":c.truth.person,"victim":c.victim.name,
 		"premise":c.premise_id,"room":room,"object":c.truth.item,"method":c.structure,
 		"opening":c.opening,"site":str(c.map)+"/"+str(c.truth.place),"edge":c.edge_type,"proof":tactic,"time":window,"scene":int(c.get("composition",-1)),"code":c.code}
+
+	if c.get("gen_version")==7:
+		result.apparatus=c.final_method
+		result.sequence=c.sequence
+	return result
 
 static func cost(e: Dictionary, history: Dictionary) -> int:
 	var total := 0

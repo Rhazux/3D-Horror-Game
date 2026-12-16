@@ -94,8 +94,15 @@ func change_tool(kind:String)->void:
 		switch_time=maxf(.001,.135*clampf(elapsed/duration,0.,1.))
 	stowed=kind==""
 
+var has_shutter:=false
+var has_stop:=false
+var side_light:=false
+var beam_angle:=12
+var lens_offset:=0.
+
 func _seat_instrument(kind:String)->void:
 	rig.equip(kind)
+	if kind=="torch":rig.fit_shutter(has_shutter,has_stop,beam_angle if side_light else 0)
 	art.name="TraceTool" if kind in ["tweezers","lift_tape"] else "SamplingTool"
 
 func setup(cam:Camera3D,kind:String,person:Player=null)->void:
@@ -462,7 +469,10 @@ func _process(delta:float)->void:
 		rig.solve_arm(blend,blend>.001)
 		if show_torch and camera.current:
 			var grip:Transform3D=rig.hand.transform*rig.handle.transform
-			actor.set_field_torch(grip*HAND.TORCH_LENS,grip.basis.y.normalized())
+			lens_offset=move_toward(lens_offset,float(beam_angle) if side_light else 0.,delta*128.)
+			if is_instance_valid(rig.rim):rig.rim.rotation.y=deg_to_rad(lens_offset)
+			actor.flashlight.spot_angle=move_toward(actor.flashlight.spot_angle,14. if side_light else 36.,delta*132.)
+			actor.set_field_torch(grip*HAND.TORCH_LENS,grip.basis.y.normalized().rotated(Vector3.UP,deg_to_rad(lens_offset)))
 		else:
 			actor.clear_field_torch()
 

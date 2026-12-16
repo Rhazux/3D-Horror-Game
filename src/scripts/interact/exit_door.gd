@@ -53,6 +53,13 @@ func _make_panel(side: int) -> AnimatableBody3D:
 	Geo.box(b, Vector3(0.06, 2.6, 0.06), Vector3(PANEL_W * 0.5 - 0.03, 1.3, 0), fm)
 	Geo.box(b, Vector3(PANEL_W - 0.1, 2.45, 0.015), Vector3(0, 1.3, 0), Mats.glass())
 	Geo.box(b, Vector3(PANEL_W - 0.1, 0.04, 0.07), Vector3(0, 1.0, 0), fm)
+	# A folded lip on the active leaf seals the centre from both sides.
+	# Front and back overlap the other frame in X only. Neither collides with it.
+	if side == -1:
+		var gasket := Mats.solid(Color(.067,.071,.074),.81)
+		for face in [-1,1]:
+			Geo.box(b,Vector3(.026,2.60,.005),Vector3(PANEL_W*.5,1.30,face*.038),gasket)
+			Geo.box(b,Vector3(.010,2.60,.008),Vector3(PANEL_W*.5-.008,1.30,face*.033),gasket)
 	b.set_meta("side", side)
 	return b
 

@@ -347,7 +347,8 @@ func _profile_card() -> Control:
 	var p := Career.load_profile()
 	var xp := int(p["xp"])
 	var nx := Career.next_at(xp)
-	var rank := tr("career.rank.%d" % Career.level_of(xp))
+	var progress := Career.progress(p)
+	var rank := "%s · Level %d" % [progress.rank, progress.level]
 	var player := tr("career.player.upgraded") if int(p["equipment"].get("prehravac", 1)) >= 2 else tr("career.player.standard")
 	var values := {"rank": rank, "xp": xp, "next": nx, "player": player}
 	var t := tr("career.summary.top" if nx < 0 else "career.summary").format(values)
@@ -369,7 +370,7 @@ func _enter_new() -> void:
 	last_gen_log = []
 	var history := V6.load_history()
 	var starter: bool = sel_diff == 0 and history.get("recent", []).is_empty() and CaseSession.archive().is_empty() and not preload("res://scripts/cases/case_file.gd").has_save()
-	var recipe := V6.generate_new.bind(sel_map,sel_diff,randi()%33554432,history,last_gen_log,starter)
+	var recipe := preload("res://scripts/cases/nc_gen_v7.gd").generate_new.bind(sel_map,sel_diff,randi()%33554432,history,last_gen_log,starter)
 	_job = Thread.new()
 	var job:=_job
 	var c: Dictionary
@@ -586,13 +587,13 @@ func _play_report(c: Dictionary) -> void:
 
 
 func _enter(c: Dictionary, fresh := false) -> void:
-	if c.get("gen_version")!=6 and not CaseSession.shelve_current():
+	if int(c.get("gen_version",0)) not in [6,7] and not CaseSession.shelve_current():
 		_busy = false
 		_shelve_failed()
 		return
-	if fresh and c.get("gen_version")==6:
+	if fresh and int(c.get("gen_version",0)) in [6,7]:
 		c["_new_dispatch"]=true
-	if c.get("gen_version")==6:c["_service"]=selected_aid
+	if int(c.get("gen_version",0)) in [6,7]:c["_service"]=selected_aid
 	if String(c.get("type", "")) != "nove":
 		G.push_history(c)
 	CaseSession.pending_case = c
@@ -812,21 +813,31 @@ func _open_code(code: String) -> void:
 		_left.add_child(_heading(tr("archive.case").format({"code": nc.code}), 54))
 		_left.add_child(_typed(tr("archive.enter").format({"pavilion": Terms.pavilion(nc.pavilion), "difficulty": Terms.difficulty(nc.diff), "count": nc.persons.size()}), 22))
 		var go := _big_button(tr("select.enter"), RED)
-		if nc.get("gen_version")==6:
+		if int(nc.get("gen_version",0)) in [6,7]:
 			selected_aid=""
-			var option:=_ink_button("Optional service   /   None     →",23)
-			option.set_meta("choose_service",true)
-			var budget:=Career.credits(Career.load_profile())
-			var line:=_para("All tools are included. Available: %d Coins."%budget,21,INK)
-			option.pressed.connect(func():
-				var menu:=preload("res://scripts/cases/field_service.gd")
-				var ids:=menu.NAMES.keys()
-				selected_aid=ids[(ids.find(selected_aid)+1)%ids.size()]
-				var fee:=int(Career.AID_PRICES.get(selected_aid,0))
-				go.disabled=budget<fee
-				option.text="Optional service   /   "+menu.NAMES[selected_aid]+"     →"
-				line.text=menu.DESC[selected_aid]+". "+("Not enough Coins." if budget<fee else "%d Coins once. %d left."%[fee,budget-fee])+" Cycle to None to cancel.")
-			_right.add_child(option)
+			var menu:=preload("res://scripts/cases/field_service.gd")
+			var p:=Career.load_profile()
+			var budget:=Career.credits(p)
+			var line:=_para("All tools are included. Available   ·   %d Coins"%budget,21,INK)
+			var key:=Career._code(str(nc.code))
+			if p.get("best",{}).has(key):
+				var msg:="Fully credited. Replaying earns no more Coins." if p.closures.has(key) else "Only a better supported result may pay a difference."
+				_right.add_child(_para(msg,21,RED))
+			var options:=HFlowContainer.new()
+			options.add_theme_constant_override("h_separation",6)
+			var group:=ButtonGroup.new()
+			for id:String in menu.NAMES:
+				var option:=_ink_button("%s  ·  %d"%[menu.NAMES[id],Career.AID_PRICES.get(id,0)],20)
+				option.set_meta("service_id",id)
+				option.toggle_mode=true
+				option.button_group=group
+				option.button_pressed=id==""
+				options.add_child(option)
+				option.pressed.connect(func():
+					selected_aid=id
+					go.disabled=budget<int(Career.AID_PRICES.get(id,0))
+					line.text=menu.NAMES[id]+"   /   "+menu.DESC[id]+". "+menu.price(id,budget)+(". Pay only on confirmation in J." if id!="" else ""))
+			_right.add_child(options)
 			_right.add_child(line)
 		go.pressed.connect(func() -> void:
 			if go.disabled:return

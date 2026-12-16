@@ -17,6 +17,8 @@ static var archive_blocked := false
 static var _revision := 0
 
 
+static var return_station:=""
+
 static func _valid(a: Array) -> bool:
 	var seen := {}
 	for item: Variant in a:
@@ -31,6 +33,11 @@ static func _valid(a: Array) -> bool:
 		var reward: Variant = item.get("result",{}).get("reward",{})
 		if not reward is Dictionary or (not reward.is_empty() and not Career.reward_valid(reward)):
 			return false
+		if reward.get("rules",0) == Career.TARIFF:
+			if item.status != "uzavřený" or reward.get("run_id","") != item.get("run_id","") or reward.run_id.is_empty():return false
+			if Career._code(item.code) != reward.code:return false
+			var proof := Career._proof(item.result.get("dims"),reward.expected)
+			if proof.is_empty() or proof.proved != reward.proved or item.result.get("solved") != reward.full:return false
 		if not item.get("run_id","") is String:
 			return false
 		var id := String(item.get("run_id",""))
@@ -115,7 +122,7 @@ static func archive_put(save: Dictionary, status: String, result: Dictionary = {
 			if not spot.is_empty():locations[record.id]=spot
 	var aid := Career.aid_state(Career.load_profile(),run_id)
 	# Keep the historical references and the original notes with their keys.
-	a.push_front({"aid":aid,"notes_by_id":save.get("notes",{}), "draft":save.get("draft",{}),
+	a.push_front({"work":save.get("inquiry",{}).get("work",{}),"aid":aid,"notes_by_id":save.get("notes",{}), "draft":save.get("draft",{}),
 		"field_photos":save.get("field_photos",[]), "timeline_notes":save.get("timeline_notes",[]),
 		"pins":save.get("pins",{}),"links":save.get("links",[]),
 		"locations":locations,"board":save.get("board",{}),"code": code, "field_mode": c.get("field_mode","cold"), "run_id": run_id, "attempt_no": attempt_no, "title": c["title"], "level": int(c["level"]), "status": status,

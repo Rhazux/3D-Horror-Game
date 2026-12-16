@@ -173,7 +173,7 @@ func save_finished(ok: bool) -> void:
 	_notebook.finish_write(ok)
 
 func _is_field_case() -> bool:
-	return int(f.c.get("gen_version",0)) == 6
+	return int(f.c.get("gen_version",0)) in [6,7]
 
 
 func _ready() -> void:
@@ -760,6 +760,7 @@ func _page_tools() -> void:
 		if entry[0] == "vyslech" and mode != "phone" and f.heard.is_empty() and not f.is_new(): continue
 		_book_link(_left, entry[1], entry[0])
 		_left.add_child(_para(tr(entry[2]), 18, INK_SOFT))
+	preload("res://scripts/cases/field_sheets.gd").add(self)
 	_right.add_child(_heading(tr("Current lead"), 34))
 	_right.add_child(_hand(_next_lead() if f.is_v3() or not f.display_evidence().is_empty() else Brief.view(f.c).first_task, 25, INK_BLUE))
 
@@ -821,7 +822,7 @@ func _page_spis() -> void:
 	_left.add_child(vrow)
 	_service_card()
 	if _is_field_case():
-		_left.add_child(_para("Control strip  /  One mark identifies the first set, two marks the second. Read the %s on the strip. Follow the seal number from the container index." % f.c.get("edge_label","marks"),24,INK_BLUE))
+		_left.add_child(_para("Follow the container seal. Read the %s on the edge, then check whether the inventory had already changed." % f.c.get("edge_label","marks"),24,INK_BLUE))
 		if not str(f.inquiry.get("aid","")).is_empty():
 			var service:=_ink_button("Field assistance",24)
 			service.pressed.connect(func(): preload("res://scripts/cases/field_service.gd").open(self,f))
@@ -3524,6 +3525,7 @@ func _person_page_v3(pid: String) -> void:
 			_redraw())
 		_right.add_child(pb)
 
+const Clocks:=preload("res://scripts/cases/field_clocks.gd")
 func _compare_times(rows:Array) -> void:
 	var choices:=rows.filter(func(r:Array):return r[5]!="" and r[0]!=NOTIME and r[6]==-1)
 	if choices.size()<2:return
@@ -3591,7 +3593,7 @@ func _compare_times(rows:Array) -> void:
 		if selectors[0].selected>0 and selectors[1].selected>0:
 			var a:int=choices[selectors[0].selected-1][0]
 			var b:int=choices[selectors[1].selected-1][0]+int(change.value)
-			result.text="Your hypothesis   ·   B %s   ·   B minus A: %+d s\nMatching times alone do not prove a connection."%[NG.tstr(b,true).replace(".",":"),b-a]
+			result.text="Your hypothesis   ·   B %s   ·   B minus A: %+d s\nMatching times alone do not prove a connection."%[Clocks.shifted(b,0),b-a]
 			if beginner:
 				var correction:=a-int(choices[selectors[1].selected-1][0])
 				result.text+="\nIf these are the same event, "+("add %d s to B."%correction if correction>0 else ("subtract %d s from B."%(-correction) if correction<0 else "no correction is needed."))
@@ -3607,12 +3609,16 @@ func _compare_times(rows:Array) -> void:
 	update.call(0)
 	for select in selectors:select.item_selected.connect(func(i:int):update.call(i);edited.emit())
 	change.value_changed.connect(func(value:float):update.call(value);edited.emit())
+	if Career.level_number(int(_career.get("xp",0)))>=4:Clocks.layers(self,box,selectors,change)
 
 func _photo_sheet(i:int) -> void:
 	for child in _right.get_children():
 		_right.remove_child(child)
 		child.queue_free()
 	var item:Dictionary=f.field_photos[i]
+	if not Photos.belongs(item,f,Photos.account()):
+		_right.add_child(_para("This photograph belongs to a different file.",18,RED))
+		return
 	_right.add_child(_heading("Field camera   /   %02d"%[i+1],32))
 	_right.add_child(_para(item.get("room",""),20,INK_BLUE))
 	var path:=preload("res://scripts/cases/scene_manifest.gd").photo_path(item.file)
@@ -3625,6 +3631,7 @@ func _photo_sheet(i:int) -> void:
 			frame.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			frame.custom_minimum_size.y=348
 			_right.add_child(frame)
+			_frame_controls(item)
 	else:_right.add_child(_para("This photograph is missing from this profile.",18,RED))
 	_right.add_child(_para("Field note only. Attach the original record to support a finding.",17,INK_SOFT))
 	var row:=HBoxContainer.new()
@@ -3637,3 +3644,37 @@ func _photo_sheet(i:int) -> void:
 	var leave:=_ink_button("Back to records",18)
 	leave.pressed.connect(_redraw)
 	row.add_child(leave)
+
+
+const Photos:=preload("res://scripts/cases/field_photo.gd")
+func _frame_controls(item:Dictionary)->void:
+	var p:=Career.load_profile()
+	if Career.level_number(p.xp)<3 or item.get("format")!=1:return
+	var w:Dictionary=f.inquiry.get_or_add("work",{})
+	var box:Dictionary=w.get_or_add("frames",{}).get_or_add(item.room,{})
+	_right.add_child(_para("Choose a viewfinder trace. Hold the camera in this room and press G to line it up by hand.",18,INK_BLUE))
+	var bar:=HFlowContainer.new()
+	_right.add_child(bar)
+	for i in (2 if Career.fitted(p,"twin") else 1):
+		var slot:=str(i)
+		var saved:bool=box.get(slot,"")==item.file
+		var button:=_ink_button(("Clear" if saved else "Set")+" frame "+"AB"[i]+"  ["+"GH"[i]+"]",18)
+		bar.add_child(button)
+		button.pressed.connect(func():
+			if saved:box.erase(slot)
+			else:box[slot]=item.file
+			f.changed.emit()
+			_photo_sheet(f.field_photos.find(item)))
+	var alpha:=HSlider.new()
+	alpha.min_value=.1
+	alpha.max_value=.8
+	alpha.step=.05
+	alpha.value=box.get("opacity",.35)
+	alpha.custom_minimum_size=Vector2(170,32)
+	bar.add_child(alpha)
+	var status:=_para("Opacity %d%%"%roundi(alpha.value*100),18,INK_BLUE)
+	bar.add_child(status)
+	alpha.value_changed.connect(func(v):
+		box.opacity=v
+		status.text="Opacity %d%%"%roundi(v*100)
+		f.changed.emit())

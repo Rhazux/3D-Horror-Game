@@ -95,6 +95,7 @@ func _ready() -> void:
 	# 5) vylepšení po prvním doloženém případu
 	_expect(Career.player_upgraded(), "po prvním doloženém případu je vylepšený přehrávač k dispozici")
 	_legacy()
+	_field03()
 	_wallet()
 	_recovery()
 	_balance()
@@ -268,3 +269,51 @@ func _balance() -> void:
 				report.append("%s,%d,%d,%d,%d,%.2f,%d" % [mode,i,p.xp,Career.level_number(p.xp),free,float(sum)/i,first])
 		_expect(valid and Career.save_profile(p) and Career.load_profile().coins == p.coins,"100 simulated attempts · "+mode)
 	_put(scratch.path_join("balance.csv"),"\n".join(report)+"\n")
+
+func _field03() -> void:
+	_account("field03")
+	var p := Career.load_profile()
+	var code := "N216-AAAAA-A"
+	var part := Career.evaluate(p, _grade(Career.PROVED,"Chybný závěr"),code,0,false)
+	_expect(not part.solved and part.xp == 70 and part.coins == 15,"1/2 is supported, not closed · %s/%s" % [part.xp,part.coins])
+	var posted := Career.claim("part",part)
+	_expect(posted.saved and posted.level_before == 1 and posted.level_after == 1,"receipt starts at Level 1")
+	p = Career.load_profile()
+	_expect(not p.completed_codes.has(code),"partial claim does not close file")
+	var full := Career.evaluate(p,_grade(),code.to_lower(),0,false)
+	_expect(full.solved and full.xp == 80 and full.coins == 25,"complete the same file · %s/%s" % [full.xp,full.coins])
+	_expect(Career.claim("finish",full).saved and not Career.claim("finish",full).new,"exactly one payout")
+	p = Career.load_profile()
+	var again := Career.evaluate(p,_grade(),code,0,true)
+	_expect(again.xp == 0 and again.coins == 0 and p.xp == 150 and p.coins == 40,"replay paid nothing")
+	for tier in range(2,31):
+		var at := Career.threshold(tier)
+		for offset in [-1,0,1]:
+			var progress := Career.progress({"xp":at+offset})
+			_expect(progress.level == tier-int(offset < 0),"level %d offset %d" % [tier,offset])
+
+	_expect(not Career.fit_part("glass",true,true),"level lock")
+	_expect(not Career.fit_part("cue",true,true),"coin lock")
+	_expect(Career.fit_part("stop",true,true,int(p.account_revision)),"purchase Angle stop")
+	_expect(not Career.fit_part("stop",true,true,int(p.account_revision)),"refuse stale confirmation")
+	_expect(Career.remember_angle(-12) and not Career.remember_angle(-25),"store valid angles only")
+	_expect(Career.fit_part("stop",false) and Career.fit_part("stop",true),"refit free")
+	p = Career.load_profile()
+	_expect(p.coins==10 and p.adjustments.stop==-12 and Career.fitted(p,"stop"),"reload Angle stop · 10 coins")
+	var damaged := _grade()
+	damaged.dims.append(damaged.dims[0])
+	_expect(Career.evaluate(p,damaged,code,0,false).is_empty(),"reject duplicate grade")
+	var wrong := full.duplicate(true)
+	wrong.proved.pop_back()
+	_expect(not Career.reward_valid(wrong),"refuse mismatched proof")
+	_account("parts")
+	p = Career.load_profile()
+	p.xp=8875
+	Career._transaction(p,"qa",2500,"Isolated purchasing test")
+	_expect(Career.save_profile(p) and Career.buy_skin("torch","brass"),"brass body")
+	var left:=2405
+	for id in Career.PARTS:
+		left-=int(Career.PARTS[id][2])
+		_expect(Career.fit_part(id,true,true) and not Career.fit_part(id,true,true),"one charge · "+id)
+		_expect(Career.fit_part(id,false) and Career.fit_part(id,true) and Career.credits(Career.load_profile())==left,"refit · "+id)
+	_expect(Career.active_skin(Career.load_profile(),"torch")=="brass","independent materials")

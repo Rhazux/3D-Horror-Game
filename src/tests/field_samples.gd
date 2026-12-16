@@ -5,6 +5,10 @@ const NG:=preload("res://scripts/cases/nc_generator.gd")
 const File:=preload("res://scripts/cases/case_file.gd")
 func _ready():
 	var args:=OS.get_cmdline_user_args()
+	var gen=preload("res://scripts/cases/nc_gen_v7.gd") if "--n7" in args else G
+	if DataDir.is_default():
+		get_tree().quit(8)
+		return
 	var start:=int(args[-2])
 	var stop:=int(args[-1])
 	var out:=FileAccess.open(DataDir.p("public.jsonl"),FileAccess.WRITE)
@@ -13,7 +17,7 @@ func _ready():
 	for i in range(start,stop):
 		var log:=[]
 		var timer:=Time.get_ticks_usec()
-		var c:=G.generate_new((i/4)%4,i%4,190050+i*199,{},log)
+		var c:Dictionary=gen.generate_new((i/4)%4,i%4,190050+i*199,{},log)
 		var us:=Time.get_ticks_usec()-timer
 		if c.is_empty():print("EMPTY ",i," ",log);get_tree().quit(1);return
 		if i%50==0:

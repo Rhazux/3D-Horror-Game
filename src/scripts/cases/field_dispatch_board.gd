@@ -418,7 +418,7 @@ func show_maps() -> void:
 	var saved_case: Dictionary = save.get("case", {})
 	resume.text = "Continue Case  ·  %s" % str(saved_case.get("code", "")) if not save.is_empty() else ""
 	tool_note.text = ("Case %s will move to the archive. You can reopen it there." % str(saved_case.get("code", ""))) if not save.is_empty() else ""
-	if selected_aid!="":tool_note.text=Service.DESC[selected_aid]+". Cycle to None to cancel."
+	if selected_aid!="":tool_note.text=Service.DESC[selected_aid]+". Confirm in J before paying."
 	if depart and not _busy:
 		depart.text = "Depart"
 		depart.disabled = false
@@ -456,15 +456,35 @@ func open_board() -> void:
 func _unhandled_input(_event:InputEvent) -> void:
 	pass
 
+var service_sheet:ColorRect
+var choices:=[]
 func _service_label()->void:
 	var total:=Career.credits(Career.load_profile())
-	var fee:=int(Career.AID_PRICES.get(selected_aid,0))
-	depart_line.text="Optional service   /   None     ·     %d Coins     ·     K  Skins     →"%total if selected_aid=="" else "%s    ·    %d Coins once    ·    %d left    →"%[Service.NAMES[selected_aid],fee,total-fee]
+	depart_line.text="Optional service   /   "+Service.NAMES[selected_aid]+"    ·    "+Service.price(selected_aid,total)+"    ▾"
 
 func _cycle_service()->void:
 	if _busy:return
-	var ids:=Service.NAMES.keys()
-	selected_aid=ids[(ids.find(selected_aid)+1)%ids.size()]
+	if not is_instance_valid(service_sheet):
+		service_sheet=rect(depart_line.get_parent(),Rect2(23,110,730,512),Color("#e6d8b8"))
+		service_sheet.mouse_filter=Control.MOUSE_FILTER_STOP
+		_type(service_sheet,"HOLD ONLY    /    Confirm in J before paying.",Rect2(12,5,700,48),24,NARROW,PEN)
+		for i in Service.NAMES.size():
+			var aid:String=Service.NAMES.keys()[i]
+			var choose:=button(service_sheet,"",Rect2(12,57+89*i,704,82),1,_choose_service.bind(aid))
+			_key(choose,EVERGREEN,STOCK,21,NARROW)
+			choices.append(choose)
+	service_sheet.show()
+	var balance:=Career.credits(Career.load_profile())
+	for i in choices.size():
+		var aid:String=Service.NAMES.keys()[i]
+		choices[i].text=Service.NAMES[aid]+"   /   "+Service.price(aid,balance)+"\n"+Service.DESC[aid]
+	choices[Service.NAMES.keys().find(selected_aid)].grab_focus()
+	refresh_surface()
+
+func _choose_service(id:String)->void:
+	selected_aid=id
+	service_sheet.hide()
 	_service_label()
-	tool_note.text=Service.DESC[selected_aid]+". Cycle to None to cancel."
+	tool_note.text=Service.DESC[id]+". Confirm in J before paying." if id!="" else Service.DESC[id]
+	depart_line.grab_focus()
 	refresh_surface()

@@ -58,6 +58,9 @@ func torch_switch() -> void:
 	set_process(true)
 	_light_and_frame()
 
+var shutter:=false
+var stop:=false
+var beam:=0
 func inspect_item(id:String,finish:String) -> void:
 	if tool!=id or not is_instance_valid(target) or id not in Finishes.IDS:
 		if tool!=id:
@@ -68,7 +71,10 @@ func inspect_item(id:String,finish:String) -> void:
 		tool=id
 		issued=finish
 		texture=null
-		if is_instance_valid(holder):holder.free()
+		if is_instance_valid(holder):
+			# Retire the camera and its materials together, after the last submitted frame.
+			if is_instance_valid(target):target.render_target_update_mode=SubViewport.UPDATE_DISABLED
+			holder.queue_free()
 		shell=null
 		rig=null
 		lamp=null
@@ -142,7 +148,12 @@ func _carried() -> void:
 	elif tool=="torch":
 		var lens:=grip*Rig.TORCH_LENS
 		lamp.position=lens
-		lamp.look_at(lens+grip.basis.y)
+		rig.fit_shutter(shutter,stop,beam)
+		lamp.spot_angle=11. if shutter and beam!=0 else 21.
+		if shutter:
+			lamp.light_energy=3.0
+			lamp.spot_range=2.3
+		lamp.look_at(lens+grip.basis.y.rotated(Vector3.UP,deg_to_rad(beam)))
 		focus+=grip.basis.y*.019
 	else:
 		focus+=grip.basis.y*.032

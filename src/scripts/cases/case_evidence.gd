@@ -235,7 +235,7 @@ func get_prompt() -> String:
 		return ""
 	if collected and kind not in ["phone","terminal","seat"]:
 		return "Review evidence"
-	if data.get("seal",false):return "Inspect seal under flashlight"
+	if data.get("seal",false):return data.get("prompt","Inspect seal under flashlight")
 	match kind:
 		"phone": return "Call a witness"
 		"seat": return "Check the witness view"
@@ -461,6 +461,33 @@ func _mount_strip()->void:
 	Geo.box(sleeve,Vector3(.025,.001,.090),Vector3(-.061,.0016,.044),Mats.solid(Color("#90372a"),.61),Vector3.ZERO,false)
 	var stamp:=Geo.label(sleeve,"SEALED",Vector3(.019,.0017,.049),Vector3(-90,0,0),33,.00071,Color("#fff0c8"))
 	stamp.outline_size=0
+
+func lift_guard(arm)->bool:
+	if not is_instance_valid(arm) or arm.actor==null:
+		await reveal_edge()
+		return true
+	if not arm.plan(self):return false
+	var tip:=_contact_anchor("tweezers",arm)
+	var end:=Vector3(.048,.021,-.016)
+	tip.position=end+Vector3(.018,.075,.025)
+	tip.rotation_degrees=Vector3(156,0,12)
+	arm.follow_tip(tip)
+	await arm.begin_stroke()
+	if not arm.interrupted:
+		var move:=create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+		move.tween_property(tip,"position",end,.23)
+		move.tween_method(arm.press_jaws,0.,1.,.11)
+		move.tween_callback(impression.show)
+		move.tween_property(sleeve,"rotation:x",-1.56,.36)
+		move.parallel().tween_property(tip,"position",Vector3(.048,.105,-.101),.36)
+		move.tween_callback(GameState.play_3d.bind("paper",global_position,-12.))
+		move.tween_method(arm.press_jaws,1.,0.,.11)
+	var done:bool=await arm.finish_stroke()
+	tip.queue_free()
+	if not done:
+		sleeve.rotation.x=0.
+		impression.hide()
+	return done
 
 func reveal_edge()->void:
 	if not is_instance_valid(sleeve):return

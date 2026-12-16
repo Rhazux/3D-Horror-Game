@@ -2,6 +2,7 @@ extends Control
 ## Floor and access survey. The facilities register lists key stations and doorways.
 const Wing = preload("res://scripts/cases/address_wing.gd")
 const Terms = preload("res://scripts/cases/case_terms.gd")
+var working_routes:Array=[]
 var names := PackedStringArray()
 var rooms: Array[Rect2] = []
 var openings: Array[Vector2] = []
@@ -31,7 +32,7 @@ func add_area(title: String, area: Rect2) -> void:
 
 var recovery:=""
 func survey(site, actor: Node3D) -> void:
-	if int(site.case_data.get("gen_version",0)) in [3,4,5,6] and int(site.case_data.level)==1:
+	if int(site.case_data.get("gen_version",0)) in [3,4,5,6,7] and int(site.case_data.level)==1:
 		recovery=Terms.room(site.case_data,site.case_data.find_place)
 	custom_minimum_size = Vector2(590,398)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -168,6 +169,17 @@ func _draw() -> void:
 		draw_rect(area,Color("#dfad54") if names[i]==recovery else paper)
 		draw_rect(area,ink,false,2.2)
 		draw_string(ThemeDB.fallback_font,area.get_center()+Vector2(-12,5),"%02d"%(i+1),HORIZONTAL_ALIGNMENT_CENTER,24,14,ink)
+	for idx in working_routes.size():
+		var previous:=-1
+		var tint:=Color("#215c7b") if idx==0 else Color("#8c3a21")
+		for entry:Dictionary in working_routes[idx]:
+			var n:=names.find(entry.get("room",""))
+			if n<0:continue
+			var position_here:=screen(rooms[n].get_center())+Vector2(0,8 if idx==0 else -8)
+			draw_circle(position_here,4.,tint)
+			if previous>=0:
+				draw_dashed_line(screen(rooms[previous].get_center())+Vector2(0,8 if idx==0 else -8),position_here,tint,2.,5.)
+			previous=n
 	for point in openings:
 		draw_circle(screen(point),4.2,paper)
 	draw_rect(Rect2(screen(street)-Vector2(5,5),Vector2(10,10)),Color("#962c1f"))

@@ -44,6 +44,7 @@ func _ready() -> void:
 		return
 	get_tree().paused = false
 	for option in OS.get_cmdline_user_args():
+		if not OS.has_feature("editor"):break
 		if option == "--story-benchmark" or option.begins_with("--case-code="):
 			# Consume command-line dispatch once. Returning from a result must reopen the office.
 			if get_tree().has_meta("initial_dispatch"):continue
@@ -53,7 +54,7 @@ func _ready() -> void:
 			GameState.change_scene.call_deferred("res://scenes/%s.tscn" % scene)
 			return
 	var args := OS.get_cmdline_user_args()
-	if ("--verify-hospital" in args or "--verify-address" in args) and not DataDir.is_default():
+	if OS.has_feature("editor") and ("--verify-hospital" in args or "--verify-address" in args) and not DataDir.is_default():
 		var replay := load("res://scripts/dev/verify_address_route.gd" if "--verify-address" in args else "res://scripts/dev/verify_hospital_route.gd") as GDScript
 		if replay and replay.can_instantiate():
 			get_tree().root.add_child.call_deferred(replay.new())
@@ -113,9 +114,20 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(refit_board)
 	CaseMenu.issued_tool = str(Career.load_profile().get("issued_tool",""))
 	update_equipment()
-	if CaseMenu.open_new_on_menu:
+	if not CaseSession.return_station.is_empty():
+		var target:=CaseSession.return_station
+		CaseSession.return_station=""
+		_show_workshop.call_deferred(target)
+	elif CaseMenu.open_new_on_menu:
 		CaseMenu.open_new_on_menu = false
 		open_station.call_deferred("board")
+
+func _show_workshop(target:String)->void:
+	quick_kit()
+	if is_instance_valid(quick_host) and quick_host.has_node("EquipmentSkins"):
+		var book=quick_host.get_node("EquipmentSkins")
+		book._tab(2)
+		if target=="try":book._trial(8)
 
 func install_board() -> void:
 	if is_instance_valid(board):
@@ -175,7 +187,7 @@ func _prepare_badge() -> void:
 
 func _refresh_badge(profile:Dictionary) -> void:
 	var p:=Career.progress(profile)
-	record.text="Level %d    /    %s    ·    %d Coins\n%d / %d XP    ·    %d to go    ·    %d proved\n%d XP total    /    [K] Equipment skins"%[p.level,p.rank,Career.credits(profile),p.current,p.needed,p.remaining,profile.completed_codes.size(),p.xp]
+	record.text="Level %d    /    %s    ·    %d Coins\n%d / %d XP    ·    %d to go    ·    %d proved\n%d XP total    /    [K] Equipment skins"%[p.level,p.rank,Career.credits(profile),p.current,p.needed,p.remaining,profile.get("closures",{}).size(),p.xp]
 	advancement.value=100.*p.ratio
 	badge.reset_size()
 

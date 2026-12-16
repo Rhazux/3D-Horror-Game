@@ -23,9 +23,10 @@ var thread:=StandardMaterial3D.new()
 var grabbing:=false
 
 static func snapshot(f) -> Dictionary:
-	var h:Dictionary={"victim":f.c.get("victim",{}).get("gender",""),"site":f.c.get("pavilion","prijem"),"date":f.c.get("date",""),"items":[],"photos":f.field_photos.slice(-3),"people":[],"links":[]}
+	var h:Dictionary={"victim":f.c.get("victim",{}).get("gender",""),"site":f.c.get("pavilion","prijem"),"date":f.c.get("date",""),"items":[],"photos":[],"run_id":f.run_id,"code":f.c.code,"people":[],"links":[]}
 	for e:Dictionary in f.display_evidence():
 		h.items.append(str(e.title))
+		h.get_or_add("labels",{})[e.id]=str(e.title)
 	for pid:String in f.heard:
 		var person:Dictionary=f.person(pid)
 		if person.is_empty():continue
@@ -173,7 +174,17 @@ func refresh() -> void:
 	var p:=slip(-1.03,.473,.68,.39,3,ctx.get("pav_name",""),Color("#ebdebb"),texture)
 	var top:=slip(-.19,.517,.82,.29,-2,ctx.code+"\n"+ctx.get("victim_name","")+"\n"+data.get("date",""),Color("#dfc294"))
 	tie(p,top)
-	var label:="TRAINING ONLY" if content.is_empty() else ("SOLVED" if ctx.result.get("solved",false) else "FILED   /   REVIEW")
+	var ledger:=Career.load_profile()
+	var seal:Dictionary=ledger.get("closures",{}).get(Career._code(ctx.code),{})
+	var approved:bool=not seal.is_empty() and seal.get("run_id","")==ctx.get("run_id","")
+	var label:="TRAINING ONLY" if content.is_empty() else ("CERTIFIED" if approved else "FILED   /   REVIEW")
+	if approved:
+		var address:=preload("res://scripts/cases/case_letters.gd").catalogue(ledger,content)
+		for card:Dictionary in address.cards:
+			if card.file.run_id!=ctx.run_id or card.id=="":continue
+			var story:Array=preload("res://scripts/cases/case_letters.gd").NOTES[card.id]
+			var done:bool=ledger.get("letters",{}).get(card.id,{}).get("done",false)
+			slip(.76,-.55,.61,.219,-3,("SOUVENIR   /   "+story[8]) if done else ("SEALED   /   "+story[0]),Color("#f5d490"),null,true)
 	tie(top,slip(.527,.56,.399,.194,4,label,Color("#e2b365"),null,true))
 	var focus:=slip(-.13,.052,.59,.429,2,"RECOVERY LOG\n"+("\n".join(items.slice(0,4)) if items.size() else "See archive"),Color("#e8d3ad"))
 	var left_pin:=Vector3(-.451,.27,.03)
@@ -195,7 +206,11 @@ func refresh() -> void:
 	if content.is_empty():
 		slip(-1.043,-.614,.476,.123,-3,"Who had the keys?",Color("#ead28b"),null,true)
 	var field:Texture2D
-	for shot:Dictionary in data.get("photos",[]):
+	var print_id:String=ledger.get("mounts",{}).get(ctx.get("run_id",""),"")
+	var prints:Array=ctx.get("field_photos",[]) if print_id!="" else data.get("photos",[])
+	for shot:Dictionary in prints:
+		if print_id!="" and (shot.get("format")!=1 or shot.get("file")!=print_id or shot.get("code")!=ctx.code):continue
+		if shot.has("format") and (shot.get("profile","")!=ledger.get("photo_key","-") or shot.get("run","")!=ctx.get("run_id","")):continue
 		var path:=Sheet.photo_path(shot.get("file",""))
 		if path!="" and FileAccess.file_exists(path):
 			var img:=Image.load_from_file(path)
@@ -315,7 +330,10 @@ func show_board(room,side:String) -> Control:
 	else:
 		var info:=Label.new()
 		info.text="Closed files   /   String marks working connections. Review the verdict in the archive."
-		bar(false).add_child(info)
+		var tray:=bar(false)
+		action(tray,"Cards & letters",_letters).focus_mode=Control.FOCUS_ALL
+		info.text="Filed attempts   /   Only complete cases receive a card."
+		tray.add_child(info)
 	var cam:Camera3D=room.camera
 	if not cam.current:cam.global_transform=room.player.cam.global_transform
 	cam.make_current()
@@ -347,7 +365,19 @@ func options() -> void:
 	selectors.add_item(ctx.get("pav_name",""))
 	for title:String in ctx.get("board",{}).get("items",[]):selectors.add_item(title)
 
+func _letters()->void:
+	if tools.has_node("Envelopes"):return
+	var sleeve:=preload("res://scripts/cases/case_letters.gd").new()
+	sleeve.name="Envelopes"
+	tools.add_child(sleeve)
+	sleeve.start(content,refresh,ctx.get("run_id",""))
+
 func touch(event:InputEvent) -> bool:
+	if is_instance_valid(tools) and tools.has_node("Envelopes"):
+		if event.is_action_pressed("ui_cancel"):
+			tools.get_node("Envelopes").queue_free()
+			return true
+		return false
 	if event.is_action_pressed("ui_cancel"):
 		owner_room.close_page()
 		return true

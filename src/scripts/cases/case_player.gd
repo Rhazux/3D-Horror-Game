@@ -357,6 +357,7 @@ func _deck_ui(i: int, d: Dictionary) -> Dictionary:
 		row2.add_child(ba)
 		row2.add_child(bb)
 		row2.add_child(bl)
+	_marks(d,row2)
 	col.add_child(row2)
 	var ab := P.lbl("", 18, Color("#e0d6bd"), "type")
 	col.add_child(ab)
@@ -522,3 +523,80 @@ func _input(event: InputEvent) -> void:
 		if event.ctrl_pressed or event.alt_pressed or event.meta_pressed: return
 		get_viewport().set_input_as_handled()
 		if not event.echo: close_player()
+
+
+func _marks(d:Dictionary,row:Container)->void:
+	var wallet:=Career.load_profile()
+	var cue:=Career.fitted(wallet,"cue")
+	var level:=Career.level_number(int(wallet.xp))
+	if not cue and level<12:return
+	var w:Dictionary=f.inquiry.get_or_add("work",{}).get_or_add("audio",{}).get_or_add(d.id,{})
+	if cue:
+		for i in 3:
+			var id:=str(i)
+			var mark:=_btn("Cue %d"%[i+1] if id in w else "Set %d"%[i+1])
+			row.add_child(mark)
+			mark.pressed.connect(func():
+				if id in w:
+					_cancel_cues(d)
+					d.t=clampf(float(w[id]),0.,float(d.rec.length))
+					d.playing=false
+					_refresh(d)
+				else:
+					w[id]=d.t
+					mark.text="Cue %d"%[i+1]
+					f.changed.emit())
+		var clear:=_btn("Clear cues")
+		row.add_child(clear)
+		clear.pressed.connect(func():
+			for i in 3:w.erase(str(i))
+			f.changed.emit()
+			_load_deck(_decks.find(d),d.id,false))
+	if level<12:return
+	var clips:Array=w.get_or_add("clips",[])
+	var slot:=OptionButton.new()
+	var slots:=5 if Career.fitted(wallet,"splice") else 1
+	for i in slots:slot.add_item("Clip %d"%[i+1])
+	if slots>1:row.add_child(slot)
+	else:slot.free()
+	var store:=_btn("Keep A–B")
+	row.add_child(store)
+	store.pressed.connect(func():
+		if d.a<0 or d.b<=d.a:
+			d.ui.sound.text="Set a start and a later end first."
+			return
+		var ix:=slot.selected if slots>1 else 0
+		while clips.size()<=ix:clips.append({})
+		clips[ix]={"from":d.a,"to":d.b,"id":d.id}
+		var stamp:=int(_clock_val(d)-int(d.t)+int(d.a))
+		var note:={"recording_id":d.id,"t":stamp,"source":"AP-2   /   Clip %d"%(ix+1),"precision":"Working cut","text":"%s   /   %.1f–%.1f s"%[d.title,d.a,d.b],"clip":ix}
+		var old:int=f.timeline_notes.find_custom(func(n):return n.get("recording_id","")==d.id and n.get("clip",-1)==ix)
+		if old<0:f.timeline_notes.append(note)
+		else:f.timeline_notes[old]=note
+		_refresh_notes()
+		f.changed.emit())
+	var go:=_btn("Load clip")
+	row.add_child(go)
+	go.pressed.connect(func():
+		var ix:=slot.selected if slots>1 else 0
+		if ix>=clips.size() or clips[ix].is_empty():return
+		_cancel_cues(d)
+		d.a=clips[ix].from
+		d.b=clips[ix].to
+		d.t=d.a
+		d.playing=false
+		_refresh(d))
+	var both:=_btn("Play aligned")
+	row.add_child(both)
+	both.pressed.connect(func():
+		for deck in _decks:
+			if deck.is_empty():continue
+			_cancel_cues(deck)
+			deck.speed=1.
+			deck.playing=true
+			if deck.a>=0 and deck.b>deck.a:
+				deck.t=deck.a
+				deck.loop=true
+				deck.ui.repeat_button.set_pressed_no_signal(true)
+			_cross(deck,deck.t,deck.t,true)
+			_refresh(deck))

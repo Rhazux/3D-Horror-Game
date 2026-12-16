@@ -68,6 +68,7 @@ func _take_custody(fresh:bool,service:String)->bool:
 	var previous:=CaseFileScript.load_save()
 	if previous.is_empty() and CaseFileScript.has_save():return false
 	if not previous.is_empty() and not CaseSession.archive_put(previous,"uzavřený" if previous.get("solved",false) else "rozpracovaný"):return false
+	if not Career.pin_schedule(file.run_id,str(file.c.code)):return false
 	if service!="":
 		if not Career.reserve_aid(file.run_id,service):return false
 		file.inquiry.aid=service
@@ -93,6 +94,7 @@ func _ready() -> void:
 	var save: Dictionary = CaseSession.pending_save
 	var pending: Dictionary = CaseSession.pending_case
 	for a in OS.get_cmdline_user_args():
+		if not OS.has_feature("editor"):break
 		if a.begins_with("--case-code=") and pending.is_empty() and save.is_empty():
 			var code := a.substr(12)
 			pending = NG.from_code(code) if NG.is_code(code) else G.from_code(code)
@@ -116,8 +118,9 @@ func _ready() -> void:
 	if file.run_id == "":
 		# nový pokus; starší uložená hra bez čísla pokusu navazuje na svůj archivní záznam
 		file.run_id = ("legacy-" + String(file.c.get("code", ""))) if not save.is_empty() else "%d-%d" % [int(Time.get_unix_time_from_system()), randi() % 100000]
-	var field_case:bool=file.c.get("gen_version")==6
+	var field_case:bool=int(file.c.get("gen_version",0)) in [6,7]
 	var errs: Array = FieldEdition.validate(file.c) if field_case else file.gen().validate(file.c)
+	if file.c.get("gen_version")==7:errs=preload("res://scripts/cases/nc_gen_v7.gd").validate(file.c)
 	if field_case and not errs.is_empty():
 		_cannot_start("Case validation failed. Your previous file was kept.")
 		return
@@ -184,7 +187,13 @@ func _ready() -> void:
 	if save.is_empty():
 		file.held_tool=CaseMenu.issued_tool
 		file.packed_deck=Career.deck_packed(Career.load_profile())
+	work_wallet=Career.load_profile()
+	photo_key=work_wallet.get("photo_key","")
 	_equip("camera" if file.field_camera_active else file.held_tool)
+	if is_instance_valid(held_model):
+		held_model.has_shutter=Career.level_number(int(work_wallet.xp))>=2
+		held_model.has_stop=Career.fitted(work_wallet,"stop")
+		held_model.rig.fit_shutter(held_model.has_shutter,held_model.has_stop,0)
 	var tf: Transform3D = level.spawn
 	var matching_layout:bool = not level is OriginalHospital or file.map_revision=="hospital-original"
 	var restored := _near_free(file.player_pos) if not save.is_empty() and matching_layout else Vector3.INF
@@ -280,7 +289,9 @@ func _ready() -> void:
 	await get_tree().create_timer(0.3).timeout
 	if not is_inside_tree() or GameState._quitting:return
 	if field_case and not save.is_empty() and file.inquiry.has("aid") and not file.inquiry.has("effect"):
-		if Career.aid_state(Career.load_profile(),file.run_id).is_empty():file.inquiry.erase("aid")
+		var paid:=Career.aid_state(Career.load_profile(),file.run_id)
+		if paid.is_empty():file.inquiry.erase("aid")
+		else:FieldService.restore(file,paid)
 	if field_case and save.is_empty() and not _take_custody(fresh,service):
 		_cannot_start("Could not start this file. Your previous case was kept. "+Career.last_error)
 		return
@@ -313,9 +324,9 @@ func _ready() -> void:
 		hud.show_title(String(Brief.view(file.c).title).to_upper(), tr("brief.saved"))
 		GameState.set_objective(Brief.view(file.c).open)
 	_on_case_changed()
-	if "--benchmark" in OS.get_cmdline_user_args():
+	if OS.has_feature("editor") and "--benchmark" in OS.get_cmdline_user_args():
 		_benchmark()
-	elif "--walk" in OS.get_cmdline_user_args():
+	elif OS.has_feature("editor") and "--walk" in OS.get_cmdline_user_args():
 		_walk_benchmark()
 
 
@@ -341,9 +352,10 @@ func _walk_benchmark() -> void:
 		for k in 5:
 			await get_tree().process_frame
 	if intro_ms[0] >= 0.0:
-		Benchmark.moments.append(["první otevření úvodních desek", intro_ms[0], intro_ms[1]])
+		load("res://scripts/dev/benchmark.gd").moments.append(["první otevření úvodních desek", intro_ms[0], intro_ms[1]])
 	var passes := 1
 	for a in OS.get_cmdline_user_args():
+		if not OS.has_feature("editor"):break
 		if a.begins_with("--passes="):
 			passes = maxi(1, int(a.substr(9)))
 	for d: HingedDoor in level.doors.values():
@@ -382,7 +394,7 @@ func _walk_benchmark() -> void:
 			if k == 0:
 				first = d
 			worst = maxf(worst, d)
-		Benchmark.moments.append([name, first, worst])
+		load("res://scripts/dev/benchmark.gd").moments.append([name, first, worst])
 	var journal := func(rec: Callable) -> void:
 		await moment.call(rec, "první otevření deníku", func() -> void: desk.open_desk("journal", ""))
 		desk.close_desk()
@@ -448,7 +460,7 @@ func _walk_benchmark() -> void:
 		if holder.has("m"):
 			holder["m"].queue_free()
 	var extra := "spis %s · načítání %.1f s (scéna → ovládání)" % [String(file.c.get("code", "")), (_t_ready - _t_scene) / 1000.0]
-	await Benchmark.walk(get_tree(), player, route, "prochazka", extra, ui_end, passes)
+	await load("res://scripts/dev/benchmark.gd").walk(get_tree(), player, route, "prochazka", extra, ui_end, passes)
 
 
 func _benchmark() -> void:
@@ -459,7 +471,7 @@ func _benchmark() -> void:
 		if not _floor_ok(p):
 			p = Vector3(rect.get_center().x, 0.05, rect.get_center().y)
 		stops.append([file.room_name(r), p])
-	await Benchmark.run(get_tree(), player, stops, "pripad", "spis " + String(file.c.get("code", "")))
+	await load("res://scripts/dev/benchmark.gd").run(get_tree(), player, stops, "pripad", "spis " + String(file.c.get("code", "")))
 
 
 ## Uložená poloha, případně nejbližší volné místo do 0,6 m (hráč mohl stát těsně u nábytku).
@@ -589,6 +601,11 @@ func _submit() -> void:
 		return   # dvojí odevzdání
 	var r: Dictionary = file.submit()
 	r["reward"] = Career.compute(r, file, String(file.c.get("code", "")))
+	if r.reward.is_empty():
+		file.result = {}
+		file.solved = false
+		GameState.show_message("Report could not be verified. Your draft is still open.",6.)
+		return
 	var d: Dictionary = file.to_dict()
 	d["board"]=preload("res://scripts/cases/unit_wall.gd").snapshot(file)
 	var ok: bool = CaseSession.archive_put(d, "uzavřený", r)
@@ -616,10 +633,32 @@ func _submit() -> void:
 			attempt_no = int(x.get("attempt_no", 0))
 			break
 	GameState.play_2d("nurse_bell" if r["solved"] else "paper", -12.0, 0.85)
-	_result.show_result(r, {"case": file.c, "title": file.c["title"], "code": file.c.get("code", ""), "attempt_no": attempt_no, "pav_name": file.c.get("pav_name", "")}, false, note)
+	_result.show_result(r, {"can_revise":ok and r.get("career",{}).get("saved",false),"case": file.c, "title": file.c["title"], "code": file.c.get("code", ""), "attempt_no": attempt_no, "pav_name": file.c.get("pav_name", "")}, false, note)
 
 
 func _on_result_action(act: String) -> void:
+	if act=="revise":
+		if file.result.is_empty() or file.solved or not file.result.get("career",{}).get("saved",false):return
+		_join_save()
+		var old_id:String=file.run_id
+		var submitted:Dictionary=file.result
+		file.inquiry.get_or_add("photo_ancestors",[]).append(old_id)
+		file.run_id=Crypto.new().generate_random_bytes(16).hex_encode()
+		file.result={}
+		var aid:String=file.inquiry.get("aid","")
+		file.inquiry.erase("aid")
+		if not Career.pin_schedule(file.run_id,file.c.code) or not file.save():
+			file.result=submitted
+			file.run_id=old_id
+			file.inquiry.photo_ancestors.pop_back()
+			if aid!="":file.inquiry.aid=aid
+			GameState.show_message("Could not save your revision. The submitted report remains in the archive.",5.)
+			return
+		_result.hide()
+		return_to_exit=true
+		_open("protocol")
+		return
+	if act in ["workshop","try"]:CaseSession.return_station=act
 	get_tree().paused = false
 	GameState.reading_case = false
 	if act == "novy":
@@ -646,12 +685,26 @@ func _on_used(id: String) -> void:
 		if file.field_pending()!="":
 			GameState.show_message("Detail sealed. "+file.field_lead(),5.)
 			return
-		if not file.held_tool.is_empty() or field_camera or not player.flashlight_on or player.flashlight_dead:
+		var method:String=file.ev(id).get("apparatus","light")
+		if method=="light" and (not file.held_tool.is_empty() or field_camera or not player.flashlight_on or player.flashlight_dead):
 			GameState.show_message("Take out your flashlight (1) and switch it on (F). Check the edge with E.",5.)
+			return
+		if (method=="frame" and not field_camera) or (method=="lift" and file.held_tool!="tweezers"):
+			GameState.show_message(file.c.final_instruction,5.)
 			return
 		dread.quiet_detail()
 		item_transition=true
-		await node.reveal_edge()
+		if method=="lift":
+			if not await node.lift_guard(held_model):
+				item_transition=false
+				GameState.show_message("Move closer to the loose edge. Keep it in view while lifting.",4.)
+				return
+		else:
+			await node.reveal_edge()
+		if method=="frame" and is_inside_tree() and player.controls_enabled and not get_tree().paused:
+			if is_instance_valid(held_model):held_model.shutter=1.
+			GameState.play_3d("flashlight_click",node.global_position,-9.,.7)
+			if DisplayServer.get_name()!="headless":await capture_field(id)
 		item_transition=false
 		if not is_inside_tree() or not _can_act():return
 	# Inspect the actual carrier before its record opens. Interruption gives
@@ -815,6 +868,7 @@ func _resume() -> void:
 
 func _equip(kind: String) -> void:
 	if _taking_sample():return
+	_clear_trace()
 	field_camera=kind=="camera"
 	file.field_camera_active=field_camera
 	file.held_tool=kind if kind in ["sample","print","tweezers","lift_tape"] else ""
@@ -824,6 +878,46 @@ func _equip(kind: String) -> void:
 		held_model.change_tool(visual)
 	else:
 		held_model=preload("res://scripts/cases/pavilion_fittings.gd").handheld(player.cam,visual)
+
+const Photos:=preload("res://scripts/cases/field_photo.gd")
+var photo_key:=""
+var ghost:TextureRect
+var reference_shot:Dictionary={}
+func _clear_trace()->void:
+	if is_instance_valid(ghost):ghost.queue_free()
+	ghost=null
+	reference_shot={}
+
+func _viewfinder(slot:int)->void:
+	if is_instance_valid(ghost):
+		var same:bool=ghost.get_meta("slot")==slot
+		_clear_trace()
+		if same:return
+	if Career.level_number(work_wallet.xp)<3 or (slot==1 and not Career.fitted(work_wallet,"twin")):
+		GameState.show_message("Viewfinder trace requires Level 3." if slot==0 else "Fit Twin frame to use a second trace.",3.)
+		return
+	var room:String=level.room_name_at(player.global_position)
+	var view:=Photos.capture(file,player.cam,room,photo_key)
+	var picks:Dictionary=file.inquiry.get("work",{}).get("frames",{}).get(room,{})
+	for i in range(file.field_photos.size()-1,-1,-1):
+		var shot:Dictionary=file.field_photos[i]
+		if not Photos.belongs(shot,file,photo_key) or not Photos.compatible(shot,view):continue
+		if shot.file!=picks.get(str(slot),shot.file if slot==0 else ""):continue
+		var pic:=Photos.texture(shot)
+		if pic==null:continue
+		ghost=TextureRect.new()
+		ghost.set_meta("slot",slot)
+		ghost.texture=pic
+		ghost.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		ghost.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		ghost.modulate.a=clampf(float(picks.get("opacity",.35)),.1,.8)
+		hud.add_child(ghost)
+		hud.move_child(ghost,0)
+		ghost.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		reference_shot=shot
+		GameState.show_message("Frame %s   ·   Line up by hand. Press %s again to clear."%["AB"[slot],"GH"[slot]],3.)
+		return
+	GameState.show_message("Choose a photograph from this room and field of view in J. Other views stay in the album.",4.)
 
 func _field_exposure()->void:
 	if DisplayServer.get_name()=="headless":return
@@ -837,6 +931,13 @@ func _field_exposure()->void:
 func capture_field(subject:String) -> void:
 	# Expose the scene alone for the shutter frame. Preserve the visibility of
 	# every layer, including the player's own HUD preferences.
+	_clear_trace()
+	if photo_key.is_empty():photo_key=Photos.account(true)
+	if photo_key.is_empty():
+		GameState.show_message("Could not save your camera identity.",3.)
+		if subject.is_empty():item_transition=false
+		return
+	var exposure:=Photos.capture(file,player.cam,level.room_name_at(player.global_position),photo_key)
 	var overlays:Array=[]
 	for layer in [hud,held_model,kit,_caption]:
 		if is_instance_valid(layer) and layer.visible:
@@ -846,7 +947,7 @@ func capture_field(subject:String) -> void:
 	if not is_inside_tree():return
 	for layer in overlays:
 		if is_instance_valid(layer):layer.show()
-	await store_photo(subject)
+	await store_photo(subject,exposure)
 
 # The renderer owns the readback. Nothing here dereferences the player or
 # viewport from the rendering thread, including during scene teardown.
@@ -956,7 +1057,11 @@ var _quit_after_photo := false
 var _restore_auto_quit := false
 var _last_photo_async := false
 
-func store_photo(subject: String) -> void:
+func store_photo(subject: String,exposure:Dictionary={}) -> void:
+	if exposure.is_empty():
+		if photo_key.is_empty():photo_key=Photos.account(true)
+		if photo_key.is_empty():return
+		exposure=Photos.capture(file,player.cam,level.room_name_at(player.global_position),photo_key)
 	var folder := DataDir.p("field_photos")
 	if not _pending_photo.is_empty():
 		return
@@ -967,7 +1072,7 @@ func store_photo(subject: String) -> void:
 		return
 	var filename := "%s-%d-%d.jpg" % [file.c.code, int(Time.get_unix_time_from_system()), Time.get_ticks_msec()]
 	var path := ProjectSettings.globalize_path(folder.path_join(filename))
-	_pending_photo = {"file": filename, "id": subject, "room": level.room_name_at(player.global_position)}
+	_pending_photo = exposure.merged({"file":filename,"id":subject})
 	var shot := Exposure.new()
 	_readback = shot
 	_restore_auto_quit = get_tree().auto_accept_quit
@@ -1017,6 +1122,7 @@ func _finish_photo() -> void:
 
 func _record_photo(success:bool)->void:
 	var manual:bool=str(_pending_photo["id"]).is_empty()
+	success=success and Photos.belongs(_pending_photo,file,photo_key) and _pending_photo.run==file.run_id
 	if success:
 		file.field_photos.append(_pending_photo)
 		await _save_in_background()
@@ -1057,7 +1163,57 @@ func _input(event: InputEvent) -> void:
 		explained_focus=true
 		GameState.show_message(tr("Move close and aim at a single item. A usable find shows an action beside the crosshair."),4.0)
 
+var work_wallet:Dictionary
+var grazing:=false
+var beam_angle:=12
+func _side_light(event:InputEventKey)->bool:
+	if event.keycode not in [KEY_R,KEY_BRACKETLEFT,KEY_BRACKETRIGHT,KEY_T,KEY_Y]:return false
+	if field_camera or not file.held_tool.is_empty() or _taking_sample() or not is_instance_valid(held_model):return false
+	if Career.level_number(int(work_wallet.xp))<2:return false
+	if event.alt_pressed or event.ctrl_pressed or event.meta_pressed:return false
+	for action in InputMap.get_actions():
+		if not action.begins_with("ui_") and event.is_action_pressed(action):return false
+	var stop:=Career.fitted(work_wallet,"stop")
+	var note:=""
+	match event.keycode:
+		KEY_R:grazing=not grazing
+		KEY_BRACKETLEFT,KEY_BRACKETRIGHT:
+			grazing=true
+			beam_angle=clampi(beam_angle+(2 if event.keycode==KEY_BRACKETRIGHT else -2),-24,24)
+		KEY_T:
+			if not stop or not grazing:return false
+			if not Career.remember_angle(beam_angle):
+				GameState.show_message(Career.last_error,3.)
+				return true
+			work_wallet.adjustments.stop=beam_angle
+			note="Stop set   ·   "
+		KEY_Y:
+			if not stop:return false
+			if not work_wallet.adjustments.has("stop"):
+				GameState.show_message("Use R for side light and T to set your first stop.",3.)
+				return true
+			grazing=true
+			beam_angle=int(work_wallet.adjustments.stop)
+			note="Stop recalled   ·   "
+	held_model.switch_pulse=1.
+	held_model.side_light=grazing
+	held_model.beam_angle=beam_angle
+	if held_model.rig.kind=="torch":
+		held_model.rig.fit_shutter(true,stop,beam_angle if grazing else 0)
+	if not player.flashlight_on:player.set_flashlight(true)
+	var hint:="Side light   ·   %d°    [ / ] Adjust    R Normal"%beam_angle if grazing else "Normal beam    R Side light"
+	if stop and grazing:hint+="    T Set    Y Recall"
+	GameState.show_message(note+hint,3.8)
+	return true
+
 func _unhandled_input(event: InputEvent) -> void:
+	if field_camera and event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_G,KEY_H] and _can_act():
+		_viewfinder(int(event.keycode==KEY_H))
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventKey and event.pressed and not event.echo and _can_act() and _side_light(event):
+		get_viewport().set_input_as_handled()
+		return
 	if field_camera and _can_act() and event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
 		get_viewport().set_input_as_handled()
 		_field_exposure()
@@ -1230,6 +1386,7 @@ func _notification(what: int) -> void:
 
 
 func _process(delta: float) -> void:
+	if is_instance_valid(ghost) and (not field_camera or not _can_act() or not Photos.compatible(reference_shot,Photos.capture(file,player.cam,level.room_name_at(player.global_position),photo_key))):_clear_trace()
 	if not _ready_done:
 		return
 	file.play_time += delta if GameState.timing else 0.0
@@ -1265,8 +1422,7 @@ func _entered(role: String) -> void:
 func _on_case_changed() -> void:
 	if not _ready_done:
 		return
-	if file.c.get("gen_version")==6:
-		if file.inquiry.get("aid","")!="consult":FieldService.settle(file)
+	if int(file.c.get("gen_version",0)) in [6,7]:
 		GameState.set_objective(file.field_question())
 	if desk.visible: terminal_save.start()
 	hud.case_status(file.found_evidence().size(), file.solved)
@@ -1286,7 +1442,7 @@ func _queue_scare(id: String) -> void:
 
 
 func _scare(id: String) -> void:
-	if file.c.get("gen_version")==6:
+	if int(file.c.get("gen_version",0)) in [6,7]:
 		dread.request_room_event()
 	elif is_instance_valid(_ambience):
 		_ambience.spatial_event(id=="navrat")
@@ -1357,7 +1513,7 @@ func _prepare_save() -> bool:
 		return false   # odevzdaný spis se už neukládá (pozice se po zápisu do archivu maže)
 	if desk and desk.visible: desk.remember()
 	if desk and desk.has_method("save_started"):desk.save_started()
-	if dread and file.c.get("gen_version")==6:file.inquiry.atmosphere=dread.snapshot_clock()
+	if dread and int(file.c.get("gen_version",0)) in [6,7]:file.inquiry.atmosphere=dread.snapshot_clock()
 	file.map_revision = "hospital-original" if level is OriginalHospital else "pavilion"
 	file.player_pos = player.global_position
 	file.player_yaw = player.rotation.y

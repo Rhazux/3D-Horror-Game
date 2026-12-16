@@ -67,7 +67,7 @@ var _persons_by_id := {}
 func _init(case_data: Dictionary = {},edition:=3) -> void:
 	c = case_data
 	# A JSON number is a float. Version lists require an exact type match.
-	if c.get("gen_version")==6:c.gen_version=6
+	if int(c.get("gen_version",0)) in [6,7]:c.gen_version=int(c.gen_version)
 	survey = Survey.build(c,edition)
 	for id: String in survey.get("extra",{}):
 		_records_by_id[id] = survey.extra[id]
@@ -182,10 +182,10 @@ func known_for_solver() -> Array:
 			var e := ev(id)
 			if e.is_empty() or e["kind"] in ["terminal", "phone"]:
 				continue
-			if c.get("gen_version")==6 and id in c.work_order and not inquiry.get("backs",{}).has(id):continue
+			if int(c.get("gen_version",0)) in [6,7] and id in c.work_order and not inquiry.get("backs",{}).has(id):continue
 			if e["kind"] in ["sample", "print", "trait"] and not processed.has(id):
 				continue   # znaky se čtou až v laboratoři / po porovnání s příručkou
-			if int(c.get("gen_version",0)) in [4,5,6] and id=="krev_utocnika" and not lab_results.any(func(row):return row.trace==id):
+			if int(c.get("gen_version",0)) in [4,5,6,7] and id=="krev_utocnika" and not lab_results.any(func(row):return row.trace==id):
 				continue
 			if not e.get("supplement",false): out.append(e)
 		return out
@@ -427,20 +427,20 @@ func unlink(i: int) -> void:
 # ------------------------------------------------------------ nápověda (3 stupně)
 ## Vrátí text nápovědy podle nejbližšího průchozího úkolu a dosud získaných stop.
 func note_reverse(id:String)->void:
-	if c.get("gen_version")!=6 or not has(id) or id not in c.work_order:return
+	if int(c.get("gen_version",0)) not in [6,7] or not has(id) or id not in c.work_order:return
 	if not inquiry.has("backs"):inquiry.backs={}
 	if not inquiry.backs.has(id):
 		inquiry.backs[id]=true
 		changed.emit()
 
 func field_pending() -> String:
-	if c.get("gen_version")!=6:return ""
+	if int(c.get("gen_version",0)) not in [6,7]:return ""
 	for id in c.work_order:
 		if not has(id) or unread.has(id) or not inquiry.get("backs",{}).has(id):return id
 	return ""
 
 func field_question() -> String:
-	if c.get("gen_version")!=6:return str(_next_need().get("q",""))
+	if int(c.get("gen_version",0)) not in [6,7]:return str(_next_need().get("q",""))
 	if field_pending()!="":return c.field_questions[field_pending()]
 	if not has("station_O") and not has("station_X"):return "Which station carries the same seal as the container index?"
 	if not has("station_O") or not has("station_X"):return "Does the impression match the container index? Check the other station if necessary."
@@ -451,17 +451,18 @@ func field_lead() -> String:
 	if id!="":
 		if has(id):return "Read both sides of %s in Evidence."%display_ev(id).title
 		return c.leads[id]
-	if c.get("gen_version")==6 and (has("station_O") or has("station_X")):
+	if int(c.get("gen_version",0)) in [6,7] and (has("station_O") or has("station_X")):
 		if draft_filled()==dims().size():return "Check the sources under each answer, then submit at the building exit."
 		if not has("soupis"):return "Check the attendance list in %s. Who could have been present?"%c.room_names.R
 		if not has("ohledani"):return "Read the examiner’s report at the discovery site."
-	if c.get("gen_version")==6 and not (has("station_O") and has("station_X")):
+	if int(c.get("gen_version",0)) in [6,7] and not (has("station_O") and has("station_X")):
+		if c.get("gen_version")==7:return "%s or %s   /   %s"%[c.room_names.O,c.room_names.X,c.final_instruction]
 		return "Check the seal under your flashlight in %s or %s. Use 1, F and E."%[c.room_names.O,c.room_names.X]
 	return str(_next_need().get("q",""))
 
 func hint(level: int) -> String:
 	hints_used += 1
-	if c.get("gen_version")==6 and (field_pending()!="" or not (has("station_O") or has("station_X"))):
+	if int(c.get("gen_version",0)) in [6,7] and (field_pending()!="" or not (has("station_O") or has("station_X"))):
 		if level<=1:return field_question()
 		var id:=field_pending()
 		if level==2 or id=="":return field_lead()
@@ -507,7 +508,7 @@ func _next_need_new() -> Dictionary:
 			if references(trace_kind(e.id)).is_empty():
 				return {"q":"Find the examiner’s report for the victim’s reference, or the attendance list for staff cards. Then return to Laboratory.","portable":true}
 			return {"q": "In Laboratory, select a prepared trace and a reference card you have collected.", "portable": true}
-	if int(c.get("gen_version",0)) in [4,5,6]:
+	if int(c.get("gen_version",0)) in [4,5,6,7]:
 		if has("predmet") and c.has("property_prompt"):
 			return {"q":c.property_prompt,"portable":true}
 		if has("predmet") and c.trail in ["receipt","relay"] and not has("returns"):
@@ -750,7 +751,7 @@ func _without_traits(e: Dictionary) -> Dictionary:
 # ------------------------------------------------------------ v3: stálé charakteristiky
 func is_v3() -> bool:
 	# Historical S cases also used local generation number 3.
-	return is_new() and int(c.get("gen_version", 0)) in [3,4,5,6]
+	return is_new() and int(c.get("gen_version", 0)) in [3,4,5,6,7]
 
 ## Characteristic code of a found trace ("" for other records).
 func trait_code(id: String) -> String:
@@ -1270,7 +1271,10 @@ static func from_dict(d: Dictionary):
 	if dr.has("sync"):f.draft.sync=dr.sync
 	f.result = d.get("result", {})
 	f.run_id = String(d.get("run_id", ""))
-	f.field_photos = d.get("field_photos",[])
+	var photo:=preload("res://scripts/cases/field_photo.gd")
+	var owner_key:=photo.account() if not d.get("field_photos",[]).is_empty() else ""
+	for shot in d.get("field_photos",[]):
+		if shot is Dictionary and photo.belongs(shot,f,owner_key):f.field_photos.append(shot)
 	f.pins = d.get("pins", {})
 	f.lab_results = d.get("lab_results", [])
 	f.processed = d.get("processed", {})

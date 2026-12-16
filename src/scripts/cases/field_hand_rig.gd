@@ -449,3 +449,58 @@ func grip_terminal(curl:float)->void:
 	hand.position.z-=.009
 	_close(curl,0.)
 	solve_arm(0.)
+
+
+# All dimensions in the lens coordinate system of torch.glb.
+var rim:Node3D
+var brass_stop:MeshInstance3D
+var stop_angle:=0.
+func fit_shutter(available:bool,stop:bool,degrees:float)->void:
+	if not warm.has("torch"):return
+	if not available:
+		if is_instance_valid(rim):rim.hide()
+		return
+	if not is_instance_valid(rim):
+		rim=Node3D.new()
+		rim.name="RotatingShutter"
+		warm.torch[0].add_child(rim)
+		var band:=MeshInstance3D.new()
+		var shell:=CylinderMesh.new()
+		shell.height=.006
+		shell.top_radius=.0237
+		shell.bottom_radius=.0237
+		shell.radial_segments=56
+		shell.cap_top=false
+		shell.cap_bottom=false
+		var steel:=StandardMaterial3D.new()
+		steel.albedo_color=Color("#555556")
+		steel.roughness=.45
+		steel.metallic=.67
+		band.mesh=shell
+		band.material_override=steel
+		band.position.y=.095
+		rim.add_child(band)
+		var notch:=BoxMesh.new()
+		notch.size=Vector3(.001,.005,.00055)
+		var brass:=StandardMaterial3D.new()
+		brass.albedo_color=Color("#e2b76e")
+		brass.metallic=.68
+		brass.roughness=.37
+		for i in range(-4,5):
+			var tick:=MeshInstance3D.new()
+			tick.mesh=notch
+			tick.material_override=brass if i==0 else steel
+			tick.rotation.y=i*.16
+			tick.position=tick.basis*Vector3(0,.095,.0238)
+			tick.scale.y=1. if i%2==0 else .6
+			rim.add_child(tick)
+		brass_stop=MeshInstance3D.new()
+		brass_stop.mesh=notch
+		brass_stop.scale=Vector3(4.,1.4,6.)
+		brass_stop.material_override=brass
+		brass_stop.position=Vector3(0,.095,.0247)
+		rim.add_child(brass_stop)
+	rim.show()
+	brass_stop.visible=stop
+	stop_angle=deg_to_rad(degrees)
+	rim.rotation.y=stop_angle

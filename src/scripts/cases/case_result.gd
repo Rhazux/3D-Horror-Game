@@ -61,7 +61,7 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 				if places.has(record.id):
 					for k in ["field_model","field_sector","field_location"]:
 						if places[record.id].has(k):record[k]=places[record.id][k]
-	if c.get("gen") == "N" and int(c.get("gen_version", 0)) in [1, 2, 3, 4, 5, 6]:
+	if c.get("gen") == "N" and int(c.get("gen_version", 0)) in [1, 2, 3, 4, 5, 6, 7]:
 		var brief := Text.Brief.view(c)
 		meta = meta.duplicate()
 		meta.title = brief.title
@@ -77,18 +77,19 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 		meta.pav_name = Text.Brief.Terms.Legacy.text(meta.get("pav_name", ""))
 		r = Text.Brief.Terms.Legacy.result(r, c)
 	_header(r, meta)
+	_summary(r)
 	_award(r, meta, from_archive)
 	if note != "":
 		_box.add_child(P.lbl(note, 22, P.RED, "semi", true))
-	for d: Dictionary in r.get("dims", []):
-		_dim(d)
 	_box.add_child(P.rule())
-	_reconstruction(r)
-	_box.add_child(P.rule())
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	var row := HFlowContainer.new()
+	row.alignment = FlowContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 18)
 	var acts := [["zpet", tr("result.archive")]] if from_archive else [["novy", tr("result.new")], ["menu", tr("result.menu")]]
+	if not from_archive:
+		if not r.get("solved",false) and r.has("reward") and meta.get("can_revise",false):acts.push_front(["revise","Revise report"])
+		acts.append(["workshop","Open workshop"])
+		acts.append(["try","Try in office"])
 	_first_btn = null
 	for a: Array in acts:
 		var b := P.button(a[1], 26, a[0] == "novy")
@@ -98,9 +99,50 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 		if _first_btn == null:
 			_first_btn = b
 	_box.add_child(row)
+	var reveal:=P.button("Show full reconstruction",23)
+	var details:=VBoxContainer.new()
+	details.add_theme_constant_override("separation",14)
+	details.hide()
+	_box.add_child(reveal)
+	_box.add_child(details)
+	reveal.pressed.connect(_reveal.bind(r,reveal,details))
 	show()
 	_scroll.scroll_vertical = 0
 
+
+func _summary(r:Dictionary)->void:
+	var used:=PackedStringArray()
+	var finding:=""
+	for dim:Dictionary in r.get("dims",[]):
+		if dim.get("state","")!=Career.PROVED:continue
+		for e:Dictionary in dim.get("decisive",[]):
+			if e.get("status","")=="cited" and not used.has(e.title):used.append(e.title)
+		if finding.is_empty():finding=dim.get("proves","")
+	if not used.is_empty():
+		_box.add_child(P.lbl("Your supporting records   ·   "+"  +  ".join(used.slice(0,2)),24,P.GREEN,"semi",true))
+	if not finding.is_empty():_box.add_child(P.lbl(finding,22,P.INK_BLUE,"body",true))
+	for dim:Dictionary in r.get("dims",[]):
+		if dim.get("state","")==Career.PROVED:
+			_box.add_child(P.lbl("%s   ·   %s"%[str(dim.get("name","")).to_upper(),dim.get("answer_text","")],22,P.GREEN,"semi",true))
+			continue
+		var why:="Check your answer against another independent source."
+		match dim.get("state",""):
+			"Správně, chybí opora":why="Your choice fits. The attached records still allow another explanation."
+			"Bez odpovědi":why="You left this answer open."
+			"Chybný závěr":why="This choice conflicts with the record. Check your sources again."
+		if dim.get("blanket",false):why="Choose only the sources that support this answer."
+		_box.add_child(P.lbl("%s   ·   %s\n%s"%[str(dim.get("name","")).to_upper(),dim.get("answer_text",""),why],22,P.INK,"semi",true))
+
+func _reveal(r:Dictionary,button:Button,details:VBoxContainer)->void:
+	if details.get_child_count()==0:
+		var parent:=_box
+		_box=details
+		if r.has("culprit"):_box.add_child(P.lbl(tr("result.culprit").format({"person":r.culprit}),28,P.INK,"semi"))
+		for dim:Dictionary in r.get("dims",[]):_dim(dim)
+		_reconstruction(r)
+		_box=parent
+	details.visible=not details.visible
+	button.text="Hide full reconstruction" if details.visible else "Show full reconstruction"
 
 func _header(r: Dictionary, meta: Dictionary) -> void:
 	_box.add_child(P.lbl(tr("result.heading"), 18, P.RED, "type"))
@@ -114,9 +156,11 @@ func _header(r: Dictionary, meta: Dictionary) -> void:
 	_box.add_child(P.lbl(sub, 20, P.INK_SOFT, "type"))
 	var ok := int(r.get("ok", 0))
 	var of := int(r.get("of", 4))
-	if r.has("verdict"):
+	if r.get("reward",{}).get("rules",0)==Career.TARIFF:
+		var title:String={"complete":"Fully documented","accusation":"Accusation supported · file incomplete","finding":"Partial finding","guess":"Unsubstantiated choice","submitted":"Report filed"}.get(r.reward.get("assessment",""),"Report filed")
+		_box.add_child(P.lbl(title,36,P.GREEN if r.solved else P.RED,"title",true))
+	elif r.has("verdict") and not r.dims.is_empty():
 		_box.add_child(P.lbl(tr("result.verdict." + String(Text.STATES[r.dims[0].state])).to_upper(), 40, P.GREEN if r["verdict"] == "Doložené obvinění" else P.RED, "title"))
-		_box.add_child(P.lbl(tr("result.culprit").format({"person": r.get("culprit", "")}), 28, P.INK, "semi"))
 	var verdict := tr("result.score").format({"count": ok, "total": of})
 	_box.add_child(P.lbl(verdict, 30, P.GREEN if ok == of else P.INK, "semi"))
 	_box.add_child(P.lbl(tr("result.progress").format({"found": int(r.get("found", 0)), "total": int(r.get("total", 0)), "cited": r.get("support", []).size(), "answered": int(r.get("answered", 0)), "questions": of}), 20, P.INK_SOFT, "type"))
@@ -187,7 +231,14 @@ func _award(r: Dictionary, meta: Dictionary, from_archive: bool) -> void:
 				line = "No award for this attempt"
 			elif int(credit.xp) == 0 and int(credit.coins) == 0:
 				line = "No new award · your previous result already covers this attempt"
+			if credit.get("top_up",false):line="Improved report   ·   +%d XP   ·   +%d Coins"%[credit.xp,credit.coins]
 			rows.add_child(P.lbl(line,26,P.GREEN,"semi",true))
+			if credit.has("service_cost"):
+				rows.add_child(P.lbl("Gross %d    ·    Service already paid %d    ·    Net %+d Coins"%[credit.coins,credit.service_cost,int(credit.coins)-int(credit.service_cost)],21,P.INK,"semi",true))
+			for unlock in credit.get("unlocked",[]):
+				rows.add_child(P.lbl(str(unlock),23,P.GREEN,"semi",true))
+			if credit.get("level_before",0)==1 and credit.get("level_after",0)>=2:
+				rows.add_child(P.lbl("Hold the flashlight and press R. Change the angle with [ or ] to read a raised mark.",22,P.INK_BLUE,"body",true))
 			if credit.has("level_before") and credit.has("coins_after"):
 				var then := "Level %d → %d    ·    XP %d → %d    ·    Coins %d → %d" % [int(credit.level_before),int(credit.level_after),int(credit.xp_before),int(credit.xp_after),int(credit.coins_before),int(credit.coins_after)]
 				rows.add_child(P.lbl(then,21,P.INK_BLUE,"semi",true))
@@ -211,7 +262,7 @@ func _award(r: Dictionary, meta: Dictionary, from_archive: bool) -> void:
 		bar.add_theme_stylebox_override(key,shape)
 	rows.add_child(bar)
 	var detail := "%d XP total   ·   %d/%d this level   ·   %d XP to Level %d" % [current.xp,current.current,current.needed,current.remaining,current.level+1]
-	rows.add_child(P.lbl(detail,21,P.INK,"semi",true))
+	rows.add_child(P.lbl(detail+"   ·   "+Career.milestone(current.level+1),21,P.INK,"semi",true))
 
 
 func _reconstruction(r: Dictionary) -> void:
@@ -229,26 +280,7 @@ func _reconstruction(r: Dictionary) -> void:
 		_box.add_child(P.lbl(tr("result.changed"), 22, P.INK_SOFT, "type"))
 		_box.add_child(P.lbl(String(r["decisive_text"]), 22, P.INK, "body", true))
 	_box.add_child(P.lbl(String(r.get("consequence", "")), 24, P.INK_BLUE, "italic", true))
-	var rw: Dictionary = r.get("reward", {})
-	if not rw.is_empty():
-		_box.add_child(P.rule())
-		_box.add_child(P.lbl(tr("result.career"), 30, P.INK, "title"))
-		for x: Array in rw.get("reasons", []):
-			_box.add_child(P.lbl("+%d  %s" % [int(x[1]), _reward_reason(x, rw)], 22, P.GREEN, "semi", true))
-		var cr: Dictionary = r.get("career", {})
-		for x: Array in rw.get("coin_reasons", []):
-			_box.add_child(P.lbl("+%d Coins  ·  %s" % [int(x[1]), String(x[0])], 22, P.AMBER, "semi", true))
-		for u: String in cr.get("unlocked", []):
-			_box.add_child(P.lbl(tr("result.unlocked") if u.begins_with("Archivní přehrávač") else u, 24, P.RED, "semi", true))
 
-
-func _reward_reason(row: Array, reward: Dictionary) -> String:
-	var recorded: String = row[0]
-	var reasons := {"První smysluplný":"result.reward.0","Zdůvodněné":"result.reward.1","Správný tip":"result.reward.2","Odevzdaný":"result.reward.3","Doložené další":"result.reward.4","První doložené":"result.reward.5"}
-	for start: String in reasons:
-		if recorded.begins_with(start):
-			return tr(reasons[start]).format({"count": int(row[1]) / 10, "code": reward.get("code", "")})
-	return recorded
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:

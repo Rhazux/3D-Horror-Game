@@ -355,7 +355,19 @@ func _service_card(book:Node3D) -> void:
 	if bar>.00001:Geo.box(card,Vector3(bar,.0004,.007),Vector3(-.093+bar*.5,.0019,-.003),brass)
 	Geo.label(card,"%d / %d XP    ·    %d to go"%[level.current,level.needed,level.remaining],Vector3(0,.0016,.021),plane,38,.00039,ink,INDEX_FACE)
 	Geo.label(card,"%d XP total"%level.xp,Vector3(0,.0016,.045),plane,38,.00041,ink,INDEX_FACE)
-	Geo.label(card,"%d cases proved"%p.completed_codes.size(),Vector3(0,.0016,.074),plane,41,.00043,ink,INDEX_FACE)
+	Geo.label(card,"%d cases proved"%p.get("closures",{}).size(),Vector3(0,.0016,.074),plane,41,.00043,ink,INDEX_FACE)
+	var right:=Geo.node(book,Vector3(.127,.0293,0))
+	right.name="ServiceMethods"
+	Geo.box(right,Vector3(.227,.0009,.297),Vector3.ZERO,Mats.sheet())
+	Geo.box(right,Vector3(.195,.0006,.002),Vector3(0,.0007,-.085),green)
+	Geo.label(right,"FIELD METHODS",Vector3(0,.0016,-.113),plane,46,.0005,ink,STATION_FACE)
+	var lines:=["Every address is open","Field kit   /   1 to 6","Journal   /   J","Return with your report"]
+	if level.level>=2:lines=["R   /   Raking light","[   ]    Adjust angle","AP-2   /   Dual deck","K   /   Workshop"]
+	if level.level>=3:lines[3]="G   /   Trace a frame"
+	for k in lines.size():Geo.label(right,lines[k],Vector3(0,.0016,-.059+k*.03),plane,36,.00042,ink,INDEX_FACE)
+	Geo.box(right,Vector3(.195,.0006,.002),Vector3(0,.0007,.057),brass)
+	Geo.label(right,"NEXT   /   LEVEL %d"%(level.level+1),Vector3(0,.0016,.081),plane,36,.00046,ink,STATION_FACE)
+	Geo.label(right,Career.milestone(level.level+1),Vector3(0,.0016,.108),plane,36,.00034,ink,INDEX_FACE)
 	card_balance=Geo.label(card,"%d Coins"%Career.credits(p),Vector3(0,.0016,.106),plane,49,.0005,ink,STATION_FACE)
 
 func reference_desk() -> void:

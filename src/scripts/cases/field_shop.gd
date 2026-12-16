@@ -34,7 +34,12 @@ var preview:=Viewer.new()
 var wallet:Dictionary
 var selected:=0
 var series:=0
-var office:=false
+var leaf:=0
+var office:bool:
+	get:return leaf==1
+var bookmarks:=[Vector2i.ZERO,Vector2i.ZERO,Vector2i.ZERO]
+var trial:=0
+var saved_angle:=0
 var comparing:=false
 var pending:=""
 var message:=""
@@ -100,7 +105,7 @@ func _input(e:InputEvent) -> void:
 	if e.is_action_pressed("ui_cancel") or (e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_K):
 		get_viewport().set_input_as_handled()
 		_dismiss()
-	elif e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_F and not office and selected==0:
+	elif e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_F and leaf!=1 and selected==0:
 		get_viewport().set_input_as_handled()
 		_switch()
 	elif e is InputEventKey and not e.is_action("ui_accept") and (e.is_action_pressed("journal") or e.keycode==KEY_B or e.is_action_pressed("planning_board")):
@@ -214,7 +219,9 @@ func _button(r:Rect2,t:String,cb:Callable,active:=false,enabled:=true,px:=23,tab
 
 func _pick(index:int) -> void:
 	selected=index
-	if not office:series=maxi(0,Style.SKINS.find(Career.active_skin(wallet,Style.IDS[index])))
+	trial=0
+	saved_angle=0
+	if leaf==0:series=maxi(0,Style.SKINS.find(Career.active_skin(wallet,Style.IDS[index])))
 	_choose(series)
 
 func _choose(index:int) -> void:
@@ -224,10 +231,14 @@ func _choose(index:int) -> void:
 	comparing=false
 	_redraw()
 
-func _tab(open_desk:bool) -> void:
-	if office!=open_desk and DisplayServer.get_name()!="headless":GameState.play_2d("paper",-12.)
-	office=open_desk
-	_pick(0)
+func _tab(page:Variant) -> void:
+	var index:=int(page)
+	if index<0 or index>=bookmarks.size():return
+	if leaf!=index and DisplayServer.get_name()!="headless":GameState.play_2d("paper",-12.)
+	bookmarks[leaf]=Vector2i(selected,series)
+	leaf=index
+	selected=bookmarks[leaf].x
+	_choose(bookmarks[leaf].y)
 
 func _switch() -> void:
 	preview.torch_switch()
@@ -256,15 +267,17 @@ func _order(mode:String) -> void:
 		pending=""
 		_redraw()
 		return
-	if pending=="" and mode in ["pay","all","extra"]:
+	if pending=="" and mode in ["pay","all","extra","part"]:
 		pending=mode
 		_redraw()
 		return
 	var ok:=false
-	var id:String=Bench.EXTRA[selected] if office else Style.IDS[selected]
+	var id:String=Career.PARTS.keys()[selected] if leaf==2 else (Bench.EXTRA[selected] if office else Style.IDS[selected])
 	var skin:String=Style.SKINS[series]
 	var before:=Career.credits(wallet)
 	match mode:
+		"part":ok=Career.fit_part(id,true,true,int(wallet.account_revision))
+		"refit":ok=Career.fit_part(id,not Career.fitted(wallet,id),false,int(wallet.account_revision))
 		"pay":ok=Career.buy_skin(id,skin)
 		"all":ok=Career.apply_owned(skin)
 		"extra":ok=Career.buy_extra(id)
@@ -285,8 +298,15 @@ func _redraw(refresh:=true) -> void:
 	for child in controls.get_children():
 		controls.remove_child(child)
 		child.queue_free()
+	_tabs()
+	if leaf==2:
+		_workshop(refresh)
+		return
+	preview.shutter=Career.level_number(int(wallet.xp))>=2
+	preview.stop=Career.fitted(wallet,"stop")
+	preview.beam=0
 	var money:=Career.credits(wallet)
-	var id:String=Bench.EXTRA[selected] if office else Style.IDS[selected]
+	var id:String=Career.PARTS.keys()[selected] if leaf==2 else (Bench.EXTRA[selected] if office else Style.IDS[selected])
 	var title:String=Bench.NAMES[selected] if office else Style.NAMES[selected]
 	var owned:=Career.owns_extra(wallet,id) if office else Career.skin_owned(wallet,id,Style.SKINS[series])
 	var active:bool=Career.extra_active(wallet,id) if office else Career.active_skin(wallet,id)==Style.SKINS[series]
@@ -295,10 +315,6 @@ func _redraw(refresh:=true) -> void:
 	var chosen:String=Style.SKINS[series] if not office else "upgrade"
 	var current:String=Career.active_skin(wallet,id) if not office else ("upgrade" if active else "default")
 	if refresh:preview.inspect_item(id,current if comparing else chosen)
-	_button(Rect2(1263,66,156,62),"Field kit",_tab.bind(false),not office,true,25,Journal.TAB_COLORS.tools)
-	_button(Rect2(1263,134,156,62),"Desk fittings",_tab.bind(true),office,true,23,Journal.TAB_COLORS.podezreli)
-	_button(Rect2(1263,225,156,58),"Back   [Esc]",_dismiss,false,true,22,Journal.TAB_COLORS.spis)
-	_panel(Rect2(1264,136 if office else 68,6,58),IVORY,IVORY)
 	_label(Rect2(58,43,325,26),"COUNTY RECORDS   /   KIT",TYPE,18,BLUE)
 	_label(Rect2(58,68,470,48),"Desk fittings" if office else "Equipment skins",FACE,36)
 	_panel(Rect2(59,115,106,3),RED,RED)
@@ -381,3 +397,104 @@ func _redraw(refresh:=true) -> void:
 	if pending!="":_button(Rect2(681,689,556,45),"Cancel",_dismiss)
 	elif not office:_button(Rect2(681,689,556,45),"Apply to owned items",_order.bind("all"),false,not _changes().is_empty(),22)
 	_label(Rect2(681,735,556,33),"No impact on evidence or lighting",PEN,21,TEXT,HORIZONTAL_ALIGNMENT_CENTER)
+
+
+func _tabs()->void:
+	var tab_names:=["Field kit","Desk fittings","Workshop"]
+	var colors:=[Journal.TAB_COLORS.tools,Journal.TAB_COLORS.podezreli,Journal.TAB_COLORS.osa]
+	for i in 3:
+		_button(Rect2(1263,66+i*68,156,62),tab_names[i],_tab.bind(i),leaf==i,true,23,colors[i])
+	_panel(Rect2(1264,68+leaf*68,6,58),IVORY,IVORY)
+	_button(Rect2(1263,292,156,58),"Back   [Esc]",_dismiss,false,true,22,Journal.TAB_COLORS.spis)
+
+func _trial(move:int)->void:
+	var id:String=Career.PARTS.keys()[selected]
+	if id=="stop":
+		if move==0:saved_angle=trial
+		elif move==100:trial=saved_angle
+		else:trial=clampi(trial+move,-24,24)
+		preview.lit=true
+	else:
+		trial=posmod(trial+move,3)
+	_redraw()
+
+func _workshop(refresh:bool)->void:
+	var id:String=Career.PARTS.keys()[selected]
+	var spec:Array=Career.PARTS[id]
+	var stats:=Career.progress(wallet)
+	var available:=Career.credits(wallet)
+	var owned:=Career.has_part(wallet,id)
+	var active:=Career.fitted(wallet,id)
+	var price:int=0 if owned else spec[2]
+	var level_ok:bool=stats.level>=spec[1]
+	var tool:String=spec[3]
+	preview.shutter=id=="stop"
+	preview.stop=preview.shutter
+	preview.beam=trial if preview.shutter else 0
+	if refresh:preview.inspect_item(tool,Career.active_skin(wallet,tool))
+	_label(Rect2(58,42,560,26),"COUNTY RECORDS    /    WORKSHOP    /    %02d"%[selected+1],TYPE,18,BLUE)
+	_label(Rect2(58,68,565,48),spec[0],FACE,36)
+	_panel(Rect2(59,115,106,3),RED,RED)
+	_panel(Rect2(57,123,452,362),IVORY,RULE)
+	_panel(Rect2(62,128,442,352),Color("#142325") if preview.ambient else Color("#2d3532"),RULE)
+	_button(Rect2(517,128,108,52),"Lamp" if preview.ambient else "Corridor",_ambient,false,true,21)
+	_button(Rect2(517,188,108,50),"+",preview.closer.bind(.12))
+	_button(Rect2(517,245,108,50),"−",preview.closer.bind(-.12))
+	_button(Rect2(517,302,108,50),"1:1",func():preview.zoom=1.;preview.rotate_to(Vector2.ZERO))
+	if id=="stop":
+		_button(Rect2(517,361,108,50),"F   /   "+("Off" if preview.lit else "On"),_switch,preview.lit,true,22)
+	_label(Rect2(58,490,562,33),"Bench trial   ·   "+Style.NAMES[Style.IDS.find(tool)]+"   ·   Free",FACE,23,BLUE)
+	_label(Rect2(58,530,562,88),spec[4],PLAIN,23,INK,HORIZONTAL_ALIGNMENT_LEFT,true)
+	if id=="stop":
+		_label(Rect2(58,621,550,40),"Angle   %d°       /       Stop   %d°"%[trial,saved_angle],TYPE,22,INK)
+		_button(Rect2(58,670,107,48),"−  4°",_trial.bind(-4))
+		_button(Rect2(173,670,107,48),"+  4°",_trial.bind(4))
+		_button(Rect2(291,670,160,48),"Set stop",_trial.bind(0))
+		_button(Rect2(461,670,158,48),"Recall",_trial.bind(100))
+	else:
+		_demo(id)
+	_label(Rect2(58,727,562,37),"Preview changes stay at this bench.",PEN,22,BLUE)
+	_label(Rect2(680,44,556,28),"LEVEL %d   /   %s"%[stats.level,stats.rank.to_upper()],TYPE,17,BLUE)
+	_label(Rect2(680,77,554,36),"%d / %d XP    ·    Next   %s"%[stats.current,stats.needed,Career.milestone(stats.level+1)],PLAIN,22)
+	_panel(Rect2(680,124,553,5),RULE,RULE)
+	_panel(Rect2(680,124,maxf(1,553*stats.ratio),5),GREEN,GREEN)
+	_label(Rect2(680,142,555,39),"%d Coins available   ·   %d held"%[available,int(wallet.coins)-available],SANS,23,GREEN)
+	for i in Career.PARTS.size():
+		var key:String=Career.PARTS.keys()[i]
+		var part:Array=Career.PARTS[key]
+		var caption:="L%02d    %s"%[part[1],part[0]]
+		if Career.fitted(wallet,key):caption+="  ✓"
+		var button:=_button(Rect2(680+i%2*282,196+floori(i/2.)*55,275,48),caption,_pick.bind(i),i==selected,true,21)
+		if i==selected and not get_viewport().gui_get_focus_owner():button.grab_focus()
+	_panel(Rect2(680,535,553,2),RULE,RULE)
+	var status:="Fitted" if active else ("Owned" if owned else "Permanent")
+	_label(Rect2(680,547,553,46),"%s    ·    %s    ·    %d Coins"%[spec[0],status,price],FACE,25,INK)
+	var help:="After purchase   ·   %d Coins"%(available-price)
+	if owned:help="Change this fitting free of charge."
+	elif not level_ok:help="Level %d required   ·   %d XP to go"%[spec[1],Career.threshold(spec[1])-int(wallet.xp)]
+	elif available<price:help="You need %d more available Coins."%(price-available)
+	if wallet.get("read_only",false):help="Profile locked. Preview only."
+	if not message.is_empty():help=message
+	_label(Rect2(680,595,553,60),help,PLAIN,23,BLUE,HORIZONTAL_ALIGNMENT_LEFT,true)
+	var action:=("Remove" if active else "Equip") if owned else ("Confirm · %d Coins"%price if pending=="part" else "Buy & equip · %d Coins"%price)
+	_button(Rect2(680,670,356,54),action,_order.bind("refit" if owned else "part"),true,level_ok and available>=price and not wallet.get("read_only",false),23)
+	if pending!="":_button(Rect2(1045,670,188,54),"Cancel",_order.bind("cancel"))
+
+func _demo(id:String)->void:
+	var examples:={
+		"cue":["I   00:04   Door","II   00:19   Bell","III   00:38   Footsteps"],
+		"twin":["Frame A   ·   West window","Frame B   ·   Desk","Frame A   ·   West window"],
+		"rail":["23:57    /    +00:00","00:02    /    +00:05   next day","23:57    /    Recalled"],
+		"stage":["A 0°    /    B 90°","A 45°    /    B 135°","A 90°    /    B 180°"],
+		"rack":["I    |    Linen","II   |    Folder","III  |    Counter"],
+		"fold":["Desk 15°   /   Door 45°","Desk 15°   /   Door 15°","Desk 15°   /   Door 45°"],
+		"reel":["I   ·   Foyer","II   ·   Stairway","III   ·   Landing"],
+		"easel":["A   |   Entry first","B   |   Bell first","A + B   |   Entry vs bell"],
+		"splice":["Door   04–07 s","Bell   19–21 s","Steps   38–46 s"],
+		"glass":["Form I   ·   Left edge","Form II   ·   Stamp","Both   ·   Offset 2 px"],
+		"projection":["01   Entrance","02   Lamp","03   Clock"]
+	}
+	_panel(Rect2(58,620,562,42),Color("#e2d5b9"),RULE)
+	_label(Rect2(67,620,547,42),examples[id][trial],TYPE,19,INK)
+	_button(Rect2(58,672,273,46),"Previous example",_trial.bind(-1))
+	_button(Rect2(342,672,277,46),"Next example",_trial.bind(1))

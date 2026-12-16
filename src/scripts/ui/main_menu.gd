@@ -24,6 +24,7 @@ func _ready() -> void:
 	Career.reconcile()
 	# Měření a testy: hra spuštěná s „-- --case-code=… --benchmark“ jde rovnou do spisu.
 	for a in OS.get_cmdline_user_args():
+		if not OS.has_feature("editor"):break
 		if a == "--story-benchmark":
 			GameState.calibrated = true
 			GameState.change_scene.call_deferred("res://scenes/game.tscn")

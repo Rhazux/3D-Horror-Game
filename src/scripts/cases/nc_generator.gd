@@ -78,7 +78,7 @@ static func decode_code(code: String) -> Dictionary:
 ## Pravidla, podle kterých spis vznikl (řešič, kontrola a texty hodnocení se řídí jimi).
 static func rules_for(c: Dictionary) -> Variant:
 	var v := int(c.get("gen_version", D.GEN_VERSION))
-	if v in [3,4,5,6]:
+	if v in [3,4,5,6,7]:
 		return load("res://scripts/cases/nc_gen_v3.gd")
 	return V1 if v == 1 else load("res://scripts/cases/nc_generator.gd")
 
@@ -93,6 +93,8 @@ static func from_code(code: String) -> Dictionary:
 		return {}
 	if int(d["version"]) == 1:
 		return V1.from_code(code)   # kód vydaný v 0.11: přesně tentýž případ podle původních pravidel
+	if int(d["version"]) == 7:
+		return load("res://scripts/cases/nc_gen_v7.gd").from_code(code)
 	if int(d["version"]) == 6:
 		return load("res://scripts/cases/nc_gen_v6.gd").from_code(code)
 	if int(d["version"]) == 5:

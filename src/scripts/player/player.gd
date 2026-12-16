@@ -35,6 +35,7 @@ func set_field_torch(lens:Vector3, axis:Vector3)->void:
 	_flash_pivot.global_transform=cam.global_transform*Transform3D(Basis.looking_at(axis,Vector3.UP),lens)
 
 func clear_field_torch()->void:
+	if is_instance_valid(flashlight) and flashlight.spot_angle!=36.:flashlight.spot_angle=36.
 	field_lens=Vector3(.18,-.2,-.1)
 	_field_axis=Vector3.ZERO
 

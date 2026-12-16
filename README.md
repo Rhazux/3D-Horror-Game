@@ -1,5 +1,23 @@
 # Odložené spisy · Shelved Files
 
+**Zdroj hry 0.19-dev Field 03** · [Godot 4.7.2](src/project.godot) · [Návod](wiki/hra/navod-pro-hrace.md) · [Galerie a případy](docs/atlas-0.19/field03/README.md) · [Změny a omezení](wiki/vyvoj/overeni-field03.md) · [Steam](STEAM_READINESS.md)
+
+**[Stáhnout veřejnou verzi pro Windows x64 · 0.18-dev Ledger 05](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31)**. Rozbal celý archiv a spusť `Odlozene-spisy.exe` vedle PCK. Novější Windows Field 03 je soukromé zkušební sestavení. Jeho [manifest](CURRENT.json) uvádí zdroj a otisky. Pro spuštění aktuálních zdrojů importuj `src/project.godot` a stiskni F5.
+
+![Původní příjem nemocnice sv. Anny](docs/atlas-0.19/field03/hospital.jpg)
+
+Našel jsi podepsaný průpis. Cestoval skutečně se zásilkou? Porovnej ho s výdejní knihou, zkontroluj fyzický detail a rozhodni, které podklady přiložíš ke každé odpovědi. V archivu si můžeš přečíst, co z nich šlo dokázat.
+
+Ve služebně otevře **Space** výběr výjezdu, **K** výstroj a dílnu, **B** kartotéku a dopisy. V terénu použij **E** k prohlídce a **J** pro důkazy, laboratoř i protokol. K základnímu řešení nepotřebuješ mince.
+
+[Vývojový deník](wiki/vyvoj/denik-vyvoje.md) · [Výsledky kontrol](docs/atlas-0.19/field03/checks.json) · [Otevřít místní galerii](docs/atlas-0.19/field03/index.html) · [Dřívější měření Field 02](docs/atlas-0.19/opaque/README.md)
+
+<!-- history -->
+
+## Historie · před Field 03
+
+### Odložené spisy · Shelved Files
+
 **0.19-dev Field 02** · 16. 12. 2026 · [Zdroj hry](src/project.godot) · [Český a anglický návod](wiki/hra/navod-pro-hrace.md) · [Stav a omezení](wiki/vyvoj/stav-0-19.md)
 
 V případu porovnáš výpověď s dobovým záznamem. Zkontroluj i rub listiny, ulož si vlastní poznámku a vyber, které originály skutečně podpírají tvoje tvrzení. Po odevzdání si v archivu můžeš přečíst, co z příloh vyplývalo.

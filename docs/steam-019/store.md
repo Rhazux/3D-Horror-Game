@@ -52,7 +52,13 @@ Use WASD and the mouse to move and look. E interacts. Q cycles nearby targets. F
 
 Blood evidence and descriptions of deaths may appear in the opening records and at incident sites. The buildings feature dark spaces, sudden sounds and changing light. The owner should privately supply exact access routes for each disclosed category, the reviewed BuildID, a clean test profile if needed, a support contact, known issues and a separate reference playthrough. Keep the answer key out of the installation.
 
+## Skutečný stav podkladů Field 03
+
+Soukromá pracovní sada obsahuje deset snímků z exportu 1920 × 1080 z kanceláře a všech čtyř map, upravitelný zdroj motivu spisu, font s licencí, čtyři formáty obchodu, čtyři pro knihovnu a malý kontrolní výřez. Návrh videa z kina trvá přibližně 54 s. Obraz H.264 1920 × 1080, zvuk hry AAC stereo 44,1 kHz. Obraz je časově srovnaný s délkou zvuku. Technik musí před dalším výstupem ověřit přesnost ruchů, zvukový přenos a celou stopu. Editor vybere bezpečné snímky a porovná záběry s návrhem níže. Vlastník potvrdí práva a zkontroluje ořezy přímo v klientu. Žádné médium dosud nebylo odesláno.
+
 ## Výroba a kontrola médií
+
+Původní návrh záběrů a kritéria pro finální výběr jsou níže. Pracovní sada používá jiný střih a výběr scén.
 
 - [ ] Pro [obchod](https://partner.steamgames.com/doc/store/assets/standard) připravit různé výřezy téhož nočního stolu s lístkem a jeho stínem. Header 920 × 430 s logem vlevo, Small 462 × 174 s velkým názvem a jedním detailem razítka, Main 1232 × 706 s otevřeným spisem, Vertical 748 × 896 s lístkem pod názvem. Ověřit čitelnost i při 120 × 45 a 184 × 69. Na základní grafice vynechat hodnocení, ceny a slogany dle [pravidel](https://partner.steamgames.com/doc/store/assets/rules).
 - [ ] Pro [knihovnu](https://partner.steamgames.com/doc/store/assets/libraryassets) vytvořit Capsule 600 × 900, Header 920 × 430 a Hero 3840 × 1240 bez textu. Hlavní motiv držet ve středové bezpečné oblasti aktuální šablony. Transparentní logo PNG šířky 1280 nebo výšky 720 podle poměru stran vyzkoušet v klientu při více ořezech.

@@ -2,6 +2,10 @@
 
 Kontrola zdrojů a distribučních dat 16. 12. 2026. **Komerční přejímka je otevřená.** Tento protokol navazuje na [evidenci 0.18](../atlas-0.18/puvod.md) a [doklady o vytvoření nového korku a náhledů](../atlas-0.19/origin.md). Potvrzuje obsah kontejneru podle dat. K oprávnění vydat podklad vyžaduje samostatný doklad.
 
+## Field 03 · 16. 12. 2026
+
+Ověřený seznam zahrnuje i patch upravené šablony pro neprůhledné povrchy. Zkontrolovat ho spolu s oznámeními a dostupností odpovídajících zdrojových kódů. Pro pracovní odpověď k předem vytvořenému obsahu zohlednit nové anglické dopisy, reakce, vysvětlivky, texty rozhraní a návrhy obchodu připravené s pomocí AI. Vizuální materiály včetně původních portrétů a nového návrhu obchodní grafiky vyžadují kontrolu původu a rozsahu použití. Přímý zvuk ve videu vyžaduje kontrolu i pro propagaci. Vlastník před podáním ověří každý záznam v [aktuálním dotazníku](https://partner.steamgames.com/doc/gettingstarted/contentsurvey).
+
 ## Místní registr
 
 [Strojový výsledek](inventory.json) uvádí SHA-256 kontrolovaného PCK, počty a identifikaci sledovaných podkladů. Vstupem je všech 569 řádků [registru 0.18](../atlas-0.18/data/provenance.csv), soubory v `src/assets`, dosavadní R5 a samostatná složka kandidáta. Při změně PCK, EXE, licencí, médií či assetů registr zopakovat. Z kořene repozitáře například
@@ -19,7 +23,7 @@ Složka registru musí být nová a soukromá. Volbu `--marketing` použít jen 
 | Registr spojuje 555 z 571 podkladů přímo s kontrolovaným PCK. Z 16 bez přímé vazby jde o tři licenční texty fontů a 13 starých obrázků. | Ověřit skutečný obsah samostatných oznámení ve výsledné složce. Vyžádat doklady k souborům se skupinovým původem, zejména k vizuálním podkladům uvnitř modelů a snímků. |
 | Výrobní skripty popisují dvě nové textury. Staré přímé binární importy nebyly v kontrolovaném PCK nalezeny. | Technická náhrada v novém produktu neřeší práva ke zdrojům, veřejným starším sestavením ani případným změněným odvozeninám. Zaznamenat rozhodnutí vlastníka ke každé položce zvlášť. |
 | Portréty a text vytvořený s pomocí generativního nástroje mají pracovní záznam do dotazníku. | Archivovat dostupné původní doklady mimo veřejnou větev. Prověřit právo užití, podobu fiktivních osob, obsah překladů a poslední verzi dotazníku. |
-| U marketingu je ve strojovém protokolu `marketing_files: null`. | Chybí kontrola finálních kapslí, loga, obrázků knihovny, herního traileru a zdrojové licence každé složky včetně zvuku. Místní ukázky ze zkoušek nelze automaticky převzít jako schválenou propagaci. |
+| U marketingu je ve strojovém protokolu `marketing_files: 24` pro pracovní složku. | Chybí kontrola finálních kapslí, loga, obrázků knihovny, herního traileru a zdrojové licence každé složky včetně zvuku. Místní ukázky ze zkoušek nelze automaticky převzít jako schválenou propagaci. |
 
 Pro tento soupis platí pouze přesný otisk uvedený v [protokolu](inventory.json). Po každém dalším exportu je třeba znovu provázat zdroje, soubory v PCK, konečnou distribuční složku a marketing. Překonání jedné technické kontroly neuzavírá další položky [seznamu pro vydání](../../STEAM_READINESS.md).
 

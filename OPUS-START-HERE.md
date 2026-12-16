@@ -1,4 +1,16 @@
-# Odložené spisy · 0.19-dev Field 02
+# Odložené spisy · 0.19-dev Field 03
+
+**Windows x64, High H, soukromá zkušební verze** · [Manifest](CURRENT.json) · [Ověření](wiki/vyvoj/overeni-field03.md) · [Obrazový přehled](docs/atlas-0.19/field03/README.md)
+
+Kořen repozitáře je vault Obsidianu. Otevři `src/project.godot` v Godotu 4.7.2. Hlavní scéna je `res://scenes/records_office.tscn`. Zdroj sestavení je [4307ccdd](https://github.com/Rhazux/3D-Horror-Game/commit/4307ccdda80723d570770b449c0605bcce170f30). Nejdřív si přečti AGENTS.md a graf. Před testem přesměruj APPDATA, LOCALAPPDATA a --data-dir do prázdné soukromé složky. Pro běžné hraní jsou parametry testu vypnuté. Soukromá sestavení, odpovědi a testovací data zůstávají mimo Git.
+
+Navazuj u fyzické rekonstrukce výhledu v kině, dosud dostupné jako nákres v dopise. V druhém průchodu ověř věrohodnost pohybu při zvednutí krytu a zda jsou výzvy ke změně nástroje srozumitelné hráči bez předchozí znalosti. Před vydáním vyžádej ověření práv a projdi [přípravu Steamworks](STEAM_READINESS.md).
+
+<!-- history -->
+
+## Historie · před Field 03
+
+### Odložené spisy · 0.19-dev Field 02
 
 Aktuální hra a kořen Obsidianu jsou v tomto repozitáři. Vývojová větev `development/astra-0.19`, zdroj `412eb407d9d286f6baf0b58e433e856326dec1a7`, strom `src` `aa6362fcd7cc553668700dd88a26a66cdec5e5e9`. Anglický titul je Shelved Files. Výchozí mapa zůstává původní nemocnice sv. Anny. V editoru Godot 4.7.2 otevři `src/project.godot` a použij F5. První scéna je `records_office.tscn`.
 

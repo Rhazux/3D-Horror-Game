@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odložené spisy · 0.19-dev Field 03</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d191b;color:#efe7cf;font:17px/1.5 Georgia,serif}main{max-width:1450px;margin:auto;padding:3vw 5vw}header,.row,nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}a{color:#f3cc94;text-underline-offset:5px}header,.num,button,nav,figcaption,.k{font:600 14px/1.45 system-ui}header{letter-spacing:.11em;border-bottom:1px solid #8786736e;padding-bottom:22px}h1{font-size:clamp(38px,5vw,79px);letter-spacing:-.05em;line-height:1.04;font-weight:400;margin:36px 0 15px}p{max-width:73ch;margin:12px 0 24px;color:#dfdcc9}nav{justify-content:flex-start;gap:6px;margin:20px 0 12px}button{border:1px solid #495853;background:#142426;color:#eee6d0;cursor:pointer;padding:11px 16px;border-radius:4px}button[aria-pressed=true]{color:#102221;background:#eac085;border-color:#eac085}button:focus-visible,button:hover{outline:2px solid #fff3cc;outline-offset:3px}button:disabled{opacity:.4;cursor:default}figure{margin:0}img,video{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;background:#071011}#window{overflow:auto;background:#061012;border:1px solid #6f6b55}.zoom img{width:auto;max-height:none;min-width:100%}figcaption{padding:16px 0 24px;color:#e3ddc9}b,.num{color:#eac085}.controls{margin-top:8px}.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;border-block:1px solid #8786736e;padding:22px 0}.numbers strong{display:block;font:39px Georgia;color:#efc287}.k{font-size:15px}section{margin-top:45px}h2{font-weight:400;font-size:34px;margin-bottom:12px}footer{margin-top:50px;padding:24px 0;border-top:1px solid #8786736e}small{color:#b4c6bf}.tag{color:#eac085;letter-spacing:.14em;font:600 13px system-ui}#thumbs{display:flex;gap:8px;align-items:center;overflow:auto;padding:5px}#thumbs button{padding:0;min-width:117px;overflow:hidden;border:2px solid transparent}#thumbs [aria-pressed=true]{border-color:#edc483}#thumbs img{width:120px;height:68px;object-fit:cover}#thumbs span{display:block;padding:5px 0;font-size:12px}#thumbs button:hover{outline-offset:0} @media(max-width:600px){main{padding:20px}button{padding:10px;font-size:13px}}
+</style></head>
+<body><main><header><span>ODLOŽENÉ SPISY &nbsp; / &nbsp; 0.19-dev Field 03</span><a href="../models.html#rooms">Prohlídka místností a modelů</a></header>
+<h1>Od nálezu k vlastnímu závěru</h1>
+<p>Podívej se na výjezd od výběru adresy po poznámku v deníku. V dílně si můžeš porovnat stav před nákupem zarážky a po něm. Žádné řešení tu nenajdeš.</p>
+<nav id="topics" aria-label="Místo"></nav>
+<figure><div id="window"><img id="frame" src="office.jpg" alt="Tabule ve služebně"></div>
+<div class="row controls"><div><button id="prev" aria-label="Předchozí snímek">←</button> <button id="next" aria-label="Další snímek">→</button> &nbsp; <span class="num" id="counter"></span></div><div><button id="change">Před / po</button> <button id="zoom" aria-pressed="false">Detail 1∶1</button></div></div>
+<figcaption id="caption" aria-live="polite"></figcaption></figure>
+<div id="thumbs"></div>
+<section><span class="tag">GREYWICK &nbsp; / &nbsp; PŘÍMÝ ZVUK HRY</span><h2>Po posledním představení</h2>
+<video controls playsinline preload="metadata" poster="cinema.jpg" src="preview.mp4"></video>
+<p>Technický průchod sestavený ze záběrů Windows exportu. Hra běží anglicky. V kabině se objeví doklad o zrušeném představení. Hráč ho obrátí, ověří další záznamy a zkoumá detail pod světlem. Náhled používá přímý mix hry. Čas zvuku a obrazu byl přepočítán pro celou stopu, střih čeká na poslech.</p>
+</section>
+<section><h2>Co prošlo v sestavení 4307ccdd</h2>
+<div class="numbers k"><span><strong>4 × 4</strong>adresy a obtížnosti</span><span><strong>48</strong>průchodů včetně archivu</span><span><strong>136 / 136</strong>doložených odpovědí</span><span><strong>16</strong>plateb s restartem</span><span><strong>10 000</strong>samostatně řešených datových případů</span></div>
+<p>Průchody řídil testovací ovladač. Jeden test se kvůli hlášení pomocného rendereru opakoval. Hraní člověkem a poslech zůstávají otevřené. <a href="checks.json">Výsledky po jednotlivých kódech</a> · <a href="README.md">Metodika</a></p></section>
+<footer class="row"><a href="../index.html">Výdejna a starší srovnání</a><a href="../opaque/README.md">Starší měření Field 02</a><a href="../../../wiki/vyvoj/overeni-field03.md">Vývojový protokol</a></footer>
+</main><script>
+const groups=[
+['Služebna',['office','Výjezd','Nástěnky a archiv ve služebně. Space otevírá přípravu.']],
+['Nemocnice',['hospital','Recepce','Původní příjem sv. Anny. Kostkovaná dlažba přechází do chodby A.'],['hospital-book','Poznámka','Vlastní poznámka k průpisu v deníku.']],
+['Kino',['cinema','Kabina','Pod svítilnou leží první záznam.'],['document','Lístek','Líc záznamu v knize. Zkontroluj i rub.'],['hand','Ohledání','Fotografie z prvního šetření ve světle svítilny.']],
+['Třídírna',['depot','Přepážka','Záznam o zásilce u přepážky v North Quay.'],['ledger','Evidence','Pracovní kopie dokladu v přenosném počítači.']],
+['Kaple',['brief','Zadání','První výjezd do kaple s novým spisem.'],['chapel','Zpěvník','Zápis mezi knihami v kapli.']],
+['Dílna a dopisy',['workshop','Před nákupem','Zkouška v Godotu. Zůstatek 40 mincí, zarážka stojí 30.'],['issued','Po nákupu','Stejný pohled po potvrzení. Zbývá 10 mincí.'],['letter','Dopis','Zkouška karty kina s posuvným nákresem. Ukázková data.'],['versions','Verze A a B','Pracovní list pro dvě rekonstrukce. Zkouška s připravenou úrovní.']]];
+const $=s=>document.getElementById(s),all=groups.flatMap(g=>g.slice(1));let pos=0;
+function add(parent,label,fn,state){let b=document.createElement('button');b.textContent=label;b.onclick=fn;b.setAttribute('aria-pressed',state);$(parent).append(b);return b}
+function view(i){pos=(i+all.length)%all.length;let item=all[pos],grp=groups.find(g=>g.includes(item));$('topics').replaceChildren();$('thumbs').replaceChildren();
+for(const g of groups)add('topics',g[0],()=>view(all.indexOf(g[1])),grp===g);
+for(const entry of grp.slice(1)){let b=add('thumbs','',()=>view(all.indexOf(entry)),entry===item),photo=new Image();photo.alt='';photo.src=entry[0]+'.jpg';b.append(photo);let s=document.createElement('span');s.textContent=entry[1];b.append(s)}
+$('window').classList.remove('zoom');$('zoom').setAttribute('aria-pressed','false');$('frame').alt=item[2];$('frame').src=item[0]+'.jpg';$('counter').textContent=(pos+1)+' / '+all.length;$('caption').textContent=grp[0]+'   ·   '+item[2];$('change').textContent=item[0]==='workshop'?'Po potvrzení':item[0]==='issued'?'Před potvrzením':'Porovnat nákup';$('window').scrollTo(0,0)}
+$('change').onclick=()=>view(all.findIndex(a=>a[0]===(all[pos][0]==='workshop'?'issued':'workshop')));
+$('prev').onclick=()=>view(pos-1);$('next').onclick=()=>view(pos+1);$('zoom').onclick=()=>$('zoom').setAttribute('aria-pressed',$('window').classList.toggle('zoom'));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO'||$('window').classList.contains('zoom'))return;if(e.key==='ArrowRight')view(pos+1);if(e.key==='ArrowLeft')view(pos-1)});view(0)
+</script></body></html>

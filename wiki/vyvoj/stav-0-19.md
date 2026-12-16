@@ -1,10 +1,29 @@
 ---
-title: Odložené spisy 0.19-dev Field 02
+title: Odložené spisy 0.19-dev Field 03
 date: 2026-12-16
 tags: [vyvoj, windows, v0-19]
 ---
 
-# Odložené spisy · 0.19-dev Field 02
+# Odložené spisy · 0.19-dev Field 03
+
+**Soukromá zkušební verze pro Windows x64** · 16. 12. 2026 · [Herní zdroj 4307ccdd](https://github.com/Rhazux/3D-Horror-Game/commit/4307ccdda80723d570770b449c0605bcce170f30) · [[vyvoj/overeni-field03|Průchody a omezení]] · [[hra/navod-pro-hrace|Návod]]
+
+> [!important] Zatím bez komerčního vydání
+> Hraj z rozbalené složky Windows-0.19-dev-Field-03. Pro úpravy otevři v Godotu 4.7.2 soubor `src/project.godot`. Veřejná verze Windows zůstává na 0.18-dev Ledger 05. Číslo úrovně v rohu označuje kariéru.
+
+**První výjezd.** Ve služebně zvol adresu a obtížnost. U prvního záznamu si přečti obě strany, ověř ho proti jinému dokladu a pokračuj za fyzickou stopou. U každé odpovědi v protokolu označ původní zdroje, odevzdej ho u východu a otevři archiv. Vlastní snímky a poznámky pomáhají s rekonstrukcí. Samy neprokazují vinu.
+
+**Postup.** Výsledek účtuje doložené odpovědi. Zavření celého spisu se počítá samostatně. Při opravě dřívějšího pokusu může hráč získat jen kladný rozdíl proti už přiznané nejlepší odměně. Mince za službu se odečtou až po potvrzení. V K najdeš výstroj a dílnu. B otevírá stěnu, ze které vede cesta ke kartám a dopisům.
+
+**Odezva hráčů.** Dosud žádný nezávislý účastník. Technické průchody nehodnotí zábavnost ani srozumitelnost. [[vyvoj/prvni-vecer-field03|Prázdný pozorovací protokol]]
+
+**Před Steamem.** Zbývají práva k obsahu, lidské hraní a poslech, reálné zkoušky na dalším hardwaru, dokončení všech pracovních nástrojů a kontrola účtu vlastníkem. [Stav distribuce](../../STEAM_READINESS.md) · [Manifest](../../CURRENT.json) · [Galerie](../../docs/atlas-0.19/field03/index.html)
+
+<!-- history -->
+
+## Historie · před Field 03
+
+### Odložené spisy · 0.19-dev Field 02
 
 [[povrchy-field-02|Povrchy, pohyb a zvuk při otočce · High H]] · [[vykon-field-02|Předchozí srovnání D]]
 

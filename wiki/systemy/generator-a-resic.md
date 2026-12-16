@@ -1,11 +1,21 @@
 ---
 title: Generátor a řešič případů
-date: 2026-12-06
+date: 2026-12-16
 tags: [system, generator, gdscript]
 aliases: [Generátor, Řešič, case_generator]
 ---
 
 # Generátor a řešič případů
+
+## 0.19-dev Field 03
+
+N7 generuje vlastní doménu semen. nc_gen_v7.gd používá podklady V6 a vyhodnocení V3. Losování volí šest pořadí a tři druhy ohledání. Osm oddělených sektorů musí mít platný zdroj. První trénink v kině ponechává známý N216. Starý kód nesmí přejít na nová pravidla.
+
+[[vyvoj/overeni-field03|Podrobný protokol]]
+
+<!-- history -->
+
+## Historie · před Field 03
 
 ## 0.19-dev Field 02 · 16. 12. 2026
 

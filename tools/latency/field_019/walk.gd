@@ -220,7 +220,7 @@ func walk_to(dest:Vector2i)->bool:
 func operate(n, aim:Vector3)->bool:
 	var points:Array[Vector2i]=[]
 	var cc:=cell(aim)
-	var physical:bool=n.get("kind") in ["sample","print"] or (n.get("kind")=="trait" and n.data.get("method","")=="sample")
+	var physical:bool=(n.get("data") is Dictionary and n.data.get("apparatus","")=="lift") or n.get("kind") in ["sample","print"] or (n.get("kind")=="trait" and n.data.get("method","")=="sample")
 	for dz in range(-8,9):
 		for dx in range(-8,9):
 			var c:=cc+Vector2i(dx,dz)
@@ -308,28 +308,32 @@ const FIXTURE_NOTE:="j e m q 123  marker\nCheck the time on the other record."
 func dispatch_aid(page)->bool:
 	var career=load("res://scripts/cases/career.gd")
 	initial_credits=career.credits(career.load_profile())
-	if initial_credits<career.AID_PRICES.consult:
-		print("AID NEEDS PREEXISTING TEST BALANCE ",initial_credits)
-		return false
-	for i in 4:
-		var action:Button
-		for b:Button in page.find_children("*","Button",true,false):
-			if b.is_visible_in_tree() and b.get_meta("choose_service",false):
-				action=b
-				break
-		if not action or action.disabled:return false
-		action.grab_focus()
-		await frames(2)
-		if not action.has_focus():return false
-		await key("ui_accept")
-		await frames(6)
-		print("AID OPTION ",i+1," ",action.text if is_instance_valid(action) else "changed")
-	return true
+	if initial_credits<career.AID_PRICES.reference:return false
+	for b:Button in page.find_children("*","Button",true,false):
+		if b.is_visible_in_tree() and b.get_meta("service_id","")=="reference":
+			b.grab_focus()
+			await frames(2)
+			if not b.has_focus():return false
+			await key("ui_accept")
+			await frames(6)
+			return page.selected_aid=="reference"
+	return false
+
+func dialog_press(popup:AcceptDialog,control:Button)->void:
+	control.grab_focus()
+	await frames(3)
+	for down in [true,false]:
+		if not is_instance_valid(popup) or not popup.visible:break
+		var ev:=InputEventAction.new()
+		ev.action="ui_accept"
+		ev.pressed=down
+		popup.push_input(ev,true)
+	await frames(12)
 
 func paid_question()->bool:
 	var desk=game.desk
 	var f=game.file
-	if f.inquiry.get("aid","")!="consult":return false
+	if f.inquiry.get("aid","")!="reference":return false
 	var career=load("res://scripts/cases/career.gd")
 	var before:Dictionary=career.load_profile()
 	var state:=str(career.aid_state(before,f.run_id).get("status",""))
@@ -339,18 +343,19 @@ func paid_question()->bool:
 	var popup:AcceptDialog
 	for child in desk.get_children():
 		if child is AcceptDialog and child.visible:popup=child
+	if popup and not resume_second:
+		for option in popup.find_children("*","Button",true,false):
+			if option.text.begins_with("Use for "):
+				await dialog_press(popup,option)
+				break
+		popup=null
+		for child in desk.get_children():
+			if child is AcceptDialog and child.visible:popup=child
 	if not popup or not f.inquiry.has("effect") or popup.dialog_text!=f.inquiry.effect.body:return false
-	popup.get_ok_button().grab_focus()
-	for down in [true,false]:
-		if not is_instance_valid(popup):break
-		var ev:=InputEventAction.new()
-		ev.action="ui_accept"
-		ev.pressed=down
-		popup.push_input(ev,true)
-	await frames(10)
+	await dialog_press(popup,popup.get_ok_button())
 	if is_instance_valid(popup) and popup.visible:return false
 	var after:Dictionary=career.load_profile()
-	var fee:int=career.AID_PRICES.consult
+	var fee:int=career.AID_PRICES.reference
 	if career.aid_state(after,f.run_id).get("status","")!="used":return false
 	if int(after.coins)!=int(before.coins)-(0 if resume_second else fee):return false
 	if not after.ledger.has("aid:"+f.run_id):return false
@@ -444,9 +449,11 @@ func leave_open(session)->bool:
 
 func search_floor():
 	var todo:Array=[]
-	for n in game.level.pickup_nodes.values():todo.append([n,n.position+Vector3.UP*.05,"key"])
+	for n in game.level.pickup_nodes.values():
+		if is_instance_valid(n):todo.append([n,n.position+Vector3.UP*.05,"key"])
 	for n in game.level.evidence_nodes.values():
-		if n.kind not in ["terminal","phone","intro"]:todo.append([n,n.position+Vector3.UP*(.50 if n.kind=="seat" else .035),n.evidence_id])
+		if is_instance_valid(n) and n.kind not in ["terminal","phone","intro"]:todo.append([n,n.position+Vector3.UP*(.50 if n.kind=="seat" else .035),n.evidence_id])
+	print("FLOOR ",todo.size()," objects, ",game.file.found.size()," on file")
 	var progress:=true
 	while progress and not todo.is_empty():
 		progress=false
@@ -458,9 +465,11 @@ func search_floor():
 				continue
 			if pair[2] in ["station_X","station_O"]:
 				if game.file.field_pending()!="":continue
-				await key("tool_torch")
+				var instrument:String={"light":"torch","frame":"camera","lift":"tweezers"}.get(n.data.get("apparatus","light"),"torch")
+				await key("tool_"+instrument)
 				await frames(32)
-				if not actor.flashlight_on:await key("flashlight")
+				if not actor.flashlight_on and instrument=="torch":await key("flashlight")
+				print("FINAL ACTION ",instrument," held ",game.file.held_tool," camera ",game.field_camera)
 			if not await operate(n,pair[1]):continue
 			if pair[2] in ["entry","control","route_book","issue","transfer","index_card"]:
 				for b in game.desk.find_children("*","Button",true,false):
@@ -482,7 +491,7 @@ func search_floor():
 			if pair[2]=="key" or game.file.has(pair[2]):
 				todo.erase(pair)
 				progress=true
-			if resume_first and game.file.display_evidence().size()>=3 and not game.file.inquiry.get("backs",{}).is_empty():return
+			if resume_first and (not with_aid or (game.file.has("entry") and game.file.has("control"))) and game.file.display_evidence().size()>=3 and not game.file.inquiry.get("backs",{}).is_empty():return
 	if not todo.is_empty():print("REMAIN ",todo.map(func(pair):return pair[2]))
 
 func problem(reason:String):
@@ -606,7 +615,7 @@ func run():
 		if not await button(game.desk,"Compare with the Field Guide reference"):problem("recognise "+e.id);return
 		if not f.recognised(e.id):problem("not recognised "+e.id);return
 		if not e.get("ambient",false) and not await button(game.desk,"Use in profile filter"):problem("filter "+e.id);return
-	if int(f.c.get("gen_version",0))==6 and f.field_pending()!="":problem("unresolved record "+f.field_pending());return
+	if int(f.c.get("gen_version",0)) in [6,7] and f.field_pending()!="":problem("unresolved record "+f.field_pending());return
 	print("FILTER ",code," ",f.filter_codes()," matching ",f.c.persons.filter(func(p):return f.matches_filter(p.id)).map(func(p):return p.name))
 	if not await button(game.desk._tabbar,"Field tools"):problem("field tools again");return
 	if not await button(game.desk._left,tr("report.lab")):problem("portable Laboratory again");return

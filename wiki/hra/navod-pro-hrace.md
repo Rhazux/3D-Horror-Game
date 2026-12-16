@@ -7,6 +7,24 @@ aliases: [Návod, Jak hrát, Your first shift]
 
 # První výjezd bez vyzrazení řešení
 
+## Jak hrát 0.19-dev Field 03
+
+1. **Space** ve služebně otevře vyslání. Vyber místo a obtížnost. Základní výbava stačí. Volitelná služba rezervuje část zůstatku. Potvrď použití v J až u konkrétních podkladů, nebo rezervaci zruš.
+2. **E** prohlédne zaměřený předmět. V **J → Evidence** přečti také rub. Nové případy N7 vedou přes šest záznamů do dvou možných koncových míst. Přečti pokyn v záznamu. K prohlídce pod světlem vyber 1 a F, pro fotografii 4, u volného krytu 5 a přistup blíž. Baterka, tyčinka, štětec, fotoaparát, pinzeta a páska mají stále své pozice 1 až 6.
+3. **J → Field tools** nabízí vyšetřovací pomůcky. V části **Laboratory** připrav vzorek a porovnej ho s příslušným typem karty. Shoda sama neříká, kdy stopa vznikla. Do poznámky napiš, co by tvoji úvahu mohlo vyvrátit. **Backspace** tě vrátí do knihy. **J** ji zavře.
+4. V **Final Report** vyber vlastní odpovědi a pro každou označ původní doklady. Podklady můžeš měnit do odevzdání u východu. Zkontroluj, které odpovědi obstály, a otevři si rozbor, až ho budeš chtít číst. V archivu zůstane odevzdaný pokus.
+5. Ve služebně otevři **K → Workshop**. Po dosažení úrovně 2 přepínej boční světlo přes R a nastav úhel pomocí [ a ]. Se zakoupenou zarážkou uloží T úhel a Y ho vyvolá. Na třetí úrovni pomáhá zarovnání vlastního snímku. **B → Cards & letters** otevře dovětky z uzavřených případů. Čtyři adresy dají dohromady příběh Night Collection.
+
+### First evening
+
+Choose a location with Space. Inspect a record with E, check both sides in J and decide which other source could confirm it. Attach the original records to each claim in Final Report and submit at the exit. K opens the workshop in the office. B opens the wall. The basic kit is enough.
+
+[[vyvoj/stav-0-19|Stav verze]] · [[vyvoj/overeni-field03|Rozsah kontrol]]
+
+<!-- history -->
+
+## Historie · před Field 03
+
 **Odložené spisy · Shelved Files · 0.19-dev Field 02**
 
 [[#Your first shift|English guide]] · [[#Ovládání a výbava|Ovládání]] · [[../vyvoj/denik-vyvoje|Vývojový deník]]

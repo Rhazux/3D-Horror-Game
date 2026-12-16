@@ -1,5 +1,13 @@
 # Projekt Odložené spisy v Graphify
 
+## 0.19-dev Field 03
+
+Použij lokální graf v kořeni. Ověř zejména `src/scripts/cases/nc_gen_v7.gd`, `career.gd`, `field_service.gd`, `field_sheets.gd`, `case_letters.gd` a [[vyvoj/overeni-field03|protokol]]. Pro dotaz spusť `graphify explain "src/scripts/cases/case_letters.gd" --graph graphify-out/graph.json`. Graf pracuje s připravenými soubory v indexu. V náhledu ověř řádky funkcí proti zdroji. Podrobnosti o soukromém profilu a správná obvinění do grafu nepatří.
+
+<!-- history -->
+
+## Historie · před Field 03
+
 ## 16. 12. 2026 · 0.19-dev Field 02
 
 Graf `graphify-out/graph.json` vzniká ze souborů v indexu Gitu. Pro nové funkce začni dotazem `graphify explain "src/scripts/cases/field_shop.gd" --graph graphify-out/graph.json`. Stejně najdeš `nc_gen_v6.gd`, `career.gd`, `case_journal.gd`, `src/scripts/events/dread_atmosphere.gd` a `tools/latency/field_019/verify.py`. Výklad vždy zkontroluj v odkazovaném souboru.

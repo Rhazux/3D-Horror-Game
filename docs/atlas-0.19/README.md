@@ -1,4 +1,14 @@
-# Odložené spisy · 0.19-dev Field 02
+# Odložené spisy · 0.19-dev Field 03
+
+[Nová galerie](field03/README.md) · [Otevřít offline](field03/index.html) · [Ukázka se zvukem](field03/preview.mp4) · [Případy a meze](../../wiki/vyvoj/overeni-field03.md)
+
+Současné záběry pocházejí ze zdroje 4307ccdd. Starší porovnání níže dokumentuje Field 01 a 02. Měření těchto verzí se nevztahují na Field 03.
+
+<!-- history -->
+
+## Historie · před Field 03
+
+### Odložené spisy · 0.19-dev Field 02
 **Windows x64 · 16. 12. 2026 · [High H · 412eb407](https://github.com/Rhazux/3D-Horror-Game/commit/412eb407d9d286f6baf0b58e433e856326dec1a7) · R5 [1f3ac852](https://github.com/Rhazux/3D-Horror-Game/commit/1f3ac852ca08e68bb2b5268164758144a5fe91ea)**
 
 [Otevřít místní atlas](index.html) · [Otočka a zvuk · H](opaque/README.md) · [Dřívější test D](high-r6/README.md) · [Kniha a vybavení](journal/index.html) · [Modely a místnosti](models.html) · [Návod](../../wiki/hra/navod-pro-hrace.md) · [Stav vydání](../../wiki/vyvoj/stav-0-19.md)

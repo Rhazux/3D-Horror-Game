@@ -4,13 +4,16 @@
 
 [Obchod a poznámky pro kontrolu](store.md) · [Původ a Content Survey](rights.md) · [Test obnovy](../atlas-0.19/history-career.md) · [Staré spisy](../atlas-0.19/legacy.md) · [Šablona aplikace](app_build.vdf) · [Šablona depotu](depot_build.vdf) · [Seznam povolených cest](files.txt)
 
-## Kontrolní seznam 0.19-dev Field 02
+## Kontrolní seznam 0.19-dev Field 03
+
+- [x] [Obnovené srovnání s R5 a Field 02, fyzické průchody a jejich meze](../../wiki/vyvoj/overeni-field03.md). Soubory a místní testovací profil jsou oddělené.
+- [x] Připraveny místní podklady k obchodu včetně zdrojové grafiky a videa. Přehled v [poznámkách k médiím](store.md).
 
 - [x] Odlišen veřejný R5 a soukromý kandidát. [Rozcestník vydání](../../STEAM_READINESS.md) uvádí důkazy i omezení.
 - [x] Zkontrolovány soubory testovacího sestavení, vazby na předchozí registr a přímé importy 13 historických zdrojů. Podrobnosti jsou v [registru](inventory.json).
 - [x] Porovnána kompatibilita V1–V5 a [historie N6 s restartem](../atlas-0.19/history.md). [Doplněna kontrola nejpodobnějších případů](../atlas-0.19/history-pairs.md).
 - [ ] Ověřit konkrétní zvolený export včetně aktuálního průvodce, názvu, ikony, výsledného hashe po rozbalení, licencí a vypnutí vývojových parametrů. Zvlášť prověřit, že nejde vyvolat simulované přeskočení zápisu odměny.
-- [ ] Doložit fyzické průchody hrou a samostatný test anglicky mluvícího člověka. U sledovaných dvojic zaznamenat, zda druhý případ vyžadoval stejný postup. Minima odvodit z více skutečně ověřených sestav.
+- [ ] Doplnit automatické průchody o samostatný test anglicky mluvícího člověka. U sledovaných dvojic zaznamenat, zda druhý případ vyžadoval stejný postup. Minima odvodit z více skutečně ověřených sestav.
 - [ ] Uzavřít [původ podkladů](rights.md), zkontrolovat finální obchodní grafiku a zvuk, připravit soukromou ukázku řešení a doplnit kontakty do [poznámek pro kontrolora](store.md).
 - [ ] Po odděleném souhlasu projít účet vlastníka a soukromý test v klientu. Předložený plán neznamená souhlas s platbou, změnou účtu, nahráním dat, žádostí o kontrolu ani vydáním.
 
@@ -18,7 +21,7 @@
 
 Vývojové [R5 lze stáhnout z GitHubu](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31). Zdrojový projekt je veřejný, staré artefakty mohou být dál dostupné. Vlastník před prodejem rozhodne, jak bude vysvětlovat rozdíl mezi dostupnou vývojovou verzí a placeným produktem. Nový kandidát patří do soukromé distribuce. Marketing, doklady, řešení, logy a testovací profily patří mimo ni.
 
-V soukromém pracovním prostoru ponechat vedle sebe složky `scripts` pro dvojici VDF, `content` pro přesnou kopii čistého sestavení a `output` pro výstup SteamPipe. Vzory počítají s těmito relativními cestami. Katalog povoluje samostatně každý soubor. Do `content` patří EXE, PCK, průvodce, dvě oznámení a 21 licenčních souborů včetně patchů. Při změně výstupu ručně posoudit novou položku i důvod přibalení, pak upravit seznam a depot shodně.
+V soukromém pracovním prostoru ponechat vedle sebe složky `scripts` pro dvojici VDF, `content` pro přesnou kopii čistého sestavení a `output` pro výstup SteamPipe. Vzory počítají s těmito relativními cestami. Katalog povoluje samostatně každý soubor. Do `content` patří EXE, PCK, průvodce, dvě oznámení a 22 licenčních souborů včetně patchů. Při změně výstupu ručně posoudit novou položku i důvod přibalení, pak upravit seznam a depot shodně.
 
 Z kořene repozitáře s Pythonem 3.10+ a proměnnými ukazujícími na soukromé cesty lze spustit
 
@@ -30,7 +33,7 @@ python -B docs/steam-019/check.py "$candidate" --self-test --manifest "$qa/pack.
 Druhý příkaz vytvoří nový neveřejný JSON s SHA-256 každé položky v PCK a celé složky. Pro srovnání rozbaleného ZIPu či kopie depotu přidat `--reference "$qa/pack.json"`. Při změně zdroje, EXE, PCK nebo oznámení zopakovat od začátku. Do Gitu neukládat interní seznam položek.
 
 - [x] Pro R5 souhlasilo 26/26 SHA-256 se [starším soupisem](../atlas-0.18/data/windows-r5.json), hlavička EXE odpovídala x64 a prošly interní kontrolní součty všech 1 362 položek PCK. Test odmítl šest změn VDF včetně zrušení Preview, změny ID, zásahu do cesty, zástupných masek a nebezpečného přepnutí větve.
-- [x] Pro [místní kandidát Field 02](inventory.json) prošla kontrola složky 26 souborů, x64, interních otisků a 1 361 položek PCK. Tento výsledek se nevztahuje na později přebalené či změněné sestavení.
+- [x] Pro [místní kandidát Field 03](inventory.json) prošla kontrola složky 27 souborů, x64, interních otisků a 1 367 položek PCK. Tento výsledek se nevztahuje na později přebalené či změněné sestavení.
 - [ ] Pro konečný export ověřit stejné údaje, verzi a ikonu souboru, vydavatelská práva i skutečné chování. Kontrola cest a hashů nezjistí skryté argumenty v kódu ani původ odvozených textur.
 - [ ] Na čistém Windows x64 jako běžný uživatel spustit z kořene instalace `Odlozene-spisy.exe` bez argumentů s vedlejším PCK, bez editoru a předinstalovaných vývojových nástrojů. Ověřit závislosti, ovladače, zvuk, přístup do profilu, uložení po restartu a konec vláken. Nepřibalovat klienta, SDK, steam_appid.txt, testovací přepínače, override.cfg, logy, profily ani klíče.
 - [ ] Ověřit mapování v [SteamPipe](https://partner.steamgames.com/doc/sdk/uploading) až po získání vlastních ID, SDK, samostatného oprávnění a autorizovaného přístupu. Sdílené vzory mají záměrně neplatná ID, `Preview 1`, žádné `SetLive`. Kontrolní skript odmítne jakoukoli změnu těchto hodnot a nevolá SDK. V soukromé kopii by vlastník nahradil pouze ID, ponechal náhled a porovnal výstupní manifest soubor po souboru. Do souborů nedávat hesla. Náhled SDK teprve prověří interpretaci VDF, oprávnění a skutečné mapování. Místní test ho nenahrazuje.

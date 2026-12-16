@@ -20,7 +20,7 @@ def match_issue(papers,names):
     dispatch=one(r'Block [A-Z]-\d+\s+/\s+Handover (D\d+)')[1]
     box=one(r'Handover %s\s+/\s+Container (K\d+)'%dispatch)[1]
     token=one(r'Container %s\s+/\s+Seal (B\d+)'%box)[1]
-    marks=one(r'\b%s\. Under side light the end shows a (single|double) (?:notch|stud|stripe)'%token)
+    marks=one(r'\b%s\. (?:Under side light the end|The exposed end) shows a (single|double) (?:notch|stud|stripe)'%token)
     idx=int(marks[1]=='double')
     original=one(r'Original\s+/\s+Single (?:notch|stud|stripe): (.*?)\. Double (?:notch|stud|stripe): (.*?)\.$')
     correction=one(r'Swap the two entries (.*?)\. The end mark',1)[1]

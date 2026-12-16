@@ -51,6 +51,12 @@
     }
     "FileMapping"
     {
+        "LocalPath" "Licence\field-opaque-weather.patch"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
         "LocalPath" "Licence\Godot-components.txt"
         "DepotPath" "Licence"
         "Recursive" "0"

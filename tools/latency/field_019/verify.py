@@ -1,4 +1,4 @@
-"""Offline release checks for Shelved Files 0.19-dev Field 02 (Python 3.11+).
+"""Offline release checks for Shelved Files 0.19-dev Field 03 (Python 3.11+).
 
 Run from any directory. --self-test mutates copies in memory. --package verifies
 the private ZIP itself. URL checks cover the advertised destination, not HTTP.
@@ -18,7 +18,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[3]
 ATLAS = ROOT / "docs/atlas-0.19"
-VERSION, BUILD = "0.19-dev", "Field 02"
+VERSION, BUILD = "0.19-dev", "Field 03"
 PUBLIC = "0.18-dev Ledger 05"
 CODELOAD = "https://codeload.github.com/Rhazux/3D-Horror-Game/zip/"
 PAGES = ("README.md", "wiki/README.md", "wiki/hra/navod-pro-hrace.md",
@@ -75,13 +75,13 @@ def check_manifest(manifest, archived):
         for name, digest in files.items():
             check_name(name)
             require(re.fullmatch("[a-f0-9]{64}", digest), "file SHA-256 " + name)
-        require(files[EXE] == public["template"], "unexpected Windows template")
+        require(files[EXE] == record["template"] == (public["template"] if record is public else manifest["high_h_trial"]["template"]), "unexpected Windows template")
     require(candidate["files"][PCK] != public["files"][PCK], "unchanged public PCK")
 
 
 def check_trial(manifest):
     """Keep the original candidate binding intact. Only the extra H pair is supported."""
-    base = manifest["private_candidate"]
+    base = manifest["field02_archive"]
     trial = manifest["high_h_trial"]
     for field in ("build", "game_version", "build_id", "edition", "save_schema", "account_version"):
         require(base[field] == trial[field], "trial " + field)
@@ -141,7 +141,7 @@ def check_docs(texts, public):
     for key in ("version", "build_id"):
         require("application/config/" + key in texts[OFFICE], "in-game build display: " + key)
     for key in ("file_version", "product_version"):
-        require(f'application/{key}="0.19.0.2"' in texts[PRESETS], "Windows preset " + key)
+        require(f'application/{key}="0.19.0.3"' in texts[PRESETS], "Windows preset " + key)
 
 
 def check_zip(path, record):
@@ -191,7 +191,7 @@ def self_test(manifest, archived, texts):
     bad["high_h_trial"]["files"][PCK] = bad["private_candidate"]["files"][PCK]
     reject("trial pack", check_trial, bad)
     bad["high_h_trial"]["files"][PCK] = manifest["high_h_trial"]["files"][PCK]
-    bad["high_h_trial"]["files"][EXE] = bad["private_candidate"]["files"][EXE]
+    bad["high_h_trial"]["files"][EXE] = bad["field02_archive"]["files"][EXE]
     reject("trial executable", check_trial, bad)
     bad = texts.copy()
     bad[PAGES[-1]] = bad[PAGES[-1]].replace(BUILD, "Field 01")
@@ -303,13 +303,10 @@ def main():
     check_docs(texts, manifest["windows"])
     candidate = manifest["private_candidate"]
     check_trial(manifest)
-    trial = manifest["high_h_trial"]
-    check_sources(trial)
+    check_sources(candidate)
     check_atlas()
     if args.package:
-        with args.package.open("rb") as stream:
-            target = trial if sha(stream) == trial["sha256"] else candidate
-        check_zip(args.package, target)
+        check_zip(args.package, candidate)
     else:
         print("SKIP private ZIP (supply --package to verify bytes)")
     if args.self_test:

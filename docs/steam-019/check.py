@@ -35,7 +35,7 @@ def check_templates(app, depot, names):
     require(tokens(app) == tokens(r'''"AppBuild"
 {
     "AppID" "OWNER_APP_ID"
-    "Desc" "Shelved Files | Field 01 | local mapping"
+    "Desc" "Shelved Files | Field 03 | local mapping"
     "Preview" "1"
     "ContentRoot" "..\content"
     "BuildOutput" "..\output"

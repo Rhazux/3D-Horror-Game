@@ -6,6 +6,7 @@ THIRD_PARTY.txt
 Licence/Anton-OFL.txt
 Licence/CrimsonText-OFL.txt
 Licence/field-frame-stability.patch
+Licence/field-opaque-weather.patch
 Licence/Godot-components.txt
 Licence/Godot-COPYRIGHT.txt
 Licence/Godot-MIT.txt

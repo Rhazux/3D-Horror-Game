@@ -1,4 +1,22 @@
-# Shelved Files · Odložené spisy · 0.19-dev Field 02
+# Shelved Files · Odložené spisy · 0.19-dev Field 03
+
+**Commercial release on hold.** The private Windows x64 package uses [4307ccdd](https://github.com/Rhazux/3D-Horror-Game/commit/4307ccdda80723d570770b449c0605bcce170f30). ZIP SHA-256 `79c269c1b9909d509c42065a9018e4f9dda4f6eaaad16cb19da2578a8b77ffb8`. [Public R5 and private Field 03 manifest](CURRENT.json) · [Player guide](wiki/hra/navod-pro-hrace.md) · [Evidence](wiki/vyvoj/overeni-field03.md) · [Distribution checklist](docs/steam-019/README.md)
+
+| Gate | Decision on 16 December 2026 | Evidence required for the next decision |
+|---|---|---|
+| Local package | Passed for this development ZIP | 27 files, 1,367 PCK entries, clean start and two consecutive cases on one isolated profile. Retest any replacement. |
+| Game and recovery | Incomplete | Engineering must finish the scene and interaction audit, verify recovery at each write boundary and investigate intermittent rendering errors. The 48 automated routes only cover the listed cases. |
+| First play and accessibility | Unverified | No participants. Run [independent sessions](wiki/vyvoj/prvni-vecer-field03.md), including comprehension and audio checks. |
+| Devices | Unverified beyond this machine | QA needs a clean installation, additional hardware, displays and audio devices. Performance work was deferred by the owner. |
+| Store and rights | Incomplete | Review [draft media and notes](docs/steam-019/store.md), confirm [rights and survey](docs/steam-019/rights.md), especially portraits, translations and audio. |
+| Steam client and submission | Unverified | No account operation. Owner must confirm partner, IDs, secure branches, packages, client delivery and separate review decisions. |
+| Owner approval | Unverified | No release approval, price, publication date or Steam BuildID. Public [R5](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) and the project source remain available. |
+
+<!-- history -->
+
+## History before Field 03
+
+### Shelved Files · Odložené spisy · 0.19-dev Field 02
 
 **Private development candidate. Hold commercial release.** Review snapshot 16 December 2026. A local package check, an approved Steam build and a public release are three separate milestones. Only the local check is recorded here. No Steamworks account access, payment, submission, page publication or release was performed.
 

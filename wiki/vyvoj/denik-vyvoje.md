@@ -1,11 +1,23 @@
 ---
 title: Deník vývoje
-date: 2026-12-06
+date: 2026-12-16
 tags: [vyvoj, changelog]
 aliases: [Changelog, Historie verzí]
 ---
 
 # Deník vývoje
+
+## 0.19-dev Field 03 · 16. 12. 2026
+
+[[vyvoj/stav-0-19|Kde hrát]] · [[hra/navod-pro-hrace|První výjezd]] · [[vyvoj/overeni-field03|Rozsah ověření a vady]] · [[vyvoj/prvni-vecer-field03|Pozorování hráčů]] · [[technika/graphify|Graf]]
+
+Zdroj 574dd133 přinesl dílnu, karty, vlastní pracovní listy a N7. Při kontrole obrazu byl prázdný vnitřek obálky. Oprava kotvení a test viditelné velikosti dopisu prošly. U posuvných dveří je překryv přes styk rámů. Paprsek nyní narazí i přesně na středu.
+
+První balík neobstál u přípravy pro průpis. Zdroj 4307ccdd čte nepodepsanou kancelářskou kopii a odlišuje délku noční směny od chyby hodin. Tentýž scénář nyní prošel. Původní neúspěchy zůstaly v soukromých protokolech. Přibylo 48 průchodů, z toho 16 s platbou i restartem. Při jednom samostatném opakování se chybu pomocného rendereru nepodařilo vyvolat.
+
+<!-- history -->
+
+## Historie · před Field 03
 
 ## 16. 12. 2026 · Field 02 High H · otočka v nemocnici
 

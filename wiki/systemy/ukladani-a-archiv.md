@@ -1,11 +1,21 @@
 ---
 title: Ukládání, archiv a kódy spisů
-date: 2026-12-06
+date: 2026-12-16
 tags: [system, ukladani]
 aliases: [Save, Archiv]
 ---
 
 # Ukládání, archiv a kódy spisů
+
+## 0.19-dev Field 03
+
+Formát spisu 1 a profil 2 zůstávají. Účetní sazba 2 se připíná při převzetí. Výplata se ověřuje proti otázkám spisu. Úplná uzavření jsou v closures. Doklad služby se obnoví pod původním run_id. Před návratem ke starší aplikaci obnov také odpovídající kopii celého profilu. Ve staré hře neukládej nový případ N7.
+
+[[vyvoj/overeni-field03|Podrobný protokol]]
+
+<!-- history -->
+
+## Historie · před Field 03
 
 ## 0.19-dev Field 02 · 16. 12. 2026
 

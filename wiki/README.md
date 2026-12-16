@@ -1,11 +1,21 @@
 ---
 title: Odložené spisy – wiki projektu
-date: 2026-12-07
+date: 2026-12-16
 tags: [moc, index]
 aliases: [Wiki, Rozcestník wiki]
 ---
 
 # Odložené spisy – wiki projektu
+
+## 0.19-dev Field 03 · 16. 12. 2026
+
+[[vyvoj/stav-0-19|Kde hrát]] · [[hra/navod-pro-hrace|První výjezd]] · [[vyvoj/overeni-field03|Rozsah ověření a vady]] · [[vyvoj/prvni-vecer-field03|Pozorování hráčů]] · [[technika/graphify|Graf]]
+
+Nové spisy N7, výplata podle doložených tvrzení, dílna a dopisy čtyř adres. U Windows rozliš soukromý Field 03 od veřejného Ledger 05.
+
+<!-- history -->
+
+## Historie · před Field 03
 
 ## 0.19-dev Field 02 · 16. 12. 2026
 

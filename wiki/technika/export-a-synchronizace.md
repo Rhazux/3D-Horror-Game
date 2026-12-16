@@ -1,11 +1,21 @@
 ---
 title: Export a synchronizace s PC
-date: 2026-12-06
+date: 2026-12-16
 tags: [technika, export, windows]
 aliases: [Build, Export]
 ---
 
 # Export a synchronizace s PC
+
+## 0.19-dev Field 03
+
+Zdroj 4307ccdd, Godot 4.7.2 Forward+, Windows High H. Použij vlastní šablonu podle tools/engine/README.md a export dat z nastavení Windows Desktop. Kopíruj všech 27 souborů podle docs/steam-019/files.txt. Sestavení se porovnává přes CURRENT.json a tools/latency/field_019/verify.py --self-test --package. Starý veřejný Ledger 05 ponech odděleně.
+
+[[vyvoj/overeni-field03|Podrobný protokol]]
+
+<!-- history -->
+
+## Historie · před Field 03
 
 ## 0.19-dev Field 02 · 16. 12. 2026
 

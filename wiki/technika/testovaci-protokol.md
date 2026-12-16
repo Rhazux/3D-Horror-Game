@@ -1,11 +1,21 @@
 ---
 title: Testovací protokol v0.10
-date: 2026-12-06
+date: 2026-12-16
 tags: [test, protokol, v0-10]
 aliases: [Testovací protokol, Výsledky testů v0.10]
 ---
 
 # Testovací protokol v0.10-beta
+
+## 0.19-dev Field 03
+
+Nejdřív odděl APPDATA, LOCALAPPDATA, TEMP, TMP a --data-dir. Hru neotvírej na osobním profilu. Spusť scény nc_career_test, field_03_test, field_07_test a field_samples s --n7. Ověření exportu používá externí ovladač walk.gd pouze v kopii hry. Rozsah, chyby a omezení zaznamenává nový protokol.
+
+[[vyvoj/overeni-field03|Podrobný protokol]]
+
+<!-- history -->
+
+## Historie · před Field 03
 
 Prostředí: Linux, Godot 4.7.2, bez okna (`--headless --fixed-fps 60`), fyzika GodotPhysics3D. **Žádný test neběžel na Windows ani na skutečné grafické kartě** – viz konec.
 

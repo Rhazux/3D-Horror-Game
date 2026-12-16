@@ -7,6 +7,12 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 16. 12. 2026 · Field 02 High H · otočka v nemocnici
+
+V šesti bězích nemocnice se medián 1% low při otočce změnil z 102,46 na 106,37 FPS a průměr z 132,25 na 131,11 FPS. Ve dvou ze tří dvojic se 1% low zlepšilo. Nejdelší snímek třetího běhu H při otevření deníku v kartotéce trval 14,247 ms. Na celé trase proto neplatí slib stabilních 120 FPS.
+
+V H se středy atlasu měkkých stínů počítají mimo smyčky. Tyč a plechovka při pádu neukládají letící polohu do statického osvětlení. Při posunu ve zvukových smyčkách se neprovádí plná syntéza bloků, které předcházejí cílovému vzorku. [Výsledky všech 24 průchodů](../../docs/atlas-0.19/opaque/README.md) · [[povrchy-field-02|Rozbor a pokračování]]
+
 ## 16. 12. 2026 · Field 02 · otočka v chodbě A a kaple
 
 Při 24 průchodech se stejnými herními daty dosáhl pokus D v otočce 133,94 FPS a 106,10 FPS v 1% low. Původní R5 měl v 1% low 106,06 FPS. Kaple dosáhla 125,85 FPS v 1% low při vyšším taktu GPU. Změnu ponecháváme samostatně, protože cíl 120 FPS v kritických úsecích zatím nesplňuje. Dřívější úpravu okluze vyřadilo porovnání hodnot na GPU.

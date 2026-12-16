@@ -6,7 +6,7 @@ tags: [vyvoj, windows, v0-19]
 
 # Odložené spisy · 0.19-dev Field 02
 
-[[vykon-field-02|Otočka v chodbě A, blesk v kapli a opakované měření na všech mapách]]
+[[povrchy-field-02|Povrchy, pohyb a zvuk při otočce · High H]] · [[vykon-field-02|Předchozí srovnání D]]
 
 **Stav k 16. 12. 2026 · neveřejný kandidát pro Windows x64. Komerční vydání pozastaveno.**
 
@@ -24,7 +24,8 @@ tags: [vyvoj, windows, v0-19]
 
 | Položka | Hodnota |
 |---|---|
-| Zdroj | `1f3ac852ca08e68bb2b5268164758144a5fe91ea` na `development/astra-0.19` |
+| Zdroj testu H | `412eb407d9d286f6baf0b58e433e856326dec1a7` · samostatný soukromý ZIP |
+| Zdroj Field 02 R5 | `1f3ac852ca08e68bb2b5268164758144a5fe91ea` na `development/astra-0.19` |
 | Strom src | `b16eb3233cfcc1a2a0ab85694d2bc9d691828ce0` |
 | Pravidla, formát spisu a kariéra | N6, schéma 1, účet 2 |
 | Editor a vykreslování | 4.7.2.stable.official.ed1daf0bf, Vulkan Forward+, vlastní šablona High R5 |

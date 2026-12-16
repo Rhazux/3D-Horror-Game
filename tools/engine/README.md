@@ -103,3 +103,9 @@ To preserve imported content, export a fresh Windows pack from this source, then
 After High R5, the separate [trial patch](field-jump-flood-trial.patch) changes one SDFGI preprocessing shader. It specializes the initial half-width jump, compares squared distances and keeps seed masks in the workgroup at smaller steps. The new shared allocation is 20,000 bytes including the prior 16,000. Check the target device before building. Keep the standard R5 template and installed game separate. The 4.7.2 editor remains unchanged.
 
 [Reproduction](../latency/field_019_r6/README.md) · [Field 02 measurements](../../docs/atlas-0.19/high-r6/README.md)
+
+## Field 02 High H
+
+Apply [field-opaque-weather.patch](field-opaque-weather.patch) on top of High R5 alone. The Windows build uses the same Godot 4.7.2 release options. H factors the two inset paraboloid centres out of both soft shadow loops and keeps the original sampling pattern, ordering, normal bias and tap count. Vorbis seeks track blocks through libvorbis without inverse MDCT when their PCM cannot reach the requested sample. A long block of headroom primes the overlap. Header pages and final padding stay on the standard path.
+
+The paired PCK changes only the falling prop GI classification. Use `high_h_trial` in [CURRENT.json](../../CURRENT.json) to check both binaries. Never mix them with the older trials. [Procedure](../latency/field_019_opaque/README.md) · [Runtime data](../../docs/atlas-0.19/opaque/README.md)

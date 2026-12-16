@@ -50,7 +50,7 @@ def stats(rows):
     )
 
 
-def calculate(data=DATA):
+def calculate(data=DATA, *, templates=TEMPLATE, pack_hashes=None):
     previous = json.loads((ATLAS / "perf/runs.json").read_text(encoding="utf-8"))
     reference = {row["area"]: row for row in previous if row["version"] == "Field02"}
     samples = json.loads((data / "runs.json").read_text(encoding="utf-8"))
@@ -62,7 +62,8 @@ def calculate(data=DATA):
         ref = reference[area]
         check(key == f"{variant}-{number}-{area}" and key not in seen, key)
         seen.add(key)
-        check(trial["exe"] == TEMPLATE[variant] and trial["pck"] == ref["pack_sha256"], key)
+        check(trial["exe"] == templates[variant] and trial["pck"] == (
+            ref["pack_sha256"] if pack_hashes is None else pack_hashes[variant]), key)
         for field in ("settings", "inputs", "evidence", "ticks", "driver_sha256", "route_sha256"):
             check(trial[field] == ref[field], (key, field))
         check(abs(trial["metres"] - ref["metres"]) < 0.4, key)
@@ -87,7 +88,7 @@ def calculate(data=DATA):
             metrics.setdefault(label, {}).setdefault(variant, {})[str(number)] = {
                 **stats(section), "n": len(section), "slow_tick": int(slow["tick"]),
             }
-    check(seen == {f"{v}-{j}-{a}" for a in AREAS for v in VARIANTS for j in (1, 2, 3)}, "incomplete matrix")
+    check(seen == {f"{v}-{j}-{a}" for a in AREAS for v in templates for j in (1, 2, 3)}, "incomplete matrix")
     summary = {}
     for section, variants in metrics.items():
         summary[section] = {}

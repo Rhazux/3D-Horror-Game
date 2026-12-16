@@ -1,0 +1,122 @@
+[
+  {
+    "stem": "hospital-2496",
+    "label": "Chodba A · světlo nad dlaždicemi",
+    "map": "hospital",
+    "tick": 2496,
+    "ssim": 0.998923,
+    "baseline": "30a0798ea87e7f2a56f2ccdabbfc55856b50e95b95500200c041cae3c89c0dd2",
+    "candidate": "d5ae7056daa87e5c2d075ae7448626a2045e3d8b62463986fe37250d8eabd4b8",
+    "camera": "SHOT 2496 [X: (0.997411, 0.0, -0.071909), Y: (0.0, 1.0, 0.0), Z: (0.071909, 0.0, 0.997411), O: (6.620628, 1.618593, 3.173676)] Corridor A"
+  },
+  {
+    "stem": "hospital-2522",
+    "label": "Chodba A · pád ve vyšetřovně",
+    "map": "hospital",
+    "tick": 2522,
+    "ssim": 0.998641,
+    "baseline": "aa5191dd9818a583da96ec749e33bb99b9a52a916141a7ae2f4498a66905f71d",
+    "candidate": "c9da808fd9bcf56faf3de3beeb4ce61459334a529f7e191a55ac938a31bb5d5f",
+    "camera": "SHOT 2522 [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (6.583831, 1.588001, 2.346212)] Corridor A"
+  },
+  {
+    "stem": "hospital-2537",
+    "label": "Chodba A · pohled k recepci",
+    "map": "hospital",
+    "tick": 2537,
+    "ssim": 0.998103,
+    "baseline": "42b014867cf7d81cde4f3787892a1cd922f718ee7708948dccdcead433254232",
+    "candidate": "31a2d340888ebb7c2fc2638eb0e0c4affa380217300b0df3fb79d028bfe23343",
+    "camera": "SHOT 2537 [X: (-0.970894, 0.0, 0.239509), Y: (0.0, 1.0, 0.0), Z: (-0.239509, 0.0, -0.970894), O: (6.710546, 1.641727, 1.429002)] Corridor A"
+  },
+  {
+    "stem": "hospital-2577",
+    "label": "Chodba A · návrat k pultu",
+    "map": "hospital",
+    "tick": 2577,
+    "ssim": 0.998436,
+    "baseline": "6c1034eb96ebf99322a3e218f4b920844414c93f1e395f874df517da11e20a8c",
+    "candidate": "1ac69b08011fc7459a468b3c257606c5f95c29f4110aa6bf3d0bf982078bd418",
+    "camera": "SHOT 2577 [X: (0.876515, 0.0, -0.481375), Y: (0.0, 1.0, 0.0), Z: (0.481375, 0.0, 0.876515), O: (7.081182, 1.601766, 0.756003)] Corridor A"
+  },
+  {
+    "stem": "hospital-2600",
+    "label": "Chodba A · konec otočky",
+    "map": "hospital",
+    "tick": 2600,
+    "ssim": 0.997956,
+    "baseline": "3644153f6a18e32a12138ca879780a61bebbc1717639339092bf39b4caca7db1",
+    "candidate": "e28ab437bd06ad5d2ba623d2e2eda4c8dd557b1ac408f9a40132bc45327e51a4",
+    "camera": "SHOT 2600 [X: (1.0, 0.0, 0.000002), Y: (0.0, 1.0, 0.0), Z: (-0.000002, 0.0, 1.0), O: (7.062073, 1.592696, -0.672901)] Corridor A"
+  },
+  {
+    "stem": "hospital-2805",
+    "label": "Sesterna · vstup",
+    "map": "hospital",
+    "tick": 2805,
+    "ssim": 0.99867,
+    "baseline": "4e09e0c63422892e2e9c88eb61e36a825764b8bac93993ff092df45d40a89e5a",
+    "candidate": "b47a4d4f054443ed143ecb862da8ad7c3ffc943645e84d60c291071504654878",
+    "camera": "SHOT 2805 [X: (-0.034635, 0.0, 0.9994), Y: (0.0, 1.0, 0.0), Z: (-0.9994, 0.0, -0.034635), O: (7.50107, 1.612622, -0.890043)] Nurses’ station"
+  },
+  {
+    "stem": "chapel-0500",
+    "label": "Kaple · pohled na oltář",
+    "map": "chapel",
+    "tick": 500,
+    "ssim": 0.999968,
+    "baseline": "5bd6978ff1ca1614297b78d116310af0a2eafb3de18d4b039a28034e61931b60",
+    "candidate": "265dc4ba34bf8a91facb0397d10ad7721e20556062071d2bbfb82923437d30f8",
+    "camera": "SHOT 500 [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (12.34299, 1.622312, 43.81028)] Public sanctuary"
+  },
+  {
+    "stem": "chapel-0581",
+    "label": "Kaple · světlo z oken",
+    "map": "chapel",
+    "tick": 581,
+    "ssim": 0.999518,
+    "baseline": "d95627057adc650776a70acbb5c402cabcc236fec348f0385d1cbade21091108",
+    "candidate": "acfb53e065708d2a499064ce7da52f2aa5dc5f93e6dedbe2b9c15db2355f2c59",
+    "camera": "SHOT 581 [X: (0.989111, 0.0, 0.147172), Y: (0.0, 1.0, 0.0), Z: (-0.147172, 0.0, 0.989111), O: (11.86366, 1.594698, 40.81449)] Public sanctuary"
+  },
+  {
+    "stem": "chapel-1169",
+    "label": "Kaple · svítidlo u dveří",
+    "map": "chapel",
+    "tick": 1169,
+    "ssim": 0.999685,
+    "baseline": "9f4680f1b2add31959d0101b890f98ce9aaeab2c936c36daee01dde18a1d5111",
+    "candidate": "983518ae06d222e272dc2fa18718115bf02117bbd5f316100733d1b7f2fe83be",
+    "camera": "SHOT 1169 [X: (0.506415, 0.0, 0.86229), Y: (0.0, 1.0, 0.0), Z: (-0.86229, 0.0, 0.506415), O: (12.12759, 1.593758, 35.51512)] Public sanctuary"
+  },
+  {
+    "stem": "chapel-1322",
+    "label": "Kaple · blesk",
+    "map": "chapel",
+    "tick": 1322,
+    "ssim": 0.9998,
+    "baseline": "5c104c0d2c61554e2668869f3fe9dcc56eed8db688dc025efb102d14eab0e05a",
+    "candidate": "1c3a5d17c7d72c248bc2a76899b81c294409adae3def4bcda71090c0d3ddbeb5",
+    "camera": "SHOT 1322 [X: (-0.965322, 0.0, -0.261063), Y: (0.0, 1.0, 0.0), Z: (0.261063, 0.0, -0.965322), O: (14.82336, 1.618104, 33.38146)] Public sanctuary"
+  },
+  {
+    "stem": "chapel-1327",
+    "label": "Kaple · dozvuk blesku",
+    "map": "chapel",
+    "tick": 1327,
+    "ssim": 0.999758,
+    "baseline": "d5878c05483e1ee1792c0e6c885b62ebd6f5930ced4fa4ab7401b0884dd00eef",
+    "candidate": "043206a5110d846f95a215b996729b07605471dde0921ebc47ce4d79165c15b7",
+    "camera": "SHOT 1327 [X: (-0.993721, 0.0, -0.111887), Y: (0.0, 1.0, 0.0), Z: (0.111887, 0.0, -0.993721), O: (14.76941, 1.608936, 33.4815)] Public sanctuary"
+  },
+  {
+    "stem": "chapel-1332",
+    "label": "Kaple · baterka na dveřích",
+    "map": "chapel",
+    "tick": 1332,
+    "ssim": 0.999983,
+    "baseline": "d33c735b1a8f7ac3062c77883a972ddb7bf0dc6a1b417add4aefba376edec25a",
+    "candidate": "35689bbfc0ebcecba825932778468d0b1683bf2dae0e10f734072442094cb506",
+    "camera": "SHOT 1332 [X: (0.637784, 0.0, 0.770215), Y: (0.398095, 0.856069, -0.329646), Z: (-0.659357, 0.516862, 0.545987), O: (14.72967, 1.605966, 33.64144)] Public sanctuary"
+  }
+]

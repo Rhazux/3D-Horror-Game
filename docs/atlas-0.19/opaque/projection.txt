@@ -1,0 +1,1 @@
+PROJECTION_END rays 1048576 changed 99381 invalid 0 max_texel_delta 0.000244141

@@ -1,0 +1,34 @@
+{
+  "music/chase_theme": {
+    "R5": 751,
+    "H": 41
+  },
+  "music/end_theme": {
+    "R5": 552,
+    "H": 35
+  },
+  "music/menu_theme": {
+    "R5": 1413,
+    "H": 72
+  },
+  "sounds/drone_loop": {
+    "R5": 728,
+    "H": 35
+  },
+  "sounds/rain_loop": {
+    "R5": 746,
+    "H": 39
+  },
+  "sounds/weather_rain": {
+    "R5": 849,
+    "H": 42
+  },
+  "sounds/weather_wind": {
+    "R5": 801,
+    "H": 40
+  },
+  "sounds/wind_loop": {
+    "R5": 757,
+    "H": 38
+  }
+}

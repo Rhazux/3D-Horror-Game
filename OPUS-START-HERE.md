@@ -1,6 +1,8 @@
 # Odložené spisy · 0.19-dev Field 02
 
-Aktuální hra a kořen Obsidianu jsou v tomto repozitáři. Vývojová větev `development/astra-0.19`, zdroj `1f3ac852ca08e68bb2b5268164758144a5fe91ea`, strom `src` `b16eb3233cfcc1a2a0ab85694d2bc9d691828ce0`. Anglický titul je Shelved Files. Výchozí mapa zůstává původní nemocnice sv. Anny. V editoru Godot 4.7.2 otevři `src/project.godot` a použij F5. První scéna je `records_office.tscn`.
+Aktuální hra a kořen Obsidianu jsou v tomto repozitáři. Vývojová větev `development/astra-0.19`, zdroj `412eb407d9d286f6baf0b58e433e856326dec1a7`, strom `src` `aa6362fcd7cc553668700dd88a26a66cdec5e5e9`. Anglický titul je Shelved Files. Výchozí mapa zůstává původní nemocnice sv. Anny. V editoru Godot 4.7.2 otevři `src/project.godot` a použij F5. První scéna je `records_office.tscn`.
+
+Nový test [High H](docs/atlas-0.19/opaque/README.md) používá aktuální zdroj a vlastní šablonu. Starší soukromý Field 02 R5 v manifestu patří k revizi `1f3ac852`. Pro nové testy se drž dvojic EXE a PCK uvedených v [postupu](tools/latency/field_019_opaque/README.md).
 
 1. Přečti [aktuální stav](wiki/vyvoj/stav-0-19.md), [přehled kontrol](docs/atlas-0.19/README.md) a [Graphify](wiki/technika/graphify.md). Pro výstroj začni u `field_shop.gd` a `kit_preview.gd`, pro nový případ u `nc_gen_v6.gd`. Inkoust, záložky a textury sdílí obchod s `case_journal.gd`.
 2. Rozlišuj [veřejný Windows R5](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) a soukromý Field 02 v [manifestu](CURRENT.json). Poslední šablona je Godot 4.7.2 High R5 s úpravami rendereru. ZIP, účty a předávací balík s řešeními nepatří do veřejných zdrojů. Vnější záznam obsahuje SHA předání.

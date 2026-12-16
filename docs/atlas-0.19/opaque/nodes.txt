@@ -1,0 +1,7 @@
+SFC  60765610   494   game  /root/AstraTest
+SFC  60875140   850   game  /root/CaseGame/@Node@5109
+SFC  60895096   722   phys  /root/CaseGame/@Node@5109/@AudioStreamPlayer3D@5169
+SFC  60895857   857   phys  /root/CaseGame/@Node@5109/@AudioStreamPlayer3D@5170
+SFC  61095599   842   game  /root/CaseGame/@Node@5109
+SFC  61108694   1091   phys  /root/CaseGame/@Node@5109/@AudioStreamPlayer3D@5171
+SFC  61109821   775   phys  /root/CaseGame/@Node@5109/@AudioStreamPlayer3D@5172

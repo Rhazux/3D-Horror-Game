@@ -9,6 +9,8 @@ aliases: [Wiki, Rozcestník wiki]
 
 ## 0.19-dev Field 02 · 16. 12. 2026
 
+[[povrchy-field-02|Otočka v chodbě A · High H]] · [Snímky a všechny čtyři trasy](../docs/atlas-0.19/opaque/README.md)
+
 [[vyvoj/stav-0-19|Stav a ověření]] · [[hra/navod-pro-hrace|První výjezd]] · [[vyvoj/denik-vyvoje|Vývojový deník]] · [[technika/graphify|Vyhledávání ve zdrojích]]
 
 Ve služebně otevři výstroj klávesou **K**. Obchod používá stejnou vazbu, papír i barevné záložky jako kniha případu. [Galerie 0.19](../docs/atlas-0.19/README.md) · [Veřejná a soukromá verze](../CURRENT.json)

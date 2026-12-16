@@ -1,7 +1,7 @@
 # Odložené spisy · 0.19-dev Field 02
-**Windows x64 · 16. 12. 2026 · zdroj [1f3ac852](https://github.com/Rhazux/3D-Horror-Game/commit/1f3ac852ca08e68bb2b5268164758144a5fe91ea)**
+**Windows x64 · 16. 12. 2026 · [High H · 412eb407](https://github.com/Rhazux/3D-Horror-Game/commit/412eb407d9d286f6baf0b58e433e856326dec1a7) · R5 [1f3ac852](https://github.com/Rhazux/3D-Horror-Game/commit/1f3ac852ca08e68bb2b5268164758144a5fe91ea)**
 
-[Otevřít místní atlas](index.html) · [Otočka v chodbě A a blesk v kapli](high-r6/README.md) · [Kniha a vybavení](journal/index.html) · [Modely a místnosti](models.html) · [Návod](../../wiki/hra/navod-pro-hrace.md) · [Stav vydání](../../wiki/vyvoj/stav-0-19.md)
+[Otevřít místní atlas](index.html) · [Otočka a zvuk · H](opaque/README.md) · [Dřívější test D](high-r6/README.md) · [Kniha a vybavení](journal/index.html) · [Modely a místnosti](models.html) · [Návod](../../wiki/hra/navod-pro-hrace.md) · [Stav vydání](../../wiki/vyvoj/stav-0-19.md)
 
 V prohlížeči otevři `index.html` v úplné místní kopii repozitáře. Na GitHubu lze níže otevřít jednotlivé obrázky. Interaktivní srovnání přepíná stejnou fázi nákupu mezi Field 01 a Field 02. Detail zvětší snímek dvakrát, pozici si můžeš posunout.
 

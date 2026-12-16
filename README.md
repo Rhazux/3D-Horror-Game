@@ -10,7 +10,7 @@ V případu porovnáš výpověď s dobovým záznamem. Zkontroluj i rub listiny
 
 ![Volba povrchu Night Shift před potvrzením ceny ve Field 02](docs/atlas-0.19/book/confirmation.jpg)
 
-[Galerie a porovnání](docs/atlas-0.19/README.md) · [Vyšetřování](docs/atlas-0.19/investigation02.md) · [Výkon](docs/atlas-0.19/performance.md) · [Chodba A a kaple](docs/atlas-0.19/high-r6/README.md) · [Deník](wiki/vyvoj/denik-vyvoje.md) · [Wiki](wiki/README.md) · [Příprava Steamu](STEAM_READINESS.md)
+[Galerie a porovnání](docs/atlas-0.19/README.md) · [Vyšetřování](docs/atlas-0.19/investigation02.md) · [Výkon](docs/atlas-0.19/performance.md) · [Povrchy a zvuk při otočce · High H](docs/atlas-0.19/opaque/README.md) · [Dřívější test D](docs/atlas-0.19/high-r6/README.md) · [Deník](wiki/vyvoj/denik-vyvoje.md) · [Wiki](wiki/README.md) · [Příprava Steamu](STEAM_READINESS.md)
 
 Offline atlas otevři ze stažené zdrojové složky v prohlížeči přes `docs/atlas-0.19/index.html`. Prodej je pozastavený. Nezávislé hraní, komerční práva, dlouhé zátěžové testy a kontrola přímo ve Steamu zůstávají otevřené.
 

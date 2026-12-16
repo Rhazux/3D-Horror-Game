@@ -79,6 +79,32 @@ def check_manifest(manifest, archived):
     require(candidate["files"][PCK] != public["files"][PCK], "unchanged public PCK")
 
 
+def check_trial(manifest):
+    """Keep the original candidate binding intact. Only the extra H pair is supported."""
+    base = manifest["private_candidate"]
+    trial = manifest["high_h_trial"]
+    for field in ("build", "game_version", "build_id", "edition", "save_schema", "account_version"):
+        require(base[field] == trial[field], "trial " + field)
+    require(not trial.get("url") and trial["variant"] == "High H", "trial distribution")
+    require(trial["template"] == "04496d8b9526cf3c6183bb7613989072c15511db501eb6473b6efbbfcb2b69d4", "trial template")
+    require(trial["files"][EXE] == trial["template"], "trial executable")
+    require(trial["files"][PCK] == "5be38567e7b84729592dc55d751fa0d998bb734bf6eb92bf1a9b3c2369d926e0", "trial pack")
+    require(re.fullmatch("[a-f0-9]{64}", trial["sha256"]) and trial["bytes"] > 0, "trial ZIP")
+    require(re.fullmatch("[a-f0-9]{40}", trial["source"]) and
+            re.fullmatch("[a-f0-9]{40}", trial["tree"]), "trial revision")
+    patch = "field-opaque-weather.patch"
+    require(set(trial["files"]) == set(base["files"]) | {"Licence/" + patch}, "trial file list")
+    for path, digest in base["files"].items():
+        if path not in (INTRO, EXE, PCK):
+            require(trial["files"][path] == digest, "trial changed " + path)
+    with (ROOT / "tools/engine" / patch).open("rb") as stream:
+        require(trial["files"]["Licence/" + patch] == sha(stream), "trial patch")
+    if (ROOT / ".git").exists():
+        require(git("rev-parse", "--verify", base["source"] + ":src") == base["tree"], "R5 tree")
+        require(git("diff", "--name-only", base["source"], trial["source"], "--", "src") ==
+                "src/scripts/events/dread_atmosphere.gd", "trial scope")
+
+
 def check_sources(candidate):
     if not (ROOT / ".git").exists():
         print("SKIP Git proof: no .git in this source copy")
@@ -161,6 +187,12 @@ def self_test(manifest, archived, texts):
     bad = copy.deepcopy(manifest)
     bad["private_candidate"]["build_id"] = "Field 01"
     reject("candidate build_id", check_manifest, bad, archived)
+    bad = copy.deepcopy(manifest)
+    bad["high_h_trial"]["files"][PCK] = bad["private_candidate"]["files"][PCK]
+    reject("trial pack", check_trial, bad)
+    bad["high_h_trial"]["files"][PCK] = manifest["high_h_trial"]["files"][PCK]
+    bad["high_h_trial"]["files"][EXE] = bad["private_candidate"]["files"][EXE]
+    reject("trial executable", check_trial, bad)
     bad = texts.copy()
     bad[PAGES[-1]] = bad[PAGES[-1]].replace(BUILD, "Field 01")
     reject(PAGES[-1], check_docs, bad, public)
@@ -270,10 +302,14 @@ def main():
     check_manifest(manifest, archived)
     check_docs(texts, manifest["windows"])
     candidate = manifest["private_candidate"]
-    check_sources(candidate)
+    check_trial(manifest)
+    trial = manifest["high_h_trial"]
+    check_sources(trial)
     check_atlas()
     if args.package:
-        check_zip(args.package, candidate)
+        with args.package.open("rb") as stream:
+            target = trial if sha(stream) == trial["sha256"] else candidate
+        check_zip(args.package, target)
     else:
         print("SKIP private ZIP (supply --package to verify bytes)")
     if args.self_test:

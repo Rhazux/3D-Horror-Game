@@ -80,6 +80,16 @@ func _ready()->void:
 		for diff in 4:
 			for seedval in 3:
 				var entry:=N.generate_new(map,diff,seedval)
+				var service=preload("res://scripts/cases/field_service.gd")
+				var study=F.new(entry)
+				for key in ["entry","control"]:
+					study.collect(key,study.ev(key).room,1.)
+					check(service.offer(study,"reference").is_empty(),"unread "+entry.code)
+					study.mark_read(key)
+				var prepared:Dictionary=service.offer(study,"reference")
+				check(prepared.get("pair",[])==["control","entry"] and prepared.get("body","").begins_with("File match"),"preparation "+entry.code)
+				study.note_reverse("control")
+				check(service.offer(study,"reference")==prepared,"stable fronts "+entry.code)
 				replayed+=1
 				rejects+=entry.attempt
 				check(N.validate(JSON.parse_string(JSON.stringify(entry))).is_empty(),"json layout "+entry.code)

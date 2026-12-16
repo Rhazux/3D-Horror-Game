@@ -28,6 +28,32 @@ static func pair_for(rows:Array)->Dictionary:
 			first[mark]=e
 	return {}
 
+# Compare only the faces the investigator has actually read. The job number
+# belongs to these two records, not to the hidden solution or to a suspect.
+static func _prepare_record(entry:Dictionary,control:Dictionary,scene:String)->Dictionary:
+	var left:String=entry.text.get_slice("\n",0)
+	var right:String=control.text.get_slice("\n",0)
+	var ref:=left.get_slice("/",0).strip_edges()
+	if not ref.begins_with("SR-") or ref.length()!=12 or right.get_slice("/",0).strip_edges()!=ref:return {}
+	var cue:String={
+		"ward":"Separate the calendar date from the ward’s change of shift.",
+		"bell":"List the calls in order before comparing the bed labels.",
+		"wash":"Write down the two digits as spoken, then check the viewing direction.",
+		"intercom":"Keep clock A and B apart. Compare the same two signals before applying any change to the list.",
+		"booth":"Separate what could be seen from what could be heard.",
+		"reel":"Distinguish starting the rewind from completing it.",
+		"ramp":"Mark where the speaker was when the radio opened.",
+		"seal":"Keep the sender and the receiving desk in separate columns.",
+		"counter":"Count separate arrivals, then compare the scale readings.",
+		"choir":"Compare the witness position with the source of the sound.",
+		"keys":"List each key separately from the paper it was wrapped in.",
+		"hymn":"Mark the question on the transcript and listen backwards from it."
+	}.get(scene,"Compare the recording with both original documents.")
+	var divider:="    /    "
+	if not left.contains(divider) or not right.contains(divider):return {}
+	var lines:PackedStringArray=["File match   /   "+ref,entry.title+"   ·   "+left.get_slice(divider,1),control.title+"   ·   "+right.get_slice(divider,1),cue]
+	return {"pair":["control","entry"],"body":"\n".join(lines)}
+
 static func offer(f,aid:String)->Dictionary:
 	var rows:=[]
 	var ready:={}
@@ -50,6 +76,8 @@ static func offer(f,aid:String)->Dictionary:
 			if link.a==link.b or not ready.has(link.a) or not ready.has(link.b):continue
 			return {"pair":[link.a,link.b],"body":"Your link   /   %s and %s\nYou marked this link “%s”. If the second account copied the first, which observation from a third source would still support it?"%[ready[link.a].title,ready[link.b].title,link.verdict]}
 	if aid=="reference" and ready.has("entry") and ready.has("control"):
+		if f.c.get("gen_version",0)==8:
+			return _prepare_record(ready.entry,ready.control,f.c.get("record_scene",""))
 		var line:String=ready.control.text.get_slice("\n",0)
 		var first:=line.get_slice(". ",0)
 		if first.is_empty() or ready.entry.text.is_empty():return {}

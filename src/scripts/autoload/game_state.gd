@@ -637,6 +637,10 @@ var _kit_ready:=false
 
 func prepare_case_scene()->void:
 	if _kit_ready:return
+	# DummyMesh owns an unsynchronised RID pool. Do not start concurrent
+	# GLB prefetches on the headless test renderer. The same models load
+	# normally on demand when the scene requests them.
+	if DisplayServer.get_name()=="headless":return
 	_kit_ready=true
 	for n in ["ls3","ap2","torch","camera","folio","key","handset","cassette","photo"]:
 		var path:="res://assets/models/field_equipment/"+str(n)+".glb"

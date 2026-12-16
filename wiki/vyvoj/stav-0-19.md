@@ -6,6 +6,8 @@ tags: [vyvoj, windows, v0-19]
 
 # Odložené spisy · 0.19-dev Field 02
 
+[[vykon-field-02|Otočka v chodbě A, blesk v kapli a opakované měření na všech mapách]]
+
 **Stav k 16. 12. 2026 · neveřejný kandidát pro Windows x64. Komerční vydání pozastaveno.**
 
 **Kde spustit hru** · Pro místní hraní použij zástupce Odlozene spisy. Ke změnám otevři `src/project.godot` v Godotu 4.7.2. V menu ověř verzi i označení Field 02. Ke stažení pro veřejnost zůstává [Ledger 05 High R5](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31).

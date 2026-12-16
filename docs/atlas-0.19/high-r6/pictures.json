@@ -1,0 +1,32 @@
+[
+  {
+    "stem": "hospital-2522",
+    "label": "Chodba A · světlo u pultu",
+    "ssim": 0.996764
+  },
+  {
+    "stem": "hospital-2537",
+    "label": "Chodba A · otočení k recepci",
+    "ssim": 0.99745
+  },
+  {
+    "stem": "hospital-2805",
+    "label": "Příchod na sesternu",
+    "ssim": 0.996066
+  },
+  {
+    "stem": "chapel-1169",
+    "label": "Kaple · při změně osvětlení",
+    "ssim": 0.999614
+  },
+  {
+    "stem": "chapel-1322",
+    "label": "Kaple · blesk v lodi",
+    "ssim": 0.999807
+  },
+  {
+    "stem": "chapel-1327",
+    "label": "Kaple · dozvuk blesku",
+    "ssim": 0.999761
+  }
+]

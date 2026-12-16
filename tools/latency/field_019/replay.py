@@ -17,10 +17,10 @@ def digest(path):
         return hashlib.file_digest(f, 'sha256').hexdigest()
 
 
-def run():
-    ap = argparse.ArgumentParser(description=__doc__)
+def run(*, renderer_trial=False):
+    ap = argparse.ArgumentParser(description="Replay a renderer trial using Field 02." if renderer_trial else __doc__)
     ap.add_argument("build", type=Path, help="Local clean unpacked x64 build")
-    ap.add_argument("run", help="Run identifier from runs.json, e.g. Field02-1-hospital")
+    ap.add_argument("run", help="Renderer run, e.g. D-1-hospital" if renderer_trial else "Run identifier from runs.json, e.g. Field02-1-hospital")
     ap.add_argument("out", type=Path, help="New directory for an isolated test")
     args = ap.parse_args()
     if os.name != 'nt':
@@ -28,7 +28,16 @@ def run():
     root = Path(__file__).resolve().parents[3]
     routes = Path(__file__).with_name('routes')
     index = json.loads((root / "docs/atlas-0.19/perf/runs.json").read_text(encoding="utf-8"))
-    item = next((r for r in index if r["name"] == args.run), None)
+    trial = None
+    if renderer_trial:
+        directory = root / "docs/atlas-0.19/high-r6"
+        records = json.loads((directory / "runs.json").read_text(encoding="utf-8"))
+        trial = next((r for r in records if r["name"] == args.run), None)
+        if not trial:
+            ap.error("Unknown renderer trial")
+        item = next((r for r in index if r["version"] == "Field02" and r["area"] == trial["area"]), None)
+    else:
+        item = next((r for r in index if r["name"] == args.run), None)
     if not item:
         ap.error("Unknown run")
     manifest = json.loads((root / "CURRENT.json").read_text(encoding="utf-8"))
@@ -38,7 +47,10 @@ def run():
         ap.error("Choose a new folder outside the game and repository")
     app, pack = 'Odlozene-spisy.exe', 'Odlozene-spisy.pck'
     for name in (app,pack):
-        if digest(source / name) != pkg['files'][name]:
+        expected = pkg['files'][name]
+        if trial and name == app:
+            expected = trial['exe']
+        if digest(source / name) != expected:
             ap.error('Different '+name)
     if digest(routes / 'driver.gd') != item['driver_sha256']:
         ap.error("Different driver")
@@ -76,6 +88,11 @@ def run():
         rows = list(csv.DictReader(fp))
     if not rows or abs(float(rows[-1]['metres'])-item['metres'])>.4:
         raise RuntimeError('Unexpected route length')
+    if trial:
+        end = next((line.split() for line in s.splitlines() if line.startswith("END ")), [])
+        if (len(end) != 10 or int(end[1]) != trial["ticks"] or int(end[7]) != trial["inputs"]
+                or int(end[9]) != trial["evidence"]):
+            raise RuntimeError("Unexpected tick, action or collection count")
     print("Elapsed seconds", round(time.perf_counter()-t0,2), "frames", len(rows))
     print("Open", dest/'run.log', "and compare events, evidence, temperatures and route before pooling.")
 

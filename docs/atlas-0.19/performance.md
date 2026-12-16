@@ -1,5 +1,7 @@
 # Field 02 · Čas snímků při chůzi a obsluze důkazů
 
+[Navazující test obou šablon se shodnými daty Field 02](high-r6/README.md) · [Interaktivní graf](high-r6/index.html)
+
 **16. 12. 2026 · nezávislé starty R5 a Field 02 na jednom notebooku.** Podmínkou stabilních 120 FPS je snímek nejvýše za 8,33 ms. Pro 144 FPS je rozpočet 6,94 ms. Výsledky zprůměrované přes celý výjezd samy nepopisují plynulost při otočení.
 
 | Úsek | Průměr FPS R5 → Field 02 | 1% low R5 → Field 02 | 0,1% low nové | P99 ms | Maximum ms¹ | Do 8,33 ms | Do 6,94 ms |

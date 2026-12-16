@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odložené spisy · 1080p High · Časy snímků</title>
+<style>
+*{box-sizing:border-box}body{background:#121a1d;color:#ede8d9;margin:auto;max-width:1180px;padding:clamp(14px,4vw,48px);font:16px/1.55 system-ui,sans-serif}
+header,nav,.line,.labels{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid #536368;padding-bottom:15px;letter-spacing:2px;font:700 12px monospace;text-transform:uppercase}
+a{color:#98decf}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.13}
+h1{font-size:clamp(32px,5.3vw,60px);margin:38px 0 10px}h2{font-size:30px;margin:36px 0 10px}
+p{max-width:78ch;margin-top:8px;color:#c5d0cf}small,.muted{color:#b1bfbe;font-size:14px}
+button,select{cursor:pointer;background:#1f3034;color:#fff4db;font:inherit;border:1px solid #566868;border-radius:4px;padding:8px 13px}
+button[aria-pressed=true]{color:#1d2526;background:#f3cc89;border-color:#f3cc89}
+button:hover,select:hover{border-color:#f3cc89}
+nav{margin:28px 0 18px;justify-content:flex-start;gap:7px}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.numbers div,figure,.box{background:#19262b;border:1px solid #36484b;border-radius:6px;padding:15px;margin:0}
+.numbers strong{display:block;font:normal clamp(22px,3vw,38px) Georgia,serif;margin:3px 0 5px}
+canvas{display:block;width:100%;height:315px;cursor:crosshair;margin:10px 0}
+.a{color:#9edfd4}.b{color:#f4c27e}#readout{display:block;min-height:26px;font:15px/1.5 monospace;padding:.6em 0;background:#111b1f;text-align:center}
+.table{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;font-variant-numeric:tabular-nums;padding:9px 10px;border-bottom:1px solid #394b4f}
+th{font-size:13px;font-weight:500;color:#bdcaca}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}tr.active{background:#273739}
+#pair{position:relative;overflow:hidden;background:black;aspect-ratio:16/9}
+#pair img{width:100%;height:auto;position:absolute;inset:0}
+#bar{position:absolute;height:100%;border-left:2px solid #ffdc96;left:50%}input{width:100%;accent-color:#f4c27e}
+footer{padding:21px 0;margin-top:30px;border-top:1px solid #536368}
+@media(max-width:680px){.numbers{grid-template-columns:repeat(2,1fr)}.numbers div,figure,.box{padding:9px}.line{gap:7px}button{font-size:14px}}
+</style>
+<header><span>Odložené spisy &nbsp; / &nbsp; Field 02</span><a href="../index.html">Zpět do galerie</a></header>
+<main>
+<h1>Co se děje při otočce</h1>
+<p>V chodbě A jsme sledovali čas mezi snímky při cestě od recepce k sesterně. Vyber úsek a průchod. Nižší křivka znamená rychlejší snímky.</p>
+<small>1920 × 1080 · High · Vulkan Forward+ · RTX 4060 Laptop · bez limitu FPS a VSync · 16. 12. 2026</small>
+<nav id="tabs" aria-label="Měřené úseky"></nav>
+<div class="numbers" id="metrics"></div>
+<figure>
+<div class="line"><strong id="head"></strong><label>Průchod &nbsp;<select id="rep"><option value="1">1 / 3</option><option value="2">2 / 3</option><option value="3">3 / 3</option></select></label></div>
+<div class="labels"><span class="a">━ Původní R5</span><span class="b">━ Zkušební D</span><small>Přerušovaná čára označuje 8,33 ms pro 120 FPS.</small></div>
+<canvas id="chart" aria-label="Časy jednotlivých snímků v milisekundách"></canvas>
+<output id="readout"></output>
+<figcaption id="hw" class="muted"></figcaption>
+</figure>
+<h2>Výsledky všech tras</h2>
+<p>U každého sloupce je medián ze tří samostatných běhů. Poslední sloupec ukazuje nejdelší snímek ze všech tří měření D. Mezi verzemi se měnil i takt GPU.</p>
+<div class="box table"><table>
+<thead><tr><th>Úsek</th><th class="a">R5 FPS</th><th class="a">R5 1% low</th><th class="b">D FPS</th><th class="b">D 1% low</th><th>D do 8,33 ms</th><th>D max.</th></tr></thead>
+<tbody id="results"></tbody></table></div>
+<h2>Světlo ze stejného místa</h2>
+<p>Přesuň dělicí čáru mezi původní a zkušební verzí. Jde o samostatná spuštění se stejnou kamerou a pevným krokem. Časové efekty se mezi spuštěními mohou lišit. Prohlížeč zobrazuje JPEG, podobnost jsme spočítali z PNG.</p>
+<div class="line"><select id="shot" aria-label="Porovnat pohled"></select><small id="score"></small></div>
+<div class="labels"><a id="openA" target="_blank">R5 · celý záběr</a><a id="openB" target="_blank">D · celý záběr</a></div>
+<div id="pair"><img id="imB" alt="Zkouška D"><img id="imA" alt="Původní R5"><div id="bar"></div></div>
+<input type="range" min="0" max="100" value="50" id="slide" aria-label="Rozdělení snímku">
+<h2>Jak číst měření</h2>
+<p>1% low je 1000 děleno průměrnou délkou nejpomalejšího procenta snímků v ms. Počet zaokrouhlujeme nahoru. Na krátkém úseku může rozhodovat jen několik snímků. Čára vychází z časů hlavní smyčky hry. Není to záznam obnovování displeje. Rozdílná rychlost vykreslování mění počet snímků v jednom fyzikálním kroku.</p>
+</main><footer><a href="README.md">Závěr a metodika</a> · <a href="runs.json">Podmínky všech 24 běhů</a> · <a href="metrics.json">Naměřené hodnoty</a> · <a href="volume.txt">Kontrola výpočtů</a></footer>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const fmt=(n,d=1)=>n.toLocaleString("cs-CZ",{minimumFractionDigits:d,maximumFractionDigits:d});
+const names={turn:'Otočka v chodbě A',corridor:'Celá chodba A',station:'Sesterna',hospital:'Nemocnice',chapel:'Kaple',flash:'Blesk v kapli',post:'Třídírna',cinema:'Kino'};
+let current='turn', pointer=null;
+function selection(k){
+ current=k;pointer=null;
+ for(const el of $('tabs').children)el.setAttribute('aria-pressed',el.value===k);
+ const a=data.metrics.summary[k].R5,b=data.metrics.summary[k].D;
+ $('metrics').innerHTML=[['Průměr FPS',b.fps,a.fps],['1% low',b.low,a.low],['Do 8,33 ms',b.within120,a.within120,' %'],['Do 6,94 ms',b.within144,a.within144,' %']].map(([label,y,x,suffix=''])=>'<div><small>'+label+' · medián</small><strong class="b">'+fmt(y)+suffix+'</strong><span class="a">R5 &nbsp; '+fmt(x)+suffix+'</span></div>').join('');
+ $('results').innerHTML=Object.entries(names).map(([v,n])=>{
+ const {R5:p,D:q}=data.metrics.summary[v];
+ return '<tr class="'+(v===k?'active':'')+'"><td>'+n+'</td>'+[p.fps,p.low,q.fps,q.low].map(x=>'<td>'+fmt(x)+'</td>').join('')+'<td>'+fmt(q.within120)+' %</td><td>'+fmt(q.max_all,2)+' ms</td></tr>';
+ }).join('');
+ chart();
+}
+for(const [v,n] of Object.entries(names)){
+ const button=document.createElement('button');button.textContent=n;button.value=v;button.onclick=()=>selection(v);$('tabs').appendChild(button);
+}
+function chart(){
+ const canvas=$('chart'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,scale=window.devicePixelRatio||1;
+ canvas.width=w*scale;canvas.height=h*scale;ctx.scale(scale,scale);
+ const rep=$('rep').value,[area,start,end]=data.sections[current];
+ const runs=['R5','D'].map(v=>data.frames[v+'-'+rep+'-'+area]);
+ const points=runs.map(r=>{const result=[];for(let i=0;i<r.a.length;i+=2){const tick=r.a[i];if(tick>=start&&tick<=end)result.push([tick,r.a[i+1]/1000]);}return result});
+ const top=Math.max(10,Math.ceil(Math.max(...points.flat().map(x=>x[1]))+.25)),bottom=Math.min(4,Math.floor(Math.min(...points.flat().map(x=>x[1])))),x=t=>46+(t-start)/(end-start)*(w-64),y=v=>h-32-(v-bottom)/(top-bottom)*(h-52);
+ const line=(x1,y1,x2,y2,c)=>{ctx.beginPath();ctx.strokeStyle=c;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
+ ctx.font='12px system-ui';ctx.fillStyle='#bdcece';ctx.textAlign='right';
+ for(let i=bottom;i<=top;i+=Math.max(1,Math.ceil((top-bottom)/8))){line(46,y(i),w-18,y(i),'#354449');ctx.fillText(i+' ms',40,y(i)+4)}
+ for(const hz of [120,144]){ctx.setLineDash([6,5]);line(46,y(1000/hz),w-18,y(1000/hz),hz===120?'#ff9792':'#9bb2bd');ctx.setLineDash([])}
+ ctx.textAlign='center';const parts=w>600?6:3;
+ for(let i=0;i<=parts;i++){const t=Math.round(start+(end-start)*i/parts);ctx.fillText(fmt(t/60,1)+' s',x(t)-4,h-8)}
+ const closest=[]; const seek=pointer===null?points[1].reduce((a,b)=>a[1]>b[1]?a:b)[0]:Math.round(start+(end-start)*Math.max(0,Math.min(1,(pointer-46)/(w-64))));
+ points.forEach((list,k)=>{
+  const palette=['#9edfd4','#f4c27e'];ctx.strokeStyle=palette[k];ctx.lineWidth=1.2;ctx.globalAlpha=.78;
+  ctx.beginPath();let pick=list[0];
+  for(const [idx,p] of list.entries()){const [t,ms]=p;if(!idx)ctx.moveTo(x(t),y(ms));else ctx.lineTo(x(t),y(ms));if(Math.abs(t-seek)<Math.abs(pick[0]-seek)||(Math.abs(t-seek)===Math.abs(pick[0]-seek)&&ms>pick[1]))pick=p}
+  ctx.stroke();ctx.globalAlpha=1;ctx.beginPath();ctx.fillStyle=palette[k];ctx.arc(x(pick[0]),y(pick[1]),4,0,Math.PI*2);ctx.fill();closest.push(pick);
+ });
+ line(x(seek),20,x(seek),h-32,'#eee8d995');
+ $('head').textContent=names[current]+' · čas snímku v ms';
+ $('readout').textContent='Krok '+seek+' · nejdelší snímek v kroku · R5 '+fmt(closest[0][1],3)+' ms / D '+fmt(closest[1][1],3)+' ms';
+ $('hw').textContent=runs.map((r,i)=>(i?'D':'R5')+' · '+fmt(r.temp)+' °C · '+fmt(r.mhz,0)+' MHz · '+fmt(r.watts)+' W').join('   /   ');
+}
+$('rep').onchange=chart;$('chart').onpointermove=e=>{pointer=e.offsetX;chart()};$('chart').onpointerleave=()=>{pointer=null;chart()};window.onresize=chart;
+for(const item of data.images){const option=document.createElement('option');option.textContent=item.label;option.value=item.stem;$('shot').appendChild(option)}
+function picture(){
+ const item=data.images[$('shot').selectedIndex];
+ for(const v of ['A','B'])$('open'+v).href=$('im'+v).src=item.stem+'-'+(v==='A'?'R5':'D')+'.jpg';
+ $('score').textContent='SSIM · '+fmt(item.ssim,6);
+}
+$('slide').oninput=()=>{$('imA').style.clipPath='inset(0 '+(100-$('slide').value)+'% 0 0)';$('bar').style.left=$('slide').value+'%'};
+$('shot').onchange=picture;picture();$('slide').oninput();selection(current);
+</script>
+</html>

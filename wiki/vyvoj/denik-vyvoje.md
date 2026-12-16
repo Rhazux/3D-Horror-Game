@@ -7,6 +7,12 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 16. 12. 2026 · Field 02 · otočka v chodbě A a kaple
+
+Při 24 průchodech se stejnými herními daty dosáhl pokus D v otočce 133,94 FPS a 106,10 FPS v 1% low. Původní R5 měl v 1% low 106,06 FPS. Kaple dosáhla 125,85 FPS v 1% low při vyšším taktu GPU. Změnu ponecháváme samostatně, protože cíl 120 FPS v kritických úsecích zatím nesplňuje. Dřívější úpravu okluze vyřadilo porovnání hodnot na GPU.
+
+[[vykon-field-02|Výsledky a rozhodnutí]] · [Galerie s grafem](../../docs/atlas-0.19/high-r6/index.html)
+
 ## 16. 12. 2026 · 0.19-dev Field 02
 
 Ve Field 01 (`76f373b4`) přibyly případy N6, čtení rubů, poznámky, porovnání, volitelné služby a výstroj. Uložení zachovává čísla značek po průchodu přes JSON. U kina jsme opravili rozpor mezi zrušeným představením a přítomností servisní směny. Doložení správné odpovědi a samotný tip se vyhodnocují zvlášť.

@@ -1,0 +1,108 @@
+--- a/servers/rendering/renderer_rd/shaders/environment/sdfgi_preprocess.glsl
++++ b/servers/rendering/renderer_rd/shaders/environment/sdfgi_preprocess.glsl
+@@ -42,6 +42,7 @@
+ const uint tile_plane = tile_edge * tile_edge;
+ const uint tile_count = tile_plane * tile_edge;
+ shared vec4 group_seeds[tile_count];
++shared uint group_masks[tile_count];
+ 
+ #endif
+ 
+@@ -287,9 +288,29 @@
+ 	float p_dist;
+ 
+ 	if (p.w != 0) {
+-		p_dist = distance(posf, vec3(p.xyz));
++		vec3 diff = posf - vec3(p.xyz);
++		p_dist = dot(diff, diff);
+ 	} else {
+ 		p_dist = 0.0; //should not matter
++	}
++
++	// In the first half-grid pass each axis has only two legal
++	// neighbours. Visit them in exactly the original XYZ order,
++	// keeping the centre on equal distances.
++	if (2 * params.step_size == params.grid_size) {
++		ivec3 low = pos % params.step_size;
++		for (int k = 0; k < 8; ++k) {
++			ivec3 ofs = low + ((ivec3(k) >> ivec3(2, 1, 0)) & ivec3(1)) * params.step_size;
++			uvec4 q = imageLoad(src_positions, ofs);
++			vec3 delta = posf - vec3(q.xyz);
++			float d2 = dot(delta, delta);
++			if (q.w != 0u && (p.w == 0u || d2 < p_dist)) {
++				p = q;
++				p_dist = d2;
++			}
++		}
++		imageStore(dst_positions, pos, p);
++		return;
+ 	}
+ 
+ 	const uint offset_count = 26;
+@@ -332,7 +353,8 @@
+ 			continue; //was not initialized yet, ignore
+ 		}
+ 
+-		float q_dist = distance(posf, vec3(q.xyz));
++		vec3 delta = posf - vec3(q.xyz);
++		float q_dist = dot(delta, delta);
+ 		if (p.w == 0 || q_dist < p_dist) {
+ 			p = q; //just replace because current is unused
+ 			p_dist = q_dist;
+@@ -352,15 +374,20 @@
+ 	for (uint i = gl_LocalInvocationIndex; i < tile_count; i += GROUP_SIZE * GROUP_SIZE * GROUP_SIZE) {
+ 		ivec3 cell = ivec3(i % tile_edge, i / tile_edge % tile_edge, i / tile_plane);
+ 		ivec3 p = group_pos + (cell - 1) * params.step_size;
++		uint mask = 0u;
+ 		vec4 seed = vec4(0.0, 0.0, 0.0, 262144.0);
+ 		if (all(lessThan(uvec3(p), uvec3(params.grid_size)))) {
+ 			uvec4 q = imageLoad(src_positions, p);
+ 			if (q.w != 0u) {
++				mask = q.w;
+ 				vec3 centre = vec3(q.xyz);
+ 				seed = vec4(centre, 65536.0 + dot(centre, centre));
+ 			}
+ 		}
+ 		group_seeds[i] = seed;
++		if (params.half_size) {
++			group_masks[i] = mask;
++		}
+ 	}
+ 	groupMemoryBarrier();
+ 	barrier();
+@@ -375,26 +402,24 @@
+ 	// centres, all terms, even after appending the XYZ tie-breaker, are
+ 	// exactly representable in FP32. An invalid seed ranks after every hit.
+ 	vec4 query = vec4(params.half_size ? -4.0 * vec3(pos) - 1.0 : -2.0 * vec3(pos), 1.0);
++	// Multiplication by a power of two is exact over this grid.
++	query *= 32.0;
+ 	uint base = gl_LocalInvocationID.z * tile_plane + gl_LocalInvocationID.y * tile_edge + gl_LocalInvocationID.x;
+ 	float best = 8388608.0;
+ 	for (uint i = 0u; i < 9u; ++i) {
+ 		uint k = base + (i / 3u) * tile_edge + (i % 3u) * tile_plane;
+-		float x0 = dot(query, group_seeds[k]) * 32.0 + float(i);
+-		float x1 = dot(query, group_seeds[k + 1u]) * 32.0 + float(i + 9u);
+-		float x2 = dot(query, group_seeds[k + 2u]) * 32.0 + float(i + 18u);
++		float x0 = dot(query, group_seeds[k]) + float(i);
++		float x1 = dot(query, group_seeds[k + 1u]) + float(i + 9u);
++		float x2 = dot(query, group_seeds[k + 2u]) + float(i + 18u);
+ 		best = min(best, min(x0, min(x1, x2)));
+ 	}
+ 	uvec4 closest = uvec4(0u);
+ 	if (best < 8388608.0) {
+ 		uint i = uint(best) & 31u;
+-		vec3 seed = group_seeds[base + (i / 9u) + ((i / 3u) % 3u) * tile_edge + (i % 3u) * tile_plane].xyz;
+-		// The half-grid validity byte carries occupancy of the seed's
+-		// original 2x2x2 block. Fetch only the winning lane's byte.
+-		uint occupancy = 255u;
+-		if (params.half_size) {
+-			ivec3 offset = ivec3(int(i / 9u), int((i / 3u) % 3u), int(i % 3u)) - 1;
+-			occupancy = imageLoad(src_positions, pos + offset * params.step_size).w;
+-		}
++		uint winner = base + (i / 9u) + ((i / 3u) % 3u) * tile_edge + (i % 3u) * tile_plane;
++		vec3 seed = group_seeds[winner].xyz;
++		// Reuse the winning seed's exact byte from the halo load.
++		uint occupancy = params.half_size ? group_masks[winner] : 255u;
+ 		closest = uvec4(uvec3(seed), occupancy);
+ 	}
+ 	imageStore(dst_positions, pos, closest);

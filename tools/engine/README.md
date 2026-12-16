@@ -97,3 +97,9 @@ Apply `field-frame-stability.patch` after the R4 patch. Use the same Windows tem
 * On the field path one worker owns each snapshot. Explicit exit and case completion still drain pending writes. Hidden evidence pages assemble in stages. The spare AP-2 panel primes glyphs while loading without a recording ID. No quality, exposure, sampling or resolution setting changed.
 
 To preserve imported content, export a fresh Windows pack from this source, then run `python tools/latency/field_01809/rebuild_field.py R4.pck fresh.pck R5.pck`. Use the R4 game pack with SHA-256 `56b5b9e1b6fcd1629335960e50d58fcedb926032c6696234382940a6d77288d5`. Only the three case scripts may change. The script verifies every file and checks the final pack against this build. Run `python tools/latency/field_01809/grid_checks.py` for the CPU checks. Use `tools/latency/frame_stability/routes_154.gd` for timed walks. Visual probes and input stress tests run separately.
+
+## Optional Field 02 jump flood experiment
+
+After High R5, the separate [trial patch](field-jump-flood-trial.patch) changes one SDFGI preprocessing shader. It specializes the initial half-width jump, compares squared distances and keeps seed masks in the workgroup at smaller steps. The new shared allocation is 20,000 bytes including the prior 16,000. Check the target device before building. Keep the standard R5 template and installed game separate. The 4.7.2 editor remains unchanged.
+
+[Reproduction](../latency/field_019_r6/README.md) · [Field 02 measurements](../../docs/atlas-0.19/high-r6/README.md)

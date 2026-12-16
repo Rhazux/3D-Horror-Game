@@ -1,0 +1,98 @@
+[
+  {
+    "map": "hospital",
+    "tick": 2496,
+    "ssim": 0.996607,
+    "baseline": "30a0798ea87e7f2a56f2ccdabbfc55856b50e95b95500200c041cae3c89c0dd2",
+    "candidate": "44cfe92b1b55c473aec5620650effa1a346c181d6081fe75a15f85b572ea67f4",
+    "camera": "SHOT 2496 [X: (0.997411, 0.0, -0.071909), Y: (0.0, 1.0, 0.0), Z: (0.071909, 0.0, 0.997411), O: (6.620628, 1.618593, 3.173676)] Corridor A"
+  },
+  {
+    "map": "hospital",
+    "tick": 2522,
+    "ssim": 0.996764,
+    "baseline": "aa5191dd9818a583da96ec749e33bb99b9a52a916141a7ae2f4498a66905f71d",
+    "candidate": "7aeeb8239cf6ead94ef7a20c6a7bdf181c2f8c98577ca7e3711d6cdfd443817d",
+    "camera": "SHOT 2522 [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (6.583831, 1.588001, 2.346212)] Corridor A"
+  },
+  {
+    "map": "hospital",
+    "tick": 2537,
+    "ssim": 0.99745,
+    "baseline": "42b014867cf7d81cde4f3787892a1cd922f718ee7708948dccdcead433254232",
+    "candidate": "d9c348c5c1a5c2ebda820e9bb953c213b0bc82579a8540eb34976c5fc8a43416",
+    "camera": "SHOT 2537 [X: (-0.970894, 0.0, 0.239509), Y: (0.0, 1.0, 0.0), Z: (-0.239509, 0.0, -0.970894), O: (6.710546, 1.641727, 1.429002)] Corridor A"
+  },
+  {
+    "map": "hospital",
+    "tick": 2577,
+    "ssim": 0.996956,
+    "baseline": "6c1034eb96ebf99322a3e218f4b920844414c93f1e395f874df517da11e20a8c",
+    "candidate": "3bc58792e5ecaaf5aeb2fd83a45ea4f5327ec4e913f5386b1df7da49954a8b1d",
+    "camera": "SHOT 2577 [X: (0.876515, 0.0, -0.481375), Y: (0.0, 1.0, 0.0), Z: (0.481375, 0.0, 0.876515), O: (7.081182, 1.601766, 0.756003)] Corridor A"
+  },
+  {
+    "map": "hospital",
+    "tick": 2600,
+    "ssim": 0.997153,
+    "baseline": "3644153f6a18e32a12138ca879780a61bebbc1717639339092bf39b4caca7db1",
+    "candidate": "77ded52de29698837184f5dd0cef56f69506d68e05264b57eac78c99f4d935b2",
+    "camera": "SHOT 2600 [X: (1.0, 0.0, 0.000002), Y: (0.0, 1.0, 0.0), Z: (-0.000002, 0.0, 1.0), O: (7.062073, 1.592696, -0.672901)] Corridor A"
+  },
+  {
+    "map": "hospital",
+    "tick": 2805,
+    "ssim": 0.996066,
+    "baseline": "4e09e0c63422892e2e9c88eb61e36a825764b8bac93993ff092df45d40a89e5a",
+    "candidate": "c27ca4ae3f057c8fe49056061dbf55b82f04b98c3024a33135c136f343540ef6",
+    "camera": "SHOT 2805 [X: (-0.034635, 0.0, 0.9994), Y: (0.0, 1.0, 0.0), Z: (-0.9994, 0.0, -0.034635), O: (7.50107, 1.612622, -0.890043)] Nurses’ station"
+  },
+  {
+    "map": "chapel",
+    "tick": 500,
+    "ssim": 0.999969,
+    "baseline": "5bd6978ff1ca1614297b78d116310af0a2eafb3de18d4b039a28034e61931b60",
+    "candidate": "6c25657826c27791efa1a22321ab3a9fd2370476259ee68cf8711fc00dac5b53",
+    "camera": "SHOT 500 [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (12.34299, 1.622312, 43.81028)] Public sanctuary"
+  },
+  {
+    "map": "chapel",
+    "tick": 581,
+    "ssim": 0.999601,
+    "baseline": "d95627057adc650776a70acbb5c402cabcc236fec348f0385d1cbade21091108",
+    "candidate": "4458bfb3a5884ae3bc56f484f604cc318bfa2dad1b3992465b5b1b882168475c",
+    "camera": "SHOT 581 [X: (0.989111, 0.0, 0.147172), Y: (0.0, 1.0, 0.0), Z: (-0.147172, 0.0, 0.989111), O: (11.86366, 1.594698, 40.81449)] Public sanctuary"
+  },
+  {
+    "map": "chapel",
+    "tick": 1169,
+    "ssim": 0.999614,
+    "baseline": "9f4680f1b2add31959d0101b890f98ce9aaeab2c936c36daee01dde18a1d5111",
+    "candidate": "76d14140ad5bb873753e58bac2b1d1a5e42f604c9cae4848af7f7a80c6395a75",
+    "camera": "SHOT 1169 [X: (0.506415, 0.0, 0.86229), Y: (0.0, 1.0, 0.0), Z: (-0.86229, 0.0, 0.506415), O: (12.12759, 1.593758, 35.51512)] Public sanctuary"
+  },
+  {
+    "map": "chapel",
+    "tick": 1322,
+    "ssim": 0.999807,
+    "baseline": "5c104c0d2c61554e2668869f3fe9dcc56eed8db688dc025efb102d14eab0e05a",
+    "candidate": "ed551ebbc3919ed6e1993e619b80dfb4d76065cba58f3cb3539cf41461016da9",
+    "camera": "SHOT 1322 [X: (-0.965322, 0.0, -0.261063), Y: (0.0, 1.0, 0.0), Z: (0.261063, 0.0, -0.965322), O: (14.82336, 1.618104, 33.38146)] Public sanctuary"
+  },
+  {
+    "map": "chapel",
+    "tick": 1327,
+    "ssim": 0.999761,
+    "baseline": "d5878c05483e1ee1792c0e6c885b62ebd6f5930ced4fa4ab7401b0884dd00eef",
+    "candidate": "0cf08488a68fe993160703a6b1a313a6b9ecb277560c7e7cdaaed52483402931",
+    "camera": "SHOT 1327 [X: (-0.993721, 0.0, -0.111887), Y: (0.0, 1.0, 0.0), Z: (0.111887, 0.0, -0.993721), O: (14.76941, 1.608936, 33.4815)] Public sanctuary"
+  },
+  {
+    "map": "chapel",
+    "tick": 1332,
+    "ssim": 0.999981,
+    "baseline": "d33c735b1a8f7ac3062c77883a972ddb7bf0dc6a1b417add4aefba376edec25a",
+    "candidate": "4d5b27d09ae897a117b118b4ff4b9b664b71e07c56c572aa0b851ca01baba697",
+    "camera": "SHOT 1332 [X: (0.637784, 0.0, 0.770215), Y: (0.398095, 0.856069, -0.329646), Z: (-0.659357, 0.516862, 0.545987), O: (14.72967, 1.605966, 33.64144)] Public sanctuary"
+  }
+]

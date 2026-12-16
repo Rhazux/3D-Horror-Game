@@ -274,8 +274,8 @@ func _award(r: Dictionary, meta: Dictionary, from_archive: bool) -> void:
 				var view:={"xp":int(credit.xp_after),"coins":int(credit.coins_after)}
 				rows.add_child(badge)
 				badge.refresh(view,740,GameState.text_large)
-				if not from_archive and not rid.is_empty() and not get_tree().has_meta("receipt_"+rid):
-					get_tree().set_meta("receipt_"+rid,true)
+				if not from_archive and not rid.is_empty() and not get_tree().has_meta("receipt_"+rid.sha256_text()):
+					get_tree().set_meta("receipt_"+rid.sha256_text(),true)
 					if credit.level_after>credit.level_before:GameState.play_2d("latch_press",-12,.87)
 					if not GameState.calm_motion and credit.xp>0:
 						var transition:=badge.create_tween()

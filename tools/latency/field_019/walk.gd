@@ -325,7 +325,8 @@ func visible_report(panel: Node, expected: Dictionary) -> bool:
 	var progress := tr("result.progress").format({"found":expected.found, "total":expected.total, "cited":expected.support.size(), "answered":expected.answered, "questions":expected.of})
 	if not body.contains(progress):return false
 	for row in expected.dims:
-		if not body.contains(tr("report."+str(row.key)).to_upper()):return false
+		var heading:String = str(row.name) if row.key=="record" else tr("report."+str(row.key))
+		if not body.contains(heading.to_upper()):return false
 	print("ENGLISH ",code," result counts ",progress)
 	return true
 

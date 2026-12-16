@@ -7,6 +7,17 @@ aliases: [Wiki, Rozcestník wiki]
 
 # Odložené spisy – wiki projektu
 
+## 0.19-dev Field 02 · 16. 12. 2026
+
+[[vyvoj/stav-0-19|Stav a ověření]] · [[hra/navod-pro-hrace|První výjezd]] · [[vyvoj/denik-vyvoje|Vývojový deník]] · [[technika/graphify|Vyhledávání ve zdrojích]]
+
+Ve služebně otevři výstroj klávesou **K**. Obchod používá stejnou vazbu, papír i barevné záložky jako kniha případu. [Galerie 0.19](../docs/atlas-0.19/README.md) · [Veřejná a soukromá verze](../CURRENT.json)
+
+<!-- current-field-02 -->
+<!-- history -->
+
+## Historie do 15. 12. 2026
+
 ## 0.18-dev Ledger 05 · High R5 · 15. 12. 2026
 
 [**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/94cdb59a607dda3029635ffa2030fbaade1a9274)

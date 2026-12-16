@@ -1,4 +1,37 @@
-# Odložené spisy · Shelved Files · 0.18-dev Ledger 04
+# Shelved Files · Odložené spisy · 0.19-dev Field 02
+
+**Private development candidate. Hold commercial release.** Review snapshot 16 December 2026. A local package check, an approved Steam build and a public release are three separate milestones. Only the local check is recorded here. No Steamworks account access, payment, submission, page publication or release was performed.
+
+[Current player guide](wiki/hra/navod-pro-hrace.md) · [Local distribution and owner checklist](docs/steam-019/README.md) · [Rights and survey](docs/steam-019/rights.md) · [Draft store page and reviewer notes](docs/steam-019/store.md)
+
+## Which build can players get?
+
+The public [Windows x64 download](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) is **0.18-dev Ledger 05 High R5**. Its [manifest](docs/atlas-0.18/data/windows-r5.json) belongs to that earlier version. The 0.19 source and the private Windows candidate have different distribution channels. Keep any paid package separate. Before announcing a commercial edition, the owner needs to decide how to describe the existing public code and freely downloadable builds.
+
+## Evidence available for 0.19
+
+- [x] [Offline package inventory](docs/steam-019/inventory.json) for one Field 02 test export. The Windows x64 executable, PCK and accompanying files match the 26 expected paths. The 1,361 PCK entries passed internal checksum verification. This applies only to the PCK identified in that file. Repeat against the final product when its hash or accompanying files change.
+- [x] [New art and equipment](docs/atlas-0.19/origin.md). The cork and inventory sheet have new local production paths. The candidate contains neither a direct reference to the 13 unresolved legacy graphics nor a byte-identical copy of their known old inputs or imports. Eleven of those inputs had shipped as direct imports in the public R5.
+- [x] [Frozen legacy checks](docs/atlas-0.19/legacy.md) compared original R5 bytecode through Godot 4.7.2 with current sources. The 21,121 distinct inputs matched. The test reconstructed the answers for 55 archived codes and evaluated 150 claims. [Profile recovery](docs/atlas-0.19/history-career.md) and [seeded restarts](docs/atlas-0.19/history.md) are automated data tests.
+- [ ] [Similar cases](docs/atlas-0.19/history-pairs.md) still need physical playthroughs. Follow up with independent first sessions, keyboard-only text entry checks, long-session stability, repeated photo and evidence interactions, a headphone and speaker listening pass, reduced-flash options, localization and legibility at supported sizes.
+- [ ] Test the exact final package on clean machines, including an older discrete GPU and integrated graphics. Record minimum Windows, CPU, GPU, VRAM, RAM and free-space requirements from actual tests. Do not extrapolate stable frame rates from a single laptop or claim unsupported input devices and platforms.
+
+## Release blockers
+
+| Owner or reviewer | What must be resolved |
+| --- | --- |
+| Rights holder | Resolve legacy source redistribution rights and check embedded, recompressed and promotional derivatives. Verify contributor permissions, the fictional portrait sheet, AI-assisted text and localization, each audio source, licences, runtime notices and marketing rights. [Open items and proposed disclosures](docs/steam-019/rights.md) |
+| Engineering | Confirm version and install guide against the exact payload. Audit compiled test switches and command-line paths, including simulated profile-write failure, before public distribution. Check clean launch, recovery, save migration, rollback, focus and shutdown. A file allowlist cannot inspect every code path. |
+| Marketing and accessibility | Produce final artwork, actual gameplay screenshots, trailer and a private reviewer walkthrough. Verify all images, claims, language flags, age suitability and safe-area crops on the target build. [Draft and production checklist](docs/steam-019/store.md) |
+| Steamworks partner | Verify ownership, partner identity, dates, entitlements, app and depot IDs in the dashboard. Complete the [Content Survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) and establish support contact, pricing and store requirements only after authorization. No IDs, prices or BuildID are asserted here. |
+| Distribution QA | Run an authorized [SteamPipe preview](https://partner.steamgames.com/doc/sdk/uploading), then test the approved private branch in the client. Check install, update, verify, offline mode, overlay, disconnects, shutdown, default branch and depot access. [Templates](docs/steam-019/app_build.vdf) deliberately contain invalid identifiers. |
+| Valve and publisher | Submit the [store page for review](https://partner.steamgames.com/doc/store/review_process) before submitting the build. Confirm both approvals, any [onboarding delay](https://partner.steamgames.com/doc/gettingstarted/onboarding) and at least two weeks with a public Coming Soon page. The owner decides when to [release](https://partner.steamgames.com/doc/store/releasing). |
+
+Keep Steam Cloud, achievements, controller support, Steam Deck compatibility and additional language claims off the store page until independently verified. The detailed [local plan](docs/steam-019/README.md) records the remaining owner actions and scheduling margins.
+
+<!-- history -->
+
+## Historical review • 0.18-dev Ledger 04
 
 **Development build. Hold publication.** [Windows x64](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/880505adc43cc78646717b8316d7ee9658529d70) · [Current checks](docs/atlas-0.18/README.md) · [Rights inventory](docs/atlas-0.18/puvod.md) · [Machine trials](docs/atlas-0.18/hardware/README.md).
 
@@ -6,7 +39,6 @@
 - All 13 historical CHECK rows retain provenance questions. Two old images are excluded by this preset. Source history alone does not grant redistribution rights. Review directory.png and all player-facing content produced using generative tools against the [Steamworks Content Survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey?l=english).
 - Independent first sessions, accessibility review and legal clearance remain outstanding. No submission to Steam.
 
-<!-- history -->
 
 ## Previous review
 

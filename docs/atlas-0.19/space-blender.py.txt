@@ -1,0 +1,20 @@
+import bpy,sys,json,os,hashlib
+from pathlib import Path
+src=Path(sys.argv[-2])
+out=Path(sys.argv[-1])
+report={"version":bpy.app.version_string,"sources":[]}
+for f in sorted((src/"assets-raw/blender").rglob("*.blend")):
+ assert hashlib.sha256(f.read_bytes()).digest()
+ assert not f.read_bytes().startswith(b"version https://git-lfs")
+ res=bpy.ops.wm.open_mainfile(filepath=str(f),load_ui=False,use_scripts=False)
+ record={"source":f.relative_to(src).as_posix(),"status":sorted(res),"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"size":f.stat().st_size,"meshes":len(bpy.data.meshes),"objects":len(bpy.data.objects),"packed":sum(bool(i.packed_file) for i in bpy.data.images),"libraries":len(bpy.data.libraries),"externals":[]}
+ for name in sorted(set(bpy.utils.blend_paths(absolute=True, packed=False, local=False))):
+  path=Path(name)
+  row={"name":path.name,"exists":path.is_file()}
+  if path.is_file():
+   row["size"]=path.stat().st_size
+   row["sha256"]=hashlib.sha256(path.read_bytes()).hexdigest()
+   row["local"]=path.resolve().is_relative_to(src)
+  record["externals"].append(row)
+ report["sources"].append(record)
+ out.write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding="utf-8")

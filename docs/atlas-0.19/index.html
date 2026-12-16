@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odložené spisy · Výdejna a vyšetřování · 0.19-dev Field 02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#28231b;background:#141f1b;font:18px/1.48 Georgia,serif}main{max-width:1340px;margin:2.4vw auto;background:#efe6d0;box-shadow:0 12px 48px #0007;border:6px solid #392e22}header,section,footer{padding:clamp(16px,3vw,40px)}header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid #75634c60;padding-bottom:18px}
+small,.stamp,nav,button,summary{font:700 14px/1.35 Arial,sans-serif;letter-spacing:.025em}small{color:#812f1f;text-transform:uppercase;letter-spacing:.12em}
+nav,aside{display:flex;gap:8px;flex-wrap:wrap}a{color:#204665;text-underline-offset:.2em}nav a,button{padding:.68em 1em;text-decoration:none;background:#255954;color:#fff9eb;border:0;border-radius:2px;cursor:pointer}nav a:nth-child(2){background:#895019}nav a:nth-child(3){background:#36536e}
+a:hover,button:hover{filter:brightness(1.16)}:focus-visible{outline:3px solid #c24a2d;outline-offset:3px}
+h1,h2{margin:.12em 0;letter-spacing:-.03em;line-height:1.04;font-size:clamp(32px,4.7vw,68px)}h2{font-size:clamp(24px,3.2vw,40px)}p{max-width:79ch;margin:.6em 0 1em}section+section,footer{border-top:1px solid #75634c60}
+.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:20px 0 12px}button{background:#f9f4e7;color:#352a1e;border:1px solid #826e54}button[aria-pressed=true]{background:#233e56;color:white;border-color:#233e56}figure{margin:0}.stage{position:relative;overflow:auto;background:#111b17;border:5px solid #30291f;aspect-ratio:16/9}img,video{width:100%;display:block}#frame{width:100%}.stage.zoom #frame{width:200%;max-width:none}figcaption{padding:12px 0;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;margin-top:20px}.cards figure{background:#fffaf0;box-shadow:0 3px 8px #2c201525;padding:9px;min-width:0}.cards figcaption{padding:12px 6px 6px}.cards strong{display:block;color:#812f1f;font-size:19px}strong{font-weight:bold}
+.media{display:grid;gap:22px;grid-template-columns:1.25fr 1fr;align-items:center}video{background:#19251c;border:5px solid #fff9ec}footer{background:#e5d9bb;font-size:16px}footer p{max-width:100%}.stamp{color:#832e1d;border:2px solid;padding:7px 12px;display:inline-block}kbd{background:#fff9eb;border:1px solid #9a8b6a;border-radius:3px;padding:.05em .35em;font:700 16px Arial}
+@media(max-width:750px){main{margin:0;border:0}.media{grid-template-columns:1fr}nav a,button{padding:.6em .7em}}
+</style></head>
+<body><main>
+<header><small>Odložené spisy &nbsp; / &nbsp; 0.19-dev Field 02</small><nav><a href="journal/index.html">Deník a výstroj</a><a href="models.html">Místnosti a modely</a><a href="#mereni">Kontroly</a></nav></header>
+<section><small>01 &nbsp; / &nbsp; Služebna</small><h1>Kniha výbavy</h1>
+<p>Ve služebně stiskni <kbd>K</kbd>. Vlevo vyber nástroj a otoč ho v ruce. Vpravo porovnej povrchy. Než nákup potvrdíš, uvidíš jeho cenu i zůstatek.</p>
+<div class="tools"><aside><button id="older" aria-pressed="false">Před · Field 01</button><button id="now" aria-pressed="true">Po · Field 02</button><button id="spent" aria-pressed="false">Po zaplacení</button></aside><aside><button id="zoom" aria-pressed="false">Detail 2×</button><a id="open" href="book/confirmation.jpg">Celý snímek</a></aside></div>
+<figure><div class="stage" tabindex="0" aria-label="Při zvětšení lze posouvat šipkami"><img src="book/confirmation.jpg" id="frame" alt="Baterka Night Shift před potvrzením za 25 mincí"></div>
+<figcaption id="desc" aria-live="polite">Field 02 · Stejný okamžik v knize. Ze 40 mincí po potvrzení zbude 15. Štítek 0/8 říká, pro kolik nástrojů už tento povrch máš.</figcaption></figure>
+<noscript><a href="journal/confirmation.jpg">Před</a> · <a href="book/paid.jpg">Po nákupu</a></noscript>
+</section>
+<section class="media"><div><video controls preload="metadata" playsinline poster="journal/duo-confirmation.jpg" src="book/volba.mp4" aria-label="Dvojí nákup za 80 mincí se zvukem">Přehrát lze i přímo soubor MP4.</video></div>
+<div><small>02 &nbsp; / &nbsp; Druhý profil</small><h2>Dvě různé úpravy</h2><p>Night Shift na svítilně za 25 mincí. County Rescue na fotoaparátu za 55. Po novém spuštění zůstaly oba povrchy uložené a z původních 80 mincí nezbyla žádná.</p>
+<p><a href="book/volba.mp4">Záznam s herním zvukem</a> · <a href="journal/index.html">Detail v ruce a ve skříni</a></p></div></section>
+<section><small>03 &nbsp; / &nbsp; Vyšetřování</small><h2>Od výdejny k prvnímu záznamu</h2>
+<p>Kliknutím otevřeš původní snímek. Snímky s nákupy pocházejí z automatizovaných běhů Windows. Štětec a lampa jsou z testu náhledů ve zdrojovém projektu.</p>
+<div class="cards">
+<figure><a href="book/restart.jpg"><img loading="lazy" src="book/restart.jpg" alt="Po restartu"></a><figcaption><strong>Po restartu</strong>Zůstatek 15 mincí a uložený vzhled svítilny.</figcaption></figure>
+<figure><a href="book/hand.jpg"><img loading="lazy" src="book/hand.jpg" alt="V terénu"></a><figcaption><strong>V terénu</strong>Stejný povrch Night Shift v ruce po výjezdu.</figcaption></figure>
+<figure><a href="book/brush.jpg"><img loading="lazy" src="book/brush.jpg" alt="Štětec"></a><figcaption><strong>Štětec</strong>Náhled úpravy County Rescue v knize výbavy.</figcaption></figure>
+<figure><a href="book/lamp.jpg"><img loading="lazy" src="book/lamp.jpg" alt="Služebna"></a><figcaption><strong>Služebna</strong>Povrch stolní lampy ovládá druhá záložka.</figcaption></figure>
+<figure><a href="book/case.jpg"><img loading="lazy" src="book/case.jpg" alt="Případ"></a><figcaption><strong>Případ</strong>Počáteční otázka, odkazy do spisu a stav kariéry.</figcaption></figure>
+<figure><a href="journal/duo-field-camera.jpg"><img loading="lazy" src="journal/duo-field-camera.jpg" alt="Fotoaparát"></a><figcaption><strong>Fotoaparát</strong>Na druhém nástroji zůstala jiná povrchová úprava.</figcaption></figure>
+
+</div></section>
+<section id="mereni"><small>04 &nbsp; / &nbsp; Laboratorní deník</small><h2>Co se ověřovalo</h2>
+<p><a href="performance.md">FPS a 1% low</a> · <a href="investigation02.md">Vyšetřování v exportu</a> · <a href="history.md">Opakování případů</a> · <a href="history-career.md">Kariéra a obnova</a></p>
+<p><a href="models.html">189 modelů a 61 prostorů</a> · <a href="space.md">Průchodnost</a> · <a href="origin.md">Původ výstroje</a> · <a href="playtest/README.md">Nezávislé hraní</a></p>
+<p>Prostorové fotografie v rejstříku jsou z 0.18. Popisky rozlišují archivní pohledy, kontrolní vykreslení modelů a Windows Field 02.</p>
+</section>
+<footer><span class="stamp">VÝVOJOVÁ VERZE</span><p>16. 12. 2026 · <a href="../../wiki/vyvoj/stav-0-19.md">Stav vydání</a> · <a href="../../wiki/hra/navod-pro-hrace.md">Návod</a> · <a href="../../CURRENT.json">Manifest</a></p></footer>
+</main><script>
+const byId=id=>document.getElementById(id);
+const items={older:["journal/confirmation.jpg","Field 01 · Tmavá nabídka před nákupem svítilny Night Shift za 25 mincí."],now:["book/confirmation.jpg",byId("desc").textContent],spent:["book/paid.jpg","Field 02 · Potvrzený nákup. Po jediném odečtu zůstalo 15 mincí. U této úpravy je teď 1/8."]};
+for(const id of Object.keys(items))byId(id).onclick=()=>{const [src,label]=items[id];byId("frame").src=src;byId("frame").alt=label;byId("open").href=src;byId("desc").textContent=label;for(const k of Object.keys(items))byId(k).setAttribute("aria-pressed",String(k===id))};
+byId("zoom").onclick=()=>{const stage=byId("frame").parentElement;let zoomed=stage.classList.toggle("zoom");byId("zoom").setAttribute("aria-pressed",String(zoomed));stage.scrollLeft=stage.clientWidth*.5;stage.scrollTop=stage.clientHeight*.5;stage.focus({preventScroll:true})};
+</script></body></html>

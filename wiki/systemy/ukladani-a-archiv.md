@@ -7,6 +7,17 @@ aliases: [Save, Archiv]
 
 # Ukládání, archiv a kódy spisů
 
+## 0.19-dev Field 02 · 16. 12. 2026
+
+Formát spisu 1, kariéra 2 a vydání pravidel 6 mají odlišné účely. Před změnou verze si při zavřené hře zazálohuj celé `%APPDATA%/Odlozene-spisy`. Při návratu k R5 vrať také odpovídající zálohu profilu. [Kontroly obnovy](../../docs/atlas-0.19/history-career.md).
+
+[[vyvoj/stav-0-19|Stav vydání a otevřené kontroly]]
+
+<!-- current-field-02 -->
+<!-- history -->
+
+## Historie do 15. 12. 2026
+
 | Soubor (`user://`) | Obsah | Kdo zapisuje |
 |---|---|---|
 | `case_save.json` | rozehraný spis: nalezené stopy, přečtené, analýzy, výslechy, souvislosti, poznámky, razítka, nápovědy, **koncept protokolu (`draft`)**, **číslo pokusu (`run_id`)**, odemčené a **otevřené dveře s úhlem křídla (`door_open`)**, poloha a natočení hráče, herní čas | `case_file.gd` (schéma 1), automaticky každých 20 s a po zavření deníku |

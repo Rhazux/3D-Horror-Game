@@ -1,0 +1,12 @@
+"AppBuild"
+{
+    "AppID" "OWNER_APP_ID"
+    "Desc" "Shelved Files | Field 01 | local mapping"
+    "Preview" "1"
+    "ContentRoot" "..\content"
+    "BuildOutput" "..\output"
+    "Depots"
+    {
+        "OWNER_DEPOT_ID" "depot_build.vdf"
+    }
+}

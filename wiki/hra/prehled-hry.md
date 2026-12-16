@@ -7,6 +7,17 @@ aliases: [O hře]
 
 # Přehled hry
 
+## 0.19-dev Field 02 · 16. 12. 2026
+
+Základní postup vysvětluje [[hra/navod-pro-hrace]]. V kanceláři otevírá K knihu výbavy. V případu začni přes J, prohlédni rub a porovnej dva nezávislé podklady.
+
+[[vyvoj/stav-0-19|Stav vydání a otevřené kontroly]]
+
+<!-- current-field-02 -->
+<!-- history -->
+
+## Historie do 15. 12. 2026
+
 V [[stav-0-17|0.17-dev]] je první adresou původní nemocnice sv. Anny. Vedle ní slouží kino, poštovní třídírna a kaple. Nové případy používají kódy N??4. Číslo směny ani shoda otisku samy nezaručují doložené obvinění. [[navod-pro-hrace|První výjezd bez řešení]]
 
 **Odložené spisy** jsou český detektivní horor z pohledu první osoby pro Windows (Godot 4.7). Hráč je vyšetřovatel oddělení znovuotevřených spisů. Převezme starý nevyřešený případ, vstoupí do opuštěné nemocnice sv. Anny a z fyzických stop, záznamů a výslechů určí:

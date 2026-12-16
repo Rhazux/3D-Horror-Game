@@ -1,0 +1,160 @@
+"DepotBuild"
+{
+    "DepotID" "OWNER_DEPOT_ID"
+    "FileMapping"
+    {
+        "LocalPath" "LICENSE.txt"
+        "DepotPath" "."
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Odlozene-spisy.exe"
+        "DepotPath" "."
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Odlozene-spisy.pck"
+        "DepotPath" "."
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "START_HERE.txt"
+        "DepotPath" "."
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "THIRD_PARTY.txt"
+        "DepotPath" "."
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\Anton-OFL.txt"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\CrimsonText-OFL.txt"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\field-frame-stability.patch"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\Godot-components.txt"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\Godot-COPYRIGHT.txt"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\Godot-MIT.txt"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\Godot-runtime.txt"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\GPL-2.0.txt"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\Liberation-1-LICENSE.txt"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\Liberation-2-OFL.txt"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\pause-subtree.patch"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\pipeline-threshold.patch"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\reflection-atlas.patch"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\sdfgi-frame-balance.patch"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\sdfgi-predict-strip.patch"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\sdfgi-shared-grid.patch"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\shadow-atlas-version.patch"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\soft-shadow-taps.patch"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\TeXGyreCursor-GUST.txt"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\wall-shadow-culling.patch"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+    "FileMapping"
+    {
+        "LocalPath" "Licence\zero-contribution-local-lights.patch"
+        "DepotPath" "Licence"
+        "Recursive" "0"
+    }
+}

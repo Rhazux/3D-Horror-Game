@@ -7,6 +7,17 @@ aliases: [Optimalizace, Performance, FPS]
 
 # Výkon a optimalizace
 
+## 0.19-dev Field 02 · 16. 12. 2026
+
+Aktuální párové měření a přesnou metodiku najdeš ve [výsledcích Field 02](../../docs/atlas-0.19/performance.md). Historické výsledky R5 mají vlastní vzorek.
+
+[[vyvoj/stav-0-19|Stav vydání a otevřené kontroly]]
+
+<!-- current-field-02 -->
+<!-- history -->
+
+## Historie do 15. 12. 2026
+
 ## 0.18-dev Ledger 05 · High R5 · 15. 12. 2026
 
 Při otočce za běhu v chodbě A vyšel průměr 126,7 → 127,0 FPS a 1% low 102,3 → 100,4 FPS. Do 8,33 ms se v R5 vešlo 72,6 % snímků otočky. Stabilních 120–144 FPS se zatím nepodařilo dosáhnout.

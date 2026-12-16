@@ -7,6 +7,17 @@ aliases: [Atmosféra, DreadAtmosphere, Dread]
 
 # Jednotná hororová atmosféra
 
+## 0.19-dev Field 02 · 16. 12. 2026
+
+Kontrola [historie](../../docs/atlas-0.19/history.md) vzorkuje čtyři klidové události na začátku. Z toho nelze usuzovat na kvalitu celého zvukového průběhu ani prostorový poslech člověkem.
+
+[[vyvoj/stav-0-19|Stav vydání a otevřené kontroly]]
+
+<!-- current-field-02 -->
+<!-- history -->
+
+## Historie do 15. 12. 2026
+
 ## 0.14.1-dev · okna a předměty
 
 Déšť využívá vlastní souřadnice skutečných tabulí v lomeném ostění kaple. Prosklení dveří je mimo soubor venkovních oken. Blesk vychází z vybraného okenního otvoru. Zvuk dopadu se řídí povrchem a může vzniknout až po uvolnění tělesa. Zmrazení po uklidnění zachová dosaženou polohu a náklon. Mezi událostmi je opět dostupná ozvěna. [Scénář atmosféry](../../src/scripts/events/dread_atmosphere.gd) · [Ukázky s původním zvukem](../../docs/atlas-0.14.1/README.md)

@@ -7,6 +7,17 @@ aliases: [QA]
 
 # Testy a kontroly
 
+## 0.19-dev Field 02 · 16. 12. 2026
+
+Pro kontrolu vydání spusť z kořene `python tools/latency/field_019/verify.py --self-test --package <ZIP>`. Nezávislé vyhodnocení dokumentů je v `independent.py`. Postup, rozsah a odchylky jsou v [atlasu](../../docs/atlas-0.19/README.md). Pro starší generátory viz [porovnání](../../docs/atlas-0.19/legacy.md).
+
+[[vyvoj/stav-0-19|Stav vydání a otevřené kontroly]]
+
+<!-- current-field-02 -->
+<!-- history -->
+
+## Historie do 15. 12. 2026
+
 ## 0.18-dev Ledger 05 · High R5 · 15. 12. 2026
 
 Na RTX 4060 Laptop proběhlo 24 měření v nativním 1920 × 1080 High. Každou mapu jsme projeli třikrát v R4 a třikrát v R5. Porovnali jsme 48 dvojic ze stejných kamer. Po stažení prošla kontrola 26 souborů, čtyři automatická vyšetřování s výsledkem 2/2 včetně archivu, tři kontroly focení a zápisu a tři otevření při současném pokusu vyvolat pauzu.

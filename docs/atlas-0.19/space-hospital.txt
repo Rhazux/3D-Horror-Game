@@ -1,0 +1,63 @@
+Godot Engine v4.7.2.stable.custom_build - https://godotengine.org
+
+MAP 0 N113-AAA8T-A
+Detaily: vloženo 411, přeskočeno (nevešlo se) 46
+ROOMS 0 15 ["lobby", "corrA", "r104", "r103", "staff", "nurse", "exam", "janitor", "office", "corrB", "records", "or", "tech", "storage", "morgue"]
+FIT N113-AAA8T-A bodies 161 doors 16 hits 0 pairs 4
+PAIR chair (1.83, 0.22, 2.79) / @MeshInstance3D@1444 (0.75, -0.05, -1.5)
+PAIR chair (9.59, 0.22, -0.03) / @MeshInstance3D@1456 (10.75, -0.05, -0.5)
+PAIR wheelchair (28.34, 0.39, 10.67) / @MeshInstance3D@1472 (24.0, -0.05, 10.0)
+PAIR rubble (33.0, 0.6, 10.0) / CaseHospital (33.6, 1.15, 10.0)
+DOORS 0 16 WINDOWS 13
+ENTRY -120 0 @Node3D@2280/@AnimatableBody3D@2281/@MeshInstance3D@2286
+ENTRY -110 0 @Node3D@2280/@AnimatableBody3D@2281/@MeshInstance3D@2286
+ENTRY -100 0 @Node3D@2280/@AnimatableBody3D@2281/@MeshInstance3D@2286
+ENTRY -90 0 @Node3D@2280/@AnimatableBody3D@2281/@MeshInstance3D@2286
+ENTRY -80 0 @Node3D@2280/@AnimatableBody3D@2281/@MeshInstance3D@2286
+ENTRY -70 0 @Node3D@2280/@AnimatableBody3D@2281/@MeshInstance3D@2286
+ENTRY -60 0 @Node3D@2280/@AnimatableBody3D@2281/@MeshInstance3D@2286
+ENTRY -50 0 @Node3D@2280/@AnimatableBody3D@2281/@MeshInstance3D@2286
+ENTRY -40 0 @Node3D@2280/@AnimatableBody3D@2281/@MeshInstance3D@2286
+ENTRY -30 0 @Node3D@2280/@AnimatableBody3D@2281/@MeshInstance3D@2286
+ENTRY -20 0 @Node3D@2280/@AnimatableBody3D@2281/@MeshInstance3D@2286
+ENTRY -10 0 @Node3D@2280/@AnimatableBody3D@2281/@MeshInstance3D@2286
+ENTRY 0 63 -
+ENTRY 10 0 @Node3D@2280/@AnimatableBody3D@2289/@MeshInstance3D@2293
+ENTRY 20 0 @Node3D@2280/@AnimatableBody3D@2289/@MeshInstance3D@2293
+ENTRY 30 0 @Node3D@2280/@AnimatableBody3D@2289/@MeshInstance3D@2293
+ENTRY 40 0 @Node3D@2280/@AnimatableBody3D@2289/@MeshInstance3D@2293
+ENTRY 50 0 @Node3D@2280/@AnimatableBody3D@2289/@MeshInstance3D@2293
+ENTRY 60 0 @Node3D@2280/@AnimatableBody3D@2289/@MeshInstance3D@2293
+ENTRY 70 0 @Node3D@2280/@AnimatableBody3D@2289/@MeshInstance3D@2293
+ENTRY 80 0 @Node3D@2280/@AnimatableBody3D@2289/@MeshInstance3D@2293
+ENTRY 90 0 @Node3D@2280/@AnimatableBody3D@2289/@MeshInstance3D@2293
+ENTRY 100 0 @Node3D@2280/@AnimatableBody3D@2289/@MeshInstance3D@2293
+ENTRY 110 0 @Node3D@2280/@AnimatableBody3D@2289/@MeshInstance3D@2293
+ENTRY 120 0 @Node3D@2280/@AnimatableBody3D@2289/@MeshInstance3D@2293
+door Door_or_l              at (23.11, 0.0, 8.5) w0.885 h2.280  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map0_Door_or_l.png]
+door Door_or_r              at (24.89, 0.0, 8.5) w0.885 h2.280  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map0_Door_or_r.png]
+door Door_r103              at (4.5, 0.0, -12.55) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map0_Door_r103.png]
+door Door_r104              at (4.5, 0.0, -2.55) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map0_Door_r104.png]
+door Door_records           at (16.45, 0.0, 8.5) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map0_Door_records.png]
+door Door_staff             at (4.5, 0.0, -22.05) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map0_Door_staff.png]
+door Door_stairs            at (5.45, 0.0, -26.0) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map0_Door_stairs.png]
+door Door_storage           at (16.95, 0.0, 11.5) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map0_Door_storage.png]
+door Door_tech              at (30.45, 0.0, 8.5) w1.100 h2.190  gaps cm² { "hinge": 0, "latch": 0, "top": 0, "leaf": 0, "around": 0 }  top rows 0  swing clear  -> OK  [map0_Door_tech.png]
+window at (4.16, 1.3, 13.81) 1.20x2.45  see-through cm² 0 -> OK
+window at (7.84, 1.3, 13.81) 1.20x2.45  see-through cm² 0 -> OK
+window at (1.0, 1.7, 14.0) 2.32x1.42  see-through cm² 0 -> OK
+window at (11.0, 1.7, 14.0) 2.32x1.42  see-through cm² 0 -> OK
+window at (-3.0, 1.7, 11.5) 1.92x1.42  see-through cm² 0 -> OK
+window at (-3.0, 1.7, -3.5) 1.32x1.42  see-through cm² 0 -> OK
+window at (-3.0, 1.7, -12.0) 1.52x1.42  see-through cm² 0 -> OK
+window at (-3.0, 1.7, -21.5) 1.52x1.42  see-through cm² 0 -> OK
+window at (14.0, 1.67, -8.5) 1.72x1.37  see-through cm² 0 -> OK
+window at (14.0, 1.67, -21.5) 1.52x1.37  see-through cm² 0 -> OK
+window at (17.5, 2.1, 18.0) 1.12x0.72  see-through cm² 0 -> OK
+window at (25.0, 2.15, 18.0) 1.32x0.62  see-through cm² 0 -> OK
+window at (31.0, 2.15, 18.0) 1.32x0.62  see-through cm² 0 -> OK
+wall doorway  lobby              at (6.0, 1.36, 4.0)  2.76 x 2.64 m from y 0.06 (4550 cells)
+wall HOLE     lobby              at (6.0, 1.32, 14.0)  0.04 x 2.56 m from y 0.06 (63 cells)
+wall doorway  corrB              at (34.0, 1.16, 10.0)  1.52 x 2.24 m from y 0.06 (2026 cells)
+PROBES 0 rays 1981392 swing 1440 panels 0
+PROBLEMS 1

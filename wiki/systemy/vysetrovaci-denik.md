@@ -7,6 +7,17 @@ aliases: [Deník, Journal, case_journal]
 
 # Vyšetřovací deník a terminál
 
+## 0.19-dev Field 02 · 16. 12. 2026
+
+U důkazu si poznamenej vlastní vysvětlení, připni je a porovnej dva podklady. Klávesa J zavře terminál, Backspace vrací z laboratoře do knihy. Obchod přes K ve služebně využívá tutéž paletu, textury a typografii.
+
+[[vyvoj/stav-0-19|Stav vydání a otevřené kontroly]]
+
+<!-- current-field-02 -->
+<!-- history -->
+
+## Historie do 15. 12. 2026
+
 Soubor `src/scripts/cases/case_journal.gd`. Otevírá se klávesou **J** (nebo automaticky po použití stopy). Navrhuje se v pevném rozměru 1720 × 1000 bodů a celý kořen se škáluje na rozlišení okna.
 
 ## Vzhled

@@ -7,6 +7,17 @@ aliases: [Build, Export]
 
 # Export a synchronizace s PC
 
+## 0.19-dev Field 02 · 16. 12. 2026
+
+Godot 4.7.2, Windows Desktop x64. V oddělené výstupní složce sestav `Godot --headless --path src --export-pack "Windows Desktop" <absolutní-cesta-k-PCK>`. Přiřaď vlastní šablonu High R5 dle SHA v [manifestu](../../CURRENT.json) a přidej licence. [Kontrola](../../docs/steam-019/README.md) porovnává přesný seznam souborů, jejich obsah a hlavičky. Steam Preview zůstává místní.
+
+[[vyvoj/stav-0-19|Stav vydání a otevřené kontroly]]
+
+<!-- current-field-02 -->
+<!-- history -->
+
+## Historie do 15. 12. 2026
+
 ## 0.18-dev Ledger 05 · High R5 · 15. 12. 2026
 
 Na zdroje šablony R4 aplikuj `tools/engine/field-frame-stability.patch`. Sestav stejnou Windows šablonu Godotu 4.7.2 podle `tools/engine/README.md`. Revize [45852b828](https://github.com/Rhazux/3D-Horror-Game/tree/45852b828069913ce1a1e20077b95aefb806b616/tools/engine). Pro vytvoření shodného balíčku použij `tools/latency/field_01809/rebuild_field.py`. Měřený renderer je v EXE s SHA-256 `e2c48fe71eea0350ce56ac6816978121aa4f06516c791a4b08dc11e32e348530`.

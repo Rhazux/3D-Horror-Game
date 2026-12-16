@@ -1,0 +1,1960 @@
+{
+  "candidate": "0.19-dev Field 02",
+  "source_ref": "1f3ac852",
+  "input_count": 158,
+  "sha256": {
+    "exe": "e2c48fe71eea0350ce56ac6816978121aa4f06516c791a4b08dc11e32e348530",
+    "pck": "b05fe9f2a22a9ae27cdc2b6a502fbd1829c7c0a0c96d8937770985f9293b004f",
+    "driver": "9762e628e31b3ec82be149b91d9b9279920ea70e79e45677bf5e7f37e2132ed3"
+  },
+  "input_sha256": "c819f2b5134c003330efa7359d7119d2217d1184ac88a05798640a8a5bafd529",
+  "cells": {
+    "1.1": {
+      "address": "St. Anne’s Hospital",
+      "level": "Beginner"
+    },
+    "1.2": {
+      "address": "St. Anne’s Hospital",
+      "level": "Investigator"
+    },
+    "1.3": {
+      "address": "St. Anne’s Hospital",
+      "level": "Specialist"
+    },
+    "1.4": {
+      "address": "St. Anne’s Hospital",
+      "level": "Expert"
+    },
+    "2.1": {
+      "address": "Greywick Picture House",
+      "level": "Beginner"
+    },
+    "2.2": {
+      "address": "Greywick Picture House",
+      "level": "Investigator"
+    },
+    "2.3": {
+      "address": "Greywick Picture House",
+      "level": "Specialist"
+    },
+    "2.4": {
+      "address": "Greywick Picture House",
+      "level": "Expert"
+    },
+    "3.1": {
+      "address": "North Quay Sorting Office",
+      "level": "Beginner"
+    },
+    "3.2": {
+      "address": "North Quay Sorting Office",
+      "level": "Investigator"
+    },
+    "3.3": {
+      "address": "North Quay Sorting Office",
+      "level": "Specialist"
+    },
+    "3.4": {
+      "address": "North Quay Sorting Office",
+      "level": "Expert"
+    },
+    "4.1": {
+      "address": "Blackthorn Chapel",
+      "level": "Beginner"
+    },
+    "4.2": {
+      "address": "Blackthorn Chapel",
+      "level": "Investigator"
+    },
+    "4.3": {
+      "address": "Blackthorn Chapel",
+      "level": "Specialist"
+    },
+    "4.4": {
+      "address": "Blackthorn Chapel",
+      "level": "Expert"
+    }
+  },
+  "generation": {
+    "accepted": 10000,
+    "claims": 29025,
+    "layout_rejected": 304,
+    "rerolled": 284,
+    "by_method": {
+      "blood": 1640,
+      "chain": 4180,
+      "clock": 2329,
+      "witness": 1851
+    },
+    "by_trail": {
+      "counter": 2509,
+      "duplicate": 2423,
+      "overnight": 2508,
+      "press": 2560
+    },
+    "by_edge": {
+      "notch": 3293,
+      "stripe": 3378,
+      "stud": 3329
+    },
+    "by_proof": {
+      "blood/counter": 395,
+      "blood/duplicate": 398,
+      "blood/overnight": 402,
+      "blood/press": 445,
+      "chain/counter": 1044,
+      "chain/duplicate": 991,
+      "chain/overnight": 1053,
+      "chain/press": 1092,
+      "clock/counter": 587,
+      "clock/duplicate": 581,
+      "clock/overnight": 604,
+      "clock/press": 557,
+      "witness/counter": 483,
+      "witness/duplicate": 453,
+      "witness/overnight": 449,
+      "witness/press": 466
+    },
+    "by_claim_count": {
+      "2": 3715,
+      "3": 3865,
+      "4": 2100,
+      "5": 320
+    },
+    "by_attempt": {
+      "0": 9716,
+      "1": 266,
+      "2": 16,
+      "3": 2
+    },
+    "by_time_rule": {
+      "bounded": 3956,
+      "corrected": 2329,
+      "fixed": 3715
+    },
+    "moved": 1696,
+    "generation_ms": {
+      "p50": 39.788,
+      "p95": 98.064,
+      "p99": 151.775,
+      "p100": 1002.546
+    },
+    "candidate_attempts": 10304,
+    "invalid_returned": 0,
+    "bounded_choice": 0,
+    "data_replay_spot_checks": 200,
+    "independent_unique": 10000,
+    "eight_sectors": 10000,
+    "by_cell": {
+      "1.1": {
+        "accepted": 625,
+        "claims": 1488,
+        "layout_rejected": 3,
+        "rerolled": 3,
+        "by_method": {
+          "blood": 71,
+          "chain": 181,
+          "clock": 238,
+          "witness": 135
+        },
+        "by_trail": {
+          "counter": 181,
+          "duplicate": 144,
+          "overnight": 158,
+          "press": 142
+        },
+        "by_edge": {
+          "notch": 225,
+          "stripe": 206,
+          "stud": 194
+        },
+        "by_proof": {
+          "blood/counter": 17,
+          "blood/duplicate": 17,
+          "blood/overnight": 20,
+          "blood/press": 17,
+          "chain/counter": 52,
+          "chain/duplicate": 44,
+          "chain/overnight": 36,
+          "chain/press": 49,
+          "clock/counter": 68,
+          "clock/duplicate": 52,
+          "clock/overnight": 67,
+          "clock/press": 51,
+          "witness/counter": 44,
+          "witness/duplicate": 31,
+          "witness/overnight": 35,
+          "witness/press": 25
+        },
+        "by_claim_count": {
+          "2": 387,
+          "3": 238
+        },
+        "by_attempt": {
+          "0": 622,
+          "1": 3
+        },
+        "by_time_rule": {
+          "corrected": 238,
+          "fixed": 387
+        },
+        "moved": 0,
+        "generation_ms": {
+          "p50": 26.949,
+          "p95": 40.147,
+          "p99": 54.922,
+          "p100": 266.074
+        }
+      },
+      "1.2": {
+        "accepted": 625,
+        "claims": 1400,
+        "layout_rejected": 6,
+        "rerolled": 6,
+        "by_method": {
+          "blood": 78,
+          "chain": 262,
+          "clock": 150,
+          "witness": 135
+        },
+        "by_trail": {
+          "counter": 168,
+          "duplicate": 167,
+          "overnight": 132,
+          "press": 158
+        },
+        "by_edge": {
+          "notch": 186,
+          "stripe": 216,
+          "stud": 223
+        },
+        "by_proof": {
+          "blood/counter": 21,
+          "blood/duplicate": 25,
+          "blood/overnight": 11,
+          "blood/press": 21,
+          "chain/counter": 69,
+          "chain/duplicate": 67,
+          "chain/overnight": 52,
+          "chain/press": 74,
+          "clock/counter": 40,
+          "clock/duplicate": 49,
+          "clock/overnight": 26,
+          "clock/press": 35,
+          "witness/counter": 38,
+          "witness/duplicate": 26,
+          "witness/overnight": 43,
+          "witness/press": 28
+        },
+        "by_claim_count": {
+          "2": 475,
+          "3": 150
+        },
+        "by_attempt": {
+          "0": 619,
+          "1": 6
+        },
+        "by_time_rule": {
+          "corrected": 150,
+          "fixed": 475
+        },
+        "moved": 0,
+        "generation_ms": {
+          "p50": 32.635,
+          "p95": 48.982,
+          "p99": 65.602,
+          "p100": 151.775
+        }
+      },
+      "1.3": {
+        "accepted": 625,
+        "claims": 2243,
+        "layout_rejected": 36,
+        "rerolled": 35,
+        "by_method": {
+          "blood": 68,
+          "chain": 271,
+          "clock": 161,
+          "witness": 125
+        },
+        "by_trail": {
+          "counter": 154,
+          "duplicate": 147,
+          "overnight": 166,
+          "press": 158
+        },
+        "by_edge": {
+          "notch": 207,
+          "stripe": 216,
+          "stud": 202
+        },
+        "by_proof": {
+          "blood/counter": 18,
+          "blood/duplicate": 14,
+          "blood/overnight": 18,
+          "blood/press": 18,
+          "chain/counter": 60,
+          "chain/duplicate": 58,
+          "chain/overnight": 78,
+          "chain/press": 75,
+          "clock/counter": 40,
+          "clock/duplicate": 37,
+          "clock/overnight": 48,
+          "clock/press": 36,
+          "witness/counter": 36,
+          "witness/duplicate": 38,
+          "witness/overnight": 22,
+          "witness/press": 29
+        },
+        "by_claim_count": {
+          "3": 328,
+          "4": 226,
+          "5": 71
+        },
+        "by_attempt": {
+          "0": 590,
+          "1": 34,
+          "2": 1
+        },
+        "by_time_rule": {
+          "bounded": 464,
+          "corrected": 161
+        },
+        "moved": 207,
+        "generation_ms": {
+          "p50": 48.289,
+          "p95": 89.001,
+          "p99": 120.581,
+          "p100": 146.054
+        }
+      },
+      "1.4": {
+        "accepted": 625,
+        "claims": 2222,
+        "layout_rejected": 57,
+        "rerolled": 53,
+        "by_method": {
+          "blood": 69,
+          "chain": 286,
+          "clock": 162,
+          "witness": 108
+        },
+        "by_trail": {
+          "counter": 147,
+          "duplicate": 163,
+          "overnight": 151,
+          "press": 164
+        },
+        "by_edge": {
+          "notch": 188,
+          "stripe": 231,
+          "stud": 206
+        },
+        "by_proof": {
+          "blood/counter": 17,
+          "blood/duplicate": 16,
+          "blood/overnight": 16,
+          "blood/press": 20,
+          "chain/counter": 67,
+          "chain/duplicate": 73,
+          "chain/overnight": 73,
+          "chain/press": 73,
+          "clock/counter": 38,
+          "clock/duplicate": 44,
+          "clock/overnight": 39,
+          "clock/press": 41,
+          "witness/counter": 25,
+          "witness/duplicate": 30,
+          "witness/overnight": 23,
+          "witness/press": 30
+        },
+        "by_claim_count": {
+          "3": 342,
+          "4": 219,
+          "5": 64
+        },
+        "by_attempt": {
+          "0": 572,
+          "1": 50,
+          "2": 2,
+          "3": 1
+        },
+        "by_time_rule": {
+          "bounded": 463,
+          "corrected": 162
+        },
+        "moved": 185,
+        "generation_ms": {
+          "p50": 73.043,
+          "p95": 153.91,
+          "p99": 223.612,
+          "p100": 333.496
+        }
+      },
+      "2.1": {
+        "accepted": 625,
+        "claims": 1463,
+        "layout_rejected": 4,
+        "rerolled": 4,
+        "by_method": {
+          "blood": 145,
+          "chain": 187,
+          "clock": 213,
+          "witness": 80
+        },
+        "by_trail": {
+          "counter": 157,
+          "duplicate": 134,
+          "overnight": 167,
+          "press": 167
+        },
+        "by_edge": {
+          "notch": 179,
+          "stripe": 227,
+          "stud": 219
+        },
+        "by_proof": {
+          "blood/counter": 35,
+          "blood/duplicate": 36,
+          "blood/overnight": 34,
+          "blood/press": 40,
+          "chain/counter": 49,
+          "chain/duplicate": 29,
+          "chain/overnight": 54,
+          "chain/press": 55,
+          "clock/counter": 54,
+          "clock/duplicate": 45,
+          "clock/overnight": 61,
+          "clock/press": 53,
+          "witness/counter": 19,
+          "witness/duplicate": 24,
+          "witness/overnight": 18,
+          "witness/press": 19
+        },
+        "by_claim_count": {
+          "2": 412,
+          "3": 213
+        },
+        "by_attempt": {
+          "0": 621,
+          "1": 4
+        },
+        "by_time_rule": {
+          "corrected": 213,
+          "fixed": 412
+        },
+        "moved": 0,
+        "generation_ms": {
+          "p50": 26.907,
+          "p95": 41.763,
+          "p99": 56.504,
+          "p100": 184.709
+        }
+      },
+      "2.2": {
+        "accepted": 625,
+        "claims": 1401,
+        "layout_rejected": 5,
+        "rerolled": 5,
+        "by_method": {
+          "blood": 130,
+          "chain": 278,
+          "clock": 151,
+          "witness": 66
+        },
+        "by_trail": {
+          "counter": 151,
+          "duplicate": 163,
+          "overnight": 161,
+          "press": 150
+        },
+        "by_edge": {
+          "notch": 225,
+          "stripe": 188,
+          "stud": 212
+        },
+        "by_proof": {
+          "blood/counter": 31,
+          "blood/duplicate": 30,
+          "blood/overnight": 37,
+          "blood/press": 32,
+          "chain/counter": 72,
+          "chain/duplicate": 70,
+          "chain/overnight": 74,
+          "chain/press": 62,
+          "clock/counter": 34,
+          "clock/duplicate": 47,
+          "clock/overnight": 33,
+          "clock/press": 37,
+          "witness/counter": 14,
+          "witness/duplicate": 16,
+          "witness/overnight": 17,
+          "witness/press": 19
+        },
+        "by_claim_count": {
+          "2": 474,
+          "3": 151
+        },
+        "by_attempt": {
+          "0": 620,
+          "1": 5
+        },
+        "by_time_rule": {
+          "corrected": 151,
+          "fixed": 474
+        },
+        "moved": 0,
+        "generation_ms": {
+          "p50": 33.399,
+          "p95": 50.718,
+          "p99": 67.184,
+          "p100": 187.397
+        }
+      },
+      "2.3": {
+        "accepted": 625,
+        "claims": 2247,
+        "layout_rejected": 43,
+        "rerolled": 39,
+        "by_method": {
+          "blood": 150,
+          "chain": 271,
+          "clock": 149,
+          "witness": 55
+        },
+        "by_trail": {
+          "counter": 144,
+          "duplicate": 158,
+          "overnight": 147,
+          "press": 176
+        },
+        "by_edge": {
+          "notch": 218,
+          "stripe": 180,
+          "stud": 227
+        },
+        "by_proof": {
+          "blood/counter": 32,
+          "blood/duplicate": 35,
+          "blood/overnight": 37,
+          "blood/press": 46,
+          "chain/counter": 61,
+          "chain/duplicate": 62,
+          "chain/overnight": 69,
+          "chain/press": 79,
+          "clock/counter": 36,
+          "clock/duplicate": 41,
+          "clock/overnight": 34,
+          "clock/press": 38,
+          "witness/counter": 15,
+          "witness/duplicate": 20,
+          "witness/overnight": 7,
+          "witness/press": 13
+        },
+        "by_claim_count": {
+          "3": 287,
+          "4": 304,
+          "5": 34
+        },
+        "by_attempt": {
+          "0": 586,
+          "1": 35,
+          "2": 4
+        },
+        "by_time_rule": {
+          "bounded": 476,
+          "corrected": 149
+        },
+        "moved": 223,
+        "generation_ms": {
+          "p50": 50.389,
+          "p95": 83.399,
+          "p99": 119.588,
+          "p100": 401.036
+        }
+      },
+      "2.4": {
+        "accepted": 625,
+        "claims": 2212,
+        "layout_rejected": 49,
+        "rerolled": 45,
+        "by_method": {
+          "blood": 149,
+          "chain": 266,
+          "clock": 133,
+          "witness": 77
+        },
+        "by_trail": {
+          "counter": 151,
+          "duplicate": 157,
+          "overnight": 169,
+          "press": 148
+        },
+        "by_edge": {
+          "notch": 205,
+          "stripe": 205,
+          "stud": 215
+        },
+        "by_proof": {
+          "blood/counter": 34,
+          "blood/duplicate": 43,
+          "blood/overnight": 40,
+          "blood/press": 32,
+          "chain/counter": 63,
+          "chain/duplicate": 70,
+          "chain/overnight": 66,
+          "chain/press": 67,
+          "clock/counter": 38,
+          "clock/duplicate": 26,
+          "clock/overnight": 37,
+          "clock/press": 32,
+          "witness/counter": 16,
+          "witness/duplicate": 18,
+          "witness/overnight": 26,
+          "witness/press": 17
+        },
+        "by_claim_count": {
+          "3": 321,
+          "4": 271,
+          "5": 33
+        },
+        "by_attempt": {
+          "0": 580,
+          "1": 41,
+          "2": 4
+        },
+        "by_time_rule": {
+          "bounded": 492,
+          "corrected": 133
+        },
+        "moved": 204,
+        "generation_ms": {
+          "p50": 75.383,
+          "p95": 123.072,
+          "p99": 181.047,
+          "p100": 1002.546
+        }
+      },
+      "3.1": {
+        "accepted": 625,
+        "claims": 1358,
+        "layout_rejected": 1,
+        "rerolled": 1,
+        "by_method": {
+          "blood": 100,
+          "chain": 266,
+          "clock": 108,
+          "witness": 151
+        },
+        "by_trail": {
+          "counter": 130,
+          "duplicate": 160,
+          "overnight": 156,
+          "press": 179
+        },
+        "by_edge": {
+          "notch": 209,
+          "stripe": 203,
+          "stud": 213
+        },
+        "by_proof": {
+          "blood/counter": 29,
+          "blood/duplicate": 20,
+          "blood/overnight": 19,
+          "blood/press": 32,
+          "chain/counter": 54,
+          "chain/duplicate": 64,
+          "chain/overnight": 73,
+          "chain/press": 75,
+          "clock/counter": 18,
+          "clock/duplicate": 35,
+          "clock/overnight": 28,
+          "clock/press": 27,
+          "witness/counter": 29,
+          "witness/duplicate": 41,
+          "witness/overnight": 36,
+          "witness/press": 45
+        },
+        "by_claim_count": {
+          "2": 517,
+          "3": 108
+        },
+        "by_attempt": {
+          "0": 624,
+          "1": 1
+        },
+        "by_time_rule": {
+          "corrected": 108,
+          "fixed": 517
+        },
+        "moved": 0,
+        "generation_ms": {
+          "p50": 27.076,
+          "p95": 39.305,
+          "p99": 49.813,
+          "p100": 178.96
+        }
+      },
+      "3.2": {
+        "accepted": 625,
+        "claims": 1325,
+        "layout_rejected": 4,
+        "rerolled": 4,
+        "by_method": {
+          "blood": 77,
+          "chain": 347,
+          "clock": 75,
+          "witness": 126
+        },
+        "by_trail": {
+          "counter": 151,
+          "duplicate": 153,
+          "overnight": 159,
+          "press": 162
+        },
+        "by_edge": {
+          "notch": 196,
+          "stripe": 213,
+          "stud": 216
+        },
+        "by_proof": {
+          "blood/counter": 20,
+          "blood/duplicate": 20,
+          "blood/overnight": 17,
+          "blood/press": 20,
+          "chain/counter": 84,
+          "chain/duplicate": 86,
+          "chain/overnight": 89,
+          "chain/press": 88,
+          "clock/counter": 9,
+          "clock/duplicate": 18,
+          "clock/overnight": 24,
+          "clock/press": 24,
+          "witness/counter": 38,
+          "witness/duplicate": 29,
+          "witness/overnight": 29,
+          "witness/press": 30
+        },
+        "by_claim_count": {
+          "2": 550,
+          "3": 75
+        },
+        "by_attempt": {
+          "0": 621,
+          "1": 4
+        },
+        "by_time_rule": {
+          "corrected": 75,
+          "fixed": 550
+        },
+        "moved": 0,
+        "generation_ms": {
+          "p50": 32.786,
+          "p95": 51.065,
+          "p99": 73.858,
+          "p100": 138.889
+        }
+      },
+      "3.3": {
+        "accepted": 625,
+        "claims": 2171,
+        "layout_rejected": 33,
+        "rerolled": 28,
+        "by_method": {
+          "blood": 79,
+          "chain": 341,
+          "clock": 77,
+          "witness": 128
+        },
+        "by_trail": {
+          "counter": 163,
+          "duplicate": 128,
+          "overnight": 158,
+          "press": 176
+        },
+        "by_edge": {
+          "notch": 223,
+          "stripe": 206,
+          "stud": 196
+        },
+        "by_proof": {
+          "blood/counter": 20,
+          "blood/duplicate": 18,
+          "blood/overnight": 21,
+          "blood/press": 20,
+          "chain/counter": 86,
+          "chain/duplicate": 73,
+          "chain/overnight": 85,
+          "chain/press": 97,
+          "clock/counter": 22,
+          "clock/duplicate": 11,
+          "clock/overnight": 25,
+          "clock/press": 19,
+          "witness/counter": 35,
+          "witness/duplicate": 26,
+          "witness/overnight": 27,
+          "witness/press": 40
+        },
+        "by_claim_count": {
+          "3": 360,
+          "4": 234,
+          "5": 31
+        },
+        "by_attempt": {
+          "0": 597,
+          "1": 24,
+          "2": 3,
+          "3": 1
+        },
+        "by_time_rule": {
+          "bounded": 548,
+          "corrected": 77
+        },
+        "moved": 219,
+        "generation_ms": {
+          "p50": 48.843,
+          "p95": 81.578,
+          "p99": 111.269,
+          "p100": 227.527
+        }
+      },
+      "3.4": {
+        "accepted": 625,
+        "claims": 2173,
+        "layout_rejected": 26,
+        "rerolled": 25,
+        "by_method": {
+          "blood": 69,
+          "chain": 370,
+          "clock": 79,
+          "witness": 107
+        },
+        "by_trail": {
+          "counter": 163,
+          "duplicate": 149,
+          "overnight": 151,
+          "press": 162
+        },
+        "by_edge": {
+          "notch": 200,
+          "stripe": 222,
+          "stud": 203
+        },
+        "by_proof": {
+          "blood/counter": 13,
+          "blood/duplicate": 22,
+          "blood/overnight": 21,
+          "blood/press": 13,
+          "chain/counter": 97,
+          "chain/duplicate": 88,
+          "chain/overnight": 96,
+          "chain/press": 89,
+          "clock/counter": 21,
+          "clock/duplicate": 18,
+          "clock/overnight": 13,
+          "clock/press": 27,
+          "witness/counter": 32,
+          "witness/duplicate": 21,
+          "witness/overnight": 21,
+          "witness/press": 33
+        },
+        "by_claim_count": {
+          "3": 353,
+          "4": 246,
+          "5": 26
+        },
+        "by_attempt": {
+          "0": 600,
+          "1": 24,
+          "2": 1
+        },
+        "by_time_rule": {
+          "bounded": 546,
+          "corrected": 79
+        },
+        "moved": 219,
+        "generation_ms": {
+          "p50": 74.179,
+          "p95": 129.725,
+          "p99": 178.772,
+          "p100": 382.077
+        }
+      },
+      "4.1": {
+        "accepted": 625,
+        "claims": 1464,
+        "layout_rejected": 3,
+        "rerolled": 3,
+        "by_method": {
+          "blood": 126,
+          "chain": 105,
+          "clock": 214,
+          "witness": 180
+        },
+        "by_trail": {
+          "counter": 167,
+          "duplicate": 160,
+          "overnight": 162,
+          "press": 136
+        },
+        "by_edge": {
+          "notch": 223,
+          "stripe": 195,
+          "stud": 207
+        },
+        "by_proof": {
+          "blood/counter": 27,
+          "blood/duplicate": 33,
+          "blood/overnight": 38,
+          "blood/press": 28,
+          "chain/counter": 30,
+          "chain/duplicate": 27,
+          "chain/overnight": 22,
+          "chain/press": 26,
+          "clock/counter": 66,
+          "clock/duplicate": 53,
+          "clock/overnight": 53,
+          "clock/press": 42,
+          "witness/counter": 44,
+          "witness/duplicate": 47,
+          "witness/overnight": 49,
+          "witness/press": 40
+        },
+        "by_claim_count": {
+          "2": 411,
+          "3": 214
+        },
+        "by_attempt": {
+          "0": 622,
+          "1": 3
+        },
+        "by_time_rule": {
+          "corrected": 214,
+          "fixed": 411
+        },
+        "moved": 0,
+        "generation_ms": {
+          "p50": 26.686,
+          "p95": 38.135,
+          "p99": 51.149,
+          "p100": 214.386
+        }
+      },
+      "4.2": {
+        "accepted": 625,
+        "claims": 1386,
+        "layout_rejected": 2,
+        "rerolled": 2,
+        "by_method": {
+          "blood": 112,
+          "chain": 266,
+          "clock": 136,
+          "witness": 111
+        },
+        "by_trail": {
+          "counter": 162,
+          "duplicate": 139,
+          "overnight": 166,
+          "press": 158
+        },
+        "by_edge": {
+          "notch": 212,
+          "stripe": 211,
+          "stud": 202
+        },
+        "by_proof": {
+          "blood/counter": 21,
+          "blood/duplicate": 22,
+          "blood/overnight": 26,
+          "blood/press": 43,
+          "chain/counter": 76,
+          "chain/duplicate": 62,
+          "chain/overnight": 66,
+          "chain/press": 62,
+          "clock/counter": 35,
+          "clock/duplicate": 30,
+          "clock/overnight": 46,
+          "clock/press": 25,
+          "witness/counter": 30,
+          "witness/duplicate": 25,
+          "witness/overnight": 28,
+          "witness/press": 28
+        },
+        "by_claim_count": {
+          "2": 489,
+          "3": 136
+        },
+        "by_attempt": {
+          "0": 623,
+          "1": 2
+        },
+        "by_time_rule": {
+          "corrected": 136,
+          "fixed": 489
+        },
+        "moved": 0,
+        "generation_ms": {
+          "p50": 32.611,
+          "p95": 49.626,
+          "p99": 65.472,
+          "p100": 146.129
+        }
+      },
+      "4.3": {
+        "accepted": 625,
+        "claims": 2233,
+        "layout_rejected": 15,
+        "rerolled": 14,
+        "by_method": {
+          "blood": 108,
+          "chain": 251,
+          "clock": 144,
+          "witness": 122
+        },
+        "by_trail": {
+          "counter": 162,
+          "duplicate": 148,
+          "overnight": 151,
+          "press": 164
+        },
+        "by_edge": {
+          "notch": 200,
+          "stripe": 227,
+          "stud": 198
+        },
+        "by_proof": {
+          "blood/counter": 35,
+          "blood/duplicate": 24,
+          "blood/overnight": 22,
+          "blood/press": 27,
+          "chain/counter": 69,
+          "chain/duplicate": 58,
+          "chain/overnight": 58,
+          "chain/press": 66,
+          "clock/counter": 27,
+          "clock/duplicate": 40,
+          "clock/overnight": 38,
+          "clock/press": 39,
+          "witness/counter": 31,
+          "witness/duplicate": 26,
+          "witness/overnight": 33,
+          "witness/press": 32
+        },
+        "by_claim_count": {
+          "3": 303,
+          "4": 286,
+          "5": 36
+        },
+        "by_attempt": {
+          "0": 611,
+          "1": 13,
+          "2": 1
+        },
+        "by_time_rule": {
+          "bounded": 481,
+          "corrected": 144
+        },
+        "moved": 214,
+        "generation_ms": {
+          "p50": 49.476,
+          "p95": 85.879,
+          "p99": 118.927,
+          "p100": 232.289
+        }
+      },
+      "4.4": {
+        "accepted": 625,
+        "claims": 2239,
+        "layout_rejected": 17,
+        "rerolled": 17,
+        "by_method": {
+          "blood": 109,
+          "chain": 232,
+          "clock": 139,
+          "witness": 145
+        },
+        "by_trail": {
+          "counter": 158,
+          "duplicate": 153,
+          "overnight": 154,
+          "press": 160
+        },
+        "by_edge": {
+          "notch": 197,
+          "stripe": 232,
+          "stud": 196
+        },
+        "by_proof": {
+          "blood/counter": 25,
+          "blood/duplicate": 23,
+          "blood/overnight": 25,
+          "blood/press": 36,
+          "chain/counter": 55,
+          "chain/duplicate": 60,
+          "chain/overnight": 62,
+          "chain/press": 55,
+          "clock/counter": 41,
+          "clock/duplicate": 35,
+          "clock/overnight": 32,
+          "clock/press": 31,
+          "witness/counter": 37,
+          "witness/duplicate": 35,
+          "witness/overnight": 35,
+          "witness/press": 38
+        },
+        "by_claim_count": {
+          "3": 286,
+          "4": 314,
+          "5": 25
+        },
+        "by_attempt": {
+          "0": 608,
+          "1": 17
+        },
+        "by_time_rule": {
+          "bounded": 486,
+          "corrected": 139
+        },
+        "moved": 225,
+        "generation_ms": {
+          "p50": 73.963,
+          "p95": 120.445,
+          "p99": 169.342,
+          "p100": 293.65
+        }
+      }
+    },
+    "batches": [
+      {
+        "first_index": 0,
+        "verified": 1250,
+        "seconds": 410.213
+      },
+      {
+        "first_index": 1250,
+        "verified": 1250,
+        "seconds": 417.75
+      },
+      {
+        "first_index": 2500,
+        "verified": 1250,
+        "seconds": 410.443
+      },
+      {
+        "first_index": 3750,
+        "verified": 1250,
+        "seconds": 416.223
+      },
+      {
+        "first_index": 5000,
+        "verified": 1250,
+        "seconds": 350.801
+      },
+      {
+        "first_index": 6250,
+        "verified": 1250,
+        "seconds": 358.55
+      },
+      {
+        "first_index": 7500,
+        "verified": 1250,
+        "seconds": 353.062
+      },
+      {
+        "first_index": 8750,
+        "verified": 1250,
+        "seconds": 345.916
+      }
+    ]
+  },
+  "walks": {
+    "solved": 48,
+    "claims": 137,
+    "dimensions": {
+      "item": 48,
+      "place": 7,
+      "sync": 10,
+      "who": 48,
+      "window": 24
+    },
+    "by_method": {
+      "blood": 9,
+      "chain": 18,
+      "clock": 10,
+      "witness": 11
+    },
+    "by_trail": {
+      "counter": 13,
+      "duplicate": 13,
+      "overnight": 8,
+      "press": 14
+    },
+    "by_edge": {
+      "notch": 8,
+      "stripe": 25,
+      "stud": 15
+    },
+    "by_mode": {
+      "base": 16,
+      "consult": 16,
+      "restart": 16
+    },
+    "found": 1501,
+    "attachments": 613,
+    "matched_archive_fields": 2712,
+    "warnings": 2,
+    "driver_seconds": {
+      "p50": 36.254,
+      "p95": 51.953,
+      "p99": 76.7,
+      "p100": 76.7
+    },
+    "failed": 0,
+    "processes": 64,
+    "archived": 48,
+    "overlap_with_batch": 47,
+    "by_cell": {
+      "1.1": {
+        "solved": 3,
+        "claims": 6,
+        "dimensions": {
+          "item": 3,
+          "who": 3
+        },
+        "by_method": {
+          "blood": 2,
+          "witness": 1
+        },
+        "by_trail": {
+          "counter": 1,
+          "duplicate": 1,
+          "overnight": 1
+        },
+        "by_edge": {
+          "stud": 3
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 83,
+        "attachments": 36,
+        "matched_archive_fields": 147,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 27.179,
+          "p95": 36.254,
+          "p99": 36.254,
+          "p100": 36.254
+        }
+      },
+      "1.2": {
+        "solved": 3,
+        "claims": 7,
+        "dimensions": {
+          "item": 3,
+          "sync": 1,
+          "who": 3
+        },
+        "by_method": {
+          "blood": 1,
+          "chain": 1,
+          "clock": 1
+        },
+        "by_trail": {
+          "overnight": 2,
+          "press": 1
+        },
+        "by_edge": {
+          "stud": 3
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 89,
+        "attachments": 35,
+        "matched_archive_fields": 160,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 34.424,
+          "p95": 38.783,
+          "p99": 38.783,
+          "p100": 38.783
+        }
+      },
+      "1.3": {
+        "solved": 3,
+        "claims": 10,
+        "dimensions": {
+          "item": 3,
+          "place": 1,
+          "who": 3,
+          "window": 3
+        },
+        "by_method": {
+          "blood": 1,
+          "chain": 1,
+          "witness": 1
+        },
+        "by_trail": {
+          "counter": 1,
+          "press": 2
+        },
+        "by_edge": {
+          "stripe": 2,
+          "stud": 1
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 95,
+        "attachments": 38,
+        "matched_archive_fields": 171,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 31.266,
+          "p95": 37.365,
+          "p99": 37.365,
+          "p100": 37.365
+        }
+      },
+      "1.4": {
+        "solved": 3,
+        "claims": 12,
+        "dimensions": {
+          "item": 3,
+          "place": 1,
+          "sync": 2,
+          "who": 3,
+          "window": 3
+        },
+        "by_method": {
+          "chain": 1,
+          "clock": 2
+        },
+        "by_trail": {
+          "duplicate": 2,
+          "overnight": 1
+        },
+        "by_edge": {
+          "stripe": 1,
+          "stud": 2
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 100,
+        "attachments": 48,
+        "matched_archive_fields": 182,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 44.719,
+          "p95": 47.653,
+          "p99": 47.653,
+          "p100": 47.653
+        }
+      },
+      "2.1": {
+        "solved": 3,
+        "claims": 6,
+        "dimensions": {
+          "item": 3,
+          "who": 3
+        },
+        "by_method": {
+          "blood": 2,
+          "witness": 1
+        },
+        "by_trail": {
+          "overnight": 1,
+          "press": 2
+        },
+        "by_edge": {
+          "notch": 1,
+          "stripe": 2
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 83,
+        "attachments": 37,
+        "matched_archive_fields": 147,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 45.245,
+          "p95": 48.032,
+          "p99": 48.032,
+          "p100": 48.032
+        }
+      },
+      "2.2": {
+        "solved": 3,
+        "claims": 8,
+        "dimensions": {
+          "item": 3,
+          "sync": 2,
+          "who": 3
+        },
+        "by_method": {
+          "chain": 1,
+          "clock": 2
+        },
+        "by_trail": {
+          "counter": 1,
+          "press": 2
+        },
+        "by_edge": {
+          "stripe": 1,
+          "stud": 2
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 93,
+        "attachments": 39,
+        "matched_archive_fields": 167,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 40.041,
+          "p95": 42.786,
+          "p99": 42.786,
+          "p100": 42.786
+        }
+      },
+      "2.3": {
+        "solved": 3,
+        "claims": 9,
+        "dimensions": {
+          "item": 3,
+          "who": 3,
+          "window": 3
+        },
+        "by_method": {
+          "chain": 3
+        },
+        "by_trail": {
+          "duplicate": 2,
+          "press": 1
+        },
+        "by_edge": {
+          "notch": 1,
+          "stripe": 2
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 100,
+        "attachments": 33,
+        "matched_archive_fields": 185,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 48.652,
+          "p95": 68.743,
+          "p99": 68.743,
+          "p100": 68.743
+        }
+      },
+      "2.4": {
+        "solved": 3,
+        "claims": 10,
+        "dimensions": {
+          "item": 3,
+          "place": 1,
+          "who": 3,
+          "window": 3
+        },
+        "by_method": {
+          "chain": 1,
+          "witness": 2
+        },
+        "by_trail": {
+          "counter": 2,
+          "duplicate": 1
+        },
+        "by_edge": {
+          "stripe": 1,
+          "stud": 2
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 104,
+        "attachments": 41,
+        "matched_archive_fields": 188,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 48.767,
+          "p95": 76.7,
+          "p99": 76.7,
+          "p100": 76.7
+        }
+      },
+      "3.1": {
+        "solved": 3,
+        "claims": 6,
+        "dimensions": {
+          "item": 3,
+          "who": 3
+        },
+        "by_method": {
+          "blood": 1,
+          "chain": 1,
+          "witness": 1
+        },
+        "by_trail": {
+          "press": 3
+        },
+        "by_edge": {
+          "notch": 1,
+          "stripe": 2
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 85,
+        "attachments": 35,
+        "matched_archive_fields": 152,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 30.115,
+          "p95": 32.641,
+          "p99": 32.641,
+          "p100": 32.641
+        }
+      },
+      "3.2": {
+        "solved": 3,
+        "claims": 6,
+        "dimensions": {
+          "item": 3,
+          "who": 3
+        },
+        "by_method": {
+          "chain": 1,
+          "witness": 2
+        },
+        "by_trail": {
+          "counter": 1,
+          "duplicate": 2
+        },
+        "by_edge": {
+          "notch": 1,
+          "stripe": 2
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 89,
+        "attachments": 32,
+        "matched_archive_fields": 161,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 33.748,
+          "p95": 47.77,
+          "p99": 47.77,
+          "p100": 47.77
+        }
+      },
+      "3.3": {
+        "solved": 3,
+        "claims": 10,
+        "dimensions": {
+          "item": 3,
+          "place": 1,
+          "who": 3,
+          "window": 3
+        },
+        "by_method": {
+          "blood": 1,
+          "chain": 2
+        },
+        "by_trail": {
+          "counter": 1,
+          "duplicate": 1,
+          "press": 1
+        },
+        "by_edge": {
+          "notch": 1,
+          "stripe": 2
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 97,
+        "attachments": 35,
+        "matched_archive_fields": 177,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 38.18,
+          "p95": 47.012,
+          "p99": 47.012,
+          "p100": 47.012
+        }
+      },
+      "3.4": {
+        "solved": 3,
+        "claims": 11,
+        "dimensions": {
+          "item": 3,
+          "sync": 2,
+          "who": 3,
+          "window": 3
+        },
+        "by_method": {
+          "chain": 1,
+          "clock": 2
+        },
+        "by_trail": {
+          "counter": 1,
+          "duplicate": 1,
+          "press": 1
+        },
+        "by_edge": {
+          "stripe": 2,
+          "stud": 1
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 102,
+        "attachments": 48,
+        "matched_archive_fields": 185,
+        "warnings": 2,
+        "driver_seconds": {
+          "p50": 46.846,
+          "p95": 51.953,
+          "p99": 51.953,
+          "p100": 51.953
+        }
+      },
+      "4.1": {
+        "solved": 3,
+        "claims": 6,
+        "dimensions": {
+          "item": 3,
+          "who": 3
+        },
+        "by_method": {
+          "chain": 2,
+          "witness": 1
+        },
+        "by_trail": {
+          "counter": 2,
+          "duplicate": 1
+        },
+        "by_edge": {
+          "notch": 1,
+          "stripe": 2
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 88,
+        "attachments": 29,
+        "matched_archive_fields": 161,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 40.537,
+          "p95": 44.618,
+          "p99": 44.618,
+          "p100": 44.618
+        }
+      },
+      "4.2": {
+        "solved": 3,
+        "claims": 7,
+        "dimensions": {
+          "item": 3,
+          "sync": 1,
+          "who": 3
+        },
+        "by_method": {
+          "chain": 1,
+          "clock": 1,
+          "witness": 1
+        },
+        "by_trail": {
+          "counter": 1,
+          "overnight": 1,
+          "press": 1
+        },
+        "by_edge": {
+          "notch": 1,
+          "stripe": 2
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 90,
+        "attachments": 35,
+        "matched_archive_fields": 163,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 36.518,
+          "p95": 43.251,
+          "p99": 43.251,
+          "p100": 43.251
+        }
+      },
+      "4.3": {
+        "solved": 3,
+        "claims": 12,
+        "dimensions": {
+          "item": 3,
+          "place": 2,
+          "sync": 1,
+          "who": 3,
+          "window": 3
+        },
+        "by_method": {
+          "chain": 2,
+          "clock": 1
+        },
+        "by_trail": {
+          "counter": 1,
+          "duplicate": 1,
+          "overnight": 1
+        },
+        "by_edge": {
+          "notch": 1,
+          "stripe": 2
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 106,
+        "attachments": 44,
+        "matched_archive_fields": 191,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 38.967,
+          "p95": 41.729,
+          "p99": 41.729,
+          "p100": 41.729
+        }
+      },
+      "4.4": {
+        "solved": 3,
+        "claims": 11,
+        "dimensions": {
+          "item": 3,
+          "place": 1,
+          "sync": 1,
+          "who": 3,
+          "window": 3
+        },
+        "by_method": {
+          "blood": 1,
+          "clock": 1,
+          "witness": 1
+        },
+        "by_trail": {
+          "counter": 1,
+          "duplicate": 1,
+          "overnight": 1
+        },
+        "by_edge": {
+          "stripe": 2,
+          "stud": 1
+        },
+        "by_mode": {
+          "base": 1,
+          "consult": 1,
+          "restart": 1
+        },
+        "found": 97,
+        "attachments": 48,
+        "matched_archive_fields": 175,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 32.846,
+          "p95": 51.079,
+          "p99": 51.079,
+          "p100": 51.079
+        }
+      }
+    },
+    "runs_by_mode": {
+      "base": {
+        "solved": 16,
+        "claims": 45,
+        "dimensions": {
+          "item": 16,
+          "place": 1,
+          "sync": 4,
+          "who": 16,
+          "window": 8
+        },
+        "by_method": {
+          "blood": 2,
+          "chain": 6,
+          "clock": 4,
+          "witness": 4
+        },
+        "by_trail": {
+          "counter": 7,
+          "duplicate": 3,
+          "overnight": 1,
+          "press": 5
+        },
+        "by_edge": {
+          "notch": 5,
+          "stripe": 5,
+          "stud": 6
+        },
+        "by_mode": {
+          "base": 16
+        },
+        "found": 505,
+        "attachments": 207,
+        "matched_archive_fields": 913,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 34.362,
+          "p95": 48.032,
+          "p99": 48.032,
+          "p100": 48.032
+        }
+      },
+      "consult": {
+        "solved": 16,
+        "claims": 49,
+        "dimensions": {
+          "item": 16,
+          "place": 5,
+          "sync": 4,
+          "who": 16,
+          "window": 8
+        },
+        "by_method": {
+          "blood": 3,
+          "chain": 4,
+          "clock": 4,
+          "witness": 5
+        },
+        "by_trail": {
+          "counter": 2,
+          "duplicate": 6,
+          "overnight": 4,
+          "press": 4
+        },
+        "by_edge": {
+          "notch": 1,
+          "stripe": 11,
+          "stud": 4
+        },
+        "by_mode": {
+          "consult": 16
+        },
+        "found": 492,
+        "attachments": 213,
+        "matched_archive_fields": 876,
+        "warnings": 0,
+        "driver_seconds": {
+          "p50": 30.303,
+          "p95": 48.767,
+          "p99": 48.767,
+          "p100": 48.767
+        }
+      },
+      "restart": {
+        "solved": 16,
+        "claims": 43,
+        "dimensions": {
+          "item": 16,
+          "place": 1,
+          "sync": 2,
+          "who": 16,
+          "window": 8
+        },
+        "by_method": {
+          "blood": 4,
+          "chain": 8,
+          "clock": 2,
+          "witness": 2
+        },
+        "by_trail": {
+          "counter": 4,
+          "duplicate": 4,
+          "overnight": 3,
+          "press": 5
+        },
+        "by_edge": {
+          "notch": 2,
+          "stripe": 9,
+          "stud": 5
+        },
+        "by_mode": {
+          "restart": 16
+        },
+        "found": 504,
+        "attachments": 193,
+        "matched_archive_fields": 923,
+        "warnings": 2,
+        "driver_seconds": {
+          "p50": 43.251,
+          "p95": 76.7,
+          "p99": 76.7,
+          "p100": 76.7
+        }
+      }
+    }
+  },
+  "negative": {
+    "empty": {
+      "filled": 0,
+      "claims": 2,
+      "supported": 0,
+      "attached": 0,
+      "archive_reopened": true,
+      "return_code": 0,
+      "driver_seconds": 37.831
+    },
+    "weak": {
+      "filled": 2,
+      "claims": 2,
+      "supported": 0,
+      "attached": 0,
+      "archive_reopened": true,
+      "return_code": 0,
+      "driver_seconds": 45.905
+    },
+    "wrong": {
+      "filled": 2,
+      "claims": 2,
+      "supported": 1,
+      "attached": 11,
+      "archive_reopened": true,
+      "return_code": 0,
+      "driver_seconds": 50.312
+    }
+  }
+}

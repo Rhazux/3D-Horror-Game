@@ -1,11 +1,68 @@
 ---
 title: Návod pro hráče
-date: 2026-12-12
-tags: [hra, navod, hrac, v0-15-1]
-aliases: [Návod, Jak hrát]
+date: 2026-12-16
+tags: [hra, navod, hrac, v0-19]
+aliases: [Návod, Jak hrát, Your first shift]
 ---
 
 # První výjezd bez vyzrazení řešení
+
+**Odložené spisy · Shelved Files · 0.19-dev Field 02**
+
+[[#Your first shift|English guide]] · [[#Ovládání a výbava|Ovládání]] · [[../vyvoj/denik-vyvoje|Vývojový deník]]
+
+Tento návod platí pro nově založený případ s kódem N, jehož první část končí šestkou. Při pokračování ve starším případu platí pravidla jeho verze. [Veřejný Windows balíček R5](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) je starší vývojová verze 0.18. Field 02 je zatím soukromé sestavení.
+
+## Ze služebny až k archivu
+
+1. **Vyber výjezd.** Ve služebně otevři tabule přes **Space**. Vyber nemocnici sv. Anny, kino Greywick, třídírnu North Quay nebo kapli Blackthorn. Poprvé zkus **Beginner** a potvrď **Depart**. Základní výbavu máš od začátku. Pro zkoušku ovládání můžeš ještě před výjezdem ve služebně stisknout **J**.
+2. **Najdi první listinu.** V úvodním spisu si přečti, co máš ověřit a kde začít. **M** ukáže plán. Hledej pojmenovaný záznam, zaměř ho a stiskni **E**. Výzva **Move closer** znamená, že je třeba přistoupit. Překrývají-li se cíle, přepni je přes **Q**.
+3. **Pročti obě strany.** V terénu otevři **J → Evidence**, vyber listinu a použij **Turn over**. Zpět tě vrátí **Show front**. Porovnej celé označení a význam uvedeného času s dalším dokladem. Není jasné, zda dva zápisy mluví o téže věci? Do **Notes** si poznamenej, co by to rozlišilo. V **Field tools → Connections** otevři oba originály vedle sebe. U vztahu zvol **Supports**, **Contradicts** nebo **Uncertain**.
+4. **Vyzkoušej vlastní teorii.** Na stránce **People** projdi, koho tvoje zjištění připouštějí. U krve nebo otisku použij **Field tools → Laboratory**. Připrav stopu a porovnej ji s odpovídající kartou. Pokud karta chybí, zkus nejprve získat další dokumenty. Částečná shoda může připouštět více lidí. U nahrávky si zapiš pozorovaný čas do **Timeline** a ujasni si, které hodiny ho ukazují.
+5. **Vrať se k předmětu.** Když se zobrazí **Detail sealed**, zkontroluj v **Case** aktuální otázku. V **Evidence** projdi přehlédnutý rub a dohledávej navazující listiny. Jakmile tě spis vyzve k ohledání, vezmi do ruky svítilnu **1**, zapni ji přes **F**, zaměř okraj značky a stiskni **E**. Srovnej pozorovaný detail s originálním dokladem. Nezapomeň ověřit i jiná možná vysvětlení.
+6. **Obhaj závěr.** V **Final Report** vyber vlastní odpovědi. U každé otázky připoj zdroje, které ji podporují. Zkontroluj, zda dokládají také rozhodné místo nebo dobu, pokud je k závěru potřebuješ. Při pochybnostech se můžeš vrátit do budovy.
+7. **Odevzdej u východu.** Použij **E** u skutečného východu. **Save & return to office** ponechá případ rozehraný. K uzavření vyber **Submit final report…** a potom **Submit Report**. V archivu znovu otevři vyhodnocení. U každé odpovědi zkontroluj zvlášť správnost a doložení.
+
+> [!tip] Jak opustit přístroj
+> **Backspace** tě z laboratoře nebo protokolu vrátí do knihy. **J** odloží celý přístroj. Přehrávač nahrávek zavřeš přes **X**.
+
+## Ovládání a výbava
+
+Výchozí klávesy jsou níže. Vlastní nastavení ověříš v **Settings**. Pro delší texty na menší obrazovce zkus **Close reading**.
+
+| Klávesa | Česky | English |
+| --- | --- | --- |
+| WASD · Shift · myš | Pohyb, běh, rozhlédnutí | Move, sprint, look |
+| Space · J · B · K | Ve služebně tabule, nácvik, pracovní stěna, úpravy výbavy | In the office, dispatch boards, practice, evidence wall, equipment finishes |
+| E · Q | Použít nebo prozkoumat, přepnout blízký cíl | Interact or inspect, cycle nearby targets |
+| M · J | V terénu plán a příručka, přenosný počítač | In the field, map and guide, field computer |
+| Tab · kolečko | Zobrazit výbavu, přepnout nástroj | Show kit, cycle tools |
+| 1 · F | Svítilna, zapnout nebo vypnout | Flashlight, switch on or off |
+| 2 · 3 | Tampon pro odběr, štětec na otisky | Swab, fingerprint brush |
+| 4 · levé tlačítko | Fotoaparát, spoušť | Camera, take photo |
+| 5 · 6 | Pinzeta na šňůru, páska na vlákna | Tweezers for cord, fibre lift tape |
+| Backspace · X | Z laboratoře a protokolu do deníku, zavřít přehrávač | Back to journal from lab or report, close recorder |
+| Esc | Nabídka nebo o úroveň zpět | Menu or back |
+
+**Kariéra.** XP určují úroveň. Za mince lze změnit vzhled výstroje. Přes **K** si ve služebně vyber konkrétní nástroj a povrch. **Buy & equip** zobrazí cenu a zbývající mince. Odečtou se až po **Confirm**. **Cancel** tě vrátí k náhledu. Vlevo přetáhni model myší, kolečkem změň zvětšení. Přes **Current** porovnej svou výbavu. Záložka **Desk fittings** otevře úpravy služebny. Vlastněný povrch nasadíš znovu přes **Equip** bez poplatku. Přepnutí na **Default** ho neodstraní. Mince rezervované na službu nejsou do jejího zrušení nebo využití dostupné k nákupu.
+
+## Your first shift
+
+**Shelved Files** is the English title of Odložené spisy. These instructions are for 0.19-dev Field 02. This guide covers new cases whose first code segment ends in 6. Older cases keep their original rules. The public 0.18 build predates this guide.
+
+1. In the office press **Space**, pick an address, choose **Beginner** and select **Depart**. The basic kit is enough. **J** in the office opens practice. Press **K** to preview equipment finishes. Buying a finish is optional.
+2. Read the opening question and look for the record it names. Use **M** for the map. Aim at the object and press **E**. Step in if you see **Move closer**. Use **Q** when more than one object is in reach.
+3. In the field press **J → Evidence**. Select a record and use **Turn over** to read the back. **Show front** returns to the first side. Compare references, dates and the meaning of each entry. Save a hypothesis under **Notes**. Open **Field tools → Connections** to compare two records. Mark whether one supports or contradicts the other, or leave the link uncertain.
+4. Check **People** against your evidence. For a swab or fingerprint use **Field tools → Laboratory**, prepare the trace and compare a reference card of the same kind. If you have no card yet, look for records that could supply one. A partial match can fit several people. In **Timeline** check which clock each time came from.
+5. If you see **Detail sealed**, check the current question under **Case**. Reopen earlier records to check their backs. When the file calls for an inspection, equip the flashlight with **1**, switch it on with **F**, aim at the edge and press **E**. Compare what you see with the original record.
+6. Choose your own answers in **Final Report**. Attach the supporting records to each answer. **Backspace** returns from the lab or report to the journal. **J** puts the computer away. **X** closes the recorder.
+7. At the building exit press **E**. **Save & return to office** keeps the case open. To finish it, choose **Submit final report…** and confirm with **Submit Report**. In the office archive, open the result to see which answers were correct and which had enough evidence.
+
+See [[#Ovládání a výbava|default controls]] above. In **Settings** you can check your bindings and try **Close reading** for larger type.
+
+### Starší záznamy
+
+<!-- history -->
 
 ## 0.18-dev Ledger 04 · 14. 12. 2026
 
@@ -18,9 +75,6 @@ aliases: [Návod, Jak hrát]
 5. Ve **Final Report** vyber odpovědi a pak postupně vyber vždy jedno tvrzení a jeho podklady. Projdi kontrolu úplnosti. Vrať se k fyzickému východu. **Save & return to office** uloží spis na později. **Submit final report** vyžaduje potvrzení a uzavírá případ. V archivu znovu otevři výsledek a porovnej správnost i doložení.
 6. Nastavení čtení má tři velikosti. U menšího notebooku vyzkoušej **Close reading**, pro jednotlivý dokument také **A+**. Při potížích s obrazem spusť z rozbalené složky `.\Odlozene-spisy.exe -- --safe-video`.
 
-### Starší záznamy
-
-<!-- history -->
 
 ## Večer na služebně · 0.17-dev
 

@@ -1,5 +1,24 @@
 # Odložené spisy · Shelved Files
 
+**0.19-dev Field 02** · 16. 12. 2026 · [Zdroj hry](src/project.godot) · [Český a anglický návod](wiki/hra/navod-pro-hrace.md) · [Stav a omezení](wiki/vyvoj/stav-0-19.md)
+
+V případu porovnáš výpověď s dobovým záznamem. Zkontroluj i rub listiny, ulož si vlastní poznámku a vyber, které originály skutečně podpírají tvoje tvrzení. Po odevzdání si v archivu můžeš přečíst, co z příloh vyplývalo.
+
+**Jak spustit nejnovější zdroje** · V Godotu 4.7.2 otevři `src/project.godot`, počkej na import a stiskni F5. Ve služebně vyvoláš výbavu přes **K**, výjezd přes **Space**. Vyber adresu, Beginner a Depart. Ve hře otevřeš knihu přes **J**. Texty hry jsou anglicky.
+
+**[Veřejný Windows x64 · 0.18-dev Ledger 05 High R5](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31)** · Rozbal celý archiv a spusť `Odlozene-spisy.exe`. V této starší verzi ještě není nový obchod ani případy N6. Field 02 pro Windows je neveřejný testovací balíček. [Přehled obou verzí](CURRENT.json)
+
+![Volba povrchu Night Shift před potvrzením ceny ve Field 02](docs/atlas-0.19/book/confirmation.jpg)
+
+[Galerie a porovnání](docs/atlas-0.19/README.md) · [Vyšetřování](docs/atlas-0.19/investigation02.md) · [Výkon](docs/atlas-0.19/performance.md) · [Deník](wiki/vyvoj/denik-vyvoje.md) · [Wiki](wiki/README.md) · [Příprava Steamu](STEAM_READINESS.md)
+
+Offline atlas otevři ze stažené zdrojové složky v prohlížeči přes `docs/atlas-0.19/index.html`. Prodej je pozastavený. Nezávislé hraní, komerční práva, dlouhé zátěžové testy a kontrola přímo ve Steamu zůstávají otevřené.
+
+<!-- current-field-02 -->
+<!-- history -->
+
+## Historie do 15. 12. 2026
+
 **0.18-dev Ledger 05 · High R5** · vývojové sestavení pro Windows x64
 
 [**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/94cdb59a607dda3029635ffa2030fbaade1a9274) · [Čtyři adresy za 48 sekund · video 04](https://raw.githubusercontent.com/Rhazux/3D-Horror-Game/94cdb59a607dda3029635ffa2030fbaade1a9274/adresy04.mp4)

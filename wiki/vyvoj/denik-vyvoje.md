@@ -7,6 +7,23 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 16. 12. 2026 · 0.19-dev Field 02
+
+Ve Field 01 (`76f373b4`) přibyly případy N6, čtení rubů, poznámky, porovnání, volitelné služby a výstroj. Uložení zachovává čísla značek po průchodu přes JSON. U kina jsme opravili rozpor mezi zrušeným představením a přítomností servisní směny. Doložení správné odpovědi a samotný tip se vyhodnocují zvlášť.
+
+Field 02 (`1f3ac852`) zasadil výstroj do knížky s živým 3D náhledem a přesnou cenou. Vlevo se otáčí model, vpravo se vybírá povrch. Potvrzení ukazuje předmět, povrch a zůstatek. Změna záložky má zvuk listu. Import textury výbavy zůstal bezeztrátový i po otevření 3D editoru. Testovací simulace přerušení odměny funguje pouze v izolovaném editoru.
+
+Zkouška přes tlačítka ověřila nákup za 25 ze 40 mincí. Po restartu bylo k dispozici 15 a svítilna měla povrch Night Shift ve služebně i při výjezdu. Jiný účet koupil dva různé povrchy za 25 a 55 z 80 mincí. Žádné skutečné platby. [Snímky výstroje](../../docs/atlas-0.19/README.md) · [[stav-0-19]] · [[../technika/graphify]]
+
+Na RTX 4060 Laptop jsme na 1080p High porovnali 24 jízd, tři na každé mapě pro obě verze. [Medián 1% low](../../docs/atlas-0.19/performance.md) v nemocnici stoupl ze 113,0 na 114,6 FPS, při samotné otočce klesl ze 104,6 na 101,6. V kapli vyšlo 118,4, ve třídírně 123,9 a v kině 134,8 FPS. Stabilních 120 až 144 FPS zatím hra nedrží. Do výsledků jsme zahrnuli i výkyv 109,86 ms u vstupu do třídírny.
+
+Veřejná verze Ledger 05 High R5 zůstala dostupná. Načtení z GitHubu vrátilo HTTP 200, stejných 26 souborů a SHA-256 archivu `4155aa92117258b6c9cc65cc185c91691872dcfed6a5d60dadcf56aebc3b72f0`. Nové sestavení Field 02 zůstalo místní.
+
+<!-- current-field-02 -->
+<!-- history -->
+
+## Historie do 15. 12. 2026
+
 ## 0.18-dev Ledger 05 · High R5 · 15. 12. 2026
 
 Při otevření terénního nálezu přebírá kopii spisu fond pracovních vláken. Deník se připraví po stranách. Přehrávač má připravené ovládací prvky už během načítání. Při otočkách v chodbě A se sdílí část výpočtů nepřímého osvětlení beze změny nastavení High.

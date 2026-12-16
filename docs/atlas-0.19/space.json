@@ -1,0 +1,1903 @@
+{
+  "engine": "4.7.2.stable.custom_build",
+  "platform": "Windows",
+  "preset": 2,
+  "headless": true,
+  "physics_test": true,
+  "rendered": false,
+  "build": {
+    "exe": "e2c48fe71eea0350ce56ac6816978121aa4f06516c791a4b08dc11e32e348530",
+    "pck": "ff02d801a5e27c71d3b7a9ccfbe0ea22438e2d79e092ed69da7f65a8984cbeba"
+  },
+  "exit_codes": {
+    "four_addresses": 1,
+    "hospital_detail": 1
+  },
+  "blender": {
+    "version": "5.3.0",
+    "sources": [
+      {
+        "source": "assets-raw/blender/Beds18.blend",
+        "status": [
+          "FINISHED"
+        ],
+        "sha256": "72f1e924b93c78ba06b5f836d838b913981d546694d91ea58e946d4e4936d9c6",
+        "size": 199820,
+        "meshes": 3,
+        "objects": 3,
+        "packed": 0,
+        "libraries": 0,
+        "externals": []
+      },
+      {
+        "source": "assets-raw/blender/field_equipment/Field equipment 18.blend",
+        "status": [
+          "FINISHED"
+        ],
+        "sha256": "698ae3338dbf5e17a7390d3cc8e5c7a0f89b2c983b1aab6b78b526afcd896c25",
+        "size": 1274474,
+        "meshes": 627,
+        "objects": 627,
+        "packed": 4,
+        "libraries": 0,
+        "externals": []
+      },
+      {
+        "source": "assets-raw/blender/field_equipment/Field equipment.blend",
+        "status": [
+          "FINISHED"
+        ],
+        "sha256": "8eb932cb75ed405916bb6ee008b177c808ce49958c3bf8238406015ee90e080a",
+        "size": 1147396,
+        "meshes": 358,
+        "objects": 358,
+        "packed": 4,
+        "libraries": 0,
+        "externals": []
+      },
+      {
+        "source": "assets-raw/blender/field_equipment/Hand and sampling instruments.blend",
+        "status": [
+          "FINISHED"
+        ],
+        "sha256": "127a48760b36ea16aab2908c09ad6a150d308d7b4ef717071c2d9f58f0613928",
+        "size": 4224085,
+        "meshes": 100,
+        "objects": 126,
+        "packed": 11,
+        "libraries": 0,
+        "externals": []
+      },
+      {
+        "source": "assets-raw/blender/FieldCase18.blend",
+        "status": [
+          "FINISHED"
+        ],
+        "sha256": "18fd02d5839d2eb8404de0d33a46b80e53edd1ae52c431d5fb41cb96623d8574",
+        "size": 123633,
+        "meshes": 1,
+        "objects": 1,
+        "packed": 0,
+        "libraries": 0,
+        "externals": []
+      },
+      {
+        "source": "assets-raw/blender/unit16/CountyUnit.blend",
+        "status": [
+          "FINISHED"
+        ],
+        "sha256": "78708879a392f7bf5fc0805c4bca0c471a96c9b106c5de9e25b2b3a84bc7e789",
+        "size": 1650672,
+        "meshes": 27,
+        "objects": 27,
+        "packed": 5,
+        "libraries": 0,
+        "externals": []
+      },
+      {
+        "source": "assets-raw/blender/unit16/NightDesk.blend",
+        "status": [
+          "FINISHED"
+        ],
+        "sha256": "c1203ec27b9bf59fdbdb0664b71927f696c1437088c71d1cdc04a1b05767578c",
+        "size": 1392590,
+        "meshes": 19,
+        "objects": 19,
+        "packed": 5,
+        "libraries": 0,
+        "externals": []
+      },
+      {
+        "source": "assets-raw/blender/unit16/Workshop17.blend",
+        "status": [
+          "FINISHED"
+        ],
+        "sha256": "c6fea1bb0bc2296e019e7e5e55d4c73d4c4dc4f67e340134a78e2675226d1c0f",
+        "size": 3172620,
+        "meshes": 27,
+        "objects": 27,
+        "packed": 7,
+        "libraries": 0,
+        "externals": []
+      },
+      {
+        "source": "assets-raw/blender/unit16/Workshop18.blend",
+        "status": [
+          "FINISHED"
+        ],
+        "sha256": "59edf25e9c19d9e7919a348aa09e5ea90cb0d8ebc6a36c3893afb606418959f1",
+        "size": 3244819,
+        "meshes": 27,
+        "objects": 27,
+        "packed": 7,
+        "libraries": 0,
+        "externals": []
+      }
+    ]
+  },
+  "maps": [
+    {
+      "name": "Nemocnice",
+      "code": "N113-AAA8T-A",
+      "inputs": "space-hospital.txt",
+      "tested_colliders": 721,
+      "rays": 1981392,
+      "swing_steps": 1440,
+      "rooms": [
+        {
+          "area": "lobby",
+          "id": "lobby",
+          "gallery": "models.html#rooms-5"
+        },
+        {
+          "area": "corrA",
+          "id": "corrA",
+          "gallery": "models.html#rooms-1"
+        },
+        {
+          "area": "r104",
+          "id": "r104",
+          "gallery": "models.html#rooms-11"
+        },
+        {
+          "area": "r103",
+          "id": "r103",
+          "gallery": "models.html#rooms-10"
+        },
+        {
+          "area": "staff",
+          "id": "staff",
+          "gallery": "models.html#rooms-13"
+        },
+        {
+          "area": "nurse",
+          "id": "nurse",
+          "gallery": "models.html#rooms-7"
+        },
+        {
+          "area": "exam",
+          "id": "exam",
+          "gallery": "models.html#rooms-3"
+        },
+        {
+          "area": "janitor",
+          "id": "janitor",
+          "gallery": "models.html#rooms-4"
+        },
+        {
+          "area": "office",
+          "id": "office",
+          "gallery": "models.html#rooms-8"
+        },
+        {
+          "area": "corrB",
+          "id": "corrB",
+          "gallery": "models.html#rooms-2"
+        },
+        {
+          "area": "records",
+          "id": "records",
+          "gallery": "models.html#rooms-12"
+        },
+        {
+          "area": "or",
+          "id": "or",
+          "gallery": "models.html#rooms-9"
+        },
+        {
+          "area": "tech",
+          "id": "tech",
+          "gallery": "models.html#rooms-15"
+        },
+        {
+          "area": "storage",
+          "id": "storage",
+          "gallery": "models.html#rooms-14"
+        },
+        {
+          "area": "morgue",
+          "id": "morgue",
+          "gallery": "models.html#rooms-6"
+        }
+      ],
+      "hinged_leaves": [
+        {
+          "name": "Door_b_left",
+          "at": "(14.0, 0.0, 8.97)",
+          "width": 1.035,
+          "height": 2.38,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_b_right",
+          "at": "(14.0, 0.0, 11.03)",
+          "width": 1.035,
+          "height": 2.38,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_exam",
+          "at": "(10.45, 0.0, -5.0)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_janitor",
+          "at": "(7.5, 0.0, -15.05)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_morgue",
+          "at": "(25.85, 0.0, 11.5)",
+          "width": 1.295,
+          "height": 2.28,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_nurse",
+          "at": "(7.5, 0.0, -1.55)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_office",
+          "at": "(7.5, 0.0, -22.05)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_or_l",
+          "at": "(23.11, 0.0, 8.5)",
+          "width": 0.885,
+          "height": 2.28,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_or_r",
+          "at": "(24.89, 0.0, 8.5)",
+          "width": 0.885,
+          "height": 2.28,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_r103",
+          "at": "(4.5, 0.0, -12.55)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_r104",
+          "at": "(4.5, 0.0, -2.55)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_records",
+          "at": "(16.45, 0.0, 8.5)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_staff",
+          "at": "(4.5, 0.0, -22.05)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_stairs",
+          "at": "(5.45, 0.0, -26.0)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_storage",
+          "at": "(16.95, 0.0, 11.5)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_tech",
+          "at": "(30.45, 0.0, 8.5)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        }
+      ],
+      "lockers": 0,
+      "windows": [
+        {
+          "at": "(4.16, 1.3, 13.81)",
+          "width": 1.2,
+          "height": 2.45,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(7.84, 1.3, 13.81)",
+          "width": 1.2,
+          "height": 2.45,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(1.0, 1.7, 14.0)",
+          "width": 2.32,
+          "height": 1.42,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(11.0, 1.7, 14.0)",
+          "width": 2.32,
+          "height": 1.42,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(-3.0, 1.7, 11.5)",
+          "width": 1.92,
+          "height": 1.42,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(-3.0, 1.7, -3.5)",
+          "width": 1.32,
+          "height": 1.42,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(-3.0, 1.7, -12.0)",
+          "width": 1.52,
+          "height": 1.42,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(-3.0, 1.7, -21.5)",
+          "width": 1.52,
+          "height": 1.42,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(14.0, 1.67, -8.5)",
+          "width": 1.72,
+          "height": 1.37,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(14.0, 1.67, -21.5)",
+          "width": 1.52,
+          "height": 1.37,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(17.5, 2.1, 18.0)",
+          "width": 1.12,
+          "height": 0.72,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(25.0, 2.15, 18.0)",
+          "width": 1.32,
+          "height": 0.62,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(31.0, 2.15, 18.0)",
+          "width": 1.32,
+          "height": 0.62,
+          "misses": 0,
+          "result": "OK"
+        }
+      ],
+      "door_misses": 0,
+      "max_per_leaf": 0,
+      "window_misses": 0,
+      "clearance": {
+        "prop_boxes": 161,
+        "level_doors": 16,
+        "swing_hits": 0,
+        "overlap_count": 4,
+        "contacts": [
+          "PAIR chair (1.83, 0.22, 2.79) / @MeshInstance3D@1444 (0.75, -0.05, -1.5)",
+          "PAIR chair (9.59, 0.22, -0.03) / @MeshInstance3D@1456 (10.75, -0.05, -0.5)",
+          "PAIR wheelchair (28.34, 0.39, 10.67) / @MeshInstance3D@1472 (24.0, -0.05, 10.0)",
+          "PAIR rubble (33.0, 0.6, 10.0) / CaseHospital (33.6, 1.15, 10.0)"
+        ]
+      },
+      "unclassified_wall": [
+        "wall HOLE     lobby              at (6.0, 1.32, 14.0)  0.04 x 2.56 m from y 0.06 (63 cells)"
+      ],
+      "other_openings": [
+        "wall doorway  lobby              at (6.0, 1.36, 4.0)  2.76 x 2.64 m from y 0.06 (4550 cells)",
+        "wall doorway  corrB              at (34.0, 1.16, 10.0)  1.52 x 2.24 m from y 0.06 (2026 cells)"
+      ],
+      "entrance": {
+        "x": 6.0,
+        "z": 14.0,
+        "x_step_mm": 0.1,
+        "x_extent_mm": [
+          -12,
+          12
+        ],
+        "columns": 241,
+        "vertical_samples": 64,
+        "misses": {
+          "0": "63"
+        },
+        "status": "Check central seam visually"
+      }
+    },
+    {
+      "name": "Kino",
+      "code": "N213-AD4CK-A",
+      "inputs": "space-build.txt",
+      "tested_colliders": 1138,
+      "rays": 1830676,
+      "swing_steps": 2340,
+      "rooms": [
+        {
+          "area": "V",
+          "id": "V",
+          "gallery": "models.html#rooms-30"
+        },
+        {
+          "area": "R",
+          "id": "R",
+          "gallery": "models.html#rooms-24"
+        },
+        {
+          "area": "S",
+          "id": "S",
+          "gallery": "models.html#rooms-26"
+        },
+        {
+          "area": "O",
+          "id": "O",
+          "gallery": "models.html#rooms-23"
+        },
+        {
+          "area": "L",
+          "id": "L",
+          "gallery": "models.html#rooms-21"
+        },
+        {
+          "area": "A",
+          "id": "A",
+          "gallery": "models.html#rooms-16"
+        },
+        {
+          "area": "T",
+          "id": "T",
+          "gallery": "models.html#rooms-27"
+        },
+        {
+          "area": "X",
+          "id": "X",
+          "gallery": "models.html#rooms-31"
+        },
+        {
+          "area": "Foyer",
+          "id": "foyer",
+          "gallery": "models.html#rooms-19"
+        },
+        {
+          "area": "Cloakroom",
+          "id": "coat",
+          "gallery": "models.html#rooms-18"
+        },
+        {
+          "area": "Ticket lobby",
+          "id": "ticket",
+          "gallery": "models.html#rooms-28"
+        },
+        {
+          "area": "Interval lounge",
+          "id": "lounge",
+          "gallery": "models.html#rooms-22"
+        },
+        {
+          "area": "Public film library",
+          "id": "cans",
+          "gallery": "models.html#rooms-17"
+        },
+        {
+          "area": "Preview room",
+          "id": "rewind",
+          "gallery": "models.html#rooms-25"
+        },
+        {
+          "area": "Usher's office",
+          "id": "ushers",
+          "gallery": "models.html#rooms-29"
+        },
+        {
+          "area": "hall",
+          "id": "hall",
+          "gallery": "models.html#rooms-20"
+        }
+      ],
+      "hinged_leaves": [
+        {
+          "name": "Door_L_X",
+          "at": "(28.33, 0.0, 8.25)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_O_A",
+          "at": "(11.83, 0.0, 8.25)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_O_S",
+          "at": "(16.5, 0.0, 11.83)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_R_O",
+          "at": "(8.25, 0.0, 11.83)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_R_T",
+          "at": "(3.58, 0.0, 16.5)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_S_L",
+          "at": "(24.75, 0.0, 11.83)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_V_R",
+          "at": "(3.58, 0.0, 8.25)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "service_hall",
+          "at": "(2.09, 0.0, 0.0)",
+          "width": 1.22,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "wing_-1_0",
+          "at": "(-0.73, 0.0, -19.8)",
+          "width": 1.22,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "wing_0_1",
+          "at": "(-4.37, 0.0, -26.01)",
+          "width": 1.22,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "wing_3_4",
+          "at": "(10.13, 0.0, -22.31)",
+          "width": 1.22,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "wing_3_6",
+          "at": "(7.88, 0.0, -27.8)",
+          "width": 1.22,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "wing_4_5",
+          "at": "(13.28, 0.0, -23.8)",
+          "width": 1.22,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        }
+      ],
+      "lockers": 0,
+      "windows": [
+        {
+          "at": "(0.0, 1.65, 12.38)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(20.63, 1.65, 16.5)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(20.63, 1.65, 8.25)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(12.38, 1.65, 16.5)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(33.0, 1.65, 12.38)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(28.88, 1.65, 16.5)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(16.5, 1.65, 4.13)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(12.38, 1.65, 0.0)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(8.25, 1.65, 20.63)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(0.0, 1.65, 20.63)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(4.13, 1.65, 24.75)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(33.0, 1.65, 4.13)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(24.75, 1.65, 4.13)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(28.88, 1.65, 0.0)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        }
+      ],
+      "door_misses": 10,
+      "max_per_leaf": 1,
+      "window_misses": 0,
+      "clearance": {
+        "prop_boxes": 84,
+        "level_doors": 13,
+        "swing_hits": 0,
+        "overlap_count": 0,
+        "contacts": []
+      },
+      "unclassified_wall": [],
+      "other_openings": [
+        "wall doorway  Foyer              at (-1.23, 1.18, -27.8)  1.60 x 2.28 m from y 0.06 (2195 cells)",
+        "wall doorway  Foyer              at (3.13, 1.18, -22.0)  1.56 x 2.28 m from y 0.06 (2223 cells)"
+      ]
+    },
+    {
+      "name": "Třídírna",
+      "code": "N313-AD885-A",
+      "inputs": "space-build.txt",
+      "tested_colliders": 881,
+      "rays": 1914350,
+      "swing_steps": 2795,
+      "rooms": [
+        {
+          "area": "V",
+          "id": "V",
+          "gallery": "models.html#rooms-45"
+        },
+        {
+          "area": "R",
+          "id": "R",
+          "gallery": "models.html#rooms-42"
+        },
+        {
+          "area": "S",
+          "id": "S",
+          "gallery": "models.html#rooms-43"
+        },
+        {
+          "area": "O",
+          "id": "O",
+          "gallery": "models.html#rooms-39"
+        },
+        {
+          "area": "L",
+          "id": "L",
+          "gallery": "models.html#rooms-37"
+        },
+        {
+          "area": "A",
+          "id": "A",
+          "gallery": "models.html#rooms-32"
+        },
+        {
+          "area": "T",
+          "id": "T",
+          "gallery": "models.html#rooms-44"
+        },
+        {
+          "area": "X",
+          "id": "X",
+          "gallery": "models.html#rooms-46"
+        },
+        {
+          "area": "Parcel acceptance",
+          "id": "counter",
+          "gallery": "models.html#rooms-35"
+        },
+        {
+          "area": "Lost mail",
+          "id": "pigeon",
+          "gallery": "models.html#rooms-41"
+        },
+        {
+          "area": "Claims office",
+          "id": "claims",
+          "gallery": "models.html#rooms-34"
+        },
+        {
+          "area": "Secure store",
+          "id": "cage",
+          "gallery": "models.html#rooms-33"
+        },
+        {
+          "area": "Weighing bay",
+          "id": "pallet",
+          "gallery": "models.html#rooms-40"
+        },
+        {
+          "area": "Street entrance",
+          "id": "lockers",
+          "gallery": "models.html#rooms-38"
+        },
+        {
+          "area": "hall",
+          "id": "hall",
+          "gallery": "models.html#rooms-36"
+        }
+      ],
+      "hinged_leaves": [
+        {
+          "name": "Door_L_A",
+          "at": "(16.5, 0.0, 3.58)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_O_L",
+          "at": "(11.83, 0.0, 8.25)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_O_T",
+          "at": "(16.5, 0.0, 11.83)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_R_O",
+          "at": "(8.25, 0.0, 11.83)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_R_S",
+          "at": "(3.58, 0.0, 8.25)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_S_L",
+          "at": "(8.25, 0.0, 3.58)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_T_A",
+          "at": "(20.08, 0.0, 8.25)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_T_X",
+          "at": "(20.08, 0.0, 16.5)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_V_R",
+          "at": "(3.58, 0.0, 16.5)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "ReturnsLocker",
+          "at": "(12.36, 0.0, 50.51)",
+          "width": 0.46,
+          "height": 1.56,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "service_hall",
+          "at": "(6.22, 0.0, 24.75)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "wing_0_1",
+          "at": "(0.13, 0.0, 47.8)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "wing_0_3",
+          "at": "(2.18, 0.0, 49.35)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "wing_0_5",
+          "at": "(7.93, 0.0, 49.35)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "wing_1_2",
+          "at": "(-3.62, 0.0, 49.35)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "wing_2_3",
+          "at": "(0.13, 0.0, 52.7)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        }
+      ],
+      "lockers": 1,
+      "windows": [
+        {
+          "at": "(11.16, 2.53, 29.35)",
+          "width": 2.1,
+          "height": 1.69,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(11.16, 2.53, 32.75)",
+          "width": 2.1,
+          "height": 1.69,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(11.16, 2.53, 36.15)",
+          "width": 2.1,
+          "height": 1.69,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(0.0, 1.65, 12.38)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(0.0, 1.65, 4.13)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(4.13, 1.65, 0.0)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(12.38, 1.65, 16.5)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(12.38, 1.65, 0.0)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(24.75, 1.65, 4.13)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(20.63, 1.65, 0.0)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(24.75, 1.65, 12.38)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(24.75, 1.65, 20.63)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(16.5, 1.65, 20.63)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(20.63, 1.65, 24.75)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        }
+      ],
+      "door_misses": 5,
+      "max_per_leaf": 1,
+      "window_misses": 0,
+      "clearance": {
+        "prop_boxes": 86,
+        "level_doors": 16,
+        "swing_hits": 0,
+        "overlap_count": 0,
+        "contacts": []
+      },
+      "unclassified_wall": [],
+      "other_openings": [
+        "wall doorway  Parcel acceptance  at (2.43, 1.18, 42.35)  1.60 x 2.28 m from y 0.06 (2280 cells)",
+        "wall doorway  Parcel acceptance  at (10.13, 1.18, 44.35)  1.56 x 2.28 m from y 0.06 (2223 cells)"
+      ]
+    },
+    {
+      "name": "Kaple",
+      "code": "N413-AED43-A",
+      "inputs": "space-build.txt",
+      "tested_colliders": 853,
+      "rays": 2095988,
+      "swing_steps": 3636,
+      "rooms": [
+        {
+          "area": "V",
+          "id": "V",
+          "gallery": "models.html#rooms-60"
+        },
+        {
+          "area": "R",
+          "id": "R",
+          "gallery": "models.html#rooms-55"
+        },
+        {
+          "area": "S",
+          "id": "S",
+          "gallery": "models.html#rooms-58"
+        },
+        {
+          "area": "O",
+          "id": "O",
+          "gallery": "models.html#rooms-53"
+        },
+        {
+          "area": "L",
+          "id": "L",
+          "gallery": "models.html#rooms-52"
+        },
+        {
+          "area": "A",
+          "id": "A",
+          "gallery": "models.html#rooms-47"
+        },
+        {
+          "area": "T",
+          "id": "T",
+          "gallery": "models.html#rooms-59"
+        },
+        {
+          "area": "X",
+          "id": "X",
+          "gallery": "models.html#rooms-61"
+        },
+        {
+          "area": "Narthex",
+          "id": "porch",
+          "gallery": "models.html#rooms-54"
+        },
+        {
+          "area": "Baptistery",
+          "id": "font",
+          "gallery": "models.html#rooms-50"
+        },
+        {
+          "area": "Choir rehearsal room",
+          "id": "choir",
+          "gallery": "models.html#rooms-48"
+        },
+        {
+          "area": "Parish registry",
+          "id": "register",
+          "gallery": "models.html#rooms-56"
+        },
+        {
+          "area": "West porch",
+          "id": "entry",
+          "gallery": "models.html#rooms-49"
+        },
+        {
+          "area": "Robing room",
+          "id": "robes",
+          "gallery": "models.html#rooms-57"
+        },
+        {
+          "area": "hall",
+          "id": "hall",
+          "gallery": "models.html#rooms-51"
+        }
+      ],
+      "hinged_leaves": [
+        {
+          "name": "Door_A_O",
+          "at": "(8.25, 0.0, 11.83)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_L_O",
+          "at": "(16.5, 0.0, 11.83)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_O_T",
+          "at": "(11.83, 0.0, 8.25)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_R_S",
+          "at": "(8.25, 0.0, 20.08)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_R_X",
+          "at": "(16.5, 0.0, 20.08)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_S_A",
+          "at": "(3.58, 0.0, 16.5)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_V_R",
+          "at": "(11.83, 0.0, 24.75)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "Door_X_L",
+          "at": "(20.08, 0.0, 16.5)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "service_hall",
+          "at": "(14.47, 0.0, 33.0)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "wing_0_2",
+          "at": "(18.58, 0.0, 55.8)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "wing_1_3",
+          "at": "(3.13, 0.0, 57.5)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "wing_2_5",
+          "at": "(19.83, 0.0, 57.5)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 0,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        },
+        {
+          "name": "wing_3_4",
+          "at": "(8.38, 0.0, 61.15)",
+          "width": 1.1,
+          "height": 2.19,
+          "misses": {
+            "hinge": 0,
+            "latch": 0,
+            "top": 0,
+            "leaf": 1,
+            "around": 0
+          },
+          "swing": "clear",
+          "result": "OK"
+        }
+      ],
+      "lockers": 0,
+      "windows": [
+        {
+          "at": "(6.14, 2.21, 36.0)",
+          "width": 1.14,
+          "height": 2.55,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(6.14, 2.21, 39.45)",
+          "width": 1.14,
+          "height": 2.55,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(6.14, 2.21, 42.85)",
+          "width": 1.14,
+          "height": 2.55,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(6.14, 2.21, 46.2)",
+          "width": 1.14,
+          "height": 2.55,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(6.14, 2.21, 49.75)",
+          "width": 1.14,
+          "height": 2.55,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(18.61, 2.21, 36.0)",
+          "width": 1.14,
+          "height": 2.55,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(18.61, 2.21, 39.45)",
+          "width": 1.14,
+          "height": 2.55,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(18.61, 2.21, 42.85)",
+          "width": 1.14,
+          "height": 2.55,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(18.61, 2.21, 46.2)",
+          "width": 1.14,
+          "height": 2.55,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(18.61, 2.21, 49.75)",
+          "width": 1.14,
+          "height": 2.55,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(0.0, 1.65, 20.63)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(4.13, 1.65, 24.75)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(24.75, 1.65, 12.38)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(20.63, 1.65, 8.25)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(0.0, 1.65, 12.38)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(4.13, 1.65, 8.25)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(16.5, 1.65, 4.13)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(8.25, 1.65, 4.13)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(12.38, 1.65, 0.0)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(24.75, 1.65, 20.63)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        },
+        {
+          "at": "(20.63, 1.65, 24.75)",
+          "width": 1.53,
+          "height": 1.33,
+          "misses": 0,
+          "result": "OK"
+        }
+      ],
+      "door_misses": 7,
+      "max_per_leaf": 1,
+      "window_misses": 0,
+      "clearance": {
+        "prop_boxes": 67,
+        "level_doors": 13,
+        "swing_hits": 0,
+        "overlap_count": 0,
+        "contacts": []
+      },
+      "unclassified_wall": [],
+      "other_openings": [
+        "wall doorway  Narthex            at (12.38, 1.18, 52.5)  1.56 x 2.28 m from y 0.06 (2223 cells)",
+        "wall doorway  Narthex            at (12.58, 1.18, 57.5)  1.56 x 2.28 m from y 0.06 (2223 cells)",
+        "wall doorway  Narthex            at (6.18, 1.18, 54.9)  1.56 x 2.28 m from y 0.06 (2223 cells)"
+      ]
+    }
+  ],
+  "totals": {
+    "rooms": 61,
+    "leaves": 58,
+    "windows": 62,
+    "prop_boxes": 398,
+    "swing_steps": 10211,
+    "rays": 7822406,
+    "colliders": 3593,
+    "packed_images": 43,
+    "meshes": 1189
+  }
+}

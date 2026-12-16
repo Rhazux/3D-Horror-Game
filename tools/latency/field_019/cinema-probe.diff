@@ -1,0 +1,57 @@
+--- a/tools/latency/field_019/walk.gd
++++ b/tools/latency/field_019/walk.gd
+@@ -1,0 +2,10 @@
++
++var config_before:=""
++var history_count:=0
++func _process(_delta:float)->void:
++	var v=get_viewport()
++	var gov=get_node("/root/PerfGovernor")
++	var state="%s scale %.3f MSAA %s AA %s driver %s reading %s"%[v.get_visible_rect().size,v.scaling_3d_scale,v.msaa_3d,v.scaling_3d_mode,gov.enabled(),gov.reading]
++	if state!=config_before:
++		print("MODE ",Time.get_ticks_msec()," ",state," VRAM ",RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED))
++		config_before=state
+@@ -464,0 +475,10 @@
++			if pair[2] in ["entry","route_book","ambient_C","neuplna","scene_photos"]:
++				var waited:=0
++				while not game.desk.visible and waited<300:
++					await frames(1)
++					waited+=1
++				print("WAIT ",pair[2]," ",waited," ",game.desk.visible," win ",get_window().size)
++				if not game.desk.visible:
++					problem("timeout opening record")
++					return
++				await frames(20)
+@@ -481,0 +502,7 @@
++			history_count+=1
++			if pair[2]=="scene_photos" or history_count>=7:
++				print("PROBE STOP ",pair[2]," distance ",walked)
++				await frames(24)
++				gs.quit_game()
++				await get_tree().create_timer(50).timeout
++				return
+@@ -541,0 +569 @@
++			await get_tree().create_timer(1.5,true,false,true).timeout
+@@ -547,0 +576 @@
++	await get_tree().create_timer(2.5,true,false,true).timeout
+@@ -571 +600 @@
+-	if not resume_second:
++	if resume_first or (with_aid and not resume_second):
+@@ -584,0 +614 @@
++	await get_tree().create_timer(1.5,true,false,true).timeout
+@@ -623,0 +654 @@
++	await get_tree().create_timer(1.4,true,false,true).timeout
+@@ -653,0 +685 @@
++	await get_tree().create_timer(1.4,true,false,true).timeout
+@@ -662,0 +695 @@
++	await get_tree().create_timer(1.4,true,false,true).timeout
+@@ -663,0 +697 @@
++	await get_tree().create_timer(2.8,true,false,true).timeout
+@@ -669,0 +704 @@
++	await get_tree().create_timer(1.4,true,false,true).timeout
+@@ -679,0 +715 @@
++	await get_tree().create_timer(3.3,true,false,true).timeout
+@@ -686,0 +723 @@
++	await get_tree().create_timer(1.8,true,false,true).timeout
+@@ -696,0 +734 @@
++	await get_tree().create_timer(3.3,true,false,true).timeout

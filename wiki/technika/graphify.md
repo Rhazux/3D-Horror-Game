@@ -1,5 +1,16 @@
 # Projekt Odložené spisy v Graphify
 
+## 16. 12. 2026 · 0.19-dev Field 02
+
+Graf `graphify-out/graph.json` vzniká ze souborů v indexu Gitu. Pro nové funkce začni dotazem `graphify explain "src/scripts/cases/field_shop.gd" --graph graphify-out/graph.json`. Stejně najdeš `nc_gen_v6.gd`, `career.gd`, `case_journal.gd`, `src/scripts/events/dread_atmosphere.gd` a `tools/latency/field_019/verify.py`. Výklad vždy zkontroluj v odkazovaném souboru.
+
+Po úpravách připrav jen sdílené soubory do indexu, spusť `python tools/graphify/refresh.py` a zahrň `graphify-out/graph.json` do stejného předání. Bez pluginu můžeš v JSON vyhledat `source_file` nebo použít `git grep`. [[vyvoj/stav-0-19|Stav ověření]]
+
+<!-- current-field-02 -->
+<!-- history -->
+
+## Historie do 15. 12. 2026
+
 ## 0.18-dev Ledger 05 · High R5 · 15. 12. 2026
 
 V grafu začni u `wiki/vyvoj/stav-0-18-r5.md`. Změny rendereru obsahuje `tools/engine/field-frame-stability.patch`. V `tools/latency/field_01809` najdeš výpočty FPS, kontrolu okluze i jednotlivá otevření. Začni u `_open` a `_save_in_background` v `src/scripts/cases/case_game.gd` a u `prime_journal` v `case_journal.gd`.

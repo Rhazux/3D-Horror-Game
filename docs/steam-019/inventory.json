@@ -1,0 +1,94 @@
+{
+  "r5_pck": "33a51dd975cf38823342e0c91fd8596ac9a18e9f22b7434df4943cdd62987461",
+  "candidate_pck": "b05fe9f2a22a9ae27cdc2b6a502fbd1829c7c0a0c96d8937770985f9293b004f",
+  "summary": {
+    "unchanged": 569,
+    "linked": 555,
+    "no_direct_link": 16,
+    "new": 2,
+    "duplicated_unresolved_payloads": 0,
+    "candidate_pck_entries": 1361,
+    "r5_pck_entries": 1362,
+    "baseline_sources": 569,
+    "candidate_sources": 571,
+    "distributed_files": 26
+  },
+  "watch": {
+    "assets/ui/county_survey.svg": {
+      "r5": 2,
+      "candidate": 0,
+      "source": "unchanged"
+    },
+    "assets/ui/field_grips.png": {
+      "r5": 0,
+      "candidate": 0,
+      "source": "unchanged"
+    },
+    "assets/ui/field_kit/camera.png": {
+      "r5": 2,
+      "candidate": 0,
+      "source": "unchanged"
+    },
+    "assets/ui/field_kit/lift_tape.png": {
+      "r5": 2,
+      "candidate": 0,
+      "source": "unchanged"
+    },
+    "assets/ui/field_kit/print.png": {
+      "r5": 2,
+      "candidate": 0,
+      "source": "unchanged"
+    },
+    "assets/ui/field_kit/rail.png": {
+      "r5": 2,
+      "candidate": 0,
+      "source": "unchanged"
+    },
+    "assets/ui/field_kit/sample.png": {
+      "r5": 2,
+      "candidate": 0,
+      "source": "unchanged"
+    },
+    "assets/ui/field_kit/torch.png": {
+      "r5": 2,
+      "candidate": 0,
+      "source": "unchanged"
+    },
+    "assets/ui/field_kit/tray_stock.png": {
+      "r5": 2,
+      "candidate": 0,
+      "source": "unchanged"
+    },
+    "assets/ui/field_kit/tweezers.png": {
+      "r5": 2,
+      "candidate": 0,
+      "source": "unchanged"
+    },
+    "assets/ui/office_cork.jpg": {
+      "r5": 2,
+      "candidate": 0,
+      "source": "unchanged"
+    },
+    "assets/ui/sorting_pigeonholes.jpg": {
+      "r5": 2,
+      "candidate": 0,
+      "source": "unchanged"
+    },
+    "assets/ui/workstation_ls3.png": {
+      "r5": 0,
+      "candidate": 0,
+      "source": "unchanged"
+    },
+    "assets/unit16/directory.png": {
+      "r5": 2,
+      "candidate": 2,
+      "source": "unchanged"
+    }
+  },
+  "direct_reuse": [],
+  "new_graphics": {
+    "assets/ui/pressed_cork.webp": 1,
+    "assets/ui/skin_plates.png": 1
+  },
+  "marketing_files": null
+}

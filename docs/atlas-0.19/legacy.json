@@ -1,0 +1,41 @@
+{
+  "r5_runtime": "godot --main-pack",
+  "fixtures": {
+    "refZ.log": "51c3dd27ed804fea2e2aef0770b9325fad874a8d60d50a18ac7afe7b1261678e",
+    "samplesZ.log": "3b4eb3c1df34beb4848da8c160dead356c89fbdf6f771d58d8f555d800cb0646"
+  },
+  "sha256_baseline_tsv": "3a6bcf932c48919cc778d4fe9b11986902dd50392d581ee04dc3e77d4bc830d8",
+  "requests": 21121,
+  "original_codes": {
+    "1": 262,
+    "5": 10400,
+    "2": 160,
+    "3": 160,
+    "4": 10100
+  },
+  "regression_claims": {
+    "N215-AF7BQ-A": 2,
+    "N223-AD5JS-A": 2,
+    "N114-AFU7S-A": 2,
+    "N124-AFVGA-A": 2,
+    "N214-AFUXF-A": 2,
+    "N224-AFVGE-A": 2,
+    "N314-AFU72-A": 2,
+    "N324-AFVGJ-A": 2,
+    "N414-AFU76-A": 2,
+    "N424-AFUXQ-A": 2
+  },
+  "report_versions": {
+    "4": 22,
+    "3": 17,
+    "5": 16
+  },
+  "report_count": 55,
+  "report_claims": 150,
+  "r5_exe": "e2c48fe71eea0350ce56ac6816978121aa4f06516c791a4b08dc11e32e348530",
+  "r5_pck": "33a51dd975cf38823342e0c91fd8596ac9a18e9f22b7434df4943cdd62987461",
+  "changed": 0,
+  "invalid": 0,
+  "historical_diff": 0,
+  "v1_diff": 0
+}

@@ -7,6 +7,17 @@ aliases: [Generátor, Řešič, case_generator]
 
 # Generátor a řešič případů
 
+## 0.19-dev Field 02 · 16. 12. 2026
+
+Nový výjezd používá pravidla 6. `nc_gen_v6.gd` navazuje na V4 a samostatnou evidenci vydání. `from_code` rekonstruuje konkrétní pokus a `generate_new` omezuje nedávná opakování. [Historie 16 × 100](../../docs/atlas-0.19/history.md), [nejbližší dvojice](../../docs/atlas-0.19/history-pairs.md).
+
+[[vyvoj/stav-0-19|Stav vydání a otevřené kontroly]]
+
+<!-- current-field-02 -->
+<!-- history -->
+
+## Historie do 15. 12. 2026
+
 ## 0.18-dev Ledger 04 · 14. 12. 2026
 
 [[../vyvoj/stav-0-18|Předání Ledger 04]] · [Pravidla, důkazy a omezení](../../docs/atlas-0.18/generator.md)

@@ -1,4 +1,17 @@
-# Odložené spisy · 0.18-dev Ledger 05 · High R5
+# Odložené spisy · 0.19-dev Field 02
+
+Aktuální hra a kořen Obsidianu jsou v tomto repozitáři. Vývojová větev `development/astra-0.19`, zdroj `1f3ac852ca08e68bb2b5268164758144a5fe91ea`, strom `src` `b16eb3233cfcc1a2a0ab85694d2bc9d691828ce0`. Anglický titul je Shelved Files. Výchozí mapa zůstává původní nemocnice sv. Anny. V editoru Godot 4.7.2 otevři `src/project.godot` a použij F5. První scéna je `records_office.tscn`.
+
+1. Přečti [aktuální stav](wiki/vyvoj/stav-0-19.md), [přehled kontrol](docs/atlas-0.19/README.md) a [Graphify](wiki/technika/graphify.md). Pro výstroj začni u `field_shop.gd` a `kit_preview.gd`, pro nový případ u `nc_gen_v6.gd`. Inkoust, záložky a textury sdílí obchod s `case_journal.gd`.
+2. Rozlišuj [veřejný Windows R5](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) a soukromý Field 02 v [manifestu](CURRENT.json). Poslední šablona je Godot 4.7.2 High R5 s úpravami rendereru. ZIP, účty a předávací balík s řešeními nepatří do veřejných zdrojů. Vnější záznam obsahuje SHA předání.
+3. Pro další kontrolu použij vyhrazená data přes `-- --data-dir=<absolutní-testovací-složka>`. Začni kontrolou otevření rubu s proměnlivou dobou snímku, mezery na spoji vchodu a obměny téměř stejných postupů. Změnu generátoru drž odděleně od rekonstrukce starých kódů. Ověř opakovaný nákup, uložení a návrat do archivu. [Prodejní podmínky](STEAM_READINESS.md) zůstávají otevřené.
+
+<!-- current-field-02 -->
+<!-- history -->
+
+## Historie do 15. 12. 2026
+
+## Odložené spisy · 0.18-dev Ledger 05 · High R5
 
 [**Stáhnout hru pro Windows x64**](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) · [Galerie před a po](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/94cdb59a607dda3029635ffa2030fbaade1a9274)
 

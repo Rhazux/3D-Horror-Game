@@ -1,0 +1,121 @@
+--- a/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl
++++ b/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl
+@@ -558,20 +558,21 @@
+ 				disk_rotation = mat2(vec2(cr, -sr), vec2(sr, cr));
+ 			}
+ 
+-			vec3 basis_normal = shadow_dir;
+-			vec3 v0 = abs(basis_normal.z) < 0.999 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
+-			vec3 tangent = normalize(cross(v0, basis_normal));
+-			vec3 bitangent = normalize(cross(tangent, basis_normal));
++			// Both PCSS phases use the same local projection and rotated basis.
++			// cross(Z, N) = (-Ny, Nx, 0), cross(Y, N) = (Nz, 0, -Nx).
++			vec3 basis_x = abs(shadow_dir.z) < 0.999 ? vec3(-shadow_dir.y, shadow_dir.x, 0.0) : vec3(shadow_dir.z, 0.0, -shadow_dir.x);
++			vec3 tangent = normalize(basis_x);
++			vec3 bitangent = normalize(cross(tangent, shadow_dir));
+ 			float z_norm = 1.0 - shadow_len * omni_lights.data[idx].inv_radius;
+-
+-			tangent *= omni_lights.data[idx].soft_shadow_size * omni_lights.data[idx].soft_shadow_scale;
+-			bitangent *= omni_lights.data[idx].soft_shadow_size * omni_lights.data[idx].soft_shadow_scale;
+-
+-			// Rotate the basis once. The same 2-D rotation is linear and
+-			// applies to every Vogel offset in both halves of the PCSS filter.
+-			mat2x3 oriented = mat2x3(tangent, bitangent) * disk_rotation;
++			float radius = omni_lights.data[idx].soft_shadow_size * omni_lights.data[idx].soft_shadow_scale;
++			mat2x3 oriented = mat2x3(tangent * radius, bitangent * radius) * disk_rotation;
+ 			tangent = oriented[0];
+ 			bitangent = oriented[1];
++			// Convert the inset atlas rectangle to half extents and two centres.
++			// Choose the hemisphere independently for every tap, including the seam.
++			vec2 half_extent = base_uv_rect.zw * 0.5;
++			vec2 negative_centre = base_uv_rect.xy + half_extent;
++			vec2 positive_centre = negative_centre + flip_offset;
+ 
+ 			SF_SHADOW_TAP_LOOP
+ 			for (uint i = 0; i < sc_penumbra_shadow_samples(); i++) {
+@@ -581,17 +582,9 @@
+ 
+ 				// Dual-paraboloid projection of a unit vector divided by
+ 				// (1 + |z|) is exactly xy / (length(p) + |p.z|).
+-				float denominator = length(pos) + abs(pos.z);
+-				vec4 uv_rect = base_uv_rect;
+-
+-				uv_rect.xy += pos.z >= 0.0 ? flip_offset : vec2(0.0);
+-
+-				pos.xy /= denominator;
+-
+-				pos.xy = pos.xy * 0.5 + 0.5;
+-				pos.xy = uv_rect.xy + pos.xy * uv_rect.zw;
+-
+-				float d = textureLod(sampler2D(shadow_atlas, SAMPLER_LINEAR_CLAMP), pos.xy, 0.0).r;
++				vec2 centre = pos.z >= 0.0 ? positive_centre : negative_centre;
++				vec2 uv = centre + (pos.xy / (length(pos) + abs(pos.z))) * half_extent;
++				float d = textureLod(sampler2D(shadow_atlas, SAMPLER_LINEAR_CLAMP), uv, 0.0).r;
+ 				bool blocked = d > z_norm;
+ 				blocker_average += blocked ? d : 0.0;
+ 				blocker_count += float(blocked);
+@@ -616,15 +609,9 @@
+ 					// Preserve the receiver bias in normalized coordinates.
+ 					pos = normalize(pos) + normal_bias;
+ 
+-					vec4 uv_rect = base_uv_rect;
+-
+-					uv_rect.xy += pos.z >= 0.0 ? flip_offset : vec2(0.0);
+-
+-					pos.xy /= length(pos) + abs(pos.z);
+-
+-					pos.xy = pos.xy * 0.5 + 0.5;
+-					pos.xy = uv_rect.xy + pos.xy * uv_rect.zw;
+-					shadow += half(textureLod(sampler2DShadow(shadow_atlas, shadow_sampler), vec3(pos.xy, z_norm), 0.0));
++					vec2 centre = pos.z >= 0.0 ? positive_centre : negative_centre;
++					vec2 uv = centre + (pos.xy / (length(pos) + abs(pos.z))) * half_extent;
++					shadow += half(textureLod(sampler2DShadow(shadow_atlas, shadow_sampler), vec3(uv, z_norm), 0.0));
+ 				}
+ 
+ 				shadow /= half(sc_penumbra_shadow_samples());
+--- a/modules/vorbis/audio_stream_ogg_vorbis.cpp
++++ b/modules/vorbis/audio_stream_ogg_vorbis.cpp
+@@ -315,6 +315,11 @@
+ 		// Decode data until we get to the desired sample or notice that we have read past it.
+ 		vorbis_data_playback->set_page_number(start_page_number);
+ 		vorbis_synthesis_restart(&dsp_state);
++		// Track the discarded part of the seek in libvorbis without inverse MDCT.
++		// Two adjacent windows contribute at most one long block of PCM. Keep
++		// a full block of headroom to prime the overlap before the target.
++		const int max_block = vorbis_info_blocksize(&info, 1);
++		bool tracked_previous = false;
+ 
+ 		while (true) {
+ 			if (!vorbis_data_playback->next_ogg_packet(&packet)) {
+@@ -322,7 +327,12 @@
+ 				return;
+ 			}
+ 
+-			err = vorbis_synthesis(&block, packet);
++			// Keep the initial pages (headers and possible start trim), exact
++			// page boundaries and end padding on the normal decoder path.
++			const bool track = start_page_number >= 2 && max_block > 0 && !packet->e_o_s &&
++					((granule_pos < 0 && packet->granulepos < 0) ||
++							(granule_pos >= 0 && desired_sample - granule_pos > max_block));
++			err = track ? vorbis_synthesis_trackonly(&block, packet) : vorbis_synthesis(&block, packet);
+ 			if (err != OV_ENOTAUDIO) {
+ 				ERR_FAIL_COND_MSG(err != 0, "Error during vorbis synthesis " + itos(err) + ".");
+ 
+@@ -331,7 +341,16 @@
+ 
+ 				int samples_out = vorbis_synthesis_pcmout(&dsp_state, nullptr);
+ 
+-				if (granule_pos < 0) {
++				// The first full packet after track-only fills the overlap
++				// buffer. Its predecessor has no PCM, so account for the
++				// pair explicitly while still consuming any emitted samples.
++				const bool discard = track || tracked_previous;
++				tracked_previous = track;
++				if (discard && granule_pos >= 0) {
++					granule_pos += (vorbis_info_blocksize(&info, dsp_state.lW) + vorbis_info_blocksize(&info, dsp_state.W)) / 4;
++					err = vorbis_synthesis_read(&dsp_state, samples_out);
++					ERR_FAIL_COND_MSG(err != 0, "Error discarding seek overlap");
++				} else if (granule_pos < 0) {
+ 					// We don't know where we are yet, so just keep on decoding.
+ 					err = vorbis_synthesis_read(&dsp_state, samples_out);
+ 					ERR_FAIL_COND_MSG(err != 0, "Error during vorbis read updating " + itos(err) + ".");

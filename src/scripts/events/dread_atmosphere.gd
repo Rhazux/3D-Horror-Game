@@ -592,6 +592,14 @@ func _prop_hit(_other: Node, body: RigidBody3D) -> void:
 		_caption(KINDS.prop.caption if kind=="bar" else "A tin drops and rolls across the floor.",body.global_position)
 
 
+# A falling prop still receives indirect light and casts its regular
+# shadow. Its transient pose must not be baked into a static SDFGI strip.
+func _set_prop_in_motion(body: RigidBody3D, moving: bool) -> void:
+	for child in body.get_children():
+		if child is MeshInstance3D:
+			child.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC if moving else GeometryInstance3D.GI_MODE_STATIC
+
+
 func _drop_prop(only: RigidBody3D = null) -> bool:
 	var best: RigidBody3D = only
 	var best_d := 1e9
@@ -605,6 +613,7 @@ func _drop_prop(only: RigidBody3D = null) -> bool:
 	if best == null:
 		return false
 	best.set_meta("released",true)
+	_set_prop_in_motion(best, true)
 	best.freeze = false
 	var push: Vector3 = best.get_meta("away") if best.has_meta("away") else Vector3(_rng.randf_range(-1, 1), 0, _rng.randf_range(-1, 1)).normalized()
 	best.can_sleep = false
@@ -636,6 +645,7 @@ func _settle(b: RigidBody3D) -> void:
 		# A stationary prop only needs one transition back to static.
 		b.freeze=true
 		b.reset_physics_interpolation()
+		_set_prop_in_motion(b, false)
 		_props.erase(b)
 
 

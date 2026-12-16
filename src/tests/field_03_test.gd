@@ -147,6 +147,22 @@ func _letters()->void:
 
 const Service:=preload("res://scripts/cases/field_service.gd")
 func _services()->void:
+	var trails:={}
+	for j in 64:
+		var record:=preload("res://scripts/cases/nc_gen_v7.gd").generate_new(j%4,(j/4)%4,14010+j)
+		if record.is_empty():continue
+		if trails.has(record.trail):continue
+		var desk_file=preload("res://scripts/cases/case_file.gd").new(record)
+		for key in ["entry","control"]:
+			desk_file.collect(key,desk_file.ev(key).room,0.)
+			desk_file.mark_read(key)
+		var proposal:=Service.offer(desk_file,"reference")
+		_check(proposal.get("pair",[])==["control","entry"],"reference "+record.trail)
+		if record.trail=="overnight":_check("Night register" in proposal.get("body",""),"midnight is not clock drift")
+		if record.trail=="duplicate":_check("unsigned office copy" in proposal.get("body",""),"carbon control")
+		trails[record.trail]=true
+		if trails.size()==4:break
+	_check(trails.size()==4,"four preparations")
 	var rows:=[{"id":"one","title":"First","text":"Block W-13"},{"id":"two","title":"Second","text":"Block W-14"},{"id":"three","title":"Third","text":"Another W-13"}]
 	_check(Service.pair_for(rows).pair==["one","three"] and Service.pair_for(rows.slice(0,2)).is_empty(),"specific cross-reference")
 	_check(Service.price("priority",15)=="5 Coins short","no negative hold")

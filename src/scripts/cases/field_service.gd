@@ -56,7 +56,13 @@ static func offer(f,aid:String)->Dictionary:
 		var time:=RegEx.new()
 		time.compile("\\b[0-2][0-9][:\\.][0-5][0-9]\\b")
 		var times:=time.search_all(line)
-		if times.size()>=2:
+		if "Night duty runs" in line:
+			first="Night register   /   00:01 belongs to the second calendar day, under the previous register date. Check the relief time."
+		elif " was countersigned." in line:
+			var unsigned:=line.get_slice(". ",1).get_slice(" ",0)
+			if unsigned.is_empty():return {}
+			first="Duplicate check   /   %s is the unsigned office copy. Set it aside. Compare the name on your entry with the countersigned carbon."%unsigned
+		elif times.size()>=2 and "Power dip" in line:
 			var readings:=[]
 			for i in 2:
 				var a:=times[i].get_string().replace(".",":").split(":")
@@ -68,7 +74,6 @@ static func offer(f,aid:String)->Dictionary:
 			match_line.compile("Leaves 1 to ([0-9]+)")
 			var spoiled:=match_line.search(first)
 			if spoiled:first="First accepted job   /   Leaf %d → Job 1. Apply the same rule to the entry."%(int(spoiled.get_string(1))+1)
-			elif line.begins_with("Night duty"):first="Example on this shift   /   00:01 → day two, still under the previous register date."
 			else:return {}
 		return {"pair":["control","entry"],"body":"%s   /   %s\n%s\nEntry to check   /   %s"%[ready.control.title,ready.entry.title,first,ready.entry.text.get_slice("\n",1)]}
 	return {}

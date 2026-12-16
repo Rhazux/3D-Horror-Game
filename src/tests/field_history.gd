@@ -48,7 +48,7 @@ func _simulate(series:int,start:int,stop:int) -> bool:
 		var tools := []
 		for e:Dictionary in c.evidence:
 			evidence[e.id] = e
-			if e.kind in ["sample","print","tape","camera"] and not tools.has(e.kind):
+			if e.kind in ["sample","print","trait","tape","camera"] and not tools.has(e.kind):
 				tools.append(e.kind)
 			var kinds := []
 			for fact: Dictionary in e.facts:
@@ -75,6 +75,7 @@ func _simulate(series:int,start:int,stop:int) -> bool:
 		row["pair"] = [evidence.control.title,evidence.issue.title]
 		row["tools"] = tools
 		row["atmosphere"] = c.atmosphere_seed
+		row["calm_events"] = _calm_events(c.atmosphere_seed)
 		row["first_delay"] = 12 + int(c.atmosphere_seed)%31
 		row["log"] = log_records
 		row["content"] = JSON.stringify(c,"",true,true).sha256_text()
@@ -92,3 +93,20 @@ func _simulate(series:int,start:int,stop:int) -> bool:
 			return false
 	stream.close()
 	return true
+
+# Repeatable sampler of actual event selection with doors, movement and changing
+# phases held out. This is not a recording of an entire run.
+func _calm_events(audio_seed: int) -> Array:
+	var director := preload("res://scripts/events/dread_atmosphere.gd").new()
+	director._rng.seed = audio_seed
+	director._enter_phase("calm")
+	director._next_event = director._rng.randf_range(18.0,40.0)
+	director._whisper_rest = director._rng.randf_range(90.0,160.0)
+	director._near_rest = director._rng.randf_range(80.0,150.0)
+	director._scare_rest = director._rng.randf_range(240.0,420.0)
+	var sequence := []
+	for i in 4:
+		director._last_kind = director._pick_kind()
+		sequence.append(director._last_kind)
+	director.free()
+	return sequence

@@ -592,7 +592,9 @@ func _submit() -> void:
 	var d: Dictionary = file.to_dict()
 	d["board"]=preload("res://scripts/cases/unit_wall.gd").snapshot(file)
 	var ok: bool = CaseSession.archive_put(d, "uzavřený", r)
-	if ok and not "--crash-before-profile" in OS.get_cmdline_user_args() and not report.get("crash_before_profile", false):
+	# Only an isolated editor fixture may simulate an interrupted award.
+	var interrupted:bool=OS.has_feature("editor") and not DataDir.is_default() and ("--crash-before-profile" in OS.get_cmdline_user_args() or report.get("crash_before_profile", false))
+	if ok and not interrupted:
 		r["career"] = Career.claim(file.run_id, r["reward"])
 	var note := ""
 	if ok and r.has("career") and not r.career.get("saved",true):note=Career.last_error

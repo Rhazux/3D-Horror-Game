@@ -24,7 +24,8 @@ var mode_note: Label
 var detail_title: Label
 var detail_text: Label
 var detail_rows: Array[Label] = []
-var depart_line: Label
+var depart_line: Button
+const Service:=preload("res://scripts/cases/field_service.gd")
 var toggles: Array[Button] = []
 signal relayout_requested
 var card_labels := []   # [title, count, line, state] per difficulty
@@ -243,7 +244,8 @@ func _order() -> void:
 		rect(right,Rect2(36,top,699,1),Color("#998665"))
 		_type(right,ROWS[r],Rect2(37,top,214,41),24,NARROW,Color("#574a34"))
 		detail_rows.append(_type(right,"",Rect2(255,top,485,41),24,NARROW,PEN))
-	depart_line=_type(right,"",Rect2(36,468,706,40),22,BODY,PEN)
+	depart_line=button(right,"",Rect2(36,468,700,44),1,_cycle_service)
+	_key(depart_line,EVERGREEN,STOCK,23,NARROW)
 	for i in 2:
 		var c:=button(right,"",Rect2(36+350*i,516,337,58),1,_toggle.bind(["subtitles","text_large"][i]))
 		_key(c,Color("#e2d5b6"),PEN,25,NARROW)
@@ -267,7 +269,7 @@ func _ready() -> void:
 	current_large = GameState.text_large
 	for side in 2:
 		var board := TextureRect.new()
-		board.texture = preload("res://assets/ui/office_cork.jpg")
+		board.texture = preload("res://assets/ui/pressed_cork.webp")
 		board.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 		board.stretch_mode = TextureRect.STRETCH_TILE
 		board.position.x = WIDTH*side
@@ -344,6 +346,10 @@ func _wire_focus() -> void:
 ## Depart once: the first press starts the trip, further presses do nothing.
 func _depart() -> void:
 	if _busy: return
+	if selected_aid!="" and Career.credits(Career.load_profile())<Career.AID_PRICES[selected_aid]:
+		tool_note.text="Insufficient Coins. Choose No service for the full free kit."
+		refresh_surface()
+		return
 	depart.text = "Departing…"
 	depart.disabled = true
 	GameState.play_2d("latch_press", -14.0)
@@ -400,7 +406,7 @@ func show_maps() -> void:
 	var details:Array=["All 20 profiles" if sel_diff==3 else "%d of the 20 profiles"%ND.DIFFS[sel_diff].people,"On record" if sel_diff<2 else "Reconstruct from the records","Discovery site" if sel_diff<2 else "May differ from discovery site",["Dates and individual alibis","Cross-check independent sources","Sequence of events and comparisons","Reconcile individual and group alibis"][sel_diff],"First lead, hints and field guide",""]
 	for r in detail_rows.size():detail_rows[r].text=details[r]
 	summary.text=Terms.pavilion(ND.MAPS[sel_map].id)
-	depart_line.text="Grey names in People are outside this inquiry." if sel_diff<3 else "Include staff on outside duty in your checks."
+	_service_label()
 	for t: Button in toggles:
 		t.text = "%s: %s" % [String(t.get_meta("label")), "On" if bool(GameState.get(String(t.get_meta("key")))) else "Off"]
 	var kit_key:=preload("res://scripts/cases/case_brief.gd").key_name("field_kit")
@@ -412,6 +418,7 @@ func show_maps() -> void:
 	var saved_case: Dictionary = save.get("case", {})
 	resume.text = "Continue Case  ·  %s" % str(saved_case.get("code", "")) if not save.is_empty() else ""
 	tool_note.text = ("Case %s will move to the archive. You can reopen it there." % str(saved_case.get("code", ""))) if not save.is_empty() else ""
+	if selected_aid!="":tool_note.text=Service.DESC[selected_aid]+". Cycle to None to cancel."
 	if depart and not _busy:
 		depart.text = "Depart"
 		depart.disabled = false
@@ -448,3 +455,16 @@ func open_board() -> void:
 
 func _unhandled_input(_event:InputEvent) -> void:
 	pass
+
+func _service_label()->void:
+	var total:=Career.credits(Career.load_profile())
+	var fee:=int(Career.AID_PRICES.get(selected_aid,0))
+	depart_line.text="Optional service   /   None     ·     %d Coins     ·     K  Skins     →"%total if selected_aid=="" else "%s    ·    %d Coins once    ·    %d left    →"%[Service.NAMES[selected_aid],fee,total-fee]
+
+func _cycle_service()->void:
+	if _busy:return
+	var ids:=Service.NAMES.keys()
+	selected_aid=ids[(ids.find(selected_aid)+1)%ids.size()]
+	_service_label()
+	tool_note.text=Service.DESC[selected_aid]+". Cycle to None to cancel."
+	refresh_surface()

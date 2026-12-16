@@ -11,21 +11,52 @@ static var pending_save: Dictionary = {}     # uložený stav k obnovení
 static var gen_log: Array = []               # diagnostika generátoru pro vývojáře
 
 
+const Store := preload("res://scripts/cases/career_store.gd")
+static var last_error := ""
+static var archive_blocked := false
+static var _revision := 0
+
+
+static func _valid(a: Array) -> bool:
+	var seen := {}
+	for item: Variant in a:
+		if not item is Dictionary or not item.get("code") is String or not item.get("title") is String:
+			return false
+		if not item.get("status") in ["uzavřený","rozpracovaný"] or not item.get("notes",[]) is Array:
+			return false
+		if not Store._whole(item.get("level",0)) or not Store._whole(item.get("found",0)):
+			return false
+		if not item.get("result",{}) is Dictionary or not item.get("save",{}) is Dictionary:
+			return false
+		var reward: Variant = item.get("result",{}).get("reward",{})
+		if not reward is Dictionary or (not reward.is_empty() and not Career.reward_valid(reward)):
+			return false
+		if not item.get("run_id","") is String:
+			return false
+		var id := String(item.get("run_id",""))
+		if not id.is_empty():
+			if seen.has(id):
+				return false
+			seen[id] = true
+	return true
+
+
 static func archive() -> Array:
-	if not FileAccess.file_exists(archive_path):
-		return []
-	var f := FileAccess.open(archive_path, FileAccess.READ)
-	var d: Variant = JSON.parse_string(f.get_as_text())
-	return d if d is Array else []
+	var record := Store.read(archive_path,true,_valid)
+	archive_blocked = record.state not in ["new","valid"]
+	last_error = Store.last_error
+	_revision = int(record.get("revision",-1))
+	return record.get("data",[])
 
 
 static func _write(a: Array) -> bool:
-	var f := FileAccess.open(archive_path, FileAccess.WRITE)
-	if f == null:
+	if archive_blocked:
 		return false
-	f.store_string(JSON.stringify(a))
-	f.close()
-	return true
+	var ok := Store.commit(archive_path,a,true,_valid,_revision)
+	last_error = Store.last_error
+	if ok:
+		_revision += 1
+	return ok
 
 
 static func _same_run(x: Dictionary, run_id: String, code: String) -> bool:
@@ -43,10 +74,22 @@ static func archive_put(save: Dictionary, status: String, result: Dictionary = {
 	var code := String(c.get("code", ""))
 	var run_id := String(save.get("run_id", ""))
 	var a := archive()
+	if archive_blocked:
+		return false
 	var attempt_no := 0
 	var prev_idx := -1
 	for i in a.size():
 		if _same_run(a[i], run_id, code):
+			if a[i].get("status") == "uzavřený":
+				# A crash may leave a save active after the archive committed.
+				# Its receipt, argument and original notes are immutable.
+				if a[i].get("code") != code:
+					last_error = "Conflicting file identifiers. The original record has been kept."
+					return false
+				if status == "uzavřený" and not result.is_empty():
+					result.clear()
+					result.merge(a[i].get("result",{}).duplicate(true))
+				return true
 			prev_idx = i
 			attempt_no = int(a[i].get("attempt_no", 0))
 	if attempt_no == 0:
@@ -70,26 +113,18 @@ static func archive_put(save: Dictionary, status: String, result: Dictionary = {
 			for k in ["field_location","field_sector","field_model"]:
 				if record.has(k): spot[k]=record[k]
 			if not spot.is_empty():locations[record.id]=spot
-	a.push_front({"locations":locations,"board":save.get("board",{}),"code": code, "field_mode": c.get("field_mode","cold"), "run_id": run_id, "attempt_no": attempt_no, "title": c["title"], "level": int(c["level"]), "status": status,
+	var aid := Career.aid_state(Career.load_profile(),run_id)
+	# Keep the historical references and the original notes with their keys.
+	a.push_front({"aid":aid,"notes_by_id":save.get("notes",{}), "draft":save.get("draft",{}),
+		"field_photos":save.get("field_photos",[]), "timeline_notes":save.get("timeline_notes",[]),
+		"pins":save.get("pins",{}),"links":save.get("links",[]),
+		"locations":locations,"board":save.get("board",{}),"code": code, "field_mode": c.get("field_mode","cold"), "run_id": run_id, "attempt_no": attempt_no, "title": c["title"], "level": int(c["level"]), "status": status,
 		"pav_name": c.get("pav_name", ""), "type": c.get("type", ""), "victim_name": c.get("victim", {}).get("name", ""),
 		"date": Time.get_datetime_string_from_system(false, true), "found": int(result.get("found", records.size())), "evidence_counts": true,
 		"notes": notes, "result": result, "save": save if status == "rozpracovaný" else {}})
-	# uzavřené výsledky se nemažou; z rozpracovaných se drží nejvýš 30 nejnovějších
-	var open_n := 0
-	var keep := []
-	for x: Dictionary in a:
-		if x.get("status", "") == "rozpracovaný":
-			open_n += 1
-			if open_n > 30:
-				continue
-		keep.append(x)
-	if not _write(keep):
-		return false
-	# ověření: záznam musí jít přečíst zpět
-	for x: Dictionary in archive():
-		if String(x.get("run_id", "")) == run_id and x.get("code", "") == code and x.get("status", "") == status:
-			return true
-	return false
+	# Never evict an open file or orphan a reservation because another
+	# investigation was started. Closed files hold no live save payload.
+	return _write(a)
 
 
 ## Před založením dalšího případu odloží rozehraný do archivu (nic se neztratí).

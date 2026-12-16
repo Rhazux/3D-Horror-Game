@@ -18,6 +18,8 @@ var collected := false:
 			ticket.modulate = Color("#344039") if value else Color("#761e15")
 var _busy := false
 var receiver:Node3D
+var sleeve:Node3D
+var impression:Node3D
 
 
 func configure(e: Dictionary) -> void:
@@ -98,7 +100,9 @@ func _ready() -> void:
 			t.shaded = false
 			t.width = 300
 			t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			if kind == "doc" and not str(data.get("front", "")).is_empty():
+			if data.get("seal",false):
+				_mount_strip()
+			elif kind == "doc" and not str(data.get("front", "")).is_empty():
 				var slip := Mats.solid(Color("#b8ac92"), 0.985)
 				Geo.box(self, Vector3(.195, .0007, .125), Vector3(0, .0135, -.077), slip, Vector3.ZERO, false)
 				var excerpt := str(data.front).replace("\n", " ").strip_edges()
@@ -231,6 +235,7 @@ func get_prompt() -> String:
 		return ""
 	if collected and kind not in ["phone","terminal","seat"]:
 		return "Review evidence"
+	if data.get("seal",false):return "Inspect seal under flashlight"
 	match kind:
 		"phone": return "Call a witness"
 		"seat": return "Check the witness view"
@@ -427,3 +432,40 @@ func _withdraw_tool(tool:Node3D)->void:
 	var scene:=get_tree().current_scene
 	if scene and scene.has_method("_equip") and is_instance_valid(scene.held_model) and scene._can_act():
 		scene.held_model.show()
+
+func _mount_strip()->void:
+	# The cover hides both the code and the physical cuts until it has been lifted.
+	var paper:=Mats.solid(Color("#cec19f"),.93)
+	var film:=Mats.solid(Color("#3a281d"),.37)
+	Geo.box(self,Vector3(.188,.001,.087),Vector3(0,.014,-.058),paper,Vector3.ZERO,false)
+	impression=Geo.node(self,Vector3(0,.016,-.058))
+	var row:Dictionary=data.facts[0]
+	var serial:=Geo.label(impression,row.seal,Vector3(-.052,.0008,0),Vector3(-90,0,0),36,.00066,Color("#342a1e"))
+	serial.outline_size=0
+	Geo.box(impression,Vector3(.090,.002,.048),Vector3(.024,0,0),film,Vector3.ZERO,false)
+	if data.edge_type=="notch":
+		for i in 5:
+			if i==1 or (i==3 and int(row.mark)==1):continue
+			Geo.box(impression,Vector3(.013,.002,.0096),Vector3(.075,0,-.0192+i*.0096),film,Vector3.ZERO,false)
+	else:
+		for i in int(row.mark)+1:
+			var at:=Vector3(.023+i*.021,.0016,0)
+			if data.edge_type=="stud":
+				Geo.cyl(impression,.007,.002,at,Mats.solid(Color("#be964a"),.43,.68),Vector3.ZERO,16)
+			else:Geo.box(impression,Vector3(.006,.0007,.045),at,paper,Vector3.ZERO,false)
+	for i in 8:
+		Geo.box(impression,Vector3(.005,.0004,.003),Vector3(-.015+i*.011,.0013,-.019),paper,Vector3.ZERO,false)
+	impression.hide()
+	sleeve=Geo.node(self,Vector3(0,.019,-.102))
+	Geo.box(sleeve,Vector3(.189,.002,.089),Vector3(0,0,.0445),Mats.solid(Color("#825f42"),.91),Vector3.ZERO,false)
+	Geo.box(sleeve,Vector3(.025,.001,.090),Vector3(-.061,.0016,.044),Mats.solid(Color("#90372a"),.61),Vector3.ZERO,false)
+	var stamp:=Geo.label(sleeve,"SEALED",Vector3(.019,.0017,.049),Vector3(-90,0,0),33,.00071,Color("#fff0c8"))
+	stamp.outline_size=0
+
+func reveal_edge()->void:
+	if not is_instance_valid(sleeve):return
+	impression.show()
+	var animation:=create_tween()
+	animation.tween_property(sleeve,"rotation:x",-1.56,.33).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	animation.tween_interval(.43)
+	await animation.finished

@@ -95,7 +95,26 @@ var _fade_layer: CanvasLayer
 var _fade_rect: ColorRect
 
 
+const WriterLock := preload("res://scripts/cases/career_store.gd")
+
+
+var profile_ready := false
+
+
+func _exit_tree() -> void:
+	# Autoload exits after the active scene drained its writers.
+	WriterLock.release_writer()
+
+
 func _ready() -> void:
+	if not WriterLock.lock_writer():
+		if DisplayServer.get_name() == "headless":
+			printerr(WriterLock.last_error)
+		else:
+			OS.alert(WriterLock.last_error,"Shelved Files")
+		get_tree().quit(17)
+		return
+	profile_ready = true
 	TranslationServer.set_locale("en")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_setup_audio_buses()

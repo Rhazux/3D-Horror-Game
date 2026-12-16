@@ -40,10 +40,10 @@ func open(f) -> void:
 	v.add_theme_constant_override("separation", 10)
 	pan.add_child(v)
 	var header := tr("brief.header").format({"code": c.code, "pavilion": c.pav_name, "date": c.date})
-	if int(c.get("gen_version", 0)) not in [3,4,5]:
+	if int(c.get("gen_version", 0)) not in [3,4,5,6]:
 		header += " · Legacy Case"
 	v.add_child(P.lbl(header, 17, P.INK_SOFT, "type"))
-	if int(c.get("gen_version", 0)) not in [3,4,5]:
+	if int(c.get("gen_version", 0)) not in [3,4,5,6]:
 		v.add_child(P.lbl("Legacy Case: issued under earlier rules. The people are the original cast of this file, not the twenty-person register, and their names are kept as they were recorded.", 15, P.INK_SOFT, "italic", true))
 	v.add_child(P.lbl(String(c["title"]).to_upper(), 46, P.INK, "title"))
 	v.add_child(P.rule())

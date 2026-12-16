@@ -5,14 +5,11 @@ const FACE := preload("res://assets/fonts/Anton-Regular.ttf")
 const MONO := preload("res://assets/fonts/LiberationMono-Regular.ttf")
 const SANS := preload("res://assets/fonts/LiberationSans-Bold.ttf")
 const Glass := preload("res://scripts/cases/terminal_palette.gd")
-const STOCK := preload("res://assets/ui/field_kit/tray_stock.png")
+const PLATES := preload("res://assets/ui/skin_plates.png")
+const Finishes := preload("res://scripts/cases/kit_finishes.gd")
 const IDS := ["torch","sample","print","camera","tweezers","lift_tape"]
 const NAMES := ["Flashlight","Blood swab","Fingerprint brush","Field camera","Tweezers","Fibre lift tape"]
 const HELP := ["Switch light on or off","Collect blood at a stain","Lift a print from a marked surface","Take a field photograph","Pick up a fragment of cord","Lift loose fibres"]
-const ICONS := [
-	preload("res://assets/ui/field_kit/torch.png"), preload("res://assets/ui/field_kit/sample.png"),
-	preload("res://assets/ui/field_kit/print.png"), preload("res://assets/ui/field_kit/camera.png"),
-	preload("res://assets/ui/field_kit/tweezers.png"), preload("res://assets/ui/field_kit/lift_tape.png")]
 const SHORT_ACTION := ["Switch light","Collect blood","Lift print","Take photo","Pick up cord","Lift fibres"]
 const INK := Color("#282720")
 const IVORY := Color("#f1e9d8")
@@ -21,6 +18,7 @@ const CASE_COLOR := Color("#09171af8")
 
 class Pocket extends Control:
 	var index: int
+	var finish:=0
 	var selected := false
 	var binding := ""
 	var large := false
@@ -48,13 +46,11 @@ class Pocket extends Control:
 			r.position.y-=3.0+2.0*rise
 			r.size.y+=3.0
 		draw_style_box(chosen if selected else well,r)
-		var inset:=r.grow(-3)
-		var tile:=Rect2(192 if selected else 0,0,192,98)
-		draw_texture_rect_region(STOCK,inset,tile,Color(1,1,1,.28 if selected else .38))
+		var tile:=Rect2(index*224,finish*224,224,224)
 		var side:=minf(r.size.x-8,r.size.y-4)
 		var icon_box:=Rect2(r.get_center()-Vector2.ONE*side*.5+Vector2(7,-1-rise*2),Vector2.ONE*side)
-		draw_texture_rect(ICONS[index],Rect2(icon_box.position+Vector2(1,3),icon_box.size),false,Color(0,0,0,.50))
-		draw_texture_rect(ICONS[index],icon_box,false,Color.WHITE if selected else Color(1.21,1.21,1.21))
+		draw_texture_rect_region(PLATES,Rect2(icon_box.position+Vector2(1,3),icon_box.size),tile,Color(0,0,0,.50))
+		draw_texture_rect_region(PLATES,icon_box,tile,Color.WHITE if selected else Color(1.21,1.21,1.21))
 		var font_size:=19 if large else 17
 		var text_width:=SANS.get_string_size(binding,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x
 		while text_width>r.size.x-10 and font_size>10:
@@ -100,7 +96,10 @@ static func frame(fill:Color, edge:Color, x:int, y:int) -> StyleBoxFlat:
 	box.content_margin_bottom=y
 	return box
 
+var _skins:Dictionary={}
+
 func _ready() -> void:
+	_skins=Finishes.issued()
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
 	size_flags_horizontal=Control.SIZE_SHRINK_CENTER
 	add_theme_stylebox_override("panel",StyleBoxEmpty.new())
@@ -206,6 +205,7 @@ func _ready() -> void:
 func _pocket(i:int, extent:Vector2) -> Pocket:
 	var pocket:=Pocket.new()
 	pocket.index=i
+	pocket.finish=maxi(0,Finishes.SKINS.find(_skins.get(IDS[i],"default")))
 	pocket.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	pocket.custom_minimum_size=extent
 	return pocket

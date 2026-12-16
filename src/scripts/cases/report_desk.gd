@@ -2,6 +2,7 @@ extends VBoxContainer
 ## The draft and its exhibits still live in CaseFile. This view never grades a choice.
 signal navigate(step: int, question: String, focus_key: String)
 signal inspect(id: String)
+signal annotated
 const Glass := preload("res://scripts/cases/terminal_palette.gd")
 const Result := preload("res://scripts/cases/result_text.gd")
 const Bold := preload("res://assets/fonts/LiberationSans-Bold.ttf")
@@ -81,7 +82,7 @@ func column(parent: Control, width: int) -> VBoxContainer:
 
 func build(file, page: int, q: String, options: Dictionary, labels: Dictionary, keys: Array, focus_key: String, offsets: Vector2i) -> void:
 	f = file
-	plus = 6 if GameState.text_large else 3
+	plus = (7 if get_window().size.y<900 else 4) + (3 if GameState.text_large else 0)
 	step = page
 	order = keys
 	opts = options
@@ -149,7 +150,7 @@ func value_for(k: String) -> String:
 	return "Review selection"
 
 func answers(left: VBoxContainer, right: VBoxContainer) -> void:
-	line(left, "YOUR DRAFT     /     SAVED", 19, GOLD, Bold)
+	line(left, "YOUR DRAFT", 21, GOLD, Bold)
 	for k: String in order:
 		var row := action(left, "question/"+k, TITLES[k]+"   /   "+value_for(k), go.bind(0,k,"question/"+k), k == question)
 		row.set_meta("question",k)
@@ -222,7 +223,44 @@ func exhibits(left: VBoxContainer, right: VBoxContainer) -> void:
 		button.set_meta("exhibit",e.id)
 		var read_button := action(row,"read/"+e.id,"Read",func() -> void: inspect.emit(e.id),false,20)
 		read_button.size_flags_horizontal = Control.SIZE_SHRINK_END
-		read_button.custom_minimum_size.x = 95
+		read_button.custom_minimum_size.x = 116
+		if included:_reason(right,e.id,question)
+
+
+# Free-form notes here explain the argument, never the truth status of a source.
+# Build at most one TextEdit per expanded record, even on a full case.
+func _reason(parent:Control, id:String, claim:String) -> void:
+	var argument: String=f.inquiry.get("journal_arguments",{}).get(claim,{}).get(id,"")
+	var expander:=action(parent,"why/"+id, "My reason   /   "+argument.left(85) if not argument.is_empty() else "Add my reason",func():pass,false,20)
+	expander.toggle_mode=true
+	var area:=VBoxContainer.new()
+	parent.add_child(area)
+	area.hide()
+	expander.toggled.connect(func(on:bool):
+		area.visible=on
+		if not on:return
+		if area.get_child_count()>0:
+			area.get_child(0).grab_focus()
+			return
+		var field:=TextEdit.new()
+		field.custom_minimum_size.y=141
+		field.wrap_mode=TextEdit.LINE_WRAPPING_BOUNDARY
+		field.text=argument
+		field.placeholder_text="What does this record establish?"
+		field.add_theme_font_override("font",Sans)
+		field.add_theme_font_size_override("font_size",22+plus)
+		field.add_theme_stylebox_override("normal",Glass.panel(Glass.BG,Glass.LINE,12,10))
+		field.add_theme_color_override("font_color",WHITE)
+		field.add_theme_color_override("font_placeholder_color",MUTED)
+		field.add_theme_color_override("caret_color",GOLD)
+		field.text_changed.connect(func():
+			var reasons:Dictionary=f.inquiry.get_or_add("journal_arguments",{}).get_or_add(claim,{})
+			reasons[id]=field.text
+			annotated.emit())
+		field.focus_exited.connect(func():
+			expander.text="My reason   /   "+field.text.left(85) if not field.text.is_empty() else "Add my reason")
+		area.add_child(field)
+		field.grab_focus())
 
 func toggle(id: String) -> void:
 	f.cite(question,id,id not in linked)
@@ -236,11 +274,14 @@ func attach_pins(pins: Array) -> void:
 func review(left: VBoxContainer, right: VBoxContainer) -> void:
 	line(left, "BEFORE YOU LEAVE", 19, GOLD, Bold)
 	var missing: Array[String] = []
+	var unsupported:=PackedStringArray()
 	for k in order:
 		if str(f.draft.get(k,"")) == "": missing.append(TITLES[k])
+		elif f.cited_for(k).is_empty(): unsupported.append(TITLES[k])
 	if not missing.is_empty(): line(left,"Missing answers   /   "+", ".join(missing),24,GOLD,Bold)
 	if selected.is_empty(): line(left,"No evidence attached.",24,GOLD,Bold)
-	if missing.is_empty() and not selected.is_empty():
+	elif not unsupported.is_empty():line(left,"Needs a source   /   "+", ".join(unsupported),23,GOLD,Bold)
+	if missing.is_empty() and unsupported.is_empty() and not selected.is_empty():
 		line(left,"Draft filled in",29,WHITE,Bold)
 		line(left,"Review the sources under each answer. An answer can be correct even when its evidence is incomplete.",22,MUTED)
 	if "sync" in order:
@@ -273,11 +314,19 @@ func review(left: VBoxContainer, right: VBoxContainer) -> void:
 			var caption:="Read   /   "+str(record.title)
 			if not hint.is_empty():caption+="    ·    "+hint
 			action(right,"read/"+k+"/"+id,caption,inspect.emit.bind(id),false,21)
+			var why:=str(f.inquiry.get("journal_arguments",{}).get(k,{}).get(id,"")).strip_edges()
+			if not why.is_empty():line(right,"My reasoning   /   "+why,22,MINT)
 		for pair:Dictionary in f.links:
-			if (pair.a in ids)!=(pair.b in ids):
+			if pair.a in ids and pair.b in ids and f.has(pair.a) and f.has(pair.b):
+				var key:=JSON.stringify([pair.a,pair.b] if pair.a<pair.b else [pair.b,pair.a])
+				var reason:=str(f.inquiry.get("journal_reasons",{}).get(key,""))
+				var status:=str({"podporuje":"supports","odporuje":"contradicts","zatím nejasné":"uncertain"}.get(pair.verdict,pair.verdict))
+				var title:="My link   /   %s   ·   %s   ·   %s" % [f.display_ev(pair.a).title,status,f.display_ev(pair.b).title]
+				line(right,title+("\n"+reason if not reason.is_empty() else ""),21,MINT)
+			elif (pair.a in ids)!=(pair.b in ids):
 				line(right,"Only one record in your comparison is cited here.",21,GOLD)
 				break
-		if k=="who" and f.is_v3():_review_characteristics(right,ids)
+		if k=="who" and f.is_v3() and int(f.c.get("gen_version",0))<6:_review_characteristics(right,ids)
 	action(right,"edit","Edit evidence",go.bind(1,question,"page/1"))
 
 func _review_characteristics(parent:Control, ids:Array) -> void:

@@ -51,7 +51,35 @@ var _t_ready := 0
 
 const Brief := preload("res://scripts/cases/case_brief.gd")
 
+const FieldEdition:=preload("res://scripts/cases/nc_gen_v6.gd")
+const FieldService:=preload("res://scripts/cases/field_service.gd")
+
+func _cannot_start(reason:String)->void:
+	_ready_done=false
+	push_warning(reason)
+	GameState.show_message(reason,6.)
+	GameState.change_scene("res://scenes/records_office.tscn")
+
+# The previous save remains live until a complete replacement is on disk.
+func _take_custody(fresh:bool,service:String)->bool:
+	for e in file.c.evidence:
+		if e.kind!="intro" and not is_instance_valid(level.evidence_nodes.get(e.id)):
+			return false
+	var previous:=CaseFileScript.load_save()
+	if previous.is_empty() and CaseFileScript.has_save():return false
+	if not previous.is_empty() and not CaseSession.archive_put(previous,"uzavřený" if previous.get("solved",false) else "rozpracovaný"):return false
+	if service!="":
+		if not Career.reserve_aid(file.run_id,service):return false
+		file.inquiry.aid=service
+	if not _autosave():
+		if service!="":Career.release_aid(file.run_id)
+		return false
+	if fresh:FieldEdition.push_history(file.c)
+	return true
+
 func _ready() -> void:
+	if not GameState.profile_ready:
+		return
 	_t_scene = Time.get_ticks_msec()
 	GameState.request_door_sounds()
 	GameState.reset_run()
@@ -68,6 +96,14 @@ func _ready() -> void:
 		if a.begins_with("--case-code=") and pending.is_empty() and save.is_empty():
 			var code := a.substr(12)
 			pending = NG.from_code(code) if NG.is_code(code) else G.from_code(code)
+	var fresh:=bool(pending.get("_new_dispatch",false))
+	var service:=str(pending.get("_service",""))
+	pending.erase("_new_dispatch")
+	pending.erase("_service")
+	if pending.has("error"):
+		CaseSession.pending_case={}
+		_cannot_start(str(pending.error))
+		return
 	if not save.is_empty():
 		file = CaseFileScript.from_dict(save)
 	else:
@@ -80,7 +116,11 @@ func _ready() -> void:
 	if file.run_id == "":
 		# nový pokus; starší uložená hra bez čísla pokusu navazuje na svůj archivní záznam
 		file.run_id = ("legacy-" + String(file.c.get("code", ""))) if not save.is_empty() else "%d-%d" % [int(Time.get_unix_time_from_system()), randi() % 100000]
-	var errs: Array = file.gen().validate(file.c)
+	var field_case:bool=file.c.get("gen_version")==6
+	var errs: Array = FieldEdition.validate(file.c) if field_case else file.gen().validate(file.c)
+	if field_case and not errs.is_empty():
+		_cannot_start("Case validation failed. Your previous file was kept.")
+		return
 	report["validate"] = errs
 	if not errs.is_empty():
 		push_warning("Spis neprošel kontrolou: %s" % "; ".join(errs))
@@ -224,6 +264,7 @@ func _ready() -> void:
 	dread = DreadAtmosphere.new()
 	add_child(dread)
 	dread.setup(level, player, file.c)
+	if field_case:dread.resume_clock(file.inquiry.get("atmosphere",{}))
 	if is_instance_valid(held_model):
 		held_model.bind_lighting(level,dread.storm)
 	_ambience.setup(level, player, dread.storm.windows)
@@ -237,6 +278,12 @@ func _ready() -> void:
 	GameState.finish_door_sounds()
 	loading.set_progress(1.0, "Hotovo")
 	await get_tree().create_timer(0.3).timeout
+	if not is_inside_tree() or GameState._quitting:return
+	if field_case and not save.is_empty() and file.inquiry.has("aid") and not file.inquiry.has("effect"):
+		if Career.aid_state(Career.load_profile(),file.run_id).is_empty():file.inquiry.erase("aid")
+	if field_case and save.is_empty() and not _take_custody(fresh,service):
+		_cannot_start("Could not start this file. Your previous case was kept. "+Career.last_error)
+		return
 	loading.finish()
 	GameState.play_time = file.play_time   # Continue Case keeps the time spent on this case
 	GameState.timing = true
@@ -548,6 +595,7 @@ func _submit() -> void:
 	if ok and not "--crash-before-profile" in OS.get_cmdline_user_args() and not report.get("crash_before_profile", false):
 		r["career"] = Career.claim(file.run_id, r["reward"])
 	var note := ""
+	if ok and r.has("career") and not r.career.get("saved",true):note=Career.last_error
 	if ok:
 		CaseFileScript.clear_save()
 	else:
@@ -557,7 +605,7 @@ func _submit() -> void:
 		file.solved = false
 		file.save()
 		file.result = keep_r
-		note = tr("archive.write_failed")
+		note = CaseSession.last_error if CaseSession.last_error!="" else tr("archive.write_failed")
 	report["submitted"] = r
 	report["archive_ok"] = ok
 	var attempt_no := 0
@@ -592,6 +640,18 @@ func _on_used(id: String) -> void:
 		return
 	var e: Dictionary = file.display_ev(id)
 	var node = level.evidence_nodes[id]
+	if file.ev(id).get("seal",false) and not file.has(id):
+		if file.field_pending()!="":
+			GameState.show_message("Detail sealed. "+file.field_lead(),5.)
+			return
+		if not file.held_tool.is_empty() or field_camera or not player.flashlight_on or player.flashlight_dead:
+			GameState.show_message("Take out your flashlight (1) and switch it on (F). Check the edge with E.",5.)
+			return
+		dread.quiet_detail()
+		item_transition=true
+		await node.reveal_edge()
+		item_transition=false
+		if not is_inside_tree() or not _can_act():return
 	# Inspect the actual carrier before its record opens. Interruption gives
 	# control back without collecting evidence or changing the saved tool slot.
 	var carrier:String={"doc":"folio","overlay":"folio","photo":"photo","tape":"cassette","phone":"handset"}.get(str(e.kind),"")
@@ -1183,6 +1243,8 @@ func _process(delta: float) -> void:
 	var role := level.role_at(player.global_position)
 	if role != _last_role:
 		_last_role = role
+		if role!="":
+			file.inquiry.get_or_add("visited",{})[level.room_name_at(player.global_position)]=true
 		_entered(role)
 
 
@@ -1201,6 +1263,9 @@ func _entered(role: String) -> void:
 func _on_case_changed() -> void:
 	if not _ready_done:
 		return
+	if file.c.get("gen_version")==6:
+		if file.inquiry.get("aid","")!="consult":FieldService.settle(file)
+		GameState.set_objective(file.field_question())
 	if desk.visible: terminal_save.start()
 	hud.case_status(file.found_evidence().size(), file.solved)
 	# první strašidelná situace: když hráč získá obě části rozhodného porovnání
@@ -1219,7 +1284,9 @@ func _queue_scare(id: String) -> void:
 
 
 func _scare(id: String) -> void:
-	if is_instance_valid(_ambience):
+	if file.c.get("gen_version")==6:
+		dread.request_room_event()
+	elif is_instance_valid(_ambience):
 		_ambience.spatial_event(id=="navrat")
 	_autosave()
 
@@ -1253,6 +1320,7 @@ func _join_save() -> void:
 	var result := WorkerThreadPool.wait_for_task_completion(_save_writer.job)
 	var saved := result == OK and _save_writer.saved
 	_save_writer = null
+	if is_instance_valid(desk) and desk.has_method("save_finished"):desk.save_finished(saved)
 	if not saved and is_inside_tree() and not GameState._quitting:
 		GameState.show_message("Case save failed. Check free disk space before leaving.", 4.0)
 
@@ -1286,6 +1354,8 @@ func _prepare_save() -> bool:
 	if file == null or player == null or not file.result.is_empty():
 		return false   # odevzdaný spis se už neukládá (pozice se po zápisu do archivu maže)
 	if desk and desk.visible: desk.remember()
+	if desk and desk.has_method("save_started"):desk.save_started()
+	if dread and file.c.get("gen_version")==6:file.inquiry.atmosphere=dread.snapshot_clock()
 	file.map_revision = "hospital-original" if level is OriginalHospital else "pavilion"
 	file.player_pos = player.global_position
 	file.player_yaw = player.rotation.y
@@ -1302,6 +1372,7 @@ func _autosave() -> bool:
 	if not _prepare_save():
 		return true
 	var saved: bool = file.save()
+	if desk and desk.has_method("save_finished"):desk.save_finished(saved)
 	if saved: _save_t = 0.0
 	return saved
 

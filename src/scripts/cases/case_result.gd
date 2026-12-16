@@ -61,7 +61,7 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 				if places.has(record.id):
 					for k in ["field_model","field_sector","field_location"]:
 						if places[record.id].has(k):record[k]=places[record.id][k]
-	if c.get("gen") == "N" and int(c.get("gen_version", 0)) in [1, 2, 3, 4, 5]:
+	if c.get("gen") == "N" and int(c.get("gen_version", 0)) in [1, 2, 3, 4, 5, 6]:
 		var brief := Text.Brief.view(c)
 		meta = meta.duplicate()
 		meta.title = brief.title
@@ -77,6 +77,7 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 		meta.pav_name = Text.Brief.Terms.Legacy.text(meta.get("pav_name", ""))
 		r = Text.Brief.Terms.Legacy.result(r, c)
 	_header(r, meta)
+	_award(r, meta, from_archive)
 	if note != "":
 		_box.add_child(P.lbl(note, 22, P.RED, "semi", true))
 	for d: Dictionary in r.get("dims", []):
@@ -168,6 +169,51 @@ func _dim(d: Dictionary) -> void:
 		tog.text = tr("result.decisive").format({"count": dec.size(), "arrow": "▾" if list.visible else "▸"}))
 
 
+func _award(r: Dictionary, meta: Dictionary, from_archive: bool) -> void:
+	var p := Career.load_profile()
+	var rw: Dictionary = r.get("reward",{})
+	var box := P.panel(P.PAPER_DARK, P.INK_BLUE, 16, 2)
+	_box.add_child(box)
+	var rows := VBoxContainer.new()
+	rows.add_theme_constant_override("separation",7)
+	box.add_child(rows)
+	if not rw.is_empty() and rw.has("rules"):
+		var rid := String(meta.get("run_id", rw.get("run_id","")))
+		var posted: bool = p.claimed.has(rid) if from_archive else r.get("career",{}).get("saved",false)
+		if posted:
+			var credit: Dictionary = p.claimed.get(rid,rw)
+			var line := "Filed award   +%d XP   ·   +%d Coins" % [int(credit.xp),int(credit.coins)]
+			if not rw.get("eligible",false):
+				line = "No award for this attempt"
+			elif int(credit.xp) == 0 and int(credit.coins) == 0:
+				line = "No new award · your previous result already covers this attempt"
+			rows.add_child(P.lbl(line,26,P.GREEN,"semi",true))
+			if credit.has("level_before") and credit.has("coins_after"):
+				var then := "Level %d → %d    ·    XP %d → %d    ·    Coins %d → %d" % [int(credit.level_before),int(credit.level_after),int(credit.xp_before),int(credit.xp_after),int(credit.coins_before),int(credit.coins_after)]
+				rows.add_child(P.lbl(then,21,P.INK_BLUE,"semi",true))
+		else:
+			rows.add_child(P.lbl("Award not confirmed. Check the archive and profile before trying again.",22,P.RED,"semi",true))
+	elif from_archive:
+		rows.add_child(P.lbl("Earlier file · historical Coin balance not recorded.",21,P.INK_SOFT,"semi",true))
+	if p.get("read_only",false):
+		rows.add_child(P.lbl(Career.last_error,22,P.RED,"semi",true))
+		return
+	var current := Career.progress(p)
+	var caption := "Current service record    ·    Level %d    ·    %s    ·    %d Coins available" % [current.level,current.rank,Career.credits(p)]
+	rows.add_child(P.lbl(caption,23,P.INK,"semi",true))
+	var bar := ProgressBar.new()
+	bar.custom_minimum_size.y = 12
+	bar.show_percentage = false
+	bar.value = current.ratio * 100.0
+	for key in ["background","fill"]:
+		var shape := StyleBoxFlat.new()
+		shape.bg_color = P.GREEN if key == "fill" else Color("#b5ab92")
+		bar.add_theme_stylebox_override(key,shape)
+	rows.add_child(bar)
+	var detail := "%d XP total   ·   %d/%d this level   ·   %d XP to Level %d" % [current.xp,current.current,current.needed,current.remaining,current.level+1]
+	rows.add_child(P.lbl(detail,21,P.INK,"semi",true))
+
+
 func _reconstruction(r: Dictionary) -> void:
 	_box.add_child(P.lbl(tr("result.reconstruction"), 34, P.INK, "title"))
 	if String(r.get("report", "")) != "":
@@ -190,10 +236,8 @@ func _reconstruction(r: Dictionary) -> void:
 		for x: Array in rw.get("reasons", []):
 			_box.add_child(P.lbl("+%d  %s" % [int(x[1]), _reward_reason(x, rw)], 22, P.GREEN, "semi", true))
 		var cr: Dictionary = r.get("career", {})
-		var prof := Career.load_profile()
-		var xp := int(prof["xp"])
-		var nx := Career.next_at(xp)
-		_box.add_child(P.lbl(tr("result.rank").format({"xp": xp, "rank": tr("career.rank.%d" % Career.level_of(xp))}) + ("" if nx < 0 else tr("result.next").format({"xp": nx})), 22, P.INK, "body", true))
+		for x: Array in rw.get("coin_reasons", []):
+			_box.add_child(P.lbl("+%d Coins  ·  %s" % [int(x[1]), String(x[0])], 22, P.AMBER, "semi", true))
 		for u: String in cr.get("unlocked", []):
 			_box.add_child(P.lbl(tr("result.unlocked") if u.begins_with("Archivní přehrávač") else u, 24, P.RED, "semi", true))
 

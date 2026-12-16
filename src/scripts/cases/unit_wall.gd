@@ -42,7 +42,7 @@ func build(attempts:Array) -> void:
 	dry=Geo.node(self,Vector3(-.2,2.036,4.127),180)
 	R.prop(wall,"caseboard",Vector3.ZERO)
 	R.prop(dry,"dryboard",Vector3.ZERO)
-	image(wall,preload("res://assets/ui/office_cork.jpg"),Vector2(2.91,1.53),Vector3.ZERO)
+	image(wall,preload("res://assets/ui/pressed_cork.webp"),Vector2(2.91,1.53),Vector3.ZERO)
 	view=SubViewport.new()
 	view.size=Vector2i(1830,1180)
 	view.disable_3d=true

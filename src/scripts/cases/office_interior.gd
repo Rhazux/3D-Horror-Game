@@ -68,7 +68,7 @@ static func furnish(n) -> void:
 	R.prop(west,"leaves",Vector3(-1.11,0,.525))
 	var district:=Geo.node(west,Vector3(0,2.151,.124))
 	R.prop(district,"caseboard",Vector3.ZERO).scale=Vector3(.937,.97,1)
-	n.review.image(district,preload("res://assets/ui/office_cork.jpg"),Vector2(2.69,1.456),Vector3.ZERO)
+	n.review.image(district,preload("res://assets/ui/pressed_cork.webp"),Vector2(2.69,1.456),Vector3.ZERO)
 	n.review.image(district,preload("res://assets/unit16/district.jpg"),Vector2(1.53,.936),Vector3(-.057,.042,.006))
 	var locations:=["prijem","provoz","zasobovani","hudba"]
 	var labels:=["01  /  ST. ANNE’S","02  /  GREYWICK","03  /  NORTH QUAY","04  /  BLACKTHORN"]

@@ -5,6 +5,12 @@ var world: Office
 var player: Player
 var hud: CanvasLayer
 var hint: Label
+var badge:=PanelContainer.new()
+var record:=Label.new()
+var advancement:=ProgressBar.new()
+var quick_host:Control
+const Shop:=preload("res://scripts/cases/field_shop.gd")
+const Card:=preload("res://scripts/cases/terminal_palette.gd")
 const DispatchBoard = preload("res://scripts/cases/field_dispatch_board.gd")
 var surface: SubViewport
 var travel: Tween
@@ -34,6 +40,8 @@ func start_drill() -> void:
 var from_menu := false
 
 func _ready() -> void:
+	if not GameState.profile_ready:
+		return
 	get_tree().paused = false
 	for option in OS.get_cmdline_user_args():
 		if option == "--story-benchmark" or option.begins_with("--case-code="):
@@ -81,6 +89,7 @@ func _ready() -> void:
 	desk_page.practice_requested.connect(start_drill)
 	desk_page.equipment_changed.connect(update_equipment)
 	hud.add_child(hint)
+	_prepare_badge()
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	hint.offset_top = -78
 	hint.offset_bottom = -24
@@ -136,8 +145,43 @@ func continue_case() -> void:
 	CaseSession.pending_save = save
 	GameState.change_scene("res://scenes/case_game.tscn")
 
+func _prepare_badge() -> void:
+	hud.add_child(badge)
+	badge.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	badge.position=Vector2(24,22)
+	badge.add_theme_stylebox_override("panel",Card.panel(Color("#0c1a1ee6"),Color("#746648")))
+	var inset:=MarginContainer.new()
+	badge.add_child(inset)
+	inset.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	for edge:String in ["top","bottom","left","right"]:
+		inset.add_theme_constant_override("margin_"+edge,10 if edge in ["top","bottom"] else 16)
+	var lines:=VBoxContainer.new()
+	inset.add_child(lines)
+	lines.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	lines.add_theme_constant_override("separation",7)
+	lines.add_child(record)
+	record.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	record.add_theme_font_override("font",preload("res://assets/fonts/LiberationSans-Bold.ttf"))
+	record.add_theme_color_override("font_color",Color("#ffefd1"))
+	record.add_theme_font_size_override("font_size",22 if GameState.text_large else 19)
+	record.add_theme_constant_override("line_spacing",3)
+	lines.add_child(advancement)
+	advancement.custom_minimum_size.y=5
+	advancement.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	advancement.add_theme_stylebox_override("background",Card.panel(Color("#405352"),Color("#455959")))
+	advancement.add_theme_stylebox_override("fill",Card.panel(Color("#e4af63"),Color("#f5cf95")))
+	advancement.show_percentage=false
+	hint.visibility_changed.connect(func():badge.visible=hint.visible)
+
+func _refresh_badge(profile:Dictionary) -> void:
+	var p:=Career.progress(profile)
+	record.text="Level %d    /    %s    ·    %d Coins\n%d / %d XP    ·    %d to go    ·    %d proved\n%d XP total    /    [K] Equipment skins"%[p.level,p.rank,Career.credits(profile),p.current,p.needed,p.remaining,profile.completed_codes.size(),p.xp]
+	advancement.value=100.*p.ratio
+	badge.reset_size()
+
 func update_equipment() -> void:
 	var profile := Career.load_profile()
+	_refresh_badge(profile)
 	board.upgraded = Career.deck_packed(profile)
 	world.display_loadout(CaseMenu.issued_tool,board.upgraded)
 	board.show_maps()
@@ -174,7 +218,36 @@ func refit_board() -> void:
 		camera.global_transform = board_pose()
 		board.refresh_surface()
 
+func quick_kit() -> void:
+	if is_instance_valid(quick_host) or not is_instance_valid(player):return
+	if is_instance_valid(page) and page==desk_page:
+		if desk_page._language_page==desk_page.show_kit:Shop.open(desk_page,update_equipment,desk_page.show_kit)
+		return
+	if is_instance_valid(page) and page!=board:return
+	enable_desk()
+	PerfGovernor.reading=true
+	quick_host=Control.new()
+	hud.add_child(quick_host)
+	quick_host.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Shop.open(quick_host,update_equipment,_leave_shop)
+
+func _leave_shop() -> void:
+	quick_host.queue_free()
+	quick_host=null
+	if page==board:
+		board.open_board()
+		return
+	close_page()
+
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(quick_host) or (is_instance_valid(desk_page) and desk_page.has_node("EquipmentSkins")):return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_K:
+		var focus:=get_viewport().gui_get_focus_owner()
+		if focus is LineEdit or focus is TextEdit:return
+		if not is_instance_valid(page) or page==board or (page==desk_page and desk_page._language_page==desk_page.show_kit):
+			get_viewport().set_input_as_handled()
+			quick_kit()
+			return
 	if is_instance_valid(world) and is_instance_valid(page) and page==world.review.tools:
 		if world.review.touch(event):get_viewport().set_input_as_handled()
 		return
@@ -235,6 +308,7 @@ func key_for(action: String) -> String:
 	return preload("res://scripts/cases/case_brief.gd").key_name(action)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_instance_valid(quick_host) or (is_instance_valid(desk_page) and desk_page.has_node("EquipmentSkins")):return
 	if page is Drill: return
 	if not is_instance_valid(player) or not player.is_inside_tree() or (event is InputEventKey and event.echo):
 		return
@@ -282,7 +356,7 @@ func close_page() -> void:
 	update_hint("")
 
 func open_station(id: String) -> void:
-	if is_instance_valid(page):
+	if is_instance_valid(page) or is_instance_valid(quick_host):
 		return
 	enable_desk()
 	if id in ["wall","dry"]:

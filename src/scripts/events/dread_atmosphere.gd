@@ -81,7 +81,8 @@ func setup(l: HospitalLevel, p: Node3D, c: Dictionary) -> void:
 	_darken()
 	_lights()
 	_place_props()
-	_rng.randomize()
+	if c.get("gen_version")==6:_rng.seed=int(c.atmosphere_seed)
+	else:_rng.randomize()
 	if c.has("atmosphere_seed"):
 		var props:Array=AFTER_HOURS[int(c.map)][0]
 		for station:Node3D in level.find_children("*","Node3D",true,false):
@@ -90,7 +91,7 @@ func setup(l: HospitalLevel, p: Node3D, c: Dictionary) -> void:
 		_room_rest=12.+float(int(c.atmosphere_seed)%31)
 	storm = StormWindows.new()
 	add_child(storm)
-	storm.setup(level)
+	storm.setup(level,int(c.atmosphere_seed) if c.get("gen_version")==6 else -1)
 	_enter_phase("calm")
 	_next_event = _rng.randf_range(18.0, 40.0)
 	_whisper_rest = _rng.randf_range(90.0, 160.0)
@@ -390,6 +391,7 @@ func _flicker(delta: float) -> void:
 			if b is AudioStreamPlayer3D and is_instance_valid(b):
 				var beyond := (d.node as Node3D).global_position.distance_squared_to(player.global_position) > 100.0
 				if b.stream_paused != beyond: b.stream_paused = beyond
+	if calm:return
 	for d: Dictionary in _faulty:
 		d.crackle_rest -= delta
 		if d.burst > 0.0:
@@ -419,6 +421,7 @@ func _audible(d: Dictionary) -> bool:
 
 ## Starts a burst on the faulty light nearest to the point; returns it (or {}).
 func burst_near(point: Vector3, max_distance: float) -> Dictionary:
+	if GameState.calm_motion:return {}
 	var best := {}
 	var best_d := max_distance
 	for d: Dictionary in _faulty:
@@ -663,6 +666,7 @@ func _process(delta: float) -> void:
 	if _phase_left <= 0.0:
 		_enter_phase("tension" if _phase == "calm" and GameState.horror > 0 else "calm")
 	_next_event -= delta
+	if storm and storm._busy:return
 	if _next_event > 0.0 or _silence > 0.0 or _busy:
 		return
 	var kind := _pick_kind()
@@ -676,7 +680,7 @@ func _process(delta: float) -> void:
 		gap *= 0.8
 	_next_event = gap if ok else 6.0
 	if ok and KINDS[kind].strong:
-		_silence = _rng.randf_range(28.0, 55.0)
+		_silence = _rng.randf_range(60.0, 120.0) if case_data.get("gen_version")==6 else _rng.randf_range(28.0, 55.0)
 	if ok and kind in ["door", "steps", "prop", "scare"]:
 		_near_rest = _rng.randf_range(70.0, 140.0)
 
@@ -696,6 +700,7 @@ func _pick_kind() -> String:
 			pool["whisper"] = 1.6
 		if _phase == "tension" and _story_ready():
 			pool["echo"] = 1.2
+	if GameState.calm_motion:pool.erase("light")
 	if _room_rest<=0. and not _after_hours.is_empty():
 		pool.after_hours=3.1 if _phase=="tension" else 1.65
 	pool.erase(_last_kind)
@@ -992,3 +997,35 @@ func _story_echo() -> bool:
 	burst_near(at, 8.0)
 	_caption(str(o[3]), at)
 	return true
+
+func quiet_detail()->void:
+	_silence=maxf(_silence,12.)
+	storm._next=maxf(storm._next,12.)
+
+func request_room_event()->void:
+	if not _busy and _silence<=0.:_next_event=minf(_next_event,4.)
+
+func snapshot_clock()->Dictionary:
+	# RNG state is a signed 64-bit integer. JSON numbers cannot retain it.
+	return {"rng":str(_rng.state),"weather":str(storm._rng.state),"strike":storm._next,
+		"echoes":_echoes_done.duplicate(),"remaining":_remaining.duplicate(true),"last":_last_kind,
+		"clips":_last_variant.duplicate(),"phase":_phase,"rest":[_phase_left,_next_event,_silence,
+		_room_rest,_whisper_rest,_near_rest,_scare_rest]}
+
+func resume_clock(d:Dictionary)->void:
+	if not d.get("rest") is Array or d.rest.size()!=7:return
+	_rng.state=int(d.rng)
+	storm._rng.state=int(d.weather)
+	storm._next=maxf(8.,d.strike)
+	_echoes_done=d.echoes.duplicate()
+	_remaining=d.remaining.duplicate(true)
+	_last_kind=d.last
+	_last_variant=d.clips.duplicate()
+	_phase=d.phase
+	_phase_left=d.rest[0]
+	_next_event=maxf(8.,d.rest[1])
+	_silence=d.rest[2]
+	_room_rest=d.rest[3]
+	_whisper_rest=d.rest[4]
+	_near_rest=d.rest[5]
+	_scare_rest=d.rest[6]

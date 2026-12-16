@@ -7,7 +7,7 @@ const PAPER := Color("#fff4d9")
 const INK := Color("#102227")
 const BG := Color("#081418")
 const DECK := Color("#12262b")
-const LINE := Color("#426062")
+const LINE := Color("#6c898b")
 const WHITE := Color("#f7fcf9")
 const SOFT := Color("#c1d5d5")
 const SEA := Color("#83f3d2")
@@ -30,7 +30,7 @@ static func key(b:Button,active:=false,primary:=false) -> void:
 	for state in ["normal","hover","pressed","focus","disabled"]:
 		var accent:=GOLD if primary else SEA
 		var bg:Color=accent if active else Color("#1a373c")
-		var edge:Color=bg if active else Color("#527476")
+		var edge:Color=bg if active else Color("#81a2a3")
 		var ink:=INK if active else WHITE
 		if state=="focus":
 			bg=Color.TRANSPARENT
@@ -52,7 +52,10 @@ static func label(t:String,points:int,col:Color=WHITE,face:Font=BOLD) -> Label:
 	var l:=Label.new()
 	l.text=t
 	l.add_theme_font_override("font",face)
-	l.add_theme_font_size_override("font_size",points+(4 if GameState.text_large else 0))
+	var tree:=Engine.get_main_loop() as SceneTree
+	var compact:=tree!=null and tree.root.size.y<900
+	var size:=maxi(25 if compact else 23,points+(3 if compact else 1))
+	l.add_theme_font_size_override("font_size",size+(4 if GameState.text_large else 0))
 	l.add_theme_color_override("font_color",col)
 	l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	l.mouse_filter=Control.MOUSE_FILTER_IGNORE

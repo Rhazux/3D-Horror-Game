@@ -7,7 +7,8 @@ const Terms := preload("res://scripts/cases/case_terms.gd")
 
 const G := preload("res://scripts/cases/case_generator.gd")
 const NG := preload("res://scripts/cases/nc_generator.gd")
-const V5 := preload("res://scripts/cases/nc_gen_v5.gd")
+const V6 := preload("res://scripts/cases/nc_gen_v6.gd")
+var selected_aid:=""
 const V3 := preload("res://scripts/cases/nc_gen_v3.gd")
 const ND := preload("res://scripts/cases/nc_data.gd")
 const CaseFileScript := preload("res://scripts/cases/case_file.gd")
@@ -366,9 +367,9 @@ func _enter_new() -> void:
 	GameState.last_level = sel_diff
 	GameState.save_settings()
 	last_gen_log = []
-	var history := V5.load_history()
+	var history := V6.load_history()
 	var starter: bool = sel_diff == 0 and history.get("recent", []).is_empty() and CaseSession.archive().is_empty() and not preload("res://scripts/cases/case_file.gd").has_save()
-	var recipe := V5.generate_new.bind(sel_map,sel_diff,randi()%33554432,history,last_gen_log,starter)
+	var recipe := V6.generate_new.bind(sel_map,sel_diff,randi()%33554432,history,last_gen_log,starter)
 	_job = Thread.new()
 	var job:=_job
 	var c: Dictionary
@@ -501,7 +502,7 @@ func _confirm_level() -> void:
 		CaseSession.gen_log = log
 		if c.is_empty():
 			_busy = false
-			_right.add_child(_para("Spis se nepodařilo sestavit. Diagnostika: " + "; ".join(log), 16, RED))
+			_right.add_child(_para("Could not prepare this case. Details: " + "; ".join(log), 16, RED))
 			return
 		prepared = c
 	_busy = false
@@ -585,11 +586,13 @@ func _play_report(c: Dictionary) -> void:
 
 
 func _enter(c: Dictionary, fresh := false) -> void:
-	if not CaseSession.shelve_current():
+	if c.get("gen_version")!=6 and not CaseSession.shelve_current():
 		_busy = false
 		_shelve_failed()
 		return
-	if fresh: V5.push_history(c)
+	if fresh and c.get("gen_version")==6:
+		c["_new_dispatch"]=true
+	if c.get("gen_version")==6:c["_service"]=selected_aid
 	if String(c.get("type", "")) != "nove":
 		G.push_history(c)
 	CaseSession.pending_case = c
@@ -620,27 +623,24 @@ func show_kit() -> void:
 				equipment_changed.emit()
 				show_kit())
 		_left.add_child(choice)
+	var skins:=_ink_button("Equipment skins    [K]",24)
+	skins.pressed.connect(func(): preload("res://scripts/cases/field_shop.gd").open(self,equipment_changed.emit,show_kit))
+	_left.add_child(skins)
 	var binding:=preload("res://scripts/cases/case_brief.gd")
 	_left.add_child(_para(tr("%s selects the flashlight. %s opens the field kit.") % [binding.key_name("tool_torch"),binding.key_name("field_kit")],19,INK_SOFT))
 	var profile := Career.load_profile()
 	_right.add_child(_heading("Equipment ledger",39))
-	_right.add_child(_typed("Available credit  ·  %d" % Career.credits(profile),23))
-	_right.add_child(_para("Archive deck · loop an excerpt and compare two recordings. The standard recorder and its transcripts are always issued.",22,INK))
-	var owned := int(profile.equipment.get("prehravac",1)) >= 2
-	var order := _ink_button(("Unpack archive deck" if Career.deck_packed(profile) else "Pack archive deck") if owned else "Order archive deck · %d credits" % Career.DECK_PRICE,23)
-	order.disabled = not owned and Career.credits(profile) < Career.DECK_PRICE
-	order.pressed.connect(func():
-		var ok := false
-		if owned:
-			var current := Career.load_profile()
-			current.pack_deck = not Career.deck_packed(current)
-			ok = Career.save_profile(current)
-		else:
-			ok = Career.purchase_deck()
-		if ok:
-			equipment_changed.emit()
-			show_kit())
-	_right.add_child(order)
+	_right.add_child(_typed("Available   /   %d Coins" % Career.credits(profile),23))
+	_right.add_child(_para("All standard tools, transcripts and laboratory checks are included. Optional services are on the dispatch board.",22,INK))
+	if int(profile.equipment.get("prehravac",1))>=2:
+		var order:=_ink_button("Unpack archive deck" if Career.deck_packed(profile) else "Pack archive deck",23)
+		order.pressed.connect(func():
+			var current:=Career.load_profile()
+			current.pack_deck=not Career.deck_packed(current)
+			if Career.save_profile(current):
+				equipment_changed.emit()
+				show_kit())
+		_right.add_child(order)
 	_right.add_child(_profile_card())
 	var back := _ink_button(tr("select.back"),24)
 	back.pressed.connect(_close)
@@ -798,7 +798,7 @@ func _show_result(x: Dictionary) -> void:
 	var rs := CaseResult.new()
 	add_child(rs)
 	var lv: Dictionary = CaseLibrary.LEVELS[int(x.get("level", 0))]
-	rs.show_result(x["result"], {"locations":x.get("locations",{}),"case": x.get("save", {}).get("case", {}), "title": x["title"], "code": x["code"], "attempt_no": int(x.get("attempt_no", 0)), "pav_name": x.get("pav_name", lv.get("pav_name", ""))}, true)
+	rs.show_result(x["result"], {"run_id":x.get("run_id",""),"locations":x.get("locations",{}),"case": x.get("save", {}).get("case", {}), "title": x["title"], "code": x["code"], "attempt_no": int(x.get("attempt_no", 0)), "pav_name": x.get("pav_name", lv.get("pav_name", ""))}, true)
 	rs.action.connect(func(_a: String) -> void: rs.queue_free())
 
 
@@ -806,13 +806,32 @@ func _open_code(code: String) -> void:
 	if NG.is_code(code):
 		var nc := NG.from_code(code)
 		if nc.is_empty() or nc.has("error"):
-			_right.add_child(_hand(tr("archive.rules_error") if String(nc.get("error", "")).begins_with("Kód patří verzi") else tr("archive.invalid"), 24, RED))
+			_right.add_child(_hand(tr("archive.rules_error") if String(nc.get("error", "")).begins_with("This version") else tr("archive.invalid"), 24, RED))
 			return
 		_clear()
 		_left.add_child(_heading(tr("archive.case").format({"code": nc.code}), 54))
 		_left.add_child(_typed(tr("archive.enter").format({"pavilion": Terms.pavilion(nc.pavilion), "difficulty": Terms.difficulty(nc.diff), "count": nc.persons.size()}), 22))
 		var go := _big_button(tr("select.enter"), RED)
-		go.pressed.connect(func() -> void: _enter(nc))
+		if nc.get("gen_version")==6:
+			selected_aid=""
+			var option:=_ink_button("Optional service   /   None     →",23)
+			option.set_meta("choose_service",true)
+			var budget:=Career.credits(Career.load_profile())
+			var line:=_para("All tools are included. Available: %d Coins."%budget,21,INK)
+			option.pressed.connect(func():
+				var menu:=preload("res://scripts/cases/field_service.gd")
+				var ids:=menu.NAMES.keys()
+				selected_aid=ids[(ids.find(selected_aid)+1)%ids.size()]
+				var fee:=int(Career.AID_PRICES.get(selected_aid,0))
+				go.disabled=budget<fee
+				option.text="Optional service   /   "+menu.NAMES[selected_aid]+"     →"
+				line.text=menu.DESC[selected_aid]+". "+("Not enough Coins." if budget<fee else "%d Coins once. %d left."%[fee,budget-fee])+" Cycle to None to cancel.")
+			_right.add_child(option)
+			_right.add_child(line)
+		go.pressed.connect(func() -> void:
+			if go.disabled:return
+			go.disabled=true
+			_enter(nc))
 		_right.add_child(go)
 		var back := _ink_button(tr("select.back"), 22)
 		back.pressed.connect(show_archive)

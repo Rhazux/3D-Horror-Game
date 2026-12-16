@@ -8,6 +8,8 @@ static func resolve(facts:Array)->Dictionary:
 			if not root.is_empty():return {}
 			root=fact
 	if root.is_empty():return {}
+	if root.family in ["press","counter","duplicate","overnight"]:
+		return _sealed(root,facts)
 	var rows:={}
 	var sources:=[root._src]
 	var originals:={}
@@ -41,3 +43,27 @@ static func resolve(facts:Array)->Dictionary:
 			if pool.size()==1:item=pool[0]
 	if item=="":return {}
 	return {"t":"item","item":item,"_src":root._src,"srcs":sources}
+
+static func _sealed(root:Dictionary,facts:Array)->Dictionary:
+	var rows:={}
+	var marks:={}
+	for row:Dictionary in facts:
+		if row.get("family")!=root.family or row.get("ref")!=root.ref:continue
+		if row.t=="edge_mark":
+			if marks.has(row.seal):return {}
+			marks[row.seal]=row
+		elif rows.has(row.t):return {}
+		else:rows[row.t]=row
+	if not rows.has_all(["calibration","routing","allocation"]):return {}
+	if not rows.has_all(["transfer","index_card"]):return {}
+	if rows.routing.dispatch!=rows.transfer.dispatch or rows.transfer.bin!=rows.index_card.bin:return {}
+	var edge:Dictionary=marks.get(rows.index_card.seal,{})
+	if edge.is_empty() or not (edge.get("mark")==0 or edge.get("mark")==1):return {}
+	var revised:bool=root.reading==rows.calibration.value if root.family=="duplicate" else root.reading-rows.calibration.value>=rows.allocation.effective
+	if root.family=="overnight":
+		var minutes:=int(root.reading)
+		if minutes<int(rows.calibration.value):minutes+=1440
+		revised=minutes>=int(rows.allocation.effective)
+	var index:int=1-int(edge.mark) if revised else int(edge.mark)
+	var sources:=[root._src,rows.calibration._src,rows.routing._src,rows.transfer._src,rows.index_card._src,rows.allocation._src,edge._src]
+	return {"t":"item","item":rows.allocation.items[index],"_src":root._src,"srcs":sources}

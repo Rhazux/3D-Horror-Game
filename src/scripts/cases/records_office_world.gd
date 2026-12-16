@@ -173,6 +173,14 @@ var board_meshes: Array[MeshInstance3D] = []
 var shelf_player: Node3D
 var kit_player: Node3D
 
+const Finishes:=preload("res://scripts/cases/kit_finishes.gd")
+const Bench:=preload("res://scripts/cases/kit_desk.gd")
+const Chassis:=preload("res://scripts/cases/field_terminal_shell.gd")
+var fitted_models:Array=[]
+var option_parts:={"case":[],"folder":[],"cabinet":[],"plaque":[],"lamp":[]}
+var card_balance:Label3D
+
+
 func office(attempts: Array) -> void:
 	environment()
 	build_room()
@@ -325,12 +333,38 @@ func work_light(at: Vector3, aim: Vector3, col: Color, energy: float, cone: floa
 	light.shadow_enabled=GameState.high_quality
 	light.light_specular=.34
 
+func _service_card(book:Node3D) -> void:
+	var p:=Career.load_profile()
+	var level:=Career.progress(p)
+	var card:=Geo.node(book,Vector3(-.127,.0293,0))
+	card.name="ServiceCard"
+	card.rotation_degrees.z=-2
+	var ink:=Color("#1a3b36")
+	var green:=Mats.solid(ink,.52)
+	var brass:=Mats.solid(Color("#bb8344"),.42,.58)
+	var plane:=Vector3(-90,0,0)
+	Geo.box(card,Vector3(.228,.0008,.297),Vector3.ZERO,green)
+	Geo.box(card,Vector3(.224,.0007,.293),Vector3.UP*.00072,Mats.sheet())
+	Geo.cyl(card,.027,.002,Vector3(0,.002,-.109),brass,Vector3.ZERO,8)
+	Geo.cyl(card,.023,.002,Vector3(0,.003,-.109),green,Vector3.ZERO,8)
+	Geo.label(card,"CCU",Vector3(0,.0044,-.109),plane,50,.00039,Color("#f8dea0"),STATION_FACE)
+	Geo.label(card,"SERVICE RECORD",Vector3(0,.0016,-.064),plane,43,.00051,ink,INDEX_FACE)
+	Geo.label(card,"%s   /   Level %d"%[level.rank,level.level],Vector3(0,.0016,-.029),plane,39,.00041,ink,INDEX_FACE)
+	Geo.box(card,Vector3(.186,.0004,.007),Vector3(0,.0014,-.003),green)
+	var bar:float=.186*level.ratio
+	if bar>.00001:Geo.box(card,Vector3(bar,.0004,.007),Vector3(-.093+bar*.5,.0019,-.003),brass)
+	Geo.label(card,"%d / %d XP    ·    %d to go"%[level.current,level.needed,level.remaining],Vector3(0,.0016,.021),plane,38,.00039,ink,INDEX_FACE)
+	Geo.label(card,"%d XP total"%level.xp,Vector3(0,.0016,.045),plane,38,.00041,ink,INDEX_FACE)
+	Geo.label(card,"%d cases proved"%p.completed_codes.size(),Vector3(0,.0016,.074),plane,41,.00043,ink,INDEX_FACE)
+	card_balance=Geo.label(card,"%d Coins"%Career.credits(p),Vector3(0,.0016,.106),plane,49,.0005,ink,STATION_FACE)
+
 func reference_desk() -> void:
 	var at:=Vector3(-3.48,0,-.58)
 	Unit.prop(self,"bureau",at,PI*.5)
 	Geo.collider(self,Vector3(.82,.8,1.80),at+Vector3.UP*.40)
 	preload("res://scripts/cases/workshop.gd").attach(self,"office_chair",at+Vector3(-1.04,0,.20),deg_to_rad(-74))
 	var reading:=Unit.prop(self,"lamp",at+Vector3(-.17,.794,-.69),-.34)
+	option_parts.lamp.append(reading)
 	Geo.cyl(reading,.111,.004,Vector3(.15,.303,.14),Mats.emissive(Color("#ffd28d"),2.21))
 	Geo.omni(self,at+Vector3(-.076,1.073,-.513),Color("#ffce88"),.215,1.034,false)
 	Unit.prop(self,"telephone",at+Vector3(-.19,.794,.68),PI*.45)
@@ -338,10 +372,10 @@ func reference_desk() -> void:
 	work_light(at+Vector3(-.08,1.073,-.515),at+Vector3(.01,.805,-.27),Color("#ffd7a3"),1.24,49)
 	var book:=Geo.node(self,at+Vector3(.02,.818,.08))
 	book.rotation_degrees.y=78
-	Geo.box(book,Vector3(.53,.033,.34),Vector3.ZERO,Mats.leather(Color("#4b3428")))
+	option_parts.folder.append(Geo.box(book,Vector3(.53,.033,.34),Vector3.ZERO,Mats.leather(Color("#4b3428"))))
 	for side in [-1,1]:
 		Geo.box(book,Vector3(.246,.013,.316),Vector3(side*.127,.022,0),Mats.sheet(),Vector3(0,0,side*2))
-	Geo.label(book,"FIELD METHODS",Vector3(-.122,.034,0),Vector3(-90,0,0),28,.00049)
+	_service_card(book)
 	var ink := Color("#43352b")
 	for i in 3:
 		var note := ["RECORD THE TIME","CHECK THE SOURCE","VERIFY THE ALIBI"][i] as String
@@ -374,9 +408,9 @@ func issue_counter() -> void:
 	for x in [-.48,.48]:
 		Geo.box(self,Vector3(.90,.23,.04),at+Vector3(x,.64,.34),Mats.metal_green())
 		Geo.box(self,Vector3(.17,.024,.044),at+Vector3(x,.65,.381),Mats.chrome())
-	var kit:=Geo.node(self,at+Vector3(-.14,.917,0))
+	var kit:=Geo.node(self,at+Vector3(-.14,.939,0))
 	Unit.prop(kit,"latches",Vector3.ZERO)
-	Geo.box(kit,Vector3(.91,.093,.51),Vector3.ZERO,Mats.leather(Color("#433b30")))
+	option_parts.case.append(Geo.box(kit,Vector3(.91,.093,.51),Vector3.ZERO,Mats.leather(Color("#433b30"))))
 	Geo.box(kit,Vector3(.84,.018,.45),Vector3(0,.05,0),Mats.rubber())
 	var lid:=Geo.node(kit,Vector3(0,.072,-.23))
 	lid.rotation_degrees.x=-14
@@ -385,37 +419,72 @@ func issue_counter() -> void:
 		Geo.box(lid,Vector3(.013,.459,.011),Vector3(.451*s,.21,.023),Mats.chrome())
 	Geo.box(lid,Vector3(.91,.011,.012),Vector3(0,.438,.023),Mats.chrome())
 	Geo.label(lid,"FIELD SERVICES    /    SAMPLE STOCK     ·     04",Vector3(0,.36,.038),Vector3.ZERO,26,.00079,Color("#eee5c5"))
-	Geo.box(lid,Vector3(.91,.46,.046),Vector3(0,.21,0),Mats.leather(Color("#403a32")))
+	option_parts.case.append(Geo.box(lid,Vector3(.91,.46,.046),Vector3(0,.21,0),Mats.leather(Color("#403a32"))))
 	Geo.box(lid,Vector3(.85,.396,.012),Vector3(0,.21,.03),Mats.rubber())
 	for side in [-1,1]:
 		Geo.cyl(kit,.018,.12,Vector3(side*.31,.049,-.23),Mats.chrome(),Vector3(0,0,90))
 		Geo.box(kit,Vector3(.065,.059,.02),Vector3(side*.31,0,.257),Mats.chrome())
-	for x in [-.414,-.18,.06,.29,.414]:
-		Geo.box(kit,Vector3(.027,.041,.44),Vector3(x,.073,0),Mats.rubber())
-	var holder:=Geo.node(kit,Vector3(-.30,.084,0))
+	for x in [-.414,-.272,-.166,-.063,.132,.259,.414]:
+		Geo.box(kit,Vector3(.018,.041,.44),Vector3(x,.073,0),Mats.rubber())
+	var holder:=Geo.node(kit,Vector3(-.343,.084,0))
 	holder.rotation_degrees.x=-90
 	_display_body(holder,"torch")
-	Geo.box(kit,Vector3(.059,.004,.161),Vector3(-.30,.059,0),Mats.rubber())
-	Geo.box(kit,Vector3(.1,.001,.022),Vector3(-.30,.060,.159),Mats.sheet())
-	Geo.label(kit,"LIGHT",Vector3(-.30,.0613,.159),Vector3(-90,0,0),24,.00048,Color("#29322e"))
+	Geo.box(kit,Vector3(.059,.004,.161),Vector3(-.343,.059,0),Mats.rubber())
+	Geo.box(kit,Vector3(.1,.001,.022),Vector3(-.343,.060,.159),Mats.sheet())
+	Geo.label(kit,"LIGHT",Vector3(-.343,.0613,.159),Vector3(-90,0,0),24,.00048,Color("#29322e"))
+	var cradle:=Geo.node(kit,Vector3(.034,.096,0))
+	cradle.rotation_degrees.x=-90
+	var lens_body:=_display_body(cradle,"camera",false)
+	var lens_bounds:Vector3=lens_body.get_meta("bounds")
+	cradle.position.y=.059+lens_bounds.z*.5
+	Geo.box(kit,Vector3(.10,.001,.022),Vector3(.034,.060,.159),Mats.sheet())
+	Geo.label(kit,"CAMERA",Vector3(.034,.0613,.159),Vector3(-90,0,0),24,.00048,Color("#29322e"))
 	for id in ["print","sample","lift_tape","tweezers"]:
-		var x:float={"print":-.102,"sample":.124,"lift_tape":.35,"tweezers":.225}[id]
+		var x:float={"print":-.115,"sample":-.219,"lift_tape":.337,"tweezers":.195}[id]
 		var y:float={"print":.080,"sample":.069,"lift_tape":.064,"tweezers":.067}[id]
 		var tool:=Geo.node(kit,Vector3(x,y,.038))
 		tool.rotation_degrees.x=-90
 		tool.set_meta("rest",y)
 		if id in ["print","sample"]:case_tools[id]=tool
-		preload("res://scripts/cases/pavilion_fittings.gd").tool_body(tool,id)
+		Instruments.tool_body(tool,id)
+		_register_model(tool,id)
 		for z in [-.002,.062]:
 			var h:float=y-.059-(.007 if id=="print" else .003)
 			Geo.box(kit,Vector3(.039,h,.01),Vector3(x,.059+h*.5,z),Mats.rubber())
 		var tag:=Vector3(x,.060,.159)
-		Geo.box(kit,Vector3(.081,.001,.022),tag,Mats.sheet())
+		Geo.box(kit,Vector3(.069 if id in ["print","sample"] else .081,.001,.022),tag,Mats.sheet())
 		var title:String={"print":"PRINT","sample":"SWAB","lift_tape":"LIFT","tweezers":"FORCEPS"}[id]
 		Geo.label(kit,title,tag+Vector3.UP*.0013,Vector3(-90,0,0),24,.00048,Color("#29322e"))
-	kit_player=prop("case_recorder",at+Vector3(.76,.899,.02),-14,.85)
-	for i in 3:
-		prop("tin_box",at+Vector3(-.87,.90+i*.055,-.03),i*3,.37)
+	for device:String in ["ap2","ls3"]:
+		var seat:=Geo.node(self,at+Vector3(.675,.911,.148 if device=="ap2" else -.148))
+		seat.name=device.to_upper()
+		seat.rotation_degrees.x=-90
+		var body:Node3D=(Chassis.AP2 if device=="ap2" else Chassis.LS3).instantiate()
+		seat.add_child(body)
+		_register_model(body,device)
+		Geo.label(seat,"AP-2    ARCHIVE RECORDER" if device=="ap2" else "COUNTY RECORDS    /    FIELD WORKSTATION LS-3",Vector3(-.059,.094,.0197) if device=="ap2" else Vector3(-.055,-.095,.0197),Vector3.ZERO,42,.000106)
+		if device=="ap2":kit_player=seat
+	# One open tin. The previous stack put the upper boxes through the
+	# lids below. Three unopened rolls now sit on the felt insert.
+	var tin:=prop("tin_box",at+Vector3(-.862,.8925,-.043),-8,.74)
+	var film:=Geo.node(tin,Vector3(0,.01,0))
+	film.scale=Vector3.ONE/.74
+	Geo.box(film,Vector3(.170,.007,.098),Vector3.UP*.0035,Mats.rubber())
+	var ochre:=Mats.solid(Color("#dbac4d"),.56)
+	var cap:=Mats.solid(Color("#26282a"),.43)
+	for x in [-.049,0.,.049]:
+		var roll:=Geo.node(film,Vector3(x,.007,0))
+		Geo.cyl(roll,.015,.048,Vector3.UP*.024,cap,Vector3.ZERO,20)
+		Geo.cyl(roll,.0154,.029,Vector3.UP*.024,ochre,Vector3.ZERO,20)
+		Geo.cyl(roll,.0168,.005,Vector3.UP*.047,cap,Vector3.ZERO,20)
+		Geo.cyl(roll,.011,.0006,Vector3.UP*.0498,Mats.sheet(),Vector3.ZERO,20)
+		Geo.label(roll,"36",Vector3.UP*.0503,Vector3(-90,0,0),27,.00038,Color("#213030"),INDEX_FACE)
+	StaticBatcher.merge(film,func(_p:Vector3)->String:return "film")
+	var slip:=Geo.node(self,at+Vector3(-.876,.894,.147),-5)
+	Geo.box(slip,Vector3(.194,.003,.11),Vector3.ZERO,Mats.sheet())
+	Geo.box(slip,Vector3(.164,.0003,.0016),Vector3(0,.00185,-.004),cap)
+	Geo.label(slip,"FILM STOCK   /   35 mm",Vector3(0,.002,-.027),Vector3(-90,0,0),32,.00053,Color("#24352c"),INDEX_FACE)
+	Geo.label(slip,"ISO 400    ·    36 EXP.",Vector3(0,.002,.021),Vector3(-90,0,0),28,.00045,Color("#67331c"),INDEX_FACE)
 	_equipment_wall()
 	prop("field_case",Vector3(3.36,.02,-3.64),-5,.84)
 	Unit.prop(self,"stacks1",Vector3(5.197,0,-3.647),-.015)
@@ -426,7 +495,7 @@ func issue_counter() -> void:
 func filing_wall(attempts: Array) -> void:
 	for i in 3:
 		var at:=Vector3(-4.80+i*.64,0,-3.55)
-		Unit.prop(self,"cabinet",at)
+		option_parts.cabinet.append(Unit.prop(self,"cabinet",at))
 		if i<2:Unit.prop(self,"box",at+Vector3.UP*1.32,.04*i)
 		Geo.collider(self,Vector3(.51,1.32,.60),at+Vector3.UP*.66)
 		for j in 3:
@@ -457,10 +526,27 @@ func departure() -> void:
 	Geo.sign_plate(entrance,"DISPATCH",Vector3(0,2.42,.09),0,.82,.16)
 	target("dispatch","Prepare departure",at+Vector3(-.17,1.0,0),Vector3(.32,1.85,1.16),0)
 
+func _register_model(root:Node3D,id:String) -> void:
+	fitted_models.append([root,id])
+	# Keep the original local coordinate systems on refinishable pieces.
+	# Non-changing bristles and fittings may still be batched together.
+	if id in ["torch","camera","ap2","ls3"]:
+		root.set_meta("no_batch",true)
+	else:
+		for part:MeshInstance3D in root.find_children("*","MeshInstance3D",true,false):
+			if part.has_meta("finish_zone"):part.set_meta("no_batch",true)
+
 func display_loadout(tool: String, upgraded: bool) -> void:
+	var p:=Career.load_profile()
+	for entry:Array in fitted_models:
+		Finishes.fit(entry[0],entry[1],Career.active_skin(p,entry[1]))
+	for key:String in option_parts:
+		for part:Node3D in option_parts[key]:
+			Bench.decorate(part,key,Career.extra_active(p,key))
+	if card_balance:card_balance.text="%d Coins"%Career.credits(p)
 	for id: String in case_tools:
 		case_tools[id].position.y=case_tools[id].get_meta("rest")+(.008 if tool==id else 0.)
-	kit_player.scale=Vector3.ONE*(.93 if upgraded else .85)
+	kit_player.set_meta("dual_deck",upgraded)
 
 const Tray = preload("res://scripts/cases/field_kit.gd")
 const Instruments = preload("res://scripts/cases/pavilion_fittings.gd")
@@ -485,14 +571,14 @@ func _joinery(parent:Node3D, size:Vector2, depth:float) -> void:
 			Geo.cyl(parent,.013,.008,p,brass,Vector3(90,0,0),16)
 			Geo.box(parent,Vector3(.016,.002,.001),p+Vector3.BACK*.0041,shadow,Vector3(0,0,y*31+s*16))
 
-func _display_body(parent:Node3D, kind:String) -> Node3D:
+func _display_body(parent:Node3D, kind:String, to_visitor:=true) -> Node3D:
 	var root:=Geo.node(parent,Vector3.ZERO)
 	root.name="Model_"+kind
 	if Equipment.SOLIDS.has(kind):
 		var tool:=Equipment.SOLIDS[kind].instantiate() as Node3D
 		root.add_child(tool)
 		# The shelf faces the visitor. The view rig normally sees the back.
-		if kind=="camera":tool.rotation_degrees.y=163
+		if kind=="camera":tool.rotation_degrees.y=163 if to_visitor else 180
 	else:
 		Instruments.tool_body(root,kind)
 	var box:=AABB()
@@ -503,6 +589,7 @@ func _display_body(parent:Node3D, kind:String) -> Node3D:
 		first=false
 	root.position=-box.get_center()
 	root.set_meta("bounds",box.size)
+	_register_model(root,kind)
 	return root
 
 func _equipment_wall() -> void:
@@ -539,7 +626,8 @@ func _equipment_wall() -> void:
 		Geo.box(fittings,Vector3(1.67,.005,.009),Vector3(0,s*.508,.151),brass)
 		Geo.box(fittings,Vector3(.03,1.,.112),Vector3(s*.82,0,.091),edges)
 	Geo.box(fittings,Vector3(1.554,.144,.012),Vector3(0,.381,.057),brass)
-	Geo.box(fittings,Vector3(1.538,.129,.006),Vector3(0,.381,.065),enamel)
+	option_parts.plaque.append(Geo.box(fittings,Vector3(1.538,.129,.006),Vector3(0,.381,.065),enamel))
+	option_parts.plaque.back().set_meta("no_batch",true)
 	Geo.label(cabinet,"FIELD  EQUIPMENT",Vector3(0,.385,.070),Vector3.ZERO,92,.00073,bone,STATION_FACE)
 	for s in [-1,1]:
 		Geo.label(cabinet,"COLD CASE UNIT" if s<0 else "ISSUE     /     06",Vector3(.534*s,.381,.070),Vector3.ZERO,56,.00055,bone,INDEX_FACE)

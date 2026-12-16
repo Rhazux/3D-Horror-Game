@@ -21,9 +21,10 @@ var _base_bg: Color
 static var parts := {"rain": true, "glass": true, "bolt": true}   # diagnostics
 
 
-func setup(l: HospitalLevel) -> void:
+func setup(l: HospitalLevel, seed_value:=-1) -> void:
 	level = l
-	_rng.randomize()
+	if seed_value<0:_rng.randomize()
+	else:_rng.seed=seed_value^0x57494e44
 	_wet_glass.shader = GLASS_SHADER
 	_find_windows()
 	for w: Dictionary in windows:
@@ -161,10 +162,11 @@ func _glass_rain(w: Dictionary) -> void:
 
 
 func _process(delta: float) -> void:
-	if get_tree().paused or windows.is_empty():
+	if get_tree().paused or GameState.reading_case or windows.is_empty():
 		return
 	_next -= delta
 	if _next <= 0.0 and not _busy:
+		if get_parent() is DreadAtmosphere and (get_parent()._busy or get_parent()._silence>0.):return
 		strike()
 		# irregular: mostly long gaps, sometimes a second strike soon after
 		_next = _rng.randf_range(6.0, 14.0) if _rng.randf() < 0.22 else 30.0 - 55.0 * log(maxf(0.0001, _rng.randf()))
@@ -174,14 +176,18 @@ func _process(delta: float) -> void:
 func strike(strength := -1.0, at: Dictionary = {}) -> void:
 	if _busy:
 		return
+	if windows.is_empty():return
 	_busy = true
-	flashes += 1
 	var k := strength if strength > 0.0 else _rng.randf_range(0.45, 1.0)
 	var calm := GameState.calm_motion
 	# the strike is outside one side of the building: usually the side the player
 	# can see, so the flash comes in through those windows and nowhere else
 	var w: Dictionary = at if not at.is_empty() else (_window_near_camera() if _rng.randf() < 0.7 else windows[_rng.randi() % windows.size()])
 	_thunder(k,w)
+	if calm:
+		_busy=false
+		return
+	flashes+=1
 	# the windows on the struck side near that one light up together
 	var lit: Array[Dictionary] = [w]
 	for x: Dictionary in windows:

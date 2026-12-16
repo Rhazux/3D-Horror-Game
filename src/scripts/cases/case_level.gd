@@ -858,7 +858,20 @@ func _case_spots() -> void:
 	for e: Dictionary in case_data["evidence"]:
 		if not e.has("spot_side"):
 			continue
+		if case_data.get("gen_version")==6 and public_hall and e.id=="entry":continue
 		var n := _against_wall(e["room"], e["spot_model"], int(e["spot_side"]), float(e["spot_t"]), true)
+		if not n and case_data.get("gen_version")==6:
+			# Check the same wall first. Never move a branch to another room.
+			for i in 4:
+				var side:=(int(e.spot_side)+i)%4
+				for shift in [.12,-.12,.25,-.25,.4,-.4,.62,-.62]:
+					var at:=float(e.spot_t)+float(shift)
+					if at<.06 or at>.94:continue
+					n=_against_wall(e.room,e.spot_model,side,at,true)
+					if n:
+						e.field_side=side
+						break
+				if n:break
 		if n == null:
 			build_log.append("Místo stopy %s (%s) se nepodařilo postavit" % [e["id"], e.get("spot_label", "")])
 			continue
@@ -1408,6 +1421,7 @@ func _case_evidence() -> void:
 	if public_hall:
 		# A physical register or original already belonging to this file.
 		var pool:Array = case_data.evidence.filter(func(e):return e.room in ["V","R"] and e.kind == "doc" and e.id != "soupis" and e.id not in ["duty_copy","returns"])
+		if case_data.get("gen_version")==6:pool=pool.filter(func(e):return e.id=="entry")
 		if pool.size():
 			var candidate:Dictionary=pool[int(case_data.get("layout_seed",0))%pool.size()]
 			hall_record = candidate.id
@@ -1460,6 +1474,8 @@ func _case_evidence() -> void:
 				node.position = seat_eye.origin - Vector3(0, 1.18, 0)
 			_:
 				var s := _spot_surface(e) if e.has("spot_side") else {}
+				if public_hall and e.id==hall_record and case_data.get("gen_version")==6:
+					s={"pos":public_hall.to_global(public_hall.file_point),"rot":0.0,"model":"desk"}
 				if s.is_empty():
 					if e.has("spot_side"):
 						build_log.append("Stopa %s leží jinde než na svém místě (%s)" % [e["id"], e.get("spot_label", "")])

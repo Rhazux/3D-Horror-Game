@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/field_history.gd" id="1"]
+
+[node name="FieldHistory" type="Node"]
+script = ExtResource("1")

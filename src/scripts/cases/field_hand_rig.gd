@@ -130,8 +130,19 @@ func _sleeve()->void:
 	sleeve=Geo.mesh(hand,body.commit(),mat,Vector3.ZERO,Vector3.ZERO,false)
 	sleeve.custom_aabb=AABB(Vector3(-.64,-.64,-.64),Vector3.ONE*1.28)
 
-func equip(value:String)->void:
-	if kind==value:return
+const Finishes := preload("res://scripts/cases/kit_finishes.gd")
+var issued_finishes:Dictionary={}
+
+
+func equip(value:String, preview:String="")->void:
+	var finish:="default"
+	if value in Finishes.IDS:
+		if preview.is_empty() and issued_finishes.is_empty():
+			issued_finishes=Finishes.issued()
+		finish=issued_finishes.get(value,"default") if preview.is_empty() else preview
+	if kind==value:
+		if warm.has(value):Finishes.fit(warm[value][0],value,finish)
+		return
 	if is_instance_valid(tool_root):tool_root.hide()
 	jaw_l=null
 	jaw_r=null
@@ -149,6 +160,7 @@ func equip(value:String)->void:
 			assembly=TOOLS.tool_body(root,kind)
 		warm[kind]=[root,assembly]
 	tool_root=warm[kind][0]
+	Finishes.fit(tool_root,kind,finish)
 	tool_root.show()
 	var body:Node3D=warm[kind][1]
 	if kind in ["folio","photo","cassette"]:

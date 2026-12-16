@@ -7,7 +7,10 @@ const CENTRE:=Vector2(960,534)
 const RIG:=preload("res://scripts/cases/field_hand_rig.gd")
 const LS3:=preload("res://assets/models/field_equipment/ls3.glb")
 const AP2:=preload("res://assets/models/field_equipment/ap2.glb")
+const Finishes:=preload("res://scripts/cases/kit_finishes.gd")
 var recorder:=false
+var preview_finish:=""
+var chassis:Node3D
 var dual_deck:=false
 var arms:Array=[]
 var holder:=Control.new()
@@ -45,6 +48,8 @@ func fit_to(vp:Vector2,content:Control,terminal:bool)->void:
 	# Change the physical framing and the interactive content together. Keep the
 	# complete glass, including its rounded border, inside the smaller axis.
 	var viewing_frame:=Vector2(1416,840) if GameState.reading_level()==2 else FRAME
+	if GameState.reading_level()!=2 and get_viewport().get_window().size.y<900:
+		viewing_frame=Vector2(1616,922)
 	var ratio:=minf(vp.x/viewing_frame.x,vp.y/viewing_frame.y)
 	size=FRAME*ratio
 	holder.scale=Vector2.ONE*ratio
@@ -87,6 +92,10 @@ func _assemble() -> void:
 		view.add_child(mount)
 		var shell:Node3D=(AP2 if recorder else LS3).instantiate()
 		mount.add_child(shell)
+		chassis=shell
+		var id:="ap2" if recorder else "ls3"
+		var finish:=preview_finish if not preview_finish.is_empty() else Career.active_skin(Career.load_profile(),id)
+		Finishes.fit(shell,id,finish)
 		var label:=Label3D.new()
 		label.text="AP-2    ARCHIVE RECORDER" if recorder else "COUNTY RECORDS    /    FIELD WORKSTATION LS-3"
 		label.font=preload("res://assets/fonts/LiberationSans-Bold.ttf")

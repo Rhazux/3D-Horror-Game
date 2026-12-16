@@ -235,13 +235,21 @@ static func working_tool(parent:Node3D,kind:String)->Node3D:
 			if body.has_node(name_):anchor.set_meta(name_,body.get_node(name_))
 	return anchor
 
+const Finishes := preload("res://scripts/cases/kit_finishes.gd")
+
+
 static func tool_body(grip:Node3D,kind:String)->Node3D:
 	if kind in ["tweezers","lift_tape"]:
 		return trace_tool(grip,kind)
 	elif kind=="sample":
 		Geo.cyl(grip,.0023,.148,Vector3(0,.025,0),Mats.solid(Color("#d2be95"),.8),Vector3.ZERO,18)
-		Geo.cyl(grip,.0034,.041,Vector3(0,-.016,0),Mats.solid(Color("#c6d7cd"),.52),Vector3.ZERO,20)
-		for i in 3:Geo.cyl(grip,.0036,.001,Vector3(0,.003-i*.003,0),Mats.solid(Color("#265751")),Vector3.ZERO,20)
+		Finishes.part(Geo.cyl(grip,.0034,.041,Vector3(0,-.016,0),Mats.solid(Color("#c6d7cd"),.52),Vector3.ZERO,20),1)
+		for i in 3:Finishes.part(Geo.cyl(grip,.0036,.001,Vector3(0,.003-i*.003,0),Mats.solid(Color("#265751")),Vector3.ZERO,20),2)
+		# The detachable cover locks around the proximal shank. Its
+		# shoulder ends 53 mm below the first cotton fibres.
+		var collar:=Mats.rubber()
+		Finishes.sleeve(Geo.cyl(grip,.0033,.033,Vector3.UP*.021,collar,Vector3.ZERO,24,.00345),0)
+		Finishes.sleeve(Geo.cyl(grip,.00257,.003,Vector3.UP*.0389,collar,Vector3.ZERO,24,.0034),2)
 		var cotton:=CapsuleMesh.new()
 		cotton.radius=.005
 		cotton.height=.025
@@ -251,11 +259,11 @@ static func tool_body(grip:Node3D,kind:String)->Node3D:
 		grip.add_child(tip)
 		tip.position.y=.106
 	else:
-		Geo.cyl(grip,.008,.095,Vector3.UP*.004,Mats.wood(),Vector3.ZERO,28,.006)
+		Finishes.part(Geo.cyl(grip,.008,.095,Vector3.UP*.004,Mats.wood(),Vector3.ZERO,28,.006),1)
 		var band:=Mats.solid(Color("#b5aca0"),.28,.77)
-		Geo.cyl(grip,.011,.031,Vector3.UP*.066,band,Vector3.ZERO,32,.0082)
+		Finishes.part(Geo.cyl(grip,.011,.031,Vector3.UP*.066,band,Vector3.ZERO,32,.0082),0)
 		for y:float in [.053,.057,.079]:
-			Geo.cyl(grip,.0114 if y>.07 else .0093,.0014,Vector3.UP*y,band,Vector3.ZERO,32)
+			Finishes.part(Geo.cyl(grip,.0114 if y>.07 else .0093,.0014,Vector3.UP*y,band,Vector3.ZERO,32),2)
 		Geo.cyl(grip,.019,.035,Vector3.UP*.098,Mats.solid(Color("#3e342e"),.98),Vector3.ZERO,32,.009)
 		for i in 52:
 			var angle:=TAU*i/52.0
@@ -292,19 +300,26 @@ static func trace_tool(parent: Node3D, kind: String) -> Node3D:
 		# Frosted seal and disposable tab, the unprinted end is the pinch area.
 		var label:=_lift_stock()
 		Geo.box(tip,Vector3(.032,.054,.00072),Vector3(0,-.102,0),label,Vector3.ZERO,false)
+		# The crimp and two guards surround only the unprinted edges
+		# of the pull tab. Leave the film and barcode unchanged.
+		Finishes.sleeve(Geo.box(tip,Vector3(.030,.0039,.00144),Vector3(0,-.07741,0),Mats.rubber()),0)
+		for side in [-1,1]:
+			Finishes.sleeve(Geo.box(tip,Vector3(.0014,.051,.00108),Vector3(side*.01538,-.102,0),Mats.solid(Color("#526d69"),.63)),0)
+			Finishes.sleeve(Geo.box(tip,Vector3(.0013,.008,.00128),Vector3(side*.01563,-.121,0),Mats.solid(Color("#244446"),.59)),2)
+		Finishes.sleeve(Geo.box(tip,Vector3(.0298,.014,.00112),Vector3(0,-.1208,0),Mats.rubber()),1)
 	else:
 		var steel:=ShaderMaterial.new()
 		steel.shader=preload("res://assets/shaders/field_steel.gdshader")
-		Geo.box(tip,Vector3(.009,.031,.006),Vector3(0,-.126,0),steel)
+		Finishes.part(Geo.box(tip,Vector3(.009,.031,.006),Vector3(0,-.126,0),steel),0)
 		for side: float in [-1.,1.]:
 			var jaw := Geo.node(tip,Vector3(0,-.113,0))
 			jaw.name = "JawLeft" if side<0 else "JawRight"
 			jaw.rotation.z = side * .058
-			Geo.box(jaw,Vector3(.002,.085,.008),Vector3(0,.0425,0),steel)
+			Finishes.part(Geo.box(jaw,Vector3(.002,.085,.008),Vector3(0,.0425,0),steel),1)
 			Geo.box(jaw,Vector3(.0014,.028,.003),Vector3(0,.099,0),steel)
 			Geo.box(jaw,Vector3(.0019,.009,.004),Vector3(0,.084,0),steel)
 			for i in 9:
-				Geo.box(jaw,Vector3(.0026,.001,.0082),Vector3(0,.023+i*.0034,0),steel)
+				Finishes.part(Geo.box(jaw,Vector3(.0026,.001,.0082),Vector3(0,.023+i*.0034,0),steel),2)
 	return tip
 
 static var stock:StandardMaterial3D

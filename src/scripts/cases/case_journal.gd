@@ -22,13 +22,13 @@ const CRT := Glass.WHITE
 const CRT_DIM := Glass.SOFT
 const CRT_BG := Glass.BG
 ## All real paper pages, including the destinations under Field tools.
-const BOOK_PAGES := ["spis", "dukazy", "podezreli", "tools", "osa", "souvislosti", "vyslech", "help"]
-const PRIMARY_TABS := [["spis", "Case"], ["dukazy", "Evidence"], ["podezreli", "People"], ["zaver", "Final Report"], ["tools", "Field tools"]]
+const BOOK_PAGES := ["spis", "dukazy", "podezreli", "tools", "osa", "souvislosti", "vyslech", "help", "notes"]
+const PRIMARY_TABS := [["spis", "Case"], ["dukazy", "Evidence"], ["podezreli", "People"], ["notes", "Notes"], ["zaver", "Final Report"], ["tools", "Field tools"]]
 const TraitBadge := preload("res://scripts/cases/trait_badge.gd")
 # Paper dividers keep their ink regardless of the open spread.
 const TAB_COLORS := {
 	"spis": Color("#a83d2d"), "dukazy": Color("#406b43"), "podezreli": Color("#8c5819"),
-	"zaver": Color("#754360"), "tools": Color("#23636c"),
+	"notes": Color("#2d5074"), "zaver": Color("#754360"), "tools": Color("#23636c"),
 	"osa": Color("#3f6385"), "souvislosti": Color("#7a4f7a"), "vyslech": Color("#5f5f52"),
 }
 
@@ -64,6 +64,14 @@ var _people_controls := {}
 var _sscroll := 0         # poloha v seznamu jmen (zachová se při návratu z detailu)
 var _pair: Array = []     # dva podklady otevřené vedle sebe (stopa a reference)
 var _trace := ""          # vybraná stopa v laboratoři
+var _notebook := preload("res://scripts/cases/investigation_notes.gd").new()
+var _career: Dictionary = {}
+var _as_cards := false
+var _tabs_open := false
+var _question_pin:Label
+var _transcript := false
+var _undo_citation := {}
+var _note_from_map := {}
 var _opened := false      # karta důkazu otevřená hráčem (teprve to ji označí jako přečtenou)
 var _back_person := ""    # návrat z originálu podkladu ke stejné osobě (filtr i poloha seznamu zůstanou)
 var _escroll := 0         # poloha v mřížce důkazů
@@ -110,9 +118,15 @@ func _notification(what: int) -> void:
 
 func setup(case_file) -> void:
 	f = case_file
+	_career = Career.load_profile()
+	_timeline_source = f.terminal_view.get("timeline_source","")
+	_report_offsets = Vector2i(int(f.terminal_view.get("report_left",0)),int(f.terminal_view.get("report_right",0)))
+	_hint_level = clampi(int(f.terminal_view.get("hint_level",0)),0,3)
 	var view: Dictionary = f.terminal_view
 	_turned = view.get("turned",{}).duplicate()
 	_faces=view.get("comparison_faces",{}).duplicate()
+	_as_cards=view.get("cards",false)
+	_transcript=view.get("transcript",false)
 	_reading_size=clampi(int(view.get("magnify",GameState.reading_points(26,30,34))),24,42)
 	_query=view.get("query","")
 	_category=view.get("category","All types")
@@ -143,8 +157,23 @@ func _t(name: String) -> Texture2D:
 	return _tex[name]
 
 
+func _compact_view() -> bool:
+	return is_inside_tree() and get_window().size.y < 900
+
 func _sz(n: int) -> int:
-	return maxi(23, n + (3 if n < 28 else 0)) + (5 if GameState.text_large else 0)
+	# The physical LS-3 window occupies only part of the application viewport.
+	var unit := 1 if _compact_view() else 0
+	var large := 3 if GameState.text_large else 0
+	return maxi(24+3*unit, n + (3 if n<28 else 0) + unit) + large
+
+func save_started() -> void:
+	_notebook.begin_write()
+
+func save_finished(ok: bool) -> void:
+	_notebook.finish_write(ok)
+
+func _is_field_case() -> bool:
+	return int(f.c.get("gen_version",0)) == 6
 
 
 func _ready() -> void:
@@ -175,10 +204,21 @@ func _ready() -> void:
 	_build_crt()
 	_prepare_filters()
 	resized.connect(_fit)
+	get_window().size_changed.connect(_reading_frame_changed)
 	_fit()
 
 
+var _small_frame := false
+
+func _reading_frame_changed() -> void:
+	if _small_frame == _compact_view(): return
+	_small_frame = _compact_view()
+	_drawn_tabs.clear()
+	_filter_style.clear()
+	_dirty = true
+
 func _fit() -> void:
+	_small_frame = _compact_view()
 	shell.fit_to(get_viewport_rect().size, _root, mode == "terminal")
 
 
@@ -226,6 +266,7 @@ func _build_book() -> void:
 		var sc := ScrollContainer.new()
 		sc.position = Vector2(70 + side * 742, 59)
 		sc.size = Vector2(680, 886)
+		sc.follow_focus = true
 		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		_book.add_child(sc)
 		var box: VBoxContainer = _left if side == 0 else _right
@@ -327,8 +368,10 @@ func _select_page(m:String,focus:String) -> void:
 	elif focus != "":
 		mode = "journal"
 		_tab = "dukazy"
-		if _sel != focus or not _opened: _flip = false
+		if _sel != focus or not _opened: _flip = _faces.get(focus,false)
 		_reset_filters()
+		_return_record.clear()
+		_back_person = ""
 		_sel = focus
 		_opened = true
 	elif m == "journal" and (mode != "journal" or _tab in ["lab", "zaver"]):
@@ -338,12 +381,17 @@ func _select_page(m:String,focus:String) -> void:
 
 func open_desk(m: String, focus := "") -> void:
 	var opening := not visible
+	var resume:bool = focus=="" and m=="journal" and f.terminal_view.get("tab","")==_tab
 	if not _primed or m!="journal":
 		_select_page(m,focus)
 	if (_tab=="help" and not _primed) or _dirty or _drawn_page != _page_key():
 		_redraw()
 	_primed=false
 	show()
+	_record_visible_faces()
+	if resume:
+		_restore_offset(Vector2i(f.terminal_view.get("page_left",0),f.terminal_view.get("page_right",0)))
+	elif not focus.is_empty(): _restore_offset(Vector2i.ZERO)
 	if opening:
 		GameState.play_2d("paper", -12.0, 0.9)
 		carrier.position.y = size.y*.80 if not GameState.calm_motion else 0.0
@@ -363,16 +411,31 @@ func _page_key() -> Array:
 
 
 func remember() -> void:
+	var position_on_page := _page_offset()
+	f.terminal_view.merge({"cards":_as_cards, "timeline_source":_timeline_source, "report_step":_report_step,
+		"report_question":_report_question, "report_left":_report_offsets.x, "report_right":_report_offsets.y,
+		"hint_level":_hint_level},true)
+	if _tab != "help":
+		f.terminal_view.page_left = position_on_page.x
+		f.terminal_view.page_right = position_on_page.y
 	f.terminal_view.merge({"comparison_faces":_faces.duplicate(),"magnify":_reading_size,
 		"query":_query,"category":_category,"room_filter":_filter,"state_filter":_state,
 		"grid":_escroll,"link_a":_link_a,"link_b":_link_b,"return_record":_return_record.duplicate()},true)
 	f.terminal_view.merge({"book_tab":_book_tab if mode == "terminal" else _tab,"turned":_turned.duplicate(),"tab":_tab,"selected":_sel,"opened":_opened,"reverse":_flip,"trace":_trace,"person":_person},true)
+
+func _page_offset() -> Vector2i:
+	return Vector2i(_left.get_parent().scroll_vertical,_right.get_parent().scroll_vertical)
+
+func _restore_offset(pos:Vector2i) -> void:
+	_left.get_parent().set_deferred("scroll_vertical", pos.x)
+	_right.get_parent().set_deferred("scroll_vertical", pos.y)
 
 func close_desk() -> void:
 	if _map_tab!="":
 		if _tab=="help":
 			mode=_map_mode
 			_tab=_map_tab
+			_restore_map_origin()
 		_map_tab=""
 	if _map_origin!="":
 		if _tab=="help":
@@ -398,7 +461,27 @@ func _return_to_book(page := "") -> void:
 			button.grab_focus()
 			break
 
+func _remember_map_origin() -> void:
+	_note_from_map = {"offset":_page_offset(), "book":_book_tab}
+	if mode == "terminal" and _tab == "zaver" and _crt_body.get_child_count() > 0:
+		var report = _crt_body.get_child(0)
+		if "scrolls" in report and report.scrolls.size()==2:
+			_report_offsets = Vector2i(report.scrolls[0].scroll_vertical,report.scrolls[1].scroll_vertical)
+
+func _restore_map_origin() -> void:
+	if _note_from_map.is_empty():return
+	_book_tab = _note_from_map.book
+	_restore_offset(_note_from_map.offset)
+	_note_from_map.clear()
+
 func _unhandled_input(event: InputEvent) -> void:
+	if visible and event is InputEventKey and event.pressed:
+		var editing:=get_viewport().gui_get_focus_owner()
+		if editing is LineEdit or editing is TextEdit:
+			if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+				editing.release_focus()
+			get_viewport().set_input_as_handled()
+			return
 	if visible and event.is_action_pressed("field_map"):
 		var current := get_viewport().gui_get_focus_owner()
 		if current is LineEdit or current is TextEdit:return
@@ -409,9 +492,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				_tab=_map_tab
 				_map_tab=""
 				_redraw()
+				_restore_map_origin()
 				remember()
 			else:stow()
 		else:
+			_remember_map_origin()
 			_map_tab=_tab
 			_map_mode=mode
 			_navigate("help")
@@ -472,12 +557,28 @@ func _prepare_page() -> void:
 	if _tab == "dukazy" and _opened and f.has(_sel):
 		f.mark_read(_sel)
 		_dirty = false
-	var tabs_key := [_tab, mode == "phone" or not f.heard.is_empty() or f.is_new(), f.unread.size(), TranslationServer.get_locale(), GameState.text_large]
+	var tabs_key := [_tab, _sel, _opened, mode == "phone" or not f.heard.is_empty() or f.is_new(), f.unread.size(), TranslationServer.get_locale(), GameState.text_large]
 	if _drawn_tabs != tabs_key:
 		_drawn_tabs = tabs_key
 		_clear(_tabbar)
 		for entry: Array in PRIMARY_TABS:
 			_tabbar.add_child(_tab_button(entry[0], tr(entry[1])))
+		if _tab=="dukazy" and _opened and f.has(_sel):
+			var quick := _tab_button("quick","Add note")
+			quick.pressed.connect(func(): _notebook.open_for(self,_sel,_flip))
+			quick.tooltip_text="Edit your own hypothesis about the open record"
+			_tabbar.add_child(quick)
+		if _is_field_case() and _tab!="spis":
+			var pin := _lbl(str(f.field_question()).split(" — ")[-1],20,Glass.PAPER,Glass.BOLD)
+			pin.size_flags_horizontal=Control.SIZE_FILL
+			pin.custom_minimum_size.x=202
+			pin.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+			pin.max_lines_visible=7
+			_question_pin=pin
+			pin.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+			pin.tooltip_text=pin.text
+			pin.mouse_filter=Control.MOUSE_FILTER_PASS
+			_tabbar.add_child(pin)
 	_drawn_page = _page_key()
 	_measure_phase("tabs")
 	_clear(_left)
@@ -489,6 +590,7 @@ func _redraw() -> void:
 	_prepare_page()
 	if mode == "terminal":return
 	match _tab:
+		"notes": _notebook.build(self)
 		"tools": _page_tools()
 		"help":
 			_left.add_child(_heading("Field Guide",48))
@@ -503,7 +605,7 @@ func _redraw() -> void:
 				_right.add_child(plan)
 				_right.add_child(_para("North ↑    Blue · you    Red · exit    Gaps · doors",17,INK_BLUE))
 				var doors := _para("Select a room below to trace its doorways on the plan. A locked door still needs its key.",17,INK_BLUE)
-				if plan.recovery!="":
+				if not _is_field_case() and plan.recovery!="":
 					var site:=plan.names.find(plan.recovery)
 					if site>=0:
 						_right.add_child(_para("Gold   /   %02d   %s   ·   place of discovery"%[site+1,plan.recovery],19,RED))
@@ -511,18 +613,33 @@ func _redraw() -> void:
 						plan.queue_redraw()
 				_right.add_child(doors)
 				var key := GridContainer.new()
-				key.columns = 3
+				key.columns = 2
 				key.add_theme_constant_override("h_separation",5)
 				key.add_theme_constant_override("v_separation",2)
 				for n in plan.names.size():
-					var entry := _ink_button("%02d   %s" % [n+1,plan.names[n]]+("   •" if n==plan.current else ""),16)
+					var visited:bool=f.inquiry.get("visited",{}).has(plan.names[n])
+					var status:="  ·  Here" if n==plan.current else ("  ·  Visited" if visited else "")
+					var entry := _ink_button("%02d   %s" % [n+1,plan.names[n]]+status,16)
 					entry.alignment=HORIZONTAL_ALIGNMENT_LEFT
 					entry.pressed.connect(func():doors.text=plan.directions(n))
-					entry.custom_minimum_size.x=191
-					entry.clip_text=true
+					entry.custom_minimum_size.x=300
+					entry.clip_text=false
 					entry.tooltip_text=plan.names[n]
 					key.add_child(entry)
 				_right.add_child(key)
+				var checked := {}
+				for entry:Dictionary in f.display_evidence():
+					var room := _where(entry)
+					if not checked.has(room): checked[room] = PackedStringArray()
+					checked[room].append(str(entry.title))
+					if not str(f.notes.get(entry.id,"")).is_empty():
+						var reminder:=_ink_button("My note   /   "+room+"   ·   "+str(f.notes[entry.id]).left(72),20)
+						reminder.pressed.connect(_notebook.open_for.bind(self,entry.id,_faces.get(entry.id,false)))
+						_right.add_child(reminder)
+				if not checked.is_empty():
+					_right.add_child(_heading("Filed on this visit",26))
+				for room:String in checked:
+					_right.add_child(_para(room+"   /   "+", ".join(checked[room]),20,INK_BLUE))
 				var register := plan.key_register()
 				if not register.is_empty():
 					_right.add_child(_heading(tr("Facilities key register"), 26))
@@ -531,7 +648,7 @@ func _redraw() -> void:
 			_right.add_child(_heading("Blood and prints",28))
 			_right.add_child(_para("In Laboratory, prepare the trace. Choose a reference of the same type from a record you collected. An inconclusive comparison leaves the person in play.",19,INK))
 			_right.add_child(_heading("First lead",30))
-			_right.add_child(_hand(Brief.view(f.c).first_task,27,INK_BLUE))
+			_right.add_child(_hand(f.field_lead() if _is_field_case() else Brief.view(f.c).first_task,27,INK_BLUE))
 		"spis": _page_spis()
 		"podezreli": _page_suspects()
 		"dukazy": _page_evidence()
@@ -540,6 +657,21 @@ func _redraw() -> void:
 		"vyslech": _page_interview()
 		_: _page_spis()
 	_measure_phase("page_body")
+	_record_visible_faces()
+
+
+func _record_visible_faces() -> void:
+	# A primed journal can be built while still hidden. Only credit an actual view.
+	if not is_visible_in_tree() or not _is_field_case() or mode!="journal":return
+	if _tab=="dukazy" and _opened and _flip and f.has(_sel):
+		f.note_reverse(_sel)
+	elif _tab=="souvislosti":
+		for id:String in [_link_a,_link_b]:
+			if f.has(id) and _faces.get(id,false):f.note_reverse(id)
+	if is_instance_valid(_question_pin) and _question_pin.is_inside_tree():
+		var question:=str(f.field_question()).split(" — ")[-1]
+		_question_pin.text=question.left(1).to_upper()+question.substr(1)
+		_question_pin.tooltip_text=f.field_question()
 
 
 func _tab_button(id: String, text: String) -> Control:
@@ -573,18 +705,19 @@ func _tab_button(id: String, text: String) -> Control:
 			s2.border_color=Color("#fff3d7")
 		b.add_theme_stylebox_override(st, s2)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	b.custom_minimum_size = Vector2(192 if active else 179, 78)
+	b.custom_minimum_size = Vector2(192 if active else 184, 78)
 	b.text = text
 	if id == "dukazy" and not f.unread.is_empty():
 		b.text += "  •%d" % f.unread.size()
+	b.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_override("font", _f_title)
-	b.add_theme_font_size_override("font_size", _sz(24))
+	b.add_theme_font_size_override("font_size", mini(29,_sz(24)))
 	b.add_theme_color_override("font_color", Color("#fff9eb"))
 	b.add_theme_color_override("font_focus_color", Color("#fff9eb"))
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_pressed_color", Color.WHITE)
-	b.pressed.connect(_navigate.bind(id))
+	if id!="quick": b.pressed.connect(_navigate.bind(id))
 
 	return b
 
@@ -595,9 +728,12 @@ func _navigate(id: String) -> void:
 	if mode == "journal": _book_tab = _tab
 	mode = "terminal" if id in ["lab","zaver"] else "journal"
 	_tab = id
+	if _tab!="help": _map_tab=""
+	if id=="dukazy" and _opened: _flip=_faces.get(_sel,_flip)
 	_status_text = ""
 	GameState.play_2d("paper", -12.0)
 	_redraw()
+	_restore_offset(Vector2i.ZERO)
 	remember()
 	for b in _tabbar.get_children():
 		if b.get_meta("book_id","") == id:
@@ -683,6 +819,13 @@ func _page_spis() -> void:
 	vcol.add_child(_lbl(String(v["role"]), 22, INK_SOFT, _f_italic))
 	vrow.add_child(vcol)
 	_left.add_child(vrow)
+	_service_card()
+	if _is_field_case():
+		_left.add_child(_para("Control strip  /  One mark identifies the first set, two marks the second. Read the %s on the strip. Follow the seal number from the container index." % f.c.get("edge_label","marks"),24,INK_BLUE))
+		if not str(f.inquiry.get("aid","")).is_empty():
+			var service:=_ink_button("Field assistance",24)
+			service.pressed.connect(func(): preload("res://scripts/cases/field_service.gd").open(self,f))
+			_left.add_child(service)
 	_left.add_child(_typed(c["report"], 19))
 	if String(c.get("original", "")) != "":
 		_left.add_child(_para(String(c["original"]), 18, INK_SOFT))
@@ -691,7 +834,7 @@ func _page_spis() -> void:
 		_left.add_child(_stamp_img("stamp_uzavreno.png", 260))
 	# pravá stránka – otevřená otázka, úkol, nápověda
 	_right.add_child(_heading(tr("journal.question"), 34))
-	_right.add_child(_hand(c["open"], 34, INK_BLUE))
+	_right.add_child(_hand(f.field_question() if _is_field_case() else c["open"], 34, INK_BLUE))
 	_right.add_child(_para(c["reason"], 21, INK))
 	if f.is_new():
 		var to_do := PackedStringArray()
@@ -700,10 +843,18 @@ func _page_spis() -> void:
 		_right.add_child(_lbl("TO ESTABLISH", 20, RED, _f_title))
 		_right.add_child(_para("   ·   ".join(to_do), 21, INK))
 	_right.add_child(_lbl(tr("OPENING LEAD"), 20, RED, _f_title))
-	_right.add_child(_para(c.first_task,21,INK_BLUE))
-	if not f.display_evidence().is_empty():
+	_right.add_child(_para(f.field_lead() if _is_field_case() else c.first_task,21,INK_BLUE))
+	if not _is_field_case() and not f.display_evidence().is_empty():
 		_right.add_child(_lbl(tr("FOLLOW UP"), 20, RED, _f_title))
 		_right.add_child(_para(_next_lead(),21,INK_BLUE))
+	if not f.notes.is_empty():
+		var notebook:=_ink_button("My hypotheses   /   Review notes",22)
+		notebook.pressed.connect(_navigate.bind("notes"))
+		_right.add_child(notebook)
+	if f.has(_sel):
+		var resume:=_ink_button("Continue reading   /   "+str(f.display_ev(_sel).title),22)
+		resume.pressed.connect(_read_source.bind(_sel))
+		_right.add_child(resume)
 	var recent: Array = f.display_evidence().slice(-3)
 	if not recent.is_empty():
 		_right.add_child(_lbl("LAST COLLECTED   /   OPEN RECORD",17,RED,_f_title))
@@ -723,6 +874,7 @@ func _page_spis() -> void:
 		b.pressed.connect(func() -> void:
 			_hint_level = maxi(_hint_level, i)
 			_hint_text = _field_hint(i) if f.is_v3() else f.hint(i)
+			edited.emit()
 			_redraw())
 		hb.add_child(b)
 	_right.add_child(hb)
@@ -749,6 +901,7 @@ func _page_spis() -> void:
 
 ## The next step that follows from what the player has, without naming an answer.
 func _next_lead() -> String:
+	if _is_field_case(): return f.field_lead()
 	if f.is_v3() and not f.has("ohledani"):
 		return f.Survey.start(f.c)
 	if f.is_v3() and not f.has("soupis"):
@@ -774,17 +927,29 @@ func _next_lead() -> String:
 
 ## Přehled stavu vyšetřování: počitadla, místnosti s počtem nalezených podkladů a hráčova
 ## vlastní rozhodnutí o podezřelých. Jen to, co hráč už ví – nic neprozrazuje.
+func _service_card() -> void:
+	var service := Glass.box(_left, Glass.panel(Glass.DECK,Glass.LINE,16,12),6)
+	var data:Dictionary = Career.progress(_career)
+	Glass.note(service, "Level %d    /    %s    ·    %d Coins" % [data.level,data.rank,Career.credits(_career)],27,Glass.GOLD,Glass.BOLD)
+	var progress := ProgressBar.new()
+	progress.custom_minimum_size.y=12
+	progress.show_percentage=false
+	progress.add_theme_stylebox_override("background",Glass.panel(Color("#486064"),Glass.LINE))
+	progress.add_theme_stylebox_override("fill",Glass.panel(Glass.SEA,Glass.SEA))
+	progress.value=100*float(data.ratio)
+	service.add_child(progress)
+	Glass.note(service, "%d XP   ·   %d / %d   ·   %d to next level" % [data.xp, data.current, data.needed, data.remaining],24,Glass.WHITE)
+
 func _overview() -> void:
 	_right.add_child(_heading(tr("overview.heading"), 28))
 	var found: Array = f.display_evidence()
-	var total: int = f.record_total()
 	var waiting := 0
 	for e: Dictionary in found:
 		if e.kind in ["print","sample"] and not (f.processed if f.is_new() else f.analysed).has(e.id):
 			waiting += 1
 	var tiles := HBoxContainer.new()
 	tiles.add_theme_constant_override("separation", 12)
-	tiles.add_child(_tile(tr("overview.records"), "%d / %d" % [found.size(), total], INK))
+	tiles.add_child(_tile(tr("overview.records"), str(found.size()), INK))
 	tiles.add_child(_tile(tr("overview.unread"), str(f.unread.size()), RED if f.unread.size() > 0 else INK_SOFT))
 	tiles.add_child(_tile(tr("overview.samples"), str(waiting), RED if waiting > 0 else INK_SOFT))
 	_right.add_child(tiles)
@@ -937,6 +1102,7 @@ func _where(e: Dictionary) -> String:
 	return Brief.Terms.room(f.c,e.room)
 
 func _field_hint(stage: int) -> String:
+	if _is_field_case(): return f.hint(stage)
 	f.hints_used += 1
 	var guidance := _next_lead()
 	if not f.has("ohledani"):
@@ -1012,6 +1178,29 @@ func _search_box() -> void:
 		row.add_child(clear)
 	_left.add_child(row)
 
+func _cite_sources(key:String, ids:Array, attach:bool) -> void:
+	if not f.result.is_empty():return
+	# Keep individual membership so undoing a pair keeps the previously cited half.
+	var changes:={}
+	for id:String in ids:
+		if f.has(id) and (id in f.cited_for(key))!=attach:
+			changes[id]=not attach
+			f.cite(key,id,attach)
+	if changes.is_empty():return
+	_undo_citation={"key":key, "sources":changes, "attached":attach}
+	edited.emit()
+	_redraw()
+
+func _undo_sources() -> void:
+	if _undo_citation.is_empty():return
+	var old:Dictionary=_undo_citation
+	_undo_citation={}
+	for id:String in old.sources:
+		if (id in f.cited_for(old.key))==old.attached:
+			f.cite(old.key,id,old.sources[id])
+	edited.emit()
+	_redraw()
+
 func _claim_picker(box:Control, ids:Array) -> void:
 	var row:=HFlowContainer.new()
 	row.add_theme_constant_override("h_separation",6)
@@ -1020,27 +1209,38 @@ func _claim_picker(box:Control, ids:Array) -> void:
 	for k:String in f.dims():
 		var all_in:=ids.all(func(id):return id in f.cited_for(k))
 		var b:=_ink_button(("✓  " if all_in else "+  ")+str(CLAIMS.get(k,k)),21)
+		b.autowrap_mode=TextServer.AUTOWRAP_OFF
 		b.tooltip_text=("Remove from " if all_in else "Attach to ")+str(CLAIMS.get(k,k))
-		b.pressed.connect(func():
-			for id:String in ids:f.cite(k,id,not all_in)
-			edited.emit()
-			_redraw())
+		b.pressed.connect(_cite_sources.bind(k,ids,not all_in))
 		row.add_child(b)
+	if not _undo_citation.is_empty() and ids.any(func(id):return _undo_citation.sources.has(id)):
+		var label:=str(CLAIMS.get(_undo_citation.key,_undo_citation.key))
+		var undo:=_ink_button(("Attached to " if _undo_citation.attached else "Removed from ")+label+"    /    Undo",20)
+		undo.pressed.connect(_undo_sources)
+		box.add_child(undo)
 
-func _read_actions(box:Control,id:String,paired:bool) -> void:
-	var row:=HFlowContainer.new()
+func _note_action(row:Control,id:String,back:bool) -> void:
+	var note := _ink_button("Edit note" if not str(f.notes.get(id,"")).is_empty() else "Add note",22)
+	note.pressed.connect(_notebook.open_for.bind(self,id,back))
+	row.add_child(note)
+
+
+func _read_actions(box:Control,id:String,paired:bool,row:=HFlowContainer.new()) -> void:
 	row.add_theme_constant_override("h_separation",8)
 	if paired:
 		var flip:=_ink_button("Show front" if _faces.get(id,false) else "Turn over",23)
+		flip.set_meta("flip_record",id)
 		flip.pressed.connect(func():
 			_faces[id]=not _faces.get(id,false)
 			if _faces[id]:_turned[id]=true
+			if id==_sel:_flip=_faces[id]
 			remember()
 			edited.emit()
 			_redraw())
 		row.add_child(flip)
 	for size_step in [-1,1]:
 		var zoom:=_ink_button("A−" if size_step<0 else "A+",23)
+		zoom.custom_minimum_size.x=65
 		zoom.disabled=(_reading_size<=24 if size_step<0 else _reading_size>=42)
 		zoom.pressed.connect(func():
 			_reading_size=clampi(_reading_size+size_step*4,24,42)
@@ -1048,9 +1248,19 @@ func _read_actions(box:Control,id:String,paired:bool) -> void:
 			_redraw())
 		row.add_child(zoom)
 	if paired:
-		var original:=_ink_button("Open original",22)
+		var original:=_ink_button("Open",22)
+		original.tooltip_text="Open original"
 		original.pressed.connect(_read_source.bind(id))
 		row.add_child(original)
+		_note_action(row,id,_faces.get(id,false))
+	var plain:=_ink_button("Original" if _transcript else "Transcript",21)
+	plain.pressed.connect(func():
+		_transcript=not _transcript
+		f.terminal_view.transcript=_transcript
+		edited.emit()
+		_redraw())
+	row.add_child(plain)
+	for action:Button in row.get_children(): action.autowrap_mode=TextServer.AUTOWRAP_OFF
 	box.add_child(row)
 
 func _compare_side(box:Control,id:String) -> void:
@@ -1063,13 +1273,14 @@ func _compare_side(box:Control,id:String) -> void:
 	_read_actions(box,id,true)
 	box.add_child(_sheet(str(entry.back if back else entry.front),back,_reading_size))
 	var memo:String=f.notes.get(id,"")
-	if not memo.is_empty():box.add_child(_hand(memo,24,INK_BLUE))
+	if not memo.is_empty():box.add_child(_hand("My hypothesis   /   "+memo,24,INK_BLUE))
 
 func _save_record_view() -> void:
 	_return_record={"from":_tab,"mode":mode,"record":_sel,"open":_opened,"flip":_flip,
 		"room":_filter,"category":_category,"state":_state,"query":_query,"grid":_escroll,
 		"left":_left.get_parent().scroll_vertical,"right":_right.get_parent().scroll_vertical,
-		"person":_back_person}
+		"person":_back_person,"viewing":_person,"report_step":_report_step,"report_question":_report_question,
+		"note":f.terminal_view.get("note_id",""),"book":_book_tab}
 
 func _go_back() -> void:
 	var old:=_return_record
@@ -1086,6 +1297,10 @@ func _go_back() -> void:
 	_query=old.query
 	_escroll=int(old.grid)
 	_back_person=old.person
+	_person=old.get("viewing",_person)
+	_book_tab=old.get("book",_book_tab)
+	_report_step=int(old.get("report_step",_report_step))
+	_report_question=old.get("report_question",_report_question)
 	_redraw()
 	_left.get_parent().set_deferred("scroll_vertical",int(old.left))
 	_right.get_parent().set_deferred("scroll_vertical",int(old.right))
@@ -1109,6 +1324,7 @@ func _read_source(id: String) -> void:
 	_flip=_faces.get(id,false)
 	_back_person=""
 	_redraw()
+	_restore_offset(Vector2i.ZERO)
 
 func _type_of(e: Dictionary) -> String:
 	if e.kind in ["sample","print"]: return "Samples"
@@ -1125,8 +1341,8 @@ func _evidence_state(e: Dictionary) -> String:
 	if f.unread.has(e.id): return "Unread"
 	if e.kind in ["sample","print"]:
 		if not (f.processed if f.is_new() else f.analysed).has(e.id): return "Needs lab"
-		if f.is_new() and not f.lab_results.any(func(r): return r.trace==e.id): return "Prepared"
-		if f.is_new() and _cards_left(e.id)>0:return "More cards"
+		if f.is_new() and f.comparison_rows(e.id,f.references(f.trace_kind(e.id))).is_empty(): return "Prepared"
+		if f.is_new() and _cards_left(e.id)>0:return "Partly compared"
 		return "Compared"
 	if e.get("trait","")!="": return "Compared" if f.recognised(e.id) else "Check trait"
 	return "Both sides" if _turned.has(e.id) else "Opened"
@@ -1159,7 +1375,7 @@ func _prepare_filters() -> void:
 
 func _set_filters(categories: Array,states: Array,rooms: Array) -> void:
 	_prepare_filters()
-	var style := [GameState.text_large,TranslationServer.get_locale()]
+	var style := [GameState.text_large,TranslationServer.get_locale(),_compact_view()]
 	var restyle := _filter_style!=style
 	if restyle:
 		_filter_style=style
@@ -1171,12 +1387,14 @@ func _set_filters(categories: Array,states: Array,rooms: Array) -> void:
 		if restyle:
 			pick.theme=theme if not GameState.text_large else _paper_theme()
 			pick.add_theme_font_size_override("font_size",_sz(18))
+			pick.clip_text=true
 		if _filter_choices.get(field,[])!=values:
 			pick.clear()
 			for s: String in values:
 				pick.add_item(s if not s.is_empty() else "All rooms")
 			_filter_choices[field]=values
 		pick.select(maxi(0,values.find(get(field))))
+		pick.tooltip_text=pick.text
 		i+=1
 	_left.move_child(_filter_bar,-1)
 	_filter_bar.show()
@@ -1193,7 +1411,7 @@ func _pending_checks(records: Array) -> Array:
 	var pending := []
 	for record: Dictionary in records:
 		if record.kind in ["sample","print"]:
-			if not f.processed.has(record.id) or not f.lab_results.any(func(result): return result.trace == record.id) or _cards_left(record.id)>0:
+			if not f.processed.has(record.id) or f.comparison_rows(record.id,f.references(f.trace_kind(record.id))).is_empty():
 				pending.append(record)
 		elif record.get("trait","") != "" and not f.recognised(record.id):
 			pending.push_front(record)
@@ -1201,7 +1419,22 @@ func _pending_checks(records: Array) -> Array:
 
 func _page_evidence(stagger := false) -> void:
 	var list: Array = f.display_evidence()
-	_left.add_child(_heading(tr("journal.tab.dukazy"), 52))
+	var title := HBoxContainer.new()
+	var name_label := _heading(tr("journal.tab.dukazy"), 44)
+	name_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	title.add_child(name_label)
+	var toggle := _ink_button("List" if _as_cards else "Cards",21)
+	toggle.autowrap_mode=TextServer.AUTOWRAP_OFF
+	toggle.size_flags_horizontal=Control.SIZE_SHRINK_END
+	toggle.pressed.connect(func():
+		_as_cards = not _as_cards
+		_escroll=0
+		f.terminal_view.cards=_as_cards
+		edited.emit()
+		_redraw())
+	title.add_child(toggle)
+	_left.add_child(title)
+	if not list.is_empty() and Career.owns_extra(_career,"tabs"): _index_tabs(title)
 	if f.field_photos.size():
 		var album:=_ink_button("Field photographs  (%d)"%f.field_photos.size(),18)
 		album.pressed.connect(_photo_sheet.bind(f.field_photos.size()-1))
@@ -1212,11 +1445,24 @@ func _page_evidence(stagger := false) -> void:
 		return
 	if f.is_v3():
 		var pending := _pending_checks(list)
-		if not pending.is_empty():
+		var assignment:String=f.field_pending() if _is_field_case() else ""
+		if not assignment.is_empty() and f.has(assignment):
+			var record:Dictionary=f.display_ev(assignment)
+			var next_side:=_ink_button("Read both sides   /   "+str(record.title),21)
+			next_side.pressed.connect(_open_check.bind(record))
+			_left.add_child(next_side)
+		elif not pending.is_empty():
 			var next: Dictionary = pending[0]
 			var check_link := _ink_button("Next check  (%d)   ·   %s" % [pending.size(), String(next.title).left(44)], 19)
 			check_link.pressed.connect(_open_check.bind(next))
 			_left.add_child(check_link)
+		else:
+			for trace: Dictionary in list:
+				if trace.kind not in ["sample","print"] or _cards_left(trace.id) <= 0: continue
+				var optional := _ink_button("Optional   /   Compare more cards",20)
+				optional.pressed.connect(_open_check.bind(trace))
+				_left.add_child(optional)
+				break
 	var rooms := [""]
 	var categories := ["All types"]
 	var states := ["All states","Cited"]
@@ -1247,15 +1493,17 @@ func _page_evidence(stagger := false) -> void:
 		_left.add_child(reset)
 		return
 	var grid := GridContainer.new()
-	grid.columns = 3
+	grid.columns = 2 if _as_cards else 1
+	grid.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	if _sel != "" and not f.has(_sel):
 		_sel = ""
 	for e: Dictionary in list:
-		grid.add_child(_evidence_card(e))
+		grid.add_child(_evidence_card(e) if _as_cards else _record_row(e))
 	var gsc := ScrollContainer.new()
-	gsc.custom_minimum_size = Vector2(0, 600)
+	gsc.follow_focus=true
+	gsc.custom_minimum_size = Vector2(0, 500)
 	gsc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	gsc.add_child(grid)
 	_left.add_child(gsc)
@@ -1317,11 +1565,11 @@ func _page_evidence(stagger := false) -> void:
 		f.terminal_view.claim_for="" if f.terminal_view.get("claim_for","")==e.id else e.id
 		_redraw())
 	bar.add_child(cite)
-	var timeline := _ink_button("Note on Timeline",17)
+	var timeline := _ink_button("Timeline",17)
 	timeline.pressed.connect(func(): _timeline_source=e.id; _tab="osa"; _redraw())
 	bar.add_child(timeline)
 	if f.display_evidence().size() > 1:
-		var connect_record := _ink_button(tr("Compare records"), 17)
+		var connect_record := _ink_button("Compare", 17)
 		connect_record.pressed.connect(func():
 			_save_record_view()
 			_link_a = e.id
@@ -1331,28 +1579,10 @@ func _page_evidence(stagger := false) -> void:
 		bar.add_child(connect_record)
 	_right.add_child(bar)
 	if f.terminal_view.get("claim_for","")==e.id:_claim_picker(_right,[e.id])
-	_read_actions(_right,e.id,false)
-	_right.add_child(_sheet(e["back"] if _flip else e["front"], _flip,_reading_size))
-	if e.get("source_edition",0)==2 and e.kind in ["print","sample"]:
-		var needed: String=e.facts[0].ref
-		var prompt: String="Find "+("the attendance list" if needed=="soupis" else "the examiner’s report")+" to unlock reference cards."
-		if f.has(needed):prompt="Sample collected   ·   Laboratory comparison available"
-		for comparison in f.lab_results:
-			if comparison.trace==e.id and comparison.result=="shoda":
-				prompt=f.display_comparison(comparison)+" Compare the time against an independent record."
-				break
-		_right.add_child(_para(prompt,18,INK_BLUE))
-	if f.is_new():
-		_evidence_new_extra(e)
-	if e["kind"] == "sample" and not f.is_new():
-		var res := "Vzorek zatím nebyl porovnán. Odnes ho k laboratornímu terminálu."
-		if f.analysed.has(_sel):
-			var who: String = f.analysed[_sel]
-			res = tr("s.ui.sample_owner") % (f.c["victim"]["name"] if who == "victim" else f.person(who)["name"])
-		_right.add_child(_hand(res, 24, RED))
-	var hb := HBoxContainer.new()
+	var hb := HFlowContainer.new()
 	hb.add_theme_constant_override("separation", 12)
 	var flip := _ink_button(tr("journal.hand") if not _flip else tr("journal.front"), 22)
+	flip.set_meta("flip_record",e.id)
 	flip.pressed.connect(func() -> void:
 		_flip = not _flip
 		if _flip: _turned[_sel] = true
@@ -1370,22 +1600,134 @@ func _page_evidence(stagger := false) -> void:
 		var play := _ink_button(tr("journal.play_excerpt"), 22)
 		play.pressed.connect(func() -> void: GameState.play_2d("tape_start", -8.0))
 		hb.add_child(play)
-	_right.add_child(hb)
-	_right.add_child(_lbl(tr("journal.note"), 20, INK_SOFT, _f_italic))
-	var note := LineEdit.new()
-	note.text = f.notes.get(_sel, "")
-	note.placeholder_text = tr("journal.note_hint")
-	note.add_theme_font_override("font", _f_italic)
-	note.add_theme_font_size_override("font_size", _sz(24))
-	var note_id:=_sel
-	note.text_changed.connect(func(t: String) -> void:
-		f.notes[note_id] = t
-		edited.emit())
-	_right.add_child(note)
+	_read_actions(_right,e.id,false,hb)
+	_right.add_child(_sheet(e["back"] if _flip else e["front"], _flip,_reading_size))
+	var memo := str(f.notes.get(e.id,""))
+	if not memo.is_empty():_right.add_child(_hand("My hypothesis   /   "+memo,24,INK_BLUE))
+	if e.get("source_edition",0)==2 and e.kind in ["print","sample"]:
+		var needed: String=e.facts[0].ref
+		var prompt: String="Find "+("the attendance list" if needed=="soupis" else "the examiner’s report")+" to unlock reference cards."
+		if f.has(needed):prompt="Sample collected   ·   Laboratory comparison available"
+		for comparison in f.lab_results:
+			if comparison.trace==e.id and comparison.result=="shoda":
+				prompt=f.display_comparison(comparison)+" Compare the time against an independent record."
+				break
+		_right.add_child(_para(prompt,18,INK_BLUE))
+	if f.is_new():
+		_evidence_new_extra(e)
+	if e["kind"] == "sample" and not f.is_new():
+		var res := "Vzorek zatím nebyl porovnán. Odnes ho k laboratornímu terminálu."
+		if f.analysed.has(_sel):
+			var who: String = f.analysed[_sel]
+			res = tr("s.ui.sample_owner") % (f.c["victim"]["name"] if who == "victim" else f.person(who)["name"])
+		_right.add_child(_hand(res, 24, RED))
 
 
 func _icon_kind(k: String) -> String:
 	return {"doc": "doc", "photo": "photo", "tape": "tape", "sample": "sample", "seat": "seat", "overlay": "overlay", "print": "sample"}.get(k, "doc")
+
+
+func _index_tabs(title:Control) -> void:
+	var tabs: Array = f.inquiry.get_or_add("journal_tabs",[])
+	var launcher:=_ink_button("Index",21)
+	launcher.autowrap_mode=TextServer.AUTOWRAP_OFF
+	launcher.size_flags_horizontal=Control.SIZE_SHRINK_END
+	launcher.pressed.connect(func():
+		_tabs_open=not _tabs_open
+		_redraw())
+	title.add_child(launcher)
+	if not _tabs_open: return
+	var create:=HBoxContainer.new()
+	var label:=LineEdit.new()
+	label.placeholder_text="Name this view"
+	label.max_length=28
+	label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	create.add_child(label)
+	var add:=_ink_button("Save index tab",21)
+	add.size_flags_horizontal=Control.SIZE_SHRINK_END
+	add.autowrap_mode=TextServer.AUTOWRAP_OFF
+	add.pressed.connect(func():
+		var tab_name:=label.text.strip_edges()
+		if tab_name.is_empty():
+			label.grab_focus()
+			return
+		tabs.append({"name":tab_name,"filter":_filter,"category":_category,"state":_state,"query":_query,
+			"id":_sel if _opened else "","reverse":_flip,"cards":_as_cards})
+		edited.emit()
+		_redraw())
+	create.add_child(add)
+	_left.add_child(create)
+	for i in tabs.size():
+		var slot:Dictionary=tabs[i]
+		var row:=HBoxContainer.new()
+		var apply:=_ink_button(slot.name,21)
+		apply.pressed.connect(func():
+			_filter=slot.filter
+			_category=slot.category
+			_state=slot.state
+			_query=slot.query
+			_sel=slot.id if f.has(slot.id) else ""
+			_opened=not _sel.is_empty()
+			_flip=slot.reverse
+			_as_cards=slot.cards
+			_tabs_open=false
+			_escroll=0
+			_redraw()
+			remember())
+		row.add_child(apply)
+		var erase:=_ink_button("Remove",21)
+		erase.size_flags_horizontal=Control.SIZE_SHRINK_END
+		erase.pressed.connect(func():
+			tabs.remove_at(i)
+			edited.emit()
+			_redraw())
+		row.add_child(erase)
+		_left.add_child(row)
+
+
+func _select_record(id:String) -> void:
+	_sel = id
+	_opened = true
+	_flip = _faces.get(id,false)
+	GameState.play_2d("paper", -14)
+	_redraw()
+	_right.get_parent().set_deferred("scroll_vertical",0)
+	remember()
+
+
+func _record_row(e:Dictionary) -> Button:
+	var active:bool=_opened and _sel==e.id
+	var button:=_ink_button("",22)
+	button.set_meta("record_id",e.id)
+	var body:=VBoxContainer.new()
+	body.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	button.add_child(body)
+	body.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	body.offset_left=17
+	body.offset_right=-12
+	body.offset_top=10
+	body.offset_bottom=-10
+	var heading:=_para(str(e.title),25,INK)
+	heading.add_theme_font_override("font",Glass.BOLD)
+	heading.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	body.add_child(heading)
+	var details:=PackedStringArray([_where(e),_evidence_state(e)])
+	var number:=str(e.get("code",""))
+	if not number.is_empty() and not str(e.title).contains(number):details.insert(0,number)
+	if e.id in f.draft.support:details.append("Cited")
+	if not str(f.notes.get(e.id,"")).is_empty():details.append("My note")
+	var meta:=_para("   ·   ".join(details),20,INK_BLUE)
+	meta.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	body.add_child(meta)
+	button.custom_minimum_size.y=95
+	body.minimum_size_changed.connect(func():
+		button.custom_minimum_size.y=maxf(95,body.get_combined_minimum_size().y+20))
+	var style:=button.get_theme_stylebox("normal") as StyleBoxFlat
+	style.border_width_left=7
+	style.border_color=RED if active else (INK_BLUE if f.unread.has(e.id) else Color("#897d63"))
+	if active:style.bg_color=Color("#ffe5a7")
+	button.pressed.connect(_select_record.bind(e.id))
+	return button
 
 
 func _evidence_card(e: Dictionary) -> Control:
@@ -1398,6 +1740,7 @@ func _evidence_card(e: Dictionary) -> Control:
 	sb.content_margin_bottom = 8
 	card.add_theme_stylebox_override("panel", sb)
 	card.custom_minimum_size = Vector2(196, 150)
+	card.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	if e["id"] == _sel:
 		card.modulate = Color(1.08, 1.04, 0.92)
 		card.add_theme_stylebox_override("panel", _outline_box(sb, RED))
@@ -1415,9 +1758,11 @@ func _evidence_card(e: Dictionary) -> Control:
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.custom_minimum_size.x = 170
 	v.add_child(t)
-	var r := _lbl(_where(e), 15, INK_SOFT, _f_italic)
+	var r := _para(_where(e), 15, INK_SOFT)
+	r.custom_minimum_size.x=125
 	var state := _lbl(_evidence_state(e) + ("  ·  Cited" if e.id in f.draft.support else ""),15,RED,_f_semi)
 	state.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	state.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(state)
 	r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(r)
@@ -1433,11 +1778,7 @@ func _evidence_card(e: Dictionary) -> Control:
 	card.gui_input.connect(func(ev: InputEvent) -> void:
 		if (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) or ev.is_action_pressed("ui_accept"):
 			card.accept_event()
-			_sel = e["id"]
-			_opened = true
-			_flip = false
-			GameState.play_2d("paper", -14.0)
-			_redraw())
+			_select_record(e.id))
 	return card
 
 
@@ -1496,6 +1837,14 @@ func _page_timeline() -> void:
 
 
 # ------------------------------------------------------------ SOUVISLOSTI
+func open_record_pair(a:String,b:String) -> void:
+	if a==b or not f.has(a) or not f.has(b): return
+	_save_record_view()
+	_link_a=a
+	_link_b=b
+	_navigate("souvislosti")
+
+
 func _page_links() -> void:
 	var list: Array = f.display_evidence()
 	_left.add_child(_heading(tr("s.ui.connections"), 52))
@@ -1516,7 +1865,7 @@ func _page_links() -> void:
 	_left.add_child(_picker(list, _link_a, func(id: String) -> void: _link_a = id))
 	if _link_a != "":
 		_compare_side(_left,_link_a)
-	_right.add_child(_heading(" ", 52))
+	_right.add_child(_heading("Compare with", 42))
 	_right.add_child(_picker(list, _link_b, func(id: String) -> void: _link_b = id))
 	if _link_b != "":
 		_compare_side(_right,_link_b)
@@ -1524,22 +1873,44 @@ func _page_links() -> void:
 		_claim_picker(_right,[_link_a,_link_b])
 		var vb := HBoxContainer.new()
 		vb.add_theme_constant_override("separation", 10)
+		var relation:=""
+		for pair:Dictionary in f.links:
+			if pair.a in [_link_a,_link_b] and pair.b in [_link_a,_link_b]:relation=pair.verdict
+		_right.add_child(_hand("My reading of these records",24,INK_BLUE))
 		for v: String in ["podporuje", "odporuje", "zatím nejasné"]:
-			var b := _ink_button(Brief.Terms.Legacy.text(v).capitalize(), 22)
+			var b := _ink_button({"podporuje":"Supports","odporuje":"Contradicts","zatím nejasné":"Uncertain"}[v], 22)
+			if relation==v: Glass.key(b,true,true)
 			b.pressed.connect(func() -> void:
 				f.link(_link_a, _link_b, v)
+				_redraw()
 				GameState.play_2d("paper", -12.0))
 			vb.add_child(b)
 		_right.add_child(vb)
+		_notebook.edit_reason(self,_right,_link_a,_link_b)
+	elif _link_a!="" and _link_a==_link_b:
+		_right.add_child(_para("Choose a different second record.",24,RED))
+	if not f.links.is_empty():_left.add_child(_heading("My links",34))
 	for i in f.links.size():
 		var l: Dictionary = f.links[i]
 		var row := HBoxContainer.new()
 		var col := INK_BLUE if l["verdict"] == "podporuje" else (RED if l["verdict"] == "odporuje" else INK_SOFT)
-		row.add_child(_para("„%s“  —  %s  —  „%s“" % [f.display_ev(l["a"])["title"], Brief.Terms.Legacy.text(l["verdict"]), f.display_ev(l["b"])["title"]], 20, col))
-		var x := _ink_button("✕", 20)
-		x.pressed.connect(func() -> void: f.unlink(i))
+		if not f.has(l.a) or not f.has(l.b):continue
+		var text:="%s   /   %s   /   %s" % [f.display_ev(l.a).title,Brief.Terms.Legacy.text(l.verdict),f.display_ev(l.b).title]
+		var open:=_ink_button(text,22)
+		open.add_theme_color_override("font_color",col)
+		open.pressed.connect(open_record_pair.bind(l.a,l.b))
+		row.add_child(open)
+		var key:=JSON.stringify([l.a,l.b] if l.a<l.b else [l.b,l.a])
+		var reason:String=f.inquiry.get("journal_reasons",{}).get(key,"")
+		var x := _ink_button("Unlink", 20)
+		x.size_flags_horizontal=Control.SIZE_SHRINK_END
+		x.pressed.connect(func():
+			if f.inquiry.has("journal_reasons"):f.inquiry.journal_reasons.erase(key)
+			f.unlink(i)
+			_redraw())
 		row.add_child(x)
 		_left.add_child(row)
+		if not reason.is_empty():_left.add_child(_hand(reason,24,INK_BLUE))
 
 
 func _picker(list: Array, current: String, on_pick: Callable) -> OptionButton:
@@ -1639,7 +2010,7 @@ func _draw_crt() -> void:
 			GameState.play_2d("keypad_beep", -18.0)
 			_redraw())
 		_crt_tabs.add_child(b)
-	var device:=Glass.label("LS-3" if GameState.text_large else "LS-3    /    FIELD UNIT",20,Glass.SOFT)
+	var device:=Glass.label("LS-3" if GameState.text_large or _compact_view() else "LS-3    /    FIELD UNIT",20,Glass.SOFT)
 	device.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	device.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	_crt_tabs.add_child(device)
@@ -1739,6 +2110,7 @@ func _crt_verdict() -> void:
 		_report_offsets=Vector2i(report.scrolls[0].scroll_vertical,report.scrolls[1].scroll_vertical)
 		_report_focus="read/"+id if _report_step==1 else ""
 		_read_source(id))
+	report.annotated.connect(func(): _notebook.queue_change(); edited.emit())
 	report.navigate.connect(_report_navigate.bind(report))
 
 func _report_navigate(step: int, question: String, target: String, report: Control) -> void:
@@ -1967,6 +2339,8 @@ func _person_page(pid: String) -> void:
 	var found: Array = f.display_evidence()
 	if not found.is_empty():
 		var pick := OptionButton.new()
+		pick.fit_to_longest_item=false
+		pick.clip_text=true
 		for e: Dictionary in found:
 			pick.add_item(String(e["title"]))
 			pick.set_item_metadata(pick.item_count - 1, e["id"])
@@ -1986,6 +2360,8 @@ func _person_page(pid: String) -> void:
 			_redraw())
 		_right.add_child(pb)
 	var cmp := OptionButton.new()
+	cmp.fit_to_longest_item=false
+	cmp.clip_text=true
 	cmp.add_item(tr("journal.compare_people"))
 	cmp.set_item_metadata(0, "")
 	for q: Dictionary in f.c["persons"]:
@@ -2030,7 +2406,7 @@ func _compare_page(a: String, b: String) -> void:
 ## identifying mark, the suspect, or a point on the map.
 func _location_slip(source: Dictionary) -> PackedStringArray:
 	var rooms := PackedStringArray()
-	if not GameState.field_hints or not f.is_v3() or int(f.c.get("diff", -1)) != 0:
+	if _is_field_case() or not GameState.field_hints or not f.is_v3() or int(f.c.get("diff", -1)) != 0:
 		return rooms
 	if not f.has(source.id) or source.id in f.unread:
 		return rooms
@@ -2068,7 +2444,7 @@ func _evidence_new_extra(e: Dictionary) -> void:
 		var st := tr("journal.raw_trace")
 		if f.processed.has(e["id"]):
 			st = tr("journal.processed_trace") % " · ".join(f.EvidenceText.marks_text(e.get("marks", [])))
-		var res: Array = f.lab_results.filter(func(r: Dictionary) -> bool: return r["trace"] == e["id"])
+		var res: Array = f.comparison_rows(e.id,f.references(f.trace_kind(e.id))).values()
 		if not res.is_empty():
 			st += tr("journal.compared_trace") % res.size()
 		if e.id in f.draft.support: st += " · Cited in report"
@@ -2084,7 +2460,7 @@ func _evidence_new_extra(e: Dictionary) -> void:
 				var who: String = f.c["victim"]["name"] + tr("journal.victim_suffix") if r["pid"] == "victim" else String(f.person(r["pid"]).get("name", r["pid"]))
 				var row := HBoxContainer.new()
 				row.add_theme_constant_override("separation", 8)
-				var lab := _para("%s  %s" % [{"shoda": tr("lab.match"), "rozpor": tr("lab.no_match"), "nedostatek": tr("lab.inconclusive")}.get(r["result"], r["result"]), who], 16, RED if r["result"] == "shoda" else INK)
+				var lab := _para("%s  %s" % [{"shoda": tr("lab.match"), "rozpor": tr("lab.no_match"), "nedostatek": tr("lab.inconclusive")}.get(r["result"], r["result"]), who], 16, INK_BLUE if r["result"] == "shoda" else INK)
 				lab.custom_minimum_size.x = 260
 				row.add_child(lab)
 				var ref_doc := _ref_doc(r["pid"],f.trace_kind(e.id))
@@ -2105,7 +2481,7 @@ func _evidence_new_extra(e: Dictionary) -> void:
 				row.add_child(note)
 				rows.add_child(row)
 			var rsc := ScrollContainer.new()
-			rsc.custom_minimum_size = Vector2(0, mini(220, 34 * res.size() + 4))
+			rsc.custom_minimum_size = Vector2(0, mini(325, 128 * res.size() + 4))
 			rsc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 			rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			rsc.add_child(rows)
@@ -2168,6 +2544,9 @@ func _crt_lab_new() -> void:
 			_lab_scroll=0
 			_redraw())
 		tabs.add_child(b)
+	var make_note:=_crt_button("Edit note" if not str(f.notes.get(_trace,"")).is_empty() else "Add note")
+	make_note.pressed.connect(_notebook.open_for.bind(self,_trace,false))
+	tabs.add_child(make_note)
 	var e:Dictionary=f.display_ev(_trace)
 	var kind:String=f.trace_kind(_trace)
 	var is_print:=kind=="otisk"
@@ -2236,14 +2615,15 @@ func _crt_lab_new() -> void:
 			for pid:String in done:
 				if done[pid].result=="shoda":
 					compatible.append(f.c.victim.name if pid=="victim" else str(f.person(pid).get("name",pid)))
-			var caution:="One difference excludes this card as the source, not the person from the case."
+			var caution:="One difference rules out this card as the source. It cannot close the case."
+			if latest.result=="nedostatek":caution="Too few readable features. This card remains possible."
 			if same:
 				caution="This print shows contact. It cannot date it." if is_print else "A compatible blood profile alone cannot identify the offender."
 				if selected=="victim":caution="The victim’s profile fits. This alone cannot identify the offender."
 			Glass.note(side,caution,23,Glass.WHITE,Glass.BOLD)
 			if not compatible.is_empty():
 				var heading:="Compatible so far"
-				if refs.size()==done.size():heading="Only compatible card on file" if compatible.size()==1 else "Compatible cards on file"
+				if refs.size()==done.size() and not done.values().any(func(row):return row.result=="nedostatek"):heading="Only compatible card on file" if compatible.size()==1 else "Compatible cards on file"
 				Glass.note(side,heading+"  ·  "+", ".join(compatible),22,Glass.SEA)
 			var actions:=Glass.line(side,6)
 			var ob:=_crt_button(tr("journal.both"))
@@ -2318,6 +2698,7 @@ func _crt_lab_new() -> void:
 		var examined:=not record.is_empty()
 		var current:=who==selected
 		var tone:=Glass.SEA if record.get("result","")=="shoda" else Glass.CORAL
+		if record.get("result","")=="nedostatek":tone=Glass.GOLD
 		var st:=Glass.panel(Color("#193b3c") if current else Glass.DECK,tone if current else Color("#30494c"),16,9)
 		st.border_width_left=5
 		if not current:st.border_color=Color("#354d50")
@@ -2372,6 +2753,7 @@ func _page_timeline_new() -> void:
 	rx.compile("\\b([01]?[0-9]|2[0-3])[:.]([0-5][0-9])(?:[:.]([0-5][0-9]))?\\b")
 	for e: Dictionary in f.found_evidence():
 		var found_t := float(f.found_info.get(e["id"], {}).get("t", -1.0))
+		if f.unread.has(e.id): continue
 		var shown: Dictionary = f.display_ev(e.id)
 		if e.has("recording"):
 			# události ze záznamu: čas podle hodin zařízení, ne čas nemocnice
@@ -2383,7 +2765,6 @@ func _page_timeline_new() -> void:
 			continue
 		if e["kind"] in ["sample", "print"]:
 			continue
-		if f.unread.has(e.id): continue
 		for face: String in ["front","back"]:
 			if face=="back" and not _turned.has(e.id): continue
 			var txt := String(shown.get(face,""))
@@ -2396,7 +2777,7 @@ func _page_timeline_new() -> void:
 		rows.append([NOTIME, tr("timeline.says").format({"person": p.name, "statement": f.EvidenceText.statement(f.c, p, p.statement[0])}), tr("timeline.testimony"), tr("timeline.allegation"), -1.0, "", -1])
 	for i in f.timeline_notes.size():
 		var n: Dictionary = f.timeline_notes[i]
-		rows.append([int(n.get("t", NOTIME)), tr("timeline.read_time").format({"record": f.display_ev(n.recording_id).title, "time": NG.tstr(n.t, true).replace(".", ":")}) if n.has("recording_id") else String(n.text), tr("timeline.observation" if n.get("source", "") == "pozorování" else "timeline.hypothesis"), tr("timeline.clock_note" if n.get("source", "") == "pozorování" else "timeline.personal"), -1.0, n.get("source_id",n.get("recording_id","")), i])
+		rows.append([int(n.get("t", NOTIME)), tr("timeline.read_time").format({"record": f.display_ev(n.recording_id).title, "time": NG.tstr(n.t, true).replace(".", ":")}) if n.has("recording_id") else String(n.text), tr("timeline.observation" if n.get("source", "") == "pozorování" else "timeline.hypothesis"), tr("timeline.clock_note" if n.get("source", "") == "pozorování" else "timeline.personal"), -1.0, n.get("source_id",n.get("recording_id","")), i, "back" if n.get("reverse",false) else "front"])
 	rows.sort_custom(func(a2: Array, b2: Array) -> bool: return int(a2[0]) < int(b2[0]))
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(0, 600)
@@ -2418,6 +2799,10 @@ func _page_timeline_new() -> void:
 					_flip=true
 					_redraw())
 			head.add_child(origin)
+			if not str(f.notes.get(r[5],"")).is_empty():
+				var memo:=_ink_button("My note",16)
+				memo.pressed.connect(_notebook.open_for.bind(self,r[5],r.size()>7 and r[7]=="back"))
+				head.add_child(memo)
 		if int(r[6]) >= 0:
 			var idx: int = r[6]
 			var del := _ink_button(tr("timeline.remove"), 14)
@@ -2473,7 +2858,7 @@ func _page_timeline_new() -> void:
 				tt = (int(parts[0]) - 21) * 3600 + int(parts[1]) * 60 + (int(parts[2]) if parts.size() > 2 else 0)
 		f.terminal_view.erase("time_draft")
 		f.terminal_view.erase("hypothesis_draft")
-		f.timeline_notes.append({"t": tt, "text": hin.text.strip_edges(), "source_id":_timeline_source, "source": "hypotéza", "precision": "vlastní hypotéza"})
+		f.timeline_notes.append({"t": tt, "text": hin.text.strip_edges(), "source_id":_timeline_source, "reverse":_faces.get(_timeline_source,false), "source": "hypotéza", "precision": "vlastní hypotéza"})
 		f.changed.emit()
 		_redraw())
 	_right.add_child(add)
@@ -2504,7 +2889,7 @@ func _lbl(t: String, size: int, col: Color, font: Font = null) -> Label:
 
 
 func _para(t: String, size: int, col: Color) -> Label:
-	var l := _lbl(t, maxi(22,size), col, Glass.TEXT if size < 24 else _f_body)
+	var l := _lbl(t, maxi(26 if _compact_view() else 24,size), col, Glass.TEXT if size < 24 else _f_body)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.custom_minimum_size.x = 300
@@ -2547,6 +2932,12 @@ func _typed(t: String, size: int) -> Label:
 
 func _sheet(text: String, back: bool, size := 22) -> Control:
 	var pc := PanelContainer.new()
+	if _transcript:
+		pc.add_theme_stylebox_override("panel",Glass.panel(Color("#fffdf4"),INK_SOFT,18,18))
+		var content:=_typed(("REVERSE" if back else "FRONT")+"    /    TRANSCRIPT\n\n"+text,maxi(30,size))
+		content.add_theme_constant_override("line_spacing",5)
+		pc.add_child(content)
+		return pc
 	var sb := StyleBoxTexture.new()
 	sb.texture = _t("sheet_back.png" if back else "sheet_typed.png")
 	sb.content_margin_left = 28
@@ -2597,6 +2988,7 @@ func _ink_button(t: String, size: int) -> Button:
 	b.add_theme_font_override("font", Glass.BOLD)
 	b.add_theme_font_size_override("font_size", _sz(size))
 	b.add_theme_color_override("font_color", INK)
+	b.add_theme_color_override("font_focus_color", INK_BLUE)
 	b.add_theme_color_override("font_hover_color", RED)
 	b.add_theme_color_override("font_pressed_color", RED)
 	b.add_theme_color_override("font_disabled_color", Color("#675d4e"))
@@ -2654,7 +3046,7 @@ func _portrait_for(name: String, gender: String) -> Texture2D:
 ## Polaroid s fotkou, popiskem psaným rukou, páskou a případným razítkem.
 func _polaroid(img: Texture2D, caption: String, w: float, tilt: float, clickable: bool, mark := "", selected := false) -> Control:
 	var holder := Control.new()
-	var h := w * 1.18 + (46.0 if caption != "" else 10.0)
+	var h := w * 1.18 + ((132.0 if caption.contains("\n") else 82.0) if caption != "" else 10.0)
 	holder.custom_minimum_size = Vector2(w + 16, h + 12)
 	var card := PanelContainer.new()
 	var sb := StyleBoxTexture.new()
@@ -2690,7 +3082,7 @@ func _polaroid(img: Texture2D, caption: String, w: float, tilt: float, clickable
 		var parts := caption.split("\n")
 		var l := _lbl(parts[0], 20 if w > 150 else 17, INK, _f_semi)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.clip_text = true
+		l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size.x = w - 18
 		v.add_child(l)
 		if parts.size() > 1:
@@ -3111,6 +3503,8 @@ func _person_page_v3(pid: String) -> void:
 	var found: Array = f.display_evidence()
 	if not found.is_empty():
 		var pick := OptionButton.new()
+		pick.fit_to_longest_item=false
+		pick.clip_text=true
 		for e: Dictionary in found:
 			pick.add_item(String(e["title"]))
 			pick.set_item_metadata(pick.item_count - 1, e["id"])

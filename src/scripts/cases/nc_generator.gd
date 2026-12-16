@@ -78,7 +78,7 @@ static func decode_code(code: String) -> Dictionary:
 ## Pravidla, podle kterých spis vznikl (řešič, kontrola a texty hodnocení se řídí jimi).
 static func rules_for(c: Dictionary) -> Variant:
 	var v := int(c.get("gen_version", D.GEN_VERSION))
-	if v in [3,4,5]:
+	if v in [3,4,5,6]:
 		return load("res://scripts/cases/nc_gen_v3.gd")
 	return V1 if v == 1 else load("res://scripts/cases/nc_generator.gd")
 
@@ -93,6 +93,8 @@ static func from_code(code: String) -> Dictionary:
 		return {}
 	if int(d["version"]) == 1:
 		return V1.from_code(code)   # kód vydaný v 0.11: přesně tentýž případ podle původních pravidel
+	if int(d["version"]) == 6:
+		return load("res://scripts/cases/nc_gen_v6.gd").from_code(code)
 	if int(d["version"]) == 5:
 		return load("res://scripts/cases/nc_gen_v5.gd").from_code(code)
 	if int(d["version"]) == 4:
@@ -100,10 +102,10 @@ static func from_code(code: String) -> Dictionary:
 	if int(d["version"]) == 3:
 		return load("res://scripts/cases/nc_gen_v3.gd").from_code(code)   # 0.14: stálý registr osob
 	if int(d["version"]) != D.GEN_VERSION:
-		return {"error": "Kód patří verzi pravidel %d, kterou tato hra nezná." % int(d["version"])}
+		return {"error": "This version of the game cannot read cases from edition %d." % int(d["version"])}
 	var c := build_case(int(d["map"]), int(d["diff"]), int(d["seed"]), int(d["attempt"]))
 	if c.is_empty() or not validate(c).is_empty():
-		return {"error": "Kód neodpovídá platnému spisu."}
+		return {"error": "This code does not match a valid case."}
 	return c
 
 

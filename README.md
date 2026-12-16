@@ -1,5 +1,25 @@
 # Odložené spisy · Shelved Files
 
+**Zdroj hry 0.19-dev Field 04** · 16. 12. 2026 · Godot 4.7.2 · Windows x64
+
+[Stáhnout veřejný Windows ZIP · 0.18-dev Ledger 05](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) · [Galerie a video](docs/atlas-0.19/field04/README.md) · [Ověření a omezení](wiki/vyvoj/overeni-field04.md) · [Wiki](wiki/README.md) · [Manifest](CURRENT.json)
+
+Veřejný ZIP rozbal celý a ve složce sestavení spusť `Odlozene-spisy.exe`. Pro vývoj importuj [src/project.godot](src/project.godot) a spusť hlavní scénu. Soukromý export **04c** obsahuje zkušební anglické hlasy. Veřejný zdroj má přepis a časovou osu. Zkušební hlasové soubory se samostatně neposkytují.
+
+![Služebna s průkazem](docs/atlas-0.19/field04/desk.jpg)
+
+Ve služebně zvol přes Esc **Service record**. V terénu otoč služební obálku, najdi originál a v AP-2 vyber část záznamu. K citaci přidej vlastní poznámku. Z deníku se k ní vrátíš ve stejném čase. V protokolu ji porovnej s dalšími doklady a výsledek odevzdej u východu.
+
+[Co se změnilo](wiki/vyvoj/stav-0-19.md) · [Naměřené výsledky](docs/atlas-0.19/field04/checks.json) · [Příprava Steamu](STEAM_READINESS.md) · [Vývojový deník](wiki/vyvoj/denik-vyvoje.md)
+
+Starší návody níže platí pro uvedené revize. Vydání na Steamu je pozastavené.
+
+<!-- history -->
+
+## Historie · před Field 04
+
+### Odložené spisy · Shelved Files
+
 **Zdroj hry 0.19-dev Field 03** · [Godot 4.7.2](src/project.godot) · [Návod](wiki/hra/navod-pro-hrace.md) · [Galerie a případy](docs/atlas-0.19/field03/README.md) · [Změny a omezení](wiki/vyvoj/overeni-field03.md) · [Steam](STEAM_READINESS.md)
 
 **[Stáhnout veřejnou verzi pro Windows x64 · 0.18-dev Ledger 05](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31)**. Rozbal celý archiv a spusť `Odlozene-spisy.exe` vedle PCK. Novější Windows Field 03 je soukromé zkušební sestavení. Jeho [manifest](CURRENT.json) uvádí zdroj a otisky. Pro spuštění aktuálních zdrojů importuj `src/project.godot` a stiskni F5.

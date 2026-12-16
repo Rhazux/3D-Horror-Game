@@ -1,5 +1,15 @@
 # Původ souborů a pracovní Content Survey
 
+## 0.19-dev Field 04 · 16. 12. 2026
+
+**Zkušební syntetická angličtina je soukromá.** Použité modelové podklady jsou [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) a [soubory ONNX v1.0](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0). Jedenáct hlasových voleb, 66 replik, 12 scén a dovětek. Pro distribuci doložit oprávnění k modelu, hlasovým datům, výstupům i jednotlivým portrétům. Zahrnout předem generovaný obsah do interního přehledu pro Content Survey. Hra nepoužívá síťové generování hlasů.
+
+[Souhrn registru](inventory.json) uvádí 597 zdrojů, 581 přiřazení a 16 položek bez přímého spojení. Zkontrolovat zvlášť `unit16/directory.png`, odvozeniny, zvuky, písma a vlastní šablonu. Všechny položky ve vlastním neveřejném registru mají sloužit ke kontrole původu, pouhá technická shoda neuděluje oprávnění.
+
+<!-- history -->
+
+## Historie · před Field 04
+
 Kontrola zdrojů a distribučních dat 16. 12. 2026. **Komerční přejímka je otevřená.** Tento protokol navazuje na [evidenci 0.18](../atlas-0.18/puvod.md) a [doklady o vytvoření nového korku a náhledů](../atlas-0.19/origin.md). Potvrzuje obsah kontejneru podle dat. K oprávnění vydat podklad vyžaduje samostatný doklad.
 
 ## Field 03 · 16. 12. 2026

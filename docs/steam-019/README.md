@@ -1,5 +1,13 @@
 # Shelved Files • příprava Steamworks
 
+## 0.19-dev Field 04 · 16. 12. 2026
+
+Windows x64 `019-F04c-20c64cd8-e93b301c` je interní export. Ověření spusť z kořene pomocí `python docs/steam-019/check.py <adresář-04c> --self-test --manifest <soukromá-cesta.json>`. Zkontroluj [registr](inventory.json) a [stav práv](rights.md). Preview je lokální, AppID a DepotID jsou zástupné. Nepoužívej SteamCMD ani zveřejnění. Před odesláním vyžádat rozhodnutí vlastníka, schválenou zvukovou sadu a novou kontrolu přesně toho obsahu, který má dostat hráč.
+
+<!-- history -->
+
+## Historie · před Field 04
+
 **Kontrola veřejné dokumentace 16. 12. 2026. Stav je místní vývojová zkouška.** Účet, partner, daňové údaje, skutečné AppID, DepotID, BuildID, cena, termín, stránka, nahrání i schválení zůstávají bez ověření. Ve Steamworks neproběhla žádná akce. K externím krokům je nutný samostatný souhlas vlastníka.
 
 [Obchod a poznámky pro kontrolu](store.md) · [Původ a Content Survey](rights.md) · [Test obnovy](../atlas-0.19/history-career.md) · [Staré spisy](../atlas-0.19/legacy.md) · [Šablona aplikace](app_build.vdf) · [Šablona depotu](depot_build.vdf) · [Seznam povolených cest](files.txt)

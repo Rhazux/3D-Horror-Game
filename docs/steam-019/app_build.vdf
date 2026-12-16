@@ -1,7 +1,7 @@
 "AppBuild"
 {
     "AppID" "OWNER_APP_ID"
-    "Desc" "Shelved Files | Field 03 | local mapping"
+    "Desc" "Shelved Files | Field 04 | local mapping"
     "Preview" "1"
     "ContentRoot" "..\content"
     "BuildOutput" "..\output"

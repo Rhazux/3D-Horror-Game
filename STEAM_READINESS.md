@@ -1,4 +1,25 @@
-# Shelved Files · Odložené spisy · 0.19-dev Field 03
+# Odložené spisy · 0.19-dev Field 04
+
+**16. 12. 2026 · Vydání pozastavené.** Interní export `019-F04c-20c64cd8-e93b301c` prošel lokální kontrolou Windows. [Výsledky a návrat k testu](wiki/vyvoj/overeni-field04.md) · [Podklady a mapování](docs/steam-019/README.md) · [Původ a oprávnění](docs/steam-019/rights.md).
+
+| Oblast | Stav | Další ověření |
+|---|---|---|
+| Windows a manifest | Splněno pro místní balíček | Zopakovat po změně libovolného distribuovaného souboru. |
+| Úplnost obsahu a technická přejímka | Nesplněno | Vývoj musí doplnit alternativy nahrávek, nezávislé varianty pátrání a úplnou přejímku prostorů. |
+| Hráči, přístupnost a poslech | Neověřeno | Nezávislí hráči musí dokončit spis a vysvětlit rozhodující úsek i při vypnutém zvuku. |
+| Další sestavy a dlouhé hraní | Neověřeno | QA zopakuje obnovu po dvou večerech, opravu instalace a průchody na cílovém hardwaru. |
+| Komerční práva a obchod | Nesplněno | Vlastník ověří práva k portrétům, zvukům i ostatním podkladům a potvrdí konečné propagační materiály. |
+| Steamworks, klient a depot | Neověřeno | Teprve s přístupem a souhlasem vlastníka ověřit čistou instalaci, aktualizaci a obnovu. |
+| Vydání vlastníkem | Neověřeno | Bez rozhodnutí vlastníka se nic neodesílá. |
+| Síťová syntéza hlasů | Nevztahuje se | Všechny dočasné stopy jsou předem připravené. |
+
+GitHub nadále obsahuje veřejné zdroje hry a odkaz na starší bezplatný Windows Ledger 05. Soukromý 04c se do něj nenahrává. Popis, marketingové návrhy, Preview a registr nejsou schválené vydání. Optimalizace FPS zůstává samostatnou budoucí prací.
+
+<!-- history -->
+
+## Historie · před Field 04
+
+### Shelved Files · Odložené spisy · 0.19-dev Field 03
 
 **Commercial release on hold.** The private Windows x64 package uses [4307ccdd](https://github.com/Rhazux/3D-Horror-Game/commit/4307ccdda80723d570770b449c0605bcce170f30). ZIP SHA-256 `79c269c1b9909d509c42065a9018e4f9dda4f6eaaad16cb19da2578a8b77ffb8`. [Public R5 and private Field 03 manifest](CURRENT.json) · [Player guide](wiki/hra/navod-pro-hrace.md) · [Evidence](wiki/vyvoj/overeni-field03.md) · [Distribution checklist](docs/steam-019/README.md)
 

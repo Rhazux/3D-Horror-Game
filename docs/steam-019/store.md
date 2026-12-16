@@ -1,5 +1,13 @@
 # Shelved Files • pracovní text obchodu
 
+## 0.19-dev Field 04 · 16. 12. 2026
+
+Interní ukázka má průkaz a přehrávač AP-2. Veřejný popis neslibuje finální dabing. Nové soukromé video s přepisem, hlasové testy a fotografie účastníků nesmějí do obchodu před vypořádáním práv. Snímky pro stránku pořiď z odsouhlaseného balíčku bez řešení, vývojových překryvů a ovladače QA. [Rozhodnutí](../../STEAM_READINESS.md)
+
+<!-- history -->
+
+## Historie · před Field 04
+
 16. 12. 2026 • Odložené spisy je český název stejného projektu. Zde jsou textové návrhy, výrobní plán a postup pro kontrolora. Publikaci i označení vlastností musí potvrdit vlastník nad sestavením pro Steam.
 
 ## Short description

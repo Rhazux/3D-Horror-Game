@@ -1,4 +1,18 @@
-# Odložené spisy · 0.19-dev Field 03
+# Odložené spisy · 0.19-dev Field 04
+
+16. 12. 2026 · `development/astra-0.19` · [aktuální identita](CURRENT.json) · [předání](wiki/vyvoj/overeni-field04.md)
+
+Zdroj `20c64cd803971268765927fb46dba1b55fede02f` je podkladem soukromého balíčku `019-F04c-20c64cd8-e93b301c`. Kořen repozitáře je vault. V Godotu 4.7.2 otevři [projekt](src/project.godot), Forward+ Vulkan. Zachovej práci otevřeného editoru. Testy spouštěj nad vlastními daty s izolovanými APPDATA, LOCALAPPDATA a volbou `-- --data-dir=...`. Nedotýkej se živých profilů.
+
+Nejdřív zopakuj zkoušku přes [návod](wiki/hra/navod-pro-hrace.md), poté ověř vazbu nové citace na konkrétní záznam v `src/tests/field_recording.tscn`. Kód N7 musí i po aktualizaci zůstat N7. Archiv Field 03 ani přerušenou trasu nepřepisuj. Pro poslech používej samostatnou soukromou sadu. Z veřejného klonu samotného není možné obnovit zkušební hlasy.
+
+[Kontroly](docs/atlas-0.19/field04/checks.json) · [Zbývající práce](STEAM_READINESS.md) · [Graf](wiki/technika/graphify.md)
+
+<!-- history -->
+
+## Historie · před Field 04
+
+### Odložené spisy · 0.19-dev Field 03
 
 **Windows x64, High H, soukromá zkušební verze** · [Manifest](CURRENT.json) · [Ověření](wiki/vyvoj/overeni-field03.md) · [Obrazový přehled](docs/atlas-0.19/field03/README.md)
 

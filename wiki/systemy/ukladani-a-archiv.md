@@ -7,6 +7,16 @@ aliases: [Save, Archiv]
 
 # Ukládání, archiv a kódy spisů
 
+## 0.19-dev Field 04 · 16. 12. 2026
+
+Při obnovení musí sedět výjezd, zdroj, verze stopy, vybraný úsek a vlastní poznámka. Záznam výplaty zůstává svázaný s původním výjezdem. Dočasná značka animace v SceneTree používá SHA-256 z ID, aby byla platným názvem metadat. Při návratu z archivu se znovu nevyplácí. [[overeni-field04]]
+
+Změna v nc_gen_v6.gd se týká i současných výjezdů. Platnou historii zachová při selhání přesunu, ověří obsah a rozpozná pouze přímé pokračování historie. Tahle evidence je oddělená od účtu, rozehraného spisu a jeho fotografií.
+
+<!-- history -->
+
+## Historie · před Field 04
+
 ## 0.19-dev Field 03
 
 Formát spisu 1 a profil 2 zůstávají. Účetní sazba 2 se připíná při převzetí. Výplata se ověřuje proti otázkám spisu. Úplná uzavření jsou v closures. Doklad služby se obnoví pod původním run_id. Před návratem ke starší aplikaci obnov také odpovídající kopii celého profilu. Ve staré hře neukládej nový případ N7.

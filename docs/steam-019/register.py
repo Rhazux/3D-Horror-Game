@@ -93,6 +93,9 @@ def main():
                             else "Verify change | " + previous.get("source_group", "New source"))
         ids = sorted({p for p in [name, name+".import", name+".remap", *imports.get(name, [])] if p in entries})
         owner, licence, ref = rights(group)
+        if name.startswith("assets/ap2/"):
+            group = "AP-2 temporary voice audition"
+            owner, licence, ref = "Production review", "Private QA only", "docs/steam-019/rights.md"
         catalog.append([name, digest, state, previous.get("sha256",""), group, owner, licence, ref,
                         " | ".join(ids), " | ".join(entries[p] for p in ids)])
         summary["linked" if ids else "no_direct_link"] += 1

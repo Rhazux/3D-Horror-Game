@@ -1,11 +1,19 @@
 ---
 title: Vyšetřovací deník a terminál
-date: 2026-12-06
+date: 2026-12-16
 tags: [system, ui, denik]
 aliases: [Deník, Journal, case_journal]
 ---
 
 # Vyšetřovací deník a terminál
+
+## 0.19-dev Field 04 · 16. 12. 2026
+
+Z přehrávače AP-2 cituj označenou repliku nebo zvuk. V deníku odděl doslovný úsek od svého výkladu. Z citace otevři původní zdroj, zkontroluj čas na příslušných hodinách a vyber další doklad do protokolu. X zavírá přehrávač. J otevírá přenosný počítač. [[navod-pro-hrace]] · [[overeni-field04]]
+
+<!-- history -->
+
+## Historie · před Field 04
 
 ## 0.19-dev Field 02 · 16. 12. 2026
 

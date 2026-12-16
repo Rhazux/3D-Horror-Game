@@ -5,7 +5,20 @@ tags: [moc, index]
 aliases: [Wiki, Rozcestník wiki]
 ---
 
-# Odložené spisy – wiki projektu
+# Odložené spisy · 0.19-dev Field 04
+
+16. 12. 2026 · Soukromý Windows export 04c a veřejné zdroje.
+
+- [[navod-pro-hrace|První služba, průkaz a citace z pásku]]
+- [[stav-0-19|Stav hry]] a [[overeni-field04|výsledky testů]]
+- [[denik-vyvoje|Vývojový deník]] a [[graphify|graf projektu]]
+- [Galerie a srovnání průkazu](../docs/atlas-0.19/field04/README.md) · [Veřejná verze Windows](../README.md)
+
+<!-- history -->
+
+## Historie · před Field 04
+
+### Odložené spisy – wiki projektu
 
 ## 0.19-dev Field 03 · 16. 12. 2026
 

@@ -7,6 +7,14 @@ aliases: [Generátor, Řešič, case_generator]
 
 # Generátor a řešič případů
 
+## 0.19-dev Field 04 · 16. 12. 2026
+
+`nc_gen_v8.gd` doplňuje původní doklad, nahrávku a otázku závislou na čase. Východisko určuje kód případu. Nový výběr může využít i větev N7. V jednom konkrétním běhu historie vzniklo 404 zvukových případů z 500. Naproti tomu kontrola 10 000 přímých volání N8 zkoušela výhradně rodinu dated. Nevyvozuj z ní rozmanitost ostatních rodin. [[overeni-field04]]
+
+<!-- history -->
+
+## Historie · před Field 04
+
 ## 0.19-dev Field 03
 
 N7 generuje vlastní doménu semen. nc_gen_v7.gd používá podklady V6 a vyhodnocení V3. Losování volí šest pořadí a tři druhy ohledání. Osm oddělených sektorů musí mít platný zdroj. První trénink v kině ponechává známý N216. Starý kód nesmí přejít na nová pravidla.

@@ -1,4 +1,14 @@
-# Odložené spisy · 0.19-dev Field 03
+# Odložené spisy · 0.19-dev Field 04
+
+[Průkaz, dvě cesty kinem a výdejna](field04/README.md) · [Otevřít atlas lokálně](index.html) · [Výsledky](field04/checks.json) · [Stav hry](../../wiki/vyvoj/overeni-field04.md)
+
+Rozbal celý adresář s přílohami a otevři `index.html`. Přepínač průkazu srovnává Field 03 se služebnou Field 04. Přepínače prostorů a modelů vedou ke starším stavebním kontrolám.
+
+<!-- history -->
+
+## Historie · před Field 04
+
+### Odložené spisy · 0.19-dev Field 03
 
 [Nová galerie](field03/README.md) · [Otevřít offline](field03/index.html) · [Ukázka se zvukem](field03/preview.mp4) · [Případy a meze](../../wiki/vyvoj/overeni-field03.md)
 

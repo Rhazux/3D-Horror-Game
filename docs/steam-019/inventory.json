@@ -1,16 +1,16 @@
 {
   "r5_pck": "33a51dd975cf38823342e0c91fd8596ac9a18e9f22b7434df4943cdd62987461",
-  "candidate_pck": "5333a2f42f786b2876ceabc7079b0b469e2e835ecadde77eb9be77b2593febae",
+  "candidate_pck": "e93b301c917dc4ec2a3a226546fbf2f55a05fa7976a8abc7166501adf8fd7dcd",
   "summary": {
     "unchanged": 569,
-    "linked": 555,
+    "linked": 581,
+    "new": 28,
     "no_direct_link": 16,
-    "new": 2,
     "duplicated_unresolved_payloads": 0,
-    "candidate_pck_entries": 1367,
+    "candidate_pck_entries": 1433,
     "r5_pck_entries": 1362,
     "baseline_sources": 569,
-    "candidate_sources": 571,
+    "candidate_sources": 597,
     "distributed_files": 27
   },
   "watch": {

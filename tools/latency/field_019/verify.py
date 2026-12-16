@@ -1,4 +1,4 @@
-"""Offline release checks for Shelved Files 0.19-dev Field 03 (Python 3.11+).
+"""Offline release checks for Shelved Files 0.19-dev Field 04 (Python 3.11+).
 
 Run from any directory. --self-test mutates copies in memory. --package verifies
 the private ZIP itself. URL checks cover the advertised destination, not HTTP.
@@ -18,7 +18,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[3]
 ATLAS = ROOT / "docs/atlas-0.19"
-VERSION, BUILD = "0.19-dev", "Field 03"
+VERSION, BUILD = "0.19-dev", "Field 04"
 PUBLIC = "0.18-dev Ledger 05"
 CODELOAD = "https://codeload.github.com/Rhazux/3D-Horror-Game/zip/"
 PAGES = ("README.md", "wiki/README.md", "wiki/hra/navod-pro-hrace.md",
@@ -141,7 +141,7 @@ def check_docs(texts, public):
     for key in ("version", "build_id"):
         require("application/config/" + key in texts[OFFICE], "in-game build display: " + key)
     for key in ("file_version", "product_version"):
-        require(f'application/{key}="0.19.0.3"' in texts[PRESETS], "Windows preset " + key)
+        require(f'application/{key}="0.19.0.4"' in texts[PRESETS], "Windows preset " + key)
 
 
 def check_zip(path, record):

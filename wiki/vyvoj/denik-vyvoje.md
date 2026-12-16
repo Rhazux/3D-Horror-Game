@@ -7,6 +7,20 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 16. 12. 2026 · 0.19-dev Field 04
+
+Po přerušení zůstaly stará data, ZIP a rozepsané podklady zachované. Revize 8bfe732d uzavírá předání Field 03. Nové zdroje 5a07a6da přidaly průkaz, záznamy AP-2, generaci N8 a technické zkoušky. Při prvním grafickém průchodu zařízením skončilo kino 3/3, ale pomlčka v identifikátoru běhu porušila pravidla metadat při zobrazení výplaty. Revize a6830498 používá pro značku přehrané animace otisk ID. Uložené ID, účet a dřívější spisy se nepřevádějí. Na opraveném exportu 04a bylo po návratu z archivu zaúčtováno právě 165 XP a 45 mincí.
+
+[[overeni-field04|Výsledky, neúspěšné pokusy a hranice zkoušek]] · [[stav-0-19]]
+
+V 04a první pokus s placenou přípravou N8 odhalil, že služba rozpoznávala jen staré formulace. Oprava dc8d8b5d páruje dvě přečtené listiny podle čísla spisu. V režimu bez obrazu používá synchronní načítání modelů na vyžádání, protože fond geometrie v RendererDummy nemá vlastní zámek. Vulkan nadále používá původní přednačtení.
+
+Delší zkouška v 04b našla v hlavním souboru osm záznamů, zatímco úplný devátý čekal v dočasné kopii. Revize 20c64cd8 ověří zápis i poslední platnou zálohu. Při načítání smí čekající historie přidat jediný nový výjezd k předchozímu pořadí. Regresní test zahrnuje i starou dočasnou kopii a poškozený hlavní soubor.
+
+<!-- history -->
+
+## Historie · před Field 04
+
 ## 0.19-dev Field 03 · 16. 12. 2026
 
 [[vyvoj/stav-0-19|Kde hrát]] · [[hra/navod-pro-hrace|První výjezd]] · [[vyvoj/overeni-field03|Rozsah ověření a vady]] · [[vyvoj/prvni-vecer-field03|Pozorování hráčů]] · [[technika/graphify|Graf]]

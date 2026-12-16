@@ -1,11 +1,19 @@
 ---
 title: Jednotná hororová atmosféra
-date: 2026-12-09
+date: 2026-12-16
 tags: [system, horor, zvuk, svetlo, v0-14]
 aliases: [Atmosféra, DreadAtmosphere, Dread]
 ---
 
 # Jednotná hororová atmosféra
+
+## 0.19-dev Field 04 · 16. 12. 2026
+
+AP-2 má v soukromém balíčku studiovou a páskovou verzi se shodnými body řeči a ruchů. Místní poslechová pomůcka dovoluje označit začátek a konec nejasného místa. Kontroluj odděleně srozumitelnost vět, identitu mluvčího, překrytí, ruch prostředí a přenos stejného významu do přepisu. Výsledky lidí zůstávají prázdné. [[overeni-field04]]
+
+<!-- history -->
+
+## Historie · před Field 04
 
 ## 0.19-dev Field 02 · 16. 12. 2026
 

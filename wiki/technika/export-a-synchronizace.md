@@ -7,6 +7,18 @@ aliases: [Build, Export]
 
 # Export a synchronizace s PC
 
+## 0.19-dev Field 04 · 16. 12. 2026
+
+Zdroj `20c64cd8`, pravidla 8, profil 2, ukládání 1, tarif 2. Windows High H `019-F04c-20c64cd8-e93b301c`. Spusť Godot 4.7.2 s argumenty `--headless --path src --export-pack "Windows Desktop" <nový-adresář>/Odlozene-spisy.pck`. Soukromá zkouška vyžaduje místní stopy a doloženou šablonu z [manifestu](../../CURRENT.json). Veřejné zdroje obsahují časování a přepis. Zachovej doprovodné licence. Ověř celý oddělený adresář přes [kontrolu pro Steam](../../docs/steam-019/README.md).
+
+Před obnovou ukonči hru normálně a zkopíruj celý datový adresář do soukromé zálohy. Opravu instalace prováděj novým rozbalením do prázdné složky. Před převodem účtu porovnej soubory s manifestem. K návratu k Field 03 použij jeho původní kopii dat na samostatném profilu. Případy N8 nepředávej staršímu editoru. [[overeni-field04]]
+
+Soubor historie ve složce dat zálohuj včetně přípon .old a .new, aby se dal po výpadku ověřit poslední výjezd.
+
+<!-- history -->
+
+## Historie · před Field 04
+
 ## 0.19-dev Field 03
 
 Zdroj 4307ccdd, Godot 4.7.2 Forward+, Windows High H. Použij vlastní šablonu podle tools/engine/README.md a export dat z nastavení Windows Desktop. Kopíruj všech 27 souborů podle docs/steam-019/files.txt. Sestavení se porovnává přes CURRENT.json a tools/latency/field_019/verify.py --self-test --package. Starý veřejný Ledger 05 ponech odděleně.

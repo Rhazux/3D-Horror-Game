@@ -1,5 +1,13 @@
 # Projekt Odložené spisy v Graphify
 
+## 0.19-dev Field 04 · 16. 12. 2026
+
+[Graf](../../graphify-out/graph.json) vychází z indexu repozitáře. Výchozí dotazy jsou `service_badge.gd`, `career.gd`, `case_journal.gd`, `ap2_tape.gd`, `dread_atmosphere.gd`, `nc_gen_v8.gd`, `field_series.gd` a `overeni-field04.md`. Přesný postup obnovy je v [pokynech repozitáře](../../AGENTS.md). Po zařazení záměrných změn spusť z kořene `python tools/graphify/refresh.py`. Zkontroluj přítomnost uzlů i odkazů, poté zařaď graf do téhož předání. Vynech soukromé hlasy, zkušební profily a záznamy odpovědí.
+
+<!-- history -->
+
+## Historie · před Field 04
+
 ## 0.19-dev Field 03
 
 Použij lokální graf v kořeni. Ověř zejména `src/scripts/cases/nc_gen_v7.gd`, `career.gd`, `field_service.gd`, `field_sheets.gd`, `case_letters.gd` a [[vyvoj/overeni-field03|protokol]]. Pro dotaz spusť `graphify explain "src/scripts/cases/case_letters.gd" --graph graphify-out/graph.json`. Graf pracuje s připravenými soubory v indexu. V náhledu ověř řádky funkcí proti zdroji. Podrobnosti o soukromém profilu a správná obvinění do grafu nepatří.

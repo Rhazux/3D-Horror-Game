@@ -1,10 +1,24 @@
 ---
-title: Odložené spisy 0.19-dev Field 03
+title: Odložené spisy 0.19-dev Field 04
 date: 2026-12-16
 tags: [vyvoj, windows, v0-19]
 ---
 
-# Odložené spisy · 0.19-dev Field 03
+# Stav · 0.19-dev Field 04
+
+16. 12. 2026 · **Vývojová zkouška, vydání pozastavené.** Služební průkaz zobrazuje stav účtu. Nové případy N8 propojují původní záznam, čas, vlastní poznámku a protokol. Zápis potvrzení odměny používá platný identifikátor i při pomlčce v ID výjezdu. Pozdější export 04c nahrazuje první zkoušku Field 04.
+
+[[overeni-field04|Co bylo přezkoušeno a co chybí]] · [[denik-vyvoje]] · [Snímky](../../docs/atlas-0.19/field04/README.md)
+
+V 04c zkontroluje placená příprava číslo spisu na dvou přečtených dokumentech. Označí přitom zdroje, které použila.
+
+Oprava 04c přidává obnovu při přerušeném zápisu historie. Při použití dočasné kopie ověřuje návaznost na předchozí spisy.
+
+<!-- history -->
+
+## Historie · před Field 04
+
+### Odložené spisy · 0.19-dev Field 03
 
 **Soukromá zkušební verze pro Windows x64** · 16. 12. 2026 · [Herní zdroj 4307ccdd](https://github.com/Rhazux/3D-Horror-Game/commit/4307ccdda80723d570770b449c0605bcce170f30) · [[vyvoj/overeni-field03|Průchody a omezení]] · [[hra/navod-pro-hrace|Návod]]
 

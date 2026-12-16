@@ -1,11 +1,19 @@
 ---
 title: Testy a kontroly
-date: 2026-12-06
+date: 2026-12-16
 tags: [technika, testy]
 aliases: [QA]
 ---
 
 # Testy a kontroly
+
+## 0.19-dev Field 04 · 16. 12. 2026
+
+[[overeni-field04|Postup a konkrétní výsledky]] · [Strojově čitelný souhrn](../../docs/atlas-0.19/field04/checks.json). Používej vždy novou prázdnou složku pro jednotlivé testy. Skripty nad kopií PCK a EXE patří pouze do dočasného pracovního adresáře. V předávané hře nesmí být `override.cfg` ani testovací ovladač.
+
+<!-- history -->
+
+## Historie · před Field 04
 
 ## 0.19-dev Field 02 · 16. 12. 2026
 

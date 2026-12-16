@@ -5,7 +5,23 @@ tags: [hra, navod, hrac, v0-19]
 aliases: [Návod, Jak hrát, Your first shift]
 ---
 
-# První výjezd bez vyzrazení řešení
+# První služba · 0.19-dev Field 04
+
+**Ve služebně.** Průkaz ukazuje úroveň, hodnost, postup k povýšení a disponibilní mince. Stiskni Esc a zvol **Service record** pro detail a náhled další výbavy. K otevře výdejnu, B stěnu spisů a mezerník přípravu výjezdu.
+
+**Na místě.** Začni obálkou a otoč ji. Podle jejího obsahu najdi další originál. U nahrávky si nejdřív všimni, podle kterých hodin běží. Čas přehrávání od začátku stopy a čas na místních hodinách mají jiný význam.
+
+**AP-2.** Pusť záznam, zastav u věty nebo ruchu a vyber příslušný řádek přepisu. Cituj úsek a přidej vlastní poznámku. X zavře přehrávač. V J otevři důkaz a přejdi zpět na vybranou část pásku. I při vypnutém zvuku použij přepis. Označení mluvčího na kazetě samo o sobě neprokazuje, kdo co udělal.
+
+**Uzavření.** V protokolu vyber vlastní odpovědi a dolož je záznamem i nezávislými podklady. U východu potvrď odevzdání. Ve výsledku porovnej uznané odpovědi, odměnu a další postup. Otevření archivu už další odměnu nepřidá.
+
+[Průkaz a výdejna](../../docs/atlas-0.19/field04/README.md) · [[overeni-field04]]
+
+<!-- history -->
+
+## Historie · před Field 04
+
+### První výjezd bez vyzrazení řešení
 
 ## Jak hrát 0.19-dev Field 03
 

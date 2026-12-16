@@ -1,11 +1,19 @@
 ---
 title: Závěrečný protokol, odchod a vyhodnocení
-date: 2026-12-06
+date: 2026-12-16
 tags: [system, protokol, vyhodnoceni, v0-10]
 aliases: [Protokol, Odchod z nemocnice, Vyhodnocení]
 ---
 
 # Závěrečný protokol, odchod a vyhodnocení
+
+## 0.19-dev Field 04 · 16. 12. 2026
+
+V N8 se otázka ke kazetě odvozuje od spisu. Protokol vyžaduje konkrétní citované pasáže a nezávislé podklady. Prohlídka jiného kufříku nemůže nahradit ověření platnosti listu. Kontrola výsledku pracuje s názvem otázky ze skutečného spisu. [[overeni-field04]]
+
+<!-- history -->
+
+## Historie · před Field 04
 
 Jak hra od v0.10 končí. Kód: `case_file.gd` (koncept a `grade()`), `case_exit_dialog.gd` (rozhodnutí u dveří), `case_result.gd` (výsledek), `case_game.gd` (`request_exit`, `_submit`), `case_session.gd` (archiv).
 

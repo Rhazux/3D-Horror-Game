@@ -6,6 +6,7 @@ const Memory:=preload("res://scripts/cases/nc_gen_v6.gd")
 const NG:=preload("res://scripts/cases/nc_generator.gd")
 const Tape:=preload("res://scripts/cases/ap2_tape.gd")
 const Stories:=preload("res://scripts/cases/night_catalogue.gd")
+const Ledger:=preload("res://scripts/cases/night_history.gd")
 const EPOCH:=21*3600
 
 static func build_case(map:int,diff:int,seed_v:int,attempt:int)->Dictionary:
@@ -192,6 +193,8 @@ static func validate(c:Dictionary)->Array:
 	if not c.active_ids.all(func(pid):return last.has(pid)):errors.append("Missing duty")
 	if not master.cues.all(func(row):return row[2]=="" or Tape.Faces.ROLES[row[2]] in mic):errors.append("Voice absent")
 	if not str(seen.route_book.back).begins_with(s.movement[2]) or not str(seen.station_O.front).ends_with(s.test[1]):errors.append("Missing independent observation")
+	if night.has("history") and (night.history.get("parent","")!=night.digest or night.history.get("seal","")!=Ledger.digest(night.history)):
+		errors.append("Changed shift ledger")
 	if night.digest!=fingerprint(c):errors.append("Shift changed after issue")
 	return errors
 
@@ -200,6 +203,9 @@ static func from_code(code:String)->Dictionary:
 	if d.is_empty() or d.version!=9:return {}
 	var c:=build_case(d.map,d.diff,d.seed,d.attempt)
 	if c.is_empty() or not validate(c).is_empty():return {"error":"This code does not match a valid case file."}
+	# Reading any already-issued N9 must always preserve the original file.
+	var history:=Ledger.new().compile(c)
+	if not history.is_empty():c.night.history=history
 	return c
 
 static func generate_new(map:int,diff:int,seed_v:int,history:Dictionary={},log:Array=[],starter:=false)->Dictionary:
@@ -232,6 +238,12 @@ static func generate_new(map:int,diff:int,seed_v:int,history:Dictionary={},log:A
 		if not faults.is_empty():
 			log.append(str(faults))
 			continue
+		var ledger:=Ledger.new()
+		var history_data:=ledger.compile(c)
+		if history_data.is_empty():
+			log.append(str(ledger.issues))
+			continue
+		c.night.history=history_data
 		best=c
 		low=price
 		if low<100 or i>=4:break

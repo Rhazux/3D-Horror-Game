@@ -182,6 +182,7 @@ func _reveal(r:Dictionary,button:Button,details:VBoxContainer)->void:
 		if r.has("culprit"):_box.add_child(P.lbl(tr("result.culprit").format({"person":r.culprit}),28,P.INK,"semi"))
 		for dim:Dictionary in r.get("dims",[]):_dim(dim)
 		_reconstruction(r)
+		_shift_reader()
 		_archive_audio(r,details)
 		_box=parent
 	details.visible=not details.visible
@@ -336,6 +337,58 @@ func _reconstruction(r: Dictionary) -> void:
 		_box.add_child(P.lbl(tr("result.changed"), 22, P.INK_SOFT, "type"))
 		_box.add_child(P.lbl(String(r["decisive_text"]), 22, P.INK, "body", true))
 	_box.add_child(P.lbl(String(r.get("consequence", "")), 24, P.INK_BLUE, "italic", true))
+
+
+func _shift_reader()->void:
+	var ledger:=preload("res://scripts/cases/night_history.gd")
+	var file:=_archive_case
+	var history:Dictionary=file.get("night",{}).get("history",{})
+	if history.is_empty() or history.get("seal","")!=ledger.digest(history):return
+	var open:=P.button("Reconstruct a person’s shift",22)
+	_box.add_child(open)
+	var panel:=VBoxContainer.new()
+	panel.visible=false
+	panel.add_theme_constant_override("separation",10)
+	_box.add_child(panel)
+	var reader:=VBoxContainer.new()
+	reader.add_theme_constant_override("separation",7)
+	var names:=HFlowContainer.new()
+	names.add_theme_constant_override("h_separation",6)
+	names.add_theme_constant_override("v_separation",6)
+	panel.add_child(P.lbl("SHIFT RECONSTRUCTION",24,P.RED,"type"))
+	panel.add_child(P.lbl("Times between records are reconstructed estimates. A source below a line supports the event, not every second or step. A spoken claim can be wrong.",20,P.INK_SOFT,"body",true))
+	panel.add_child(names)
+	panel.add_child(reader)
+	var ids:Array=history.people.keys()
+	ids.sort_custom(func(a,b):return history.people[a].name<history.people[b].name)
+	ids.erase("victim")
+	ids.push_front("victim")
+	var buttons:=ButtonGroup.new()
+	for pid:String in ids:
+		var p:Dictionary=history.people[pid]
+		var item:=P.button(p.name+("   /   victim" if pid=="victim" else ""),18)
+		item.toggle_mode=true
+		item.button_group=buttons
+		item.set_meta("shift_person",pid)
+		names.add_child(item)
+		item.pressed.connect(func():
+			for ch in reader.get_children():
+				reader.remove_child(ch)
+				ch.queue_free()
+			reader.add_child(P.lbl(p.name+"   /   "+p.role,26,P.INK,"semi",true))
+			if p.claim!="":reader.add_child(P.lbl("Statement   ·   “"+p.claim+"”",21,P.INK_BLUE,"italic",true))
+			for row in ledger.afterword(file,pid):
+				reader.add_child(P.rule())
+				reader.add_child(P.lbl(row[1],18,P.RED,"type",true))
+				reader.add_child(P.lbl(row[2],21,P.INK,"body",true))
+				if row[3]!="":reader.add_child(P.lbl("Record   ·   "+row[3],18,P.GREEN,"semi",true))
+			_scroll.ensure_control_visible.call_deferred(reader.get_child(0)))
+	open.pressed.connect(func():
+		panel.visible=not panel.visible
+		open.text="Close shift reconstruction" if panel.visible else "Reconstruct a person’s shift"
+		if panel.visible and reader.get_child_count()==0:
+			names.get_child(0).button_pressed=true
+			names.get_child(0).pressed.emit())
 
 
 func _unhandled_input(event: InputEvent) -> void:

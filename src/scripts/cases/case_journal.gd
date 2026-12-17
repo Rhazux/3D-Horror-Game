@@ -3786,26 +3786,8 @@ func _frame_controls(item:Dictionary)->void:
 ## Build the notebook solely from collected public records. Never reveal the
 ## private shift simulation or silently correct the recorder's clock.
 func _shift_entries(pid:String)->void:
-	var rows:=[]
-	for id in f.found:
-		if id in f.unread:continue
-		var e:Dictionary=f.ev(id)
-		for fact in e.get("facts",[]):
-			if fact.t=="alibi" and pid in fact.persons:
-				rows.append([int(fact.from),id,Brief.clock_text(fact.from)+" – "+Brief.clock_text(fact.to)+"   "+e.title])
-			if fact.t in ["key_hold","key_return"] and fact.person==pid:
-				var when:int=fact.get("from",fact.get("at",0))
-				rows.append([when,id,Brief.clock_text(when)+"   "+e.title])
-		if id=="service_audio" and f.person(pid).name in e.front:
-			var rec:Dictionary=e.recording
-			var tape:=preload("res://scripts/cases/ap2_tape.gd")
-			var log:Dictionary=tape.state(f,id)
-			for cue in tape.master(rec.asset).cues:
-				if cue[2]!="" and tape.role_name(cue[2])==f.person(pid).name and tape.available(log,cue):
-					rows.append([int(rec.wall_ms/1000)-75600,id,"B "+tape.clock(rec.wall_ms+cue[0])+"   “"+cue[3]+"”"])
-					break
+	var rows:=preload("res://scripts/cases/night_history.gd").public_rows(f,pid)
 	if rows.is_empty():return
-	rows.sort_custom(func(a,b):return a[0]<b[0])
 	_right.add_child(_heading("On file",22))
 	_right.add_child(_para("Times as recorded. B is the tape clock. Gaps are unknown.",16,INK_SOFT))
 	var notes:Dictionary=f.inquiry.get_or_add("source_notes",{})

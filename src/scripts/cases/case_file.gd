@@ -105,6 +105,13 @@ func display_ev(id: String) -> Dictionary:
 		_display_locale = locale
 	if not _display_cache.has(id):
 		var view: Dictionary = ev(id).duplicate() if ev(id).get("supplement",false) else EvidenceText.view(c, ev(id)).duplicate()
+		if id=="soupis" and c.get("night",{}).has("history"):
+			var slips:Dictionary=c.night.history.get("counterfoils",{})
+			if not slips.is_empty():
+				var rows:=PackedStringArray()
+				for p in c.persons:
+					if slips.has(p.id):rows.append(preload("res://scripts/cases/field_clocks.gd").on_paper(int(slips[p.id]),false)+"   "+p.name)
+				view.back+="\n\nGate counterfoils   /   arrivals only\n"+"\n".join(rows)+"\nA signature records arrival. It does not show how long someone stayed."
 		if id=="soupis" and survey.get("edition",1)>=2 and ev("unit16_print").get("source_edition",1)==2:
 			view.back+="\nAttached staff print index · use Laboratory to compare the brass tag."
 		if view.get("seal",false):
@@ -432,7 +439,8 @@ func unlink(i: int) -> void:
 # ------------------------------------------------------------ nápověda (3 stupně)
 ## Vrátí text nápovědy podle nejbližšího průchozího úkolu a dosud získaných stop.
 func note_reverse(id:String)->void:
-	if int(c.get("gen_version",0)) not in [6,7,8,9] or not has(id) or id not in c.work_order:return
+	if int(c.get("gen_version",0)) not in [6,7,8,9] or not has(id):return
+	if id not in c.work_order and not (id=="soupis" and c.get("night",{}).has("history")):return
 	if not inquiry.has("backs"):inquiry.backs={}
 	if not inquiry.backs.has(id):
 		inquiry.backs[id]=true

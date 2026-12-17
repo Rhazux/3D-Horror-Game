@@ -64,11 +64,11 @@ var field_photos: Array = []
 var _records_by_id := {}
 var _persons_by_id := {}
 
-func _init(case_data: Dictionary = {},edition:=3) -> void:
+func _init(case_data: Dictionary = {},edition:=4) -> void:
 	c = case_data
 	# A JSON number is a float. Version lists require an exact type match.
 	if int(c.get("gen_version",0)) in [6,7,8,9]:c.gen_version=int(c.gen_version)
-	survey = Survey.build(c,edition)
+	survey = Survey.build(c,edition if int(c.get("gen_version",0))==9 else mini(edition,3))
 	for id: String in survey.get("extra",{}):
 		_records_by_id[id] = survey.extra[id]
 	for record: Dictionary in c.get("evidence", []):

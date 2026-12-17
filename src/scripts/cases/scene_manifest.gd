@@ -80,6 +80,31 @@ static func build(c: Dictionary,edition:=3) -> Dictionary:
 					record.facts=[{"t":"ordinary_transfer","ref":source}]
 		extra[id] = record
 		at.append(id)
+	if edition>=4 and int(c.get("gen_version",0))==9:
+		# A transfer may be entirely innocent. It can be collected, cited and read,
+		# but has no solution ID, suspect match, clock or accusation weight.
+		var variant:=sequence(c,"textile")%6
+		var titles:=["Hairs in a torn lining","Button still on a cuff","Strands in a torn hem","Loose thread on a brass button","Hairs caught in gauze","Torn coat facing"]
+		var observations:=[
+			"Several long dark hairs caught in the turned edge of a pale lining. The loose ends lift away with the tape.",
+			"A dark four-hole button remains sewn to a torn blue cuff. A few pale threads lie across the outside of the seam.",
+			"Two colours of yarn run through this folded red hem. Most of the light strands pull clear of the torn edge.",
+			"The fastening thread is still wound through a brass-coloured button. A fine strand lies across the frayed cloth.",
+			"Dark hairs lie across the loose weave of a dressing. None is fixed into a stitch.",
+			"A strip of coat facing with an intact button. Threads on the turned edge differ from the striped weave."]
+		var notes:=[
+			"The hairs came away from the lining. Appearance alone cannot identify a person or date the contact.",
+			"The button is still attached. A missing button on another coat would not explain this find.",
+			"The light threads have the same twist as the inner stitching. Some debris may come from the hem itself.",
+			"The thread in the buttonholes is continuous. Distinguish it from the loose strand on top.",
+			"Loose hairs can be transferred with a dressing. No root or identification result is recorded.",
+			"Facing and outer cloth have different weaves. Do not treat every loose strand as a second garment."]
+		var key:="unit16_C" if extra.has("unit16_C") else "unit19_transfer"
+		extra[key]={"id":key,"kind":"trait","control_tool":"C","method":"sample","room":place,
+			"facts":[],"supplement":true,"origin":"Scene inspection","source_edition":4,"carrier":"in_situ",
+			"trace_model":variant,"title":titles[variant],"front":observations[variant],"back":notes[variant],
+			"spot_label":str(c.room_names[place])}
+		if not at.has(key):at.append(key)
 	var numbers := {}
 	for i in at.size():
 		numbers[at[i]] = "%02d" % (i+1)

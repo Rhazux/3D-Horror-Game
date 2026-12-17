@@ -77,6 +77,84 @@ static func nearest(level,role:String,base:Vector3,avoid:Array,half:float,offset
 			if vacant(level,role,spot,half,avoid,ring<9) and (not check_stance or reachable(level,role,spot)):return spot
 	return Vector3.INF
 
+# New N9 visits only. All candidates use the finished room's real obstructions.
+# The scene seed is independent of case generation, answers and tool selection.
+static func _beside(level,role:String,near:Vector3,avoid:Array,half:float,seed_value:int,used:Array) -> Vector3:
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=seed_value
+	var bounds:Rect2=level.room_rects[role]
+	var best:=Vector3.INF
+	var highest:=-INF
+	var points:Array[Vector3]=[]
+	# Follow the open edges of fittings instead of drawing a second row of desks.
+	for box:Rect2 in level._blocked[role]:
+		if box.get_area()<.21 or box.size.length()>4.5:continue
+		if not bounds.has_point(box.get_center()):continue
+		for i in 4:
+			var normal:=Vector2.RIGHT.rotated(PI*.5*i)
+			var tangent:=normal.orthogonal()
+			var p:=box.get_center()+normal*(.5*normal.abs().dot(box.size)+half+rng.randf_range(.046,.23))
+			p+=tangent*rng.randf_range(-.41,.41)*tangent.abs().dot(box.size)
+			points.append(Vector3(p.x,0,p.y))
+	for spot in points:
+		if not vacant(level,role,spot,half,avoid,false):continue
+		var distance:=3.4
+		for old:Vector3 in used:distance=minf(distance,old.distance_to(spot))
+		var score:=minf(distance,2.1)*1.32-.21*spot.distance_to(near)+rng.randf_range(-.34,.34)
+		if distance<.82:score-=4.
+		if score>highest and reachable(level,role,spot):
+			highest=score
+			best=spot
+	if best!=Vector3.INF:return best
+	# Tight layouts still need two usable approaches, even when the walls are full.
+	for i in 56:
+		var s:=Vector3(rng.randf_range(bounds.position.x,bounds.end.x),0,rng.randf_range(bounds.position.y,bounds.end.y))
+		if vacant(level,role,s,half,avoid,false) and reachable(level,role,s):return s
+	return Vector3.INF
+
+static func _district(bounds:Rect2,spot:Vector3)->String:
+	var at:=(Vector2(spot.x,spot.z)-bounds.position)/bounds.size
+	var s:="north" if at.y<.35 else ("south" if at.y>.65 else "")
+	s+="west" if at.x<.35 else ("east" if at.x>.65 else "")
+	return "centre" if s.is_empty() else s
+
+static func _loose(level,file,role:String,avoid:Array,used:Array) -> void:
+	var desks:=[]
+	for id:String in file.survey.marks:
+		if file.survey.extra.has(id):continue
+		var n:Node3D=level.evidence_nodes[id]
+		var e:Dictionary=file.ev(id)
+		var original:=n.position
+		var foot:=Vector3(original.x,0,original.z)
+		if original.y<.3:
+			used.append(foot)
+			continue
+		var support:Node3D=level._spot_nodes.get(id)
+		if not support:
+			for pad:Dictionary in level._surfaces[role]:
+				if pad.pos.distance_to(original)<.03:
+					support=pad.node
+					break
+		var shared:bool=support!=null and desks.has(support)
+		var portable:bool=e.kind=="print" or (e.kind=="trait" and e.get("trait","") in ["B","C","D"])
+		var paperwork:bool=e.kind in ["photo","doc","overlay"] and not e.has("field_location") and not e.has("apparatus")
+		var fall:bool=portable or (shared and paperwork)
+		if fall:
+			var salt:=Sheet.sequence(file.c,"fallen/"+id)
+			var p:=_beside(level,role,foot,avoid,.255,salt,used)
+			if p!=Vector3.INF:
+				n.position=p+Vector3.UP*.001
+				n.rotation.y=atan2(foot.x-p.x,foot.z-p.z)+deg_to_rad(float(salt%121)-60.)
+				n.set_meta("displaced",true)
+				avoid.append(Rect2(p.x-.255,p.z-.255,.51,.51))
+				used.append(p)
+				e.field_model="floor"
+				e.field_sector=_district(level.room_rects[role],p)
+				file._display_cache.erase(id)
+				continue
+		if support:desks.append(support)
+		used.append(foot)
+
 static func install(level,file) -> void:
 	if file.survey.is_empty():return
 	var survey:Dictionary=file.survey
@@ -91,6 +169,9 @@ static func install(level,file) -> void:
 	var avoid: Array=[]
 	for node:Node3D in level.evidence_nodes.values():
 		if node.position.y<.3:avoid.append(Rect2(node.position.x-.26,node.position.z-.2,.52,.4))
+	var scattered:bool=survey.edition>=4 and int(file.c.get("gen_version",0))==9
+	var used:Array=[]
+	if scattered:_loose(level,file,role,avoid,used)
 	var points: Array=[]
 	for d:Vector3 in doors:
 		var dir:=d-mid
@@ -147,7 +228,19 @@ static func install(level,file) -> void:
 		var sample:bool=record.kind=="sample"
 		var support:="floor"
 		var half:=.31 if sample else .157
-		if not sample and not patches.is_empty() and id!="unit16_B":
+		# A returned brass token may be left on a separate, bare work surface.
+		# Never share a desk, put fibres in a neat row or move a dated stain.
+		if scattered and id=="unit16_print" and Sheet.sequence(file.c,"token-rest")%3==0:
+			for pad:Dictionary in patches:
+				if not pad.get("site_reserved",false):continue
+				var q:=Vector3(pad.pos.x,0,pad.pos.z)
+				if used.any(func(old:Vector3):return old.distance_to(q)<1.12):continue
+				base=pad.pos
+				yaw=deg_to_rad(pad.rot)
+				support=pad.model
+				on_floor=false
+				break
+		if not scattered and not sample and not patches.is_empty() and id!="unit16_B":
 			var anchor:Dictionary=patches.pop_at(rng.randi_range(0,patches.size()-1))
 			base=anchor.pos
 			yaw=deg_to_rad(anchor.rot)
@@ -156,9 +249,10 @@ static func install(level,file) -> void:
 		if on_floor:
 			var start:Vector3=zone if sample else (anchors[rng.randi_range(0,anchors.size()-1)] if anchors.size() else zone)
 			var reserve:bool=survey.edition>=3
-			base=nearest(level,role,start,avoid,half,axis,reserve)
+			if scattered:base=_beside(level,role,start,avoid,half,Sheet.sequence(file.c,"loose/"+id),used)
+			if base==Vector3.INF:base=nearest(level,role,start,avoid,half,axis,reserve)
 			if base==Vector3.INF:base=nearest(level,role,mid,avoid,half,axis+.9,reserve)
-			if reserve and base==Vector3.INF:
+			if reserve and not scattered and base==Vector3.INF:
 				base=nearest(level,role,start,avoid,half,axis)
 				if base==Vector3.INF:base=nearest(level,role,mid,avoid,half,axis+.9)
 			if base==Vector3.INF:
@@ -166,6 +260,7 @@ static func install(level,file) -> void:
 				continue
 			yaw=atan2(entry.x-base.x,entry.z-base.z)+rng.randf_range(-.74,.74)
 			avoid.append(Rect2(base.x-half,base.z-half,half*2.,half*2.))
+		if scattered:used.append(Vector3(base.x,0,base.z))
 		var floor_pos:=Vector3(base.x,0,base.z)
 		var flag:=Vector3.INF
 		if on_floor:
@@ -192,10 +287,15 @@ static func install(level,file) -> void:
 		record.support=support
 		if record.get("source_edition",1)>=2:
 			record.spot_label=support.replace("_"," ")+" · "+str(file.c.room_names[role])
+			if scattered:
+				record.spot_label+=" · "+_district(bounds,base)
+				file._display_cache.erase(id)
 			survey.extra[id].spot_label=record.spot_label
 		object.configure(record)
 		object.position=base
 		object.rotation.y=yaw
+		if scattered and not on_floor:
+			object.rotation.y+=deg_to_rad(float(Sheet.sequence(file.c,"rim")%27)-13.)
 		level.add_child(object)
 		level.evidence_nodes[id]=object
 		exhibits.append([id,flag])

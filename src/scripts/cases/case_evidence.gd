@@ -80,6 +80,10 @@ func _ready() -> void:
 			_hit(Vector3(0.3, 0.1, 0.22), Vector3(0, 0.03, 0))
 		"trait":
 			if data.get("supplement",false):
+				if data.has("trace_model"):
+					preload("res://scripts/cases/recovery_scene.gd").prop(self,"trace19_"+str(int(data.trace_model)),Vector3.ZERO)
+					_hit(Vector3(.226,.055,.15),Vector3(0,.026,0))
+					return
 				preload("res://scripts/cases/recovery_scene.gd").prop(self,"thread" if data.control_tool=="C" else "fray",Vector3.ZERO)
 				_hit(Vector3(.224,.051,.14),Vector3(0,.022,0))
 				return
@@ -252,7 +256,9 @@ func get_prompt() -> String:
 		"trait":
 			match String(data.get("method","")):
 				"photo": return "Photograph detail"
-				"sample": return "Lift fibres with tape" if data.get("control_tool",data.get("trait")) == "C" else "Take cord with tweezers"
+				"sample":
+					if int(data.get("trace_model",-1)) in [0,4]:return "Lift hairs with tape"
+					return "Lift fibres with tape" if data.get("control_tool",data.get("trait")) == "C" else "Take cord with tweezers"
 			return "Inspect trace"
 		"terminal": return ""
 	return "Read document"
@@ -275,7 +281,7 @@ func interact(_player: Node) -> void:
 			if scene and scene.has_method("_equip") and scene.file.held_tool != tool:
 				scene._equip(tool)
 				if scene.file.c.get("diff",scene.file.c.get("level",0))!=0 or not GameState.assist_tools:
-					GameState.show_message(tr("Lifting tape ready. Interact again to lift the fibres.") if fibres else tr("Tweezers ready. Interact again to take a piece of cord."), 3)
+					GameState.show_message(("Lifting tape ready. Interact again to lift the hairs." if int(data.get("trace_model",-1)) in [0,4] else tr("Lifting tape ready. Interact again to lift the fibres.")) if fibres else tr("Tweezers ready. Interact again to take a piece of cord."), 3)
 					return
 			if arm and not arm.plan(self):return
 			_busy = true

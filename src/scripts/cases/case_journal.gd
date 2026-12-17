@@ -1584,6 +1584,18 @@ func _page_evidence(stagger := false) -> void:
 		bar.add_child(connect_record)
 	_right.add_child(bar)
 	if f.terminal_view.get("claim_for","")==e.id:_claim_picker(_right,[e.id])
+	if e.has("trace_model") and f.has(e.id) and not _flip:
+		# From the same mesh the player sampled. The printed scale is part of
+		# the photograph so it cannot drift when font size or aspect changes.
+		var specimen:=TextureRect.new()
+		specimen.name="TransferDetail"
+		specimen.texture=load("res://assets/unit16/trace19_sheet%d.png"%int(e.trace_model))
+		specimen.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		specimen.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		specimen.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		specimen.custom_minimum_size=Vector2(0,218)
+		specimen.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		_right.add_child(specimen)
 	var hb := HFlowContainer.new()
 	hb.add_theme_constant_override("separation", 12)
 	var flip := _ink_button(tr("journal.hand") if not _flip else tr("journal.front"), 22)

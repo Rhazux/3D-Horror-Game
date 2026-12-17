@@ -81,7 +81,17 @@ func _ready() -> void:
 		"trait":
 			if data.get("supplement",false):
 				if data.has("trace_model"):
-					preload("res://scripts/cases/recovery_scene.gd").prop(self,"trace19_"+str(int(data.trace_model)),Vector3.ZERO)
+					var fabric:=preload("res://scripts/cases/recovery_scene.gd").prop(self,"trace19_"+str(int(data.trace_model)),Vector3.ZERO)
+					# Blender exports linear COLOR_0. The importer may leave the
+					# base material white even when the colour stream is present.
+					for part:MeshInstance3D in fabric.find_children("*","MeshInstance3D",true,false):
+						var dye:=part.get_active_material(0).duplicate() as StandardMaterial3D
+						dye.vertex_color_use_as_albedo=true
+						dye.vertex_color_is_srgb=false
+						dye.albedo_color=Color(.84,.84,.84)
+						dye.roughness=.92
+						dye.metallic=0.
+						part.set_surface_override_material(0,dye)
 					_hit(Vector3(.226,.055,.15),Vector3(0,.026,0))
 					return
 				preload("res://scripts/cases/recovery_scene.gd").prop(self,"thread" if data.control_tool=="C" else "fray",Vector3.ZERO)

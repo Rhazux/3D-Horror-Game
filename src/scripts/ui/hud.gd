@@ -9,7 +9,7 @@ var _obj_box: VBoxContainer
 var _obj_label: Label
 var _msg: Label
 var _notices: VBoxContainer
-var _inv: HBoxContainer
+var _inv: VBoxContainer
 var _title: VBoxContainer
 var _title_bg: TextureRect   # tmavá skvrna za titulkem (čitelnost proti světlu)
 var _msg_tween: Tween
@@ -132,15 +132,18 @@ func _ready() -> void:
 	root.add_child(_case_status)
 	case_status(0, false)
 
-	_inv = HBoxContainer.new()
-	_inv.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	_inv.offset_left = -600
-	_inv.offset_top = -110
-	_inv.offset_right = -48
-	_inv.offset_bottom = -40
-	_inv.alignment = BoxContainer.ALIGNMENT_END
-	_inv.add_theme_constant_override("separation", 26)
+	# Keep access items independent of the bottom tool tray at every text scale.
+	_inv = VBoxContainer.new()
+	_inv.name = "AccessItems"
+	_inv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(_inv)
+	_inv.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_inv.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_inv.offset_right = -48
+	_inv.offset_left = -600
+	_inv.offset_top = 40
+	_inv.offset_bottom = 40
+	_inv.add_theme_constant_override("separation", 6)
 
 	_title_bg = TextureRect.new()
 	var g := GradientTexture2D.new()
@@ -176,6 +179,7 @@ func _ready() -> void:
 	GameState.objective_changed.connect(_on_objective)
 	GameState.notify.connect(_on_notify)
 	GameState.inventory_changed.connect(_on_inventory)
+	_on_inventory() # Restored inventory can precede HUD construction.
 	if GameState.objective != "":
 		_on_objective(GameState.objective)
 
@@ -313,21 +317,39 @@ func _on_notify(text: String, duration: float) -> void:
 
 
 func _on_inventory() -> void:
-	for c in _inv.get_children():
-		c.queue_free()
+	for child in _inv.get_children():
+		_inv.remove_child(child)
+		child.queue_free()
 	for id: String in GameState.inventory:
+		var chip := PanelContainer.new()
+		chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chip.size_flags_horizontal = Control.SIZE_SHRINK_END
+		var backing := StyleBoxFlat.new()
+		backing.bg_color = Color("#091615df")
+		backing.set_border_width_all(1)
+		backing.border_color = Color("#96aaa461")
+		backing.set_corner_radius_all(6)
+		backing.content_margin_left = 10
+		backing.content_margin_right = 14
+		backing.content_margin_top = 3
+		backing.content_margin_bottom = 3
+		chip.add_theme_stylebox_override("panel", backing)
 		var box := HBoxContainer.new()
-		box.add_theme_constant_override("separation", 8)
+		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_theme_constant_override("separation", 10)
 		var icon := TextureRect.new()
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		icon.texture = load("res://assets/textures/icon_%s.png" % id)
-		icon.custom_minimum_size = Vector2(56, 56)
+		icon.custom_minimum_size = Vector2(44, 44)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		box.add_child(icon)
-		var l := UITheme.label(GameState.item_name(id), 18)
-		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		box.add_child(l)
-		_inv.add_child(box)
+		var label := UITheme.label(GameState.item_name(id), GameState.reading_points(18,21,24), Color("#fff5db"))
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		box.add_child(label)
+		chip.add_child(box)
+		_inv.add_child(chip)
 
 
 var _arrival: Tween
@@ -336,6 +358,7 @@ func show_title(title: String, sub: String) -> void:
 	if _arrival: _arrival.kill()
 	# Keep the live objective intact underneath the title transition.
 	_obj_box.position.y = 184.0
+	_inv.position.y = 184.0
 	for c in _title.get_children():
 		c.queue_free()
 	var t := UITheme.title_label(title, 52, Color(0.93, 0.91, 0.85))
@@ -364,7 +387,9 @@ func show_title(title: String, sub: String) -> void:
 	tw.tween_interval(2.0)
 	tw.tween_property(_title, "modulate:a", 0.0, 1.0)
 	tw.parallel().tween_property(_title_bg, "modulate:a", 0.0, 1.0)
-	tw.tween_property(_obj_box,"position:y",40.0,0.0 if GameState.calm_motion else .26).set_trans(Tween.TRANS_SINE)
+	var settle := 0.0 if GameState.calm_motion else 0.26
+	tw.tween_property(_obj_box, "position:y", 40.0, settle).set_trans(Tween.TRANS_SINE)
+	tw.parallel().tween_property(_inv, "position:y", 40.0, settle).set_trans(Tween.TRANS_SINE)
 
 
 func _post_mat() -> ShaderMaterial:

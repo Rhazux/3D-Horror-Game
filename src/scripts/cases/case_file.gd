@@ -67,7 +67,7 @@ var _persons_by_id := {}
 func _init(case_data: Dictionary = {},edition:=3) -> void:
 	c = case_data
 	# A JSON number is a float. Version lists require an exact type match.
-	if int(c.get("gen_version",0)) in [6,7,8]:c.gen_version=int(c.gen_version)
+	if int(c.get("gen_version",0)) in [6,7,8,9]:c.gen_version=int(c.gen_version)
 	survey = Survey.build(c,edition)
 	for id: String in survey.get("extra",{}):
 		_records_by_id[id] = survey.extra[id]
@@ -182,10 +182,10 @@ func known_for_solver() -> Array:
 			var e := ev(id)
 			if e.is_empty() or e["kind"] in ["terminal", "phone"]:
 				continue
-			if int(c.get("gen_version",0)) in [6,7,8] and id in c.work_order and not inquiry.get("backs",{}).has(id):continue
+			if int(c.get("gen_version",0)) in [6,7,8,9] and id in c.work_order and not inquiry.get("backs",{}).has(id):continue
 			if e["kind"] in ["sample", "print", "trait"] and not processed.has(id):
 				continue   # znaky se čtou až v laboratoři / po porovnání s příručkou
-			if int(c.get("gen_version",0)) in [4,5,6,7,8] and id=="krev_utocnika" and not lab_results.any(func(row):return row.trace==id):
+			if int(c.get("gen_version",0)) in [4,5,6,7,8,9] and id=="krev_utocnika" and not lab_results.any(func(row):return row.trace==id):
 				continue
 			if e.get("recording",{}).get("kind","")=="dialogue":
 				var cuts:=preload("res://scripts/cases/ap2_tape.gd").quoted(self,id)
@@ -432,21 +432,21 @@ func unlink(i: int) -> void:
 # ------------------------------------------------------------ nápověda (3 stupně)
 ## Vrátí text nápovědy podle nejbližšího průchozího úkolu a dosud získaných stop.
 func note_reverse(id:String)->void:
-	if int(c.get("gen_version",0)) not in [6,7,8] or not has(id) or id not in c.work_order:return
+	if int(c.get("gen_version",0)) not in [6,7,8,9] or not has(id) or id not in c.work_order:return
 	if not inquiry.has("backs"):inquiry.backs={}
 	if not inquiry.backs.has(id):
 		inquiry.backs[id]=true
 		changed.emit()
 
 func field_pending() -> String:
-	if int(c.get("gen_version",0)) not in [6,7,8]:return ""
+	if int(c.get("gen_version",0)) not in [6,7,8,9]:return ""
 	for id in c.work_order:
 		if not has(id) or unread.has(id) or not inquiry.get("backs",{}).has(id):return id
 	return ""
 
 func field_question() -> String:
 	if c.has("record_scene"):return c.record_prompt
-	if int(c.get("gen_version",0)) not in [6,7,8]:return str(_next_need().get("q",""))
+	if int(c.get("gen_version",0)) not in [6,7,8,9]:return str(_next_need().get("q",""))
 	if field_pending()!="":return c.field_questions[field_pending()]
 	if not has("station_O") and not has("station_X"):return "Which station carries the same seal as the container index?"
 	if not has("station_O") or not has("station_X"):return "Does the impression match the container index? Check the other station if necessary."
@@ -455,7 +455,7 @@ func field_question() -> String:
 func field_lead() -> String:
 	if c.has("record_scene"):
 		if not has("entry"):return c.first_task
-		if not inquiry.get("backs",{}).has("entry"):return "Turn over the service envelope in Evidence."
+		if not inquiry.get("backs",{}).has("entry"):return "Turn over "+ev("entry").title+" in Evidence."
 		if not has("service_audio"):return "Find the service tape in "+c.room_names[ev("service_audio").room]+"."
 		if field_pending()!="":
 			if has(field_pending()):return "Turn over "+ev(field_pending()).title+" in Evidence."
@@ -468,18 +468,18 @@ func field_lead() -> String:
 	if id!="":
 		if has(id):return "Read both sides of %s in Evidence."%display_ev(id).title
 		return c.leads[id]
-	if int(c.get("gen_version",0)) in [6,7,8] and (has("station_O") or has("station_X")):
+	if int(c.get("gen_version",0)) in [6,7,8,9] and (has("station_O") or has("station_X")):
 		if draft_filled()==dims().size():return "Check the sources under each answer, then submit at the building exit."
 		if not has("soupis"):return "Check the attendance list in %s. Who could have been present?"%c.room_names.R
 		if not has("ohledani"):return "Read the examiner’s report at the discovery site."
-	if int(c.get("gen_version",0)) in [6,7,8] and not (has("station_O") and has("station_X")):
+	if int(c.get("gen_version",0)) in [6,7,8,9] and not (has("station_O") and has("station_X")):
 		if c.get("gen_version")==7:return "%s or %s   /   %s"%[c.room_names.O,c.room_names.X,c.final_instruction]
 		return "Check the seal under your flashlight in %s or %s. Use 1, F and E."%[c.room_names.O,c.room_names.X]
 	return str(_next_need().get("q",""))
 
 func hint(level: int) -> String:
 	hints_used += 1
-	if int(c.get("gen_version",0)) in [6,7,8] and (field_pending()!="" or not (has("station_O") or has("station_X"))):
+	if int(c.get("gen_version",0)) in [6,7,8,9] and (field_pending()!="" or not (has("station_O") or has("station_X"))):
 		if level<=1:return field_question()
 		var id:=field_pending()
 		if level==2 or id=="":return field_lead()
@@ -525,7 +525,7 @@ func _next_need_new() -> Dictionary:
 			if references(trace_kind(e.id)).is_empty():
 				return {"q":"Find the examiner’s report for the victim’s reference, or the attendance list for staff cards. Then return to Laboratory.","portable":true}
 			return {"q": "In Laboratory, select a prepared trace and a reference card you have collected.", "portable": true}
-	if int(c.get("gen_version",0)) in [4,5,6,7,8]:
+	if int(c.get("gen_version",0)) in [4,5,6,7,8,9]:
 		if has("predmet") and c.has("property_prompt"):
 			return {"q":c.property_prompt,"portable":true}
 		if has("predmet") and c.trail in ["receipt","relay"] and not has("returns"):
@@ -773,7 +773,7 @@ func _without_traits(e: Dictionary) -> Dictionary:
 # ------------------------------------------------------------ v3: stálé charakteristiky
 func is_v3() -> bool:
 	# Historical S cases also used local generation number 3.
-	return is_new() and int(c.get("gen_version", 0)) in [3,4,5,6,7,8]
+	return is_new() and int(c.get("gen_version", 0)) in [3,4,5,6,7,8,9]
 
 ## Characteristic code of a found trace ("" for other records).
 func trait_code(id: String) -> String:
@@ -1107,7 +1107,7 @@ func grade() -> Dictionary:
 	for k: String in dims():
 		var sup: Array = cited_for(k).filter(func(id: String) -> bool: return has(id))
 		if k=="record":
-			var row:=preload("res://scripts/cases/nc_gen_v8.gd").evaluate(self,sup)
+			var row:=preload("res://scripts/cases/nc_gen_v9.gd").evaluate(self,sup) if c.get("gen_version")==9 else preload("res://scripts/cases/nc_gen_v8.gd").evaluate(self,sup)
 			if row.state==ST_OK:ok_n+=1
 			dims_out.append(row)
 			continue
@@ -1351,19 +1351,20 @@ static func write_snapshot(path: String, snapshot: Dictionary) -> bool:
 	stream.flush()
 	var ok:=stream.get_error()==OK and stream.get_position()==payload.to_utf8_buffer().size()
 	stream.close()
-	if not ok:return false
+	if not ok or FileAccess.get_file_as_string(tmp)!=payload or _slot(tmp).is_empty():return false
 	var previous:=_slot(path)
 	if not previous.is_empty():
 		var same:bool=previous.case.code==snapshot.case.code and str(previous.get("run_id",""))==snapshot.run_id
 		if same:
 			if DirAccess.copy_absolute(path,path+".prev.tmp")!=OK:return false
+			if FileAccess.get_sha256(path)!=FileAccess.get_sha256(path+".prev.tmp"):return false
 			if DirAccess.rename_absolute(path+".prev.tmp",path+".prev")!=OK:return false
 		elif FileAccess.file_exists(path+".prev"):
 			if DirAccess.remove_absolute(path+".prev")!=OK:return false
 	elif FileAccess.file_exists(path) and _slot(path+".prev").is_empty():
 		# Preserve a damaged single-generation legacy slot for manual repair.
 		return false
-	return DirAccess.rename_absolute(tmp,path)==OK
+	return DirAccess.rename_absolute(tmp,path)==OK and FileAccess.get_file_as_string(path)==payload
 
 static func has_save() -> bool:
 	return FileAccess.file_exists(save_path()) or FileAccess.file_exists(save_path()+".prev")

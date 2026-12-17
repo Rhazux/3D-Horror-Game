@@ -44,8 +44,9 @@ func _ready() -> void:
 	_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_prompt.offset_left = -400
 	_prompt.offset_right = 400
-	_prompt.offset_top = 26
-	_prompt.offset_bottom = 60
+	# Keep inspection targets clear, including the lever on the ward call box.
+	_prompt.anchor_top = .62
+	_prompt.anchor_bottom = .62
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_prompt.visible=false
 	_prompt.add_theme_font_size_override("font_size", GameState.reading_points(25,28,31))
@@ -58,8 +59,8 @@ func _ready() -> void:
 	_prompt.add_theme_constant_override("outline_size", 6)
 	_backing(_prompt)
 	_prompt.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	_prompt.offset_top=23
-	_prompt.offset_bottom=33
+	_prompt.offset_top=0
+	_prompt.offset_bottom=10
 	_prompt.grow_horizontal=Control.GROW_DIRECTION_BOTH
 	root.add_child(_prompt)
 	if DisplayServer.get_name() != "headless":

@@ -423,10 +423,13 @@ func trolley(n: Node3D) -> void:
 
 func service(level: Node3D) -> void:
 	var address:String = level.case_data.pavilion
+	# S cases predate numbered maps. The pavilion ID is stable across both formats.
+	var map_id := ["prijem","provoz","zasobovani","hudba"].find(address)
+	if map_id < 0: return
 	for role: String in level.room_rects:
 		var pieces:Array = SERVICE[address].get(role,[]).duplicate()
-		if role in [["A","T","S"],["L","T","S","A"],["S","R","A","V","O"],["L","V","O","R"]][int(level.case_data.map)]:
-			pieces.push_front("station"+str(level.case_data.map))
+		if role in [["A","T","S"],["L","T","S","A"],["S","R","A","V","O"],["L","V","O","R"]][map_id]:
+			pieces.push_front("station"+str(map_id))
 		for i in pieces.size():
 			var key:String = pieces[i]
 			var rect:Rect2 = level.room_rects[role]

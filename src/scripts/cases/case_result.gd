@@ -63,7 +63,7 @@ func show_result(r: Dictionary, meta: Dictionary, from_archive := false, note :=
 				if places.has(record.id):
 					for k in ["field_model","field_sector","field_location"]:
 						if places[record.id].has(k):record[k]=places[record.id][k]
-	if c.get("gen") == "N" and int(c.get("gen_version", 0)) in [1, 2, 3, 4, 5, 6, 7, 8]:
+	if c.get("gen") == "N" and int(c.get("gen_version", 0)) in [1, 2, 3, 4, 5, 6, 7, 8, 9]:
 		var brief := Text.Brief.view(c)
 		meta = meta.duplicate()
 		meta.title = brief.title

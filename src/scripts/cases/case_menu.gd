@@ -370,7 +370,7 @@ func _enter_new() -> void:
 	last_gen_log = []
 	var history := V6.load_history()
 	var starter: bool = sel_diff == 0 and history.get("recent", []).is_empty() and CaseSession.archive().is_empty() and not preload("res://scripts/cases/case_file.gd").has_save()
-	var recipe := preload("res://scripts/cases/nc_gen_v8.gd").generate_new.bind(sel_map,sel_diff,randi()%33554432,history,last_gen_log,starter)
+	var recipe := preload("res://scripts/cases/nc_gen_v9.gd").generate_new.bind(sel_map,sel_diff,randi()%33554432,history,last_gen_log,starter)
 	_job = Thread.new()
 	var job:=_job
 	var c: Dictionary
@@ -589,13 +589,13 @@ func _play_report(c: Dictionary) -> void:
 
 
 func _enter(c: Dictionary, fresh := false) -> void:
-	if int(c.get("gen_version",0)) not in [6,7,8] and not CaseSession.shelve_current():
+	if int(c.get("gen_version",0)) not in [6,7,8,9] and not CaseSession.shelve_current():
 		_busy = false
 		_shelve_failed()
 		return
-	if fresh and int(c.get("gen_version",0)) in [6,7,8]:
+	if fresh and int(c.get("gen_version",0)) in [6,7,8,9]:
 		c["_new_dispatch"]=true
-	if int(c.get("gen_version",0)) in [6,7,8]:c["_service"]=selected_aid
+	if int(c.get("gen_version",0)) in [6,7,8,9]:c["_service"]=selected_aid
 	if String(c.get("type", "")) != "nove":
 		G.push_history(c)
 	CaseSession.pending_case = c
@@ -815,7 +815,7 @@ func _open_code(code: String) -> void:
 		_left.add_child(_heading(tr("archive.case").format({"code": nc.code}), 54))
 		_left.add_child(_typed(tr("archive.enter").format({"pavilion": Terms.pavilion(nc.pavilion), "difficulty": Terms.difficulty(nc.diff), "count": nc.persons.size()}), 22))
 		var go := _big_button(tr("select.enter"), RED)
-		if int(nc.get("gen_version",0)) in [6,7,8]:
+		if int(nc.get("gen_version",0)) in [6,7,8,9]:
 			selected_aid=""
 			var menu:=preload("res://scripts/cases/field_service.gd")
 			var p:=Career.load_profile()

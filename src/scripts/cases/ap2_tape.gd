@@ -4,7 +4,7 @@ const Tracks:=preload("res://scripts/cases/ap2_tracks.gd")
 const Faces:=preload("res://scripts/cases/archive_faces.gd")
 const EDIT:=1
 static func master(k:String)->Dictionary:
-	return Tracks.DATA.get(k,{})
+	return Tracks.DATA.get(k,preload("res://scripts/cases/ap2_field05.gd").DATA.get(k,{}))
 
 static func new_tape(k:String,device:String,ref:String)->Dictionary:
 	var track:=master(k)

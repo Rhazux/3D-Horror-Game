@@ -173,7 +173,7 @@ func save_finished(ok: bool) -> void:
 	_notebook.finish_write(ok)
 
 func _is_field_case() -> bool:
-	return int(f.c.get("gen_version",0)) in [6,7,8]
+	return int(f.c.get("gen_version",0)) in [6,7,8,9]
 
 
 func _ready() -> void:
@@ -3451,6 +3451,7 @@ func _person_page_v3(pid: String) -> void:
 	_right.add_child(_para("Characteristics (personal dossier): " + " · ".join(sig), 17, INK_BLUE))
 	if involved:
 		_right.add_child(_para("In the building that night: " + String(p.detail) + (". " + String(p.relation).left(1).to_upper() + String(p.relation).substr(1) + "." if String(p.get("relation", "")) != "" else "."), 17, INK))
+	if involved and f.c.get("gen_version")==9:_shift_entries(pid)
 	_right.add_child(_heading("Why?", 22))
 	var reasons: Array = f.why(pid)
 	if reasons.is_empty():
@@ -3690,3 +3691,50 @@ func _frame_controls(item:Dictionary)->void:
 		box.opacity=v
 		status.text="Opacity %d%%"%roundi(v*100)
 		f.changed.emit())
+
+## Build the notebook solely from collected public records. Never reveal the
+## private shift simulation or silently correct the recorder's clock.
+func _shift_entries(pid:String)->void:
+	var rows:=[]
+	for id in f.found:
+		if id in f.unread:continue
+		var e:Dictionary=f.ev(id)
+		for fact in e.get("facts",[]):
+			if fact.t=="alibi" and pid in fact.persons:
+				rows.append([int(fact.from),id,Brief.clock_text(fact.from)+" – "+Brief.clock_text(fact.to)+"   "+e.title])
+			if fact.t in ["key_hold","key_return"] and fact.person==pid:
+				var when:int=fact.get("from",fact.get("at",0))
+				rows.append([when,id,Brief.clock_text(when)+"   "+e.title])
+		if id=="service_audio" and f.person(pid).name in e.front:
+			var rec:Dictionary=e.recording
+			var tape:=preload("res://scripts/cases/ap2_tape.gd")
+			var log:Dictionary=tape.state(f,id)
+			for cue in tape.master(rec.asset).cues:
+				if cue[2]!="" and tape.role_name(cue[2])==f.person(pid).name and tape.available(log,cue):
+					rows.append([int(rec.wall_ms/1000)-75600,id,"B "+tape.clock(rec.wall_ms+cue[0])+"   “"+cue[3]+"”"])
+					break
+	if rows.is_empty():return
+	rows.sort_custom(func(a,b):return a[0]<b[0])
+	_right.add_child(_heading("On file",22))
+	_right.add_child(_para("Times as recorded. B is the tape clock. Gaps are unknown.",16,INK_SOFT))
+	var notes:Dictionary=f.inquiry.get_or_add("source_notes",{})
+	for row in rows:
+		var record:String=row[1]
+		var key:=pid+"/"+record
+		var line:=_ink_button(row[2],16)
+		line.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		line.pressed.connect(func():_open_record(pid,record))
+		_right.add_child(line)
+		var bar:=HBoxContainer.new()
+		_right.add_child(bar)
+		for label in ["Claim","Confirmed","Doubt"]:
+			var tag:=_ink_button(label,15)
+			tag.toggle_mode=true
+			tag.button_pressed=notes.get(key,"")==label
+			tag.pressed.connect(func():
+				if f.result.is_empty():
+					if notes.get(key)==label:notes.erase(key)
+					else:notes[key]=label
+					f.changed.emit()
+					_redraw())
+			bar.add_child(tag)

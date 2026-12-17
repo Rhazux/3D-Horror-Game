@@ -32,6 +32,9 @@ func configure(e: Dictionary) -> void:
 
 
 func _ready() -> void:
+	if data.has("experiment") and data.apparatus=="light":
+		_test_unit()
+		return
 	if data.has("fit_test"):
 		_case_model()
 		return
@@ -442,18 +445,28 @@ func _mount_strip()->void:
 	var film:=Mats.solid(Color("#3a281d"),.37)
 	Geo.box(self,Vector3(.188,.001,.087),Vector3(0,.014,-.058),paper,Vector3.ZERO,false)
 	impression=Geo.node(self,Vector3(0,.016,-.058))
-	var row:Dictionary=data.facts[0]
+	var row:Dictionary
+	var edge:String
+	if data.has("experiment"):
+		var cuts:Dictionary={"pane":["I","II"],"wheels":["K","J"],"splice":["41","42"],"carbon":["19","20"],
+			"strap":["3","2"],"gate":["A / 3","A / 5"],"practice":["L","P"],"hook":["V","U"]}
+		var cut:String=cuts[data.experiment][int(data.setting)]
+		row={"seal":cut,"mark":int(cut)-1 if data.experiment=="strap" else 1+int(data.setting)}
+		edge="stud" if data.apparatus=="lift" else "film"
+	else:
+		row=data.facts[0]
+		edge=data.edge_type
 	var serial:=Geo.label(impression,row.seal,Vector3(-.052,.0008,0),Vector3(-90,0,0),36,.00066,Color("#342a1e"))
 	serial.outline_size=0
 	Geo.box(impression,Vector3(.090,.002,.048),Vector3(.024,0,0),film,Vector3.ZERO,false)
-	if data.edge_type=="notch":
+	if edge=="notch":
 		for i in 5:
 			if i==1 or (i==3 and int(row.mark)==1):continue
 			Geo.box(impression,Vector3(.013,.002,.0096),Vector3(.075,0,-.0192+i*.0096),film,Vector3.ZERO,false)
 	else:
 		for i in int(row.mark)+1:
 			var at:=Vector3(.023+i*.021,.0016,0)
-			if data.edge_type=="stud":
+			if edge=="stud":
 				Geo.cyl(impression,.007,.002,at,Mats.solid(Color("#be964a"),.43,.68),Vector3.ZERO,16)
 			else:Geo.box(impression,Vector3(.006,.0007,.045),at,paper,Vector3.ZERO,false)
 	for i in 8:
@@ -531,6 +544,11 @@ func _cycle_catch()->void:
 	await motion.finished
 
 func reveal_edge()->void:
+	if data.has("experiment") and data.apparatus=="light":
+		signal_lens.show()
+		sleeve.rotation.x=-.83
+		await _cycle_unit()
+		return
 	if data.has("fit_test"):
 		await _cycle_catch()
 		return
@@ -540,3 +558,59 @@ func reveal_edge()->void:
 	animation.tween_property(sleeve,"rotation:x",-1.56,.33).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	animation.tween_interval(.43)
 	await animation.finished
+
+var signal_lens:Node3D
+var desk_button:Node3D
+
+func _test_unit()->void:
+	var coat:=Mats.solid(Color("#475954"),.52,.24)
+	var ivory:=Mats.solid(Color("#c5b794"),.67)
+	var steel:=Mats.solid(Color("#756f60"),.34,.73)
+	var dark:=Mats.solid(Color("#241f1a"),.55)
+	Geo.box(self,Vector3(.229,.036,.158),Vector3(0,.018,0),coat)
+	Geo.box(self,Vector3(.221,.005,.150),Vector3(0,.038,0),steel,Vector3.ZERO,false)
+	Geo.box(self,Vector3(.214,.002,.142),Vector3(0,.042,0),ivory,Vector3.ZERO,false)
+	for sx in [-1,1]:
+		for sz in [-1,1]:
+			var p:=Vector3(.098*sx,.044,.061*sz)
+			Geo.cyl(self,.004,.002,p,steel,Vector3.ZERO,10)
+			Geo.box(self,Vector3(.006,.0005,.001),p+Vector3.UP*.0012,dark,Vector3.ZERO,false)
+	var legend:String={"round":"04    /    CALL","blackout":"AISLE    /    TEST","weight":"ZERO    /    KG","door":"DOOR    /    LOAD"}[data.experiment]
+	var title:=Geo.label(self,legend,Vector3(0,.0437,-.053),Vector3(-90,0,0),35,.00068,Color("#202321"))
+	title.outline_size=0
+	title.shaded=true
+	Geo.cyl(self,.021,.005,Vector3(-.059,.046,-.005),dark,Vector3.ZERO,28)
+	signal_lens=Geo.node(self,Vector3(-.059,.049,-.005))
+	var amber:=Mats.solid(Color("#ff9d27"),.26).duplicate() as StandardMaterial3D
+	amber.emission_enabled=true
+	amber.emission=Color("#ff7317")
+	amber.emission_energy_multiplier=1.5
+	Geo.cyl(signal_lens,.016,.009,Vector3.ZERO,amber,Vector3.ZERO,32)
+	desk_button=Geo.node(self,Vector3(-.059,.049,.043))
+	Geo.box(desk_button,Vector3(.043,.011,.021),Vector3.ZERO,coat,Vector3.ZERO,false)
+	var mute:=Geo.label(desk_button,"MUTE" if data.experiment=="round" else "TEST",Vector3(0,.006,0),Vector3(-90,0,0),19,.00054,Color("#f5e8cb"))
+	mute.outline_size=0
+	Geo.box(self,Vector3(.069,.004,.085),Vector3(.043,.045,.009),coat,Vector3.ZERO,false)
+	Geo.box(self,Vector3(.012,.002,.065),Vector3(.043,.048,.009),dark,Vector3.ZERO,false)
+	Geo.cyl(self,.009,.048,Vector3(.043,.054,-.012),steel,Vector3(0,0,90),18)
+	sleeve=Geo.node(self,Vector3(.043,.054,-.012))
+	Geo.box(sleeve,Vector3(.008,.006,.052),Vector3(0,0,.026),steel,Vector3.ZERO,false)
+	Geo.box(sleeve,Vector3(.032,.014,.013),Vector3(0,0,.050),dark,Vector3.ZERO,false)
+	sleeve.rotation.x=-.83
+	_hit(Vector3(.24,.112,.166),Vector3(0,.056,0))
+	add_to_group("field_records")
+
+func _cycle_unit()->void:
+	var t:=create_tween().set_trans(Tween.TRANS_SINE)
+	t.tween_property(desk_button,"position:y",.044,.13)
+	t.tween_callback(GameState.play_3d.bind("flashlight_click",global_position,-6.,.79))
+	t.tween_property(desk_button,"position:y",.049,.21)
+	t.tween_interval(.62)
+	t.tween_property(sleeve,"rotation:x",-.055,.33)
+	t.tween_callback(GameState.play_3d.bind("flashlight_click",global_position,-6.,1.04))
+	t.tween_callback(signal_lens.hide)
+	if data.experiment=="door" and data.setting==1:
+		t.tween_property(sleeve,"rotation:x",-.83,.16)
+		t.tween_callback(signal_lens.show)
+	t.tween_interval(.51)
+	await t.finished

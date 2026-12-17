@@ -135,7 +135,7 @@ func _ready() -> void:
 	_say("FLOW: " + ("PASS" if fails.is_empty() else "FAIL (%d)" % fails.size()))
 	var fa := FileAccess.open("user://flow_test.log", FileAccess.WRITE)
 	fa.store_string("\n".join(lines))
-	get_tree().quit()
+	GameState.quit_game()
 
 
 func _dialog_text(dlg: Node) -> String:

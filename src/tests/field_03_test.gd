@@ -10,7 +10,7 @@ func _check(ok:bool,what:String)->void:
 	else:print("PASS ",what)
 
 func _ready()->void:
-	if DataDir.is_default() or not (DataDir.root.contains("QA019-Field03") or DataDir.root.contains("QA019-Field04")):
+	if DataDir.is_default() or not (DataDir.root.contains("QA019-Field03") or DataDir.root.contains("QA019-Field04") or DataDir.root.contains("QA019-Field05")):
 		get_tree().quit(4)
 		return
 	await get_tree().process_frame
@@ -66,7 +66,7 @@ func _ready()->void:
 	_check(clocks.shifted(clocks.seconds("23:55"),300,"2024-12-31")=="2025-01-01  00:00:00","midnight")
 	_check(clocks.shifted(clocks.seconds("12:30"),0).contains("unknown") and clocks.seconds("24:35")==-999999,"missing date")
 	print("FIELD03 ", "FAIL" if failed else "PASS")
-	get_tree().quit(int(failed))
+	GameState.quit_game(int(failed))
 
 func _check_bounds(ctrl:Control,i:int)->void:
 	if ctrl.position.x+ctrl.size.x>1440 or ctrl.position.y+ctrl.size.y>810:

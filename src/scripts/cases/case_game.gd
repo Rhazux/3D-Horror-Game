@@ -72,6 +72,7 @@ func _take_custody(fresh:bool,service:String)->bool:
 	if service!="":
 		if not Career.reserve_aid(file.run_id,service):return false
 		file.inquiry.aid=service
+	if fresh and file.c.get("gen_version")==9:file.inquiry.dispatch_origin=true
 	if not _autosave():
 		if service!="":Career.release_aid(file.run_id)
 		return false
@@ -118,12 +119,16 @@ func _ready() -> void:
 	if file.run_id == "":
 		# nový pokus; starší uložená hra bez čísla pokusu navazuje na svůj archivní záznam
 		file.run_id = ("legacy-" + String(file.c.get("code", ""))) if not save.is_empty() else "%d-%d" % [int(Time.get_unix_time_from_system()), randi() % 100000]
-	var field_case:bool=int(file.c.get("gen_version",0)) in [6,7,8]
-	var errs: Array = preload("res://scripts/cases/nc_gen_v8.gd").validate(file.c) if file.c.get("gen_version")==8 else (FieldEdition.validate(file.c) if field_case else file.gen().validate(file.c))
+	var field_case:bool=int(file.c.get("gen_version",0)) in [6,7,8,9]
+	var errs: Array = preload("res://scripts/cases/nc_gen_v9.gd").validate(file.c) if file.c.get("gen_version")==9 else preload("res://scripts/cases/nc_gen_v8.gd").validate(file.c) if file.c.get("gen_version")==8 else (FieldEdition.validate(file.c) if field_case else file.gen().validate(file.c))
 	if file.c.get("gen_version")==7:errs=preload("res://scripts/cases/nc_gen_v7.gd").validate(file.c)
 	if field_case and not errs.is_empty():
 		_cannot_start("Case validation failed. Your previous file was kept.")
 		return
+	if not save.is_empty() and file.c.get("gen_version")==9 and file.inquiry.get("dispatch_origin",false):
+		# If the first autosave survived a crash before history was committed,
+		# recover a real dispatch exactly once. Manual code replays never set this flag.
+		if not FieldEdition.load_history().seen.has(file.c.code):FieldEdition.push_history(file.c)
 	report["validate"] = errs
 	if not errs.is_empty():
 		push_warning("Spis neprošel kontrolou: %s" % "; ".join(errs))
@@ -224,7 +229,7 @@ func _ready() -> void:
 	hud.case_total = 0
 	pause = PauseMenu.new()
 	pause.case_mode = true
-	pause.before_leave = _save_before_leave
+	pause.departure = _pause_departure
 	add_child(pause)
 	_canvas = CanvasLayer.new()
 	_canvas.layer = 28
@@ -298,6 +303,9 @@ func _ready() -> void:
 	loading.finish()
 	GameState.play_time = file.play_time   # Continue Case keeps the time spent on this case
 	GameState.timing = true
+	_old_auto_quit=get_tree().auto_accept_quit
+	_own_close=true
+	get_tree().auto_accept_quit=false
 	_ready_done = true
 	_t_ready = Time.get_ticks_msec()
 	var lv: Dictionary = CaseLibrary.LEVELS[int(file.c["level"])]
@@ -597,7 +605,17 @@ func _on_exit_choice(act: String) -> void:
 
 ## Odevzdání protokolu: vyhodnotit, zapsat výsledek do archivu a teprve potom smazat rozehranou pozici.
 func _submit() -> void:
-	_autosave()
+	if _depart!="" or not file.result.is_empty():return
+	_depart="submitting"
+	var filed:=await _save_before_leave()
+	if not is_inside_tree():return
+	_depart=""
+	if not filed:
+		_depart="submit"
+		_failure_message="The report draft could not be saved. Check disk space and write access."
+		report["archive_ok"]=false
+		_show_save_failure()
+		return
 	if not file.result.is_empty():
 		return   # dvojí odevzdání
 	var r: Dictionary = file.submit()
@@ -619,13 +637,13 @@ func _submit() -> void:
 	if ok:
 		CaseFileScript.clear_save()
 	else:
-		# zápis selhal: pozice zůstane ve stavu před odevzdáním, aby šlo odevzdat znovu
-		var keep_r: Dictionary = file.result
-		file.result = {}
-		file.solved = false
-		file.save()
-		file.result = keep_r
-		note = CaseSession.last_error if CaseSession.last_error!="" else tr("archive.write_failed")
+		file.result={}
+		file.solved=false
+		report["archive_ok"]=false
+		_depart="submit"
+		_failure_message="The report was not filed. Your saved draft is still available."
+		_show_save_failure()
+		return
 	report["submitted"] = r
 	report["archive_ok"] = ok
 	var attempt_no := 0
@@ -1054,7 +1072,6 @@ class Exposure extends RefCounted:
 var _photo_thread: Thread
 var _pending_photo: Dictionary = {}
 var _readback: Exposure
-var _quit_after_photo := false
 var _restore_auto_quit := false
 var _last_photo_async := false
 
@@ -1130,8 +1147,6 @@ func _record_photo(success:bool)->void:
 		if not is_inside_tree():return
 	_pending_photo={}
 	get_tree().auto_accept_quit = _restore_auto_quit
-	if _quit_after_photo:
-		GameState.quit_game()
 	GameState.show_message(tr("Field photograph saved") if success else tr("Unable to save photograph"),2.)
 	if manual:item_transition=false
 
@@ -1139,6 +1154,7 @@ func _exit_tree() -> void:
 	_join_save()
 	if not _pending_photo.is_empty():
 		get_tree().auto_accept_quit = _restore_auto_quit
+	if _own_close:get_tree().auto_accept_quit=_old_auto_quit
 	if _readback:
 		RenderingServer.call_on_render_thread(_readback.release)
 		_readback = null
@@ -1378,12 +1394,8 @@ func _stand_up() -> void:
 
 # ------------------------------------------------------------ průběh, události, uložení
 func _notification(what: int) -> void:
-	# Closing the window (title bar X, Alt+F4) keeps the case: save before the engine quits.
-	if what == NOTIFICATION_WM_CLOSE_REQUEST and _ready_done and file != null and file.intro_seen:
-		if not _pending_photo.is_empty():
-			_quit_after_photo = _restore_auto_quit
-			return
-		_autosave()
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and _own_close and is_inside_tree():
+		_departure("quit")
 
 
 func _process(delta: float) -> void:
@@ -1423,7 +1435,7 @@ func _entered(role: String) -> void:
 func _on_case_changed() -> void:
 	if not _ready_done:
 		return
-	if int(file.c.get("gen_version",0)) in [6,7,8]:
+	if int(file.c.get("gen_version",0)) in [6,7,8,9]:
 		GameState.set_objective(file.field_question())
 	if desk.visible: terminal_save.start()
 	hud.case_status(file.found_evidence().size(), file.solved)
@@ -1443,7 +1455,7 @@ func _queue_scare(id: String) -> void:
 
 
 func _scare(id: String) -> void:
-	if int(file.c.get("gen_version",0)) in [6,7,8]:
+	if int(file.c.get("gen_version",0)) in [6,7,8,9]:
 		dread.request_room_event()
 	elif is_instance_valid(_ambience):
 		_ambience.spatial_event(id=="navrat")
@@ -1485,6 +1497,7 @@ func _join_save() -> void:
 
 
 func _save_in_background() -> void:
+	if _depart!="" and _pending_photo.is_empty():return
 	if DisplayServer.get_name() == "headless":
 		_autosave()
 		return
@@ -1514,7 +1527,7 @@ func _prepare_save() -> bool:
 		return false   # odevzdaný spis se už neukládá (pozice se po zápisu do archivu maže)
 	if desk and desk.visible: desk.remember()
 	if desk and desk.has_method("save_started"):desk.save_started()
-	if dread and int(file.c.get("gen_version",0)) in [6,7,8]:file.inquiry.atmosphere=dread.snapshot_clock()
+	if dread and int(file.c.get("gen_version",0)) in [6,7,8,9]:file.inquiry.atmosphere=dread.snapshot_clock()
 	file.map_revision = "hospital-original" if level is OriginalHospital else "pavilion"
 	file.player_pos = player.global_position
 	file.player_yaw = player.rotation.y
@@ -1537,19 +1550,126 @@ func _autosave() -> bool:
 
 
 func _shelve() -> void:
-	_autosave()
-	report["shelved"] = CaseSession.archive_put(file.to_dict(), "rozpracovaný")
-	if leave_scene:
-		GameState.change_scene("res://scenes/records_office.tscn")
+	_departure("office")
 
 
 func _finished(action: String) -> void:
-	_autosave()
-	CaseSession.archive_put(file.to_dict(), "rozpracovaný")
-	get_tree().paused = false
-	match action:
-		"novy":
-			CaseMenu.open_new_on_menu = true
-			GameState.change_scene("res://scenes/records_office.tscn")
-		_:
-			GameState.change_scene("res://scenes/records_office.tscn")
+	_departure("novy" if action=="novy" else "office")
+
+
+var _own_close := false
+var _old_auto_quit := true
+var _depart := ""
+var _save_alert: ConfirmationDialog
+var _discard_warning := false
+var _failure_message := ""
+var _was_captured := false
+
+
+func _pause_departure(target: String) -> void:
+	_departure("quit" if target.is_empty() else "office")
+
+
+func _depart_forever(action: String) -> void:
+	if not leave_scene:
+		_depart=""
+		return
+	if action=="quit":
+		GameState.quit_game()
+		return
+	get_tree().paused=false
+	GameState.reading_case=false
+	if action=="novy":CaseMenu.open_new_on_menu=true
+	GameState.change_scene("res://scenes/records_office.tscn")
+
+
+# A checkpoint and its archive entry must come from the same exact, read-back
+# document. Never advance on the strength of the older recovery slot.
+func _depart_write() -> bool:
+	_join_save()
+	if not _prepare_save():return false
+	var doc:Dictionary=file.to_dict()
+	doc["checkpoint_id"]=Crypto.new().generate_random_bytes(16).hex_encode()
+	var path:=ProjectSettings.globalize_path(CaseFileScript.save_path())
+	_failure_message="The working file could not be verified. Check disk space and write access."
+	var ok:bool=CaseFileScript.write_snapshot(path,doc)
+	var saved:=CaseFileScript._slot(path) if ok else {}
+	ok=ok and saved.get("checkpoint_id","")==doc.checkpoint_id and saved.get("run_id","")==file.run_id
+	if desk.has_method("save_finished"):desk.save_finished(ok)
+	if not ok:return false
+	_save_t=0.
+	_failure_message="The working file was saved, but its archive copy could not be verified."
+	if not CaseSession.archive_put(saved,"rozpracovaný"):return false
+	var archive:=CaseSession.archive()
+	if CaseSession.archive_blocked:return false
+	for row:Dictionary in archive:
+		if row.get("run_id","")==file.run_id and row.status=="rozpracovaný":
+			return row.save==saved
+	return false
+
+
+func _departure(action:String) -> void:
+	if _depart!="" or GameState._quitting:return
+	_depart=action
+	if not file.result.is_empty() and report.get("archive_ok",false):
+		_depart_forever(action)
+		return
+	report["shelved"]=false
+	while not _pending_photo.is_empty():
+		await get_tree().process_frame
+		if not is_inside_tree():return
+	if not _depart_write():
+		_show_save_failure()
+		return
+	report["shelved"]=true
+	_depart_forever(action)
+
+
+func _show_save_failure() -> void:
+	if not is_instance_valid(_save_alert):
+		_save_alert=ConfirmationDialog.new()
+		_save_alert.process_mode=Node.PROCESS_MODE_ALWAYS
+		_save_alert.theme=UITheme.paper_theme()
+		_save_alert.exclusive=true
+		_save_alert.unresizable=true
+		_save_alert.get_cancel_button().text="Stay here"
+		_save_alert.confirmed.connect(_retry_departure)
+		_save_alert.canceled.connect(_stay_after_failure)
+		_save_alert.add_button("Leave without saving…",true,"discard")
+		_save_alert.custom_action.connect(func(_choice:String):
+			_discard_warning=true
+			_save_alert.title="Leave without saving?"
+			_save_alert.dialog_text="Any changes since your last successful save may be lost.\nThe previous files will stay on disk."
+			_save_alert.get_ok_button().text="Leave anyway"
+			_save_alert.get_cancel_button().grab_focus())
+		add_child(_save_alert)
+	_was_captured=Input.mouse_mode==Input.MOUSE_MODE_CAPTURED
+	get_tree().paused=true
+	GameState.free_cursor()
+	_discard_warning=false
+	_save_alert.title="Your case is still open"
+	_save_alert.get_ok_button().text="Retry save"
+	_save_alert.dialog_text=_failure_message+"\nYou can retry or keep investigating."
+	_save_alert.popup_centered()
+	_save_alert.get_cancel_button().grab_focus()
+
+
+func _stay_after_failure() -> void:
+	_save_alert.hide()
+	_depart=""
+	_discard_warning=false
+	if _was_captured or not (desk.visible or _player_ui.visible or pause.is_open or _intro.visible or _exit_dialog.visible or _result.visible):
+		_resume()
+
+
+func _retry_departure() -> void:
+	_save_alert.hide()
+	var action:=_depart
+	if _discard_warning:
+		_depart_forever(action)
+		return
+	_depart=""
+	if action=="submit":
+		_submit()
+	else:
+		_departure(action)

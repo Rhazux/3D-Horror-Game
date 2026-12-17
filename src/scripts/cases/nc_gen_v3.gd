@@ -317,6 +317,10 @@ static func build_case(map: int, diff: int, seed_v: int, attempt: int, edition: 
 	var W: Array = windows[r.randi() % 3]
 	if revised and edition.get("intercom",false):W=windows[2]
 	var attack: int = W[0] + r.randi_range(60, 540)
+	if revised and edition.has("interval"):
+		W=edition.interval
+		windows=[[W[0]-1800,W[0]-1200],W,[W[1]+900,W[1]+1500]]
+		attack=W[0]+r.randi_range(1,29)
 	var found_t: int = W[1] + r.randi_range(5, 25) * 60
 	if revised: r = _rng(edition.key+["inventory"])
 	var items: Array = M["items"]
@@ -406,6 +410,7 @@ static func build_case(map: int, diff: int, seed_v: int, attempt: int, edition: 
 	var porter: Array = staff[0]
 	# A duty register includes off-site assignments. Preserve the wording of archived V3 codes.
 	ctx["duty_register"] = revised
+	ctx["later_shift"] = edition.has("interval")
 	if revised:
 		_ev(ctx, "soupis", "doc", "", "soupis", "Attendance list",
 			"Evening attendance · %d names still on the duty register, including outside duties. %s." % [names_all.size(), ", ".join(names_all)],
@@ -699,7 +704,9 @@ static func _mech_chain(ctx: Dictionary, culprit: String, alt: String, W: Array)
 		"The rest of the surface is wiped, as if the last person to hold it wore gloves. The key is issued against a signature.", "key_case",
 		[{"t": "print_trace", "marks": prof, "object": "pouzdro"}], {"code": "O-01", "print_of": alt, "marks": prof})
 	var t_out: int = W[0] - r.randi_range(100, 150) * 60
+	if ctx.get("later_shift",false):t_out = W[0]-42*60
 	var t_back: int = W[0] - r.randi_range(45, 75) * 60
+	if ctx.get("later_shift",false):t_back = W[0]-32*60
 	var t_hand: int = W[0] - r.randi_range(6, 20) * 60
 	var t_k: int = t_back + r.randi_range(8, maxi(9, (t_hand - t_back) / 60 - 8)) * 60
 	_ev(ctx, "vydejka_klic", "doc", "", "vydejka", "Key issue register",
@@ -918,6 +925,7 @@ static func _finish(ctx: Dictionary, culprit: String, alt: String, W: Array, ite
 	var seen_by: Array = (c["persons"] as Array).filter(func(p: Dictionary) -> bool: return p["id"] != culprit and p["id"] != theory)
 	var sb: Dictionary = seen_by[rs.randi() % seen_by.size()] if not seen_by.is_empty() else tp
 	var t_seen: int = W[0] - rs.randi_range(12, 35) * 60
+	if ctx.get("later_shift",false):t_seen=W[0]-37*60
 	var found: int = int(c["found_time"])
 	var intro := "%s, %s. At %s the night staff found %s, %s, dead in the %s." % [M["name"], c["date"], ck(found), v["name"], v["role"], rn[c["find_place"]]]
 	var known_lines := ["Time of discovery: %s." % ck(found)]

@@ -9,6 +9,7 @@ var is_open := false
 ## V samostatném případu: místo restartu „Uložit a odložit spis“, před odchodem uložit.
 var case_mode := false
 var before_leave: Callable
+var departure: Callable
 var _leaving := false
 var _error_label: Label
 var _side_box: PanelContainer
@@ -102,6 +103,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _leave(scene: String) -> void:
 	if _leaving:
+		return
+	if departure.is_valid():
+		departure.call(scene)
 		return
 	_leaving = true
 	if before_leave.is_valid() and (await before_leave.call()) == false:

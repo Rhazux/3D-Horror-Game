@@ -78,7 +78,7 @@ static func decode_code(code: String) -> Dictionary:
 ## Pravidla, podle kterých spis vznikl (řešič, kontrola a texty hodnocení se řídí jimi).
 static func rules_for(c: Dictionary) -> Variant:
 	var v := int(c.get("gen_version", D.GEN_VERSION))
-	if v in [3,4,5,6,7,8]:
+	if v in [3,4,5,6,7,8,9]:
 		return load("res://scripts/cases/nc_gen_v3.gd")
 	return V1 if v == 1 else load("res://scripts/cases/nc_generator.gd")
 
@@ -93,6 +93,8 @@ static func from_code(code: String) -> Dictionary:
 		return {}
 	if int(d["version"]) == 1:
 		return V1.from_code(code)   # kód vydaný v 0.11: přesně tentýž případ podle původních pravidel
+	if int(d["version"]) == 9:
+		return load("res://scripts/cases/nc_gen_v9.gd").from_code(code)
 	if int(d["version"]) == 8:
 		return load("res://scripts/cases/nc_gen_v8.gd").from_code(code)
 	if int(d["version"]) == 7:
@@ -1027,7 +1029,10 @@ static func solve(c: Dictionary, found: Array) -> Array:
 
 static func _wparse(w: String) -> Array:
 	var a := w.split(" až ")
-	return [_tparse(a[0]), _tparse(a[1])]
+	# Shift windows start in the evening. Earlier editions never cross midnight.
+	var lo:=_tparse(a[0])
+	var hi:=_tparse(a[1])
+	return [lo+86400 if lo < -54000 else lo,hi+86400 if hi < -54000 else hi]
 
 
 static func _tparse(s: String) -> int:

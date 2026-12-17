@@ -129,6 +129,9 @@ func setup(f,id:String,owner_deck)->void:
 	portraits.add_theme_constant_override("separation",7)
 	if rec.asset=="intercom":
 		for role in ["G","O","V"]:card(role)
+	elif rec.get("verified_voices",false):
+		# This copy came with a signed speaker check, even in transcript-only mode.
+		for cue in track.cues:card(cue[2])
 	scroll.size_flags_horizontal=SIZE_EXPAND_FILL
 	scroll.size_flags_stretch_ratio=1.19
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED

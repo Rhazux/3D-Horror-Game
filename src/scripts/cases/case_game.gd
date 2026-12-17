@@ -255,11 +255,8 @@ func _ready() -> void:
 	desk.closed.connect(_desk_closed)
 	desk.shelve_requested.connect(_shelve)
 	desk.finished_requested.connect(_finished)
-	desk.player_requested.connect(func(id: String) -> void:
-		_return_to_tape_card = true
-		desk.remember()
-		desk.hide()
-		open_player(id))
+	desk.player_requested.connect(_record_from_journal)
+	desk.replay_requested.connect(_record_from_journal)
 	file.changed.connect(_on_case_changed)
 	_caption = Label.new()
 	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -576,6 +573,20 @@ func _on_intro_taken() -> void:
 
 
 const DiffName := {0: "Začátečník", 1: "Vyšetřovatel", 2: "Specialista", 3: "Expert"}
+
+
+func _record_from_journal(id:String, index:=-1)->void:
+	_return_to_tape_card=true
+	desk.remember()
+	desk.hide()
+	# The journal already holds the pause. Open the deck before selecting
+	# the line so a rebuild cannot replace the requested position.
+	await _open("recording",id)
+	if index<0 or not is_instance_valid(_player_ui) or not _player_ui.visible:return
+	var panel=_player_ui.conversation
+	if not is_instance_valid(panel) or panel.eid!=id or index>=panel.track.cues.size():return
+	panel.choose(index)
+	if panel.player.stream:panel.replay()
 
 
 func open_player(focus := "") -> void:

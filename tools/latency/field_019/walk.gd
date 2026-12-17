@@ -13,6 +13,23 @@ var exits
 var code := ""
 var mode := "standard"
 var negative := ""
+var capture_visit := false
+const PHOTOS := ["entry", "station_O", "service_audio"]
+
+func take_frame(stem:String, quality:=.97) -> bool:
+	if not active_scene():return false
+	var image:=get_viewport().get_texture().get_image()
+	if image==null or image.is_empty() or image.save_jpg(OS.get_environment("FIELD_TAKE").path_join(stem+".jpg"),quality)!=OK:
+		problem("failed capture "+stem)
+		return false
+	return true
+
+# Pickup.interact() queues the key for deletion. Only a value may cross the input await.
+func capture_id(target) -> String:
+	if not is_instance_valid(target) or target.is_queued_for_deletion():return ""
+	var id=target.get("evidence_id")
+	return id if id in PHOTOS else ""
+
 
 ## Optional visibility probe for matrix.gd. Signatures do not prove that the
 ## camera saw an unoccluded surface. Use the paired captures for pixel review.
@@ -262,6 +279,11 @@ func walk_to(dest:Vector2i)->bool:
 	return true
 
 func operate(n, aim:Vector3)->bool:
+	if not is_instance_valid(n) or n.is_queued_for_deletion():return false
+	var subject:=capture_id(n) if capture_visit else ""
+	var label:String=n.name
+	var id=n.get("evidence_id")
+	var taken=n.get("item_id")
 	var points:Array[Vector2i]=[]
 	var cc:=cell(aim)
 	var physical:bool=(n.get("data") is Dictionary and n.data.get("apparatus","")=="lift") or n.get("kind") in ["sample","print"] or (n.get("kind")=="trait" and n.data.get("method","")=="sample")
@@ -280,9 +302,17 @@ func operate(n, aim:Vector3)->bool:
 	for c in points:
 		if not await walk_to(c):continue
 		await face(aim)
+		if not active_scene() or not is_instance_valid(n):return false
 		if actor._focus!=n and physical:await face(n.global_position)
 		if actor._focus!=n:continue
+		if not subject.is_empty():
+			await frames(9)
+			if not take_frame(subject+"-site"):return false
+		if not active_scene() or not is_instance_valid(n) or n.is_queued_for_deletion() or actor._focus!=n:return false
 		await key("interact")
+		if not subject.is_empty():
+			await frames(26)
+			if not take_frame(subject+"-action"):return false
 		await frames(4)
 		# animated actions (brush, swab, flash) finish in real time; wait for them
 		for w in 600:
@@ -294,23 +324,28 @@ func operate(n, aim:Vector3)->bool:
 			if settle>12 and not game.item_transition and actor.controls_enabled:break
 			await frames(1)
 		await frames(15)
-		if physical and not game.file.has(n.evidence_id) and (game.desk.visible or game._player_ui.visible):
-			print("FOLLOW UP ",n.name," ",game.desk._tab)
+		if not active_scene():return false
+		if taken!=null:
+			var accepted:bool=gs.has_item(taken)
+			print("PICKUP ",taken," received ",accepted," retired ",not is_instance_valid(n))
+			return accepted
+		if physical and not game.file.has(id) and (game.desk.visible or game._player_ui.visible):
+			print("FOLLOW UP ",label," ",game.desk._tab)
 			await close_panels()
-		if physical and not game.file.has(n.evidence_id) and actor._focus==n and game.file.held_tool in ["sample","print","tweezers","lift_tape"]:
+		if physical and not game.file.has(id) and is_instance_valid(n) and actor._focus==n and game.file.held_tool in ["sample","print","tweezers","lift_tape"]:
 			await key("interact")
 			for i in 230:
-				if not n._busy:break
+				if not is_instance_valid(n) or not n._busy:break
 				await frames(1)
 			await frames(32)
-			if not game.file.has(n.evidence_id):
+			if not game.file.has(id):
 				await close_panels()
 				continue
-		if physical and not game.file.has(n.evidence_id):
+		if physical and not game.file.has(id):
 			await close_panels()
 			continue
 		return true
-	print("MISS ",n.name," ",cell(actor.position)," target ",cell(aim)," stances ",points.size()," ",last_reason)
+	print("MISS ",label," ",cell(actor.position)," target ",cell(aim)," stances ",points.size()," ",last_reason)
 	return false
 
 func visible_report(panel: Node, expected: Dictionary) -> bool:
@@ -342,7 +377,10 @@ func report_action(id:String) -> bool:
 
 func close_panels():
 	for i in 4:
-		if game._player_ui.visible:await button(game._player_ui,tr("deck.close"))
+		if game._player_ui.visible:
+			var deck=game._player_ui
+			if is_instance_valid(deck.get("conversation")):await button(deck,"Close  [X]")
+			else:await button(deck,tr("deck.close"))
 		elif game.desk.visible:await key("ui_cancel")
 		else:break
 		await frames(14)
@@ -503,6 +541,8 @@ func search_floor():
 		if is_instance_valid(n):todo.append([n,n.position+Vector3.UP*.05,"key"])
 	for n in game.level.evidence_nodes.values():
 		if is_instance_valid(n) and n.kind not in ["terminal","phone","intro"]:todo.append([n,n.position+Vector3.UP*(.50 if n.kind=="seat" else .035),n.evidence_id])
+	if capture_visit:
+		todo=todo.filter(func(pair):return pair[2] in ["entry","control","route_book","station_O","service_audio","key"])
 	print("FLOOR ",todo.size()," objects, ",game.file.found.size()," on file")
 	var progress:=true
 	while progress and not todo.is_empty():
@@ -524,6 +564,22 @@ func search_floor():
 			print("TARGET ",pair[2]," ",pair[1]," cell ",cell(pair[1]))
 			if not await operate(n,pair[1]):continue
 			if not active_scene():return
+			if capture_visit and pair[2] in PHOTOS:
+				await frames(32)
+				if not take_frame(pair[2],.96):return
+				if pair[2]=="service_audio":
+					var panel=game._player_ui.get("conversation")
+					if not is_instance_valid(panel):problem("service deck");return
+					panel.seek(8650,true)
+					await frames(9)
+					if not take_frame("call"):return
+					await frames(18)
+					if not await button(panel,"Transcript"):problem("no transcript");return
+					for line in panel.track.cues.size():
+						panel.shown[line].pressed.emit()
+						await frames(2)
+						if not panel.cite.disabled:panel.cite.pressed.emit()
+					print("EXCERPTS ",panel.ledger.cites.size())
 			if pair[2] in ["entry","control","route_book","issue","transfer","index_card"]:
 				for wait_frame in 360:
 					if not active_scene():return
@@ -549,6 +605,9 @@ func search_floor():
 				todo.erase(pair)
 				progress=true
 			if resume_first and (not with_aid or (game.file.has("entry") and game.file.has("control"))) and game.file.display_evidence().size()>=3 and not game.file.inquiry.get("backs",{}).is_empty():return
+	if capture_visit and not todo.is_empty():
+		problem("incomplete visit")
+		return
 	if not todo.is_empty():print("REMAIN ",todo.map(func(pair):return pair[2]))
 
 func problem(reason:String):
@@ -559,6 +618,25 @@ func problem(reason:String):
 		print("ITEMS ",gs.inventory," ACTOR ",actor.global_position if actor else "-")
 	print("CASE FAIL ",code," ",mode," ",reason," distance ",walked)
 	get_tree().quit(1)
+
+func _retired_pickups()->void:
+	for tick in 130:await frames(1)
+	for batch in 12:
+		var list:=[]
+		var tags:=[]
+		for i in 128:
+			var node=load("res://scripts/interact/pickup.gd").new()
+			tags.append(capture_id(node))
+			list.append(node)
+			node.queue_free()
+		await frames(4)
+		for index in list.size():
+			if is_instance_valid(list[index]) or tags[index]!="" or capture_id(list[index])!="":
+				print("FAIL pickup lifetime")
+				get_tree().root.get_node("GameState").quit_game(1)
+				return
+	print("PICKUP LIFETIME 1536 OK")
+	get_tree().root.get_node("GameState").quit_game()
 
 func run():
 	await frames(3)
@@ -573,7 +651,16 @@ func run():
 	with_aid="--with-aid" in OS.get_cmdline_user_args()
 	if resume_first and resume_second:problem("conflicting restart phases");return
 	if mode=="night" and (resume_first or resume_second or with_aid):problem("restart needs normal archive entry");return
-	if not isolated or code=="":problem("profile or code");return
+	if not isolated or load("res://scripts/autoload/data_dir.gd").is_default():
+		get_tree().quit(4)
+		return
+	if "--pickup-lifetime" in OS.get_cmdline_user_args():
+		await _retired_pickups()
+		return
+	if code=="":problem("profile or code");return
+	capture_visit="--capture-record" in OS.get_cmdline_user_args()
+	if capture_visit and (DisplayServer.get_name()=="headless" or not OS.get_environment("FIELD_TAKE").is_absolute_path()):
+		problem("record capture needs a window and FIELD_TAKE");return
 	gs=get_tree().root.get_node("GameState")
 	var session=load("res://scripts/cases/case_session.gd")
 	var gen=load("res://scripts/cases/nc_generator.gd")
@@ -632,8 +719,16 @@ func run():
 	await frames(32)
 	if game.desk.visible or not actor.controls_enabled:problem("map return");return
 	if resume_second and not await restart_check():problem("restored archive, note or service");return
+	if capture_visit and not take_frame("arrival"):return
 	await search_floor()
 	if not active_scene():return
+	if capture_visit:
+		for id in ["entry","control","route_book","service_audio","station_O"]:
+			if not game.file.has(id):problem("missing "+id);return
+		if not game.file.field_pending().is_empty():problem("incomplete observation");return
+		print("VISIT COMPLETE ",game.file.found)
+		gs.quit_game()
+		return
 	await close_panels()
 	if not resume_second:
 		if not await checkpoint():problem("pinned record or consultation");return

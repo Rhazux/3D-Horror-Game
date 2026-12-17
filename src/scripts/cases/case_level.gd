@@ -13,7 +13,7 @@ var joinery=preload("res://scripts/cases/premise_detail.gd").new()
 var hall_record := ""
 
 const Evidence := preload("res://scripts/cases/case_evidence.gd")
-const C := 8.25                 # rozměr buňky (místnosti) v metrech
+const C := preload("res://scripts/cases/night_travel.gd").PITCH                 # rozměr buňky (místnosti) v metrech
 const DOOR_W := 1.2
 const BACK := 0.13              # odstup zadní strany nábytku od osy zdi
 const DOOR_SWING := 90.0        # otevřené křídlo stojí kolmo ke zdi; jeho místo se počítá do průchodnosti
@@ -1130,8 +1130,8 @@ func _case_landmarks() -> void:
 				if _active(r):
 					_cable_tray(r)
 		"zasobovani":
-			_handover_window("R")
-			_pavilion_sound("R", "stores_vent", 2.3)
+			var hatch_room := _handover_window("R")
+			_pavilion_sound(hatch_room, "stores_vent", 2.3)
 			for r: String in ["V", "R", "S"]:
 				if _active(r):
 					_route_stripes(r)
@@ -1298,10 +1298,24 @@ func _cable_tray(r: String) -> void:
 
 
 ## Výdejní okno: zeď s otvorem, pultík a cedule „VÝDEJ“.
-func _handover_window(r: String) -> void:
+func _handover_window(r: String) -> String:
 	if not _active(r):
-		return
-	var spot := _wall_spot(r, 1.5, 0.45)
+		return r
+	# A wall fixture must never turn into a freestanding obstacle on a busy floor.
+	var spot := _wall_spot(r, 1.5, 0.45, false, true)
+	if spot.is_empty():
+		var state := _rng.state
+		for option: String in ["S", "L", "V", "T"]:
+			if not _active(option):continue
+			spot = _wall_spot(option, 1.5, 0.45, false, true)
+			if not spot.is_empty():
+				r = option
+				break
+		_rng.state = state
+		if spot.is_empty():
+			push_warning("No clear wall for the dispatch hatch")
+			build_log.append("No clear wall for the dispatch hatch")
+			return r
 	var pos: Vector3 = spot[0]
 	var rot: float = spot[1]
 	var b := Basis(Vector3.UP, deg_to_rad(rot))
@@ -1329,6 +1343,7 @@ func _handover_window(r: String) -> void:
 	landmark_eye = pos + fwd * 3.2 + b * Vector3(1.4, 0, 0) + Vector3(0, 1.65, 0)
 	Geo.collider(self, Vector3(1.5, 2.5, 0.45), pos + Vector3(0, 1.25, 0), Vector3(0, rot, 0))
 	_add_access(r, pos + fwd * 0.7)
+	return r
 
 
 ## Barevné trasy na podlaze (žlutá příjem, modrá výdej) ke dveřím místnosti.
@@ -1543,7 +1558,11 @@ func _case_evidence() -> void:
 ## Místo u zdi pro stojící předmět (terminál, telefon). Vrací [pozice, natočení].
 func _wall_spot(role: String, w: float, d: float, wall_mounted := false, require_wall := false) -> Array:
 	var rect: Rect2 = room_rects[role]
-	for tries in 160 + 4 * 51:
+	# Keep every previously successful placement and the RNG stream. For a required
+	# fixture try finer offsets only after the old 13 cm steps have all failed.
+	const COARSE_END := 160 + 4 * 51
+	var fine_steps := ceili((maxf(rect.size.x, rect.size.y) - 1.6) * 100.0) if require_wall else 0
+	for tries in COARSE_END + 4 * maxi(0, fine_steps - 1):
 		# 1. průchod: střed zdí; 2. průchod: celá délka zdi; 3. průchod: menší volné místo před stopou
 		var lo := 0.2 if tries < 40 else 0.04
 		var front_d := 1.0 if tries < 110 else 0.6
@@ -1551,6 +1570,8 @@ func _wall_spot(role: String, w: float, d: float, wall_mounted := false, require
 		# Scan the remaining narrow gaps deterministically without changing
 		# the sequence for other rooms when random sampling missed a valid fit.
 		var t := _rng.randf_range(lo, 1.0 - lo) if tries < 160 else floorf((tries-160)*.25)*.02
+		if tries >= COARSE_END:
+			t = (1.0 + floorf((tries - COARSE_END) * .25)) / fine_steps
 		var pos: Vector3
 		var rot := 0.0
 		var off := BACK + d * 0.5

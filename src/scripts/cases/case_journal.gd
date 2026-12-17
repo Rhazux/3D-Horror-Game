@@ -8,6 +8,7 @@ signal closed
 signal shelve_requested
 signal finished_requested(action: String)
 signal player_requested(id: String)
+signal replay_requested(id: String, index: int)
 
 const UI := "res://assets/ui/"
 const F := "res://assets/fonts/"
@@ -1795,9 +1796,7 @@ func _excerpt_list(parent:Container,e:Dictionary)->void:
 		for cue:Array in tape.quoted(f,e.id):
 			var excerpt:=_ink_button("▶  "+tape.timecode(cue[0])+"   "+tape.role_name(cue[2]),21)
 			excerpt.pressed.connect(func():
-				logbook.ms=cue[0]
-				logbook.selected=tape.master(e.recording.asset).cues.find(cue)
-				player_requested.emit(e.id))
+				replay_requested.emit(e.id,tape.master(e.recording.asset).cues.find(cue)))
 			parent.add_child(excerpt)
 			parent.add_child(_typed(cue[3],21))
 			if logbook.get("notes",{}).has(cue[5]):parent.add_child(_hand(logbook.notes[cue[5]],23,INK_BLUE))
@@ -2764,13 +2763,14 @@ func _crt_lab_new() -> void:
 func _page_timeline_new() -> void:
 	_left.add_child(_heading(tr("journal.tab.osa"), 50))
 	_left.add_child(_para(tr("timeline.help"), 17, INK_SOFT))
-	if f.has("service_audio"):_excerpt_list(_left,f.ev("service_audio"))
+	var night_shift:=int(f.c.get("gen_version",0))==9
+	if not night_shift and f.has("service_audio"):_excerpt_list(_left,f.ev("service_audio"))
 	# řádek: [čas události (sekundy od 21.00), text, zdroj, přesnost / hodiny, kdy nalezeno (s hry nebo -1), id podkladu, index hypotézy]
 	var rows := []
 	rows.append([int(f.c["found_time"]), tr("timeline.discovery"), tr("timeline.brief"), tr("timeline.official"), -1.0, "uvod", -1])
 	for k: String in f.c.get("known_facts", {}):
 		if k == "window":
-			rows.append([NG_tparse(String(f.c["known_facts"]["window"]).get_slice(" až ", 0)), tr("timeline.interval").format({"window": String(f.c.known_facts.window).replace(" až ", "–").replace(".", ":")}), tr("timeline.brief"), tr("timeline.official"), -1.0, "uvod", -1])
+			rows.append([NG_tparse(String(f.c["known_facts"]["window"]).get_slice(" až ", 0)), tr("timeline.interval").format({"window": String(f.c.known_facts.window).replace(" až ", "–").replace(".", ":")}), tr("timeline.brief"), tr("timeline.official"), -1.0, "uvod", -1, "front", true])
 	var rx := RegEx.new()
 	rx.compile("\\b([01]?[0-9]|2[0-3])[:.]([0-5][0-9])(?:[:.]([0-5][0-9]))?\\b")
 	for e: Dictionary in f.found_evidence():
@@ -2780,6 +2780,16 @@ func _page_timeline_new() -> void:
 		if e.has("recording"):
 			# události ze záznamu: čas podle hodin zařízení, ne čas nemocnice
 			var rec: Dictionary = e["recording"]
+			if night_shift and rec.get("kind","")=="dialogue":
+				# The device can be wrong. Never substitute the internal event time.
+				var tape:=preload("res://scripts/cases/ap2_tape.gd")
+				for cue:Array in tape.quoted(f,e.id):
+					var wall:=int(rec.get("wall_ms",-1))
+					var stamp:=NOTIME if wall<0 else floori((wall+int(cue[0]))/1000.)-21*3600
+					var who:String=tape.role_name(cue[2])
+					var source:String="AP-2   /   tape "+tape.timecode(cue[0])
+					rows.append([stamp,who+"   ·   "+cue[3],source,rec.clock,found_t,e.id,-1,"front",false,cue])
+				continue
 			for index in rec.events.size():
 				var ev: Dictionary = rec.events[index]
 				if not String(shown.recording.events[index].text).strip_edges().is_empty():
@@ -2793,13 +2803,17 @@ func _page_timeline_new() -> void:
 			for m in rx.search_all(txt):
 				var t := (int(m.get_string(1))-21)*3600+int(m.get_string(2))*60+int(m.get_string(3))
 				var prec := tr("timeline.incomplete" if e.get("incomplete",false) else "timeline.entry")
-				rows.append([t,_snip(txt,m.get_start()),String(shown.title)+(" · reverse" if face=="back" else ""),prec,found_t,e.id,-1,face])
+				rows.append([t,_snip(txt,m.get_start()),String(shown.title)+(" · reverse" if face=="back" else ""),prec,found_t,e.id,-1,face,m.get_string(3).is_empty()])
 	for pid: String in f.heard:
 		var p: Dictionary = f.person(pid)
 		rows.append([NOTIME, tr("timeline.says").format({"person": p.name, "statement": f.EvidenceText.statement(f.c, p, p.statement[0])}), tr("timeline.testimony"), tr("timeline.allegation"), -1.0, "", -1])
 	for i in f.timeline_notes.size():
 		var n: Dictionary = f.timeline_notes[i]
-		rows.append([int(n.get("t", NOTIME)), tr("timeline.read_time").format({"record": f.display_ev(n.recording_id).title, "time": NG.tstr(n.t, true).replace(".", ":")}) if n.has("recording_id") else String(n.text), tr("timeline.observation" if n.get("source", "") == "pozorování" else "timeline.hypothesis"), tr("timeline.clock_note" if n.get("source", "") == "pozorování" else "timeline.personal"), -1.0, n.get("source_id",n.get("recording_id","")), i, "back" if n.get("reverse",false) else "front"])
+		rows.append([int(n.get("t", NOTIME)), tr("timeline.read_time").format({"record": f.display_ev(n.recording_id).title, "time": NG.tstr(n.t, true).replace(".", ":")}) if n.has("recording_id") else String(n.text), tr("timeline.observation" if n.get("source", "") == "pozorování" else "timeline.hypothesis"), tr("timeline.clock_note" if n.get("source", "") == "pozorování" else "timeline.personal"), -1.0, n.get("source_id",n.get("recording_id","")), i, "back" if n.get("reverse",false) else "front", n.get("minute_only",false)])
+	if night_shift:
+		# Normalise rows only. Preserve old archives and handwritten notes verbatim.
+		for row:Array in rows:
+			if int(row[0])!=NOTIME:row[0]=Clocks.night_second(int(row[0]))
 	rows.sort_custom(func(a2: Array, b2: Array) -> bool: return int(a2[0]) < int(b2[0]))
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(0, 600)
@@ -2809,9 +2823,18 @@ func _page_timeline_new() -> void:
 	sc.add_child(v)
 	for r: Array in rows:
 		var t := "—" if int(r[0]) == NOTIME else NG.tstr(int(r[0]), int(r[0])%60!=0 or String(r[3]).contains(tr("timeline.camera").format({"clock": ""}).strip_edges())).replace(".", ":")
+		if night_shift and int(r[0])!=NOTIME:t=Clocks.on_paper(int(r[0]),not _minute_stamp(r))
 		var head := HBoxContainer.new()
+		if r.size()>9:
+			var play:=_ink_button("▶  Replay line",16)
+			play.custom_minimum_size.x=110
+			play.pressed.connect(func():
+				var tape:=preload("res://scripts/cases/ap2_tape.gd")
+				replay_requested.emit(r[5],tape.master(f.ev(r[5]).recording.asset).cues.find(r[9])))
+			head.add_child(play)
 		var title := _para("%s   [%s · %s]" % [t,r[3],r[2]],16,RED if r[3]==tr("timeline.official") else INK_SOFT)
 		title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		title.custom_minimum_size.x=96
 		head.add_child(title)
 		if r[5]!="" and f.has(r[5]):
 			var origin := _ink_button("Source",16)
@@ -2844,6 +2867,7 @@ func _page_timeline_new() -> void:
 	var sources := OptionButton.new()
 	sources.theme=_paper_theme()
 	sources.fit_to_longest_item=false
+	sources.clip_text=true
 	sources.add_item("My observation · no record")
 	sources.set_item_metadata(0,"")
 	for entry: Dictionary in f.display_evidence():
@@ -2878,9 +2902,10 @@ func _page_timeline_new() -> void:
 			var parts := tin.text.strip_edges().replace(":", ".").split(".")
 			if parts.size() >= 2:
 				tt = (int(parts[0]) - 21) * 3600 + int(parts[1]) * 60 + (int(parts[2]) if parts.size() > 2 else 0)
+				if night_shift:tt=Clocks.night_second(tt)
 		f.terminal_view.erase("time_draft")
 		f.terminal_view.erase("hypothesis_draft")
-		f.timeline_notes.append({"t": tt, "text": hin.text.strip_edges(), "source_id":_timeline_source, "reverse":_faces.get(_timeline_source,false), "source": "hypotéza", "precision": "vlastní hypotéza"})
+		f.timeline_notes.append({"t": tt, "minute_only":tin.text.strip_edges().replace(":",".").get_slice_count(".")==2, "text": hin.text.strip_edges(), "source_id":_timeline_source, "reverse":_faces.get(_timeline_source,false), "source": "hypotéza", "precision": "vlastní hypotéza"})
 		f.changed.emit()
 		_redraw())
 	_right.add_child(add)
@@ -3539,7 +3564,57 @@ func _person_page_v3(pid: String) -> void:
 		_right.add_child(pb)
 
 const Clocks:=preload("res://scripts/cases/field_clocks.gd")
+# Give the investigator the current, public floor plan. Private duty events
+# and the solution never enter this control.
+func _test_walk(box:VBoxContainer)->void:
+	var paths:=preload("res://scripts/cases/night_travel.gd").new(f.c)
+	var pair:=HBoxContainer.new()
+	var selectors:Array[OptionButton]=[]
+	var result:=_para("Pick two rooms to trace a walk on the current plan.",17,INK_BLUE)
+	result.name="WalkingEstimate"
+	for i in 2:
+		var sel:=OptionButton.new()
+		sel.theme=_paper_theme()
+		sel.fit_to_longest_item=false
+		sel.clip_text=true
+		sel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		sel.add_item("Walk from…" if i==0 else "Walk to…")
+		var key:="walk_"+str(i)
+		for room:String in f.c.roles:
+			sel.add_item(Brief.Terms.room(f.c,room))
+			sel.set_item_metadata(sel.item_count-1,room)
+			if f.terminal_view.get(key,"")==room:sel.select(sel.item_count-1)
+		pair.add_child(sel)
+		selectors.append(sel)
+	var trace:=func(_index):
+		var ends:=[]
+		for i in 2:
+			var sel:=selectors[i]
+			var room:String=sel.get_item_metadata(sel.selected) if sel.selected>0 else ""
+			f.terminal_view["walk_"+str(i)]=room
+			ends.append(room)
+		if "" in ends or ends[0]==ends[1]:
+			result.text="Choose two different rooms to estimate a walk."
+			return
+		var leg:=paths.route(ends[0],ends[1],false,GameState.inventory)
+		if leg.is_empty():
+			result.text="No open route with your current keys. The locks may have been different that night."
+			return
+		var names:=[]
+		for room in leg.via:names.append("Corridor B" if room=="B" else Brief.Terms.room(f.c,room))
+		result.text=" → ".join(names)+"\nAbout %d s   ·   %.1f m   ·   doors %d\nAt a walking pace on today's plan. Furniture and stops can add time."%[leg.seconds,leg.metres,leg.doors]
+	for sel in selectors:
+		sel.item_selected.connect(trace)
+		sel.item_selected.connect(func(_i):edited.emit())
+	box.add_child(pair)
+	box.add_child(result)
+	trace.call(-1)
+
+func _minute_stamp(row:Array)->bool:
+	return row.size()>8 and bool(row[8])
+
 func _compare_times(rows:Array) -> void:
+	var evening:=int(f.c.get("gen_version",0))==9
 	var choices:=rows.filter(func(r:Array):return r[5]!="" and r[0]!=NOTIME and r[6]==-1)
 	if choices.size()<2:return
 	var toggle:=_ink_button("Compare original times   /   test a correction",18)
@@ -3551,7 +3626,7 @@ func _compare_times(rows:Array) -> void:
 		box.visible=not box.visible
 		f.terminal_view.comparing=box.visible)
 	var beginner:=int(f.c.get("diff",f.c.get("level",0)))==0
-	if beginner:box.add_child(_para("Choose a trusted clock for A. Find the same sound or movement on B. Apply the difference to other times on B before testing an alibi.",17,INK_BLUE))
+	if beginner:box.add_child(_para("Choose the same event on two clocks. Use A as your reference and adjust B.",17,INK_BLUE))
 	var pair:=HBoxContainer.new()
 	pair.add_theme_constant_override("separation",12)
 	box.add_child(pair)
@@ -3564,33 +3639,36 @@ func _compare_times(rows:Array) -> void:
 		var select:=OptionButton.new()
 		select.theme=_paper_theme()
 		select.fit_to_longest_item=false
+		select.clip_text=true
 		select.add_item("Choose "+("A" if i==0 else "B")+"…")
 		var key:="event_"+str(i)
 		for r:Array in choices:
 			var id:String=str(r[5])+"@"+str(r[0])+"@"+str(r[1])
-			select.add_item(NG.tstr(int(r[0]),true).replace(".",":")+"  "+String(r[2]).left(19)+" · "+String(r[1]).left(29))
+			var stamp:=Clocks.on_paper(int(r[0]),not _minute_stamp(r)) if evening else NG.tstr(int(r[0]),true).replace(".",":")
+			select.add_item(stamp+"  "+String(r[2]).left(19)+" · "+String(r[1]).left(29))
 			select.set_item_metadata(select.item_count-1,id)
 			if f.terminal_view.get(key,"")==id:select.select(select.item_count-1)
 		col.add_child(select)
 		selectors.append(select)
-		var details:=Label.new()
+		var details:=_para("",18,INK)
+		details.custom_minimum_size.x=80
 		details.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-		details.add_theme_font_size_override("font_size",16)
 		details.add_theme_color_override("font_color",INK)
 		col.add_child(details)
 		description.append(details)
 	var line:=HBoxContainer.new()
 	box.add_child(line)
-	line.add_child(_para("Adjust B (seconds)",17,INK_BLUE))
+	var adjust:=_para("Adjust B (seconds)",17,INK_BLUE)
+	adjust.custom_minimum_size.x=120
+	line.add_child(adjust)
 	var change:=SpinBox.new()
 	change.min_value=-3600
 	change.max_value=3600
 	change.value=f.terminal_view.get("delta_b",0)
 	change.theme=_paper_theme()
 	line.add_child(change)
-	var result:=Label.new()
+	var result:=_para("",18,RED)
 	result.add_theme_color_override("font_color",RED)
-	result.add_theme_font_size_override("font_size",16)
 	result.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(result)
 	var update:=func(_arg):
@@ -3607,21 +3685,34 @@ func _compare_times(rows:Array) -> void:
 			var a:int=choices[selectors[0].selected-1][0]
 			var b:int=choices[selectors[1].selected-1][0]+int(change.value)
 			result.text="Your hypothesis   ·   B %s   ·   B minus A: %+d s\nMatching times alone do not prove a connection."%[Clocks.shifted(b,0),b-a]
-			if beginner:
+			var coarse_a:=evening and _minute_stamp(choices[selectors[0].selected-1])
+			var coarse_b:=evening and _minute_stamp(choices[selectors[1].selected-1])
+			if evening:
+				var b_display:=Clocks.on_paper(b,true)
+				if coarse_b:
+					if b>=10800:b_display=b_display.trim_suffix("  ·  next day")
+					b_display+=" – "+Clocks.on_paper(b+59,true)
+				result.text="Adjusted B   ·   "+b_display+"\nB minus A   ·   "+Clocks.difference(a,b,coarse_a,coarse_b)
+				result.text+="\nCheck the source before treating two events as one."
+			if beginner and not coarse_a and not coarse_b:
 				var correction:=a-int(choices[selectors[1].selected-1][0])
 				result.text+="\nIf these are the same event, "+("add %d s to B."%correction if correction>0 else ("subtract %d s from B."%(-correction) if correction<0 else "no correction is needed."))
 	if beginner:
 		var align:=_ink_button("Align B to my pair",16)
-		line.add_child(align)
+		box.add_child(align)
 		align.pressed.connect(func():
 			if selectors[0].selected<1 or selectors[1].selected<1 or selectors[0].selected==selectors[1].selected:
 				result.text="Choose two different records of one event."
+				return
+			if evening and (_minute_stamp(choices[selectors[0].selected-1]) or _minute_stamp(choices[selectors[1].selected-1])):
+				result.text="A minute stamp cannot set a clock to the second. Use two precise readings or test a correction by hand."
 				return
 			change.value=clampi(int(choices[selectors[0].selected-1][0])-int(choices[selectors[1].selected-1][0]),-3600,3600)
 			update.call(0))
 	update.call(0)
 	for select in selectors:select.item_selected.connect(func(i:int):update.call(i);edited.emit())
 	change.value_changed.connect(func(value:float):update.call(value);edited.emit())
+	if evening:_test_walk(box)
 	if Career.level_number(int(_career.get("xp",0)))>=4:Clocks.layers(self,box,selectors,change)
 
 func _photo_sheet(i:int) -> void:

@@ -1,5 +1,23 @@
 extends RefCounted
 ## Clock readings in the case file use seconds relative to 21:00.
+# N9 is an evening shift. Its civil day changes at midnight, not at the
+# 21:00 reference. Signed 20:xx times still belong to the same evening.
+static func night_second(relative:int)->int:
+	return relative+86400 if relative < -9*3600 else relative
+
+static func on_paper(t:int, exact:bool)->String:
+	var within:=posmod(21*3600+t,86400)
+	var stamp:="%02d:%02d"%[within/3600,(within/60)%60]
+	if exact:stamp+=":%02d"%(within%60)
+	return stamp+("  ·  next day" if t>=10800 else "")
+
+static func difference(a:int,b:int,minute_a:bool,minute_b:bool)->String:
+	# A minute stamp represents sixty possible whole seconds [start,start+60).
+	var low:=b-a-(59 if minute_a else 0)
+	var high:=b-a+(59 if minute_b else 0)
+	if low==high:return "%+d s"%low
+	return "%+d to %+d s   ·   minute precision"%[low,high]
+
 static func shifted(seconds:int,adjustment:int,day:String="")->String:
 	var absolute:=seconds+21*3600+adjustment
 	var days:=floori(absolute/86400.)

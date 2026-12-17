@@ -224,6 +224,11 @@ static func generate_new(map:int,diff:int,seed_v:int,history:Dictionary={},log:A
 			if i>=5 and not best.is_empty():break
 			continue
 		var faults:=validate(c)
+		# Filter new dispatches only. Previously issued codes and archives must
+		# still reconstruct their original facts, even if an old route is tight.
+		if faults.is_empty():
+			var plan:=preload("res://scripts/cases/night_travel.gd").new(c)
+			faults.append_array(plan.schedule(c).errors)
 		if not faults.is_empty():
 			log.append(str(faults))
 			continue

@@ -2,7 +2,7 @@ extends CaseLevel
 ## Investigate a CaseFile inside the original fixed HospitalLevel.
 ## These roles bind the generator's evidence to actual wards, including the
 ## passage through reception into corridor A at (6, 4).
-const WARDS := {"V":"lobby","R":"corrA","O":"exam","S":"nurse","L":"or","A":"records","T":"storage","X":"r104"}
+const WARDS := preload("res://scripts/cases/night_travel.gd").WARDS
 
 class PlateTranslation extends StaticBody3D:
 	func get_prompt() -> String:return tr("Room 104")

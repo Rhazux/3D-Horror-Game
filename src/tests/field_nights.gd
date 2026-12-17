@@ -8,10 +8,27 @@ func check(ok:bool,what:String):
 	if not ok:
 		failures+=1
 		if failures<=24:print("FAIL ",what)
+# N339-ACY2B-A. Fragments occupy space for other props, not the walking grid.
+func check_scatter():
+	var level := CaseLevel.new()
+	level._rng.seed = 13
+	level.room_rects["T"] = Rect2(0, 0, 8.25, 8.25)
+	level.room_doors["T"] = [Vector3(8.25, 0, 4.125)]
+	level._blocked["T"] = []
+	level._access["T"] = []
+	level._stands["T"] = [[Rect2(1.0, 1.0, 0.8, 0.8)]]
+	var p := level._floor_spot("T", 0.8, false)
+	check(p.is_finite() and level._blocked["T"].is_empty(), "Flat scatter has no collider")
+	check(not level._free("T", Rect2(p.x - 0.1, p.z - 0.1, 0.2, 0.2)), "No stacking")
+	check(level._unreachable("T").is_empty(), "Route over scatter")
+	check(level._floor_spot("T", 0.6, true).is_finite() and level._blocked["T"].size() == 1, "Box blocks walking")
+	level.free()
+
 func _ready():
 	if DataDir.is_default():
 		get_tree().quit(4)
 		return
+	check_scatter()
 	var seen:={}
 	var tests:={}
 	var cases:=0

@@ -631,13 +631,18 @@ func take_surface(role: String) -> Dictionary:
 	return {"pos": Vector3(rect.get_center().x, 0.02, rect.get_center().y + 1.5), "rot": 0.0, "free": false}
 
 
-func _floor_spot(role: String, size := 0.6) -> Vector3:
+func _floor_spot(role: String, size := 0.6, solid := true) -> Vector3:
 	var rect: Rect2 = room_rects[role]
 	for tries in 60:
 		var p := Vector3(_rng.randf_range(rect.position.x + 1.0, rect.end.x - 1.0), 0, _rng.randf_range(rect.position.y + 1.0, rect.end.y - 1.0))
 		var fp := Rect2(p.x - size * 0.5, p.z - size * 0.5, size, size)
 		if _free(role, fp):
-			_blocked[role].append(fp)
+			# Flat set dressing reserves placement space but has no physics body.
+			# Do not seal a doorway or evict furniture in the accessibility pass.
+			if solid:
+				_blocked[role].append(fp)
+			else:
+				_access[role].append(fp)
 			return p
 	return Vector3.INF
 
@@ -1593,10 +1598,11 @@ func _case_clutter() -> void:
 		for i in n:
 			var kind := _rng.randi() % 6
 			if public_hall and (kind==5 or (kind==0 and case_data.pavilion!="zasobovani")):kind=6
-			var p := _floor_spot(r, [0.6, 1.9, 0.9, 0.8, 0.5, 0.5, 0.56][kind])
+			var size: float = [0.6, 1.9, 0.9, 0.8, 0.5, 0.5, 0.56][kind]
+			var solid := kind in [0, 1, 5] # box, fallen chair, bin
+			var p := _floor_spot(r, size, solid)
 			if p == Vector3.INF:
 				continue   # místo se nenašlo – raději nic, než aby se kusy prolínaly
-			var size: float = [0.6, 1.9, 0.9, 0.8, 0.5, 0.5, 0.56][kind]
 			var cl: Node3D = null
 			match kind:
 				0:
@@ -1619,7 +1625,7 @@ func _case_clutter() -> void:
 					effects.floor_loss(cl,case_data.pavilion)
 				_:
 					cl = Props.spawn(self, "trash_bin", p, _rng.randf_range(0, 360))
-			if cl != null:
+			if solid and cl != null:
 				_placed[r].append([Rect2(p.x - size * 0.5, p.z - size * 0.5, size, size), cl, "nepořádek"])
 
 

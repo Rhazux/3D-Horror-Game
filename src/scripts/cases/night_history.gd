@@ -2,6 +2,7 @@ extends RefCounted
 ## N9 private reconstruction. Paper precision is separate from simulated seconds.
 ## No renderer, player, career or random stream participates in this calculation.
 const E := 75600
+const Senses := preload("res://scripts/cases/night_senses.gd")
 const Plan := preload("res://scripts/cases/night_travel.gd")
 const Clock := preload("res://scripts/cases/field_clocks.gd")
 const Data := preload("res://scripts/cases/nc_data_v3.gd")
@@ -341,6 +342,7 @@ func compile(file:Dictionary)->Dictionary:
 	_cast()
 	_orders()
 	_incident()
+	if c.night.has("watch"):Senses.schedule(self,c.night.watch)
 	for pid:String in people:_timeline(pid)
 	_check()
 	if not issues.is_empty():return {}
@@ -350,6 +352,9 @@ func compile(file:Dictionary)->Dictionary:
 	data.counterfoils={}
 	for pid in c.active_ids:
 		data.counterfoils[pid]=int(people[pid].line[0][1])-E
+	if c.night.has("watch"):
+		Senses.resolve(self,data)
+		if not issues.is_empty():return {}
 	data.seal=digest(data)
 	return data
 
@@ -440,5 +445,6 @@ static func afterword(file:Dictionary,pid:String)->Array:
 			for obj in file.items_list:
 				if obj.id==item.get_slice(":",1):item=obj.text
 		out.append([x.at,_stamp(x.at-E,true),item+"   ·   "+_label(book,x.from,file)+" → "+_label(book,x.to,file),titles.get(x.source,"")])
+	out.append_array(Senses.detail(book,pid))
 	out.sort_custom(func(a,b):return a[0]<b[0])
 	return out

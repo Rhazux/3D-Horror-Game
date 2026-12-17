@@ -36,6 +36,18 @@ static func _prepare_record(entry:Dictionary,control:Dictionary,scene:String)->D
 	var ref:=left.get_slice("/",0).strip_edges()
 	if not ref.begins_with("SR-") or ref.length()!=12 or right.get_slice("/",0).strip_edges()!=ref:return {}
 	var cue:String={
+		"round":"Compare the two clocks before treating a silent bell as a visit.",
+		"pane":"Draw the observer and the pane separately. Mark which side was lit.",
+		"wheels":"Put the trolley marks in order, then check which date the register uses.",
+		"splice":"Mark both bows on the strip. Look for an independent change between them.",
+		"carbon":"Copy each serial once. Keep the seat and the payment in separate columns.",
+		"blackout":"Separate the time of the power cut from the lamp test.",
+		"weight":"Write the bag and its carrier on separate lines. Check the scale setting.",
+		"strap":"Compare the route marks before and after the strap was fitted.",
+		"gate":"Separate the scale signal from the passage of the vehicle.",
+		"door":"Account for both hands and test how long the catch holds.",
+		"practice":"Mark the sound source separately from the date of the performance.",
+		"hook":"Follow the key itself before relying on its label.",
 		"ward":"Separate the calendar date from the ward’s change of shift.",
 		"bell":"List the calls in order before comparing the bed labels.",
 		"wash":"Write down the two digits as spoken, then check the viewing direction.",
@@ -76,7 +88,7 @@ static func offer(f,aid:String)->Dictionary:
 			if link.a==link.b or not ready.has(link.a) or not ready.has(link.b):continue
 			return {"pair":[link.a,link.b],"body":"Your link   /   %s and %s\nYou marked this link “%s”. If the second account copied the first, which observation from a third source would still support it?"%[ready[link.a].title,ready[link.b].title,link.verdict]}
 	if aid=="reference" and ready.has("entry") and ready.has("control"):
-		if f.c.get("gen_version",0)==8:
+		if f.c.get("gen_version",0) in [8,9]:
 			return _prepare_record(ready.entry,ready.control,f.c.get("record_scene",""))
 		var line:String=ready.control.text.get_slice("\n",0)
 		var first:=line.get_slice(". ",0)

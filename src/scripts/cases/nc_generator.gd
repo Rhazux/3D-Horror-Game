@@ -55,12 +55,15 @@ static func encode_code(map: int, diff: int, seed_v: int, attempt: int, ver: int
 
 static func decode_code(code: String) -> Dictionary:
 	var c := code.strip_edges().to_upper().replace(" ", "")
+	var watch:=c.ends_with("-P1")
+	if watch:c=c.trim_suffix("-P1")
 	var parts := c.split("-")
 	if parts.size() != 3 or parts[0].length() != 4 or parts[0][0] != "N" or parts[1].length() != 5 or parts[2].length() != 1:
 		return {}
 	var map := int(parts[0][1]) - 1
 	var diff := int(parts[0][2]) - 1
 	var ver := int(parts[0][3])
+	if watch and ver!=9:return {}
 	if map < 0 or map > 3 or diff < 0 or diff > 3:
 		return {}
 	var seed_v := 0
@@ -72,7 +75,9 @@ static func decode_code(code: String) -> Dictionary:
 	var attempt := G.B32.find(parts[2])
 	if attempt < 0:
 		return {}
-	return {"map": map, "diff": diff, "version": ver, "seed": seed_v, "attempt": attempt}
+	var parts_out:={"map": map, "diff": diff, "version": ver, "seed": seed_v, "attempt": attempt}
+	if watch:parts_out.perception=1
+	return parts_out
 
 
 ## Pravidla, podle kterých spis vznikl (řešič, kontrola a texty hodnocení se řídí jimi).

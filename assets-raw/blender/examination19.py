@@ -88,5 +88,6 @@ def photo(k):
     bpy.ops.render.render(write_still=True)
 
 
-for index in range(6):
-    photo(index)
+if __name__=="__main__":
+    for index in range(6):
+        photo(index)

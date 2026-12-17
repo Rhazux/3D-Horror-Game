@@ -1619,6 +1619,9 @@ func _page_evidence(stagger := false) -> void:
 		hb.add_child(play)
 	_read_actions(_right,e.id,false,hb)
 	_right.add_child(_sheet(e["back"] if _flip else e["front"], _flip,_reading_size))
+	if e.get("watch_packet",false):
+		if _flip:_watch_card(e.id)
+		else:_right.add_child(_hand("Turn over to check the witness against the duty note.",19,INK_BLUE))
 	_excerpt_list(_right,e)
 	var memo := str(f.notes.get(e.id,""))
 	if not memo.is_empty():_right.add_child(_hand("My hypothesis   /   "+memo,24,INK_BLUE))
@@ -1702,6 +1705,44 @@ func _index_tabs(title:Control) -> void:
 		row.add_child(erase)
 		_left.add_child(row)
 
+
+func _watch_card(id:String)->void:
+	var senses:=preload("res://scripts/cases/night_senses.gd")
+	if not f.has("entry"):
+		_right.add_child(_para(f.c.leads.entry,18,INK_BLUE))
+		return
+	if not f.inquiry.get("backs",{}).has("entry") or f.unread.has("entry"):
+		var go:=_ink_button("Open duty note   /   Read both sides",18)
+		go.pressed.connect(_select_record.bind("entry"))
+		_right.add_child(go)
+		return
+	var note:=senses.words(f.c,f.c.night.history)
+	_right.add_child(_hand("What could "+note.person+" confirm?",22,RED))
+	_right.add_child(_para(note.slip.strip_edges(),18,INK))
+	var guide:=_ink_button("Inspect the station test",17)
+	_right.add_child(guide)
+	var limits:=_para(senses.CHECKS,18,INK_BLUE)
+	limits.hide()
+	guide.toggle_mode=true
+	guide.toggled.connect(limits.set_visible)
+	_right.add_child(limits)
+	for channel:String in ["see","hear"]:
+		var group:=ButtonGroup.new()
+		var bar:=HFlowContainer.new()
+		var labels:Array=senses.SIGHT if channel=="see" else senses.SOUND
+		_right.add_child(_para("Sight" if channel=="see" else "Hearing",17,INK_SOFT))
+		for i in labels.size():
+			var btn:=_ink_button(labels[i],17)
+			btn.toggle_mode=true
+			btn.button_group=group
+			btn.set_meta("watch_choice",channel+str(i))
+			btn.button_pressed=f.inquiry.get("watch_note",{}).get(channel,-1)==i
+			btn.disabled=not f.result.is_empty()
+			btn.pressed.connect(func():
+				if f.save_observation(id,channel,i):edited.emit())
+			bar.add_child(btn)
+		_right.add_child(bar)
+	_right.add_child(_para("Optional field note. Saved with the case. Compare it with the reconstruction after filing.",16,INK_SOFT))
 
 func _select_record(id:String) -> void:
 	_sel = id

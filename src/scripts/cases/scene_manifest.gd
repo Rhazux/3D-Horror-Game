@@ -25,10 +25,17 @@ static func build(c: Dictionary,edition:=3) -> Dictionary:
 		at.erase("ohledani")
 		at.push_front("ohledani")
 	var pieces: Array = TOPICS[int(c.map)]
+	var watch:Dictionary=c.get("night",{}).get("watch",{}) if edition>=5 else {}
 	var extra := {}
 	var serial := 10 + sequence(c,"property")%89
 	for k: String in ["sample","print","B","C"]:
 		if present.has(k):continue
+		# Loose reference materials follow the work on this shift. Mandatory
+		# physical exhibits and dated records above are never removed.
+		if not watch.is_empty():
+			if k=="B" and int(watch.move) not in [0,2]:continue
+			if k=="print" and int(watch.move) not in [2,3]:continue
+			if k=="sample" and int(watch.move) not in [0,3]:continue
 		var id := "unit16_" + k
 		var record := {"id":id,"kind":k,"room":place,"origin":"Recovery log","facts":[],"supplement":true,
 			"spot_label":"Recovery sheet in the "+String(c.room_names[place]).to_lower(),"carrier":"recovery",
@@ -83,7 +90,7 @@ static func build(c: Dictionary,edition:=3) -> Dictionary:
 	if edition>=4 and int(c.get("gen_version",0))==9:
 		# A transfer may be entirely innocent. It can be collected, cited and read,
 		# but has no solution ID, suspect match, clock or accusation weight.
-		var variant:=sequence(c,"textile")%6
+		var variant:=int(watch.get("fabric",sequence(c,"textile")%6))
 		var titles:=["Hairs in a torn lining","Button still on a cuff","Strands in a torn hem","Loose thread on a brass button","Hairs caught in gauze","Torn coat facing"]
 		var observations:=[
 			"Several long dark hairs caught in the turned edge of a pale lining. The loose ends lift away with the tape.",
@@ -99,11 +106,27 @@ static func build(c: Dictionary,edition:=3) -> Dictionary:
 			"The thread in the buttonholes is continuous. Distinguish it from the loose strand on top.",
 			"Loose hairs can be transferred with a dressing. No root or identification result is recorded.",
 			"Facing and outer cloth have different weaves. Do not treat every loose strand as a second garment."]
+		titles.append_array(["Broken zip tape","Torn key loop","Strapped webbing","Braided lace in a keeper","Torn eyelet band","Pinned ribbon"])
+		observations.append_array([
+			"Brass teeth are missing from the dark zip tape. A few pale threads bridge the first gap.",
+			"A metal ring remains through a folded, rust-coloured loop. The cut ends are uneven.",
+			"Light fibres cross the dark green webbing near its metal slider. Twin stripes run the length of the band.",
+			"A light and dark braided lace crosses a strip of red cloth. One end retains its narrow metal tip.",
+			"Three brass eyelets remain in a strip of canvas. A short dark tie runs through the middle one.",
+			"A small closed pin lies across a wine-red ribbon. Fine dark strands cross the weave."])
+		notes.append_array([
+			"More than one gap. Long wear could also loosen separate teeth. A failed zip does not date a struggle.",
+			"The ring is unbroken. A torn keeper could release the entire ring without anyone opening it.",
+			"The pale stripes are woven in. Separate loose ends from the fibres that belong to the band.",
+			"The tip stayed on one end. The other end has split into strands. This does not identify a shoe or its owner.",
+			"The tie ends at the eyelet. An empty eyelet does not show which load passed through the room.",
+			"The pin is closed. Strands outside the fastening could have transferred earlier. The pin alone cannot date them."])
 		var key:="unit16_C" if extra.has("unit16_C") else "unit19_transfer"
 		extra[key]={"id":key,"kind":"trait","control_tool":"C","method":"sample","room":place,
 			"facts":[],"supplement":true,"origin":"Scene inspection","source_edition":4,"carrier":"in_situ",
 			"trace_model":variant,"title":titles[variant],"front":observations[variant],"back":notes[variant],
 			"spot_label":str(c.room_names[place])}
+		if not watch.is_empty():extra[key].watch_packet=true
 		if not at.has(key):at.append(key)
 	var numbers := {}
 	for i in at.size():

@@ -182,6 +182,17 @@ func _reveal(r:Dictionary,button:Button,details:VBoxContainer)->void:
 		if r.has("culprit"):_box.add_child(P.lbl(tr("result.culprit").format({"person":r.culprit}),28,P.INK,"semi"))
 		for dim:Dictionary in r.get("dims",[]):_dim(dim)
 		_reconstruction(r)
+		if _archive_case.get("night",{}).has("watch"):
+			var sense:=preload("res://scripts/cases/night_senses.gd")
+			var scene:Dictionary=_archive_case.night
+			var answer:Dictionary=r.get("watch_note",{})
+			var eye:String=sense.SIGHT[int(answer.see)] if answer.get("see",-1) in [0,1,2,0.,1.,2.] else "Unmarked"
+			var ear:String=sense.SOUND[int(answer.hear)] if answer.get("hear",-1) in [0,1,2,0.,1.,2.] else "Unmarked"
+			_box.add_child(P.rule())
+			_box.add_child(P.lbl("WITNESS CHECK   /   "+scene.history.people[scene.watch.watch].name,22,P.RED,"semi",true))
+			_box.add_child(P.lbl("Your field note   ·   "+eye+"   /   "+ear,19,P.INK_BLUE,"body",true))
+			_box.add_child(P.lbl(sense.finding(scene.watch),21,P.INK,"body",true))
+			_box.add_child(P.lbl("On the round   ·   "+scene.history.people[scene.watch.worker].name+"   /   “"+scene.watch.line+"”",18,P.GREEN,"semi",true))
 		_shift_reader()
 		_archive_audio(r,details)
 		_box=parent
@@ -377,6 +388,9 @@ func _shift_reader()->void:
 				ch.queue_free()
 			reader.add_child(P.lbl(p.name+"   /   "+p.role,26,P.INK,"semi",true))
 			if p.claim!="":reader.add_child(P.lbl("Statement   ·   “"+p.claim+"”",21,P.INK_BLUE,"italic",true))
+			if history.has("senses"):
+				var n:int=history.senses.by.get(pid,[]).size()
+				reader.add_child(P.lbl("Dated events within reach   ·   "+str(n)+". Possible perceptions are not signed testimony.",18,P.INK_BLUE,"body",true))
 			for row in ledger.afterword(file,pid):
 				reader.add_child(P.rule())
 				reader.add_child(P.lbl(row[1],18,P.RED,"type",true))

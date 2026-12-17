@@ -64,10 +64,11 @@ var field_photos: Array = []
 var _records_by_id := {}
 var _persons_by_id := {}
 
-func _init(case_data: Dictionary = {},edition:=4) -> void:
+func _init(case_data: Dictionary = {},edition:=5) -> void:
 	c = case_data
 	# A JSON number is a float. Version lists require an exact type match.
 	if int(c.get("gen_version",0)) in [6,7,8,9]:c.gen_version=int(c.gen_version)
+	if not c.get("night",{}).has("watch"):edition=mini(edition,4)
 	survey = Survey.build(c,edition if int(c.get("gen_version",0))==9 else mini(edition,3))
 	for id: String in survey.get("extra",{}):
 		_records_by_id[id] = survey.extra[id]
@@ -105,6 +106,9 @@ func display_ev(id: String) -> Dictionary:
 		_display_locale = locale
 	if not _display_cache.has(id):
 		var view: Dictionary = ev(id).duplicate() if ev(id).get("supplement",false) else EvidenceText.view(c, ev(id)).duplicate()
+		if c.get("night",{}).has("watch") and c.night.has("history") and (id=="entry" or view.get("watch_packet",false)):
+			var notes_on_round:=preload("res://scripts/cases/night_senses.gd").words(c,c.night.history)
+			view.back+=notes_on_round.slip if id=="entry" else notes_on_round.trace
 		if id=="soupis" and c.get("night",{}).has("history"):
 			var slips:Dictionary=c.night.history.get("counterfoils",{})
 			if not slips.is_empty():
@@ -438,9 +442,18 @@ func unlink(i: int) -> void:
 
 # ------------------------------------------------------------ nápověda (3 stupně)
 ## Vrátí text nápovědy podle nejbližšího průchozího úkolu a dosud získaných stop.
+func witness_ready(id:String)->bool:
+	return ev(id).get("watch_packet",false) and c.get("night",{}).has("watch") and has(id) and has("entry") and not unread.has("entry") and not unread.has(id) and inquiry.get("backs",{}).has("entry") and inquiry.get("backs",{}).has(id)
+
+func save_observation(id:String,channel:String,choice:int)->bool:
+	if not result.is_empty() or channel not in ["see","hear"] or choice not in range(3) or not witness_ready(id):return false
+	inquiry.get_or_add("watch_note",{})[channel]=choice
+	changed.emit()
+	return true
+
 func note_reverse(id:String)->void:
 	if int(c.get("gen_version",0)) not in [6,7,8,9] or not has(id):return
-	if id not in c.work_order and not (id=="soupis" and c.get("night",{}).has("history")):return
+	if id not in c.work_order and not ev(id).get("watch_packet",false) and not (id=="soupis" and c.get("night",{}).has("history")):return
 	if not inquiry.has("backs"):inquiry.backs={}
 	if not inquiry.backs.has(id):
 		inquiry.backs[id]=true
@@ -1232,6 +1245,8 @@ func grade() -> Dictionary:
 		var ws: String = dims_out[0]["state"] if not dims_out.is_empty() and dims_out[0]["key"] == "who" else ""
 		out["verdict"] = {ST_OK: "Doložené obvinění", ST_WEAK: "Správný tip bez dostatečné opory", ST_WRONG: "Chybné obvinění", ST_EMPTY: "Bez obvinění"}.get(ws, "")
 		out["culprit"] = person(c["truth"]["person"]).get("name", "")
+		if c.get("night",{}).has("watch"):
+			out.watch_note=inquiry.get("watch_note",{}).duplicate()
 	return out
 
 

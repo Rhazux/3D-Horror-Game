@@ -7,13 +7,15 @@ const NG:=preload("res://scripts/cases/nc_generator.gd")
 const Tape:=preload("res://scripts/cases/ap2_tape.gd")
 const Stories:=preload("res://scripts/cases/night_catalogue.gd")
 const Ledger:=preload("res://scripts/cases/night_history.gd")
+const Senses:=preload("res://scripts/cases/night_senses.gd")
 const EPOCH:=21*3600
 
-static func build_case(map:int,diff:int,seed_v:int,attempt:int)->Dictionary:
+static func build_case(map:int,diff:int,seed_v:int,attempt:int,watch:=false)->Dictionary:
 	if map not in range(4) or diff not in range(4) or seed_v<0 or seed_v>=33554432 or attempt not in range(32):return {}
 	var p:=V4.plan(map,diff,seed_v,attempt)
 	p.key=[9,map,diff,seed_v,attempt]
 	p.augment=augment
+	p.watch=watch
 	p.story=3*map+V3._h(p.key+["line"])%3
 	p.other=V3._h(p.key+["physical state"])%2==1
 	p.spec=Stories.file(p.story,p.other)
@@ -35,6 +37,10 @@ static func build_case(map:int,diff:int,seed_v:int,attempt:int)->Dictionary:
 	if p.method=="copy" and p.route in [1,2]:p.route=3
 	var c:=V3.build_case(map,diff,seed_v,attempt,p)
 	if not c.is_empty():
+		if watch:
+			var plan:=preload("res://scripts/cases/night_travel.gd").new(c)
+			if not plan.portals.has(c.find_place):return {}
+			c.night.watch=Senses.prepare(c,plan)
 		c.night.digest=fingerprint(c)
 	return c
 
@@ -44,6 +50,7 @@ static func augment(ctx:Dictionary,p:Dictionary)->void:
 	var s:Dictionary=p.spec
 	c.gen_version=9
 	c.code=NG.encode_code(c.map,c.diff,c.seed,c.attempt,9)
+	if p.watch:c.code+="-P1"
 	var ref:="SR-"+str(c.code).sha256_text().left(9).to_upper()
 	c.record_scene=s.asset
 	c.sequence=p.story
@@ -156,6 +163,7 @@ static func fingerprint(c:Dictionary)->String:
 	var records:=[]
 	for e in c.evidence:
 		records.append([e.id,e.room,e.title,e.front,e.back,e.get("recording",{}),e.get("setting",-1),e.get("apparatus",""),e.facts])
+	if c.night.has("watch"):records.append(c.night.watch)
 	var packed:=JSON.stringify([c.code,c.night.events,c.night.test,c.night.call,c.truth,c.victim,c.active_ids,c.record_prompt,c.record_options,records])
 	# Use the same JSON numeric representation before and after restoring a save.
 	return JSON.stringify(JSON.parse_string(packed)).sha256_text()
@@ -195,16 +203,22 @@ static func validate(c:Dictionary)->Array:
 	if not str(seen.route_book.back).begins_with(s.movement[2]) or not str(seen.station_O.front).ends_with(s.test[1]):errors.append("Missing independent observation")
 	if night.has("history") and (night.history.get("parent","")!=night.digest or night.history.get("seal","")!=Ledger.digest(night.history)):
 		errors.append("Changed shift ledger")
+	if c.code.ends_with("-P1")!=night.has("watch"):errors.append("Wrong watch edition")
+	if night.has("watch"):
+		var expected:=Senses.prepare(c,preload("res://scripts/cases/night_travel.gd").new(c))
+		if Ledger.digest(night.watch)!=Ledger.digest(expected):errors.append("Invalid station check")
+		if night.has("history") and not night.history.has("senses"):errors.append("Missing sensory log")
 	if night.digest!=fingerprint(c):errors.append("Shift changed after issue")
 	return errors
 
 static func from_code(code:String)->Dictionary:
 	var d:=NG.decode_code(code)
 	if d.is_empty() or d.version!=9:return {}
-	var c:=build_case(d.map,d.diff,d.seed,d.attempt)
+	var c:=build_case(d.map,d.diff,d.seed,d.attempt,d.has("perception"))
 	if c.is_empty() or not validate(c).is_empty():return {"error":"This code does not match a valid case file."}
 	# Reading any already-issued N9 must always preserve the original file.
 	var history:=Ledger.new().compile(c)
+	if history.is_empty() and d.has("perception"):return {"error":"Could not verify the witness file."}
 	if not history.is_empty():c.night.history=history
 	return c
 
@@ -215,16 +229,29 @@ static func generate_new(map:int,diff:int,seed_v:int,history:Dictionary={},log:A
 	for i in 64:
 		var candidate:=(seed_v+i/32)%33554432
 		var attempt:=i%32
-		var code:=NG.encode_code(map,diff,candidate,attempt,9)
+		var code:=NG.encode_code(map,diff,candidate,attempt,9)+"-P1"
 		if history.get("seen",{}).has(code):continue
 		var idx:=3*map+V3._h([9,map,diff,candidate,attempt,"line"])%3
 		if not recent.is_empty() and recent[0].get("record_scene","")==Stories.KEYS[idx]:continue
-		var c:=build_case(map,diff,candidate,attempt)
+		var c:=build_case(map,diff,candidate,attempt,true)
 		if c.is_empty():continue
 		var entry:=Memory.entry(c)
 		if recent.slice(0,5).any(func(old):return old.get("shape","")==entry.shape):continue
+		# Compare meaning, not just different surnames and offsets on the clock.
+		if not recent.is_empty() and recent[0].has("facets"):
+			var prior:Array=recent[0].facets
+			var changed:=0
+			for axis in 5:changed+=int(prior[axis]!=entry.facets[axis])
+			if changed<3 or (prior[3]==entry.facets[3] and prior[4]==entry.facets[4]):continue
 		var price:=Memory.cost(entry,history)
-		if recent.size()>=2 and recent[1].get("record_scene")==c.record_scene:price+=900
+		for j in mini(6,recent.size()):
+			var prev:Dictionary=recent[j]
+			if prev.get("fabric")==entry.fabric:price+=240*(6-j)
+			if prev.get("round")==entry.round:price+=130*(6-j)
+			if prev.get("apparatus")==entry.apparatus:price+=135*(6-j)
+			if prev.get("post")==entry.post:price+=60*(6-j)
+		price+=Senses.pick(c,"tie",120)
+		if recent.size()>=2 and recent[1].get("record_scene")==c.record_scene:price+=220
 		if starter and c.trail in ["relay","receipt"]:price+=100
 		if price>=low:
 			if i>=5 and not best.is_empty():break

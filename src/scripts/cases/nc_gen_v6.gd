@@ -221,6 +221,17 @@ static func entry(c: Dictionary) -> Dictionary:
 
 	if c.has("night"):
 		result.shape=c.night.shape
+		if c.night.has("watch"):
+			var w:Dictionary=c.night.watch
+			result.fabric=int(w.fabric)
+			result.round=int(w.move)
+			result.post=str(c.map)+"/"+w.post
+			result.facets=[
+				str(c.structure)+"/"+c.trail,
+				str(w.move)+"/"+str(int(c.night.end)-int(c.night.start))+"/"+str(c.truth.place!=c.find_place),
+				str(c.map)+"/"+str(c.find_place)+"/"+w.post,
+				c.record_scene+"/"+str(c.night.test),
+				c.final_method]
 		result.key=c.code
 	if c.has("record_scene"):result.record_scene=c.record_scene
 	if c.get("gen_version") in [7,8,9]:

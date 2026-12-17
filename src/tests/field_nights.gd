@@ -54,7 +54,10 @@ func _ready():
 				G.Memory.remember(h,c)
 				if i+1==limit/2:revived=JSON.parse_string(JSON.stringify(h))
 				var key:String=c.record_scene+str(c.night.test)
-				series.store_line(JSON.stringify([a,d,i,c.code,c.record_scene,c.night.shape,c.structure,c.final_method,c.night.end-c.night.start,c.truth.place,c.trail,c.night.digest]))
+				series.store_line(JSON.stringify([a,d,i,c.code,c.record_scene,c.night.shape,c.structure,c.final_method,c.night.end-c.night.start,c.truth.place,c.trail,c.night.digest,
+					h.recent[0].facets,c.night.watch.fabric,c.night.watch.move,c.night.watch.state,
+					c.night.history.senses.tests,c.night.history.senses.round.see,c.night.history.senses.round.hear,
+					c.night.watch.post,c.night.watch.familiar]))
 				cases+=1
 				if not seen.has(key) or i==0:
 					check(G.NG.from_code(c.code).get("night",{}).get("digest")==c.night.digest,"Replay "+c.code)

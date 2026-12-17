@@ -79,7 +79,7 @@ static func nearest(level,role:String,base:Vector3,avoid:Array,half:float,offset
 
 # New N9 visits only. All candidates use the finished room's real obstructions.
 # The scene seed is independent of case generation, answers and tool selection.
-static func _beside(level,role:String,near:Vector3,avoid:Array,half:float,seed_value:int,used:Array) -> Vector3:
+static func _beside(level,role:String,near:Vector3,avoid:Array,half:float,seed_value:int,used:Array,follow:=false) -> Vector3:
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=seed_value
 	var bounds:Rect2=level.room_rects[role]
@@ -100,7 +100,7 @@ static func _beside(level,role:String,near:Vector3,avoid:Array,half:float,seed_v
 		if not vacant(level,role,spot,half,avoid,false):continue
 		var distance:=3.4
 		for old:Vector3 in used:distance=minf(distance,old.distance_to(spot))
-		var score:=minf(distance,2.1)*1.32-.21*spot.distance_to(near)+rng.randf_range(-.34,.34)
+		var score:=minf(distance,2.1)*1.32-(.81 if follow else .21)*spot.distance_to(near)+rng.randf_range(-.34,.34)
 		if distance<.82:score-=4.
 		if score>highest and reachable(level,role,spot):
 			highest=score
@@ -249,7 +249,14 @@ static func install(level,file) -> void:
 		if on_floor:
 			var start:Vector3=zone if sample else (anchors[rng.randi_range(0,anchors.size()-1)] if anchors.size() else zone)
 			var reserve:bool=survey.edition>=3
-			if scattered:base=_beside(level,role,start,avoid,half,Sheet.sequence(file.c,"loose/"+id),used)
+			if record.get("watch_packet",false):
+				var w:Dictionary=file.c.night.watch
+				var graph:=preload("res://scripts/cases/night_travel.gd").new(file.c)
+				var door:Vector2=graph.portals[w.origin].filter(func(d):return d.next==w.post)[0].at
+				var threshold:=Vector3(door.x,0,door.y)
+				var at:Vector3=threshold.lerp(mid,[.23,.56,.78,.4][int(w.move)])
+				start=at
+			if scattered:base=_beside(level,role,start,avoid,half,Sheet.sequence(file.c,"loose/"+id),used,record.get("watch_packet",false))
 			if base==Vector3.INF:base=nearest(level,role,start,avoid,half,axis,reserve)
 			if base==Vector3.INF:base=nearest(level,role,mid,avoid,half,axis+.9,reserve)
 			if reserve and not scattered and base==Vector3.INF:

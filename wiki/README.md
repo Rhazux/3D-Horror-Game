@@ -1,11 +1,21 @@
 ---
 title: Odložené spisy – wiki projektu
-date: 2026-12-16
+date: 2026-12-17
 tags: [moc, index]
 aliases: [Wiki, Rozcestník wiki]
 ---
 
-# Odložené spisy · 0.19-dev Field 04
+# Odložené spisy · 0.19-dev Field 05
+
+17. 12. 2026 · [[vyvoj/overeni-field05|Ověření Windows]] · [[vyvoj/denik-vyvoje|Vývojový deník]] · [[hra/navod-pro-hrace|Návod]] · [Tři služby u svaté Anny](../docs/atlas-0.19/field05/README.md)
+
+Soukromá zkouška pravidel N9. Vydání zůstává otevřené. [[vyvoj/stav-0-19|Stav a omezení]]
+
+<!-- history -->
+
+## Historie · před Field 05
+
+### Odložené spisy · 0.19-dev Field 04
 
 16. 12. 2026 · Soukromý Windows export 04c a veřejné zdroje.
 

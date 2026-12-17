@@ -1,5 +1,15 @@
 # Projekt Odložené spisy v Graphify
 
+## 0.19-dev Field 05 · 17. 12. 2026
+
+Začni uzlem `src/scripts/cases/nc_gen_v9.gd` a otevři `night_catalogue.gd`, `ap2_field05.gd` a `case_level.gd`. Cesta od výjezdu k uloženému případu vede přes `case_game.gd` a `case_file.gd`. Pro kontrolu přidej `field_nights.gd`, `field_exit_guard.gd`, [[overeni-field05]] a [galerii](../../docs/atlas-0.19/field05/README.md).
+
+Po připravení zamýšlených souborů do indexu spusť z kořene `python tools/graphify/refresh.py`. V [grafu](../../graphify-out/graph.json) srovnej git_blob s výstupem `git rev-parse :src/scripts/cases/nc_gen_v9.gd`, ověř odkazy a přidej graf do stejného předání. V grafu nejsou pracovní mixy, osobní účty, uložené odpovědi ani kontrolní formuláře hráčů.
+
+<!-- history -->
+
+## Historie · před Field 05
+
 ## 0.19-dev Field 04 · 16. 12. 2026
 
 [Graf](../../graphify-out/graph.json) vychází z indexu repozitáře. Výchozí dotazy jsou `service_badge.gd`, `career.gd`, `case_journal.gd`, `ap2_tape.gd`, `dread_atmosphere.gd`, `nc_gen_v8.gd`, `field_series.gd` a `overeni-field04.md`. Přesný postup obnovy je v [pokynech repozitáře](../../AGENTS.md). Po zařazení záměrných změn spusť z kořene `python tools/graphify/refresh.py`. Zkontroluj přítomnost uzlů i odkazů, poté zařaď graf do téhož předání. Vynech soukromé hlasy, zkušební profily a záznamy odpovědí.

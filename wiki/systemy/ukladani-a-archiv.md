@@ -1,11 +1,21 @@
 ---
 title: Ukládání, archiv a kódy spisů
-date: 2026-12-16
+date: 2026-12-17
 tags: [system, ukladani]
 aliases: [Save, Archiv]
 ---
 
 # Ukládání, archiv a kódy spisů
+
+## 0.19-dev Field 05 · 17. 12. 2026
+
+Při odložení, návratu nebo zavření okna vyčkej na zápis. Hra zkontroluje dočasnou kopii a návaznost na archiv. Při chybě zůstaň ve spisu, obnov možnost zápisu a opakuj uložení. Volba zahodit změny vyžaduje další potvrzení. Do předchozího vydání se vracej s odpovídající zálohou profilu. Otevření N9 ve starší verzi není podporované.
+
+Test `field_exit_guard.tscn` spouštěj výhradně v prázdném zkušebním úložišti. Při druhém spuštění použij stejná data a přepínač `--resume-save`. [[overeni-field05|Výsledek a přesné meze testu]]
+
+<!-- history -->
+
+## Historie · před Field 05
 
 ## 0.19-dev Field 04 · 16. 12. 2026
 

@@ -1,4 +1,16 @@
-# Odložené spisy · 0.19-dev Field 04
+# Odložené spisy · 0.19-dev Field 05
+
+17. 12. 2026 · `development/astra-0.19` · [manifest](CURRENT.json) · [ověření](wiki/vyvoj/overeni-field05.md) · [galerie](docs/atlas-0.19/field05/README.md)
+
+Herní zdroj `13c0542fadcba025c813a90ff49f9d6ca449e286`, strom `6e6bde54214798140927b8bd16aa1cc4a7ced84b`, export `019-F05-13c0542f-a0189c76`. Pracovní Windows sestavení na High H je soukromé. Hlasové soubory v assets/ap2 jsou místní. Záloha před 05 má jméno backup/field04c-d5d712a2. Pracuj s odděleným profilem a vývojovým postupem v [AGENTS.md](AGENTS.md).
+
+Začni diagnostikou pádu 0xC0000005 na trase N119-ACY2B-A ke druhému klíči. U exportu s externím ovladačem tři opakování prošla. Ověř také N349-ACZC9-C a umístění výdejního okna v R. Potom je třeba doplnit časové úseky mezi událostmi v nc_gen_v9.gd podle skutečné průchodnosti dveří. Ověř včetně návratu, že záznam nepřenáší potvrzená fakta přes půlnoc na chybný den. Zachovej N1 až N9. Dál rozšiř nezávislé odvození z pásky i na ostatní otázky. Při zaslepeném hraní zůstává klíč uzavřený až do odevzdání.
+
+<!-- history -->
+
+## Historie · před Field 05
+
+### Odložené spisy · 0.19-dev Field 04
 
 16. 12. 2026 · `development/astra-0.19` · [aktuální identita](CURRENT.json) · [předání](wiki/vyvoj/overeni-field04.md)
 

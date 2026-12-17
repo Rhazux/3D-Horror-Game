@@ -1,11 +1,21 @@
 ---
 title: Export a synchronizace s PC
-date: 2026-12-16
+date: 2026-12-17
 tags: [technika, export, windows]
 aliases: [Build, Export]
 ---
 
 # Export a synchronizace s PC
+
+## 0.19-dev Field 05 · 17. 12. 2026
+
+Soukromou revizi Windows a kontrolní součty najdeš v [CURRENT.json](../../CURRENT.json). Použij Godot 4.7.2, Forward+ a ověřenou šablonu High H. Sestav v samostatné složce, zachovej starší verzi. Odděl složky APPDATA, LOCALAPPDATA, TEMP a TMP a zadej uživatelský argument `--data-dir`. V hotové složce nenechávej override.cfg. Po zabalení spusť `python tools/latency/field_019/verify.py --self-test --package C:/cesta/k/soukromemu.zip`.
+
+V čisté kopii z GitHubu chybí neveřejné zkušební hlasy. Přepis lze používat i bez souborů OGG. Ověření licence pro vydání je samostatný krok. [Příprava pro Steam](../../STEAM_READINESS.md) · [[overeni-field05]]
+
+<!-- history -->
+
+## Historie · před Field 05
 
 ## 0.19-dev Field 04 · 16. 12. 2026
 

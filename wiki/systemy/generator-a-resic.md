@@ -1,11 +1,21 @@
 ---
 title: Generátor a řešič případů
-date: 2026-12-16
+date: 2026-12-17
 tags: [system, generator, gdscript]
 aliases: [Generátor, Řešič, case_generator]
 ---
 
 # Generátor a řešič případů
+
+## 0.19-dev Field 05 · 17. 12. 2026
+
+Nový výjezd používá pravidla N9. Kód vybírá původní verzi u N1 až N8. V [katalogu](../../src/scripts/cases/night_catalogue.gd) jsou tři druhy událostí na každou adresu. Pro každý existují dva výsledky zkoušky. [Generátor](../../src/scripts/cases/nc_gen_v9.gd) kontroluje překryvy a dostupnost samostatného pozorování. Úplná pohybová simulace včetně všech dveří zatím chybí.
+
+Při srovnání rozmanitosti odfiltruj výměnu jmen, prohození výběru a prostý časový posun. Přepis, rub, záznam služby a stav přístroje testuje `shift_observer.gd`. Ostatní otázky automatických průchodů používají herní řešič. Rozsah a meze jsou v [[overeni-field05]].
+
+<!-- history -->
+
+## Historie · před Field 05
 
 ## 0.19-dev Field 04 · 16. 12. 2026
 

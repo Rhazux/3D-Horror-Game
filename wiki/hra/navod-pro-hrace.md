@@ -1,11 +1,27 @@
 ---
 title: Návod pro hráče
-date: 2026-12-16
+date: 2026-12-17
 tags: [hra, navod, hrac, v0-19]
 aliases: [Návod, Jak hrát, Your first shift]
 ---
 
-# První služba · 0.19-dev Field 04
+# První služba · 0.19-dev Field 05
+
+Ve služebně otevři výjezd mezerníkem. Vyber místo a obtížnost. V archivu můžeš pokračovat v odloženém spisu nebo zadat kód. Stejný kód zachová stejné události.
+
+1. Převezmi spis a prohlédni si první list pomocí E. V deníku na J otoč list tlačítkem **Turn Over**. Na rubu hledej další pramen.
+2. V přehrávači AP-2 můžeš poslouchat nebo číst přepis. Označ důležitou větu a cituj ji. Čas B patří záznamníku. K porovnání s jinými hodinami potřebuješ další podklad. X přehrávač zavře.
+3. Na kartě člověka označ zdroj jako tvrzení, potvrzení nebo pochybnost. Jde o tvoji hypotézu. Vrať se k listu, kdykoli ji potřebuješ opravit.
+4. Výzva na místě ukáže, co použít. Svítilna je na 1, vypínač na F, fotoaparát na 4, pinzeta na 5. Zkus si předem říct, co by tvůj závěr vyvrátilo.
+5. Odpověz zvlášť na otázku ze služby a na otázky o útoku. Ke každé přilož potřebné originály. Protokol odevzdáš u východu.
+
+Po odložení vyčkej na návrat do kanceláře. Když uvidíš varování o zápisu, **Stay here** zachová rozehraný stav, **Retry save** pokus zopakuje. Odchod bez uložení po potvrzení může ztratit poslední změny.
+
+<!-- history -->
+
+## Historie · před Field 05
+
+### První služba · 0.19-dev Field 04
 
 **Ve služebně.** Průkaz ukazuje úroveň, hodnost, postup k povýšení a disponibilní mince. Stiskni Esc a zvol **Service record** pro detail a náhled další výbavy. K otevře výdejnu, B stěnu spisů a mezerník přípravu výjezdu.
 

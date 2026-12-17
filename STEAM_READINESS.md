@@ -1,4 +1,16 @@
-# Odložené spisy · 0.19-dev Field 04
+# Odložené spisy · 0.19-dev Field 05
+
+**17. 12. 2026 · Soukromá vývojová zkouška.** Export 019-F05-13c0542f-a0189c76 nemá Steam Build ID. [Technické výsledky](wiki/vyvoj/overeni-field05.md) · [Návod](wiki/hra/navod-pro-hrace.md)
+
+**Vydání blokováno.** Jeden pád při grafickém testu s ovladačem. Tři opakování prošla. Dosud není k dispozici diagnóza pádu ani oprava ověřená v běžném hraní.
+
+Hratelný rozsah zkoušky pokrývá Windows x64, čtyři adresy, lokální profil a přehrávač s přepisem. Zkušební syntetické stopy jsou pouze pro vnitřní kontrolu. Před publikací zbývá ověřit původ a práva všech podkladů, schválit hlasy, doložit skutečné hraní lidmi a potvrdit vlastnictví produktu i stav v partnerském účtu. Instalace v klientovi, stránka, cena ani vydání se touto zkouškou nepotvrzují. Veřejný Windows odkaz dál vede na Ledger 05. Rozhodnutí vydat je vyhrazeno vlastníkovi.
+
+<!-- history -->
+
+## Historie · před Field 05
+
+### Odložené spisy · 0.19-dev Field 04
 
 **16. 12. 2026 · Vydání pozastavené.** Interní export `019-F04c-20c64cd8-e93b301c` prošel lokální kontrolou Windows. [Výsledky a návrat k testu](wiki/vyvoj/overeni-field04.md) · [Podklady a mapování](docs/steam-019/README.md) · [Původ a oprávnění](docs/steam-019/rights.md).
 

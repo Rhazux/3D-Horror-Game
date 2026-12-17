@@ -1,5 +1,27 @@
 # Odložené spisy · Shelved Files
 
+**Zdroj hry 0.19-dev Field 05** · 17. 12. 2026 · Godot 4.7.2 · Windows x64
+
+[Stáhnout veřejný Windows ZIP · 0.18-dev Ledger 05](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) · [Galerie Field 05](docs/atlas-0.19/field05/README.md) · [Výsledky zkoušek](wiki/vyvoj/overeni-field05.md) · [Wiki](wiki/README.md) · [Manifest](CURRENT.json)
+
+Veřejný ZIP rozbal celý a spusť **Odlozene-spisy.exe**. Pro vývoj importuj [src/project.godot](src/project.godot). Soukromý Windows export **Field 05** vychází z revize `13c0542f`. Pracovní hlasy zůstávají u vlastníka. V čistém veřejném projektu je pro záznamy dostupný přepis.
+
+**Vývojový stav.** Do archivu prošlo 48 automatických případů. Při grafickém testu došlo k jednomu pádu. Příčina je otevřená i po třech úspěšných opakováních.
+
+## Tři služby u svaté Anny
+
+Na oddělení utichne zvonek. Služba si napíše čas příchodu. Co přesně se tím potvrdilo? Vrať se k původnímu záznamu, otoč podepsaný list a vyzkoušej přístroj přímo v pokoji. Další směna se může točit kolem výhledu přes sklo nebo podpisu na přelomu dvou dnů.
+
+[![Archivní přehrávač z Windows exportu](docs/atlas-0.19/field05/bell/call.jpg)](docs/atlas-0.19/field05/README.md)
+
+N9 přidává dvanáct služebních situací pro čtyři adresy. V deníku lze rozlišit tvrzení, vlastní potvrzení a pochybnost. Když se nepodaří ověřit zápis, spis zůstane otevřený. [Návod pro hráče](wiki/hra/navod-pro-hrace.md) · [Stav příprav na Steam](STEAM_READINESS.md)
+
+<!-- history -->
+
+## Historie · před Field 05
+
+### Odložené spisy · Shelved Files
+
 **Zdroj hry 0.19-dev Field 04** · 16. 12. 2026 · Godot 4.7.2 · Windows x64
 
 [Stáhnout veřejný Windows ZIP · 0.18-dev Ledger 05](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) · [Galerie a video](docs/atlas-0.19/field04/README.md) · [Ověření a omezení](wiki/vyvoj/overeni-field04.md) · [Wiki](wiki/README.md) · [Manifest](CURRENT.json)

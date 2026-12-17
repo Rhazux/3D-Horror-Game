@@ -7,6 +7,14 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 17. 12. 2026 · 0.19-dev Field 05
+
+Začali jsme zkouškou zablokovaného zápisu. Po chybě při odkládání se původně měnil archiv. Dnes musí pracovní soubor i archiv projít zpětným čtením. Uzavření okna nebo odchod přes pauzu lze při neúspěchu zrušit.
+
+V druhém exportu jsem oddělil rezervaci střepů od skutečné překážky. Všech 48 spisů skončilo v archivu. V jednom dalším grafickém testu proces spadl. Tři opakování bez chyby nestačí k uzavření příčiny.
+
+První kontrola nových směn ukázala, že se po půlnoci ztrácejí platná alibi. Po opravě výpočtu projdou obě verze návratu vozíku. Ze záběru z pokoje 104 vyplynula ještě změna umístění výzvy, aby zůstalo vidět zařízení. Při běžném startu si přehrávač přečte ověřená jména ze štítku i bez zapnutého zvuku. [[overeni-field05|Přesné výsledky a limity]] · [Galerie](../../docs/atlas-0.19/field05/README.md)
+
 ## 16. 12. 2026 · 0.19-dev Field 04
 
 **17. 12. 2026 · Doplnění k 20c64cd8.** Na stejném balíčku vznikl záznam celého kina včetně výplaty a výsledku po návratu do archivu. Přímý zvuk určuje čas každého snímku. N218 i dvě dílčí kontroly N216 proběhly bez hlášení Vulkanu. Původní příčina zůstává otevřená. [Galerie výdejny](../../docs/atlas-0.19/field04/index.html#povrchy) ukazuje oba placené povrchy z aktuálního exportu po restartu. [[overeni-field04]]

@@ -1,10 +1,20 @@
 ---
-title: Odložené spisy 0.19-dev Field 04
-date: 2026-12-16
+title: Odložené spisy 0.19-dev Field 05
+date: 2026-12-17
 tags: [vyvoj, windows, v0-19]
 ---
 
-# Stav · 0.19-dev Field 04
+# Stav · 0.19-dev Field 05
+
+17. 12. 2026 · [[overeni-field05|Přejímka sestavení 019-F05-13c0542f-a0189c76]] · [[denik-vyvoje|Deník]] · [Atlas](../../docs/atlas-0.19/field05/README.md)
+
+Pracovní verze pro Windows se čtyřmi adresami. 48 automatických průchodů do archivu, tři samostatné obrazové zkoušky v nemocnici a samostatná kontrola obnovy po chybě zápisu. Pád grafické zkoušky 0xC0000005 blokuje vydání. Tři opakování byla bez pádu. Otevřená je zejména návaznost všech přesunů, nezávislé hraní, hlasové výkony, práva a přejímka na Steamu. High H beze změny.
+
+<!-- history -->
+
+## Historie · před Field 05
+
+### Stav · 0.19-dev Field 04
 
 16. 12. 2026 · **Vývojová zkouška, vydání pozastavené.** Služební průkaz zobrazuje stav účtu. Nové případy N8 propojují původní záznam, čas, vlastní poznámku a protokol. Zápis potvrzení odměny používá platný identifikátor i při pomlčce v ID výjezdu. Pozdější export 04c nahrazuje první zkoušku Field 04.
 

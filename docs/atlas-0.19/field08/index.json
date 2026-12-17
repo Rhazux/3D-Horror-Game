@@ -1,0 +1,338 @@
+[
+  {
+    "file": "before.jpg",
+    "caption": "Před opravou",
+    "detail": "3013b074 · barvy v datech chyběly na povrchu.",
+    "place": "Nemocnice",
+    "tag": "Materiál",
+    "sha256": "caa1abb30c87b60666073d4b054b8c29ce9f0b98adb7cc10f87c345c3e698f6c"
+  },
+  {
+    "file": "0-close.jpg",
+    "caption": "Podšívka s vlasy · Po opravě",
+    "detail": "N119-QBAP2-A · Kontrolní přiblížení 3D scény, stejná baterka.",
+    "place": "Nemocnice",
+    "tag": "Materiál",
+    "sha256": "6cbb25a41c25983e97b9b0a231479a5e4f376d4159815b8b382a6219e51b7221"
+  },
+  {
+    "file": "0-site.jpg",
+    "caption": "Podšívka s vlasy · Místo nálezu",
+    "detail": "N119-QBAP2-A · Pohled hráče z místa odběru.",
+    "place": "Nemocnice",
+    "tag": "Místo",
+    "sha256": "8af9a7b0708a684c805b23ed52472a60fa1600bb5bc387d78c1eac99ebca1883"
+  },
+  {
+    "file": "0-lift.jpg",
+    "caption": "Podšívka s vlasy · Odběr",
+    "detail": "N119-QBAP2-A · Práce s páskou na skutečném místě.",
+    "place": "Nemocnice",
+    "tag": "Odběr",
+    "sha256": "5192089b2b58d70d6da5bc71ad0b62462a4fa9eb06a5455ebe48833e24a8e982"
+  },
+  {
+    "file": "0-journal.jpg",
+    "caption": "Podšívka s vlasy · V deníku",
+    "detail": "N119-QBAP2-A · Nalezená látka a měřítko 50 mm.",
+    "place": "Nemocnice",
+    "tag": "Deník",
+    "sha256": "2761af1b74ea2af96ce617a5c2e3bf6271de625720a4a46a23c11d4f71d673dc"
+  },
+  {
+    "file": "0-reverse.jpg",
+    "caption": "Podšívka s vlasy · Rub záznamu",
+    "detail": "N119-QBAP2-A · Meze toho, co lze z nálezu vyvodit.",
+    "place": "Nemocnice",
+    "tag": "Deník",
+    "sha256": "b058f87f4b49f8d275ed76011d1a07d353ddfff46c0eef98b16d6b57140207b0"
+  },
+  {
+    "file": "1-close.jpg",
+    "caption": "Zapínání s nití · Povrch",
+    "detail": "N119-QBAAX-A · Kontrolní přiblížení 3D scény, stejná baterka.",
+    "place": "Nemocnice",
+    "tag": "Materiál",
+    "sha256": "586e80024a9e0aa4f6184f36225bf1db87d9f3f2f90b29b74a20900b51413cd0"
+  },
+  {
+    "file": "1-site.jpg",
+    "caption": "Zapínání s nití · Místo nálezu",
+    "detail": "N119-QBAAX-A · Pohled hráče z místa odběru.",
+    "place": "Nemocnice",
+    "tag": "Místo",
+    "sha256": "a87167358614c5aefdc9e232c349f441c92a893176be2d1e7d475ce83d5772b3"
+  },
+  {
+    "file": "1-lift.jpg",
+    "caption": "Zapínání s nití · Odběr",
+    "detail": "N119-QBAAX-A · Práce s páskou na skutečném místě.",
+    "place": "Nemocnice",
+    "tag": "Odběr",
+    "sha256": "6fad4db1668cf09e4f30c56f5d4418bd3b1f6126b6d34192fb67e312d7299342"
+  },
+  {
+    "file": "1-journal.jpg",
+    "caption": "Zapínání s nití · V deníku",
+    "detail": "N119-QBAAX-A · Nalezená látka a měřítko 50 mm.",
+    "place": "Nemocnice",
+    "tag": "Deník",
+    "sha256": "4efb2eba5f556c2bc38b151cff2c0f69c353bd8d14288ac959324fe418f5f0e4"
+  },
+  {
+    "file": "1-reverse.jpg",
+    "caption": "Zapínání s nití · Rub záznamu",
+    "detail": "N119-QBAAX-A · Meze toho, co lze z nálezu vyvodit.",
+    "place": "Nemocnice",
+    "tag": "Deník",
+    "sha256": "4ac727a8527c9a20667957a8065ea31964f87831c4bf2079b77ab409fa521f39"
+  },
+  {
+    "file": "2-close.jpg",
+    "caption": "Utržená manžeta · Povrch",
+    "detail": "N119-QBA45-E · Kontrolní přiblížení 3D scény, stejná baterka.",
+    "place": "Nemocnice",
+    "tag": "Materiál",
+    "sha256": "60224a902a9d3e4b13e7b8986da7e8ed42b7c34bf0e57352a06feea20721a623"
+  },
+  {
+    "file": "2-site.jpg",
+    "caption": "Utržená manžeta · Místo nálezu",
+    "detail": "N119-QBA45-E · Pohled hráče z místa odběru.",
+    "place": "Nemocnice",
+    "tag": "Místo",
+    "sha256": "a2d0cb743e91897d5389904a2359faf9cba0cf2b741e6764d589ad8571646cff"
+  },
+  {
+    "file": "2-lift.jpg",
+    "caption": "Utržená manžeta · Odběr",
+    "detail": "N119-QBA45-E · Práce s páskou na skutečném místě.",
+    "place": "Nemocnice",
+    "tag": "Odběr",
+    "sha256": "082b1e2c3fdc0e5b4086b38015e32ba7f8e9d6b7bdc2f34c406efd3ce51ddde6"
+  },
+  {
+    "file": "2-journal.jpg",
+    "caption": "Utržená manžeta · V deníku",
+    "detail": "N119-QBA45-E · Nalezená látka a měřítko 50 mm.",
+    "place": "Nemocnice",
+    "tag": "Deník",
+    "sha256": "154ab2077567193a16563590e93c15058d0b307c5158206543d2fdc6140cccc8"
+  },
+  {
+    "file": "2-reverse.jpg",
+    "caption": "Utržená manžeta · Rub záznamu",
+    "detail": "N119-QBA45-E · Meze toho, co lze z nálezu vyvodit.",
+    "place": "Nemocnice",
+    "tag": "Deník",
+    "sha256": "e5c5425fa41a5c28c4ad265bb33111f050200e270898c194be2c55249a044392"
+  },
+  {
+    "file": "3-close.jpg",
+    "caption": "Druhá manžeta · Povrch",
+    "detail": "N119-QBBH8-J · Kontrolní přiblížení 3D scény, stejná baterka.",
+    "place": "Nemocnice",
+    "tag": "Materiál",
+    "sha256": "0023aecfb51494167f0537d868e28cde627289ee845790f087802da4112bc64e"
+  },
+  {
+    "file": "3-site.jpg",
+    "caption": "Druhá manžeta · Místo nálezu",
+    "detail": "N119-QBBH8-J · Pohled hráče z místa odběru.",
+    "place": "Nemocnice",
+    "tag": "Místo",
+    "sha256": "14203e07b1ec07b51dfa5443aabf32b9adcb917a1e6bf47a66a2498c645430d8"
+  },
+  {
+    "file": "3-lift.jpg",
+    "caption": "Druhá manžeta · Odběr",
+    "detail": "N119-QBBH8-J · Práce s páskou na skutečném místě.",
+    "place": "Nemocnice",
+    "tag": "Odběr",
+    "sha256": "890a82f03e053491c3a1f0c46ba2552b87992d30beaf5295588749a0294c3c96"
+  },
+  {
+    "file": "3-journal.jpg",
+    "caption": "Druhá manžeta · V deníku",
+    "detail": "N119-QBBH8-J · Nalezená látka a měřítko 50 mm.",
+    "place": "Nemocnice",
+    "tag": "Deník",
+    "sha256": "9cdaab9f44c0a1bd9b918d00c51dc388023c78123f1b630fbc77280fdaf27c2d"
+  },
+  {
+    "file": "3-reverse.jpg",
+    "caption": "Druhá manžeta · Rub záznamu",
+    "detail": "N119-QBBH8-J · Meze toho, co lze z nálezu vyvodit.",
+    "place": "Nemocnice",
+    "tag": "Deník",
+    "sha256": "707640e285170ecdf2f51659c928f00397d1d770fcae66ffe5c4ef4ca9bbeb9e"
+  },
+  {
+    "file": "4-close.jpg",
+    "caption": "Vlasy na gáze · Povrch",
+    "detail": "N319-QBAAZ-A · Kontrolní přiblížení 3D scény, stejná baterka.",
+    "place": "Třídírna",
+    "tag": "Materiál",
+    "sha256": "94e78787641baffddfc2638d561c77c7eae52512565981ff93f31c1490be61c6"
+  },
+  {
+    "file": "4-site.jpg",
+    "caption": "Vlasy na gáze · Místo nálezu",
+    "detail": "N319-QBAAZ-A · Pohled hráče z místa odběru.",
+    "place": "Třídírna",
+    "tag": "Místo",
+    "sha256": "dc925ed6b024bef1f92591b1f0a02a97a55bc8860071d804aef0066bea7393a4"
+  },
+  {
+    "file": "4-lift.jpg",
+    "caption": "Vlasy na gáze · Odběr",
+    "detail": "N319-QBAAZ-A · Práce s páskou na skutečném místě.",
+    "place": "Třídírna",
+    "tag": "Odběr",
+    "sha256": "11555264d7459bcc3211a94d7ac4759e28495aaf781584418625cc81275aaef4"
+  },
+  {
+    "file": "4-journal.jpg",
+    "caption": "Vlasy na gáze · V deníku",
+    "detail": "N319-QBAAZ-A · Nalezená látka a měřítko 50 mm.",
+    "place": "Třídírna",
+    "tag": "Deník",
+    "sha256": "4023823b8919ede4a353dc0600f92ff1199b8fbf24c98679d1af6d2d6287a3d4"
+  },
+  {
+    "file": "4-reverse.jpg",
+    "caption": "Vlasy na gáze · Rub záznamu",
+    "detail": "N319-QBAAZ-A · Meze toho, co lze z nálezu vyvodit.",
+    "place": "Třídírna",
+    "tag": "Deník",
+    "sha256": "84bde943ee13f10d4e923268bfa0be4de72a627d54b515acd9750ef14e8028b5"
+  },
+  {
+    "file": "5-close.jpg",
+    "caption": "Zachycené vlasy · Povrch",
+    "detail": "N219-QBAAY-E · Kontrolní přiblížení 3D scény, stejná baterka.",
+    "place": "Kino",
+    "tag": "Materiál",
+    "sha256": "6be4ac6dd40b16ab413b8800d2f5df4c7f2ca332d936d023e9950fd2f1658d87"
+  },
+  {
+    "file": "5-site.jpg",
+    "caption": "Zachycené vlasy · Místo nálezu",
+    "detail": "N219-QBAAY-E · Pohled hráče z místa odběru.",
+    "place": "Kino",
+    "tag": "Místo",
+    "sha256": "1e8decac9e9c9d6be194bc6c3504c26394848db55d952f45808516f4ca15030e"
+  },
+  {
+    "file": "5-lift.jpg",
+    "caption": "Zachycené vlasy · Odběr",
+    "detail": "N219-QBAAY-E · Práce s páskou na skutečném místě.",
+    "place": "Kino",
+    "tag": "Odběr",
+    "sha256": "855d6e15251953b7f1c6c9e92938497032e0ca9648998a78405be08ec85cb856"
+  },
+  {
+    "file": "5-journal.jpg",
+    "caption": "Zachycené vlasy · V deníku",
+    "detail": "N219-QBAAY-E · Nalezená látka a měřítko 50 mm.",
+    "place": "Kino",
+    "tag": "Deník",
+    "sha256": "8a820e07cbcc72335ae2e6264575302140a5cc57bbfc057c8152967e8a4d9498"
+  },
+  {
+    "file": "5-reverse.jpg",
+    "caption": "Zachycené vlasy · Rub záznamu",
+    "detail": "N219-QBAAY-E · Meze toho, co lze z nálezu vyvodit.",
+    "place": "Kino",
+    "tag": "Deník",
+    "sha256": "0809115076f6f313f4f1ac592bd7bea17e7538e948744d7a09dfbc456c9546d0"
+  },
+  {
+    "file": "6-close.jpg",
+    "caption": "Podsádka kabátu · Povrch",
+    "detail": "N419-QBAA2-A · Kontrolní přiblížení 3D scény, stejná baterka.",
+    "place": "Kaple",
+    "tag": "Materiál",
+    "sha256": "4b321db0654a62ed61e21a56acd26af70f9993a325bddd49b3ee498dacde0e43"
+  },
+  {
+    "file": "6-site.jpg",
+    "caption": "Podsádka kabátu · Místo nálezu",
+    "detail": "N419-QBAA2-A · Pohled hráče z místa odběru.",
+    "place": "Kaple",
+    "tag": "Místo",
+    "sha256": "ca0308f5dbccc2e7721d68581a8d02067a4d27e7494abffbabc9127141ef7441"
+  },
+  {
+    "file": "6-lift.jpg",
+    "caption": "Podsádka kabátu · Odběr",
+    "detail": "N419-QBAA2-A · Práce s páskou na skutečném místě.",
+    "place": "Kaple",
+    "tag": "Odběr",
+    "sha256": "7560903c5090977c275ae5f8f3df614140f60272707a5084a85dbcfc74777f7c"
+  },
+  {
+    "file": "6-journal.jpg",
+    "caption": "Podsádka kabátu · V deníku",
+    "detail": "N419-QBAA2-A · Nalezená látka a měřítko 50 mm.",
+    "place": "Kaple",
+    "tag": "Deník",
+    "sha256": "ef15fd8bac1480bb362fd9e5c0e0313de5d34d5d2da8c61d6df15b232c652689"
+  },
+  {
+    "file": "6-reverse.jpg",
+    "caption": "Podsádka kabátu · Rub záznamu",
+    "detail": "N419-QBAA2-A · Meze toho, co lze z nálezu vyvodit.",
+    "place": "Kaple",
+    "tag": "Deník",
+    "sha256": "0790ee1e19ab9c1b6522168ab90f3246c6c86c08b72e83b457db7408b7282b75"
+  },
+  {
+    "file": "model-0.png",
+    "caption": "Roztržená podšívka",
+    "detail": "Podklad deníku z téhož modelu · Blender 5.3, ortografická kamera.",
+    "place": "Ateliér",
+    "tag": "Model",
+    "sha256": "cf06c29fdaf84a2cf5431b8639b0e7d6a024d0949255201a59f4b421061c821d"
+  },
+  {
+    "file": "model-1.png",
+    "caption": "Manžeta",
+    "detail": "Podklad deníku z téhož modelu · Blender 5.3, ortografická kamera.",
+    "place": "Ateliér",
+    "tag": "Model",
+    "sha256": "7755fe759321eee1041a6f0c9ce2f5ea5ccb756384078006f89083e504e35e36"
+  },
+  {
+    "file": "model-2.png",
+    "caption": "Odlišná příze",
+    "detail": "Podklad deníku z téhož modelu · Blender 5.3, ortografická kamera.",
+    "place": "Ateliér",
+    "tag": "Model",
+    "sha256": "eae1db4f4d87d3d9e4c691531a31dbbf12b9f0de6f499882e4f7c02065988f3c"
+  },
+  {
+    "file": "model-3.png",
+    "caption": "Nit na knoflíku",
+    "detail": "Podklad deníku z téhož modelu · Blender 5.3, ortografická kamera.",
+    "place": "Ateliér",
+    "tag": "Model",
+    "sha256": "1ab114d1a41eb6f35b92ae757c990b1407dd2aa655b9a8a3c28dbfc80bc6ce5a"
+  },
+  {
+    "file": "model-4.png",
+    "caption": "Gáza",
+    "detail": "Podklad deníku z téhož modelu · Blender 5.3, ortografická kamera.",
+    "place": "Ateliér",
+    "tag": "Model",
+    "sha256": "e74d2cf456cca4b8cfdd2d7a2643fc6802697f2573698c1cd8eb2dc01ebd1d2d"
+  },
+  {
+    "file": "model-5.png",
+    "caption": "Podsádka kabátu",
+    "detail": "Podklad deníku z téhož modelu · Blender 5.3, ortografická kamera.",
+    "place": "Ateliér",
+    "tag": "Model",
+    "sha256": "a395507f78dbe8196651eee88b6b9d2a8135026132dd7d4a4d1a810d12e8ee8d"
+  }
+]

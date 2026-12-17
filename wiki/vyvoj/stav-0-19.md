@@ -1,10 +1,22 @@
 ---
-title: Odložené spisy 0.19-dev Field 06
+title: Odložené spisy 0.19-dev Field 08
 date: 2026-12-17
 tags: [vyvoj, windows, v0-19]
 ---
 
-# Stav · 0.19-dev Field 06
+# Stav · 0.19-dev Field 08
+
+Soukromá zkouška `019-F08-e12024b7-8e19532a`. [Protokol s výsledky a limity](overeni-field08.md) · [Manifest](../../CURRENT.json) · [Obrazová kontrola](../../docs/atlas-0.19/field08/README.md) · [Připravenost k vydání](../../STEAM_READINESS.md)
+
+Přibyly časové osy všech osob a oddělená kontrola odpovědí. Testy zahrnují průchody na všech čtyřech mapách a čtyřech obtížnostech. Veřejný Windows zůstává Ledger 05. K vydání je třeba prověřit zejména dvojznačnost, nezávislé hraní, práci s profily a oprávnění k obsahu.
+
+Nové spisy N9 používají vydání scény 4. Rozložení se odvíjí od kódu a fyzicky dostupných míst. Při načtení starého uložení se respektuje jeho verze scény. [Původní zkoušky směn](overeni-field07.md).
+
+<!-- history -->
+
+## Historie · Field 06 a starší, do 17. 12. 2026
+
+### Stav · 0.19-dev Field 06
 
 17. 12. 2026 · [[overeni-field06|Ověření Windows]] · [[denik-vyvoje|Deník]] · [Atlas](../../docs/atlas-0.19/field06/README.md)
 

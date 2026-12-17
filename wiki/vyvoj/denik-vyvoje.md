@@ -7,6 +7,14 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 0.19-dev Field 08 · 17. 12. 2026
+
+Útržky šesti typů vznikly v Blenderu. Odstranili jsme řazení drobných stop na společnou plochu. Skutečná poloha se ukáže až u nalezeného záznamu. U nových materiálů jsme ověřili přenos barev pod baterkou a stejný pohled po vrácení z rubu. [Protokol](../vyvoj/overeni-field08.md)
+
+## 0.19-dev Field 07 · 17. 12. 2026
+
+Přibyly směny všech postav po odevzdání, záznam na rubu docházky a kontrola předání. Oddělený čtenář stop formuloval 181 odpovědí v 49 průchodech. [Zkoušky a známá omezení](overeni-field07.md) · [Galerie](../../docs/atlas-0.19/field07/README.md)
+
 ## 0.19-dev Field 06 · 17. 12. 2026
 
 Kontrolní F5 spustilo v izolaci služebnu. K obrazovému záznamu kina přibyly dvě úplné trasy bez natáčení a ověření sektoru R v třídírně. Všechny tři skončily v archivu. Pro soukromý poslech vznikl list s přesným ohraničením nejasného místa pro oba mixy každého záznamu.

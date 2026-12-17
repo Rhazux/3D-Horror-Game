@@ -7,6 +7,14 @@ aliases: [Generátor, Řešič, case_generator]
 
 # Generátor a řešič případů
 
+## 0.19-dev Field 08 · 17. 12. 2026
+
+Generátor scény používá oddělené pořadí podle kódu a účelu stopy. Rozmístění nemá přístup k odpovědím. Nález vlasů nemůže určit osobu ani čas činu. Vyžaduj doklad z dalších skutečně nalezených zdrojů. [Protokol](../vyvoj/overeni-field08.md)
+
+## 0.19-dev Field 07 · 17. 12. 2026
+
+N9 sestaví směny až ze závazných událostí. Nový kandidát s neslučitelnou přítomností nebo chybným předáním se odmítne. Pro starý kód platí původní fakta. [Historie](../../src/scripts/cases/night_history.gd) drží skutečný děj odděleně od tvrzení. [Nezávislá kontrola](../vyvoj/overeni-field07.md) rozhoduje nad texty po jejich získání.
+
 ## 0.19-dev Field 06 · 17. 12. 2026
 
 [[../vyvoj/overeni-field06|Výsledky kontrol]] · N9 před nabídkou nové služby vyhodnotí rozvrh přes night_travel.gd. Výpočet používá průchody původní nemocnice a plány dalších adres. Volba historie omezuje opakování. Rekonstrukce starého kódu si ponechává původní fakta. Odhad chůze neobsahuje odbočky ani čekání na člověka.

@@ -7,6 +7,14 @@ aliases: [QA]
 
 # Testy a kontroly
 
+## 0.19-dev Field 08 · 17. 12. 2026
+
+Prověř přístup ke každému číslu samostatně. Samotné uzavření případu nedokládá dosažitelnost volitelného materiálu. Při kontrole porovnej polohu, promíchané podklady, čas uzamčení, vyhodnocení a archiv. [Protokol](../vyvoj/overeni-field08.md)
+
+## 0.19-dev Field 07 · 17. 12. 2026
+
+[Metoda a výsledky](../vyvoj/overeni-field07.md) · [Opakovatelná kontrola N9](../../tools/latency/field_019/README.md). U každé dávky zapečeť odpovědi před hodnocením. Počet spisů odděl od počtu fyzických průchodů i od počtu nezávislých hráčů.
+
 ## 0.19-dev Field 06 · 17. 12. 2026
 
 Viz [[../vyvoj/overeni-field06|Výsledky Windows]]. Hlídáme vrácení do časové osy po přehrání citace a platnost přístupového předmětu po akci. Test access_hud.tscn vyžaduje samostatný profil. Projde tři velikosti textu i oba stavy výbavy. Při načtení musí být vidět i karta získaná před otevřením scény.

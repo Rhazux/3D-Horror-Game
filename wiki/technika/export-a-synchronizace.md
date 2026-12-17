@@ -7,6 +7,14 @@ aliases: [Build, Export]
 
 # Export a synchronizace s PC
 
+## 0.19-dev Field 08 · 17. 12. 2026
+
+Soukromý 019-F08-e12024b7-8e19532a má 27 souborů. Změny scén začínají ve zdroji e12024b7. Veřejný Windows zůstává Ledger 05. Porovnej private_candidate a field07_archive v CURRENT.json. [Protokol](../vyvoj/overeni-field08.md)
+
+## 0.19-dev Field 07 · 17. 12. 2026
+
+[Manifest](../../CURRENT.json) drží soukromý Field 07 v private_candidate, Field 06 v field06_archive a veřejný Ledger 05 ve windows. Porovnej celý strom src, šablonu, PCK a všech 27 souborů. [Postup kontroly](../../tools/latency/field_019/README.md). [Protokol](../vyvoj/overeni-field07.md).
+
 ## 0.19-dev Field 06 · 17. 12. 2026
 
 Herní zdroj `41642f0e9554e6e9a6f7118fcb567c028d2365ec` · soukromý Windows export `019-F06-41642f0e-fec7d602`. [CURRENT.json](../../CURRENT.json) obsahuje SHA i 27 položek. Přes `python tools/latency/field_019/verify.py --self-test --package C:/QA/Odlozene-spisy-0.19-dev-Field-06-r3-Windows-x64.zip` ověř archiv i neshody verze a odkazu. Zástupce na ploše byl ověřen s oddělenými daty. Field 05 zůstává pro návrat. Veřejně dostupný Windows ZIP je Ledger 05. [[../vyvoj/overeni-field06]]

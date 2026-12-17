@@ -1,4 +1,20 @@
-# Odložené spisy · 0.19-dev Field 06
+# Odložené spisy · 0.19-dev Field 08
+
+17. 12. 2026 · [Ověření](wiki/vyvoj/overeni-field08.md) · [Manifest](CURRENT.json) · [Zdroj](src/project.godot) · [Galerie](docs/atlas-0.19/field08/README.md)
+
+Pokračuj z `development/astra-0.19` nebo z odpovídajícího novějšího stavu výchozí větve. Zkontroluj graf, pracovní strom, manifest a zálohu. Ověřený herní zdroj `e12024b7`, soukromý export `019-F08-e12024b7-8e19532a`. Godot 4.7.2, Forward+, High H. Pro hru používej F5, testuj s oddělenými daty.
+
+1. Pro dávku [nezávislého čtení](tools/latency/field_019/README.md) ověř pořadí uzamčení a hodnocení. Řešení neotvírej před odevzdáním. Nezpřístupni historii směn během pátrání.
+2. Zkus zkonstruovat rovnocenná vysvětlení i po odebrání všech kopií jednoho zdroje. Rozšiř kontrolu o dobové překážky a skutečné možnosti svědka něco vidět či slyšet. Uchovej původní kódy N1–N9.
+3. K automatům doplň nezávislé hraní bez znalosti výsledku. Zvlášť zkontroluj uložení a obnovu, soukromé hlasy a práva. [Vydání pozastaveno](STEAM_READINESS.md). Zachovej odloženou optimalizaci FPS i původní nemocnici.
+
+Nové spisy N9 používají vydání scény 4. Rozložení se odvíjí od kódu a fyzicky dostupných míst. Při načtení starého uložení se respektuje jeho verze scény. [Původní zkoušky směn](wiki/vyvoj/overeni-field07.md).
+
+<!-- history -->
+
+## Historie · Field 06 a starší, do 17. 12. 2026
+
+### Odložené spisy · 0.19-dev Field 06
 
 17. 12. 2026 · [Ověření](wiki/vyvoj/overeni-field06.md) · [Manifest](CURRENT.json) · [Atlas](docs/atlas-0.19/field06/README.md) · [Podmínky vydání](STEAM_READINESS.md)
 

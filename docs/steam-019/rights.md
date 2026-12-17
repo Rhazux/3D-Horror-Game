@@ -1,5 +1,13 @@
 # Původ souborů a pracovní Content Survey
 
+## 0.19-dev Field 08 · 17. 12. 2026
+
+Soupis obsahuje 633 položek zdrojů. U 617 je vazba na PCK, u 16 přímý odkaz chybí. Oproti Ledger 05 R5 je 64 nových. Šest vlastních modelů a šest jejich dokumentačních snímků vzniklo v Blenderu 5.3 bez cizích fotografií. Před distribucí zbývá prověřit zejména hlasy, portréty a odvozeniny včetně unit16/directory.png. [Protokol](../../wiki/vyvoj/overeni-field08.md)
+
+## 0.19-dev Field 07 · 17. 12. 2026
+
+Soukromý soupis obsahuje 621 zdrojů, 605 s vazbou na balíček a 16 bez přímého spojení. Proti základu R5 přibylo 52 položek. Nutná ruční kontrola odvozenin včetně unit16/directory.png, portrétů a všech pracovních hlasů. Výsledek technické kontroly nenahrazuje souhlas s komerčním užitím. [Stav](../../STEAM_READINESS.md).
+
 ## 0.19-dev Field 06 · 17. 12. 2026
 
 Místní register.py porovnal 621 zdrojových položek s 569 ve verzi R5. Z toho je 52 nových. U 605 lze spojit cestu s daty balíčku, u 16 přímá vazba chybí. Kontrola názvu souboru neschvaluje odvozené dílo. Ručně ověř i původ grafiky unit16/directory.png, nahrávek, tváří a licencí nástrojů. Soupis a zvukové pracovní podklady zůstávají neveřejné.

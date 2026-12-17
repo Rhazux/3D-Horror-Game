@@ -7,6 +7,14 @@ aliases: [Save, Archiv]
 
 # Ukládání, archiv a kódy spisů
 
+## 0.19-dev Field 08 · 17. 12. 2026
+
+Vydání scény 4 platí pro nově rozehrané N9. Při obnově se použije uložené scene_edition. Starší varianty si zachovávají tehdejší pravidla pro dodatečné stopy. Účet i verze ukládání zůstaly stejné. [Protokol](../vyvoj/overeni-field08.md)
+
+## 0.19-dev Field 07 · 17. 12. 2026
+
+Schéma spisu 1 a účtu 2. Při obnově se nepřelosuje řešení. Historie směny je doplněk. Starší rozporný spis může zůstat bez podrobné osy. Při selhání zápisu se musí dát pokus zopakovat. [Obnova a přehrání citace](../vyvoj/overeni-field07.md).
+
 ## 0.19-dev Field 06 · 17. 12. 2026
 
 [[../vyvoj/overeni-field06|Test obnovení]] · Po načtení karty se znovu sestaví seznam přístupů, i když získání předcházelo inicializaci HUD. Poznámka, otočená strana, citace a zdroj v AP‑2 zůstaly dostupné i po opětovném spuštění. Při selhání zápisu vyčkej na hlášení a použij opakování. Předchozí kopii zachovej.

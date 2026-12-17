@@ -1,4 +1,14 @@
-# Odložené spisy · 0.19-dev Field 06
+# Odložené spisy · 0.19-dev Field 08
+
+[Stopy na čtyřech adresách](field08/README.md) · [Offline prohlížeč](field08/index.html) · [Výsledky](../../wiki/vyvoj/overeni-field08.md) · [Přehled map a modelů](models.html)
+
+Snímky Windows x64 zachycují nález, práci páskou a detail se stupnicí. [Směny z Field 07](field07/README.md) ukazují různá zadání na téže adrese. [Field 06](field06/README.md) zachycuje předchozí etapu.
+
+<!-- history -->
+
+## Historie · Field 06 a starší, do 17. 12. 2026
+
+### Odložené spisy · 0.19-dev Field 06
 
 [Nová galerie](field06/README.md) · [Offline porovnání](field06/index.html) · [Celý atlas](index.html) · [Kontroly](../../wiki/vyvoj/overeni-field06.md)
 

@@ -1,5 +1,13 @@
 # Shelved Files • příprava Steamworks
 
+## 0.19-dev Field 08 · 17. 12. 2026
+
+Soukromý 019-F08-e12024b7-8e19532a. Kontrola 27 souborů a 1 515 položek PCK. Identifikátory jsou stále zástupné. Nenahráno do obchodu. [Protokol](../../wiki/vyvoj/overeni-field08.md)
+
+## 0.19-dev Field 07 · 17. 12. 2026
+
+[Stav příprav](../../STEAM_READINESS.md) · [Výsledky](../../wiki/vyvoj/overeni-field07.md). Soukromý kandidát 019-F07-2977a36e-ec18c40c. Místní rozpis má 27 souborů a 1 491 položek PCK. Žádné skutečné Steam BuildID, nahrání ani schválení.
+
 ## 0.19-dev Field 06 · 17. 12. 2026
 
 Soukromý export `019-F06-41642f0e-fec7d602` má 27 souborů. Z kořene ověř vyhrazenou kopii příkazem `python docs/steam-019/check.py C:/QA/rozbaleno --reference C:/QA/manifest.json --self-test`. Uchovej Preview 1 a zástupná ID. Bez přístupu k účtu a samostatného schválení zůstává nahrání vypnuté. [Stav hry](../../STEAM_READINESS.md)

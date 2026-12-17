@@ -5,7 +5,17 @@ tags: [moc, index]
 aliases: [Wiki, Rozcestník wiki]
 ---
 
-# Odložené spisy · 0.19-dev Field 06
+# Odložené spisy · 0.19-dev Field 08
+
+[Stav hry](vyvoj/stav-0-19.md) · [Co se změnilo](vyvoj/denik-vyvoje.md) · [Návod pro hráče](hra/navod-pro-hrace.md) · [Ověření](vyvoj/overeni-field08.md) · [Galerie](../docs/atlas-0.19/field08/README.md) · [Připravenost](../STEAM_READINESS.md)
+
+Při čtení starších zápisů ověř verzi podle [manifestu](../CURRENT.json). Historie jednotlivých směn je součástí aktuálního zdroje. Veřejný Windows ZIP zůstal na Ledger 05.
+
+<!-- history -->
+
+## Historie · Field 06 a starší, do 17. 12. 2026
+
+### Odložené spisy · 0.19-dev Field 06
 
 17. 12. 2026 · [[vyvoj/overeni-field06|Přejímka Windows]] · [[vyvoj/stav-0-19|Stav vývoje]] · [[vyvoj/denik-vyvoje|Vývojový deník]] · [[hra/navod-pro-hrace|První služba]]
 

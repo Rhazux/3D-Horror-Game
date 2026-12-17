@@ -1,5 +1,31 @@
 # Odložené spisy · Shelved Files
 
+**Zdroj hry 0.19-dev Field 08** · Windows x64 · Godot 4.7.2 · 17. 12. 2026
+
+[Stáhnout veřejnou hru pro Windows · 0.18-dev Ledger 05](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) · [Galerie Field 08](docs/atlas-0.19/field08/README.md) · [Testy a omezení](wiki/vyvoj/overeni-field08.md) · [Návod](wiki/hra/navod-pro-hrace.md) · [Wiki](wiki/README.md) · [Manifest](CURRENT.json)
+
+Pro hraní rozbal celý veřejný ZIP a spusť **Odlozene-spisy.exe**. Pro vývoj importuj [src/project.godot](src/project.godot) a stiskni F5. Field 08 je soukromé zkušební sestavení. Jeho pracovní zvuk se nešíří s veřejným zdrojem. Hra umožňuje číst přepis.
+
+## Pod oknem zůstal útržek
+
+V nových výjezdech N9 hledej u vybavení, u okraje pracovní plochy i na podlaze. Páskou odeber volné vlasy nebo vlákna. Pod **J → Evidence** porovnej měřítko, šev a rub nálezu. Pouhá přítomnost vlasu neurčuje totožnost ani čas.
+
+[![Útržek v nemocnici u radiátoru](docs/atlas-0.19/field08/0-close.jpg)](docs/atlas-0.19/field08/README.md)
+
+## Kdo měl v noci službu?
+
+Vrať se k docházce a otoč ji. Kdo už odešel, když kolega předával klíče? Co potvrdí druhá kniha? Do hlášení přilož konkrétní záznamy. Po uzavření případu si můžeš projít směnu každého člověka, včetně těch, kteří v době události nebyli v budově.
+
+[Porovnat čtyři služby u svaté Anny · Field 07](docs/atlas-0.19/field07/README.md)
+
+[Protokol](wiki/vyvoj/overeni-field08.md) odděluje automatické průchody od zkoušky nad úplnými sadami stop. Navigace při chůzi znala polohy předmětů. Odpovědi vycházejí z hráčských textů. Nezávislé hraní lidmi a [přejímka vydání](STEAM_READINESS.md) zůstávají otevřené.
+
+<!-- history -->
+
+## Historie · Field 06 a starší, do 17. 12. 2026
+
+### Odložené spisy · Shelved Files
+
 **Zdroj hry 0.19-dev Field 06** · 17. 12. 2026 · Godot 4.7.2 · Windows x64
 
 [Stáhnout veřejný Windows ZIP · 0.18-dev Ledger 05](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) · [Galerie Field 06](docs/atlas-0.19/field06/README.md) · [Výsledky zkoušek](wiki/vyvoj/overeni-field06.md) · [Wiki](wiki/README.md) · [Manifest](CURRENT.json)

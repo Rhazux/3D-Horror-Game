@@ -1,5 +1,13 @@
 # Projekt Odložené spisy v Graphify
 
+## 0.19-dev Field 08 · 17. 12. 2026
+
+K místu nálezu vedou recovery_scene.gd, scene_manifest.gd, case_evidence.gd, case_file.gd a case_journal.gd. Zdroj modelů najdeš v assets-raw/blender/traces19.py. Snímky pro deník vytváří examination19.py. [Protokol](../vyvoj/overeni-field08.md)
+
+## 0.19-dev Field 07 · 17. 12. 2026
+
+Začni v [night_history.gd](../../src/scripts/cases/night_history.gd). Navazují nc_gen_v9.gd, case_file.gd, case_result.gd, case_journal.gd, field_ledger.gd a field_public.gd. Oddělený proces paper_reader.py pracuje s údaji dostupnými hráči. [Zkoušky](../vyvoj/overeni-field07.md). Graf sestav po přidání zdrojů a dokumentace do indexu.
+
 ## 0.19-dev Field 06 · 17. 12. 2026
 
 V grafu hledej night_travel.gd, access_hud.gd, field_clocks.gd a overeni-field06.md. Vstupy zahrnují zdrojový strom, [atlas](../../docs/atlas-0.19/field06/README.md) a tento vault. Profil, soukromý ZIP a výpis pádu zůstávají mimo graf. Po změně připravených vstupů spusť z kořene `python tools/graphify/refresh.py`.

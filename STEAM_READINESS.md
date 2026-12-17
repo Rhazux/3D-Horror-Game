@@ -1,4 +1,23 @@
-# Odložené spisy · 0.19-dev Field 06
+# Odložené spisy · 0.19-dev Field 08
+
+**Vydání pozastaveno** · 17. 12. 2026 · [Zkoušky Windows](wiki/vyvoj/overeni-field08.md) · [Podklady](docs/steam-019/README.md) · [Práva](docs/steam-019/rights.md)
+
+| Oblast | Stav | Kdo a jak ji uzavře |
+|---|---|---|
+| Soukromý kandidát | Ověřeno v rozsahu popsaných zkoušek | Vývoj při změně opakuje kontrolu stromu, balíčku, spuštění a obnovy. |
+| Férovost případů | Neověřeno v plném rozsahu | Vývoj prověří alternativy, přepisy stejného zdroje a omezení svědků. Testující projdou případy bez znalosti řešení. |
+| Hraní a přístupnost | Neověřeno | Nezávislí hráči zopakují první službu, tichý průchod i návrat po týdnu. |
+| Záznamy a práva | Nesplněno | Vlastník a držitelé práv doloží rozsah užití, finální výkony, portréty a odvozeniny. |
+| Zařízení a distribuce | Neověřeno | QA prověří čistý účet, monitory, ovládání, migraci, obnovu a další cílové konfigurace. |
+| Steam | Nesplněno | Partner doplní schválené identifikátory a provede neveřejný test v klientu. Import do obchodu ani vydání neproběhly. |
+
+Veřejný vývojový Windows Ledger 05 zůstává dostupný přes [README](README.md). Soukromý Field 08 není nabídka prodeje. Rozhodnutí o distribuci zůstává vlastníkovi.
+
+<!-- history -->
+
+## Historie · Field 06 a starší, do 17. 12. 2026
+
+### Odložené spisy · 0.19-dev Field 06
 
 **Vydání pozastaveno** · 17. 12. 2026 · [Přejímka Windows](wiki/vyvoj/overeni-field06.md) · [Podklady obchodu](docs/steam-019/README.md) · [Práva](docs/steam-019/rights.md)
 

@@ -1,5 +1,19 @@
 # Shelved Files • pracovní text obchodu
 
+## 0.19-dev Field 06 · 17. 12. 2026
+
+Interní náhledy pro ověření očekávání před zveřejněním. Pro ukázky vyber samostatné záběry bez závěru. Vlastníci materiálů musí před použitím schválit každý zveřejňovaný prvek. Soukromá videa s řešením a provizorním dabingem zůstanou v interním testu.
+
+| Námět | Otázka pro anglické publikum | Co ukázat |
+|---|---|---|
+| Noční příjem | Which day does the night entry belong to? | Dva původní zápisy, přechod přes půlnoc a odhad chůze |
+| Uzavřený sál | What could the second key open? | Hledání přístupové karty a volbu nástroje v kině |
+| Návrat ke zdroji | Was that a promise or a sighting? | Větu v deníku a přehrání zdroje v AP‑2 |
+
+Po zhlédnutí se nejprve zeptej, co měl podle diváka hráč zjistit. Úspěch ukázky neposuzuj podle samotného přehrání. Pro veřejný test schval zvlášť jazyk, právní stav, odkazy a měřené období. Žádné výsledky zatím nejsou zaznamenané.
+
+[Stav vydání](../../STEAM_READINESS.md) · [Skutečné snímky](../atlas-0.19/field06/README.md)
+
 ## 0.19-dev Field 04 · 16. 12. 2026
 
 Interní ukázka má průkaz a přehrávač AP-2. Veřejný popis neslibuje finální dabing. Nové soukromé video s přepisem, hlasové testy a fotografie účastníků nesmějí do obchodu před vypořádáním práv. Snímky pro stránku pořiď z odsouhlaseného balíčku bez řešení, vývojových překryvů a ovladače QA. [Rozhodnutí](../../STEAM_READINESS.md)

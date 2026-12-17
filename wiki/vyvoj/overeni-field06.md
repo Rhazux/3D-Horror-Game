@@ -57,6 +57,16 @@ Samostatná série 1 600 voleb běžnou cestou pokryla 12 situací a 24 variant.
 | Blackthorn | Specialist | 3 | 12 | 93 | 8 |
 | Blackthorn | Expert | 3 | 14 | 96 | 4 |
 
+## Doplňující běhy na stejném exportu
+
+Na NVIDIA GeForce RTX 4060 Laptop s ovladačem 621.47 prošlo také vykreslování bez záznamu videa. Oba průchody kinem od výjezdu do archivu skončily 3/3. V pořadí A a B měřily 381,96 a 374,17 m. Průchod ze sektoru R v třídírně měl 435,90 m a skončil 4/4. Jednotlivé odpovědi v archivu se shodují s odpovídajícími běhy bez vykreslování. Stále jde o řízené testy. [Původní porovnání kina ve Field 04](../../docs/atlas-0.19/field04/README.md) používá dva odlišné snímky a oba kódy jsou dohledatelné v protokolu.
+
+V samostatné místní kopii zdroje s ověřovacím doplňkem spustil vstup F5 v editoru Godot 4.7.2 hlavní scénu records_office.tscn bez kreslení. Test přečetl označení Field 06 a našel model lůžka. Ověření obrazu proběhlo v samostatném exportu. Po rozbalení do nové složky se všech 27 otisků shodovalo a spuštění z kontrolní kopie nastavení zástupce prošlo na odděleném profilu.
+
+Při virtuálním rozměru 1280 × 720, 1920 × 1080, 1440 × 1080 a 2560 × 1080 prošlo pokaždé 90 kontrol. První pomocná zkouška v exportu při okamžitém ukončení hlásila čtyři neukončené prostředky. Všechny rozměry jsme zopakovali běžnou ukončovací cestou hry bez tohoto hlášení.
+
+Soukromý poslechový list pokrývá 25 podkladů, každý ve dvou zvukových variantách. Zkontrolovány délky, otisky, dekódování a časové rozsahy 394 úseků včetně 276 promluv napříč oběma mixy. Nahrávka nemocnice dosáhla 27 600 ms, následný výběr v časové ose otevřel zvuk a zavření vrátilo časovou osu. Potvrzení srozumitelnosti člověkem stále chybí.
+
 ## Opakování kontroly
 
 Z kořene repozitáře spusť na vyhrazeném profilu Godot 4.7.2 s argumenty `--headless --path src res://tests/access_hud.tscn -- --data-dir=C:/QA/Field06/Hud`. Použij vlastní prázdné složky APPDATA, LOCALAPPDATA a samostatná data pro každou zkoušku. Stejným způsobem spusť `field_travel.tscn`, `field_nights.tscn`, `field_edition.tscn`, `nc_career_test.tscn` a `field_exit_guard.tscn`. Zdrojové testy prošly, včetně 4 675 kontrol cest a 10 152 kontrol 96 nocí. Kontrolní scény se s hrou nedistribuují. Případy s řešením, lokální testovací ovladače, zvuk, výpis pádu a úplná videa jsou neveřejné.

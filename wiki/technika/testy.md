@@ -7,6 +7,10 @@ aliases: [QA]
 
 # Testy a kontroly
 
+## 0.19-dev Field 06 · 17. 12. 2026
+
+Viz [[../vyvoj/overeni-field06|Výsledky Windows]]. Hlídáme vrácení do časové osy po přehrání citace a platnost přístupového předmětu po akci. Test access_hud.tscn vyžaduje samostatný profil. Projde tři velikosti textu i oba stavy výbavy. Při načtení musí být vidět i karta získaná před otevřením scény.
+
 ## 0.19-dev Field 05 · 17. 12. 2026
 
 Začni odděleným profilem a kontrolou `field_exit_guard.tscn`. Poté spusť `field_nights.tscn` s uživatelským přepínačem `--large`. Kontroluje i to, že střepy nezablokují trasu jako pevný předmět. Populační zkouška v `field_population.tscn` čte řešení, a proto ji odděl od zaslepeného hraní. Scény tests se do balíčku nevyvážejí. Ovladače výsledného Windows balíčku umisťuj výhradně do soukromých testovacích kopií. Ověř celý počet otázek příslušného spisu a jeho vlastní záznam v archivu. [[overeni-field05]]

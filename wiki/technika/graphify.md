@@ -1,5 +1,9 @@
 # Projekt Odložené spisy v Graphify
 
+## 0.19-dev Field 06 · 17. 12. 2026
+
+V grafu hledej night_travel.gd, access_hud.gd, field_clocks.gd a overeni-field06.md. Vstupy zahrnují zdrojový strom, [atlas](../../docs/atlas-0.19/field06/README.md) a tento vault. Profil, soukromý ZIP a výpis pádu zůstávají mimo graf. Po změně připravených vstupů spusť z kořene `python tools/graphify/refresh.py`.
+
 ## 0.19-dev Field 05 · 17. 12. 2026
 
 Začni uzlem `src/scripts/cases/nc_gen_v9.gd` a otevři `night_catalogue.gd`, `ap2_field05.gd` a `case_level.gd`. Cesta od výjezdu k uloženému případu vede přes `case_game.gd` a `case_file.gd`. Pro kontrolu přidej `field_nights.gd`, `field_exit_guard.gd`, [[overeni-field05]] a [galerii](../../docs/atlas-0.19/field05/README.md).

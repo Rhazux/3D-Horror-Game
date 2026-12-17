@@ -5,7 +5,17 @@ tags: [moc, index]
 aliases: [Wiki, Rozcestník wiki]
 ---
 
-# Odložené spisy · 0.19-dev Field 05
+# Odložené spisy · 0.19-dev Field 06
+
+17. 12. 2026 · [[vyvoj/overeni-field06|Přejímka Windows]] · [[vyvoj/stav-0-19|Stav vývoje]] · [[vyvoj/denik-vyvoje|Vývojový deník]] · [[hra/navod-pro-hrace|První služba]]
+
+Přístupová karta a klíč mají vlastní prostor nad výbavou. V časové ose můžeš přehrát zdroj a ověřit, zda člověk mohl v uvedeném čase dojít na místo. [Obrazový atlas](../docs/atlas-0.19/field06/README.md) · [[technika/testy]] · [[technika/export-a-synchronizace]] · [[technika/graphify]]
+
+<!-- history -->
+
+## Historie · stav před Field 06, 17. 12. 2026
+
+### Odložené spisy · 0.19-dev Field 05
 
 17. 12. 2026 · [[vyvoj/overeni-field05|Ověření Windows]] · [[vyvoj/denik-vyvoje|Vývojový deník]] · [[hra/navod-pro-hrace|Návod]] · [Tři služby u svaté Anny](../docs/atlas-0.19/field05/README.md)
 

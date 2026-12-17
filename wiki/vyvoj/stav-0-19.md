@@ -1,10 +1,20 @@
 ---
-title: Odložené spisy 0.19-dev Field 05
+title: Odložené spisy 0.19-dev Field 06
 date: 2026-12-17
 tags: [vyvoj, windows, v0-19]
 ---
 
-# Stav · 0.19-dev Field 05
+# Stav · 0.19-dev Field 06
+
+17. 12. 2026 · [[overeni-field06|Ověření Windows]] · [[denik-vyvoje|Deník]] · [Atlas](../../docs/atlas-0.19/field06/README.md)
+
+`019-F06-41642f0e-fec7d602` je soukromý vývojový export. Opravený záznam v nemocnici už po stisku E nesahá na uvolněný klíč. V kině lze číst obě položky v pravém horním rohu i při výběru nástroje. Přibylo porovnání cest a časů přes půlnoc. Hra stále čeká na nezávislé zkoušky a schválení práv.
+
+<!-- history -->
+
+## Historie · stav před Field 06, 17. 12. 2026
+
+### Stav · 0.19-dev Field 05
 
 17. 12. 2026 · [[overeni-field05|Přejímka sestavení 019-F05-13c0542f-a0189c76]] · [[denik-vyvoje|Deník]] · [Atlas](../../docs/atlas-0.19/field05/README.md)
 

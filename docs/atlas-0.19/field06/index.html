@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tři služby u svaté Anny · Field 06</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101b1a;color:#eee6d0;font:17px/1.58 Georgia,serif}
+main{width:min(1360px,93%);margin:0 auto 60px}
+header,footer,.index{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:25px 0;border-bottom:1px solid #57605a}
+a{color:inherit;text-underline-offset:.28em}
+header,small,footer,button,.index{font:600 12px/1.6 system-ui;letter-spacing:.11em;text-transform:uppercase;color:#daba79}
+h1{font-size:clamp(43px,6.3vw,93px);line-height:1.04;font-weight:normal;letter-spacing:-.043em;margin:48px 0 16px}
+.intro{max-width:780px;font-size:clamp(17px,1.65vw,22px);color:#c6cfc6}
+nav{display:flex;gap:.45rem;flex-wrap:wrap;margin:32px 0 20px}
+button{color:#e4dcc7;background:transparent;padding:.65rem .96rem;border:1px solid #596760;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{color:#10221f;background:#dfc184;border-color:#dfc184}
+button:focus-visible,a:focus-visible{outline:3px solid #86e2d3;outline-offset:3px}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+article{background:#e8dfc7;color:#23322e;padding:13px 13px 20px;box-shadow:0 12px 24px #040b0966}
+article img{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:black}
+.index{color:#7d3928;border-bottom:1px solid #b5a98b;margin:16px 7px;padding-bottom:9px}
+h2{font-size:clamp(23px,2.1vw,34px);line-height:1.05;font-weight:500;letter-spacing:-.035em;margin:14px 7px}
+article p{margin:10px 7px}
+aside{margin:30px 0;color:#afbeb6;max-width:890px}
+footer{padding-top:18px;border-top:1px solid #57605a}
+@media(max-width:850px){section{grid-template-columns:1fr}}
+.wide{display:grid;grid-template-columns:1.55fr 1fr;gap:1.8rem;align-items:center;margin:2.5rem 0;padding-top:1.5rem;border-top:1px solid #53675b}
+.wide img{width:100%;height:auto;background:#13221e;display:block}
+.wide p{max-width:38ch;color:#d4d7c6}
+.wide h2{margin-left:0}
+.wide div>small{font:13px monospace;letter-spacing:2px;color:#dab671}
+.wide nav{gap:6px;flex-wrap:wrap}
+.wide button{font-size:15px}
+@media(max-width:850px){.wide{grid-template-columns:1fr}}
+</style>
+<main><header><a href="../index.html">← Obrazový atlas</a><span>Odložené spisy &nbsp; / &nbsp; Windows · Field 06</span></header>
+<h1>Tři služby u svaté Anny</h1>
+<p class="intro">Stejná nemocnice, třikrát obtížnost Beginner. Co se dá dokázat z toho, co někdo slyšel, a co si musíš ověřit na místě?</p>
+<nav aria-label="Porovnat stejnou část vyšetřování"><button aria-pressed="false" data-view="arrival">Příjezd</button><button aria-pressed="true" data-view="call">Rozhovor</button><button aria-pressed="false" data-view="entry-action">První list</button><button aria-pressed="false" data-view="service_audio-action">Kazeta</button><button aria-pressed="false" data-view="station_O-action">Zkouška na místě</button></nav>
+<section>
+<article><a href="bell/call.jpg"><img data-folder="bell" src="bell/call.jpg" alt="Rozhovor · Ticho u lůžka"></a><div class="index"><span>Spis 01</span><span>N119-ACY2B-A</span></div><h2>Ticho u lůžka</h2><p>Služba si poznamenala čas příchodu. Co přesně se v tu chvíli ozvalo u pultu?</p></article>
+<article><a href="glass/call.jpg"><img data-folder="glass" src="glass/call.jpg" alt="Rozhovor · Bílá manžeta"></a><div class="index"><span>Spis 02</span><span>N119-ACZP7-F</span></div><h2>Bílá manžeta</h2><p>Svědek poznal kabát. Odkud mohl vidět nápis na tašce?</p></article>
+<article><a href="tray/call.jpg"><img data-folder="tray" src="tray/call.jpg" alt="Rozhovor · Návrat po půlnoci"></a><div class="index"><span>Spis 03</span><span>N119-ACY7S-B</span></div><h2>Návrat po půlnoci</h2><p>V knize je podpis, na oddělení schází vozík. Co sestra opravdu převzala?</p></article>
+</section>
+<aside>Kliknutím otevřeš celý snímek. Záběry pocházejí z vykreslené hry v režimu Vulkan Forward+ na RTX 4060 Laptop. Ovládání v testu zajišťoval automat. Záznamy obsahují pracovní syntetické hlasy. Výsledky obvinění tu zůstávají skryté.</aside>
+<div class="wide">
+<a id="hud-link" href="access.jpg"><img id="hud" src="access.jpg" alt="Karta a klíč nad výbavou po opravě"></a>
+<div><small>GREYWICK &nbsp; / &nbsp; KINO</small><h2>Oba klíče na očích</h2>
+<p>Stejný stůl v kině, okamžik po sebrání druhého klíče. Před opravou překrýval modrou kartu šestý nástroj. Obě položky teď zůstávají čitelné i při volbě výbavy.</p>
+<nav aria-label="Stav výbavy">
+<button data-hud="before" aria-pressed="false">Před</button><button data-hud="access" aria-pressed="true">Po</button><button data-hud="expanded" aria-pressed="false">Tab</button><button data-hud="large" aria-pressed="false">Větší text</button>
+</nav><p id="hud-label" aria-live="polite">Po opravě · 41642f0e · N217-AAPYM-A</p></div></div>
+<div class="wide"><a href="clocks.jpg"><img src="clocks.jpg" alt="Deník s časovou osou přes půlnoc a dvěma volbami místností"></a><div>
+<small>SVATÁ ANNA &nbsp; / &nbsp; DENÍK</small><h2>Mezi dvěma zápisy</h2>
+<p>Co víš, když první list uvádí 23.58 a druhý 00.01? Ani jeden neuvádí sekundy. Porovnej nejkratší i nejdelší možný odstup a vyber dvě místnosti. Kliknutím zvětšíš celý list.</p></div></div>
+<footer><span>0.19-dev Field 06 · 41642f0e · High H</span><a href="README.md">Co bylo ověřeno</a><a href="../field05/index.html">Předchozí galerie</a></footer>
+</main>
+<script>
+for(const button of document.querySelectorAll('[data-view]')){
+ button.onclick=()=>{
+  for(const other of document.querySelectorAll('[data-view]'))other.setAttribute('aria-pressed',String(other===button))
+  for(const img of document.querySelectorAll('[data-folder]')){
+   const file=img.dataset.folder+'/'+button.dataset.view+'.jpg'
+   img.alt=button.textContent+' · '+img.closest('article').querySelector('h2').textContent
+   img.parentElement.href=file
+   img.src=file
+  }
+ }
+}
+const captions={before:'Před opravou · 8fcae641 · N217-AAPYM-A',access:'Po opravě · 41642f0e · N217-AAPYM-A',expanded:'Rozbalená výbava · 41642f0e · N217-AAPYM-A',large:'Větší text v druhém případu · 41642f0e · N217-AAPZM-A'}
+for(const b of document.querySelectorAll('[data-hud]')){
+ b.onclick=()=>{
+  const key=b.dataset.hud
+  for(const other of document.querySelectorAll('[data-hud]'))other.setAttribute('aria-pressed',String(other===b))
+  document.getElementById('hud-link').href=key+'.jpg'
+  document.getElementById('hud').src=key+'.jpg'
+  document.getElementById('hud').alt=captions[key]
+  document.getElementById('hud-label').textContent=captions[key]
+ }
+}
+</script>
+</html>

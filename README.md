@@ -1,5 +1,27 @@
 # Odložené spisy · Shelved Files
 
+**Zdroj hry 0.19-dev Field 06** · 17. 12. 2026 · Godot 4.7.2 · Windows x64
+
+[Stáhnout veřejný Windows ZIP · 0.18-dev Ledger 05](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) · [Galerie Field 06](docs/atlas-0.19/field06/README.md) · [Výsledky zkoušek](wiki/vyvoj/overeni-field06.md) · [Wiki](wiki/README.md) · [Manifest](CURRENT.json)
+
+Veřejný ZIP rozbal celý a spusť **Odlozene-spisy.exe**. Pro vývoj importuj [src/project.godot](src/project.godot). Soukromý Windows export **Field 06** vychází z revize `41642f0e`. Pracovní hlasy zůstávají u vlastníka. V čistém veřejném projektu je pro záznamy dostupný přepis.
+
+## Kudy vedla noční služba?
+
+V deníku otevři časovou osu, přehraj citaci v původním rozhovoru a porovnej zápisy obou hodin. Když jeden list končí před půlnocí a druhý začíná po ní, deník počítá i s přechodem do dalšího dne. Pro dvě místnosti ukáže orientační čas chůze a počet dveří. O závěru rozhoduješ ty.
+
+[![Karta a klíč nad výbavou v kině](docs/atlas-0.19/field06/access.jpg)](docs/atlas-0.19/field06/README.md)
+
+Karty a klíče zůstávají vpravo nahoře i s otevřenou výbavou. Při zkoušce nemocnice narážel záznamový skript na už odebraný klíč. Nově si jeho označení uloží před interakcí. Původní případy a hráčské profily používají stejné formáty.
+
+**Pracovní sestavení.** [Podmínky vydání](STEAM_READINESS.md) zůstávají otevřené. Chybí mimo jiné nezávislé hraní, schválené hlasy, práva a ověření přes Steam. [Starší měření](docs/atlas-0.19/performance.md) popisují své původní verze.
+
+<!-- history -->
+
+## Historie · stav před Field 06, 17. 12. 2026
+
+### Odložené spisy · Shelved Files
+
 **Zdroj hry 0.19-dev Field 05** · 17. 12. 2026 · Godot 4.7.2 · Windows x64
 
 [Stáhnout veřejný Windows ZIP · 0.18-dev Ledger 05](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) · [Galerie Field 05](docs/atlas-0.19/field05/README.md) · [Výsledky zkoušek](wiki/vyvoj/overeni-field05.md) · [Wiki](wiki/README.md) · [Manifest](CURRENT.json)

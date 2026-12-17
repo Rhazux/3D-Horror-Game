@@ -1,5 +1,9 @@
 # Původ souborů a pracovní Content Survey
 
+## 0.19-dev Field 06 · 17. 12. 2026
+
+Místní register.py porovnal 621 zdrojových položek s 569 ve verzi R5. Z toho je 52 nových. U 605 lze spojit cestu s daty balíčku, u 16 přímá vazba chybí. Kontrola názvu souboru neschvaluje odvozené dílo. Ručně ověř i původ grafiky unit16/directory.png, nahrávek, tváří a licencí nástrojů. Soupis a zvukové pracovní podklady zůstávají neveřejné.
+
 ## 0.19-dev Field 04 · 16. 12. 2026
 
 **Zkušební syntetická angličtina je soukromá.** Použité modelové podklady jsou [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) a [soubory ONNX v1.0](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0). Jedenáct hlasových voleb, 66 replik, 12 scén a dovětek. Pro distribuci doložit oprávnění k modelu, hlasovým datům, výstupům i jednotlivým portrétům. Zahrnout předem generovaný obsah do interního přehledu pro Content Survey. Hra nepoužívá síťové generování hlasů.

@@ -1,4 +1,16 @@
-# Odložené spisy · 0.19-dev Field 05
+# Odložené spisy · 0.19-dev Field 06
+
+**Vydání pozastaveno** · 17. 12. 2026 · [Přejímka Windows](wiki/vyvoj/overeni-field06.md) · [Podklady obchodu](docs/steam-019/README.md) · [Práva](docs/steam-019/rights.md)
+
+Soukromý export `019-F06-41642f0e-fec7d602`, Godot 4.7.2, High H. Místní kontrola obsahu proběhla s Preview zapnutým. Žádný Steam BuildID. Kontrola práv vyžaduje dohledat původ 16 položek bez přímé vazby v registru a ručně projít odvozená díla. Zkušební syntetické hlasy vyžadují obsazení, finální nahrávky a poslech. Nezávislé hraní, dlouhodobou stabilitu, dostupné konfigurace, schválení produktu, kontrolu instalace a souhlas vlastníka nelze nahradit protokolem automatu.
+
+Zdroj je veřejný, samostatně je ke stažení [Windows 0.18-dev Ledger 05](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31). O dostupnosti starší verze rozhodne vlastník. Nový balíček zůstává oddělený.
+
+<!-- history -->
+
+## Historie · stav před Field 06, 17. 12. 2026
+
+### Odložené spisy · 0.19-dev Field 05
 
 **17. 12. 2026 · Soukromá vývojová zkouška.** Export 019-F05-13c0542f-a0189c76 nemá Steam Build ID. [Technické výsledky](wiki/vyvoj/overeni-field05.md) · [Návod](wiki/hra/navod-pro-hrace.md)
 
@@ -93,7 +105,7 @@ Keep Steam Cloud, achievements, controller support, Steam Deck compatibility and
 
 ## Previous review
 
-# Odložené spisy / Shelved Files · 0.17-dev
+### Odložené spisy / Shelved Files · 0.17-dev
 
 ## Windows playtest · 0.17-dev I
 

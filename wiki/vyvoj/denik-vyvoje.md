@@ -7,6 +7,10 @@ aliases: [Changelog, Historie verzí]
 
 # Deník vývoje
 
+## 0.19-dev Field 06 · 17. 12. 2026
+
+Opravené snímání klíčů prošlo původní nemocniční trasou. Přístupová karta a klíč mají v pravém horním rohu samostatné popisky. Přidaná kontrola cest vyřadila 17 časových konfliktů. Deník přehraje označenou citaci a porovná záznamy kolem půlnoci. Všechny čtyři adresy mají po dvanácti automaticky dokončených případech. [[overeni-field06|Výsledky a omezení]] · [Snímky](../../docs/atlas-0.19/field06/README.md)
+
 ## 17. 12. 2026 · 0.19-dev Field 05
 
 Začali jsme zkouškou zablokovaného zápisu. Po chybě při odkládání se původně měnil archiv. Dnes musí pracovní soubor i archiv projít zpětným čtením. Uzavření okna nebo odchod přes pauzu lze při neúspěchu zrušit.

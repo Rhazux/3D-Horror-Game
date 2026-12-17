@@ -7,6 +7,10 @@ aliases: [Generátor, Řešič, case_generator]
 
 # Generátor a řešič případů
 
+## 0.19-dev Field 06 · 17. 12. 2026
+
+[[../vyvoj/overeni-field06|Výsledky kontrol]] · N9 před nabídkou nové služby vyhodnotí rozvrh přes night_travel.gd. Výpočet používá průchody původní nemocnice a plány dalších adres. Volba historie omezuje opakování. Rekonstrukce starého kódu si ponechává původní fakta. Odhad chůze neobsahuje odbočky ani čekání na člověka.
+
 ## 0.19-dev Field 05 · 17. 12. 2026
 
 Nový výjezd používá pravidla N9. Kód vybírá původní verzi u N1 až N8. V [katalogu](../../src/scripts/cases/night_catalogue.gd) jsou tři druhy událostí na každou adresu. Pro každý existují dva výsledky zkoušky. [Generátor](../../src/scripts/cases/nc_gen_v9.gd) kontroluje překryvy a dostupnost samostatného pozorování. Úplná pohybová simulace včetně všech dveří zatím chybí.

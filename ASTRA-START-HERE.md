@@ -1,4 +1,16 @@
-# Odložené spisy · 0.19-dev Field 05
+# Odložené spisy · 0.19-dev Field 06
+
+17. 12. 2026 · [Ověření](wiki/vyvoj/overeni-field06.md) · [Manifest](CURRENT.json) · [Atlas](docs/atlas-0.19/field06/README.md) · [Podmínky vydání](STEAM_READINESS.md)
+
+Pokračuj v `src/project.godot` v Godotu 4.7.2, Forward+ Vulkan High H. Větev `development/astra-0.19`. Herní zdroj `41642f0e9554e6e9a6f7118fcb567c028d2365ec` odpovídá soukromému sestavení `019-F06-41642f0e-fec7d602`. Hra je jedna, první adresou je původní svatá Anna. Veřejný Windows balíček zůstává 0.18-dev Ledger 05. Při kontrole použij vlastní APPDATA, LOCALAPPDATA a oddělené `-- --data-dir=…`. Zachovej minulý funkční export i výchozí profil.
+
+Zopakuj `res://tests/access_hud.tscn`, `res://tests/field_travel.tscn` a sledování klíčů přes `tools/latency/field_019/walk.gd`. Starý soukromý film5.gd čte uvolněný uzel. Nově užívej záznam s `--capture-record`. Detailní důkazy a testovací archivy patří mimo Git. Zbývá rozlišit historická oprávnění jednotlivých osob ke dveřím a nezávisle zkontrolovat jednoznačnost odpovědí. Žádné automatické vydání ani měření FPS.
+
+<!-- history -->
+
+## Historie · stav před Field 06, 17. 12. 2026
+
+### Odložené spisy · 0.19-dev Field 05
 
 17. 12. 2026 · `development/astra-0.19` · [manifest](CURRENT.json) · [ověření](wiki/vyvoj/overeni-field05.md) · [galerie](docs/atlas-0.19/field05/README.md)
 
@@ -95,7 +107,7 @@ První úkol pro pokračování je ověřit čitelnost na fyzickém malém displ
 
 Následující cesty, čísla verzí a pokyny pro starší vydání jsou historické.
 
-# ASTRA – START HERE · Odložené spisy · předání 10. 12. 2026
+### ASTRA – START HERE · Odložené spisy · předání 10. 12. 2026
 
 **Odložené spisy a Shelved Files jsou jedna a tatáž hra.** Nevytváříme novou hru. Původní nemocnice sv. Anny (St. Anne's Hospital) zůstává první mapou.
 

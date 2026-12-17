@@ -7,6 +7,10 @@ aliases: [Build, Export]
 
 # Export a synchronizace s PC
 
+## 0.19-dev Field 06 · 17. 12. 2026
+
+Herní zdroj `41642f0e9554e6e9a6f7118fcb567c028d2365ec` · soukromý Windows export `019-F06-41642f0e-fec7d602`. [CURRENT.json](../../CURRENT.json) obsahuje SHA i 27 položek. Přes `python tools/latency/field_019/verify.py --self-test --package C:/QA/Odlozene-spisy-0.19-dev-Field-06-r3-Windows-x64.zip` ověř archiv i neshody verze a odkazu. Zástupce na ploše byl ověřen s oddělenými daty. Field 05 zůstává pro návrat. Veřejně dostupný Windows ZIP je Ledger 05. [[../vyvoj/overeni-field06]]
+
 ## 0.19-dev Field 05 · 17. 12. 2026
 
 Soukromou revizi Windows a kontrolní součty najdeš v [CURRENT.json](../../CURRENT.json). Použij Godot 4.7.2, Forward+ a ověřenou šablonu High H. Sestav v samostatné složce, zachovej starší verzi. Odděl složky APPDATA, LOCALAPPDATA, TEMP a TMP a zadej uživatelský argument `--data-dir`. V hotové složce nenechávej override.cfg. Po zabalení spusť `python tools/latency/field_019/verify.py --self-test --package C:/cesta/k/soukromemu.zip`.
@@ -115,7 +119,7 @@ Výstup: `Odlozene-spisy.exe` + `Odlozene-spisy.pck`, k tomu `SPUSTENI.txt`, `LI
 
 ## Jak se projekt dostává na autorův notebook
 
-Vývoj probíhá v cloudovém prostředí. Změny se dostanou na PC (`C:\Users\danie\Documents\3D-Horror-Game`) takto:
+Vývoj probíhá v cloudovém prostředí. Změny se dostanou na PC (`%USERPROFILE%\Documents\3D-Horror-Game`) takto:
 
 1. Změněné soubory se zabalí do `_update.zip`, velké soubory (`.pck`, `.exe`) se rozdělí na části po 24 MB.
 2. Soubory se zapíšou do `_sync\` ve složce projektu.

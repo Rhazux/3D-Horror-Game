@@ -1,4 +1,14 @@
-# Odložené spisy · 0.19-dev Field 05
+# Odložené spisy · 0.19-dev Field 06
+
+[Nová galerie](field06/README.md) · [Offline porovnání](field06/index.html) · [Celý atlas](index.html) · [Kontroly](../../wiki/vyvoj/overeni-field06.md)
+
+Klikni na fotografii pro plný detail. U svaté Anny přepínej příjezd, první list, kazetu, rozhovor a práci na místě. V kině porovnej klíče před úpravou a po ní, výbavu přes Tab a větší text. V hlavním atlasu najdeš také místnosti, modely, starší měření a video s původním zvukem.
+
+<!-- history -->
+
+## Historie · stav před Field 06, 17. 12. 2026
+
+### Odložené spisy · 0.19-dev Field 05
 
 [Tři služby u svaté Anny](field05/README.md) · [Interaktivní srovnání](field05/index.html) · [Výsledky](../../wiki/vyvoj/overeni-field05.md) · [Přehled atlasu](index.html)
 

@@ -7,6 +7,10 @@ aliases: [Save, Archiv]
 
 # Ukládání, archiv a kódy spisů
 
+## 0.19-dev Field 06 · 17. 12. 2026
+
+[[../vyvoj/overeni-field06|Test obnovení]] · Po načtení karty se znovu sestaví seznam přístupů, i když získání předcházelo inicializaci HUD. Poznámka, otočená strana, citace a zdroj v AP‑2 zůstaly dostupné i po opětovném spuštění. Při selhání zápisu vyčkej na hlášení a použij opakování. Předchozí kopii zachovej.
+
 ## 0.19-dev Field 05 · 17. 12. 2026
 
 Při odložení, návratu nebo zavření okna vyčkej na zápis. Hra zkontroluje dočasnou kopii a návaznost na archiv. Při chybě zůstaň ve spisu, obnov možnost zápisu a opakuj uložení. Volba zahodit změny vyžaduje další potvrzení. Do předchozího vydání se vracej s odpovídající zálohou profilu. Otevření N9 ve starší verzi není podporované.

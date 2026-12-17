@@ -1,5 +1,9 @@
 # Shelved Files • příprava Steamworks
 
+## 0.19-dev Field 06 · 17. 12. 2026
+
+Soukromý export `019-F06-41642f0e-fec7d602` má 27 souborů. Z kořene ověř vyhrazenou kopii příkazem `python docs/steam-019/check.py C:/QA/rozbaleno --reference C:/QA/manifest.json --self-test`. Uchovej Preview 1 a zástupná ID. Bez přístupu k účtu a samostatného schválení zůstává nahrání vypnuté. [Stav hry](../../STEAM_READINESS.md)
+
 ## 0.19-dev Field 04 · 16. 12. 2026
 
 Windows x64 `019-F04c-20c64cd8-e93b301c` je interní export. Ověření spusť z kořene pomocí `python docs/steam-019/check.py <adresář-04c> --self-test --manifest <soukromá-cesta.json>`. Zkontroluj [registr](inventory.json) a [stav práv](rights.md). Preview je lokální, AppID a DepotID jsou zástupné. Nepoužívej SteamCMD ani zveřejnění. Před odesláním vyžádat rozhodnutí vlastníka, schválenou zvukovou sadu a novou kontrolu přesně toho obsahu, který má dostat hráč.

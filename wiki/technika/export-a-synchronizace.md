@@ -1,11 +1,15 @@
 ---
 title: Export a synchronizace s PC
-date: 2026-12-17
+date: 2026-12-18
 tags: [technika, export, windows]
 aliases: [Build, Export]
 ---
 
 # Export a synchronizace s PC
+
+## 0.19-dev Field 09 · 18. 12. 2026
+
+Soukromý Windows 019-F09-1caff925-b1237da5, zdroj 1caff925a9e203387a2d4ce44681aa58e6d1936d. ZIP má 27 souborů. Oba zástupci hry mají mířit na Field 09. F5 v odděleném editoru otevřelo služebnu. Veřejný Windows zůstává Ledger 05. [Protokol](../vyvoj/overeni-field09.md)
 
 ## 0.19-dev Field 08 · 17. 12. 2026
 

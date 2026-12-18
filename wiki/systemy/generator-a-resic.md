@@ -1,11 +1,15 @@
 ---
 title: Generátor a řešič případů
-date: 2026-12-17
+date: 2026-12-18
 tags: [system, generator, gdscript]
 aliases: [Generátor, Řešič, case_generator]
 ---
 
 # Generátor a řešič případů
+
+## 0.19-dev Field 09 · 18. 12. 2026
+
+Paměť nových N9 porovnává pět vlastností a při výběru přihlíží i k materiálu a stanovišti. Vjemy vycházejí z událostí a přítomnosti postav. Dvě samostatné volby v deníku jsou dobrovolné. [Protokol](../vyvoj/overeni-field09.md)
 
 ## 0.19-dev Field 08 · 17. 12. 2026
 

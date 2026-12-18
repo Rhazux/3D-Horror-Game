@@ -1,5 +1,9 @@
 # Shelved Files • příprava Steamworks
 
+## 0.19-dev Field 09 · 18. 12. 2026
+
+Soukromá zkouška 019-F09-1caff925-b1237da5. Prověřeno 27 souborů, 1 541 položek PCK a šest neplatných konfigurací. Steamworks ID jsou zástupná. Nic nebylo nahráno do obchodu. [Protokol](../../wiki/vyvoj/overeni-field09.md)
+
 ## 0.19-dev Field 08 · 17. 12. 2026
 
 Soukromý 019-F08-e12024b7-8e19532a. Kontrola 27 souborů a 1 515 položek PCK. Identifikátory jsou stále zástupné. Nenahráno do obchodu. [Protokol](../../wiki/vyvoj/overeni-field08.md)

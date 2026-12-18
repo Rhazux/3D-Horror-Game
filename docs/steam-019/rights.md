@@ -1,5 +1,9 @@
 # Původ souborů a pracovní Content Survey
 
+## 0.19-dev Field 09 · 18. 12. 2026
+
+Soupis obsahuje 645 zdrojů, z toho 629 se podařilo spojit s PCK a 16 nemá přímou vazbu. Proti Ledger 05 R5 přibylo 76 položek. Šest modelů a šest jejich dokumentačních snímků této etapy vzniklo v Blenderu. Hlasy, portréty a odvozeniny včetně unit16/directory.png vyžadují kontrolu před distribucí. [Protokol](../../wiki/vyvoj/overeni-field09.md)
+
 ## 0.19-dev Field 08 · 17. 12. 2026
 
 Soupis obsahuje 633 položek zdrojů. U 617 je vazba na PCK, u 16 přímý odkaz chybí. Oproti Ledger 05 R5 je 64 nových. Šest vlastních modelů a šest jejich dokumentačních snímků vzniklo v Blenderu 5.3 bez cizích fotografií. Před distribucí zbývá prověřit zejména hlasy, portréty a odvozeniny včetně unit16/directory.png. [Protokol](../../wiki/vyvoj/overeni-field08.md)

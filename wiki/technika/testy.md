@@ -1,11 +1,15 @@
 ---
 title: Testy a kontroly
-date: 2026-12-17
+date: 2026-12-18
 tags: [technika, testy]
 aliases: [QA]
 ---
 
 # Testy a kontroly
+
+## 0.19-dev Field 09 · 18. 12. 2026
+
+Kontroly pokrývají 10 000 spisů, 48 automatických průchodů exportem a 7 vykreslených návštěv. Kontrolní čtenář odmítl změněný čas i chybějící a zdvojený zdroj. [Protokol](../vyvoj/overeni-field09.md)
 
 ## 0.19-dev Field 08 · 17. 12. 2026
 

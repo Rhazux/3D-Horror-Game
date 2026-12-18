@@ -1,5 +1,9 @@
 # Projekt Odložené spisy v Graphify
 
+## 0.19-dev Field 09 · 18. 12. 2026
+
+Začni u night_senses.gd a jeho funkcí prepare, resolve a detail. Dále sleduj night_history.gd, case_file.gd, case_journal.gd a case_result.gd. Ověř nové i původní spisy přes field_senses.gd. [Protokol](../vyvoj/overeni-field09.md)
+
 ## 0.19-dev Field 08 · 17. 12. 2026
 
 K místu nálezu vedou recovery_scene.gd, scene_manifest.gd, case_evidence.gd, case_file.gd a case_journal.gd. Zdroj modelů najdeš v assets-raw/blender/traces19.py. Snímky pro deník vytváří examination19.py. [Protokol](../vyvoj/overeni-field08.md)

@@ -1,11 +1,15 @@
 ---
 title: Deník vývoje
-date: 2026-12-17
+date: 2026-12-18
 tags: [vyvoj, changelog]
 aliases: [Changelog, Historie verzí]
 ---
 
 # Deník vývoje
+
+## 0.19-dev Field 09 · 18. 12. 2026
+
+Přibylo šest modelů textilních stop, posouzení výhledu a slyšitelnosti a srovnání v archivu. Opravena obnova číselných údajů i příprava pomoci N9. Testy byly zopakovány po přerušení. [[overeni-field09|Podrobnosti zkoušek]] [Protokol](overeni-field09.md)
 
 ## 0.19-dev Field 08 · 17. 12. 2026
 

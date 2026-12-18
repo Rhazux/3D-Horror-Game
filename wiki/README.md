@@ -1,13 +1,13 @@
 ---
 title: Odložené spisy – wiki projektu
-date: 2026-12-17
+date: 2026-12-18
 tags: [moc, index]
 aliases: [Wiki, Rozcestník wiki]
 ---
 
-# Odložené spisy · 0.19-dev Field 08
+# Odložené spisy · 0.19-dev Field 09
 
-[Stav hry](vyvoj/stav-0-19.md) · [Co se změnilo](vyvoj/denik-vyvoje.md) · [Návod pro hráče](hra/navod-pro-hrace.md) · [Ověření](vyvoj/overeni-field08.md) · [Galerie](../docs/atlas-0.19/field08/README.md) · [Připravenost](../STEAM_READINESS.md)
+[Stav hry](vyvoj/stav-0-19.md) · [Co se změnilo](vyvoj/denik-vyvoje.md) · [Návod pro hráče](hra/navod-pro-hrace.md) · [Ověření](vyvoj/overeni-field09.md) · [Galerie](../docs/atlas-0.19/field09/README.md) · [Připravenost](../STEAM_READINESS.md)
 
 Při čtení starších zápisů ověř verzi podle [manifestu](../CURRENT.json). Historie jednotlivých směn je součástí aktuálního zdroje. Veřejný Windows ZIP zůstal na Ledger 05.
 

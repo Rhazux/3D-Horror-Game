@@ -1,15 +1,16 @@
 ---
 title: Návod pro hráče
-date: 2026-12-17
+date: 2026-12-18
 tags: [hra, navod, hrac, v0-19]
 aliases: [Návod, Jak hrát, Your first shift]
 ---
 
-# Návod pro hráče · 0.19-dev Field 08
+# Návod pro hráče · 0.19-dev Field 09
 
 1. Na služebně zvol na tabuli adresu a obtížnost. Ze zadání si zapamatuj, co se skutečně ví a kde začít.
 2. U stopy stiskni **E**. V **J** otevři důkazy. U docházky použij **Turn Over** a přečti záznamy na rubu. Čas příchodu ještě nedokazuje přítomnost v jiné místnosti.
    V místnosti označené páskou zkontroluj také zem u zařízení. **6** připraví pásku na vlasy a vlákna. Při zamíření na nález stiskni **E**. Jestli se nástroj teprve připravil, použij **E** ještě jednou. V **J → Evidence** porovnej detail s měřítkem 50 mm. Na rubu se dozvíš, co se dá a nedá z nálezu usoudit.
+   V případě s koncovkou **-P1** otoč i služební záznam. Vrať se k rubu nálezu, porovnej čas a otevři **Inspect the station test**. U **Sight** zapiš, koho šlo rozeznat. U **Hearing** rozhodni, jestli svědek rozuměl slovům. Po odevzdání otevři **Show full reconstruction**. [Ukázka](../../docs/atlas-0.19/field09/README.md)
 3. Porovnej podpis, převzetí a pozorování jiné osoby. U nahrávky si ulož přesnou větu na časovou osu. Přes **Replay line** si ji poslechni v okolním rozhovoru. Zkontroluj, čí hodiny záznam ukazuje.
 4. V závěrečné zprávě vyber odpovědi a přilož podklady, které rozhodly. Odevzdej ji u východu. Uznané závěry i odměnu najdeš ve výsledku.
 5. Přes **Show full reconstruction** a **Reconstruct a person’s shift** porovnej skutečnou cestu s tvrzením. K dokončenému případu se můžeš vrátit i z archivu. U starších spisů může tento pohled chybět.

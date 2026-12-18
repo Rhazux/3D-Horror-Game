@@ -1,11 +1,15 @@
 ---
 title: Ukládání, archiv a kódy spisů
-date: 2026-12-17
+date: 2026-12-18
 tags: [system, ukladani]
 aliases: [Save, Archiv]
 ---
 
 # Ukládání, archiv a kódy spisů
+
+## 0.19-dev Field 09 · 18. 12. 2026
+
+Kód -P1 zachovává pořadí směny, test stanoviště a polohu nálezu v páté verzi rozmístění. Poznámky o výhledu a slyšitelnosti se vracejí v rekonstrukci. Porovnáno 144 původních kódů a 32 restartů. [Protokol](../vyvoj/overeni-field09.md)
 
 ## 0.19-dev Field 08 · 17. 12. 2026
 

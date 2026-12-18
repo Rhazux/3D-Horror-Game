@@ -1,4 +1,12 @@
-# Odložené spisy · 0.19-dev Field 08
+# Odložené spisy · 0.19-dev Field 09
+
+18. 12. 2026 · [Ověření](wiki/vyvoj/overeni-field09.md) · [Manifest](CURRENT.json) · [Galerie](docs/atlas-0.19/field09/README.md) · [Zdroj](src/project.godot)
+
+Vývojový export `019-F09-1caff925-b1237da5`, zdroj `1caff925a9e203387a2d4ce44681aa58e6d1936d`. Spouštěj přes F5 v Godotu 4.7.2. Kódy s příponou -P1 rozšiřují historii směny a rozmístění stop. Při opravách zachovej původní kódy a odděleně kontroluj zrak, sluch, pomoc po restartu a archiv. Ověření zahrnuje 10 000 datových spisů a 48 automatických průchodů.
+
+**Vydání pozastaveno.** Prioritou další nezávislé zkoušky je čitelnost svědectví a srozumitelnost nahrávek. Zbývají také přístupnost, dlouhé relace, práva k materiálům a schválení vlastníkem. Soukromé hlasy ani Windows balíček Field 09 do veřejné distribuce nepatří. Veřejný Windows je 0.18-dev Ledger 05.
+
+## Archiv · Field 08
 
 17. 12. 2026 · [Ověření](wiki/vyvoj/overeni-field08.md) · [Manifest](CURRENT.json) · [Zdroj](src/project.godot) · [Galerie](docs/atlas-0.19/field08/README.md)
 

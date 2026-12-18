@@ -1,16 +1,16 @@
 ---
-title: Odložené spisy 0.19-dev Field 08
-date: 2026-12-17
+title: Odložené spisy 0.19-dev Field 09
+date: 2026-12-18
 tags: [vyvoj, windows, v0-19]
 ---
 
-# Stav · 0.19-dev Field 08
+# Stav · 0.19-dev Field 09
 
-Soukromá zkouška `019-F08-e12024b7-8e19532a`. [Protokol s výsledky a limity](overeni-field08.md) · [Manifest](../../CURRENT.json) · [Obrazová kontrola](../../docs/atlas-0.19/field08/README.md) · [Připravenost k vydání](../../STEAM_READINESS.md)
+Soukromá zkouška `019-F09-1caff925-b1237da5`. [Protokol s výsledky a limity](overeni-field09.md) · [Manifest](../../CURRENT.json) · [Obrazová kontrola](../../docs/atlas-0.19/field09/README.md) · [Připravenost k vydání](../../STEAM_READINESS.md)
 
-Přibyly časové osy všech osob a oddělená kontrola odpovědí. Testy zahrnují průchody na všech čtyřech mapách a čtyřech obtížnostech. Veřejný Windows zůstává Ledger 05. K vydání je třeba prověřit zejména dvojznačnost, nezávislé hraní, práci s profily a oprávnění k obsahu.
+Na rubu stopy můžeš porovnat oba zdroje, oddělit pohled od sluchu a svůj odhad po odevzdání zkontrolovat v archivu. Nové spisy končí příponou -P1. Vydání scény 5 zachovává čtení starších spisů.
 
-Nové spisy N9 používají vydání scény 4. Rozložení se odvíjí od kódu a fyzicky dostupných míst. Při načtení starého uložení se respektuje jeho verze scény. [Původní zkoušky směn](overeni-field07.md).
+Ověřeno 10 000 datových případů a 48 automatických průchodů. Výsledek nezávislého hraní člověkem zůstává otevřený. Veřejný balíček Windows zůstává na Ledger 05.
 
 <!-- history -->
 

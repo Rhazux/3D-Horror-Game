@@ -1,10 +1,18 @@
 # Odložené spisy · Shelved Files
 
-**Zdroj hry 0.19-dev Field 08** · Windows x64 · Godot 4.7.2 · 17. 12. 2026
+**Zdroj hry 0.19-dev Field 09** · Windows x64 · Godot 4.7.2 · 18. 12. 2026
 
-[Stáhnout veřejnou hru pro Windows · 0.18-dev Ledger 05](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) · [Galerie Field 08](docs/atlas-0.19/field08/README.md) · [Testy a omezení](wiki/vyvoj/overeni-field08.md) · [Návod](wiki/hra/navod-pro-hrace.md) · [Wiki](wiki/README.md) · [Manifest](CURRENT.json)
+[Stáhnout veřejnou hru pro Windows · 0.18-dev Ledger 05](https://codeload.github.com/Rhazux/3D-Horror-Game/zip/0f78794e9fd43f3817e4a9dece07e6fe07f00c31) · [Galerie Field 09](docs/atlas-0.19/field09/README.md) · [Testy a omezení](wiki/vyvoj/overeni-field09.md) · [Návod](wiki/hra/navod-pro-hrace.md) · [Wiki](wiki/README.md) · [Manifest](CURRENT.json)
 
-Pro hraní rozbal celý veřejný ZIP a spusť **Odlozene-spisy.exe**. Pro vývoj importuj [src/project.godot](src/project.godot) a stiskni F5. Field 08 je soukromé zkušební sestavení. Jeho pracovní zvuk se nešíří s veřejným zdrojem. Hra umožňuje číst přepis.
+Pro hraní rozbal celý veřejný ZIP a spusť **Odlozene-spisy.exe**. Pro vývoj importuj [src/project.godot](src/project.godot) a stiskni F5. Field 09 je soukromé zkušební sestavení. Jeho pracovní zvuk se nešíří s veřejným zdrojem. Hra umožňuje číst přepis.
+
+## Poznal vůbec toho člověka?
+
+Jméno už bylo na lístku, když ho svědek podepisoval. Zjisti, jestli viděl obličej, a posuď zvlášť, co mohl slyšet. Otoč služební záznam, najdi útržek a v knize porovnej podmínky na stanovišti. Po uzavření spisu si svůj úsudek ověříš v rekonstrukci směny.
+
+[![Zápis svědka a podmínky na stanovišti v třídírně](docs/atlas-0.19/field09/visit-6-5.jpg)](docs/atlas-0.19/field09/README.md)
+
+[49 záběrů a tři noci v kapli](docs/atlas-0.19/field09/README.md) · [Předchozí galerie](docs/atlas-0.19/field08/README.md) · [Vývojový deník](wiki/vyvoj/denik-vyvoje.md)
 
 ## Pod oknem zůstal útržek
 
@@ -18,7 +26,7 @@ Vrať se k docházce a otoč ji. Kdo už odešel, když kolega předával klíč
 
 [Porovnat čtyři služby u svaté Anny · Field 07](docs/atlas-0.19/field07/README.md)
 
-[Protokol](wiki/vyvoj/overeni-field08.md) odděluje automatické průchody od zkoušky nad úplnými sadami stop. Navigace při chůzi znala polohy předmětů. Odpovědi vycházejí z hráčských textů. Nezávislé hraní lidmi a [přejímka vydání](STEAM_READINESS.md) zůstávají otevřené.
+[Protokol](wiki/vyvoj/overeni-field09.md) odděluje automatické průchody od zkoušky nad úplnými sadami stop. Navigace při chůzi znala polohy předmětů. Odpovědi vycházejí z hráčských textů. Nezávislé hraní lidmi a [přejímka vydání](STEAM_READINESS.md) zůstávají otevřené.
 
 <!-- history -->
 
